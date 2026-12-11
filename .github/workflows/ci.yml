@@ -13,6 +13,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run rules
+      - run: npm run plants:check
       - run: npm run typecheck
       - run: npm test
       - uses: actions/setup-java@v4

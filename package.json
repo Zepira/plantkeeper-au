@@ -54,7 +54,10 @@
     "seed": "tsx scripts/seed-firestore.ts",
     "test:rules": "node scripts/test-rules.mjs",
     "lint": "eslint .",
-    "rules": "node scripts/rules.mjs"
+    "rules": "node scripts/rules.mjs",
+    "plants:check": "tsx scripts/plants.ts check",
+    "plants:build": "tsx scripts/plants.ts build",
+    "plants:report": "tsx scripts/plants.ts report"
   },
   "private": true
 }

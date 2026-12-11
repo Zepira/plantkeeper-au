@@ -1,0 +1,155 @@
+import { GROUPS, type Group, PlantRecord, REQUIRED_GROUPS } from './schema';
+
+/*
+ * The checks behind `npm run plants:check` and the table behind `npm run plants:report` (docs/DATA-COVERAGE.md).
+ * Pure: the script (scripts/plants.ts) reads the files and hands them in.
+ */
+
+export interface RegistrySource { id: string; use: 'source' | 'starting point' | 'cross-check only' | 'dont-use'; title?: string }
+export interface PlantFile { file: string; json: unknown }
+export interface CheckResult { records: PlantRecord[]; problems: string[] }
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTH_RE = new RegExp(`\\b(${[...MONTHS, 'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Sept', 'Oct', 'Nov', 'Dec'].join('|')})\\b`);
+/** Northern-hemisphere orientation advice: in Australia the sun is to the north. */
+const NORTHERN_RE = /\b(south[- ]facing|southern exposure|south side for sun|sunny south)\b/i;
+
+/** Every string in a value, with its path. */
+function strings(v: unknown, at: string, out: [string, string][] = []): [string, string][] {
+  if (typeof v === 'string') out.push([at, v]);
+  else if (Array.isArray(v)) v.forEach((x, i) => strings(x, `${at}[${i}]`, out));
+  else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => strings(x, at ? `${at}.${k}` : k, out));
+  return out;
+}
+
+/** The parts of a record that are about growing (timing and advice), where months and orientation must not appear. */
+const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree'] as const;
+
+export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], extraIds: string[] = []): CheckResult {
+  const problems: string[] = [];
+  const records: PlantRecord[] = [];
+  const seen = new Map<string, string>();
+
+  for (const { file, json } of files) {
+    const parsed = PlantRecord.safeParse(json);
+    if (!parsed.success) {
+      parsed.error.issues.forEach(i => problems.push(`${file}: ${i.path.join('.') || '(record)'}: ${i.message}`));
+      continue;
+    }
+    const r = parsed.data;
+    const base = file.replace(/^.*[\\/]/, '').replace(/\.json$/, '');
+    if (base !== r.id) problems.push(`${file}: id "${r.id}" doesn't match the file name`);
+    if (seen.has(r.id)) problems.push(`${file}: id "${r.id}" is also used by ${seen.get(r.id)}`);
+    seen.set(r.id, file);
+    records.push(r);
+  }
+
+  const ids = new Set([...records.map(r => r.id), ...extraIds]);
+  const byId = new Map(registry.map(s => [s.id, s]));
+
+  for (const r of records) {
+    const where = `${r.id}`;
+    // Neighbours and guilds point at plants that exist.
+    [...r.neighbours.companions, ...r.neighbours.apart].forEach(n => {
+      if (!ids.has(n.id)) problems.push(`${where}: neighbour "${n.id}" isn't in the catalogue`);
+      if (n.id === r.id) problems.push(`${where}: a plant can't be its own neighbour`);
+    });
+    r.permaculture.guild.forEach(g => { if (!ids.has(g)) problems.push(`${where}: guild plant "${g}" isn't in the catalogue`); });
+
+    // Sources exist, may be used as a source, and cover the required groups.
+    const refs = [...Object.entries(r.provenance.sources), ...Object.entries(r.provenance.fieldSources ?? {})];
+    for (const [group, list] of refs) {
+      for (const ref of list ?? []) {
+        const src = byId.get(ref.id);
+        if (!src) problems.push(`${where}: ${group} cites "${ref.id}", which isn't in data/sources.json`);
+        else if (src.use === 'cross-check only' || src.use === 'dont-use') {
+          problems.push(`${where}: ${group} cites "${ref.id}" (${src.use}); it can't be the source of a value`);
+        }
+      }
+    }
+    REQUIRED_GROUPS.forEach(g => { if (!r.provenance.sources[g]?.length) problems.push(`${where}: no source for ${g}`); });
+    if (r.yield && !r.provenance.sources.yield?.length) problems.push(`${where}: a yield needs a source`);
+
+    // No month names or northern-hemisphere orientation in growing advice.
+    for (const part of ADVICE_PARTS) {
+      for (const [path, s] of strings(r[part], part)) {
+        const m = MONTH_RE.exec(s);
+        if (m) problems.push(`${where}: ${path} names a month ("${m[1]}"); timing comes from the postcode's climate`);
+        if (NORTHERN_RE.test(s)) problems.push(`${where}: ${path} has northern-hemisphere orientation advice`);
+      }
+    }
+  }
+  return { records, problems };
+}
+
+/* ---------- Coverage report ---------- */
+
+export type Filled = 'yes' | 'part' | 'no' | 'n/a';
+export interface CoverageCell { filled: Filled; sourced: boolean; confidence: 'low' | 'medium' | 'high' | null }
+export interface CoverageRow { id: string; name: string; verified: boolean; cells: Record<Group, CoverageCell> }
+
+function filledOf(r: PlantRecord, g: Group): Filled {
+  switch (g) {
+    case 'yield': return r.yield ? 'yes' : 'no';
+    case 'tree': return r.identity.kind !== 'fruit tree' ? 'n/a' : r.tree?.varieties?.length ? 'yes' : 'part';
+    case 'value': return r.value.retailAud ? 'yes' : 'part';
+    case 'neighbours': return r.neighbours.companions.length + r.neighbours.apart.length ? 'yes' : 'part';
+    case 'permaculture': return r.permaculture.functions.length ? 'yes' : 'part';
+    case 'care': return r.care.length ? 'yes' : 'no';
+    case 'start': // seed methods should say how deep and how warm
+      return r.start.methods.filter(m => m.ok && (m.method === 'direct seed' || m.method === 'punnet seed'))
+        .every(m => m.germTempC && m.sowDepthMm != null) ? 'yes' : 'part';
+    case 'beginner': return r.beginner.mistakes.length ? 'yes' : 'part';
+    default: return 'yes';
+  }
+}
+
+export function coverage(records: PlantRecord[]): CoverageRow[] {
+  return records.slice().sort((a, b) => a.identity.names.au.localeCompare(b.identity.names.au)).map(r => ({
+    id: r.id,
+    name: r.identity.names.au,
+    verified: r.provenance.verified,
+    cells: Object.fromEntries(GROUPS.map(g => [g, {
+      filled: filledOf(r, g),
+      sourced: !!r.provenance.sources[g]?.length,
+      confidence: r.provenance.confidence[g] ?? null,
+    }])) as Record<Group, CoverageCell>,
+  }));
+}
+
+const MARK: Record<Filled, string> = { yes: '●', part: '◐', no: '○', 'n/a': '·' };
+const CONF = { low: 'L', medium: 'M', high: 'H' } as const;
+
+/** docs/DATA-COVERAGE.md. `today` is passed in so the output is reproducible in tests. */
+export function coverageMarkdown(rows: CoverageRow[], today: string): string {
+  const cell = (c: CoverageCell) => c.filled === 'n/a' ? '·' : `${MARK[c.filled]}${c.sourced ? 's' : ''}${c.confidence ? ` ${CONF[c.confidence]}` : ''}`;
+  const head = `| Plant | Verified | ${GROUPS.join(' | ')} |\n|---|---|${GROUPS.map(() => '---').join('|')}|`;
+  const body = rows.map(r => `| ${r.name} | ${r.verified ? 'yes' : 'no'} | ${GROUPS.map(g => cell(r.cells[g])).join(' | ')} |`).join('\n');
+  const n = rows.length;
+  const count = (f: (c: CoverageCell) => boolean) => GROUPS.map(g => rows.filter(r => f(r.cells[g])).length);
+  const applicable = GROUPS.map(g => rows.filter(r => r.cells[g].filled !== 'n/a').length);
+  const pct = (a: number[]) => a.map((x, i) => (applicable[i] ? `${Math.round((x / applicable[i]) * 100)}%` : '·')).join(' | ');
+  const totals = [
+    `| **Filled** | | ${pct(count(c => c.filled === 'yes'))} |`,
+    `| **Sourced** | | ${pct(count(c => c.sourced && c.filled !== 'n/a'))} |`,
+    `| **High confidence** | | ${pct(count(c => c.confidence === 'high'))} |`,
+  ].join('\n');
+  const verified = rows.filter(r => r.verified).length;
+  const lows = rows.flatMap(r => GROUPS.filter(g => r.cells[g].confidence === 'low').map(g => `${r.name} · ${g}`));
+  return `# Data coverage
+
+_Generated by \`npm run plants:report\` on ${today}. Don't edit by hand._
+
+**${n} plants, ${verified} verified (${n ? Math.round((verified / n) * 100) : 0}%).** Every draft is labelled "Unverified data" in the app until a person checks it (\`CLAUDE.md\`).
+
+Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = sourced; then confidence **H**igh, **M**edium or **L**ow.
+
+${head}
+${body}
+${totals}
+
+## Low-confidence groups (${lows.length})
+
+${lows.length ? lows.map(l => `- ${l}`).join('\n') : 'None.'}
+`;
+}

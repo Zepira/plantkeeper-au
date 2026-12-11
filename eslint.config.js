@@ -24,6 +24,11 @@ module.exports = defineConfig([
     rules: { 'no-restricted-imports': ['error', { patterns: firebasePatterns }] },
   },
   {
+    // zod schemas share a name with their inferred type (`export const X = z.object(…); export type X = z.infer<…>`).
+    files: ['src/domain/schema.ts'],
+    rules: { '@typescript-eslint/no-redeclare': 'off' },
+  },
+  {
     files: ['src/domain/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
