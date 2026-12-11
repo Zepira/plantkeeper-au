@@ -1,9 +1,9 @@
 import { lifeOf } from './care';
-import { toEnginePlant } from './catalogue';
 import { type ISODate, addDays, dateOfWeek, toDay, weekOf, yearOf } from './dates';
 import type { PlantRecord, StartMethodId } from './schema';
 import type { Climate } from './types';
-import { cycleOf, startWeeks, weekClimate } from './windows';
+import { nextPlantingWeek, plantingWeeks } from './planting';
+import { weekClimate } from './windows';
 
 /*
  * Plant-level plan checks (PLAN §6a.2, the parts that need only the plant data and the climate). Pure.
@@ -80,17 +80,16 @@ export function checkPlanting(plan: PlannedPlanting, climate: Climate, household
   }
 
   // 3. Timing against the postcode's planting window.
-  const engine = toEnginePlant(r);
-  const ok = startWeeks(engine, climate);
+  const ok = plantingWeeks(r, climate);
   const week = Math.floor(weekOf(plan.plantedOn)) % 52;
   if (!ok.some(Boolean)) {
     add('not-suited', 'error', `${name} doesn't suit this climate at any time of year by our rules (too hot, cold, frosty or humid for long enough).`,
       `Try it in a pot you can move, or pick something that suits your area.`);
   } else if (!ok[week]) {
-    const next = cycleOf(engine, climate, week)!;
-    const year = yearOf(plan.plantedOn) + (next.out < week ? 1 : 0);
+    const next = nextPlantingWeek(r, climate, week)!;
+    const year = yearOf(plan.plantedOn) + (next < week ? 1 : 0);
     add('outside-window', 'warning', `${short(plan.plantedOn)} is outside the window for planting ${lower(r)} where you are.`,
-      `Plant it from about ${short(dateOfWeek(year, next.out))}.`);
+      `Plant it from about ${short(dateOfWeek(year, next))}.`);
   }
 
   // 4. Frost when a tender plant goes in.

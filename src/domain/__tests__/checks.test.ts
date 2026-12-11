@@ -22,6 +22,7 @@ const LAVENDERISH = PlantRecord.parse({
     ],
     beginnerMethod: 'seedling',
   },
+  site: { ...TOMATO_IN.site, frost: 'hardy' },
   climate: { sowMin: 10, growMax: 38, frostTender: false },
 });
 
