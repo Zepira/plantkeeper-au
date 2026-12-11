@@ -1,5 +1,6 @@
 import type { GardenInput } from '../domain/garden';
 import type { Plant } from '../domain/types';
+import type { Prices } from '../domain/value';
 
 /*
  * Everything the app stores, behind one interface (studio LEARNINGS L-F3). The UI and the domain never touch Firebase:
@@ -19,6 +20,8 @@ export interface SavedPlan {
   garden: GardenInput;
   selected: string[];
   counts: Record<string, number>;
+  /** What they usually pay, keyed by plant id (replaces our rough prices in their estimates). */
+  prices?: Prices;
 }
 
 export interface PlantKeeperRepository {
