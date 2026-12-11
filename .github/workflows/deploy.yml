@@ -1,0 +1,30 @@
+# Deploys the web build to Firebase Hosting.
+#   push to main  -> live site (https://<project>.web.app)
+#   pull request  -> a preview URL posted on the PR (expires after 7 days)
+# Needs one repository secret, FIREBASE_SERVICE_ACCOUNT (see docs/DEPLOY.md).
+name: Deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - run: npx expo export --platform web
+        env: { EXPO_OFFLINE: '1', CI: '1' }
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: plantkeeper-au
+          channelId: ${{ github.event_name == 'push' && 'live' || '' }}

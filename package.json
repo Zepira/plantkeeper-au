@@ -37,8 +37,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "climate": "node scripts/build-climate.mjs",
-    "build:web": "expo export --platform web",
-    "windows": "tsx scripts/windows-report.ts"
+    "build:web": "EXPO_OFFLINE=1 expo export --platform web",
+    "windows": "tsx scripts/windows-report.ts",
+    "deploy": "npm run build:web && npx firebase-tools deploy --only hosting"
   },
   "private": true
 }

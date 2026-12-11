@@ -34,6 +34,10 @@ docs/DATA-SOURCES.md    where every number comes from
 docs/PLANT-DATA.md      how to add and verify plants
 ```
 
+## Deploying
+
+Firebase Hosting (free plan) via GitHub Actions: push to `main` to go live, and each pull request gets a preview link. One-off setup: `docs/DEPLOY.md`.
+
 ## Building the postcode climate data
 
 See the header of `scripts/build-climate.mjs`. In short: unzip the ABS *Postal Areas 2021* shapefile into `scripts/abs/`, then `npm run climate -- --email you@example.com`. It takes 20–40 minutes, caches every SILO answer, and can be re-run to resume.
