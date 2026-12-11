@@ -129,7 +129,7 @@ async function main() {
       const p = queue.shift();
       try {
         const n = normals(await silo(p.lat, p.lon));
-        out[p.pc] = [r1(p.lat * 10) / 10, r1(p.lon * 10) / 10, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew];
+        out[p.pc] = [Math.round(p.lat * 100) / 100, Math.round(p.lon * 100) / 100, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew];
       } catch (e) {
         failed += 1;
         console.warn(`\n${p.pc}: ${e.message}`);

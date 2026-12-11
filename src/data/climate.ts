@@ -11,7 +11,7 @@ import built from './climate.json';
  */
 
 type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?];
-const BUILT = built as { meta: { period: string; source: string } | null; postcodes: Record<string, Row> };
+const BUILT = built as unknown as { meta: { period: string; source: string } | null; postcodes: Record<string, Row> };
 
 const station = (
   id: string, place: string, state: string, lat: number, lon: number, years: string,

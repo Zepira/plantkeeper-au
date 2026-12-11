@@ -20,8 +20,8 @@ The planner is impressive because of its interface and a small, tight model. The
 
 | Data | Now | Licence | Notes |
 |---|---|---|---|
-| Postcode climate | **Stand-in:** 9 BOM stations (capital cities plus Scoresby), long-term monthly mean min/max and days ≤ 2 °C, read from BOM *Climate statistics for Australian locations* on 8–11 Dec 2026. A postcode gets its state capital's station. | © Commonwealth of Australia (BOM); used with attribution | Coarse: Ballarat gets Melbourne's climate. Shown as a stand-in in the app. |
-| Postcode climate | **Target:** `npm run climate` builds normals for every postcode from SILO gridded daily data (1995–2024) at a point inside each ABS Postal Area | SILO CC BY 4.0; ABS POA CC BY 4.0 | Needs `www.longpaddock.qld.gov.au` and `www.abs.gov.au`; run it on a normal PC. |
+| Postcode climate (fallback) | 9 BOM stations (capital cities plus Scoresby), long-term monthly mean min/max and days ≤ 2 °C, read from BOM *Climate statistics for Australian locations* on 8–11 Dec 2026. A postcode gets its state capital's station. | © Commonwealth of Australia (BOM); used with attribution | Used only for postcodes SILO can't supply (Lord Howe, Norfolk, Christmas and Cocos Islands). Shown as a stand-in in the app. |
+| Postcode climate | **Built 11 Dec 2026:** `src/data/climate.json`, 2,637 postcodes. `npm run climate` builds normals (min/max, frost days ≤ 2 °C, rain, dew point from vapour pressure, median first/last frost) for every postcode from SILO gridded daily data (1995–2024) at a point inside each ABS Postal Area | SILO CC BY 4.0; ABS POA CC BY 4.0 | Re-run yearly. 740 KB, bundled with the app for now; load it on demand before shipping to phones. |
 | Zone label | Worked out from the climate (coldest-month mean, frost days, rainfall) | — | A label only; dates come from the plant rules. |
 | Map outline | Natural Earth via `world-atlas` | Public domain | |
 | Daylight | SunCalc | BSD | |

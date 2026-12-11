@@ -13,7 +13,7 @@ import { T } from './theme';
  * these are the nine BOM stations; after, every postcode (about 2,600 dots, which reads as a zone map).
  * Outline: Natural Earth via world-atlas (public domain).
  */
-const W = 600, H = 470;
+const W = 600, H = 520;
 const AUS = (() => {
   const topo = countries as unknown as Parameters<typeof feature>[0];
   const all = feature(topo, (topo as any).objects.countries) as unknown as { features: any[] };
@@ -22,7 +22,9 @@ const AUS = (() => {
 
 export function AusMap({ points, chosen, onPick, width }: { points: Climate[]; chosen: Climate | null; onPick: (c: Climate) => void; width: number }) {
   const geo = useMemo(() => {
-    const projection = geoMercator().fitExtent([[12, 12], [W - 12, H - 12]], AUS);
+    // Fit to the mainland and Tasmania; the outlying islands in the outline would shrink the map.
+    const frame = { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[112.5, -44], [112.5, -10.5], [154, -10.5], [154, -44], [112.5, -44]]] } };
+    const projection = geoMercator().fitExtent([[12, 12], [W - 12, H - 12]], frame as any);
     return { projection, outline: geoPath(projection)(AUS) || '' };
   }, []);
   const dense = points.length > 60;
@@ -38,7 +40,7 @@ export function AusMap({ points, chosen, onPick, width }: { points: Climate[]; c
             const on = chosen && chosen.lat === p.lat && chosen.lon === p.lon;
             const colour = ZONES[zoneOf(p)].colour;
             return dense ? (
-              <Circle key={p.postcode || p.place} cx={xy[0]} cy={xy[1]} r={on ? 6 : 2.4} fill={colour} stroke={on ? T.ink : 'none'} strokeWidth={on ? 2 : 0} onPress={() => onPick(p)} />
+              <Circle key={p.postcode || p.place} cx={xy[0]} cy={xy[1]} r={2.4} fill={colour} onPress={() => onPick(p)} />
             ) : (
               <G key={p.place} onPress={() => onPick(p)}>
                 <Circle cx={xy[0]} cy={xy[1]} r={on ? 13 : 10} fill={colour} stroke="#FFFFFF" strokeWidth={2.5} />
@@ -47,6 +49,15 @@ export function AusMap({ points, chosen, onPick, width }: { points: Climate[]; c
             );
           })}
         </G>
+        {dense && chosen && (() => {
+          const xy = geo.projection([chosen.lon, chosen.lat]);
+          return xy ? (
+            <G>
+              <Circle cx={xy[0]} cy={xy[1]} r={9} fill={ZONES[zoneOf(chosen)].colour} stroke="#FFFFFF" strokeWidth={2.5} />
+              <Circle cx={xy[0]} cy={xy[1]} r={14} fill="none" stroke={T.ink} strokeWidth={2} />
+            </G>
+          ) : null;
+        })()}
       </Svg>
     </View>
   );
