@@ -1,0 +1,176 @@
+import type { Climate, Cycle, Plant, Stage, ZoneId } from './types';
+
+/*
+ * When to plant, worked out from a postcode's climate instead of from one frost date.
+ *
+ * The original planner moves every date a fixed number of weeks from the last frost. Most of Australia barely frosts,
+ * so here each week of the year is tested against the plant's own temperature rules:
+ *   - a week can START a planting if the mean temperature is warm enough to sow, it isn't too hot, and (for
+ *     frost-tender plants) frost is unlikely;
+ *   - the planting must then be able to keep GROWING (not too hot, no frost for tender plants) until it has given
+ *     at least half its picking weeks.
+ * The longest run of good start weeks is the main planting. Its first week is the date we suggest.
+ */
+
+export const YEAR_W = 365 / 7;
+const MID = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349]; // mid-month day of year
+const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+/** A monthly value at any week, interpolated round the year from mid-month to mid-month. */
+export function atWeek(monthly: number[], week: number): number {
+  const day = ((week * 7) % 365 + 365) % 365;
+  let i = MID.findIndex(d => d > day) - 1;
+  if (i === -2) i = 11; // after mid-December
+  const j = (i + 1) % 12;
+  const from = i < 0 ? MID[11] - 365 : MID[i], to = j === 0 && i === 11 ? MID[0] + 365 : MID[j];
+  const a = monthly[i < 0 ? 11 : i], b = monthly[j];
+  const t = (day - from) / (to - from);
+  return a + (b - a) * t;
+}
+
+export interface WeekClimate { mean: number; min: number; max: number; frostPerWeek: number }
+export function weekClimate(c: Climate, week: number): WeekClimate {
+  const frostPerDay = c.frostDays.map((n, m) => n / DAYS[m]);
+  return {
+    mean: (atWeek(c.tmin, week) + atWeek(c.tmax, week)) / 2,
+    min: atWeek(c.tmin, week),
+    max: atWeek(c.tmax, week),
+    frostPerWeek: atWeek(frostPerDay, week) * 7,
+  };
+}
+
+/** Frost counts as "likely" for tender plants above about one frosty night a month. */
+const FROST_OK = 0.25;
+/** Growth carries on a few degrees below the sowing temperature. */
+const GROW_SLACK = 4;
+
+const canStart = (p: Plant, w: WeekClimate) =>
+  w.mean >= p.temp.sowMin && w.max <= p.temp.growMax && (!p.temp.frostTender || w.frostPerWeek < FROST_OK);
+const canGrow = (p: Plant, w: WeekClimate) =>
+  w.mean >= p.temp.sowMin - GROW_SLACK && w.max <= p.temp.growMax + 1 && (!p.temp.frostTender || w.frostPerWeek < FROST_OK) &&
+  (p.temp.nightMax == null || w.min <= p.temp.nightMax);
+
+const WEEKS = Array.from({ length: 52 }, (_, i) => i);
+
+/** Weeks (0–51) in which a planting can start and run long enough to pay off. */
+export function startWeeks(p: Plant, c: Climate): boolean[] {
+  const need = Math.ceil(p.days / 7 + p.pickWeeks / 2);
+  return WEEKS.map(start => {
+    if (!canStart(p, weekClimate(c, start))) return false;
+    for (let k = 1; k <= need; k += 1) if (!canGrow(p, weekClimate(c, start + k))) return false;
+    return true;
+  });
+}
+
+/** Runs of good start weeks, as [first, last] week pairs, joined across New Year. Longest first. */
+export function windows(p: Plant, c: Climate): [number, number][] {
+  const ok = startWeeks(p, c);
+  if (ok.every(Boolean)) return [[0, 51]];
+  const runs: [number, number][] = [];
+  const first = ok.findIndex(v => !v); // start scanning just after a bad week so a run is never cut at week 0
+  for (let n = 1; n <= 52; n += 1) {
+    const w = (first + n) % 52;
+    if (!ok[w]) continue;
+    const prev = (w + 51) % 52;
+    if (!ok[prev] || runs.length === 0) runs.push([w, w]);
+    else runs[runs.length - 1][1] = w;
+  }
+  const len = ([a, b]: [number, number]) => (b - a + 52) % 52;
+  return runs.sort((x, y) => len(y) - len(x));
+}
+
+/**
+ * The suggested planting: the next week, from `from` onwards, in which a planting can start. Null when the climate
+ * doesn't suit the plant at any time of year.
+ */
+export function cycleOf(p: Plant, c: Climate, from = 0): Cycle | null {
+  const ok = startWeeks(p, c);
+  if (!ok.some(Boolean)) return null;
+  const f = Math.floor(((from % 52) + 52) % 52);
+  let out = f;
+  for (let k = 0; k < 52; k += 1) if (ok[(f + k) % 52]) { out = (f + k) % 52; break; }
+  const pickStart = out + p.days / 7;
+  let pickEnd = pickStart + p.pickWeeks;
+  // Picking stops early if the season turns (too hot, or frost for tender plants).
+  for (let w = Math.ceil(pickStart); w < pickStart + p.pickWeeks; w += 1) {
+    if (!canGrow(p, weekClimate(c, w))) { pickEnd = Math.max(pickStart + 1, w); break; }
+  }
+  const punnets = p.start !== 'sow' && p.weeksInPunnets ? out - p.weeksInPunnets : null;
+  return { punnets, out, pickStart, pickEnd };
+}
+
+export function stageAt(cycle: Cycle | null, week: number): Stage {
+  if (!cycle) return 'before';
+  const start = cycle.punnets ?? cycle.out;
+  // A planting that runs past New Year is also in the ground early next year.
+  const w = week < start && week + YEAR_W <= cycle.pickEnd ? week + YEAR_W : week;
+  if (w < start) return 'before';
+  if (cycle.punnets != null && w < cycle.out) return 'punnets';
+  if (w < cycle.pickStart) return 'growing';
+  return w <= cycle.pickEnd ? 'pick' : 'done';
+}
+
+/** 0 when planted out, 1 when ready to pick. */
+export function grownAt(cycle: Cycle | null, week: number): number {
+  if (!cycle) return 0;
+  const w = week < (cycle.punnets ?? cycle.out) && week + YEAR_W <= cycle.pickEnd ? week + YEAR_W : week;
+  return Math.max(0, Math.min(1, (w - cycle.out) / Math.max(1, cycle.pickStart - cycle.out)));
+}
+
+export const STAGE_WORD: Record<Stage, string> = {
+  before: 'Not started', punnets: 'In punnets', growing: 'Growing', pick: 'Ready to pick', done: 'Finished',
+};
+
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthOfWeek = (w: number) => new Date(2025, 0, 1 + Math.round(((w % 52) + 52) % 52 * 7)).getMonth();
+/** "Sep–Dec", "Mar–May and Aug–Sep", "All year". */
+export function windowWords(runs: [number, number][]): string {
+  if (!runs.length) return 'Not suited';
+  if (runs.length === 1 && runs[0][0] === 0 && runs[0][1] === 51) return 'All year';
+  const len = ([a, b]: [number, number]) => (b - a + 52) % 52 + 1;
+  if (runs.length === 1 && len(runs[0]) >= 46) return 'Most of the year';
+  return runs
+    .slice(0, 2)
+    .sort((a, b) => a[0] - b[0])
+    .map(([a, b]) => { const m1 = MONTH[monthOfWeek(a)], m2 = MONTH[monthOfWeek(b)]; return m1 === m2 ? m1 : `${m1}–${m2}`; })
+    .join(' and ');
+}
+
+/* ---------- Zones: a familiar label only. The dates come from the numbers above, not from the label. ---------- */
+export const ZONES: Record<ZoneId, { name: string; blurb: string; colour: string }> = {
+  tropical: { name: 'Tropical', blurb: 'Hot all year, with a wet and a dry season', colour: '#C25F40' },
+  subtropical: { name: 'Subtropical', blurb: 'Warm, humid summers and mild winters', colour: '#DBB458' },
+  arid: { name: 'Arid', blurb: 'Hot, dry summers; cold nights in winter', colour: '#D78F4A' },
+  temperate: { name: 'Temperate', blurb: 'Four seasons; frost is rare near the coast', colour: '#84AB7C' },
+  cool: { name: 'Cool', blurb: 'Cold winters with regular frost', colour: '#8FB0C4' },
+};
+
+export function zoneOf(c: Climate): ZoneId {
+  const means = c.tmin.map((v, i) => (v + c.tmax[i]) / 2);
+  const coldest = Math.min(...means);
+  const rain = c.rain.reduce((a, b) => a + b, 0);
+  const frost = c.frostDays.reduce((a, b) => a + b, 0);
+  if (coldest >= 18) return 'tropical';
+  if (c.rain.length === 12 && rain < 350) return 'arid';
+  if (coldest >= 14) return 'subtropical';
+  if (coldest >= 10.5 && frost < 20) return 'temperate';
+  return 'cool';
+}
+
+/** The jobs for a set of plants, sorted from 1 January. */
+export interface Job { week: number; plant: string; text: string; kind: 'punnets' | 'out' | 'pick' | 'last' }
+export function jobsFor(plants: Plant[], cycles: Record<string, Cycle | null>): Job[] {
+  const jobs: Job[] = [];
+  plants.forEach(p => {
+    const c = cycles[p.id];
+    if (!c) return;
+    const name = p.name.toLowerCase();
+    if (c.punnets != null) jobs.push({ week: c.punnets, plant: p.id, text: `Sow ${name} in punnets`, kind: 'punnets' });
+    jobs.push({ week: c.out, plant: p.id, text: c.punnets != null ? `Plant ${name} seedlings out` : `Sow ${name} direct`, kind: 'out' });
+    jobs.push({ week: c.pickStart, plant: p.id, text: `First ${name} ready to pick`, kind: 'pick' });
+    jobs.push({ week: c.pickEnd, plant: p.id, text: `Last week to pick ${name}`, kind: 'last' });
+  });
+  return jobs
+    .map(j => ({ ...j, week: ((j.week % YEAR_W) + YEAR_W) % YEAR_W }))
+    .sort((a, b) => a.week - b.week);
+}

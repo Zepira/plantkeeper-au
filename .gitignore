@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# climate build
+scripts/abs/
+scripts/.silo-cache/
+dist/
