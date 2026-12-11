@@ -1,6 +1,6 @@
 /* Pure domain types. No React Native, no Expo, no network. */
 
-export type Category = 'vegetables' | 'herbs' | 'flowers';
+export type Category = 'vegetables' | 'herbs' | 'fruit' | 'flowers';
 export type Sun = 'full' | 'partial';
 export type Water = 'low' | 'moderate' | 'regular' | 'high';
 export type Difficulty = 'easy' | 'moderate';
@@ -9,9 +9,14 @@ export type Difficulty = 'easy' | 'moderate';
 export interface Neighbour {
   id: string;
   why: string;
+  /** research | practical | traditional (schema v2). Older records have none. */
+  evidence?: 'research' | 'practical' | 'traditional';
 }
 
 /**
+ * The engine's view of a plant (windows.ts, garden.ts). Since schema v2 it is derived from a PlantRecord by
+ * toEnginePlant() in catalogue.ts; the full record lives in data/plants/<id>.json.
+ *
  * One plant, described by rules rather than by month lists, so the same record works in Darwin and in Hobart.
  * Temperatures are monthly normals: mean = (mean min + mean max) / 2, max = mean daily maximum.
  */
@@ -58,6 +63,10 @@ export interface Plant {
   apart: Neighbour[];
   /** Has a person checked this record against published Australian sources? */
   verified: false | { by: string; on: string; sources: string[] };
+  /** The plant's tile colour (schema v2 identity.colour). */
+  colour?: string;
+  /** A user's own plant (users/{uid}/plants), shown as "Your plant". */
+  own?: boolean;
 }
 
 /** Climate normals for one postcode, built by scripts/build-climate from SILO. Arrays are Jan..Dec. */
