@@ -1,0 +1,50 @@
+# PlantKeeper: how much will the family eat? (consumption model)
+
+_Drafted 12 Dec 2026. A guide that gets better each year, not a nutrition prescription. Feeds Plan → Feed my family (PLAN §6) and the Start here picks. Lives in `src/domain/consumption.ts` (pure, tested)._
+
+## What the user gives us (all optional, editable any time in Settings)
+
+- **Household:** people by age band (0–3, 4–8, 9–13, 14–18, adult, 70+), optional sex for the guideline serves, and an appetite slider (small, average, big eater).
+- **Foods we eat:** a tick list of foods built from the catalogue (plus their own plants). Each ticked food has an optional amount: *a little*, *some* (default), *loads*.
+- **How we eat now:** *our usual*, *a bit more veg* (default), or *dietary guidelines*.
+- **Preserving (optional):** for foods that suit it, "we make…" (jam, chutney, passata or sauce, pickles, dried, frozen) with a rough number of jars or bags a year.
+- **Eating out / away:** *mostly home* (default), *about half*, *often out*.
+
+## The algorithm
+
+All numbers are kg of fresh produce per year, carried as **low / typical / high**.
+
+1. **National baseline per food.** Per-person annual amount of each food Australians actually eat:
+   - Main source: ABS *Apparent Consumption of Selected Foodstuffs* (CC BY 4.0), in grams per person per day by food, from retail sales. Latest 2024–25: about 181 g of vegetables per person per day, the lowest in the series.
+   - Gaps by commodity: Hort Innovation *Australian Horticulture Statistics Handbook* gives supply per capita per fruit and vegetable (e.g. all vegetables 82.5 kg and all fruit 69.6 kg per person in 2024/25; apples 7.7 kg in 2023/24). It is copyright; use single figures as cited facts only, and ask Hort Innovation before using a full table (HQ task).
+   - Herbs have no national figures. Estimate from typical use: about 3 g per fresh "handful" use × uses per week. Mark it as an assumption, low confidence.
+   - Retail figures miss home-grown produce, food service and waste, so they are a floor; the "high" case allows for that.
+2. **Person scaling.** Multiply by each person's share of an adult's vegetable and fruit serves from the Australian Dietary Guidelines table (e.g. a 4–8-year-old ≈ 4.5 ÷ 5.5 of an adult's vegetables), then by appetite (0.8 / 1 / 1.25) and eating at home (1 / 0.75 / 0.5).
+3. **How we eat.** *Our usual* = the baseline. *Dietary guidelines* = scale each category up to the guideline serves (75 g veg, 150 g fruit per serve). *A bit more veg* = halfway.
+4. **Only what they tick, but the total holds.** Families who don't eat broccoli eat other vegetables instead. Within each category (salad, cooking veg, roots and storage, fruit, herbs), the share of unticked foods moves to the ticked foods in proportion to their baseline, with a **transfer factor of 0.6**: not all of it moves, as some is replaced by bought or other food. Foods that can't be grown at the postcode (bananas in Hobart) keep their share and are shown as "buy".
+5. **Amount preference.** *a little* × 0.5, *some* × 1, *loads* × 1.75, then renormalise the category within ±25% of its total (loving tomatoes doesn't double your appetite).
+6. **Preserving.** Adds kg from a conversion table (data, sourced): fresh kg per jar or bag for each preserve type (for example, jam ≈ 0.5 kg fruit per 500 ml jar; passata ≈ 1.5–2 kg tomatoes per litre; numbers to verify). Preserving also spreads use across the year (step 7).
+7. **When in the year.** Weekly profile per food: flat by default; salads lean to summer, soups and roast veg to winter (a mild ±20% seasonal curve for the hemisphere). Storage crops (pumpkin, potato, onion, garlic, sweet potato) and preserves can cover weeks after harvest for their keeping time.
+8. **Output.** Per food: kg per year and per week as a range, plus totals per category and "% of what the family eats that the garden could grow". Feed my family compares this with the garden forecast week by week:
+   - **gap:** "plant more", or "a neighbour or friend might grow this"
+   - **surplus:** "share it, swap it, or preserve it", with preserving ideas for that food (later)
+9. **It learns.** Each season end, a 10-second check per crop: *too much / about right / not enough*, plus harvest logs and (once the expense tracker exists) what they still bought. Each answer moves that food's personal multiplier, pulled towards the table until there's enough data (shrinkage), and capped at ×0.25–×4. After a year or two the estimate is mostly theirs.
+
+## Honesty rules in the UI
+
+- Always a range and the word "about"; explain the basis in one tap ("Australians eat about 180 g of veg a day; your family ticked…").
+- Never imply this is dietary advice; link to the dietary guidelines.
+- Preserves and herbs are labelled rough.
+
+## Tests (examples to write)
+
+- A single adult who ticks everything on *our usual* ≈ the national baseline.
+- Unticking half the vegetables raises the others but keeps the category total at 70–100% of before.
+- A toddler's estimate < an adult's < a teenage boy's.
+- *Loads* of tomatoes doesn't raise total vegetables by more than 25%.
+- Passata at 20 litres a year adds about 30–40 kg of tomatoes.
+- After three "too much" seasons for zucchini, the estimate falls but stays above zero.
+
+## Data to source (logged in the repo's `DATA-GAPS.md`)
+
+Per-food baselines (ABS, then Hort Innovation if permitted), herb use assumptions, preserve conversions, seasonal curves, and which foods count as "storage". The serves table follows the 2013 guidelines until the revised guidelines are final (2027).
