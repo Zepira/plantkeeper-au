@@ -14,11 +14,11 @@ After that, every push to `main` deploys, and every pull request gets its own pr
 
 ## Sign-in and database (one-off)
 
-The app uses Firebase Authentication and the project's existing Firestore database, which it shares with the 2024 PlantKeeper app. The new app only touches two new places: `plantCatalogue/{id}` and `users/{uid}/plans/{planId}`. It never reads or writes the old `users` profile docs, `userGardens`, `userPlants` or `plants`.
+The app uses Firebase Authentication and the project's existing Firestore database, which it shares with the 2024 PlantKeeper app. The new app only touches three new places: `plantCatalogue/{id}`, `users/{uid}/plans/{planId}` and `users/{uid}/plants/{id}`. It never reads or writes the old `users` profile docs, `userGardens`, `userPlants` or `plants`.
 
 1. **Sign-in methods.** Authentication → Sign-in method: enable **Google**, and **Email/Password** with **Email link (passwordless sign-in)** switched on. `plantkeeper-67879.web.app` and `.firebaseapp.com` are authorised domains by default. Add any custom domain under Authentication → Settings → Authorised domains.
-2. **Security rules. Merge, don't replace.** Firestore → Rules: copy the two blocks marked NEW from `firestore.rules` into the rules already there, next to the existing `match` blocks, then Publish. Publishing the file as it is would replace the old app's rules.
-3. **Plant table.** Actions → Seed plants → Run workflow. It writes the 19 plants to `plantCatalogue`. Run it again whenever `src/domain/plants.ts` changes. Until then the app uses the copy bundled in the code.
+2. **Security rules. Merge, don't replace.** Firestore → Rules: copy the `ownUserTree` function and the blocks marked NEW from `firestore.rules` into the rules already there, next to the existing `match` blocks, then Publish. Publishing the file as it is would replace the old app's rules.
+3. **Plant table.** Actions → Seed plants → Run workflow. It builds the catalogue from `data/plants/` and writes it to `plantCatalogue` (48 draft records). Run it again whenever `data/plants/` changes. Until then the app uses the copy bundled in the code.
 
 Climate data is not in Firestore: `npm run build:web` splits `data/climate.json` into small files under `/climate/` that Hosting serves (no database reads, no cost).
 

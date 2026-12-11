@@ -1,46 +1,32 @@
 # Plant data: what's there and how to grow it
 
-## Where it stands
+## Where it stands (D1, 12 Dec 2026)
 
-`src/domain/plants.ts` holds **19 plants**, the same set as the Garden Planner artifact it's modelled on, rewritten for Australia:
+- **48 plants**, one file each in `data/plants/<id>.json`, schema v2 (`src/domain/schema.ts`; decisions in `docs/adr/0001-plant-data-model.md`). The prototype's 19 kept their ids, colours and temperature rules; the rest are new: perennial herbs, easy high-value vegetables, rhubarb, asparagus, warrigal greens, lemon myrtle, and lemon, lime, fig, mulberry, apple, feijoa, passionfruit and strawberry.
+- **All drafts.** Every record is `verified: false`. Claude drafted them from pages it read (mostly ABC Gardening Australia, Sustainable Gardening Australia, the ASPCA plant list and a few state department pages), cited per field group, with confidence set honestly (mostly medium or low). Many state department pages refused automated reading, so a person reading them can lift a lot of confidence.
+- **Quality at a glance:** `docs/DATA-COVERAGE.md` (filled, sourced, verified and confidence for every plant and group). **What's missing or doubtful:** `docs/DATA-GAPS.md`.
+- **Timing is rules, not calendars.** `climate.sowMin` (lowest monthly mean °C to sow or plant out), `growMax` (highest mean daily max before it bolts or stalls), `frostTender`, `humidTender`, `nightMax`, plus `chillHours` for fruit and `dayLength` for bulbs. `src/domain/windows.ts` turns them and a postcode's climate into planting windows; perennials and trees only need to establish (8 growing weeks) where they survive the frosts and get enough chill. No month lists anywhere in the data: months come from each postcode's climate.
+- **Care is rules too.** `care[].when` is a stage offset, a repeat while a stage lasts, a season, a climate event or every N years; `src/domain/care.ts` turns them into dated tasks with seasons worked out from the postcode (`src/domain/seasons.ts`).
 
-- **Timing is rules, not calendars.** Each plant has `sowMin` (lowest monthly mean °C to sow or plant out), `growMax` (highest mean daily max before it bolts or stalls), `frostTender`, `humidTender` (kept out of muggy weeks), optionally `nightMax` (tomatoes stop setting fruit on hot nights), `days` to first pick and `pickWeeks`. `src/domain/windows.ts` turns those plus a postcode's climate into planting windows. No month lists per zone, so one record works from Darwin to Hobart.
-- **Space** is in 30 cm squares (the square-foot method in metric).
-- **Every record is `verified: false`.** The numbers are general horticultural knowledge drafted for the prototype. The app says so.
+## The workflow: draft → check → report → verify
 
-The original artifact has no data source for its plants either: its 19 records are hand-written in the source. That's the realistic model here too: a small, curated, checked table.
+1. **Draft.** Write or change `data/plants/<id>.json`. Claude is fine for this. Copy the shape of an existing record or the fixtures in `src/domain/__tests__/fixtures.ts`. Rules (`CLAUDE.md`): facts only, in our own words; Australian names first; no month names and no northern-hemisphere orientation; cite a page you actually read for each group (`provenance.sources`), with `fieldSources` for a single value that comes from elsewhere; add any new source to `data/sources.json` with its licence and use; set `confidence` honestly; never set `verified: true`.
+   - Good sources: state agriculture departments (Agriculture Victoria, NSW DPI, Queensland DAF, WA DPIRD, Tasmania NRE, NT), ABC Gardening Australia, Sustainable Gardening Australia, botanic gardens, ANPSA for natives, the ASPCA list for pets.
+   - Cross-check only (never cite): Gardenate, Yates, The Seed Collection, PFAF web pages, FAO EcoCrop. Don't use: Practical Plants, the PFAF database, Permapeople.
+   - Neighbours: `evidence` is `research` (a study you read), `practical` (spacing, shade, shared pests, water) or `traditional` (garden lore, phrased "said to…").
+2. **Check.** `npm run plants:check` (also in CI): schema, ids, neighbours and guild plants exist, sources exist and may be cited, the required groups (identity, life, start, space, site, climate, care, harvest, safety) are sourced, yields are sourced, no month names or northern orientation in growing advice. Then `npm test`: the care engine, plan checks, recommendations and reference calendar run on the real records.
+3. **Report.** `npm run plants:report` rewrites `docs/DATA-COVERAGE.md`. `npm run reference` rewrites the engine-vs-calendar section of `docs/REFERENCE-CALENDAR.md`. Add anything doubtful to `docs/DATA-GAPS.md`.
+4. **Verify.** A person checks the record against its sources (and ideally a second Australian source), fixes what's wrong, and sets `provenance.verified: true`, `verifiedBy` and `verifiedOn`. Only then does the app drop the "Unverified data" label. Then `npm run plants:build` (writes `src/data/catalogue.json` and `src/data/tips.json`) and commit.
 
-## Adding a plant (the workflow)
+To publish to Firestore (`plantCatalogue` only): Actions → Seed plants → Run workflow (Alana runs it; it builds first).
 
-1. **Draft** the record (Claude is fine for this) in the `Plant` shape in `src/domain/types.ts`.
-2. **Check every number against two published Australian sources**, and record them:
-   - State agriculture departments: Agriculture Victoria, NSW DPI, Queensland DAF, WA DPIRD, Tasmania NRE. Best for temperatures, days to maturity, frost tolerance and pests.
-   - ABC *Gardening Australia* fact sheets, and Sustainable Gardening Australia. Good for home-garden practice, spacing and care.
-   - Seed-packet data (Diggers, The Seed Collection, Eden Seeds, Yates) for days to maturity of a typical variety. **Use them to check numbers only. Never copy their text or sowing charts; they are copyrighted.**
-3. Set `verified: { by, on, sources: [urls] }`.
-4. **Run the window check** (below) and compare with the sources' own sowing months for the reference cities. If they disagree by more than a month, adjust `sowMin`/`growMax`, not the climate.
-5. Add companions and keep-aparts only where a source states them, and phrase the reasons as "said to" / "reported to" unless there's evidence.
+## Your own plants
 
-## Check against reference cities
+People can add plants only they see (`users/{uid}/plants`, ids `own-…`): a variety of a catalogue plant (inherits everything, `identity.variantOf`) or a new plant from a few fields with defaults marked "estimated" (`src/domain/userPlants.ts`). A "Suggest this to PlantKeeper" review queue is a later step.
 
-`npm run windows` prints every plant's computed planting window for the nine BOM reference stations (Darwin, Brisbane, Sydney, Canberra, Melbourne, Scoresby, Hobart, Adelaide, Perth). Compare these with published sowing guides when you add or change a plant. A planned next step is to turn agreed windows into snapshot tests.
+## Known limits
 
-## Known limits of the rules
-
-- **Humidity** is modelled with `humidTender`: those plants are kept out of muggy weeks, meaning a mean dew point of 20 °C or more (from SILO vapour pressure), or, for the stand-in stations that have no humidity normals, months with 150 mm+ of rain and mean nights of 20 °C+. Dew point 20 °C is a common "oppressive" threshold, not a crop-specific one; tune it per plant if sources disagree.
-- **Day length** (onions, garlic) isn't modelled yet. Needed before adding onions.
-- **Soil temperature** is approximated by air mean temperature.
-- **Perennials** (mint, chives, lavender) are treated like annuals that start once.
-
-## Next 40 plants (suggested order)
-
-Most-grown home edibles in Australia first, then the companion ids the table already refers to.
-
-1. Companions already referenced: onion, garlic, sweet corn, cabbage, fennel, rockmelon, sage
-2. Cool-season staples: broccoli, cauliflower, kale, silverbeet, spinach, Asian greens (bok choy), peas, broad beans, beetroot, leek, spring onion
-3. Warm-season staples: eggplant, chilli, pumpkin, climbing beans, watermelon, sweet potato, okra (tropics/subtropics)
-4. Herbs: rosemary, thyme, oregano, dill, Vietnamese mint, lemongrass, Thai basil
-5. Fruit and perennials for beds: strawberry, rhubarb, asparagus
-6. Flowers: calendula, alyssum, borage, sweet pea
-
-Before going past about 60 plants, consider a database: Firestore or Supabase with a JSON schema check in CI, so the table can be edited without a release.
+- Soil temperature is approximated by air mean temperature.
+- The engine is too strict in the tropics and too generous in the subtropics against the reference calendar (`docs/REFERENCE-CALENDAR.md`); not loosened in D1.
+- Garlic's need for a cold spell can't be expressed yet; there's no "clove" start method (garlic uses "division").
+- Fruit tree varieties (chill per variety, rootstocks, pollination partners, ripening) are follow-ups (`docs/DATA-GAPS.md`, "Fruit tree details").
