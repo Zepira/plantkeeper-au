@@ -1,0 +1,181 @@
+import { type AgeBand, type Answers, type Person, type PreserveType, householdFor } from './answers';
+import type { FoodGroup } from './schema';
+
+/*
+ * How much the family eats: docs/CONSUMPTION-MODEL.md steps 1–8 (step 9, learning from feedback, is a small pure
+ * function and a stub interface). Pure. All amounts are kg of fresh produce, carried as low / typical / high.
+ * A guide, not dietary advice.
+ */
+
+export interface Range { low: number; typical: number; high: number }
+export interface FoodBaseline {
+  id: string;
+  category: FoodGroup;
+  gPerPersonDay: Range;
+  storage?: boolean;
+  season?: 'summer' | 'winter' | 'flat';
+  confidence?: 'low' | 'medium' | 'high';
+}
+export interface Baselines {
+  categories: Record<FoodGroup, { gPerPersonDay: Range }>;
+  foods: FoodBaseline[];
+}
+export interface Serves {
+  /** Grams in one serve. */
+  serveG: { veg: number; fruit: number };
+  /** Daily serves by age band and sex ('unknown' = the average). */
+  veg: Record<AgeBand, Record<'male' | 'female' | 'unknown', number>>;
+  fruit: Record<AgeBand, Record<'male' | 'female' | 'unknown', number>>;
+}
+/** Fresh kg per unit of a preserve (per 500 ml jar, per litre, per 100 g dried, per 1 kg bag). */
+export type Preserves = Partial<Record<PreserveType, Range>>;
+
+export interface ModelData { baselines: Baselines; serves: Serves; preserves: Preserves }
+
+/* The model's constants (docs/CONSUMPTION-MODEL.md). */
+export const TRANSFER = 0.6;
+export const AMOUNT_FACTOR = { 'a little': 0.5, some: 1, loads: 1.75 } as const;
+export const AMOUNT_CAP = 0.25; // a category's ticked total moves at most ±25% for amounts
+export const APPETITE_FACTOR = { small: 0.8, average: 1, big: 1.25 } as const;
+export const AWAY_FACTOR = { 'mostly home': 1, 'about half': 0.75, 'often out': 0.5 } as const;
+export const SEASON_SWING = 0.2;
+
+const VEG_GROUPS: FoodGroup[] = ['salad', 'cooking veg', 'roots and storage', 'herbs'];
+const R0: Range = { low: 0, typical: 0, high: 0 };
+const map = (r: Range, f: (x: number) => number): Range => ({ low: f(r.low), typical: f(r.typical), high: f(r.high) });
+const add = (a: Range, b: Range): Range => ({ low: a.low + b.low, typical: a.typical + b.typical, high: a.high + b.high });
+const sum = (rs: Range[]) => rs.reduce(add, R0);
+const scale = (r: Range, k: number) => map(r, x => x * k);
+const kgYear = (gDay: Range) => scale(gDay, 365 / 1000);
+
+/** One person's share of an adult's intake, for vegetables or fruit (step 2). */
+export function personFactor(p: Person, kind: 'veg' | 'fruit', serves: Serves, away: Answers['away']): number {
+  const table = serves[kind];
+  const adult = table.adult.unknown;
+  const own = table[p.ageBand][p.sex ?? 'unknown'];
+  return (own / adult) * APPETITE_FACTOR[p.appetite] * AWAY_FACTOR[away];
+}
+
+/** How we eat (step 3): 1 for "usual"; up to the guideline serves for "guidelines"; halfway for "a bit more veg". */
+export function eatingFactor(kind: 'veg' | 'fruit', eating: Answers['eating'], data: ModelData): number {
+  if (eating === 'usual') return 1;
+  const national = kind === 'veg'
+    ? VEG_GROUPS.reduce((s, g) => s + data.baselines.categories[g].gPerPersonDay.typical, 0)
+    : data.baselines.categories.fruit.gPerPersonDay.typical;
+  const guideline = data.serves[kind].adult.unknown * data.serves.serveG[kind];
+  const full = Math.max(1, guideline / national);
+  return eating === 'guidelines' ? full : 1 + (full - 1) / 2;
+}
+
+export interface FoodEstimate {
+  id: string;
+  category: FoodGroup;
+  kgPerYear: Range;
+  kgPerWeek: Range;
+  /** Typical kg in each week of the year (0–51), with the seasonal lean. */
+  weekly: number[];
+  /** From preserving, included in kgPerYear. */
+  preserveKg: Range;
+  storage: boolean;
+  confidence: 'low' | 'medium' | 'high';
+}
+export interface CategoryEstimate {
+  /** Everything the family eats in this category, ticked foods plus what they'd buy (foods we don't grow). */
+  kgPerYear: Range;
+  /** The part from ticked catalogue foods. */
+  tickedKgPerYear: Range;
+}
+export interface Estimate {
+  foods: FoodEstimate[];
+  categories: Record<FoodGroup, CategoryEstimate>;
+  /** Share of what the family eats (all categories) that their ticked foods could cover: 0–1, typical. */
+  growableShare: number;
+  /** True when we assumed two average adults. */
+  assumedHousehold: boolean;
+}
+
+/**
+ * The family's year. `warmestWeek` (0–51) sets the seasonal lean; by default mid-January (southern summer).
+ * Only ticked foods (answers.foods) are estimated; unticked foods' share partly moves to them (step 4).
+ */
+export function estimateConsumption(answers: Answers, data: ModelData, warmestWeek = 2): Estimate {
+  const { people, assumed } = householdFor(answers);
+  const factor = {
+    veg: people.reduce((s, p) => s + personFactor(p, 'veg', data.serves, answers.away), 0) * eatingFactor('veg', answers.eating, data),
+    fruit: people.reduce((s, p) => s + personFactor(p, 'fruit', data.serves, answers.away), 0) * eatingFactor('fruit', answers.eating, data),
+  };
+  const groupFactor = (g: FoodGroup) => (g === 'fruit' ? factor.fruit : factor.veg);
+  const ticked = new Set(Object.keys(answers.foods).filter(id => !answers.dislikes[id]));
+
+  const foods: FoodEstimate[] = [];
+  const categories = {} as Record<FoodGroup, CategoryEstimate>;
+  for (const g of Object.keys(data.baselines.categories) as FoodGroup[]) {
+    const inGroup = data.baselines.foods.filter(f => f.category === g);
+    const total = data.baselines.categories[g].gPerPersonDay;
+    const catalogue = sum(inGroup.map(f => f.gPerPersonDay));
+    // What the family buys in this category: foods not in the catalogue.
+    const othersG = { low: Math.max(0, total.low - catalogue.low), typical: Math.max(0, total.typical - catalogue.typical), high: Math.max(0, total.high - catalogue.high) };
+    const T = inGroup.filter(f => ticked.has(f.id)), U = inGroup.filter(f => !ticked.has(f.id));
+    const tSum = sum(T.map(f => f.gPerPersonDay)), uSum = sum(U.map(f => f.gPerPersonDay));
+
+    // Step 4: unticked foods' share moves to ticked ones, in proportion to their baseline, with the transfer factor.
+    const moved = T.map(f => {
+      const share = (k: keyof Range) => (tSum[k] > 0 ? f.gPerPersonDay[k] / tSum[k] : 0);
+      return { f, g: { low: f.gPerPersonDay.low + TRANSFER * uSum.low * share('low'), typical: f.gPerPersonDay.typical + TRANSFER * uSum.typical * share('typical'), high: f.gPerPersonDay.high + TRANSFER * uSum.high * share('high') } };
+    });
+    // Step 5: amounts, then keep the category's ticked total within ±25% of what it was.
+    const before = sum(moved.map(m => m.g));
+    let after = moved.map(m => ({ ...m, g: scale(m.g, AMOUNT_FACTOR[answers.foods[m.f.id]]) }));
+    const afterSum = sum(after.map(m => m.g));
+    if (before.typical > 0) {
+      const ratio = afterSum.typical / before.typical;
+      const capped = Math.min(1 + AMOUNT_CAP, Math.max(1 - AMOUNT_CAP, ratio));
+      after = after.map(m => ({ ...m, g: scale(m.g, capped / ratio) }));
+    }
+
+    const k = groupFactor(g);
+    for (const { f, g: gDay } of after) {
+      // Step 6: preserving adds fresh kg.
+      const made = answers.preserves[f.id] ?? {};
+      const preserveKg = sum(Object.entries(made).map(([type, units]) => scale(data.preserves[type as PreserveType] ?? R0, units ?? 0)));
+      const kgPerYear = add(scale(kgYear(gDay), k), preserveKg);
+      foods.push({
+        id: f.id, category: g, kgPerYear, kgPerWeek: scale(kgPerYear, 1 / 52), preserveKg,
+        weekly: weeklyProfile(kgPerYear.typical, f.season ?? 'flat', warmestWeek),
+        storage: !!f.storage, confidence: f.confidence ?? 'low',
+      });
+    }
+    const tickedKg = sum(foods.filter(x => x.category === g).map(x => x.kgPerYear));
+    categories[g] = { tickedKgPerYear: tickedKg, kgPerYear: add(tickedKg, scale(kgYear(othersG), k)) };
+  }
+
+  const all = Object.values(categories).reduce((s, c) => s + c.kgPerYear.typical, 0);
+  const grow = Object.values(categories).reduce((s, c) => s + c.tickedKgPerYear.typical, 0);
+  return { foods, categories, growableShare: all > 0 ? grow / all : 0, assumedHousehold: assumed };
+}
+
+/** Step 7: a mild ±20% seasonal curve (salads peak in summer, soups and roasts in winter), summing to the year. */
+export function weeklyProfile(kgYear: number, season: 'summer' | 'winter' | 'flat', warmestWeek: number): number[] {
+  const peak = season === 'winter' ? warmestWeek + 26 : warmestWeek;
+  const swing = season === 'flat' ? 0 : SEASON_SWING;
+  const raw = Array.from({ length: 52 }, (_, w) => 1 + swing * Math.cos((2 * Math.PI * (w - peak)) / 52));
+  const total = raw.reduce((a, b) => a + b, 0);
+  return raw.map(x => (kgYear * x) / total);
+}
+
+/* ---------- Step 9: learning from feedback (stub) ---------- */
+
+export type Feedback = 'too much' | 'about right' | 'not enough';
+/** A food's personal multiplier from season-end answers: shrinks toward 1 with little data, capped at ×0.25–×4. */
+export function feedbackMultiplier(answers: Feedback[]): number {
+  let m = 1;
+  for (const a of answers) m *= a === 'too much' ? 0.8 : a === 'not enough' ? 1.25 : 1;
+  const weight = answers.length / (answers.length + 2); // shrinkage: two seasons of evidence count for half
+  const shrunk = 1 + (m - 1) * weight;
+  return Math.min(4, Math.max(0.25, shrunk));
+}
+/** Where feedback will be kept and read (M5–M6). D1 ships only this interface. */
+export interface FeedbackStore {
+  answersFor(foodId: string): Promise<Feedback[]>;
+  record(foodId: string, answer: Feedback): Promise<void>;
+}
