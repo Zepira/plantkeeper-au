@@ -1,0 +1,118 @@
+[
+ {
+  "id": "feed-the-soil",
+  "title": "Feed the soil",
+  "body": "Healthy soil grows healthy plants. Dig in compost before you plant, and keep the soil covered with mulch (straw, sugar cane or leaves). Mulch holds water, keeps roots cool and slowly feeds the soil as it breaks down.",
+  "order": 6,
+  "when": {}
+ },
+ {
+  "id": "flowers-for-pollinators",
+  "title": "Grow a few flowers for pollinators",
+  "body": "Zucchini, pumpkin, cucumber and many fruit need bees to set fruit. A few flowers among the vegetables (cosmos, marigolds, nasturtiums, or herbs left to flower) bring bees and helpful insects in.",
+  "order": 10,
+  "when": {}
+ },
+ {
+  "id": "grow-what-you-eat",
+  "title": "Grow what you eat",
+  "body": "What you plant should match what your family likes to eat. A bed of food nobody wants is wasted effort, however well it grows. Start with the things you buy every week.",
+  "order": 1,
+  "when": {}
+ },
+ {
+  "id": "kids-in-the-garden",
+  "title": "Give kids their own patch",
+  "body": "Kids eat what they grow. Give them a small patch or a pot of their own with fast, snackable crops: cherry tomatoes, snow peas, strawberries and radishes. Check our safety notes for plants with parts that aren't food.",
+  "order": 12,
+  "when": {
+   "goals": [
+    "kids"
+   ]
+  }
+ },
+ {
+  "id": "observe-first",
+  "title": "Watch before you change things",
+  "body": "Spend a little time watching your garden before you change it: where the sun falls through the day, where water pools, what's thriving. In Australia the sun is to the north, so tall plants go on the south side where they won't shade the rest. Observing first is the first principle of permaculture.",
+  "order": 8,
+  "when": {}
+ },
+ {
+  "id": "plant-trees-first",
+  "title": "Plant trees first",
+  "body": "Fruit trees take the longest to bear, often 2 to 4 years, so start them as early as you can. Depending on what your family eats, a lemon or a fig can be one of the best money savers in the garden.",
+  "order": 3,
+  "when": {
+   "space": [
+    "backyard",
+    "big yard"
+   ],
+   "renting": false
+  }
+ },
+ {
+  "id": "pots-for-renters",
+  "title": "Renting? Grow in pots you can take with you",
+  "body": "Big pots, grow bags and portable raised beds move house with you. Herbs, salad greens, cherry tomatoes and strawberries all do well in pots; give them good potting mix and water more often than garden beds.",
+  "order": 11,
+  "when": {
+   "renting": true
+  }
+ },
+ {
+  "id": "seedlings-first",
+  "title": "Seedlings beat seeds for your first summer crops",
+  "body": "Tomatoes, capsicum and other summer crops are slow and fussy from seed. Buying a punnet of seedlings saves weeks and most of the failures. Sow quick, easy things from seed instead: beans, radish, lettuce and zucchini.",
+  "order": 9,
+  "when": {
+   "experience": [
+    "none",
+    "some"
+   ],
+   "seasons": [
+    "spring",
+    "summer"
+   ]
+  }
+ },
+ {
+  "id": "share-the-glut",
+  "title": "Share the glut",
+  "body": "Gardens are seasonal: you'll have too many zucchini one month and none the next. Swap your surplus with friends, family and neighbours, and they'll help fill your gaps.",
+  "order": 2,
+  "when": {
+   "goals": [
+    "feed the family",
+    "save money",
+    "learn"
+   ]
+  }
+ },
+ {
+  "id": "start-small",
+  "title": "Start small",
+  "body": "One bed or a few pots is plenty for a first year. A small garden you can keep up with teaches you more, and feeds you better, than a big one that gets away from you.",
+  "order": 5,
+  "when": {
+   "experience": [
+    "none",
+    "some"
+   ]
+  }
+ },
+ {
+  "id": "start-with-herbs",
+  "title": "Start with herbs",
+  "body": "Many herbs (rosemary, thyme, oregano, chives, and mint in its own pot) are cheap to grow, hardy and come back every year, and they cost a lot in shops. They're the best place to start.",
+  "order": 4,
+  "when": {}
+ },
+ {
+  "id": "water-deeply",
+  "title": "Water deeply, less often",
+  "body": "A good soak two or three times a week beats a sprinkle every day. Deep water sends roots down where the soil stays moist, so plants cope better with hot days. Water the soil, not the leaves, and do it in the morning.",
+  "order": 7,
+  "when": {}
+ }
+]
