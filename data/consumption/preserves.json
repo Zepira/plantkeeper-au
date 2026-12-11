@@ -1,0 +1,84 @@
+{
+  "$comment": "Fresh produce needed per unit of preserve, kg, low/typical/high, for step 6 of docs/CONSUMPTION-MODEL.md. Drafted by Claude 12 Dec 2026; not verified. Most figures are worked out from US tested recipes (US pint 473 ml, quart 946 ml, half-pint 237 ml, cup 237 ml, pound 0.454 kg); a 500 ml jar is treated as about one US pint scaled by 500/473. Where a recipe gives cups of crushed or chopped fruit, 1 cup is taken as about 237 g (crushed fruit weighs about 1 g per ml): an assumption. 'typical' is a judgement inside the range of the sources. No Australian government or university guide giving these yields was found.",
+  "checked": "2026-12-12",
+  "preserves": {
+    "jam": {
+      "unit": "500 ml jar",
+      "freshKg": { "low": 0.3, "typical": 0.45, "high": 0.65 },
+      "basis": "NCHFP strawberry jam with powdered pectin: 5 1/2 cups crushed strawberries (about 1.3 kg) makes about 9-10 half-pint jars, so about 0.27-0.31 kg of fruit per 500 ml. NCHFP berry jam without added pectin: 9 cups crushed berries (about 2.1 kg) makes about 7-8 half-pint jars, so about 0.56-0.64 kg per 500 ml. Pectin jams need less fruit per jar (more sugar); long-boiled jams need more. The model doc's 'about 0.5 kg per 500 ml jar' sits inside this range.",
+      "sources": [
+        { "id": "nchfp-strawberry-jam-pectin", "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams/strawberry-jam-pectin/", "checked": "2026-12-12", "note": "Ingredients and yield." },
+        { "id": "nchfp-berry-jam-no-pectin", "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams/berry-jams-without-pectin/", "checked": "2026-12-12", "note": "Ingredients and yield." }
+      ],
+      "confidence": "medium"
+    },
+    "chutney": {
+      "unit": "500 ml jar",
+      "freshKg": { "low": 0.4, "typical": 0.6, "high": 0.8 },
+      "basis": "NCHFP tomato-apple chutney: about 6 lb tomatoes and 5 lb apples (about 5.0 kg) plus 2 cups onion and 1 cup capsicum (about 0.45 kg, our estimate) makes about 7-8 pints, so about 0.72-0.82 kg of produce per 500 ml. NCHFP apple chutney: about 10 medium apples (about 1.8 kg, assuming 180 g each) plus 1 cup each of onion and capsicum makes about 6 pints, so about 0.37 kg per 500 ml (it also has 12 oz of raisins, which are not garden produce). The main fruit is most of the weight; onion is extra.",
+      "sources": [
+        { "id": "nchfp-tomato-apple-chutney", "url": "https://nchfp.uga.edu/how/pickle/chutneys/tomato-apple-chutney/", "checked": "2026-12-12", "note": "Ingredients and yield." },
+        { "id": "nchfp-apple-chutney", "url": "https://nchfp.uga.edu/how/pickle/chutneys/apple-chutney/", "checked": "2026-12-12", "note": "Ingredients and yield." }
+      ],
+      "confidence": "low"
+    },
+    "passata": {
+      "unit": "litre",
+      "freshKg": { "low": 1.5, "typical": 1.8, "high": 2.4 },
+      "basis": "Tomatoes per litre of product, from NCHFP: tomato juice averages 3 1/4 lb per quart (about 1.56 kg per litre); crushed tomatoes with no added liquid 22 lb per 7 quarts (about 1.51 kg per litre); thin tomato sauce averages 5 lb per quart (about 2.40 kg per litre). Passata (sieved, lightly cooked) lies between juice and thin sauce, so typical 1.8 is a judgement. Thick sauce averages 6 1/2 lb per quart (about 3.1 kg per litre): use thickSauce for cooked-down sauces.",
+      "sources": [
+        { "id": "nchfp-tomato-juice", "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/tomato-juice/", "checked": "2026-12-12", "note": "Quantity: 23 lb per 7 quarts; bushel of 53 lb gives 15-18 quarts, average 3 1/4 lb per quart." },
+        { "id": "nchfp-crushed-tomatoes", "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/crushed-tomatoes-with-no-added-liquid/", "checked": "2026-12-12", "note": "Quantity: 22 lb per 7 quarts." },
+        { "id": "nchfp-tomato-sauce", "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/standard-tomato-sauce/", "checked": "2026-12-12", "note": "Thin sauce: average 5 lb per quart (35 lb per 7 quarts)." }
+      ],
+      "confidence": "medium",
+      "modelCheck": "The model doc's test 'passata at 20 litres a year adds about 30-40 kg of tomatoes' holds for passata: 20 L x 1.5-1.8 kg = 30-36 kg, and up to 48 kg if it is cooked down to a thin sauce (2.4 kg per litre). A thick sauce would need about 62 kg. Suggest the test accept 30-48 kg."
+    },
+    "thickSauce": {
+      "unit": "litre",
+      "freshKg": { "low": 2.8, "typical": 3.1, "high": 3.6 },
+      "basis": "NCHFP thick tomato sauce: a 53 lb bushel gives 7-9 quarts, average 6 1/2 lb per quart, so about 2.8-3.6 kg per litre (typical 3.1). Optional extra type for cooked-down sauces.",
+      "sources": [
+        { "id": "nchfp-tomato-sauce", "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/standard-tomato-sauce/", "checked": "2026-12-12", "note": "Thick sauce: 46 lb per 7 quarts; bushel gives 7-9 quarts." }
+      ],
+      "confidence": "medium"
+    },
+    "pickles": {
+      "unit": "500 ml jar",
+      "freshKg": { "low": 0.35, "typical": 0.45, "high": 0.55 },
+      "basis": "NCHFP bread-and-butter pickles: 6 lb cucumbers and about 3 lb onions (about 4.1 kg) make about 8 pints, so about 0.54 kg of produce per 500 ml (about 0.36 kg of it cucumber). NCHFP pickled beets: 7 lb beets (about 3.2 kg, before trimming and peeling) make about 8 pints, so about 0.42 kg per 500 ml.",
+      "sources": [
+        { "id": "nchfp-bread-butter-pickles", "url": "https://nchfp.uga.edu/how/pickle/cucumber-pickles/bread-and-butter-pickles/", "checked": "2026-12-12", "note": "Ingredients and yield." },
+        { "id": "nchfp-pickled-beets", "url": "https://nchfp.uga.edu/how/pickle/vegetable-pickles/pickled-beets/", "checked": "2026-12-12", "note": "Ingredients and yield." }
+      ],
+      "confidence": "medium"
+    },
+    "dried": {
+      "unit": "100 g dried",
+      "freshKg": { "low": 0.6, "typical": 1.0, "high": 2.8 },
+      "byFood": {
+        "apple": { "low": 0.63, "typical": 0.96, "high": 1.0, "note": "Colorado State: 12 lb fresh gives 1 1/4 lb dried (9.6:1). Utah State: 25 lb gives about 4 lb (6.25:1). Virginia Tech (search summary, not read in full): 20 lb gives about 2 lb (10:1)." },
+        "pear": { "typical": 0.93, "note": "Colorado State: 14 lb fresh gives 1 1/2 lb dried." },
+        "peach": { "low": 0.8, "typical": 1.0, "high": 1.2, "note": "Colorado State: 12 lb fresh gives 1 to 1 1/2 lb dried." },
+        "grape": { "typical": 0.6, "note": "Colorado State: 12 lb fresh gives 2 lb dried." },
+        "tomato": { "typical": 2.8, "note": "Colorado State: 14 lb fresh gives 1/2 lb dried (28:1)." },
+        "onion": { "typical": 0.83, "note": "Utah State: 25 lb fresh gives about 3 lb dried." }
+      },
+      "basis": "Fresh kg per 100 g of dried product depends on the food's water and how dry it is taken. Typical (1.0) is for fruit like apples, pears and peaches; tomatoes need almost three times as much; use byFood where the food is listed.",
+      "sources": [
+        { "id": "csu-drying-fruits", "url": "https://extension.colostate.edu/resource/drying-fruits/", "checked": "2026-12-12", "note": "Table 1, yield of dried fruits (pounds)." },
+        { "id": "usu-home-drying", "url": "https://extension.usu.edu/preserve-the-harvest/research/home-drying-foods.php", "checked": "2026-12-12", "note": "Apples 25 lb to about 4 lb; onions 25 lb to about 3 lb." }
+      ],
+      "confidence": "medium"
+    },
+    "frozen": {
+      "unit": "1 kg bag",
+      "freshKg": { "low": 1.0, "typical": 1.15, "high": 1.3 },
+      "basis": "Frozen weight is about the same as the trimmed fresh weight, so fresh kg per kg frozen = 1 / edible portion. AUSNUT 2023 edible portions: strawberry 97%, tomato 99%, capsicum 80-89%, green beans 80%, pumpkin (peeled) 80%, carrot 77%. So about 1.0 kg for berries and tomatoes up to about 1.3 kg for beans, pumpkin and carrots. Exception: shelled peas are only 36% of the pod weight, so a 1 kg bag of shelled peas needs about 2.8 kg of pods (snow peas are eaten pod and all, so probably close to 1:1 after topping; no edible-portion figure was checked for them).",
+      "sources": [
+        { "id": "fsanz-ausnut-2023", "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files", "checked": "2026-12-12", "note": "AUSNUT 2023 Food details: edible portion field for raw foods." }
+      ],
+      "confidence": "medium"
+    }
+  }
+}

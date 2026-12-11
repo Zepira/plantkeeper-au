@@ -349,6 +349,168 @@
       "licence": "CC BY 3.0 AU (site copyright page), except material supplied by other contributors; the apple text is an excerpt from Goodwin (2012), AgriFutures publication 12/059",
       "use": "source",
       "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "abs-apparent-consumption",
+      "title": "Apparent Consumption of Selected Foodstuffs, Australia, 2024-25 (data cube 4316DO001, released 30 October 2026)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+      "licence": "CC BY 4.0",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Retail scanner data (major supermarkets about 78% of food retail sales; other outlets imputed). Excludes eating out, home-grown and wild food; not adjusted for waste or inedible parts. Published by AUSNUT sub-major group only (e.g. 'Carrot and similar root vegetables'), not by single food. Tables used: 1.1 (annual) and 1.2 (monthly)."
+    },
+    {
+      "id": "hort-innovation-handbook",
+      "title": "Australian Horticulture Statistics Handbook 2024/25 (vegetables and fruit)",
+      "publisher": "Hort Innovation (Horticulture Innovation Australia Limited)",
+      "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+      "licence": "© Horticulture Innovation Australia Limited. Website terms of use: personal or internal business use only; no reproducing, publishing or distributing content, no automated extraction, and no use to develop AI, without prior written consent.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Terms of use forbid reproducing or publishing content, automated extraction and use for AI development without prior written consent. D1 baselines use about 30 single per-commodity figures from it: DO NOT SHIP them until Hort Innovation gives written consent (HQ task). Claude downloaded the Handbook PDFs with curl while researching, which may itself fall under \"automated extraction\"."
+    },
+    {
+      "id": "nhmrc-adg",
+      "title": "Australian Dietary Guidelines (2013): recommended number of serves and serve sizes (Eat for Health)",
+      "publisher": "National Health and Medical Research Council",
+      "url": "https://www.eatforhealth.gov.au/food-essentials/how-much-do-we-need-each-day",
+      "licence": "CC BY 4.0 where the material is marked CC BY (Eat for Health copyright page; it names the licence as 'CC BY Attribution 3.4 international' but links to CC BY 4.0). Otherwise © Commonwealth of Australia, personal or internal use only. Coat of Arms, NHMRC logo, images and third-party content excluded.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Serves are cited as facts with attribution, which is fine either way. The serves pages themselves were not seen to carry a CC BY mark. Attribution must not suggest NHMRC endorses PlantKeeper. Copyright page: https://www.eatforhealth.gov.au/copyright-information"
+    },
+    {
+      "id": "nhmrc-adg-review",
+      "title": "Revised Australian Dietary Guidelines: public consultation now open",
+      "publisher": "National Health and Medical Research Council",
+      "url": "https://www.nhmrc.gov.au/about-us/news-centre/revised-australian-dietary-guidelines-public-consultation-now-open",
+      "licence": "© Commonwealth of Australia; facts used with attribution (NHMRC site licence not read separately)",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Consultation closes 18 February 2027; final guidelines to be published in 2027."
+    },
+    {
+      "id": "fsanz-ausnut-2023",
+      "title": "AUSNUT 2023: food and dietary supplement classification system, and food details",
+      "publisher": "Food Standards Australia New Zealand",
+      "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+      "licence": "CC BY 4.0 (FSANZ site copyright page: material provided under Creative Commons Attribution 4.0 unless noted; credit '© Food Standards Australia New Zealand')",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Used for which AUSNUT group each food sits in and edible portions. The FSANZ copyright page doesn't name AUSNUT specifically. Different from the Australian Food Composition Database, whose data-user licence says CC BY-SA 3.0 AU (see docs/research/planta-yield-nutrition.md §3)."
+    },
+    {
+      "id": "nchfp-strawberry-jam-pectin",
+      "title": "Strawberry Jam (with powdered pectin)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams/strawberry-jam-pectin/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts (quantities, yields) used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US tested recipe; US cups, pints and pounds converted."
+    },
+    {
+      "id": "nchfp-berry-jam-no-pectin",
+      "title": "Berry Jams without Added Pectin",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams/berry-jams-without-pectin/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-tomato-apple-chutney",
+      "title": "Tomato-Apple Chutney",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/chutneys/tomato-apple-chutney/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-apple-chutney",
+      "title": "Apple Chutney",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/chutneys/apple-chutney/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-tomato-juice",
+      "title": "Tomato Juice (canning)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/tomato-juice/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-crushed-tomatoes",
+      "title": "Crushed Tomatoes (with no added liquid)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/crushed-tomatoes-with-no-added-liquid/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-tomato-sauce",
+      "title": "Standard Tomato Sauce",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/standard-tomato-sauce/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-bread-butter-pickles",
+      "title": "Bread-and-Butter Pickles",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/cucumber-pickles/bread-and-butter-pickles/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-pickled-beets",
+      "title": "Pickled Beets",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/vegetable-pickles/pickled-beets/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "csu-drying-fruits",
+      "title": "Drying Fruits (fact sheet)",
+      "publisher": "Colorado State University Extension",
+      "url": "https://extension.colostate.edu/resource/drying-fruits/",
+      "licence": "© Colorado State University; no reuse terms stated on the page. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Table 1, yield of dried fruits."
+    },
+    {
+      "id": "usu-home-drying",
+      "title": "Home Drying Foods",
+      "publisher": "Utah State University Extension",
+      "url": "https://extension.usu.edu/preserve-the-harvest/research/home-drying-foods.php",
+      "licence": "Not read: the page links a USU copyright page that wasn't opened. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": null,
+      "note": "Apples 25 lb to about 4 lb dried; onions 25 lb to about 3 lb."
+    },
+    {
+      "id": "plantkeeper-assumption",
+      "title": "PlantKeeper working assumption (consumption model)",
+      "publisher": "PlantKeeper",
+      "url": "docs/CONSUMPTION-MODEL.md",
+      "licence": "Our own",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Marks a value that is an assumption, not a published figure; every such value is also listed in docs/gaps-pending/consumption.md."
     }
   ]
 }

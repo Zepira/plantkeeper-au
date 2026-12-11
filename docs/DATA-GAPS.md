@@ -14,6 +14,35 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
+## Consumption model
+
+- **Hort Innovation, all split baselines: its terms forbid reproduction, automated extraction and AI use without written consent. About 30 per-commodity splits in data/consumption/baselines.json rest on its Handbook. Don't ship them until Hort Innovation agrees in writing (HQ task); otherwise fall back to ABS group figures only.**
+- **Hort Innovation, permission (HQ task):** ask Hort Innovation for written consent to use its Handbook figures. Its website terms forbid reproducing, publishing, distributing or automated extraction of content, and using it for AI development, without prior written consent. baselines.json cites about 30 single "supply per capita" figures (one per food) to split ABS groups. Treat every food value whose sources include `hort-innovation-handbook` as unshippable until permission is granted. If it's refused, split the ABS groups by assumption instead.
+- **All foods, gPerPersonDay:** ABS publishes only AUSNUT sub-major groups (e.g. "Carrot and similar root vegetables"), so only tomato (246) and potato (241) have a direct ABS figure. Every other food is the ABS group split by Hort Innovation shares (a method, not a published figure). Ask ABS whether minor-group (5-digit AUSNUT) figures are available on request.
+- **ABS vs Hort mismatch, leafy vegetables:** ABS leaf and stalk vegetables (12.7 g a day) is under half of what Hort Innovation's retail supply implies (about 28 g). So lettuce typical (8.8 g) is far below high (24.2 g). The same happens with citrus (ABS 18.9 g vs about 36 g). The cause is unknown (loose produce weights in scanner data? waste in the supply chain?). Lettuce, silverbeet, kale, asparagus, lemon and lime are the most doubtful.
+- **Tomato and potato, typical:** the ABS groups include processed products (canned tomato and paste; frozen chips), counted at product weight, not fresh weight. The tomato baseline may partly double-count passata the family makes (preserves are added on top).
+- **Beetroot, typical:** the Hort share is fresh beetroot only (0.26 kg a year), but Australians eat a lot of canned beetroot (inside ABS 243). The beetroot baseline (0.51 g a day) is probably too low.
+- **Silverbeet, kale, typical:** Hort reports English spinach, silverbeet and kale together (0.21 kg a year); the even three-way split is an assumption. AUSNUT puts kale with the brassicas (242), not leaf vegetables. Bunched greens are probably under-recorded at retail.
+- **Snow peas, typical:** Hort's fresh peas figure (0.17 kg a year) is taken as snow peas plus sugar snaps. That is an assumption from the 2024/25 production split (snow peas 3,270 t and sugar snap 623 t, the rest grown for processing).
+- **Lemon, lime, typical:** Hort reports lemon and lime together; the split uses production (lemons 63%, limes 37%), not supply.
+- **Radish, spring onion, warrigal greens, fig, feijoa, mulberry, rhubarb:** no national figure; the baselines are assumptions (confidence low). Spring onion's low (0.1 g a day) comes from Hort's 1,107 t shallot and spring onion production. Treating production as supply is an assumption.
+- **All herbs (basil, parsley, coriander, mint, chives, rosemary, thyme, oregano, sage, lemongrass, vietnamese-mint, garlic-chives, perennial-basil, lemon-myrtle, nasturtium):** per-herb amounts are assumptions (uses a week × about 3 g fresh per person per use; 1–2 g for woody herbs). Together they make about 2.4 g a day, about twice Hort's national fresh-herb supply (0.42 kg a year, about 1.2 g a day). That national figure sets the herbs low.
+- **Herbs, category:** ABS counts fresh herbs inside leaf and stalk vegetables (AUSNUT 24403) and doesn't publish them separately. Dried herbs and spices (313) are left out.
+- **Categories, judgement:** celery, mushrooms, sweet corn and all ABS vegetable dishes (249, which includes some salads) are counted as cooking veg; avocado (ABS counts it as a vegetable) as salad; onion and pumpkin as roots and storage; rhubarb as fruit (as AUSNUT does).
+- **All foods, season and storage:** judgements, lightly backed by ABS monthly data (Table 1.2). Leaf and stalk vegetables peak in summer and brassicas in winter by about 15%. Tomato, carrot and potato vary by under 10%. No curve per food.
+- **Fruit, high:** 1.3 × ABS. Hort's fresh fruit supply (excluding avocado and olives, about 172 g a day) supports it, but home-grown fruit is unmeasured anywhere.
+- **Home-grown share:** no source found for how much of Australians' vegetables or fruit is home-grown; "high" allows for it only by judgement.
+- **Serves, 0-3:** the guidelines give no serves for babies under 1. The band uses the toddler (1–2) and 2–3 values, with fruit averaged (0.75).
+- **Serves, 9-13 boys:** 5.2 is a years-weighted average of 9–11 (5) and 12–13 (5.5); it isn't a guideline figure.
+- **Serves, revision:** the revised Australian Dietary Guidelines (consultation closes 18 February 2027, final in 2027) may change the serves. Swap serves.json when they're final.
+- **Eat for Health, licence:** the copyright page says CC BY applies only to material marked CC BY (and names it "3.4 international" while linking 4.0). The serves pages weren't seen to carry the mark. We use the figures as facts with attribution; confirm with NHMRC if needed.
+- **Preserves, all:** conversions come from US tested recipes (NCHFP, Colorado State, Utah State); no Australian government or university guide with yields was found. Cup-to-gram conversions (about 237 g per cup of crushed fruit) and apple weight (180 g) are assumptions.
+- **Preserves, chutney:** only two recipes, which differ two-fold (0.37 vs 0.77 kg per 500 ml); confidence low.
+- **Preserves, passata:** the model doc's test "20 litres adds about 30–40 kg" holds for passata (30–36 kg). A thin sauce reaches 48 kg and a thick sauce about 62 kg; suggest the test accepts 30–48 kg.
+- **Preserves, dried apple:** the Virginia Tech figure (20 lb to 2 lb) came from a search summary and wasn't read in the source; Utah State gives 6.25:1 vs Colorado State's 9.6:1.
+- **Sources, licences:** NCHFP and Colorado State pages are "all rights reserved" with no reuse terms; we cite single quantities as facts. The Utah State copyright page wasn't read (licenceChecked null).
+- **AUSNUT licence:** the FSANZ copyright page says CC BY 4.0 for site material but doesn't name AUSNUT; confirm. Note it differs from the Food Composition Database user licence (CC BY-SA 3.0 AU).
+
 ## By plant
 
 ### Tomato, capsicum, cucumber, zucchini, pumpkin, beans, snow peas, lettuce
