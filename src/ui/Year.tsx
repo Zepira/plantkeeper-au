@@ -141,7 +141,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
                   <G>
                     {c.punnets != null && bar('a', c.punnets, c.out, T.punnets, true, false)}
                     {bar('b', c.out, c.pickStart, T.grow, c.punnets == null, false)}
-                    {bar('c', c.pickStart, c.pickEnd, COLOUR[p.id] || '#B8923A', false, true)}
+                    {bar('c', c.pickStart, c.pickEnd, COLOUR[p.id] || T.plantFallback, false, true)}
                   </G>
                 ) : !narrow && <SvgText x={labelW + 8} y={rowH / 2 + 5} fontSize={14} fill={T.ink2} fontFamily={SANS}>Not suited to this climate</SvgText>}
               </G>
@@ -158,7 +158,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
             <Snowflake size={16} color={T.frost} weight="bold" />
           </View>
         )}
-        <View pointerEvents="none" style={{ position: 'absolute', left: x(week) - 28, top: headH + bodyH / 2 - 28, width: 56, height: 56, borderRadius: 999, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }}>
+        <View pointerEvents="none" style={{ position: 'absolute', left: x(week) - 28, top: headH + bodyH / 2 - 28, width: 56, height: 56, borderRadius: 999, backgroundColor: T.white, alignItems: 'center', justifyContent: 'center', shadowColor: T.shadow, shadowOpacity: 0.14, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }}>
           <ArrowsHorizontal size={22} color={T.ink} />
         </View>
       </View>
@@ -168,7 +168,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
           {frostWeek != null && <Legend swatch={<View style={{ width: 0, height: 16, borderLeftWidth: 1.5, borderStyle: 'dashed', borderColor: T.frost }} />} word="Last frost" />}
           <Legend swatch={<Swatch c={T.punnets} />} word="In punnets" />
           <Legend swatch={<Swatch c={T.grow} />} word="Growing" />
-          <Legend swatch={<Swatch c="#C2452D" />} word="Ready to pick" />
+          <Legend swatch={<Swatch c={T.pick} />} word="Ready to pick" />
           {hot.some(h => h > 0) && <Legend swatch={<Swatch c={T.heat} faint />} word="Hot" />}
           {muggy.some(Boolean) && <Legend swatch={<Swatch c={T.humid} faint />} word="Humid" />}
         </View>

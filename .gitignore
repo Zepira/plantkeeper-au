@@ -30,8 +30,14 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# secrets and local env files (studio LEARNINGS L-S1)
+.env*
+!.env.example
+*service-account*.json
+*.keystore
+!debug.keystore
+google-services.json
+GoogleService-Info.plist
 
 # typescript
 *.tsbuildinfo
@@ -43,6 +49,11 @@ yarn-error.*
 # climate build
 scripts/abs/
 scripts/.silo-cache/
-dist/
 
 public/climate/
+
+# Firebase emulator
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+

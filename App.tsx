@@ -6,15 +6,15 @@ import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-goog
 import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
 import type { Climate, Plant } from './src/domain/types';
 import { PLANTS } from './src/domain/plants';
-import { DEFAULT_GARDEN, GardenInput, fill, gardenOf } from './src/domain/garden';
+import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { climateFor } from './src/data/climate';
-import { SavedGarden, loadGarden, loadPlants, saveGarden, useUser } from './src/data/firebase';
+import { SavedPlan, repository, useUser } from './src/data/backend';
 import { Setup } from './src/ui/Setup';
 import { Plan } from './src/ui/Plan';
 import { keep } from './src/ui/util';
 import { T } from './src/ui/theme';
 
-interface Local extends SavedGarden { view: 'setup' | 'plan' }
+interface Local extends SavedPlan { view: 'setup' | 'plan' }
 const KEY = 'plantkeeper-au-v2';
 const EMPTY: Local = { view: 'setup', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 
@@ -25,28 +25,30 @@ export default function App() {
   /* The plan: kept in this browser always, and in Firestore when signed in. */
   const [plan, setPlan] = useState<Local>(() => ({ ...EMPTY, ...keep.get<Partial<Local>>(KEY, {}) }));
   const [catalogue, setCatalogue] = useState<Plant[]>(PLANTS);
-  const [climate, setClimate] = useState<Climate | null>(null);
-  const [looking, setLooking] = useState(false);
+  // The climate found for a postcode, kept with the postcode it belongs to.
+  const [found, setFound] = useState<{ postcode: string; climate: Climate | null } | null>(null);
   const [saving, setSaving] = useState<'saved' | 'saving' | 'error' | null>(null);
   const loadedFor = useRef<string | null>(null);
 
-  useEffect(() => { loadPlants().then(list => list && setCatalogue(list)); }, []);
+  useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogue(list)); }, []);
   useEffect(() => { keep.set(KEY, plan); }, [plan]);
 
   // Climate follows the postcode.
   useEffect(() => {
-    if (!plan.postcode) { setClimate(null); return; }
+    if (!plan.postcode) return undefined;
     let live = true;
-    setLooking(true);
-    climateFor(plan.postcode).then(c => { if (live) { setClimate(c); setLooking(false); } });
+    const postcode = plan.postcode;
+    climateFor(postcode).then(c => { if (live) setFound({ postcode, climate: c }); });
     return () => { live = false; };
   }, [plan.postcode]);
+  const climate = plan.postcode && found?.postcode === plan.postcode ? found.climate : null;
+  const looking = !!plan.postcode && found?.postcode !== plan.postcode;
 
   // On sign-in: take the saved plan if there is one; otherwise save what's on screen.
   useEffect(() => {
     if (!user || loadedFor.current === user.uid) return;
     loadedFor.current = user.uid;
-    loadGarden(user.uid).then(saved => {
+    repository.loadPlan(user.uid).then(saved => {
       if (saved && saved.postcode) setPlan(p => ({ ...p, ...saved, view: p.view }));
       setSaving('saved');
     }).catch(() => setSaving('error'));
@@ -59,7 +61,7 @@ export default function App() {
     setSaving('saving');
     const t = setTimeout(() => {
       const { view: _view, ...data } = plan;
-      saveGarden(user.uid, data).then(() => setSaving('saved'), () => setSaving('error'));
+      repository.savePlan(user.uid, data).then(() => setSaving('saved'), () => setSaving('error'));
     }, 1000);
     return () => clearTimeout(t);
   }, [plan, user]);

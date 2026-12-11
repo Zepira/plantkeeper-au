@@ -23,7 +23,9 @@ export function Setup(props: {
   const [points, setPoints] = useState<MapPoint[]>([]);
   const [sources, setSources] = useState(false);
   useEffect(() => { mapPoints().then(setPoints); }, []);
-  useEffect(() => { if (climate?.postcode) setPc(climate.postcode); }, [climate?.postcode]);
+  // When the postcode's climate arrives (or changes), show its postcode in the field.
+  const [shownFor, setShownFor] = useState(climate?.postcode);
+  if (climate?.postcode && climate.postcode !== shownFor) { setShownFor(climate.postcode); setPc(climate.postcode); }
   const colW = wide ? Math.min(600, (width - 80) / 2) : Math.min(600, width - 24);
   const zone = climate ? ZONES[zoneOf(climate)] : null;
   const frost = climate ? (climate.lastFrost != null ? `Last frost ${new Date(2025, 0, climate.lastFrost).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}` : 'Frost is rare') : '';
@@ -46,14 +48,14 @@ export function Setup(props: {
           <View style={[ground, { width: colW, padding: 26 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <Step n={1} title="Where is your garden?" />
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(255,255,255,0.75)', borderRadius: 999, paddingHorizontal: 16, height: 48 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: T.glass75, borderRadius: 999, paddingHorizontal: 16, height: 48 }}>
                 <MapPin size={18} color={T.ink2} weight={pc.length === 4 ? 'fill' : 'regular'} />
                 <Text style={text.label}>Postcode</Text>
-                <TextInput value={pc} onChangeText={typePc} inputMode="numeric" maxLength={4} placeholder="3000" placeholderTextColor="#A1A1A6" accessibilityLabel="Postcode"
+                <TextInput value={pc} onChangeText={typePc} inputMode="numeric" maxLength={4} placeholder="3000" placeholderTextColor={T.placeholder} accessibilityLabel="Postcode"
                   style={{ width: 58, fontFamily: F.semi, fontSize: 18, color: T.ink, outlineStyle: 'none' } as any} />
               </View>
             </View>
-            <View style={{ backgroundColor: 'rgba(255,255,255,0.45)', borderRadius: 20, marginTop: 18, padding: 10, alignItems: 'center' }}>
+            <View style={{ backgroundColor: T.glass45, borderRadius: 20, marginTop: 18, padding: 10, alignItems: 'center' }}>
               <AusMap points={points} chosen={climate} onPick={code => { setPc(code); pickPostcode(code); }} width={colW - 72} />
             </View>
             <View style={{ marginTop: 14, minHeight: 48 }}>
@@ -83,7 +85,7 @@ export function Setup(props: {
                 const on = garden.kind === k;
                 return (
                   <Pressable key={k} onPress={() => setGarden({ kind: k })} accessibilityRole="button" accessibilityState={{ selected: on }}
-                    style={{ width: (colW - 52 - 10) / 2, height: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, borderRadius: 14, backgroundColor: on ? '#F3F7F3' : '#FFFFFF', borderWidth: 1.5, borderColor: on ? T.green : 'transparent' }}>
+                    style={{ width: (colW - 52 - 10) / 2, height: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, borderRadius: 14, backgroundColor: on ? T.choiceActive : T.white, borderWidth: 1.5, borderColor: on ? T.green : 'transparent' }}>
                     <KindMark kind={k} colour={on ? T.green : T.ink} />
                     <Text style={{ fontFamily: on ? F.semi : F.medium, fontSize: 17, color: T.ink }}>{name}</Text>
                   </Pressable>
@@ -99,18 +101,18 @@ export function Setup(props: {
       </ScrollView>
 
       {/* The bar along the foot, as in the original: sources on the left, the one filled button on the right. */}
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(242,242,240,0.94)', borderTopWidth: 1, borderColor: T.hair, paddingHorizontal: 20, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: T.paperGlass, borderTopWidth: 1, borderColor: T.hair, paddingHorizontal: 20, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Pressable onPress={() => setSources(!sources)}><Text style={text.label}>Sources</Text></Pressable>
         <Pressable onPress={onContinue} disabled={!climate} accessibilityRole="button" style={[go, { height: 56, paddingHorizontal: 30, opacity: climate ? 1 : 0.4 }]}>
           <Text style={[goText, { fontSize: 17 }]}>Choose your plants</Text>
-          <ArrowRight size={18} color="#FFFFFF" />
+          <ArrowRight size={18} color={T.white} />
         </Pressable>
       </View>
       {sources && (
-        <Pressable onPress={() => setSources(false)} style={{ position: 'absolute', left: 16, bottom: 90, maxWidth: 520, backgroundColor: '#FFFFFF', borderRadius: 18, padding: 18, gap: 8, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 20 }}>
+        <Pressable onPress={() => setSources(false)} style={{ position: 'absolute', left: 16, bottom: 90, maxWidth: 520, backgroundColor: T.white, borderRadius: 18, padding: 18, gap: 8, shadowColor: T.shadow, shadowOpacity: 0.12, shadowRadius: 20 }}>
           <Text style={text.small}>Climate: SILO gridded daily data 1995–2024 (Queensland Government, CC BY 4.0), at a point inside each ABS Postal Area 2021 (CC BY 4.0). Islands outside SILO use Bureau of Meteorology station averages.</Text>
           <Text style={text.small}>Map outline: Natural Earth (public domain). Daylight: SunCalc. Icons: Phosphor (MIT). Type: Newsreader and Inter (OFL).</Text>
-          <Text style={[text.small, { color: T.green }]} onPress={() => Linking.openURL('https://www.longpaddock.qld.gov.au/silo/')}>About SILO</Text>
+          <Text style={[text.small, { color: T.green, textDecorationLine: 'underline' }]} accessibilityRole="link" onPress={() => Linking.openURL('https://www.longpaddock.qld.gov.au/silo/')}>About SILO</Text>
         </Pressable>
       )}
     </View>
@@ -120,7 +122,7 @@ export function Setup(props: {
 function Step({ n, title }: { n: number; title: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <View style={{ width: 32, height: 32, borderRadius: 999, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: 32, height: 32, borderRadius: 999, backgroundColor: T.white, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontFamily: F.semi, fontSize: 16, color: T.ink }}>{n}</Text>
       </View>
       <Text style={[text.serif, { fontSize: 28 }]}>{title}</Text>
@@ -203,7 +205,7 @@ function GardenDrawing({ garden, width }: { garden: Garden; width: number }) {
           return (
             <G key={i}>
               <Circle cx={cx + 4} cy={cy + 5} r={d / 2} fill={T.shade} />
-              <Circle cx={cx} cy={cy} r={d / 2} fill="#FFFFFF" stroke={T.ink} strokeWidth={1.5} />
+              <Circle cx={cx} cy={cy} r={d / 2} fill={T.white} stroke={T.ink} strokeWidth={1.5} />
               <Circle cx={cx} cy={cy} r={d / 2 - 6} fill={T.paper} />
             </G>
           );
@@ -215,9 +217,9 @@ function GardenDrawing({ garden, width }: { garden: Garden; width: number }) {
     const len = Math.min(width - 20, 80 + garden.sill * 1.7), deep = 46, x0 = (width - len) / 2, y0 = 60;
     return (
       <Svg width={width} height={160} style={{ marginTop: 16 }}>
-        <Rect x={x0 - 18} y={y0 - 34} width={len + 36} height={22} fill="rgba(255,255,255,0.6)" stroke={T.ink2} strokeOpacity={0.5} />
+        <Rect x={x0 - 18} y={y0 - 34} width={len + 36} height={22} fill={T.glass60} stroke={T.ink2} strokeOpacity={0.5} />
         <Rect x={x0 + 4} y={y0 + 5} width={len} height={deep} rx={5} fill={T.shade} />
-        <Rect x={x0} y={y0} width={len} height={deep} rx={5} fill="#FFFFFF" stroke={T.ink} strokeWidth={1.5} />
+        <Rect x={x0} y={y0} width={len} height={deep} rx={5} fill={T.white} stroke={T.ink} strokeWidth={1.5} />
         <Rect x={x0 + 5} y={y0 + 5} width={len - 10} height={deep - 10} rx={3} fill={T.paper} />
         <Dim x1={x0} x2={x0 + len} y={y0 + deep + 26} label={`${garden.sill} cm`} />
       </Svg>
@@ -228,7 +230,7 @@ function GardenDrawing({ garden, width }: { garden: Garden; width: number }) {
   return (
     <Svg width={width} height={h + 64} style={{ marginTop: 16 }}>
       {board > 0 && <Rect x={x0 - board + 6} y={y0 - board + 7} width={w + 2 * board} height={h + 2 * board} rx={3} fill={T.shade} />}
-      {board > 0 && <Rect x={x0 - board} y={y0 - board} width={w + 2 * board} height={h + 2 * board} rx={3} fill="#FFFFFF" stroke={T.ink} strokeWidth={1.25} />}
+      {board > 0 && <Rect x={x0 - board} y={y0 - board} width={w + 2 * board} height={h + 2 * board} rx={3} fill={T.white} stroke={T.ink} strokeWidth={1.25} />}
       <Rect x={x0} y={y0} width={w} height={h} fill={T.paper} stroke={T.ink} strokeWidth={1} strokeDasharray={board ? undefined : '5 3'} />
       {Array.from({ length: garden.cols - 1 }, (_, i) => <Line key={'v' + i} x1={x0 + (i + 1) * cell} y1={y0} x2={x0 + (i + 1) * cell} y2={y0 + h} stroke={T.hair2} strokeWidth={0.6} />)}
       {Array.from({ length: garden.rows - 1 }, (_, i) => <Line key={'h' + i} x1={x0} y1={y0 + (i + 1) * cell} x2={x0 + w} y2={y0 + (i + 1) * cell} stroke={T.hair2} strokeWidth={0.6} />)}

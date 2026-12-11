@@ -79,7 +79,7 @@ export function Plan(props: {
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 24, alignItems: 'center' }}>
           <View style={{ width: mainW }}>
             <View style={{ flexDirection: 'row', gap: 10, marginBottom: 16, alignItems: 'center' }}>
-              {selected.length > 0 && <Pressable onPress={() => setGuide(guide ? null : 'care')} style={[quiet, { backgroundColor: '#FFFFFF', minHeight: 44 }]}><BookOpen size={18} color={T.ink} /><Text style={[quietText, { fontSize: 15 }]}>Guides</Text></Pressable>}
+              {selected.length > 0 && <Pressable onPress={() => setGuide(guide ? null : 'care')} style={[quiet, { backgroundColor: T.white, minHeight: 44 }]}><BookOpen size={18} color={T.ink} /><Text style={[quietText, { fontSize: 15 }]}>Guides</Text></Pressable>}
               <View style={{ flex: 1 }} />
               <Account saving={saving} />
             </View>
@@ -134,7 +134,7 @@ function NextUp({ plants, cycles }: { plants: Plant[]; cycles: Record<string, Cy
       <Text style={[text.muted, { marginTop: 2 }]}>{n <= 0 ? 'This week' : `In ${n} week${n === 1 ? '' : 's'}`}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
         <Pressable onPress={() => Linking.openURL(calendarLink(job.text, day))} style={[go, { height: 56, paddingHorizontal: 24 }]}>
-          <CalendarPlus size={20} color="#FFFFFF" /><Text style={[goText, { fontSize: 17 }]}>Add to calendar</Text>
+          <CalendarPlus size={20} color={T.white} /><Text style={[goText, { fontSize: 17 }]}>Add to calendar</Text>
         </Pressable>
       </View>
     </View>

@@ -20,15 +20,20 @@
     "react-native-web": "~0.21.4",
     "suncalc": "1.9.0",
     "topojson-client": "3.1.0",
-    "world-atlas": "2.0.2"
+    "world-atlas": "2.0.2",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "4.0.1",
     "@types/d3-geo": "3.1.0",
     "@types/d3-hierarchy": "3.1.7",
     "@types/react": "~19.3.0",
     "@types/suncalc": "1.9.2",
     "@types/topojson-client": "3.1.5",
+    "eslint": "9.39.5",
+    "eslint-config-expo": "~58.0.4",
     "firebase-admin": "13.4.0",
+    "firebase-tools": "15.39.0",
     "polylabel": "2.0.1",
     "shapefile": "0.6.6",
     "tsx": "4.19.2",
@@ -46,7 +51,10 @@
     "build:web": "tsx scripts/split-climate.ts && expo export --platform web",
     "windows": "tsx scripts/windows-report.ts",
     "deploy": "npm run build:web && npx firebase-tools deploy --only hosting",
-    "seed": "tsx scripts/seed-firestore.ts"
+    "seed": "tsx scripts/seed-firestore.ts",
+    "test:rules": "node scripts/test-rules.mjs",
+    "lint": "eslint .",
+    "rules": "node scripts/rules.mjs"
   },
   "private": true
 }

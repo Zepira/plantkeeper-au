@@ -4,7 +4,7 @@ Firebase Hosting on the free Spark plan (no Blaze needed: the app is a static si
 
 ## One-off setup (about 10 minutes)
 
-1. **Firebase project:** the existing `plantkeeper-67879` (set in `.firebaserc`, `.github/workflows/deploy.yml` and `src/data/firebase.ts`). Spark plan.
+1. **Firebase project:** the existing `plantkeeper-67879` (set in `.firebaserc`, `.github/workflows/deploy.yml` and `src/data/firestore/index.ts`). Spark plan.
 2. **Turn on Hosting.** In the project: Build → Hosting → Get started. You can skip the CLI steps it shows.
 3. **Make a deploy key.** Project settings → Service accounts → Generate new private key. A JSON file downloads. It is a secret: don't commit it or paste it into chat.
 4. **Give it to GitHub.** github.com/Zepira/plantkeeper-au → Settings → Secrets and variables → Actions → New repository secret. Name: `FIREBASE_SERVICE_ACCOUNT`; value: the whole contents of the JSON file. Then delete the downloaded file.

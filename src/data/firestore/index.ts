@@ -5,11 +5,12 @@ import {
 } from 'firebase/auth';
 import { Firestore, collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import type { Plant } from '../domain/types';
-import type { GardenInput } from '../domain/garden';
+import type { Plant } from '../../domain/types';
+import type { PlantKeeperRepository, SavedPlan } from '../repository';
 
 /*
- * Firebase: sign-in and saved gardens (Firestore), on the free Spark plan.
+ * The Firebase adapter: sign-in, and the Firestore PlantKeeperRepository, on the free Spark plan.
+ * Only this folder imports Firebase (studio LEARNINGS L-F3; ESLint enforces it).
  *
  *   plantCatalogue/{id}        the plant table (public read; written only by scripts/seed-firestore.ts)
  *   users/{uid}/plans/{planId} a user's saved plan (only that user can read or write it)
@@ -75,33 +76,25 @@ async function finishEmailLink() {
 
 export const signOut = () => (auth ? fbSignOut(auth) : Promise.resolve());
 
-/* ---------- Saved gardens ---------- */
-export interface SavedGarden {
-  name: string;
-  postcode: string;
-  garden: GardenInput;
-  selected: string[];
-  counts: Record<string, number>;
-}
+/* ---------- The repository ---------- */
 const MAIN = 'main'; // one plan per person for now; the path allows more later
 
-export async function loadGarden(uid: string): Promise<SavedGarden | null> {
-  if (!db) return null;
-  const snap = await getDoc(doc(db, 'users', uid, 'plans', MAIN));
-  return snap.exists() ? (snap.data() as SavedGarden) : null;
-}
-export async function saveGarden(uid: string, g: SavedGarden) {
-  if (!db) return;
-  await setDoc(doc(db, 'users', uid, 'plans', MAIN), { ...g, updatedAt: serverTimestamp() }, { merge: true });
-}
-
-/* ---------- Plants ---------- */
-/** The plant table from Firestore, if it has been seeded; otherwise null and the bundled table is used. */
-export async function loadPlants(): Promise<Plant[] | null> {
-  if (!db) return null;
-  try {
-    const snap = await getDocs(collection(db, 'plantCatalogue'));
-    const list = snap.docs.map(d => d.data() as Plant).filter(p => p && p.id && p.temp);
-    return list.length ? list : null;
-  } catch { return null; }
-}
+export const firestoreRepository: PlantKeeperRepository = {
+  async loadCatalogue() {
+    if (!db) return null;
+    try {
+      const snap = await getDocs(collection(db, 'plantCatalogue'));
+      const list = snap.docs.map(d => d.data() as Plant).filter(p => p && p.id && p.temp);
+      return list.length ? list : null;
+    } catch { return null; }
+  },
+  async loadPlan(uid) {
+    if (!db) return null;
+    const snap = await getDoc(doc(db, 'users', uid, 'plans', MAIN));
+    return snap.exists() ? (snap.data() as SavedPlan) : null;
+  },
+  async savePlan(uid, plan) {
+    if (!db) return;
+    await setDoc(doc(db, 'users', uid, 'plans', MAIN), { ...plan, updatedAt: serverTimestamp() }, { merge: true });
+  },
+};

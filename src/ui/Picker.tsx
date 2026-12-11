@@ -64,7 +64,7 @@ export function Picker(props: {
             <Pressable key={key} onPress={() => setTab(key)} accessibilityRole="tab" accessibilityState={{ selected: on }}
               style={{ paddingVertical: 12, marginRight: 22, borderBottomWidth: 2, borderColor: on ? T.green : 'transparent', marginBottom: -1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Text style={{ fontFamily: on ? F.semi : F.medium, fontSize: 16, color: on ? T.green : T.ink2 }}>{word}</Text>
-              {n > 0 && <View style={{ minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 999, backgroundColor: T.green, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontFamily: F.semi, color: '#FFF', fontSize: 12 }}>{n}</Text></View>}
+              {n > 0 && <View style={{ minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 999, backgroundColor: T.green, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontFamily: F.semi, color: T.white, fontSize: 12 }}>{n}</Text></View>}
             </Pressable>
           );
         })}
@@ -81,7 +81,7 @@ export function Picker(props: {
           const { good, bad } = relations(p);
           const tag = wrong || !suited ? null : bad.length ? ['Keep apart', T.red, T.redSoft] : good.length ? ['Good match', T.green, T.goSoft] : null;
           return (
-            <View key={p.id} style={{ borderRadius: 16, backgroundColor: active ? '#F6F7F4' : 'transparent', marginBottom: 4 }}>
+            <View key={p.id} style={{ borderRadius: 16, backgroundColor: active ? T.rowActive : 'transparent', marginBottom: 4 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 8 }}>
                 <Pressable onPress={() => setOpen(shown ? '' : p.id)} accessibilityRole="button" accessibilityState={{ expanded: shown }} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10 }}>
                   <PlantTile plant={p} size={48} />
@@ -134,7 +134,7 @@ export function Picker(props: {
   );
 }
 
-const stepBtn = { width: 44, height: 44, borderRadius: 999, borderWidth: 1, borderColor: T.hair2, backgroundColor: '#FFFFFF', alignItems: 'center' as const, justifyContent: 'center' as const };
+const stepBtn = { width: 44, height: 44, borderRadius: 999, borderWidth: 1, borderColor: T.hair2, backgroundColor: T.white, alignItems: 'center' as const, justifyContent: 'center' as const };
 const Fact = ({ big, small }: { big: string; small: string }) => (
   <View><Text style={text.strong}>{big}</Text><Text style={text.small}>{small}</Text></View>
 );

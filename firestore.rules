@@ -2,10 +2,16 @@ rules_version = '2';
 // Rules for the new PlantKeeper web app.
 //
 // This Firestore database is shared with the 2024 PlantKeeper app (collections: users, userGardens, userPlants, plants).
-// Publishing a rules file REPLACES all existing rules, so do not publish this file as it is. Copy the two match blocks
-// marked NEW into the rules already in the console (Firestore → Rules), next to what is there, and publish that.
+// Publishing a rules file REPLACES all existing rules, so do not publish this file as it is. Copy the ownUserTree function and
+// the match blocks marked NEW into the rules already in the console (Firestore → Rules), next to what is there, and publish that.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // NEW: @zepira/config ownUserTree (packages/config/firebase/ownUserTree.rules). Paste unchanged;
+    // npm run rules checks every app's copy. Each user reads and writes only users/{uid}/**.
+    function ownUserTree(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
 
     // NEW: the plant table. Anyone can read it; only the seed script (admin) writes it.
     match /plantCatalogue/{plantId} {
@@ -15,8 +21,8 @@ service cloud.firestore {
 
     // NEW: a person's own saved plans. Nobody else can read or change them.
     match /users/{uid}/plans/{planId} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
         && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'updatedAt'])
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
         && request.resource.data.selected is list && request.resource.data.selected.size() <= 100;
