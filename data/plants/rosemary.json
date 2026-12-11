@@ -1,0 +1,390 @@
+{
+  "id": "rosemary",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Rosemary",
+      "aliases": []
+    },
+    "latin": "Salvia rosmarinus",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#5E7A62"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Most garden rosemary is a named variety sold as a potted plant."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Tip or half-hardened cuttings root easily in a gritty mix; strip the lower leaves first."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 12,
+        "sowDepthMm": 2,
+        "germTempC": [
+          15,
+          25
+        ],
+        "germDays": [
+          14,
+          28
+        ],
+        "needs": [],
+        "notes": "Slow and patchy; named varieties may not come true from seed."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 90
+    },
+    "squares": 4,
+    "heightCm": [
+      30,
+      150
+    ],
+    "spreadCm": [
+      50,
+      120
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 35
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in the first few months, then only in long dry spells.",
+      "why": "Wet, warm roots invite root rot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late",
+        "fromYear": 1
+      },
+      "howTo": "Trim after flowering to open up the bush, keeping to leafy stems.",
+      "why": "Keeps it compact and lets air through, which cuts disease.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "autumn",
+        "fromYear": 1
+      },
+      "howTo": "Scatter a little garden lime or dolomite around the plant.",
+      "why": "Rosemary prefers slightly alkaline soil.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Look for wilting or browning despite damp soil, and check for scale on stems.",
+      "why": "Sudden wilting is often root rot from poor drainage.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Move up a pot size or refresh the mix with a gritty potting mix.",
+      "why": "Old mix packs down and drains poorly.",
+      "skill": "moderate",
+      "optional": false,
+      "potsOnly": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 60,
+    "pickWeeks": 52,
+    "signs": "Plenty of soft new tips once the plant is well settled.",
+    "how": "Snip sprigs from the tips, never more than a third of the plant at once.",
+    "storage": "Fridge in a damp paper towel, or hang bunches to dry.",
+    "keepsDays": [
+      5,
+      14
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "thyme",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "sage",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "lavender",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "basil",
+        "why": "Basil wants regular water that rosemary dislikes.",
+        "evidence": "practical"
+      },
+      {
+        "id": "mint",
+        "why": "Mint wants moist soil and can swamp a rosemary bush.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Roast meats and vegetables, bread, and oils.",
+    "mealTags": [
+      "roast",
+      "herb",
+      "baking"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 20,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Safe to touch and taste."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough and drought hardy once settled; the main risk is overwatering.",
+    "mistakes": [
+      "Planting in heavy, wet soil.",
+      "Overwatering, especially in pots.",
+      "Cutting back into bare old wood."
+    ],
+    "firstYear": "Buy a potted plant, give it the sunniest, best-drained spot, and pick lightly while it settles."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosemary",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rosmarinus/9442222",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rosmarinus/9442222",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rosmarinus/9442222",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosemary",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "safety": "medium",
+      "kitchen": "medium",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md. Latin name: now Salvia rosmarinus; ASPCA and ABC still use Rosmarinus officinalis."
+  }
+}

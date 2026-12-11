@@ -1,0 +1,112 @@
+{
+  "id": "feijoa",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Feijoa", "aliases": ["Pineapple guava"] },
+    "latin": "Acca sellowiana",
+    "family": "Myrtaceae",
+    "kind": "fruit tree",
+    "colour": "#6E8C5A"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [20, 40], "firstPickYear": 3, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "grafted tree", "ok": true, "beginnerFriendly": true, "notes": "Grafted named varieties cost more but crop sooner and more reliably. Rub off any growth below the graft." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": false, "notes": "Seed-grown plants are cheaper but can take up to 10 years to fruit, and fruit size and flavour vary." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "notes": "Slow and unpredictable, as for bought seedlings." }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": { "inRow": 250, "betweenRows": 300 },
+    "squares": 81,
+    "heightCm": [200, 500],
+    "spreadCm": [200, 300],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "low", "ph": [5.5, 7], "frost": "hardy", "heat": "medium", "wind": "high", "salt": "medium" },
+  "climate": { "sowMin": 10, "growMax": 35, "frostTender": false, "chillHours": [100, 100] },
+  "care": [
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "picking" }, "howTo": "Water deeply in dry weather from flowering until the fruit falls.", "why": "It survives drought but crops better with steady water.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "spring", "part": "early", "fromYear": 3 }, "howTo": "Give a light feed of compost or slow-release fertiliser; go easy in the first three years.", "why": "Heavy feeding of young trees gives leaves, not fruit.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "mid" }, "howTo": "Mulch the root zone and improve sandy soil with compost.", "why": "Holds moisture for a better crop.", "skill": "easy" },
+    { "kind": "net", "when": { "after": "flowering", "weeks": 4 }, "howTo": "Net the tree or bag the fruit where Queensland fruit fly occurs.", "why": "Fruit fly is the main pest; stung fruit drops early with pinprick marks.", "skill": "moderate" },
+    { "kind": "harvest regularly", "when": { "every": 1, "unit": "days", "during": "picking" }, "howTo": "Collect fallen fruit from under the tree every day.", "why": "Fruit drops when ripe and rots and draws pests if left.", "skill": "easy" },
+    { "kind": "prune", "when": { "after": "last pick", "weeks": 2 }, "howTo": "Trim lightly and often to keep it compact or as a hedge, and lift branches off the ground.", "why": "Light, regular trims keep it fruiting; low branches on soil can rot.", "skill": "easy" },
+    { "kind": "hand pollinate", "when": { "after": "flowering", "weeks": 0 }, "howTo": "If crops are poor, move pollen between flowers with a soft paintbrush.", "why": "Helps fruit set where pollinators are scarce.", "skill": "moderate", "optional": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 180,
+    "pickWeeks": 6,
+    "signs": "Fruit falls from the tree; ripe ones are soft but not squishy.",
+    "how": "Gather fallen fruit, or give a gentle touch to fruit ready to drop.",
+    "storage": "Bench to finish ripening for a few days, then the fridge.",
+    "keepsDays": [3, 7]
+  },
+  "yield": null,
+  "permaculture": { "layer": "shrub", "functions": ["windbreak", "pollinator attractor"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": { "companions": [], "apart": [] },
+  "kitchen": { "eatParts": ["fruit", "petals"], "uses": "Scoop the flesh fresh, or use in jam, jelly, cakes and smoothies. The flower petals are edible.", "mealTags": ["snack", "baking", "preserve", "drink"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 8, "high": 15, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, compact, evergreen and adaptable from cool to subtropical gardens; few pests apart from fruit fly.",
+    "mistakes": ["Buying a cheap seedling and waiting years for fruit.", "Leaving fallen fruit on the ground.", "Overfeeding a young tree."],
+    "firstYear": "Plant a grafted tree in autumn, water it in well and let it settle without much feeding."
+  },
+  "tree": {
+    "yearsToFirstFruit": [2, 4],
+    "pollination": "partial",
+    "dwarfOrPot": "Naturally compact; it can be pruned small, grown as a hedge (plants as close as 50 cm) or kept in a large pot."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }],
+      "start": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/ripe-for-the-picking/103857840", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }
+      ],
+      "climate": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/fruit-nerd-fruits-feijoa/106452450", "checked": "2026-12-12", "note": "About 100 hours below 7 °C for good fruit set." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12", "note": "Grown from Tasmania to the subtropics. sowMin and growMax are our estimates." }
+      ],
+      "care": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/fruit-nerd-fruits-feijoa/106452450", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/ripe-for-the-picking/103857840", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/fruit-nerd-fruits-feijoa/106452450", "checked": "2026-12-12" }
+      ],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Feijoa / pineapple guava not listed on the dog, cat or horse lists, so pet risk is unknown." }],
+      "tree": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/fruit-nerd-fruits-feijoa/106452450", "checked": "2026-12-12" }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "low", "start": "medium", "space": "medium", "site": "low", "climate": "low",
+      "care": "medium", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
+      "safety": "low", "beginner": "low", "tree": "low"
+    },
+    "verified": false,
+    "notes": "Species-level record. Pollination is set to partial because sources suggest hand-pollinating for poor crops but don't state self-fertility. Frost hardiness, wind and salt tolerance, pH and years to first fruit for grafted trees are not from a cited page."
+  }
+}

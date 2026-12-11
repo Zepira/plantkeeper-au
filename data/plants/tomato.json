@@ -1,0 +1,128 @@
+{
+  "id": "tomato",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Tomato", "aliases": ["cherry tomato"] },
+    "latin": "Solanum lycopersicum",
+    "family": "Solanaceae",
+    "kind": "vegetable",
+    "colour": "#C2452D"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Plant deeper than it sat in the pot, so only the top few leaves show; strip the leaves that would end up underground. The buried stem grows roots." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "weeksToTransplant": 6, "notes": "Raise seedlings somewhere warm and plant out once the soil is at least 16 °C." },
+      { "method": "cutting", "ok": true, "beginnerFriendly": false, "notes": "Side shoots pinched off a healthy plant can be planted straight into the ground to root." },
+      { "method": "direct seed", "ok": false, "beginnerFriendly": false, "notes": "Slow and patchy; seedlings give a much earlier crop." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 45, "betweenRows": 120 },
+    "squares": 4,
+    "heightCm": [60, 200],
+    "spreadCm": [50, 80],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 40 },
+    "climbs": true,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 7, "water": "medium", "ph": [6, 7], "frost": "tender", "heat": "medium", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 14, "growMax": 33, "frostTender": true, "nightMax": 22, "humidTender": true },
+  "care": [
+    { "kind": "stake or trellis", "when": { "after": "transplant", "weeks": 0 }, "howTo": "Push in a stake when you plant; tall types need one about 2 m high. Tie the stem on loosely with something stretchy.", "why": "A stake put in later can spear the roots, and laden stems snap.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Water deeply at the base when the top few centimetres are dry; keep it even, especially once flowers and fruit appear.", "why": "Uneven watering is the main cause of blossom end rot.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "transplant", "weeks": 2 }, "howTo": "Spread straw mulch around the plant once the soil has warmed.", "why": "Holds moisture steady and keeps soil off the lower leaves.", "skill": "easy" },
+    { "kind": "feed", "when": { "every": 2, "unit": "weeks", "during": "picking" }, "howTo": "Give a liquid feed such as diluted chook manure; go easy on high-nitrogen fertiliser.", "why": "Too much nitrogen gives leaves instead of fruit.", "skill": "easy" },
+    { "kind": "pinch out", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Rub out some side shoots between the main stem and leaf stems while they are small, and take off old lower leaves.", "why": "Better air flow means less fungal disease.", "skill": "moderate", "optional": true },
+    { "kind": "check for pests", "when": { "after": "flowering", "weeks": 2 }, "howTo": "Look for caterpillar holes, mites and stung fruit; pick fruit as it colours and ripen it indoors where fruit fly is about.", "why": "Fruit fly, caterpillars and mites can ruin a crop quickly.", "skill": "easy" },
+    { "kind": "protect from heat", "when": { "climate": "hottest weeks" }, "howTo": "Put shadecloth over the plants on the hottest afternoons.", "why": "Harsh sun scorches leaves and sunburns fruit.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 75,
+    "pickWeeks": 10,
+    "signs": "The fruit has turned colour but is still firm.",
+    "how": "Twist or snip off with the green cap. In very hot weather pick a little early so fruit doesn't split.",
+    "storage": "On the bench out of direct sun, not in the fridge. Green fruit ripens in a paper bag with a banana.",
+    "keepsDays": [3, 7]
+  },
+  "yield": { "basis": "per plant", "low": 4.5, "typical": 6.8, "high": 9, "rampYears": 1 },
+  "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": ["basil", "marigold"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "basil", "why": "Likes the same warm, sunny bed and steady water; it is also said to keep aphids and whitefly away.", "evidence": "traditional" },
+      { "id": "carrot", "why": "Carrots use the soil under the tomato without competing for light.", "evidence": "practical" },
+      { "id": "marigold", "why": "French marigolds are said to keep root-knot nematodes down.", "evidence": "traditional" }
+    ],
+    "apart": [
+      { "id": "potato", "why": "Same family: they share pests and diseases such as wilts, so keep them in different beds.", "evidence": "practical" },
+      { "id": "pumpkin", "why": "Pumpkin vines smother staked tomatoes, and gardeners are told not to grow the two together.", "evidence": "traditional" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["ripe fruit"],
+    "uses": "Raw in salads and lunchboxes, cooked into sauces and soups.",
+    "mealTags": ["salad", "sauce", "snack", "lunchbox", "soup", "preserve"],
+    "kids": { "snackable": true, "sweet": true },
+    "foodGroup": "salad"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 5, "high": 10, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["leaves", "stems", "green unripe fruit"],
+    "pets": { "dogs": "toxic", "cats": "toxic", "horses": "toxic", "chickens": "unknown" },
+    "children": "Only the ripe fruit is food. Leaves, stems and green fruit contain solanine and shouldn't be eaten."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Seedlings take off in warm weather, and cherry types crop heavily, but tall types need staking and steady water.",
+    "mistakes": ["Planting out before the soil warms.", "Putting the stake in after the roots have spread.", "Watering on and off, which causes blossom end rot.", "Crowding plants so fungal disease spreads."],
+    "firstYear": "Start with one or two cherry tomato seedlings and a tall stake each."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190", "checked": "2026-12-12" },
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/tomato-plant", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tomato-tips/13618668", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tomato-tips/13618668", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/tomatoes/", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Spacing for staked tomatoes (US)." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tomato-tips/13618668", "checked": "2026-12-12", "note": "Height and stake height." }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/tomatoes/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tomato-tips/13618668", "checked": "2026-12-12" }
+      ],
+      "climate": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tomato-tips/13618668", "checked": "2026-12-12", "note": "Values kept from the prototype; ABC gives soil at least 16 °C to plant out." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/tomatoes/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tomato-tips/13618668", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/tomatoes/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190", "checked": "2026-12-12" }
+      ],
+      "yield": [{ "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Staked tomato, 10 to 20 lb per plant, New York." }],
+      "neighbours": [{ "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12", "note": "Pumpkin page advises against growing pumpkin with tomatoes or potatoes." }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/tomato-plant", "checked": "2026-12-12" }]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
+      "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "SGA and the ABC plant finder use the older name Lycopersicon esculentum. Climate rules kept from the prototype (src/domain/plants.ts)."
+  }
+}

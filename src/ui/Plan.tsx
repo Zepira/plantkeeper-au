@@ -4,7 +4,7 @@ import Svg, { Circle, G, Line, Rect } from 'react-native-svg';
 import { ArrowLeft, BookOpen, CalendarPlus, CaretRight, Copy, ListChecks, Plant as PlantIcon, CalendarBlank } from 'phosphor-react-native';
 import type { Climate, Cycle, Plant } from '../domain/types';
 import { Job, YEAR_W, ZONES, cycleOf, jobsFor, windows, windowWords, zoneOf } from '../domain/windows';
-import { COLOUR } from '../domain/plants';
+import { colourOf } from '../domain/plants';
 import { Garden, usedIn } from '../domain/garden';
 import { Picker } from './Picker';
 import { Year } from './Year';
@@ -157,13 +157,13 @@ function GardenCard({ garden, plants, counts }: { garden: Garden; plants: Plant[
         <Text style={[text.strong, over && { color: T.red }]}>{used} of {garden.capacity} {unit}</Text>
       </View>
       <View style={{ flexDirection: 'row', gap: 3, height: 16, borderRadius: 8, overflow: 'hidden', backgroundColor: T.tile, marginTop: 8 }}>
-        {plants.map(p => <View key={p.id} style={{ flex: garden.costOf(p) * (counts[p.id] || 1), backgroundColor: COLOUR[p.id] }} />)}
+        {plants.map(p => <View key={p.id} style={{ flex: garden.costOf(p) * (counts[p.id] || 1), backgroundColor: colourOf(p) }} />)}
         {garden.capacity - used > 0 && <View style={{ flex: garden.capacity - used }} />}
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
         {plants.map(p => (
           <View key={p.id} style={chip}>
-            <View style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: COLOUR[p.id] }} />
+            <View style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: colourOf(p) }} />
             <Text style={{ fontFamily: F.medium, fontSize: 15, color: T.ink }}>{p.name}</Text>
             <Text style={{ fontFamily: F.sans, fontSize: 15, color: T.ink2 }}>{counts[p.id] || 1}</Text>
           </View>
@@ -252,7 +252,7 @@ function GuideView({ kind, plants, counts, climate, cycles, onBack }: { kind: 'c
             const what = p.start === 'sow' ? 'Seed packet' : p.start === 'seedling' ? `${n} seedling${n === 1 ? '' : 's'} (or seed to raise in punnets)` : `Seed packet or ${n} seedling${n === 1 ? '' : 's'}`;
             return (
               <View key={p.id} style={{ flexDirection: 'row', gap: 12, paddingVertical: 14, borderTopWidth: 1, borderColor: T.hair }}>
-                <View style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: COLOUR[p.id], marginTop: 6 }} />
+                <View style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: colourOf(p), marginTop: 6 }} />
                 <Text style={[text.strong, { width: 130 }]}>{p.name}</Text>
                 <Text style={[text.body, { flex: 1 }]}>{what}{c ? `, needed by ${shortDate(dateOfWeek(c.punnets ?? c.out))}` : ''}</Text>
               </View>

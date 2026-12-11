@@ -38,14 +38,16 @@ describe('recommendStarters', () => {
   });
 
   it('picks this season\'s food they eat, when the season suits', () => {
-    expect(ids(recommendStarters(family, COOL, CATALOGUE, '2026-10-15').season)).toEqual(['tomato']);
-    expect(ids(recommendStarters(family, COOL, CATALOGUE, '2026-06-15').season)).toEqual([]); // winter: not tomato time
+    const spring = ids(recommendStarters(family, COOL, CATALOGUE, '2026-10-15').season);
+    expect(spring[0]).toBe('tomato'); // what they love comes first; other foods can follow
+    expect(ids(recommendStarters(family, COOL, CATALOGUE, '2026-06-15').season)).not.toContain('tomato'); // winter
   });
 
   it('never suggests a food the family won\'t eat, however good it is', () => {
     const r = recommendStarters(ask({ ...family, dislikes: { lemon: true } }), COOL, CATALOGUE, '2026-10-15');
     expect(ids(r.tree)).not.toContain('lemon');
-    expect(ids(r.season)).not.toContain('asparagus'); // nobody ticked it
+    const tom = recommendStarters(ask({ foods: { lemon: 'some' }, dislikes: { tomato: true } }), COOL, CATALOGUE, '2026-10-15');
+    expect(ids(tom.season)).not.toContain('tomato');
   });
 
   it('gives easy herbs, and an easy first garden when the questions were skipped', () => {

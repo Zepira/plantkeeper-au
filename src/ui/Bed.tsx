@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { Cycle, Plant, Stage } from '../domain/types';
 import { STAGE_WORD, grownAt, stageAt } from '../domain/windows';
-import { COLOUR } from '../domain/plants';
+import { colourOf } from '../domain/plants';
 import { Garden, arrange, gridIn, layoutBed, metres, usedIn } from '../domain/garden';
 import { dateOfWeek, shortDate } from './util';
 import { SANS, SANS_SEMI, T, card, quiet, quietText, text } from './theme';
@@ -78,7 +78,7 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
               {Array.from({ length: cols - 1 }, (_, i) => <Line key={'v' + i} x1={(i + 1) * cell} y1={0} x2={(i + 1) * cell} y2={h} stroke={T.hair2} strokeWidth={0.5} />)}
               {Array.from({ length: rows - 1 }, (_, i) => <Line key={'h' + i} x1={0} y1={(i + 1) * cell} x2={w} y2={(i + 1) * cell} stroke={T.hair2} strokeWidth={0.5} />)}
               {lay.blocks.map(b => {
-                const colour = COLOUR[b.plant.id] || T.plantFallback, n = counts[b.plant.id] || 1, bw = b.w * cell, bh = b.h * cell;
+                const colour = colourOf(b.plant), n = counts[b.plant.id] || 1, bw = b.w * cell, bh = b.h * cell;
                 const strip = bh >= 50 && bw >= 34 ? 22 : 0, roomH = bh - strip;
                 const { across, down } = gridIn(n, bw, roomH);
                 const cw = bw / across, ch = roomH / down, R = Math.max(1.5, Math.min(cw, ch) / 2 - Math.max(2, Math.min(cw, ch) * 0.08));
@@ -109,7 +109,7 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
       {lay?.apart.map(([a, b, why], i) => <Text key={'a' + i} style={[text.body, { marginTop: 10 }]}><Text style={{ color: T.red, fontFamily: 'Inter_600SemiBold' }}>⊘ {a.name} and {b.name.toLowerCase()} are side by side and should be apart. </Text>{why}.</Text>)}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
         {plants.map(p => {
-          const st = stage(p), fill = st === 'pick' ? COLOUR[p.id] : st === 'growing' ? T.grow : st === 'punnets' ? T.white : 'transparent';
+          const st = stage(p), fill = st === 'pick' ? colourOf(p) : st === 'growing' ? T.grow : st === 'punnets' ? T.white : 'transparent';
           return (
             <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minWidth: 190 }}>
               <View style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: fill, borderWidth: 1.5, borderColor: st === 'punnets' ? T.grow : T.hair2 }} />
@@ -147,7 +147,7 @@ function Slots({ garden, plants, counts, cycles, week, width }: { garden: Garden
             {pots && <Circle cx={cx + 4} cy={cy + 5} r={R} fill={T.shade} />}
             {pots && <Circle cx={cx} cy={cy} r={R} fill={T.white} stroke={T.ink} strokeWidth={1.5} />}
             <Circle cx={cx} cy={cy} r={R * 0.82} fill={T.paper} />
-            {p ? <Canopy x={cx} y={cy} R={R * 0.66} stage={stageAt(c, week)} grown={grownAt(c, week)} colour={COLOUR[p.id]} />
+            {p ? <Canopy x={cx} y={cy} R={R * 0.66} stage={stageAt(c, week)} grown={grownAt(c, week)} colour={colourOf(p)} />
               : <Circle cx={cx} cy={cy} r={R * 0.45} fill="none" stroke={T.ink2} strokeOpacity={0.5} strokeDasharray="2.5 2.5" />}
             {p && <SvgText x={cx} y={cy + d / 2 + 16} textAnchor="middle" fontSize={13} fill={T.ink} fontFamily={SANS_SEMI}>{p.name.length > 11 ? p.name.slice(0, 10) + '…' : p.name}</SvgText>}
           </G>

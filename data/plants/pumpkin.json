@@ -1,0 +1,133 @@
+{
+  "id": "pumpkin",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Pumpkin", "aliases": ["winter squash", "butternut", "Jap pumpkin", "Queensland Blue"] },
+    "latin": "Cucurbita maxima, C. moschata",
+    "family": "Cucurbitaceae",
+    "kind": "vegetable",
+    "colour": "#C9802F"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "notes": "Sow into a slight mound of compost-rich soil once the soil is at least 15 °C." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "In cool areas plant out once the soil is above 16 °C." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "weeksToTransplant": 4, "notes": "In cool areas start seed indoors in late winter so plants are ready when the weather warms." }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": { "inRow": 150, "betweenRows": 200 },
+    "squares": 12,
+    "heightCm": [30, 60],
+    "spreadCm": [200, 500],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 60, "minDepthCm": 40 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [5.8, 7], "frost": "tender", "heat": "high", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 35, "frostTender": true, "humidTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 4, "unit": "days", "during": "growing" }, "howTo": "Water in the morning at the base when the soil feels dry a finger deep; never use greywater.", "why": "Dry spells at flowering cut fruit set, and morning watering keeps leaves dry against mildew.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "planting", "weeks": 2 }, "howTo": "Mulch around the plants and let the vines root where they touch the ground.", "why": "Holds moisture, and extra roots give stronger vines and more fruit.", "skill": "easy" },
+    { "kind": "hand pollinate", "when": { "after": "flowering", "weeks": 1 }, "howTo": "If baby fruit yellow and drop, pick a male flower, peel back the petals and dab its pollen onto a female flower (the one with a bump at the base) in the morning.", "why": "Poor pollination is a common reason pumpkins fail to set.", "skill": "moderate", "optional": true },
+    { "kind": "check for pests", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Watch for powdery and downy mildew, aphids, and slugs and snails on young plants.", "why": "Mildew spreads fast in humid or wet weather.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "flowering", "weeks": 4 }, "howTo": "Slip straw or cardboard under ripening fruit.", "why": "Keeps fruit off damp soil so it doesn't rot or get eaten by insects.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 100,
+    "pickWeeks": 2,
+    "signs": "The skin is hard, the fruit sounds hollow when knocked, and the tendril nearest the fruit (or the whole vine) has died back.",
+    "how": "Cut with at least 5 cm of stalk left on, then leave the fruit in the sun for a few days to a week to harden the skin.",
+    "storage": "Cool, dark, dry and airy, once cured. Don't store damaged fruit.",
+    "keepsDays": [90, 300]
+  },
+  "yield": { "basis": "per plant", "low": 4.5, "typical": 6, "high": 13, "rampYears": 1 },
+  "permaculture": { "layer": "groundcover", "functions": ["ground cover", "pollinator attractor"], "zone": 2, "guild": ["nasturtium"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "nasturtium", "why": "Flowering plants nearby bring in bees for pollination.", "evidence": "practical" },
+      { "id": "beans", "why": "Part of the three-sisters planting; beans are said to feed the soil.", "evidence": "traditional" }
+    ],
+    "apart": [
+      { "id": "tomato", "why": "Gardeners are told not to grow pumpkins with tomatoes; the rambling vines also smother staked plants.", "evidence": "traditional" },
+      { "id": "potato", "why": "Gardeners are told not to grow pumpkins with potatoes.", "evidence": "traditional" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["mature fruit", "seeds"],
+    "uses": "Roasted, mashed and in soups; seeds roasted as a snack.",
+    "mealTags": ["roast", "soup", "baking"],
+    "kids": { "snackable": false, "sweet": true },
+    "foodGroup": "roots and storage"
+  },
+  "value": {
+    "band": "low",
+    "retailAud": { "low": 2, "high": 5, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "safe", "cats": "safe", "horses": "safe", "chickens": "unknown" },
+    "children": "Don't eat fruit that tastes very bitter."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy to grow and stores for months, but a vine takes a lot of room and fruit sometimes fail to set.",
+    "mistakes": ["Planting in too small a space.", "Picking before the skin hardens, so it won't store.", "Cutting fruit off without a stalk."],
+    "firstYear": "Give one vine a spare corner, or grow a small variety such as Golden Nugget in a big tub."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" },
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/buttercup-squash", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plow-into-summer/103216158", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12" }
+      ],
+      "climate": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12", "note": "Soil 15 °C or more to plant; needs above 22 °C to mature; mildew in humid weather. sowMin and growMax are Claude's reading of these, set to match the other cucurbits." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" }
+      ],
+      "yield": [
+        { "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Winter squash, 10 lb per plant." },
+        { "id": "psu-extension", "url": "https://extension.psu.edu/crop-yield-estimates-for-vegetables", "checked": "2026-12-12", "note": "Butternut 9.9 to 28.7 lb per plant marketable, average 15.9; buttercup average 10.6 (US trials)." }
+      ],
+      "neighbours": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12", "note": "Nasturtiums bring bees to cucurbits." }
+      ],
+      "safety": [
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/buttercup-squash", "checked": "2026-12-12", "note": "Cucurbita maxima squash listed non-toxic to dogs, cats and horses; 'pumpkin' itself has no entry." },
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash", "checked": "2026-12-12" }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "high", "space": "high", "site": "medium", "climate": "low", "care": "high",
+      "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Covers the common Australian pumpkins (Queensland Blue and Jarrahdale are C. maxima; butternut is C. moschata). Yield typical is Claude's middle value between the Cornell and Penn State figures."
+  }
+}

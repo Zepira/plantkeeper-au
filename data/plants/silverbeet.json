@@ -1,0 +1,359 @@
+{
+  "id": "silverbeet",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Silverbeet",
+      "aliases": [
+        "Swiss chard",
+        "chard",
+        "rainbow chard"
+      ]
+    },
+    "latin": "Beta vulgaris subsp. vulgaris (Cicla Group)",
+    "family": "Amaranthaceae",
+    "kind": "vegetable",
+    "colour": "#4F7A45"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      2
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 12,
+        "germDays": [
+          10,
+          14
+        ],
+        "needs": [
+          "soak"
+        ],
+        "notes": "Soak seed for a few hours, sow where it will grow, and thin when seedlings reach about 10 cm."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 5,
+        "sowDepthMm": 12,
+        "germDays": [
+          10,
+          14
+        ],
+        "needs": [
+          "soak"
+        ]
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 25,
+      "betweenRows": 50
+    },
+    "squares": 1,
+    "heightCm": [
+      40,
+      60
+    ],
+    "spreadCm": [
+      30,
+      45
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist, more often in hot weather.",
+      "why": "Dry plants turn bitter and bolt.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Side dress with manure or give a nitrogen-rich liquid feed.",
+      "why": "A leafy crop that is picked hard needs nitrogen.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Twist off the outer leaves at the base, leaving the centre to grow.",
+      "why": "Regular picking keeps new leaves coming.",
+      "skill": "easy"
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pinch out any flower stalk as it starts.",
+      "why": "Flowering ends leaf production.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check for snails and slugs after rain, especially on young plants; use beer traps or hand-pick at night.",
+      "why": "They can strip seedlings overnight.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 35,
+    "pickWeeks": 26,
+    "signs": "Outer leaves big enough to use, from about a month after planting out.",
+    "how": "Twist or cut outer stalks near the base.",
+    "storage": "Fridge, wrapped or bagged.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [
+      "radish"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "radish",
+        "why": "Fast radishes mark the row while silverbeet establishes.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "beetroot",
+        "why": "Same species, so they share leaf spot and pests; rotate them as one crop.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "stalks"
+    ],
+    "uses": "Cooked like spinach in pies, soups and stir-fries; young leaves raw in salads.",
+    "mealTags": [
+      "stir-fry",
+      "soup",
+      "baking",
+      "salad"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3,
+      "high": 5,
+      "per": "bunch",
+      "gramsPerUnit": 400,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Safe. Large old leaves are high in oxalic acid, so cook them."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Hard to kill and picked for months from a few plants.",
+    "mistakes": [
+      "Picking the centre leaves.",
+      "Letting it run to seed in heat or dry soil.",
+      "Ignoring snails on seedlings."
+    ],
+    "firstYear": "Plant four seedlings and pick outer leaves every week."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/silverbeet/9672070",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/silverbeet/9672070",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/silverbeet/9672070",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/beets",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "low",
+      "climate": "low",
+      "care": "high",
+      "harvest": "medium",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "medium",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "SGA advises cooler months in the tropics, hence humidTender. Climate numbers estimated. ASPCA lists Swiss chard under Beta vulgaris (non-toxic)."
+  }
+}

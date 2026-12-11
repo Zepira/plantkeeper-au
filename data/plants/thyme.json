@@ -1,0 +1,399 @@
+{
+  "id": "thyme",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Thyme",
+      "aliases": [
+        "Common thyme",
+        "Garden thyme"
+      ]
+    },
+    "latin": "Thymus vulgaris",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#7D8A5C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Small tip cuttings or rooted pieces from stems that have layered themselves."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lift and split an older clump with roots on each piece."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 8,
+        "sowDepthMm": 1,
+        "germTempC": [
+          15,
+          24
+        ],
+        "germDays": [
+          7,
+          21
+        ],
+        "needs": [
+          "light to germinate"
+        ],
+        "notes": "Species only; named varieties are grown from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 25,
+      "betweenRows": 30
+    },
+    "squares": 1,
+    "heightCm": [
+      10,
+      35
+    ],
+    "spreadCm": [
+      20,
+      40
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 15,
+      "minDepthCm": 15
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 35,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when the top few centimetres of soil are dry; less in cool weather.",
+      "why": "Thyme rots in soil that stays wet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 2
+      },
+      "howTo": "Shear off the spent flower heads and about a third of the growth.",
+      "why": "Brings fresh leafy growth and slows the plant going woody.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Use a thin layer of gravel or fine mulch, kept off the stems.",
+      "why": "Keeps leaves off damp soil and holds a little moisture.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "renew",
+      "when": {
+        "everyYears": 4,
+        "season": "spring"
+      },
+      "howTo": "Replace old woody plants with new cuttings or divisions.",
+      "why": "Plants thin out and go woody after a few years.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Refresh with a free-draining potting mix and make sure the pot drains.",
+      "why": "Thyme needs very good drainage in pots.",
+      "skill": "easy",
+      "optional": false,
+      "potsOnly": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 60,
+    "pickWeeks": 40,
+    "signs": "Stems long enough to snip without cutting into bare wood.",
+    "how": "Snip sprigs from the tips; strip leaves by running fingers down the stem.",
+    "storage": "Fridge in a damp paper towel, or dry the sprigs.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "rosemary",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "oregano",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "sage",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "mint",
+        "why": "Mint wants moist soil and will smother low thyme.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Stews, roasts, soups and stuffings.",
+    "mealTags": [
+      "herb",
+      "roast",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 15,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Safe to touch and taste."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Small, tough and happy in a pot; it just needs sun and sharp drainage.",
+    "mistakes": [
+      "Overwatering or heavy soil.",
+      "Planting in shade among taller plants.",
+      "Letting it go woody without a trim."
+    ],
+    "firstYear": "Start with a potted plant in a sunny pot or bed edge and trim after it flowers."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/thyme",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/mediterranean-mashup/12229698",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/mediterranean-mashup/12229698",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/thyme",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "safety": "medium",
+      "kitchen": "low",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md."
+  }
+}

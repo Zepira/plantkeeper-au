@@ -1,0 +1,366 @@
+{
+  "id": "carrot",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Carrot",
+      "aliases": []
+    },
+    "latin": "Daucus carota subsp. sativus",
+    "family": "Apiaceae",
+    "kind": "vegetable",
+    "colour": "#D07A2A"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 6,
+        "germDays": [
+          14,
+          21
+        ],
+        "needs": [],
+        "notes": "Sow thinly in a shallow trench and keep the seed bed damp until the seedlings are up."
+      },
+      {
+        "method": "punnet seed",
+        "ok": false,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Carrots don't transplant well."
+      },
+      {
+        "method": "seedling",
+        "ok": false,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Skip punnets of carrot seedlings; moved roots grow stunted or forked."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 5,
+      "betweenRows": 30
+    },
+    "perSquare": 16,
+    "squares": 1,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      10,
+      20
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the seed bed just damp until seedlings show, then water evenly.",
+      "why": "Seed dries out fast, and dry-then-soaked roots split.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 4
+      },
+      "howTo": "Thin to about 3 cm apart, then again to about 5 cm when the tops are hand-high.",
+      "why": "Crowded carrots stay thin and twisted.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a weak liquid feed low in nitrogen.",
+      "why": "Too much nitrogen grows leaves, not roots.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "sowing",
+        "weeks": 6
+      },
+      "howTo": "Mound soil or mulch over any orange shoulders that show.",
+      "why": "Exposed tops turn green and bitter.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for tunnels in roots you pull and for aphids on the leaves.",
+      "why": "Carrot fly larvae and aphids are the main pests.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 70,
+    "pickWeeks": 8,
+    "signs": "Shoulders about as wide as a thumb or wider at the soil line.",
+    "how": "Water the bed first, then ease them out with a fork under the row.",
+    "storage": "Twist off the tops and keep the roots in the fridge.",
+    "keepsDays": [
+      14,
+      28
+    ]
+  },
+  "yield": {
+    "basis": "per plant",
+    "low": 0.05,
+    "typical": 0.1,
+    "high": 0.15,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "root",
+    "functions": [
+      "beneficial-insect habitat"
+    ],
+    "zone": 1,
+    "guild": [
+      "tomato",
+      "lettuce",
+      "radish"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "tomato",
+        "why": "Carrot roots use the soil under the tomato without competing for light.",
+        "evidence": "practical"
+      },
+      {
+        "id": "lettuce",
+        "why": "Different root depths, so they share a bed well.",
+        "evidence": "practical"
+      },
+      {
+        "id": "radish",
+        "why": "Fast radishes mark the slow carrot row and are pulled before carrots need the space.",
+        "evidence": "practical"
+      },
+      {
+        "id": "spring-onion",
+        "why": "Said to confuse carrot fly with their smell.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "root",
+      "young leaves"
+    ],
+    "uses": "Raw in lunchboxes and salads, roasted, or in soups and stews.",
+    "mealTags": [
+      "salad",
+      "roast",
+      "soup",
+      "lunchbox",
+      "snack",
+      "stir-fry"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "roots and storage"
+  },
+  "value": {
+    "band": "low",
+    "retailAud": {
+      "low": 1.5,
+      "high": 3,
+      "per": "kg",
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Leaf sap can irritate sensitive skin in sun; otherwise safe."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy once up, but the tiny seed must stay damp for two to three weeks and stony or heavy soil gives forked roots.",
+    "mistakes": [
+      "Letting the seed bed dry out before seedlings appear.",
+      "Not thinning.",
+      "Digging in fresh manure or high-nitrogen fertiliser.",
+      "Sowing into stony or clay soil."
+    ],
+    "firstYear": "Try a short or round variety in a deep pot or raised bed of loose mix."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/carrot-flower",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "yield": [
+        {
+          "id": "lsu-agcenter-yields",
+          "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields",
+          "checked": "2026-12-12"
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/carrot-flower",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "medium",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype (src/domain/plants.ts). Yield converted from a US (Louisiana) per-row figure to per plant at 5 cm spacing; rough."
+  }
+}

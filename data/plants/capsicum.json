@@ -1,0 +1,122 @@
+{
+  "id": "capsicum",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Capsicum", "aliases": ["sweet pepper", "bell pepper"] },
+    "latin": "Capsicum annuum",
+    "family": "Solanaceae",
+    "kind": "vegetable",
+    "colour": "#A63A2B"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Plant out once the weather and soil have warmed." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "weeksToTransplant": 8, "germTempC": [20, 21], "notes": "Needs soil of about 20 °C to come up; in cool areas start it indoors or on a heat mat in late winter." },
+      { "method": "direct seed", "ok": false, "beginnerFriendly": false, "notes": "Too slow in the ground for most of Australia; frost-free warm areas only." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 50, "betweenRows": 60 },
+    "squares": 2,
+    "heightCm": [50, 90],
+    "spreadCm": [40, 60],
+    "rootDepthCm": 45,
+    "pot": { "minDiameterCm": 40, "minDepthCm": 35 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 7], "frost": "tender", "heat": "medium", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 34, "frostTender": true, "humidTender": true },
+  "care": [
+    { "kind": "stake or trellis", "when": { "after": "transplant", "weeks": 0 }, "howTo": "Put a sturdy stake beside each plant when you plant it.", "why": "Branches loaded with fruit can split.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Give a deep soak when the top few centimetres are dry; sandy soil needs it more often than clay.", "why": "Even moisture helps prevent blossom end rot.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "transplant", "weeks": 1 }, "howTo": "Spread mulch around the plants and water it in.", "why": "Keeps the soil evenly moist.", "skill": "easy" },
+    { "kind": "feed", "when": { "after": "flowering", "weeks": 2 }, "howTo": "Once the first fruit forms, feed with pelletised manure or a fruit-and-flower fertiliser, then about monthly; avoid high-nitrogen feeds.", "why": "Too much nitrogen gives leaves, not fruit.", "skill": "easy" },
+    { "kind": "net", "when": { "after": "flowering", "weeks": 2 }, "howTo": "Bag or net developing fruit where Queensland fruit fly is about.", "why": "Fruit fly maggots spoil the fruit from inside.", "skill": "moderate", "optional": true },
+    { "kind": "protect from heat", "when": { "climate": "hottest weeks" }, "howTo": "Rig 30 to 50% shadecloth over the plants in very hot spells.", "why": "Heat makes flowers drop and sunburns fruit.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 70,
+    "pickWeeks": 8,
+    "signs": "Full size and firm. Green fruit is edible; leave it on to turn red, yellow or orange, but don't let it go soft.",
+    "how": "Cut the stalk with secateurs rather than pulling, which can break the branch.",
+    "storage": "In the fridge crisper.",
+    "keepsDays": [5, 10]
+  },
+  "yield": { "basis": "per plant", "low": 0.6, "typical": 1.8, "high": 2.9, "rampYears": 1 },
+  "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": ["basil"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "tomato", "why": "Same warmth, water and timing, so they share a bed easily.", "evidence": "practical" },
+      { "id": "basil", "why": "Basil is said to keep aphids away.", "evidence": "traditional" },
+      { "id": "carrot", "why": "Carrots use a different part of the soil and stay low.", "evidence": "practical" }
+    ],
+    "apart": [
+      { "id": "potato", "why": "Same family; they share pests and diseases, so rotate them through different beds.", "evidence": "practical" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["fruit"],
+    "uses": "Raw strips for lunchboxes and salads, or roasted and in stir-fries.",
+    "mealTags": ["salad", "stir-fry", "roast", "lunchbox", "snack"],
+    "kids": { "snackable": true, "sweet": true },
+    "foodGroup": "salad"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 7, "high": 14, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Sweet capsicums are mild, but they look like chillies; label hot chilli plants if you grow both."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Slow to get going and needs a long warm season; seedlings planted too early sit and sulk.",
+    "mistakes": ["Planting out into cold soil.", "Feeding with high-nitrogen fertiliser.", "Letting the soil dry out between waterings."],
+    "firstYear": "Buy two or three seedlings once the weather is warm and stake them at planting."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12" }],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12", "note": "Perennial in warm climates, usually grown as an annual." }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12", "note": "Values kept from the prototype; ABC says it needs long warm summers." }],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12" }
+      ],
+      "yield": [
+        { "id": "psu-extension", "url": "https://extension.psu.edu/crop-yield-estimates-for-vegetables", "checked": "2026-12-12", "note": "Green bell pepper, marketable 1.3 to 6.3 lb per plant, average 3.9 (US trials)." },
+        { "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Peppers, 4 lb per plant." }
+      ],
+      "neighbours": [{ "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-12", "note": "Rotation: keep tomatoes, eggplants, potatoes and peppers out of the same patch for about three years." }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Capsicum annuum is not on the ASPCA list." }]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "medium", "space": "high", "site": "medium", "climate": "medium", "care": "high",
+      "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Climate rules kept from the prototype. Yield range is the top 'marketable' figure, converted from pounds, for US green bell peppers."
+  }
+}

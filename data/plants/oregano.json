@@ -1,0 +1,379 @@
+{
+  "id": "oregano",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Oregano",
+      "aliases": [
+        "Greek oregano",
+        "Wild marjoram"
+      ]
+    },
+    "latin": "Origanum vulgare",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#6E8B4E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      6
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Cuttings strike from half-hardened stems."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 8,
+        "sowDepthMm": 1,
+        "germTempC": [
+          18,
+          24
+        ],
+        "germDays": [
+          7,
+          14
+        ],
+        "needs": [
+          "light to germinate"
+        ],
+        "notes": "Seed-grown plants vary in flavour; Greek types are best bought as plants."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 40
+    },
+    "squares": 1,
+    "heightCm": [
+      20,
+      60
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 36,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when the soil is dry a finger deep; keep it on the dry side.",
+      "why": "A little dryness gives stronger flavour and avoids root rot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Cut stems back to a leafy pair once the plant spreads past about 20 cm.",
+      "why": "Regular picking keeps fresh growth coming and stops it going woody.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "After flowering, cut the old flowering stems back close to the base.",
+      "why": "Clears tired stems so new shoots come from the base.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "Lift the clump, split it into rooted pieces and replant the young outer parts.",
+      "why": "Old centres die out; dividing renews the plant.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Check shoot tips for aphids and hose them off.",
+      "why": "Aphids cluster on soft new growth.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 60,
+    "pickWeeks": 30,
+    "signs": "Plant has spread past about 20 cm; flavour peaks just before flowering.",
+    "how": "Cut stems back to a pair of leaves; use fresh or hang to dry.",
+    "storage": "Fridge for a few days, or dry and keep in a jar.",
+    "keepsDays": [
+      4,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "thyme",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "tomato",
+        "why": "Said to help tomatoes; its flowers also draw pollinators to the bed.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "mint",
+        "why": "Mint wants wetter soil and spreads into oregano.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Pizza, pasta sauces, Greek salads and roast vegetables.",
+    "mealTags": [
+      "herb",
+      "sauce",
+      "roast"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 15,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves (to pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Safe for people to eat; keep pets from chewing large amounts (mild stomach upset)."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Very easy from a potted plant; spreads happily in sun with little care.",
+    "mistakes": [
+      "Overwatering.",
+      "Never picking, so it goes woody."
+    ],
+    "firstYear": "Plant one potted oregano at a bed edge or in a pot and pick often."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oregano",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/mediterranean-mashup/12229698",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oregano",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "medium",
+      "kitchen": "low",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md. ASPCA lists oregano (as Origanum vulgare hirtum) as toxic to dogs, cats and horses, with mild stomach signs."
+  }
+}

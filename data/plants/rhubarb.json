@@ -1,0 +1,123 @@
+{
+  "id": "rhubarb",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Rhubarb", "aliases": ["pie plant"] },
+    "latin": "Rheum × hybridum",
+    "family": "Polygonaceae",
+    "kind": "vegetable",
+    "colour": "#A8434F"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [8, 20], "firstPickYear": 2, "selfSeeds": false, "deciduous": true },
+  "start": {
+    "methods": [
+      { "method": "crown", "ok": true, "beginnerFriendly": true, "notes": "Plant with the bud just above the soil, not buried." },
+      { "method": "division", "ok": true, "beginnerFriendly": true, "notes": "Split an old clump while it's dormant, keeping a bud and some root on each piece." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "notes": "Seedlings vary from the parent and take longer to crop." }
+    ],
+    "beginnerMethod": "crown"
+  },
+  "space": {
+    "spacingCm": { "inRow": 90, "betweenRows": 100 },
+    "squares": 9,
+    "heightCm": [50, 90],
+    "spreadCm": [90, 120],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 4, "water": "medium", "ph": [5.5, 6.5], "frost": "hardy", "heat": "low", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 5, "growMax": 30, "frostTender": false, "humidTender": true },
+  "care": [
+    { "kind": "feed", "when": { "season": "spring", "part": "early" }, "howTo": "Spread compost and aged manure around the crown, then give liquid seaweed as new leaves appear.", "why": "Rhubarb is a very hungry plant; well-fed crowns give thicker stalks.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water deeply so the soil stays moist but never boggy.", "why": "Dry plants make thin, stringy stalks.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "mid" }, "howTo": "Mulch around the plant, keeping it off the crown itself.", "why": "Holds moisture in; mulch on the crown can make it rot.", "skill": "easy" },
+    { "kind": "cut back", "when": { "after": "flowering", "weeks": 0 }, "howTo": "Snap off flower stalks at the base as soon as you see them.", "why": "Flowering takes energy away from the stalks you eat.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Look for snails and slugs on young stalks; in humid areas pick off spotted, rotting leaves.", "why": "Snails chew new growth and fungal spots spread in muggy weather.", "skill": "easy" },
+    { "kind": "divide", "when": { "everyYears": 5, "season": "winter", "fromYear": 5 }, "howTo": "Lift the clump while dormant and split it with a spade so each piece has a bud.", "why": "Old, crowded crowns get weaker; dividing renews them.", "skill": "moderate" },
+    { "kind": "repot", "when": { "everyYears": 2, "season": "winter" }, "howTo": "Refresh the potting mix with compost, or divide the crown if it fills the pot.", "why": "Pots run out of food quickly for such a hungry plant.", "skill": "moderate", "potsOnly": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 20,
+    "signs": "Stalks are thick, firm and coloured; leaves fully open.",
+    "how": "Pull the outer stalks down and sideways so they come away at the base. Always leave at least half the stalks.",
+    "storage": "Cut off the leaves and keep the stalks in the fridge.",
+    "keepsDays": [5, 14]
+  },
+  "yield": { "basis": "per m2 per crop", "low": 1.1, "typical": 1.6, "high": 2, "rampYears": 2 },
+  "permaculture": { "layer": "herb", "functions": ["mulch or biomass"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": { "companions": [], "apart": [] },
+  "kitchen": {
+    "eatParts": ["leaf stalks"],
+    "uses": "Stewed with sugar for crumbles, pies and jam.",
+    "mealTags": ["baking", "preserve"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": "fruit"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 4, "high": 7, "per": "bunch", "gramsPerUnit": 500, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["leaves (oxalic acid)"],
+    "pets": { "dogs": "toxic", "cats": "toxic", "horses": "toxic", "chickens": "unknown" },
+    "children": "Only the stalks are food. Cut the leaves off before bringing stalks inside and keep children from chewing the leaves."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy once a crown is settled in; it comes back every year with little work.",
+    "mistakes": ["Burying the crown, which rots it.", "Picking hard in the first year.", "Pulling every stalk at once.", "Eating or composting leaves where pets can reach them."],
+    "firstYear": "Plant a crown and leave it to settle for a year; start picking in its second season."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12" }
+      ],
+      "life": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12", "note": "Settle 12 months; crops for about 20 years." },
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12", "note": "Dies back in winter, regrows in spring." }
+      ],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/raspberries-and-rhubarb/9440534", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12", "note": "Spacing 80–100 cm." }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12", "note": "pH 5.5–6.5, well-drained, not a low-water crop, -3 °C damages leaves only." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/raspberries-and-rhubarb/9440534", "checked": "2026-12-12", "note": "Full sun to deep shade." }
+      ],
+      "climate": [
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12", "note": "Best in cool climates; fungal trouble in the subtropics; crowns planted in winter. sowMin and growMax are our estimates." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12" }
+      ],
+      "yield": [
+        { "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-12", "note": "US farm figures per acre (red type), converted to kg/m²." }
+      ],
+      "safety": [
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/rhubarb", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12", "note": "Leaves hold toxic levels of oxalic acid." }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "medium", "value": "low", "safety": "high", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from SGA and ABC Gardening Australia pages; numbers not marked as sourced are estimates."
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "id": "garlic",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Garlic",
+      "aliases": []
+    },
+    "latin": "Allium sativum",
+    "family": "Amaryllidaceae",
+    "kind": "vegetable",
+    "colour": "#D9CFB8"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 30,
+        "needs": [],
+        "notes": "Split a bulb and plant single cloves, pointy end up, basal plate down. Use Australian-grown planting garlic, not imported supermarket bulbs."
+      }
+    ],
+    "beginnerMethod": "division"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 12,
+      "betweenRows": 15
+    },
+    "perSquare": 9,
+    "squares": 1,
+    "heightCm": [
+      40,
+      80
+    ],
+    "spreadCm": [
+      10,
+      20
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 5,
+    "growMax": 28,
+    "frostTender": false,
+    "dayLength": "intermediate"
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil damp for the first few weeks, then water only in long dry spells; stop as bulbs mature.",
+      "why": "Wet soil at the end rots bulbs; early dryness stunts them.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "planting",
+        "weeks": 4
+      },
+      "howTo": "Mulch with straw once the shoots are up.",
+      "why": "Garlic hates competing with weeds.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in a seaweed or worm tea about once a month.",
+      "why": "A long crop that likes steady, gentle feeding.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 0
+      },
+      "howTo": "Snap off flower stalks on hardneck types as they appear (they can be eaten).",
+      "why": "Stalks draw energy from the bulb.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check for aphids and thrips on leaves, and rust spots in damp weather.",
+      "why": "Few pests, but catching them early saves the bulbs.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 210,
+    "pickWeeks": 2,
+    "signs": "About seven to eight months after planting, when a third to half the leaves have browned and the clove ridges show on a test bulb.",
+    "how": "Loosen the soil with a fork and lift whole plants; don't knock bulbs together.",
+    "storage": "Cure whole plants for two to three weeks or longer in a dry, airy, shaded spot, then store dry and unwashed.",
+    "keepsDays": [
+      90,
+      300
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "root",
+    "functions": [
+      "pest confuser"
+    ],
+    "zone": 1,
+    "guild": [
+      "tomato",
+      "lettuce"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "tomato",
+        "why": "Said to help tomatoes when grown among them.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "lettuce",
+        "why": "Quick lettuce grows between the rows and is picked before the garlic needs the room.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "beans",
+        "why": "Said to hold back beans and peas.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "snow-peas",
+        "why": "Said to hold back beans and peas.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "bulb",
+      "green leaves",
+      "flower stalk"
+    ],
+    "uses": "A base flavour for most savoury cooking; young green stems used like chives.",
+    "mealTags": [
+      "sauce",
+      "stir-fry",
+      "roast",
+      "soup",
+      "herb"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 25,
+      "high": 40,
+      "per": "kg",
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Safe to eat; keep it away from dogs and cats."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Simple to plant and few pests, but it takes most of the year and needs the right variety for your climate.",
+    "mistakes": [
+      "Planting imported supermarket garlic.",
+      "Planting too late.",
+      "Letting weeds crowd it.",
+      "Leaving it in the ground too long, so bulbs split."
+    ],
+    "firstYear": "Buy local planting garlic suited to your area and plant it as the weather cools."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/harvesting-and-storing-garlic/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/harvesting-and-storing-garlic/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/harvesting-and-storing-garlic/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garlic",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "high",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "high",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Planted as the weather cools, picked late spring or summer. dayLength and climate numbers are estimates; varieties differ (softneck for warm temperate, hardneck for cool). ASPCA lists garlic under Liliaceae; current family is Amaryllidaceae."
+  }
+}

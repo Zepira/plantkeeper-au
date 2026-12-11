@@ -1,0 +1,399 @@
+{
+  "id": "lemongrass",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Lemongrass",
+      "aliases": [
+        "Lemon grass",
+        "West Indian lemongrass"
+      ]
+    },
+    "latin": "Cymbopogon citratus",
+    "family": "Poaceae",
+    "kind": "herb",
+    "colour": "#A8B860"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      8
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Split a clump into rooted pieces and replant once frosts are over."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Fresh shop stalks with the base intact often root in a glass of water in about two weeks."
+      },
+      {
+        "method": "punnet seed",
+        "ok": false,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Rarely grown from seed."
+      }
+    ],
+    "beginnerMethod": "division"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 90,
+      "betweenRows": 90
+    },
+    "squares": 4,
+    "heightCm": [
+      70,
+      150
+    ],
+    "spreadCm": [
+      60,
+      100
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 18,
+    "growMax": 40,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 4,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist through warm weather; never let pots dry out.",
+      "why": "It grows fast and thirsty in heat.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a nitrogen-rich liquid feed through the warm months.",
+      "why": "Leafy grasses need plenty of nitrogen.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Move pots under the eaves or to a sheltered, sunny wall.",
+      "why": "Frost kills it in the ground in cold areas.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Once it starts growing again, trim off the old dead leaves.",
+      "why": "Leaving dead foliage over winter protects the base.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Lift the clump, split off young rooted pieces and replant them.",
+      "why": "Gives fresh, productive plants.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "pot on",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Move into a bigger pot or split the clump.",
+      "why": "Clumps fill pots fast.",
+      "skill": "moderate",
+      "optional": false,
+      "potsOnly": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 120,
+    "pickWeeks": 20,
+    "signs": "Stalks about 1–1.5 cm thick at the base.",
+    "how": "Cut or twist off the oldest outer stalks at ground level and peel off the tough outer layers.",
+    "storage": "Fridge wrapped, or chop and freeze for months.",
+    "keepsDays": [
+      7,
+      14
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "mulch or biomass"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": true
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "vietnamese-mint",
+        "why": "Both like warmth and moist soil.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "lower stems",
+      "leaves"
+    ],
+    "uses": "Curries, soups, stir-fries and tea; the leaves suit tea.",
+    "mealTags": [
+      "soup",
+      "stir-fry",
+      "drink"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 80,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [
+      "whole plant (to pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Safe to eat; the leaf edges are sharp and can cut small hands."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy and fast in warm areas; needs winter shelter where it frosts.",
+    "mistakes": [
+      "Planting out before the weather warms.",
+      "Leaving it in the ground where frosts are hard."
+    ],
+    "firstYear": "Start a division or rooted shop stalk once it is warm, in a big pot if you get frost."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        }
+      ],
+      "life": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-holes-in-leaves-dead-seedlings-lemongrass/101534064",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-holes-in-leaves-dead-seedlings-lemongrass/101534064",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "site": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/spice-it-up/9437296",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/spice-it-up/9437296",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-holes-in-leaves-dead-seedlings-lemongrass/101534064",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-12",
+          "note": "US (Florida) conditions"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "safety": "medium",
+      "kitchen": "low",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md. Most size, spacing and harvest values come from a US (Florida) extension page."
+  }
+}

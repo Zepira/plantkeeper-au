@@ -1,0 +1,367 @@
+{
+  "id": "perennial-basil",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Perennial basil",
+      "aliases": [
+        "African blue basil"
+      ]
+    },
+    "latin": "Ocimum kilimandscharicum × O. basilicum",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#6B5B8A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy a potted plant from a nursery."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Tip cuttings strike easily in warm weather."
+      },
+      {
+        "method": "punnet seed",
+        "ok": false,
+        "beginnerFriendly": false,
+        "notes": "Most plants sold as perennial basil are hybrids raised from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4,
+    "heightCm": [
+      60,
+      100
+    ],
+    "spreadCm": [
+      60,
+      90
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 4,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water when the top few centimetres of soil are dry.",
+      "why": "It needs only moderate water once settled.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in liquid seaweed or worm wee.",
+      "why": "Keeps leafy growth coming.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pick tips and leaves often.",
+      "why": "Keeps the bush compact and leafy.",
+      "skill": "easy"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "early",
+        "fromYear": 2
+      },
+      "howTo": "Cut the whole bush back by about a third.",
+      "why": "Stops it getting woody and sparse.",
+      "skill": "easy"
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Cover it on frosty nights, or keep a rooted cutting in a pot under shelter.",
+      "why": "Frost can kill it back or kill it outright.",
+      "skill": "easy"
+    },
+    {
+      "kind": "renew",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "Strike fresh cuttings and replace the old plant.",
+      "why": "Old plants get woody and less leafy.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 30,
+    "pickWeeks": 40,
+    "signs": "The plant is bushy and putting on new tips.",
+    "how": "Pinch or snip tips just above a pair of leaves.",
+    "storage": "Stems in a glass of water on the bench.",
+    "keepsDays": [
+      2,
+      5
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "beneficial-insect habitat"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "zucchini",
+        "why": "Its long flowering draws bees, which pollinate zucchini.",
+        "evidence": "practical"
+      },
+      {
+        "id": "pumpkin",
+        "why": "Its long flowering draws bees, which pollinate pumpkin.",
+        "evidence": "practical"
+      },
+      {
+        "id": "tomato",
+        "why": "Said to help tomatoes, as sweet basil is.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Used like basil but stronger; best in cooked dishes and tea.",
+    "mealTags": [
+      "sauce",
+      "herb",
+      "stir-fry",
+      "drink"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4.5,
+      "per": "bunch",
+      "gramsPerUnit": 40,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy, long-lived and bee-friendly in warm areas; struggles where frosts are hard.",
+    "mistakes": [
+      "Expecting it to taste like sweet basil.",
+      "Leaving it unpruned until it goes woody."
+    ],
+    "firstYear": "Plant one in a sunny, sheltered spot and pick it often."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/compost-collective/11207798",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/botanical-beverages/13353866",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/ocimum/9442206",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/ocimum/9442206",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12",
+          "note": "Height only; spacing, spread and pot size are estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/ocimum/9442206",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/basil",
+          "checked": "2026-12-12",
+          "note": "Only O. basilicum is listed (non-toxic to dogs and cats); this hybrid is not, so pets are unknown."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "low",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "safety": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Taken to mean the African blue type (O. kilimandscharicum × O. basilicum). Nurseries use \"perennial basil\" for several plants; ABC Gardening Australia has also used it for O. gratissimum. Daleys lists it only as Ocimum sp. Retail price is a sweet-basil stand-in; perennial basil leaves are not sold in shops."
+  }
+}

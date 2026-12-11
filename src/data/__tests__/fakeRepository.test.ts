@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_GARDEN } from '../../domain/garden';
-import { PLANTS } from '../../domain/plants';
+import { RECORDS as PLANTS } from '../catalogue';
 import { FakePlantKeeperRepository } from '../fakeRepository';
 
 const plan = { name: 'My garden', postcode: '3175', garden: DEFAULT_GARDEN, selected: ['tomato'], counts: { tomato: 2 } };

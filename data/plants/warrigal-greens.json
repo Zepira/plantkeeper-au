@@ -1,0 +1,423 @@
+{
+  "id": "warrigal-greens",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Warrigal greens",
+      "aliases": [
+        "New Zealand spinach",
+        "Native spinach"
+      ]
+    },
+    "latin": "Tetragonia tetragonioides",
+    "family": "Aizoaceae",
+    "kind": "bush food",
+    "colour": "#5C7F4A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 10,
+        "germTempC": [
+          15,
+          25
+        ],
+        "germDays": [
+          10,
+          28
+        ],
+        "needs": [
+          "soak"
+        ],
+        "notes": "Hard seed; soaking overnight is often advised to speed it up."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 5,
+        "sowDepthMm": 10,
+        "germTempC": [
+          15,
+          25
+        ],
+        "germDays": [
+          10,
+          28
+        ],
+        "needs": [
+          "soak"
+        ]
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Stem pieces root easily, and sprawling stems often root where they touch the soil."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 90
+    },
+    "squares": 4,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 3,
+    "water": "medium",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "high",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in dry spells; avoid soggy soil.",
+      "why": "Tough and drought hardy, but leaves are more tender with steady water.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pick the soft tips, the top few leaves of each stem.",
+      "why": "Tips are the tastiest and picking keeps it bushy.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Trim sprawling stems and pull unwanted self-sown seedlings.",
+      "why": "It spreads to about 2 m and self-seeds freely.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Check young plants for snails and slugs after rain.",
+      "why": "Soft seedlings are easy prey.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Cover plants on frosty nights or let them die back and self-seed.",
+      "why": "Frost kills the plant.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 56,
+    "pickWeeks": 20,
+    "signs": "Leafy stems with plenty of soft new tips.",
+    "how": "Pinch or snip off the top 5–10 cm of stems.",
+    "storage": "Fridge in a bag; blanch before eating or freezing.",
+    "keepsDays": [
+      2,
+      5
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover",
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": true
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "young stems"
+    ],
+    "uses": "Blanched, then used like spinach in pies, stir-fries, pesto and quiche.",
+    "mealTags": [
+      "stir-fry",
+      "soup",
+      "baking"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 4,
+      "high": 8,
+      "per": "bunch",
+      "gramsPerUnit": 150,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [
+      "raw leaves and stems (high in oxalate)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Don't eat it raw. Blanch leaves in boiling water for about 3 minutes and throw the water away before using; young leaves are higher in oxalate than older ones."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Native, tough, salt and shade tolerant, and it self-seeds.",
+    "mistakes": [
+      "Eating it raw or keeping the blanching water.",
+      "Letting it smother nearby beds.",
+      "Expecting it to survive frost."
+    ],
+    "firstYear": "Plant one or two seedlings at a bed edge or under a fruit tree, pick tips often, and always blanch before eating."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/sip_nz_spinach.html",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/sip_nz_spinach.html",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/made-for-shade/13609634",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/warrigal-greens/9672714",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/sip_nz_spinach.html",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/made-for-shade/13609634",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "scu-news",
+          "url": "https://www.scu.edu.au/news/2015/research-holds-the-key-to-more-native-spinach-on-our-dinner-plates.php",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/warrigal-greens/9672714",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/made-for-shade/13609634",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/warrigal-greens/9672714",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/sip_nz_spinach.html",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/native-nibbles/9440302",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "scu-news",
+          "url": "https://www.scu.edu.au/news/2015/research-holds-the-key-to-more-native-spinach-on-our-dinner-plates.php",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=8471",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/native-nibbles/9440302",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/made-for-shade/13609634",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "fieldSources": {
+      "safety.pets": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+          "checked": "2026-12-12",
+          "note": "Not listed; pet risk unknown"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "high",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "high",
+      "kitchen": "medium",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md. Cycle: Victorian Resources Online calls it an annual; it can persist as a short-lived perennial in frost-free areas."
+  }
+}

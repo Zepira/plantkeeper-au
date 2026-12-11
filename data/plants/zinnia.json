@@ -1,0 +1,94 @@
+{
+  "id": "zinnia",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Zinnia", "aliases": [] },
+    "latin": "Zinnia elegans",
+    "family": "Asteraceae",
+    "kind": "flower",
+    "colour": "#B8456A"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "notes": "Sow into warm, moist soil once frost has passed; seedlings come up quickly." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": true, "weeksToTransplant": 4 },
+      { "method": "seedling", "ok": true, "beginnerFriendly": true }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": { "inRow": 30, "betweenRows": 30 },
+    "squares": 1,
+    "heightCm": [30, 100],
+    "spreadCm": [30, 40],
+    "rootDepthCm": 40,
+    "pot": { "minDiameterCm": 30, "minDepthCm": 30 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 7.5], "frost": "tender", "heat": "high", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 37, "frostTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water the soil, not the leaves, so it stays moist.", "why": "It copes with dry spells but flowers best with steady water; wet leaves invite mildew.", "skill": "easy" },
+    { "kind": "feed", "when": { "every": 3, "unit": "weeks", "during": "picking" }, "howTo": "Give a liquid fertiliser.", "why": "Keeps the flowers coming.", "skill": "easy" },
+    { "kind": "deadhead", "when": { "every": 1, "unit": "weeks", "during": "picking" }, "howTo": "Cut flowers for the vase or snip off faded heads before they set seed.", "why": "The more you cut, the more it flowers.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Watch for white powdery mildew on leaves; give plants room for air to move.", "why": "Crowded plants in humid weather get mildew.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 12,
+    "signs": "Flowers fully open and stems firm just below the head.",
+    "how": "Cut long stems early in the day.",
+    "storage": "In a vase of clean water.",
+    "keepsDays": [5, 10]
+  },
+  "yield": null,
+  "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "beneficial-insect habitat"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": { "companions": [], "apart": [] },
+  "kitchen": {
+    "eatParts": ["none (grown for cut flowers)"],
+    "uses": "Grown for cut flowers and to bring butterflies and bees to the garden.",
+    "mealTags": [],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": null
+  },
+  "value": { "band": "low", "retailAud": null },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "safe", "cats": "safe", "horses": "safe", "chickens": "unknown" }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Big seeds, quick to come up and little care once growing.",
+    "mistakes": ["Sowing into cold soil.", "Planting too close, which brings mildew.", "Growing Zinnia peruviana in Queensland or northern NSW, where it's a weed."],
+    "firstYear": "Sow a short row of Zinnia elegans in late spring and keep cutting for the house."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zinnia/9441502", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "ABC News cut-flower guide." }
+      ],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Annual." }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zinnia/9441502", "checked": "2026-12-12", "note": "From seed." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Sow in warm months; comes up quickly." }
+      ],
+      "space": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Cut varieties nearly 1 m tall. Spacing is our estimate." }],
+      "site": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zinnia/9441502", "checked": "2026-12-12", "note": "Full sun, moist well-drained soil, tolerates dry spells, long warm summers." }],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Dislikes frost; sown in warm months. sowMin and growMax kept from the prototype." }],
+      "care": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zinnia/9441502", "checked": "2026-12-12", "note": "Deadhead often, liquid feed." }],
+      "harvest": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Regular cutting brings more blooms. Days and weeks kept from the prototype." }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/zinnia", "checked": "2026-12-12" }]
+    },
+    "confidence": {
+      "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from ABC Gardening Australia and ABC News pages. Climate rules are the prototype's values, kept unchanged."
+  }
+}

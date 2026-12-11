@@ -5,7 +5,8 @@ import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
 import type { Climate, Plant } from './src/domain/types';
-import { PLANTS } from './src/domain/plants';
+import { PLANTS } from './src/data/catalogue';
+import { toEnginePlant } from './src/domain/catalogue';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { climateFor } from './src/data/climate';
 import { SavedPlan, repository, useUser } from './src/data/backend';
@@ -30,7 +31,7 @@ export default function App() {
   const [saving, setSaving] = useState<'saved' | 'saving' | 'error' | null>(null);
   const loadedFor = useRef<string | null>(null);
 
-  useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogue(list)); }, []);
+  useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogue(list.map(toEnginePlant))); }, []);
   useEffect(() => { keep.set(KEY, plan); }, [plan]);
 
   // Climate follows the postcode.

@@ -5,7 +5,7 @@ import { ArrowsHorizontal, Play, Snowflake, Stop as StopIcon } from 'phosphor-re
 import SunCalc from 'suncalc';
 import type { Climate, Cycle, Plant } from '../domain/types';
 import { YEAR_W, muggyAt } from '../domain/windows';
-import { COLOUR } from '../domain/plants';
+import { colourOf } from '../domain/plants';
 import { MONTHS, dateOfWeek, monthWeek, shortDate, todayWeek } from './util';
 import { F, SANS, SANS_SEMI, T, card, text } from './theme';
 
@@ -141,7 +141,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
                   <G>
                     {c.punnets != null && bar('a', c.punnets, c.out, T.punnets, true, false)}
                     {bar('b', c.out, c.pickStart, T.grow, c.punnets == null, false)}
-                    {bar('c', c.pickStart, c.pickEnd, COLOUR[p.id] || T.plantFallback, false, true)}
+                    {bar('c', c.pickStart, c.pickEnd, colourOf(p), false, true)}
                   </G>
                 ) : !narrow && <SvgText x={labelW + 8} y={rowH / 2 + 5} fontSize={14} fill={T.ink2} fontFamily={SANS}>Not suited to this climate</SvgText>}
               </G>

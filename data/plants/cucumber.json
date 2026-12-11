@@ -1,0 +1,121 @@
+{
+  "id": "cucumber",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Cucumber", "aliases": ["Lebanese cucumber", "apple cucumber", "gherkin"] },
+    "latin": "Cucumis sativus",
+    "family": "Cucurbitaceae",
+    "kind": "vegetable",
+    "colour": "#5F9150"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "notes": "Sow into a low mound of compost-rich soil once it is warm; keep the seed damp, not soggy, until it comes up." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "In cool areas wait until the soil is above 16 °C before planting out." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "weeksToTransplant": 3, "notes": "Plant out young; cucurbits dislike root disturbance." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 40, "betweenRows": 100 },
+    "squares": 4,
+    "heightCm": [150, 200],
+    "spreadCm": [50, 100],
+    "rootDepthCm": 45,
+    "pot": { "minDiameterCm": 35, "minDepthCm": 30 },
+    "climbs": true,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "high", "ph": [6, 7], "frost": "tender", "heat": "medium", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 34, "frostTender": true, "humidTender": true },
+  "care": [
+    { "kind": "stake or trellis", "when": { "after": "planting", "weeks": 0 }, "howTo": "Put up a trellis, fence panel or wire frame for the vine to climb.", "why": "Saves space, keeps fruit clean and lets air through the leaves.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 2, "unit": "days", "during": "growing" }, "howTo": "Water the soil early in the morning, not the leaves; drip under mulch is ideal.", "why": "Dry plants give bitter fruit, and wet leaves get mildew.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "planting", "weeks": 2 }, "howTo": "Lay 5 to 7 cm of clean straw mulch around the plants.", "why": "Keeps roots cool and moist and fruit off the soil.", "skill": "easy" },
+    { "kind": "pinch out", "when": { "after": "planting", "weeks": 4 }, "howTo": "Pinch out the growing tip once the vine has about six leaves.", "why": "It branches, and the side shoots carry the fruit.", "skill": "moderate", "optional": true },
+    { "kind": "feed", "when": { "after": "flowering", "weeks": 1 }, "howTo": "Feed with a seaweed or potash-rich liquid when tiny fruit appear; avoid strong nitrogen feeds.", "why": "Potash helps flowers set fruit; nitrogen just makes leaves.", "skill": "easy" },
+    { "kind": "hand pollinate", "when": { "after": "flowering", "weeks": 1 }, "howTo": "If baby fruit shrivel, touch a male flower to the centre of a female flower (the one with a tiny cucumber behind it) in the morning.", "why": "Few bees means poor fruit set.", "skill": "moderate", "optional": true },
+    { "kind": "check for pests", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Look for white powdery mildew on leaves and for slugs and snails; spray mildew with 1 part milk to 10 parts water.", "why": "Mildew and snails are the main problems.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 8,
+    "signs": "Lebanese and salad types 15 to 20 cm long, gherkins 5 to 10 cm, apple cucumbers tennis-ball size. Pick slightly young rather than old.",
+    "how": "Cut with scissors or secateurs, leaving a short stalk; pulling can snap the vine.",
+    "storage": "In the fridge crisper.",
+    "keepsDays": [5, 10]
+  },
+  "yield": null,
+  "permaculture": { "layer": "vine", "functions": ["pollinator attractor"], "zone": 1, "guild": ["beans", "nasturtium"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "beans", "why": "Beans are said to add nitrogen that cucumbers use.", "evidence": "traditional" },
+      { "id": "nasturtium", "why": "Flowering plants nearby bring in the bees cucumbers need for pollination.", "evidence": "practical" },
+      { "id": "snow-peas", "why": "Listed as a good companion for peas in Australian garden lore.", "evidence": "traditional" }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": ["young fruit"],
+    "uses": "Sliced raw in salads, sandwiches and lunchboxes, or pickled.",
+    "mealTags": ["salad", "snack", "lunchbox", "preserve"],
+    "kids": { "snackable": true, "sweet": false },
+    "foodGroup": "salad"
+  },
+  "value": {
+    "band": "low",
+    "retailAud": { "low": 5, "high": 9, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "safe", "cats": "safe", "horses": "safe", "chickens": "unknown" },
+    "children": "Don't eat fruit that tastes very bitter."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Quick and productive in warm weather if it gets water and something to climb.",
+    "mistakes": ["Planting into cold soil.", "Letting plants dry out, which makes fruit bitter.", "Wetting the leaves late in the day, which invites mildew.", "Leaving fruit to grow too big."],
+    "firstYear": "Grow two seedlings up a trellis and pick every couple of days."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" },
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cucumber", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plow-into-summer/103216158", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430608", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430608", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plow-into-summer/103216158", "checked": "2026-12-12", "note": "Values kept from the prototype; ABC gives soil above 16 °C in cool areas." }],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430608", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/cucurbits/9432208", "checked": "2026-12-12" }
+      ],
+      "harvest": [{ "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" }],
+      "neighbours": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12", "note": "Cucumber listed as a pea companion." },
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12", "note": "Nasturtiums bring bees to cucurbits." }
+      ],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cucumber", "checked": "2026-12-12" }]
+    },
+    "confidence": {
+      "identity": "high", "life": "high", "start": "medium", "space": "high", "site": "high", "climate": "medium", "care": "high",
+      "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Climate rules kept from the prototype. Yield left empty: the US extension tables give fruit counts, not weights."
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "id": "beetroot",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Beetroot",
+      "aliases": [
+        "beet",
+        "red beet"
+      ]
+    },
+    "latin": "Beta vulgaris",
+    "family": "Amaranthaceae",
+    "kind": "vegetable",
+    "colour": "#8E2F4A"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 20,
+        "germDays": [
+          10,
+          14
+        ],
+        "needs": [
+          "soak"
+        ],
+        "notes": "Each corky \"seed\" is a cluster, so several seedlings come up together; thin to the strongest."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Punnets are sold, but both our sources advise sowing direct."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 8,
+      "betweenRows": 30
+    },
+    "perSquare": 9,
+    "squares": 1,
+    "heightCm": [
+      25,
+      40
+    ],
+    "spreadCm": [
+      15,
+      25
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply and keep the soil evenly damp, without flooding seedlings.",
+      "why": "Dry spells make the roots woody.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Thin clusters to one plant every 6 to 8 cm; eat the thinnings as salad leaves.",
+      "why": "Each seed sends up several plants that crowd each other.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a seaweed-based liquid feed; skip high-nitrogen fertiliser.",
+      "why": "Nitrogen makes leaves at the expense of roots.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "sowing",
+        "weeks": 4
+      },
+      "howTo": "Spread a thin layer of mulch between rows once seedlings are up.",
+      "why": "Keeps moisture even and weeds down.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pull roots before they pass about 6 to 7 cm across.",
+      "why": "Bigger roots go tough and woody.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 6,
+    "signs": "The top of the root shows above the soil, golf-ball to tennis-ball size.",
+    "how": "Pull or ease out with a fork; twist off the leaves leaving a few centimetres of stalk so the root does not bleed.",
+    "storage": "Fridge, with the leaves removed (cook the leaves within a day or two).",
+    "keepsDays": [
+      14,
+      30
+    ]
+  },
+  "yield": {
+    "basis": "per plant",
+    "low": 0.07,
+    "typical": 0.12,
+    "high": 0.2,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "root",
+    "functions": [],
+    "zone": 1,
+    "guild": [
+      "lettuce"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "lettuce",
+        "why": "Shallow lettuce and deeper beetroot share a row without competing much.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "silverbeet",
+        "why": "Same species, so they share leaf spot and pests; rotate them as one crop.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "root",
+      "leaves"
+    ],
+    "uses": "Roasted, grated raw into salads, or pickled; young leaves in salads.",
+    "mealTags": [
+      "roast",
+      "salad",
+      "preserve",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": true
+    },
+    "foodGroup": "roots and storage"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3.5,
+      "high": 6,
+      "per": "kg",
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Safe. Large old leaves hold oxalic acid, so cook them rather than eat lots raw."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Sown direct and ready in two to three months; grows in all Australian climate zones and in pots.",
+    "mistakes": [
+      "Not thinning the clusters.",
+      "Feeding with high-nitrogen fertiliser.",
+      "Leaving roots to grow too big.",
+      "Sowing into cold, wet soil, where seedlings damp off."
+    ],
+    "firstYear": "Soak the seed overnight and sow a short row every few weeks."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/beetroot/9628218",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/beets",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/beetroot/9628218",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/beetroot/9628218",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/roots-and-shoots/9440028",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/beetroot/9628218",
+          "checked": "2026-12-12"
+        }
+      ],
+      "yield": [
+        {
+          "id": "lsu-agcenter-yields",
+          "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/beets",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "high",
+      "space": "medium",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "high",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "medium",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Climate rules are an estimate from the sowing seasons by zone in the SGA page; check against a published calendar. Yield converted from a US per-row figure; rough."
+  }
+}

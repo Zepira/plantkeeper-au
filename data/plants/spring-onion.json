@@ -1,0 +1,344 @@
+{
+  "id": "spring-onion",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Spring onion",
+      "aliases": [
+        "shallot (NSW)",
+        "scallion",
+        "bunching onion",
+        "green onion"
+      ]
+    },
+    "latin": "Allium fistulosum",
+    "family": "Amaryllidaceae",
+    "kind": "vegetable",
+    "colour": "#8DAE5E"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 5,
+        "germDays": [
+          10,
+          14
+        ],
+        "needs": [],
+        "notes": "Sprinkle thinly along a shallow furrow and cover lightly. No need to thin."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 6,
+        "sowDepthMm": 5,
+        "germDays": [
+          10,
+          14
+        ],
+        "needs": [],
+        "notes": "Plant out at about 10 cm tall."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lay seedlings in a furrow and cover just the roots; they stand up in a few days."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 5,
+      "betweenRows": 20
+    },
+    "perSquare": 16,
+    "squares": 0.5,
+    "heightCm": [
+      30,
+      50
+    ],
+    "spreadCm": [
+      5,
+      10
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 15
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false,
+    "dayLength": "neutral"
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil lightly damp.",
+      "why": "Shallow roots dry out quickly.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 2
+      },
+      "howTo": "Weed by hand and lay a thin mulch.",
+      "why": "Onions grow poorly against weeds.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pull whole plants as needed, or cut leaves and let them regrow.",
+      "why": "Older stems get tough.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for thrips (silvery streaks) and downy mildew in damp weather.",
+      "why": "Both are hard to control once established.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 6,
+    "signs": "Stems pencil-thick or more, about eight to twelve weeks from sowing.",
+    "how": "Pull or cut what you need.",
+    "storage": "Fridge, wrapped in a damp towel or standing in a jar of water.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pest confuser"
+    ],
+    "zone": 1,
+    "guild": [
+      "carrot"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "carrot",
+        "why": "Said to throw carrot fly off the scent.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "beans",
+        "why": "Onions are said not to suit beans.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "white stem"
+    ],
+    "uses": "Sliced raw over salads and noodles, or in stir-fries, omelettes and fried rice.",
+    "mealTags": [
+      "salad",
+      "stir-fry",
+      "herb",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 2,
+      "high": 3.5,
+      "per": "bunch",
+      "gramsPerUnit": 120,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Safe to eat; keep it away from dogs and cats."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Probably the easiest onion: no thinning, ready in two to three months, happy in a pot.",
+    "mistakes": [
+      "Sowing only once instead of every few weeks.",
+      "Letting weeds swamp the seedlings."
+    ],
+    "firstYear": "Plant a punnet of seedlings and sow more every four weeks for a steady supply."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "low",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "medium",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "medium",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "The SGA onion page covers spring onions only briefly. Spring onions sold in Australia may be Allium fistulosum or young Allium cepa. Pet risk follows the ASPCA onion (Allium cepa) entry; A. fistulosum has no entry."
+  }
+}

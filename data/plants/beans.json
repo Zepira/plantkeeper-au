@@ -1,0 +1,120 @@
+{
+  "id": "beans",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Bush beans", "aliases": ["dwarf beans", "green beans", "French beans", "snap beans"] },
+    "latin": "Phaseolus vulgaris",
+    "family": "Fabaceae",
+    "kind": "vegetable",
+    "colour": "#6F9A55"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "notes": "Sow two seeds per hole into warm, damp (not wet) soil and thin to the stronger one. Seed rots in cold, soggy ground." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": false, "notes": "Works, but seed sown in place is cheaper and just as quick." }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": { "inRow": 10, "betweenRows": 60 },
+    "perSquare": 9,
+    "squares": 2,
+    "heightCm": [40, 60],
+    "spreadCm": [30, 45],
+    "rootDepthCm": 45,
+    "pot": { "minDiameterCm": 30, "minDepthCm": 25 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6.5, 7.5], "frost": "tender", "heat": "medium", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 32, "frostTender": true, "humidTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Keep the soil just damp and water at the base, not over the leaves. Yellow leaves often mean too much water.", "why": "Overwatering is the most common problem; wet leaves invite mildew and blight.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "sowing", "weeks": 3 }, "howTo": "Mulch once seedlings are up, keeping it clear of the stems.", "why": "Holds moisture without rotting the stems.", "skill": "easy" },
+    { "kind": "feed", "when": { "after": "flowering", "weeks": 0 }, "howTo": "Water on a seaweed tonic at flowering; skip nitrogen fertiliser.", "why": "Beans make much of their own nitrogen, and too much harms the helpful soil bacteria.", "skill": "easy", "optional": true },
+    { "kind": "harvest regularly", "when": { "every": 3, "unit": "days", "during": "picking" }, "howTo": "Pick pods every few days while young, when they snap rather than bend.", "why": "Regular picking keeps new pods coming.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Look for powdery mildew and for halo blight (spots with pale rings). Pull and bin blighted plants; don't compost them.", "why": "Both diseases spread in humid weather and crowded plants.", "skill": "easy" },
+    { "kind": "chop-and-drop", "when": { "after": "last pick", "weeks": 0 }, "howTo": "Cut the finished plants off at the soil and leave the roots in.", "why": "The roots and leaves return nitrogen to the soil.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 6,
+    "signs": "Pods are full length and snap cleanly, before the seeds bulge.",
+    "how": "Hold the stem and pinch or snip the pod off.",
+    "storage": "In a bag in the fridge.",
+    "keepsDays": [3, 7]
+  },
+  "yield": { "basis": "per plant", "low": 0.11, "typical": 0.11, "high": 0.11, "rampYears": 1 },
+  "permaculture": { "layer": "herb", "functions": ["nitrogen fixer", "mulch or biomass"], "zone": 1, "guild": ["cucumber", "zucchini"], "chopAndDrop": true },
+  "neighbours": {
+    "companions": [
+      { "id": "cucumber", "why": "Beans are said to add nitrogen that cucumbers use.", "evidence": "traditional" },
+      { "id": "zucchini", "why": "Part of the three-sisters planting.", "evidence": "traditional" },
+      { "id": "lettuce", "why": "A row of beans can shade lettuce in hot weather.", "evidence": "practical" }
+    ],
+    "apart": [
+      { "id": "spring-onion", "why": "Onions and their relatives are said to stunt beans.", "evidence": "traditional" },
+      { "id": "garlic", "why": "Garlic is said to stunt beans.", "evidence": "traditional" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["young pods"],
+    "uses": "Steamed, in stir-fries and curries, or blanched for lunchboxes.",
+    "mealTags": ["stir-fry", "lunchbox", "soup", "preserve"],
+    "kids": { "snackable": true, "sweet": false },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 8, "high": 14, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["raw dried seeds"],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Dried beans saved from old pods must be soaked and boiled before eating."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Big seeds that are easy to handle, quick to crop, and no staking for bush types.",
+    "mistakes": ["Sowing into cold, wet soil, so the seed rots.", "Overwatering.", "Letting pods get old and stringy."],
+    "firstYear": "Sow a short row every three weeks through the warm months for a steady supply."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plow-into-summer/103216158", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Bush beans 3 to 4 in apart in rows 24 in apart (US)." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/peas-and-beans/105848770", "checked": "2026-12-12", "note": "Bush beans need no support." }
+      ],
+      "site": [{ "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" }],
+      "climate": [{ "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12", "note": "Values kept from the prototype; SGA sows in the warm months in temperate and cool areas, all year in warm areas." }],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-12" }
+      ],
+      "yield": [{ "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Bush beans, 4 oz per plant; one figure only, no range." }],
+      "neighbours": [{ "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12", "note": "Beans as living shade for lettuce." }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Phaseolus vulgaris is not on the ASPCA list." }]
+    },
+    "confidence": {
+      "identity": "high", "life": "high", "start": "medium", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
+      "harvest": "high", "yield": "low", "permaculture": "medium", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Climate rules kept from the prototype. The raw-dried-seed warning is general knowledge and still needs a source."
+  }
+}

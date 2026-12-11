@@ -1,0 +1,407 @@
+{
+  "id": "parsley",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Parsley",
+      "aliases": [
+        "Curly parsley",
+        "Italian parsley",
+        "Flat-leaf parsley"
+      ]
+    },
+    "latin": "Petroselinum crispum",
+    "family": "Apiaceae",
+    "kind": "herb",
+    "colour": "#4A7A36"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      2
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant young; the taproot dislikes being moved once it grows."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "germDays": [
+          14,
+          21
+        ],
+        "needs": [
+          "soak"
+        ],
+        "notes": "Slow to come up; keep the soil damp the whole time."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 8,
+        "needs": [
+          "soak"
+        ],
+        "notes": "Transplant while small."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 30
+    },
+    "squares": 1,
+    "heightCm": [
+      25,
+      45
+    ],
+    "spreadCm": [
+      20,
+      40
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water in the morning when the top of the soil is dry; never let it dry right out.",
+      "why": "Dry soil makes it run to seed.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in liquid seaweed weekly until plants are 20–25 cm tall, then every few weeks.",
+      "why": "Parsley is a heavy feeder.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Mulch around the plants, clear of the crown.",
+      "why": "Keeps the soil cool and damp.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pick the outer stems at the base and leave the centre.",
+      "why": "The centre keeps making new leaves.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for snails, slugs and chewing caterpillars.",
+      "why": "They chew young stems and leaves.",
+      "skill": "easy"
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "season": "spring",
+        "fromYear": 2
+      },
+      "howTo": "Cut off flower stalks in the second year, unless you want seed.",
+      "why": "Leaves turn bitter once it flowers, and it can self-seed widely.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 75,
+    "pickWeeks": 20,
+    "signs": "Two rows of strong stalks have formed.",
+    "how": "Snap or cut outer stems at the base.",
+    "storage": "Stems in a jar of water in the fridge.",
+    "keepsDays": [
+      4,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "beneficial-insect habitat",
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "tomato",
+        "why": "Said to improve the flavour of tomatoes; its flowers bring hoverflies.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "asparagus",
+        "why": "Said to help asparagus grow and taste better.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "lettuce",
+        "why": "Said to be a poor companion for lettuce; no clear reason is given.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "stems"
+    ],
+    "uses": "Tabouli, sauces, soups and as a garnish.",
+    "mealTags": [
+      "herb",
+      "salad",
+      "sauce",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 60,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "mild",
+      "cats": "mild",
+      "horses": "mild",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Slow from seed, but seedlings are easy and keep giving for a year or more.",
+    "mistakes": [
+      "Letting it dry out.",
+      "Picking the centre stems.",
+      "Moving seedlings after the taproot has grown."
+    ],
+    "firstYear": "Plant two or three seedlings in rich soil and pick the outside stems."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/parsley/9671246",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/parsley",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/planting-parsley/9427274",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/parsley/9671246",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/planting-winter-herbs/9436528",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/planting-parsley/9427274",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/parsley/9671246",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/parsley/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/parsley/9671246",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/parsley",
+          "checked": "2026-12-12",
+          "note": "Listed toxic to dogs, cats and horses (furanocoumarins, photosensitisation) but only in large amounts; set as mild."
+        }
+      ]
+    },
+    "fieldSources": {
+      "start.methods": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/planting-parsley/9427274",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "high",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "medium",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype. Companions from SGA parsley page (garden lore)."
+  }
+}

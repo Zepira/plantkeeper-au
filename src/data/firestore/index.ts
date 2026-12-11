@@ -5,7 +5,7 @@ import {
 } from 'firebase/auth';
 import { Firestore, collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import type { Plant } from '../../domain/types';
+import { PlantRecord } from '../../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from '../repository';
 
 /*
@@ -84,7 +84,8 @@ export const firestoreRepository: PlantKeeperRepository = {
     if (!db) return null;
     try {
       const snap = await getDocs(collection(db, 'plantCatalogue'));
-      const list = snap.docs.map(d => d.data() as Plant).filter(p => p && p.id && p.temp);
+      // Only schema v2 records that validate; anything else (older docs) is ignored and the bundled copy is used.
+      const list = snap.docs.map(d => PlantRecord.safeParse(d.data())).filter(r => r.success).map(r => r.data);
       return list.length ? list : null;
     } catch { return null; }
   },

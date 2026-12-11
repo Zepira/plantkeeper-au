@@ -8,9 +8,10 @@ import { nextPlantingWeek, plantingWeeks } from './planting';
  * "Start here": a short list of what to plant first, from the welcome answers (D1 step 11). Pure.
  *
  * Ranking, most important first:
- *   1. Family likes. A food the family won't eat scores zero, whatever else it has going for it. A food they eat
- *      scores by how much ("loads" most); a relative of a food they eat (same family and food group: lime for lemon)
- *      scores a little. With no foods ticked (skipped), every food is neutral: the "Easy first garden".
+ *   1. Family likes. A food the family won't eat (a dislike) is left out, whatever else it has going for it. A food
+ *      they eat scores by how much ("loads" most); a relative of a food they eat (same family and food group: lime
+ *      for lemon) scores a little; other foods score nothing for likes but can still make the list. With no foods
+ *      ticked (skipped), every food is neutral: the "Easy first garden".
  *   2. Suits the climate and the season now (trees and perennials: suits the climate; chill hours for fruit).
  *   3. Suits the space (pots, renting: nothing in the ground for good).
  *   4. Beginner score. 5. Value for money. 6. Perennial and low effort. 7. Permaculture functions.
@@ -57,7 +58,7 @@ export function recommendStarters(answers: Answers, climate: Climate, catalogue:
     else if (food && !skipped) {
       const relative = catalogue.find(o => o.id !== p.id && answers.foods[o.id] && o.identity.family === p.identity.family && o.kitchen.foodGroup === p.kitchen.foodGroup);
       if (relative) { like = 15; say(1000 + 15, `${GROUP_WORD[p.identity.family] ?? relative.identity.names.au.toLowerCase()} is on your list`); }
-      else continue; // a food nobody ticked isn't a "start here" pick
+      // Not ticked isn't "won't eat": it stays in, ranked after the foods they named.
     }
     if (!food) {
       // Flowers: only when they asked for flowers for bees, or for the kids.
@@ -100,6 +101,7 @@ export function recommendStarters(answers: Answers, climate: Climate, catalogue:
     if (tree) { score += 15; say(50, `trees take the longest${p.tree ? ` (${p.tree.yearsToFirstFruit[0]}–${p.tree.yearsToFirstFruit[1]} years to fruit)` : ''}, so plant this first`); }
     if (plantFrom) say(1, `plant it from about ${shortDate(plantFrom)}`);
     score += soon ? 10 : 0;
+    if (!tree) score -= 10 * (p.life.firstPickYear - 1); // "this season's food" should crop soon
 
     const group: StartGroup = tree ? 'tree' : herb ? 'herbs' : 'season';
     const top = reasons.sort((a, b) => b.weight - a.weight).slice(0, 2).map(r => r.text);

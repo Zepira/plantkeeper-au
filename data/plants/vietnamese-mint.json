@@ -1,0 +1,352 @@
+{
+  "id": "vietnamese-mint",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Vietnamese mint",
+      "aliases": [
+        "Vietnamese coriander",
+        "Laksa leaf",
+        "Hot mint",
+        "Rau ram"
+      ]
+    },
+    "latin": "Persicaria odorata",
+    "family": "Polygonaceae",
+    "kind": "herb",
+    "colour": "#5F7F55"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Stems root easily in water or damp mix, even from a shop bunch."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "direct seed",
+        "ok": false,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Seed is rarely available."
+      }
+    ],
+    "beginnerMethod": "cutting"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2,
+    "heightCm": [
+      20,
+      45
+    ],
+    "spreadCm": [
+      50,
+      100
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "high",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 16,
+    "growMax": 36,
+    "frostTender": true,
+    "humidTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil constantly damp; a saucer of water under the pot helps.",
+      "why": "It comes from wet ground and wilts fast when dry.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pinch or cut stem tips often.",
+      "why": "Regular picking keeps it bushy and full of new leaves.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Trim straggly or spreading stems hard and keep it out of nearby beds.",
+      "why": "It spreads quickly and can become weedy.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Move the pot to a sheltered, warm spot or indoors, or root a few cuttings to keep.",
+      "why": "Frost kills it; in cool areas treat it as an annual.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a liquid feed in the warm months.",
+      "why": "Keeps leaves coming after heavy picking.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 40,
+    "pickWeeks": 30,
+    "signs": "Plenty of leafy stems.",
+    "how": "Snip stem tips; use leaves fresh.",
+    "storage": "Fridge in a damp paper towel or with stems in water.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover"
+    ],
+    "zone": 0,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "lemongrass",
+        "why": "Both like warmth and moist soil.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "rosemary",
+        "why": "Rosemary needs dry soil; Vietnamese mint needs it wet.",
+        "evidence": "practical"
+      },
+      {
+        "id": "thyme",
+        "why": "Thyme needs dry soil and would be swamped by the spreading mint.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves"
+    ],
+    "uses": "Fresh in salads, rice paper rolls and laksa; best raw.",
+    "mealTags": [
+      "salad",
+      "herb",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4.5,
+      "per": "bunch",
+      "gramsPerUnit": 50,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Eaten as a herb; hot and peppery."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Roots from a shop bunch and grows fast in warm, damp spots.",
+    "mistakes": [
+      "Letting the pot dry out.",
+      "Planting it loose in a bed, where it spreads.",
+      "Leaving it out in frost."
+    ],
+    "firstYear": "Root a few stems in water, then grow them in a pot that stays damp."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-vietnamese-mint-natives-from-cuttings-yellow-leaves/13871184",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/herbs/9426906",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/herbs/9426906",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/vietnamese-mint/9672278",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/vietnamese-mint/9672278",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/vietnamese-mint/9672278",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/herbs/9426906",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/herbs/9426906",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/vietnamese-mint/9672278",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/herbs/9426906",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/vietnamese-mint/9672278",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+          "checked": "2026-12-12",
+          "note": "Not listed; pet risk unknown"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/herbs/9426906",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "safety": "low",
+      "kitchen": "medium",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md. The ABC plant-finder entry wrongly names it Polygonium odoratum in Lamiaceae; other ABC pages give Persicaria odorata, Polygonaceae."
+  }
+}

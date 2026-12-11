@@ -1,0 +1,120 @@
+{
+  "id": "lettuce",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Lettuce", "aliases": ["cos", "iceberg", "butterhead", "mignonette", "loose-leaf lettuce"] },
+    "latin": "Lactuca sativa",
+    "family": "Asteraceae",
+    "kind": "vegetable",
+    "colour": "#A9C46C"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Quickest start; plant into a bed prepared with compost a couple of weeks earlier." },
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "notes": "Sprinkle fine seed thinly and barely cover it; it comes up readily. Thin to spacing." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": true, "weeksToTransplant": 4 }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 15, "betweenRows": 30 },
+    "perSquare": 4,
+    "squares": 1,
+    "heightCm": [15, 30],
+    "spreadCm": [15, 30],
+    "rootDepthCm": 20,
+    "pot": { "minDiameterCm": 20, "minDepthCm": 15 },
+    "climbs": false,
+    "sill": true
+  },
+  "site": { "sun": "part", "sunHoursMin": 4, "water": "high", "ph": [6, 7], "frost": "half-hardy", "heat": "low", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 8, "growMax": 31.5, "frostTender": false, "humidTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 2, "unit": "days", "during": "growing" }, "howTo": "Water little and often; check the soil daily in hot or windy weather.", "why": "Shallow roots dry fast, and dry plants turn bitter and bolt.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "planting", "weeks": 1 }, "howTo": "Spread 5 to 7 cm of fine mulch around the plants.", "why": "Keeps the shallow roots cool and moist.", "skill": "easy" },
+    { "kind": "feed", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Give a half-strength compost or manure tea; avoid strong liquid fertilisers.", "why": "A heavy feeder, but rich soft growth attracts snails.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Look for snails, slugs and earwigs at dusk; use beer traps.", "why": "Snails can strip seedlings overnight.", "skill": "easy" },
+    { "kind": "protect from heat", "when": { "climate": "hottest weeks" }, "howTo": "Shade with shadecloth, or plant on the shady side of taller crops.", "why": "Heat makes lettuce bitter and run to seed.", "skill": "easy" },
+    { "kind": "harvest regularly", "when": { "every": 3, "unit": "days", "during": "picking" }, "howTo": "Pick outer leaves of loose-leaf and cos types, leaving the centre to grow; pinch out any flower stalks.", "why": "Keeps the plant producing for weeks.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 45,
+    "pickWeeks": 5,
+    "signs": "Loose-leaf types from about six weeks, once leaves are hand-sized; hearting types when the heart is firm (about 9 to 12 weeks).",
+    "how": "Pick outer leaves, or cut or pull hearting types whole.",
+    "storage": "Wrapped or in a bag in the fridge.",
+    "keepsDays": [3, 7]
+  },
+  "yield": null,
+  "permaculture": { "layer": "groundcover", "functions": [], "zone": 0, "guild": ["beans", "carrot", "radish"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "carrot", "why": "Different root depths, so they don't compete.", "evidence": "practical" },
+      { "id": "radish", "why": "Radishes are up and out before the lettuce needs the room.", "evidence": "practical" },
+      { "id": "beans", "why": "A row of beans gives lettuce some shade in hot weather.", "evidence": "practical" },
+      { "id": "snow-peas", "why": "Listed as a good pea companion in Australian garden lore.", "evidence": "traditional" }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": ["leaves"],
+    "uses": "Salads, sandwiches, wraps and burgers.",
+    "mealTags": ["salad", "lunchbox"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": "salad"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 2, "high": 4, "per": "each", "gramsPerUnit": 400, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Fast, small and happy in a pot; loose-leaf types crop for weeks.",
+    "mistakes": ["Letting the soil dry out, so it bolts.", "Growing hearting types in hot weather.", "Sowing too much at once instead of a little every few weeks.", "Ignoring snails."],
+    "firstYear": "Grow loose-leaf or mignonette lettuce in a trough and pick the outer leaves."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" }
+      ],
+      "space": [{ "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Leaf lettuce 6 in apart in the row (US)." }],
+      "site": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12", "note": "Values kept from the prototype; SGA says modern varieties can be sown all year in all zones, with shade in hot summers." }],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" }
+      ],
+      "neighbours": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }
+      ],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Lactuca sativa is not on the ASPCA list." }]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
+      "harvest": "high", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Climate rules kept from the prototype."
+  }
+}

@@ -1,5 +1,5 @@
 import type { GardenInput } from '../domain/garden';
-import type { Plant } from '../domain/types';
+import type { PlantRecord } from '../domain/schema';
 import type { Prices } from '../domain/value';
 
 /*
@@ -26,7 +26,7 @@ export interface SavedPlan {
 
 export interface PlantKeeperRepository {
   /** The plant table from the server, or null when it isn't there (the bundled copy is used instead). */
-  loadCatalogue(): Promise<Plant[] | null>;
+  loadCatalogue(): Promise<PlantRecord[] | null>;
   loadPlan(uid: string): Promise<SavedPlan | null>;
   savePlan(uid: string, plan: SavedPlan): Promise<void>;
 }

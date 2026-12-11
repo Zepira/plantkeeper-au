@@ -1,0 +1,129 @@
+{
+  "id": "snow-peas",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Snow peas", "aliases": ["mangetout", "sugar snap peas", "edible-podded peas"] },
+    "latin": "Pisum sativum var. macrocarpon",
+    "family": "Fabaceae",
+    "kind": "vegetable",
+    "colour": "#7FA65A"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "sowDepthMm": 25, "needs": ["soak"], "notes": "Soak the hard seeds overnight, sow into damp soil, then don't water again until the shoots appear." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": false, "notes": "Possible, but peas are sown in place almost everywhere." }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": { "inRow": 10, "betweenRows": 100 },
+    "perSquare": 6,
+    "squares": 1,
+    "heightCm": [100, 200],
+    "spreadCm": [20, 40],
+    "rootDepthCm": 45,
+    "pot": { "minDiameterCm": 40, "minDepthCm": 30 },
+    "climbs": true,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 7.5], "frost": "hardy", "heat": "low", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 8, "growMax": 30, "frostTender": false, "humidTender": true },
+  "care": [
+    { "kind": "stake or trellis", "when": { "after": "sowing", "weeks": 0 }, "howTo": "Put up mesh, a wire trellis or a stake teepee before sowing; tall types reach about 2 m. Pinch the tops if they get too high.", "why": "The vines climb by tendrils and keep pods clean and easy to pick.", "skill": "easy" },
+    { "kind": "net", "when": { "after": "sowing", "weeks": 0 }, "howTo": "Cover the row with netting until the seedlings are established.", "why": "Birds dig up seed and peck seedlings.", "skill": "easy", "optional": true },
+    { "kind": "water", "when": { "every": 4, "unit": "days", "during": "growing" }, "howTo": "Water in the morning only when the soil is dry, at the base. Keep it well watered once flowers and pods form.", "why": "Young plants rot if overwatered; wet leaves get mildew.", "skill": "easy" },
+    { "kind": "feed", "when": { "every": 3, "unit": "weeks", "during": "growing" }, "howTo": "Water on a seaweed liquid; add a little lime at sowing if the soil is acid.", "why": "Peas make some of their own nitrogen; seaweed and lime keep them healthy.", "skill": "easy", "optional": true },
+    { "kind": "check for pests", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Look for powdery and downy mildew, aphids, thrips, caterpillars and redlegged earth mite; check for slugs and snails on new shoots.", "why": "Mildew is the most common problem, and snails chew young shoots.", "skill": "easy" },
+    { "kind": "harvest regularly", "when": { "every": 2, "unit": "days", "during": "picking" }, "howTo": "Pick every couple of days while the pods are still flat; pick off and discard any old pods.", "why": "Old pods left on stop the plant flowering.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 70,
+    "pickWeeks": 8,
+    "signs": "Pods 7 to 10 cm long and still flat, before the peas swell. Sugar snaps are picked plump.",
+    "how": "Hold the vine and pinch or snip the pod off.",
+    "storage": "In a bag in the fridge.",
+    "keepsDays": [5, 10]
+  },
+  "yield": { "basis": "per m2 per crop", "low": 0.2, "typical": 0.45, "high": 0.7, "rampYears": 1 },
+  "permaculture": { "layer": "vine", "functions": ["nitrogen fixer", "mulch or biomass"], "zone": 1, "guild": ["lettuce", "beetroot"], "chopAndDrop": true },
+  "neighbours": {
+    "companions": [
+      { "id": "lettuce", "why": "Listed as a good pea companion in Australian garden lore.", "evidence": "traditional" },
+      { "id": "beetroot", "why": "Listed as a good pea companion in Australian garden lore.", "evidence": "traditional" },
+      { "id": "potato", "why": "Listed as a good pea companion in Australian garden lore.", "evidence": "traditional" },
+      { "id": "sage", "why": "Listed as a good pea companion in Australian garden lore.", "evidence": "traditional" },
+      { "id": "cucumber", "why": "Listed as a good pea companion in Australian garden lore.", "evidence": "traditional" }
+    ],
+    "apart": [
+      { "id": "garlic", "why": "Garlic is said to hold peas back.", "evidence": "traditional" },
+      { "id": "spring-onion", "why": "Onions are said to hold peas back.", "evidence": "traditional" },
+      { "id": "chives", "why": "Chives are said to hold peas back.", "evidence": "traditional" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["young pods", "young shoots and tendrils"],
+    "uses": "Eaten raw off the vine, in salads and lunchboxes, or quickly stir-fried.",
+    "mealTags": ["stir-fry", "salad", "snack", "lunchbox"],
+    "kids": { "snackable": true, "sweet": true },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 15, "high": 28, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Ornamental sweet peas look similar but are a different plant and not food; don't grow them on the same frame."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy, fast and loved by kids, but they need a frame and suffer in hot spells.",
+    "mistakes": ["Watering seed before it comes up, so it rots.", "Forgetting the trellis until the vines flop.", "Sowing too late so flowering hits hot weather.", "Leaving old pods on the vine."],
+    "firstYear": "Sow a short row along a fence or mesh panel in the cooler months and let the kids pick."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "Farmnote 50/99, Growing snow peas and sugar snaps in Western Australia (copy hosted by AUSVEG)." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "Sow 2 to 3 cm deep." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/peas-and-beans/105848770", "checked": "2026-12-12", "note": "Soak overnight; ABC gives 5 cm deep here and 1 to 2 cm in another episode." },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/winter-legumes/9437642", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "Best in spring and autumn; above 30 °C pollination fails; frost spares the plant but damages flowers and pods; minimum soil temperature for growth 10 °C. sowMin is Claude's estimate from these." }],
+      "care": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" },
+        { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/winter-legumes/9437642", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "First pick 8 to 12 weeks after planting, picking for 8 to 10 weeks." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }
+      ],
+      "yield": [{ "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "Commercial snow pea yields 2 to 7 t/ha, converted to kg/m²; typical is the midpoint." }],
+      "neighbours": [{ "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Pisum sativum is not on the ASPCA list." }]
+    },
+    "confidence": {
+      "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "high", "climate": "low", "care": "high",
+      "harvest": "medium", "yield": "low", "permaculture": "medium", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Some botanical lists now place the garden pea in Lathyrus (Lathyrus oleraceus); ABC uses both names. Sugar snap peas are grown the same way and are included here as an alias."
+  }
+}

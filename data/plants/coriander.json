@@ -1,0 +1,356 @@
+{
+  "id": "coriander",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Coriander",
+      "aliases": [
+        "Cilantro",
+        "Chinese parsley"
+      ]
+    },
+    "latin": "Coriandrum sativum",
+    "family": "Apiaceae",
+    "kind": "herb",
+    "colour": "#C6D75E"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Sow where it will grow; it dislikes being moved."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Nursery seedlings often bolt after planting; disturb the roots as little as possible."
+      },
+      {
+        "method": "punnet seed",
+        "ok": false,
+        "beginnerFriendly": false,
+        "notes": "Transplant shock pushes it to flower."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 30
+    },
+    "perSquare": 4,
+    "squares": 1,
+    "heightCm": [
+      30,
+      60
+    ],
+    "spreadCm": [
+      15,
+      30
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 31,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil evenly damp; check with a finger first.",
+      "why": "Drying out makes it bolt to seed.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Mulch lightly around the seedlings once they are up.",
+      "why": "Holds moisture and keeps roots cool.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Cut outer stems once plants are 10–20 cm tall.",
+      "why": "Regular picking keeps leaves coming for longer.",
+      "skill": "easy"
+    },
+    {
+      "kind": "renew",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Sow a new short row or pot.",
+      "why": "Each sowing only gives a few weeks of leaves before it seeds.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in liquid seaweed if the leaves look pale.",
+      "why": "A gentle feed is enough in rich soil.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 40,
+    "pickWeeks": 5,
+    "signs": "Plants are 10–20 cm tall.",
+    "how": "Cut outer stems near the base, or pull the whole plant; the roots are edible too.",
+    "storage": "Stems in a jar of water in the fridge, loosely covered.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "beneficial-insect habitat",
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "stems",
+      "roots",
+      "seeds"
+    ],
+    "uses": "Curries, salsas, Asian salads and soups; the seed is a spice.",
+    "mealTags": [
+      "herb",
+      "salad",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4.5,
+      "per": "bunch",
+      "gramsPerUnit": 50,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Quick and easy in cool weather, but it bolts fast once it warms up.",
+    "mistakes": [
+      "Sowing in summer heat.",
+      "Moving seedlings.",
+      "Letting the soil dry out."
+    ],
+    "firstYear": "Sow a short row in autumn, then another every few weeks."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cilantro",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/planting-winter-herbs/9436528",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/planting-winter-herbs/9436528",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/planting-winter-herbs/9436528",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cilantro",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "high",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "harvest": "high",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "medium",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype. ABC gives a soil temperature below 20 °C (ideally about 10 °C) for sowing, which suggests growMax 31 is generous."
+  }
+}

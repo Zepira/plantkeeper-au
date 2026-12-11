@@ -1,10 +1,10 @@
-import type { Plant } from '../domain/types';
+import type { PlantRecord } from '../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from './repository';
 
 /** In-memory repository for tests (studio LEARNINGS L-F3). Copies on the way in and out, as a real store would. */
 export class FakePlantKeeperRepository implements PlantKeeperRepository {
   private plans = new Map<string, SavedPlan>();
-  constructor(private catalogue: Plant[] | null = null) {}
+  constructor(private catalogue: PlantRecord[] | null = null) {}
 
   async loadCatalogue() {
     return this.catalogue ? clone(this.catalogue) : null;
