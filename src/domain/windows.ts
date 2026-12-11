@@ -72,9 +72,24 @@ export const startsAt = (p: Plant, c: Climate, week: number) => canStart(p, week
 
 const WEEKS = Array.from({ length: 52 }, (_, i) => i);
 
-/** Weeks (0–51) in which a planting can start and run long enough to pay off. */
+/*
+ * Perennials, trees and vines live through every season, so the "whole crop must fit" test doesn't suit them: they
+ * can start in any week followed by ESTABLISH_WEEKS of growing weather, where they survive the frosts (FROST_LIMIT
+ * frosty nights a year for their hardiness) and get at least half the winter chill their fruit needs.
+ */
+export const ESTABLISH_WEEKS = 8;
+export const FROST_LIMIT = { tender: 10, 'half-hardy': 40, hardy: Infinity } as const;
+export function perennialSuits(p: Plant, c: Climate): boolean {
+  if (!p.perennial) return true;
+  if (c.frostDays.reduce((a, b) => a + b, 0) > FROST_LIMIT[p.perennial.frost]) return false;
+  if (p.perennial.chillLow && c.chillHours != null && c.chillHours < p.perennial.chillLow * 0.5) return false;
+  return true;
+}
+
+/** Weeks (0–51) in which a planting can start and run long enough to pay off (perennials: to establish). */
 export function startWeeks(p: Plant, c: Climate): boolean[] {
-  const need = Math.ceil(p.days / 7 + p.pickWeeks / 2);
+  if (!perennialSuits(p, c)) return WEEKS.map(() => false);
+  const need = p.perennial ? ESTABLISH_WEEKS : Math.ceil(p.days / 7 + p.pickWeeks / 2);
   return WEEKS.map(start => {
     if (!canStart(p, weekClimate(c, start))) return false;
     for (let k = 1; k <= need; k += 1) if (!canGrow(p, weekClimate(c, start + k))) return false;

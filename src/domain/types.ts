@@ -67,6 +67,11 @@ export interface Plant {
   colour?: string;
   /** A user's own plant (users/{uid}/plants), shown as "Your plant". */
   own?: boolean;
+  /**
+   * Perennials, trees and vines: planted when they can establish (not when a whole crop fits), and only where they
+   * survive the frosts and get enough chill (windows.ts).
+   */
+  perennial?: { frost: 'tender' | 'half-hardy' | 'hardy'; chillLow?: number };
 }
 
 /** Climate normals for one postcode, built by scripts/build-climate from SILO. Arrays are Jan..Dec. */
@@ -88,6 +93,11 @@ export interface Climate {
   /** Median day of year of the last spring frost and first autumn frost (1–366), or null where frost is rare. */
   lastFrost: number | null;
   firstFrost: number | null;
+  /**
+   * Median winter chill hours (hours ≤ 7.2 °C, May–August) estimated from SILO daily min/max with Linvill's hourly
+   * model (scripts/chill.mjs). Undefined where not built (stand-in stations); null where it couldn't be worked out.
+   */
+  chillHours?: number | null;
   /** Years of data the normals come from, e.g. "1995–2024". */
   period: string;
   /** Where the numbers came from, shown in the app. */
