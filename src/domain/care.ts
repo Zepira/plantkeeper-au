@@ -1,0 +1,209 @@
+import { toEnginePlant } from './catalogue';
+import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
+import type { CareKind, CareRule, PlantRecord, StartMethodId, When } from './schema';
+import { type Seasons, partStart, seasonsOf } from './seasons';
+import type { Climate } from './types';
+import { growsAt } from './windows';
+
+/*
+ * The care-task engine (the core of "Today"): turns a plant's care rules and life cycle into dated tasks for one
+ * planting, between two dates. Pure. Seasons and climate events come from the postcode's climate (seasons.ts), never
+ * from months.
+ *
+ * A planting's life:
+ *   sow (punnet seed: weeksToTransplant before planting out) → plant out → (flowering, about 3 weeks before the first
+ *   pick) → first pick → last pick → pull out (annuals) — repeated each year from firstPickYear for perennials, with
+ *   "renew" at the end of a perennial's usual lifespan.
+ * Annual picking stops early when the season turns (too hot, cold, frosty or muggy for it), as in windows.ts.
+ * Plants in pots get a repot every 2 years if their record has no repot rule of its own.
+ */
+
+export interface Planting {
+  id: string;
+  plantId: string;
+  method: StartMethodId;
+  /** When it went into the ground or its pot (for direct seed, the sowing day). */
+  plantedOn: ISODate;
+  /** When seed went into punnets (punnet seed). Defaults to weeksToTransplant before plantedOn. */
+  sownOn?: ISODate;
+  /** Grown in a pot of this size. */
+  pot?: { diameterCm: number; depthCm: number } | null;
+}
+
+export type LifeKind = 'sow' | 'plant out' | 'first pick' | 'last pick' | 'pull out' | 'renew';
+export type TaskKind = CareKind | LifeKind;
+
+export interface CareTask {
+  date: ISODate;
+  kind: TaskKind;
+  plantingId: string;
+  plantId: string;
+  title: string;
+  howTo: string;
+  why: string;
+  skill: 'easy' | 'moderate';
+  optional: boolean;
+  /** 1 = the planting's first year (from plantedOn), 2 = the next year, … */
+  year: number;
+}
+
+const FLOWERING_BEFORE_PICK_DAYS = 21;
+const REPOT_YEARS = 2;
+const PRE_FROST_DAYS = 14, POST_FROST_DAYS = 7, BEFORE_WET_WEEKS = 3;
+
+const VERB: Record<TaskKind, string> = {
+  water: 'Water', feed: 'Feed', mulch: 'Mulch', prune: 'Prune', deadhead: 'Deadhead', 'pinch out': 'Pinch out',
+  thin: 'Thin', 'pot on': 'Pot on', repot: 'Repot', divide: 'Divide', 'stake or trellis': 'Stake', 'tie in': 'Tie in',
+  net: 'Net', 'hand pollinate': 'Hand pollinate', 'side dress': 'Side-dress', 'chop-and-drop': 'Chop and drop',
+  'cut back': 'Cut back', renew: 'Replace', 'protect from frost': 'Cover against frost', 'protect from heat': 'Shade from heat',
+  'check for pests': 'Check for pests on', 'harvest regularly': 'Keep picking', sow: 'Sow', 'plant out': 'Plant out',
+  'first pick': 'First pick of', 'last pick': 'Last pick of', 'pull out': 'Pull out',
+};
+export const taskTitle = (kind: TaskKind, name: string) => `${VERB[kind]} ${name.toLowerCase()}`;
+
+interface Life {
+  sow: ISODate | null;
+  plantOut: ISODate | null;
+  /** Each year's picking, from firstPickYear. */
+  picks: { year: number; first: ISODate; last: ISODate }[];
+  end: ISODate | null;
+}
+
+/** The planting's life events, up to `until`. */
+export function lifeOf(planting: Planting, plant: PlantRecord, climate: Climate, until: ISODate): Life {
+  const engine = toEnginePlant(plant);
+  const method = plant.start.methods.find(m => m.method === planting.method);
+  const sow = planting.method === 'punnet seed'
+    ? planting.sownOn ?? addDays(planting.plantedOn, -7 * (method?.weeksToTransplant ?? 6))
+    : planting.method === 'direct seed' ? planting.plantedOn : null;
+  const plantOut = planting.method === 'direct seed' ? null : planting.plantedOn;
+  const picks: Life['picks'] = [];
+  const annual = plant.life.cycle !== 'perennial';
+  const years = annual ? plant.life.cycle === 'biennial' ? 2 : 1 : Math.max(1, Math.ceil(daysBetween(planting.plantedOn, until) / 365) + 1);
+  for (let year = plant.life.firstPickYear; year <= years; year += 1) {
+    const first = addDays(planting.plantedOn, plant.harvest.daysToFirstPick + 365 * (year - 1));
+    let last = addDays(first, plant.harvest.pickWeeks * 7);
+    if (annual) {
+      // Picking stops early when the season turns.
+      for (let d = 7; d < plant.harvest.pickWeeks * 7; d += 7) {
+        const day = addDays(first, d);
+        if (!growsAt(engine, climate, weekOf(day))) { last = addDays(first, Math.max(7, d)); break; }
+      }
+    }
+    picks.push({ year, first, last });
+    if (annual) break;
+  }
+  const end = annual
+    ? picks.length ? addDays(picks[picks.length - 1].last, 7) : addDays(planting.plantedOn, plant.harvest.daysToFirstPick + plant.harvest.pickWeeks * 7)
+    : addDays(planting.plantedOn, 365 * plant.life.lifespanYears[0]);
+  return { sow, plantOut, picks, end };
+}
+
+const yearIndex = (planting: Planting, d: ISODate) => Math.floor(daysBetween(planting.plantedOn, d) / 365) + 1;
+
+/** Every date a `when` falls on, between `from` and `to` (inclusive), for this planting. */
+function datesFor(when: When, planting: Planting, record: PlantRecord, life: Life, seasons: Seasons, climate: Climate, from: ISODate, to: ISODate): ISODate[] {
+  const out: ISODate[] = [];
+  const start = life.sow ?? planting.plantedOn;
+  const fromYear = 'fromYear' in when && when.fromYear ? when.fromYear : 1;
+  const inLife = (d: ISODate) => toDay(d) >= toDay(planting.plantedOn) && (!life.end || toDay(d) <= toDay(life.end));
+  // Each calendar year that overlaps the range, for yearly things.
+  const calendarYears: number[] = [];
+  for (let y = yearOf(from) - 1; y <= yearOf(to); y += 1) calendarYears.push(y);
+  const yearly = (week: number) => calendarYears.map(y => dateOfWeek(y, week)).filter(d => inLife(d) && yearIndex(planting, d) >= fromYear);
+
+  if ('after' in when) {
+    const offset = when.weeks * 7;
+    const at = (d: ISODate | null) => (d ? [addDays(d, offset)] : []);
+    switch (when.after) {
+      case 'sowing': out.push(...at(start)); break;
+      case 'planting': out.push(...at(planting.plantedOn)); break;
+      case 'transplant': out.push(...at(life.plantOut ?? planting.plantedOn)); break;
+      case 'flowering': life.picks.forEach(p => out.push(...at(addDays(p.first, -FLOWERING_BEFORE_PICK_DAYS)))); break;
+      case 'first pick': life.picks.forEach(p => out.push(...at(p.first))); break;
+      case 'last pick': life.picks.forEach(p => out.push(...at(p.last))); break;
+    }
+  } else if ('every' in when) {
+    const step = when.every * (when.unit === 'weeks' ? 7 : 1);
+    const spans: [ISODate, ISODate][] = when.during === 'picking'
+      ? life.picks.map(p => [p.first, p.last])
+      : when.during === 'growing'
+        ? life.picks.length
+          // Each year's growth runs from about daysToFirstPick before its first pick (never before planting).
+          ? life.picks.map(p => {
+            const grow = addDays(p.first, -record.harvest.daysToFirstPick);
+            return [toDay(grow) < toDay(planting.plantedOn) ? planting.plantedOn : grow, p.last] as [ISODate, ISODate];
+          })
+          : [[planting.plantedOn, life.end ?? to]]
+        : [[planting.plantedOn, life.end ?? to]];
+    for (const [a, b] of spans) for (let d = a; toDay(d) <= toDay(b); d = addDays(d, step)) out.push(d);
+  } else if ('season' in when && !('everyYears' in when)) {
+    const span = seasons[when.season];
+    if (span) out.push(...yearly(partStart(span, when.part)));
+  } else if ('climate' in when) {
+    const frostWeek = (doy: number | null, shift: number) => (doy == null ? null : (doy - 1 + shift) / 7);
+    let week: number | null = null;
+    switch (when.climate) {
+      case 'dormant': week = seasons.winter ? partStart(seasons.winter, 'early') : null; break;
+      case 'before first frost': week = frostWeek(climate.firstFrost, -PRE_FROST_DAYS); break;
+      case 'after last frost': week = frostWeek(climate.lastFrost, POST_FROST_DAYS); break;
+      case 'hottest weeks': week = seasons.summer ? partStart(seasons.summer, 'mid') : null; break;
+      case 'coolest weeks': week = seasons.winter ? partStart(seasons.winter, 'mid') : null; break;
+      case 'before the wet': week = seasons.wet ? seasons.wet.start - BEFORE_WET_WEEKS : null; break;
+    }
+    if (week != null) out.push(...yearly(((week % 52) + 52) % 52));
+  } else if ('everyYears' in when) {
+    for (let k = Math.max(1, fromYear - 1); k <= 100; k += 1) {
+      const yearStart = addDays(planting.plantedOn, 365 * when.everyYears * k);
+      if (toDay(yearStart) > toDay(to) + 366) break;
+      if (!inLife(yearStart)) continue;
+      if (when.season && seasons[when.season]) {
+        // The chosen season in that year of the planting's life.
+        const w = partStart(seasons[when.season]!, 'early');
+        const d = [yearOf(yearStart), yearOf(yearStart) + 1].map(y => dateOfWeek(y, w)).find(x => toDay(x) >= toDay(yearStart));
+        if (d && inLife(d)) out.push(d);
+      } else out.push(yearStart);
+    }
+  }
+  return out.filter(d => toDay(d) >= toDay(from) && toDay(d) <= toDay(to));
+}
+
+/** Dated tasks for one planting from `from` to `to` (inclusive), sorted by date. */
+export function careTasksFor(planting: Planting, record: PlantRecord, climate: Climate, from: ISODate, to: ISODate): CareTask[] {
+  const life = lifeOf(planting, record, climate, to);
+  const seasons = seasonsOf(climate);
+  const name = record.identity.names.au;
+  const tasks: CareTask[] = [];
+  const within = (d: ISODate) => toDay(d) >= toDay(from) && toDay(d) <= toDay(to);
+  const add = (date: ISODate, kind: TaskKind, howTo: string, why: string, skill: 'easy' | 'moderate' = 'easy', optional = false) => {
+    if (within(date)) tasks.push({ date, kind, plantingId: planting.id, plantId: record.id, title: taskTitle(kind, name), howTo, why, skill, optional, year: yearIndex(planting, date) });
+  };
+
+  // Life events.
+  const method = record.start.methods.find(m => m.method === planting.method);
+  if (life.sow) add(life.sow, 'sow', method?.notes ?? `Sow ${name.toLowerCase()} ${planting.method === 'punnet seed' ? 'in punnets' : 'where it is to grow'}.`, 'Starts the planting.');
+  if (life.plantOut) add(life.plantOut, 'plant out', `Plant out at ${record.space.spacingCm.inRow} cm apart.`, 'Gives it room to grow.');
+  for (const p of life.picks) {
+    add(p.first, 'first pick', record.harvest.how, record.harvest.signs);
+    if (p.last !== p.first) add(p.last, 'last pick', record.harvest.storage, 'The end of this season\'s picking.');
+  }
+  if (life.end) {
+    if (record.life.cycle === 'perennial') add(life.end, 'renew', 'Plan a replacement: it is near the end of its usual productive life.', 'Old plants crop less.', 'moderate', true);
+    else add(life.end, 'pull out', 'Pull it out (compost the leaves unless diseased) and plan what goes in next.', 'Frees the space for the next crop.');
+  }
+
+  // Care rules.
+  const rules: CareRule[] = [...record.care];
+  if (planting.pot && record.life.cycle === 'perennial' && !rules.some(r => r.kind === 'repot')) {
+    rules.push({ kind: 'repot', when: { everyYears: REPOT_YEARS, season: 'spring' }, howTo: 'Lift it out, trim circling roots and replant in fresh potting mix, or move it up a pot size.', why: 'Potting mix wears out and roots fill the pot.', skill: 'moderate', optional: false, potsOnly: true });
+  }
+  for (const r of rules) {
+    if (r.potsOnly && !planting.pot) continue;
+    for (const d of datesFor(r.when, planting, record, life, seasons, climate, from, to)) add(d, r.kind, r.howTo, r.why, r.skill, r.optional);
+  }
+
+  const seen = new Set<string>();
+  return tasks
+    .filter(t => { const k = `${t.date}|${t.kind}|${t.howTo}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => toDay(a.date) - toDay(b.date) || a.kind.localeCompare(b.kind));
+}

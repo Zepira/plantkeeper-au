@@ -65,6 +65,11 @@ const canGrow = (p: Plant, w: WeekClimate) =>
   w.mean >= p.temp.sowMin - GROW_SLACK && w.max <= p.temp.growMax + 1 && (!p.temp.frostTender || w.frostPerWeek < FROST_OK) &&
   (p.temp.nightMax == null || w.min <= p.temp.nightMax) && !(p.temp.humidTender && w.muggy);
 
+/** Can a planting keep growing in this week of the year (not too hot, cold, frosty or muggy)? */
+export const growsAt = (p: Plant, c: Climate, week: number) => canGrow(p, weekClimate(c, week));
+/** Can a planting start in this week of the year? */
+export const startsAt = (p: Plant, c: Climate, week: number) => canStart(p, weekClimate(c, week));
+
 const WEEKS = Array.from({ length: 52 }, (_, i) => i);
 
 /** Weeks (0–51) in which a planting can start and run long enough to pay off. */
