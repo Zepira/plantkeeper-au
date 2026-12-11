@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLANTS, byId } from '../plants';
-import { atWeek, cycleOf, jobsFor, stageAt, windows, windowWords, zoneOf } from '../windows';
+import { atWeek, cycleOf, jobsFor, muggyAt, stageAt, windows, windowWords, zoneOf } from '../windows';
 import { fill, gardenOf, layoutBed, usedIn } from '../garden';
 import type { Climate } from '../types';
 
@@ -67,6 +67,26 @@ describe('planting windows', () => {
     expect(jobs.filter(j => j.plant === 'tomato')).toHaveLength(4);
     expect(jobs.filter(j => j.plant === 'radish')).toHaveLength(3);
     expect(jobs.every((j, i) => i === 0 || jobs[i - 1].week <= j.week)).toBe(true);
+  });
+});
+
+describe('humidity', () => {
+  const weekOf = (m: number) => (m * 30.4 + 15) / 7;
+  it('treats the wet season as muggy when there is no dew point', () => {
+    expect(muggyAt(TROPIC, weekOf(0))).toBe(true); // January: 400 mm, nights 25 °C
+    expect(muggyAt(TROPIC, weekOf(6))).toBe(false); // July: dry
+    expect(muggyAt(COOL, weekOf(0))).toBe(false);
+  });
+  it('uses the dew point when the climate build provides it', () => {
+    const humid = { ...COOL, dewpoint: [21, 21, 19, 15, 12, 10, 9, 10, 12, 14, 17, 20] };
+    expect(muggyAt(humid, weekOf(0))).toBe(true);
+    expect(muggyAt(humid, weekOf(6))).toBe(false);
+  });
+  it('keeps humid-tender crops out of the wet season', () => {
+    const c = cycleOf(byId('capsicum')!, TROPIC)!;
+    expect(c).not.toBeNull();
+    for (let w = Math.ceil(c.out); w <= c.pickStart; w += 1) expect(muggyAt(TROPIC, w)).toBe(false);
+    expect(windowWords(windows(byId('basil')!, TROPIC))).toBe('All year'); // basil copes with the wet
   });
 });
 

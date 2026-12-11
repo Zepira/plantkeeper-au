@@ -4,7 +4,7 @@
 
 `src/domain/plants.ts` holds **19 plants**, the same set as the Garden Planner artifact it's modelled on, rewritten for Australia:
 
-- **Timing is rules, not calendars.** Each plant has `sowMin` (lowest monthly mean °C to sow or plant out), `growMax` (highest mean daily max before it bolts or stalls), `frostTender`, optionally `nightMax` (tomatoes stop setting fruit on hot nights), `days` to first pick and `pickWeeks`. `src/domain/windows.ts` turns those plus a postcode's climate into planting windows. No month lists per zone, so one record works from Darwin to Hobart.
+- **Timing is rules, not calendars.** Each plant has `sowMin` (lowest monthly mean °C to sow or plant out), `growMax` (highest mean daily max before it bolts or stalls), `frostTender`, `humidTender` (kept out of muggy weeks), optionally `nightMax` (tomatoes stop setting fruit on hot nights), `days` to first pick and `pickWeeks`. `src/domain/windows.ts` turns those plus a postcode's climate into planting windows. No month lists per zone, so one record works from Darwin to Hobart.
 - **Space** is in 30 cm squares (the square-foot method in metric).
 - **Every record is `verified: false`.** The numbers are general horticultural knowledge drafted for the prototype. The app says so.
 
@@ -27,7 +27,7 @@ The original artifact has no data source for its plants either: its 19 records a
 
 ## Known limits of the rules
 
-- **Humidity and the wet season aren't modelled.** Darwin's capsicum and cucumber come out "all year"; in practice the wet season's humidity and disease make them dry-season crops. Fix: add a `wetTender` flag that uses the rainfall normals the climate build already produces.
+- **Humidity** is modelled with `humidTender`: those plants are kept out of muggy weeks, meaning a mean dew point of 20 °C or more (from SILO vapour pressure), or, for the stand-in stations that have no humidity normals, months with 150 mm+ of rain and mean nights of 20 °C+. Dew point 20 °C is a common "oppressive" threshold, not a crop-specific one; tune it per plant if sources disagree.
 - **Day length** (onions, garlic) isn't modelled yet. Needed before adding onions.
 - **Soil temperature** is approximated by air mean temperature.
 - **Perennials** (mint, chives, lavender) are treated like annuals that start once.

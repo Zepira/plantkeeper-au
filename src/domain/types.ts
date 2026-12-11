@@ -50,6 +50,8 @@ export interface Plant {
     frostTender: boolean;
     /** Highest mean daily minimum it tolerates: tomatoes stop setting fruit on hot, humid nights. */
     nightMax?: number;
+    /** Fails in muggy weather (fungal disease, rot, bolting): kept out of the humid, wet part of the year. */
+    humidTender?: boolean;
   };
   care: string[];
   companions: Neighbour[];
@@ -72,6 +74,8 @@ export interface Climate {
   frostDays: number[];
   /** Mean monthly rainfall, mm. Empty when unknown. */
   rain: number[];
+  /** Mean dew point, °C, from SILO vapour pressure. Missing for the stand-in stations. */
+  dewpoint?: number[];
   /** Median day of year of the last spring frost and first autumn frost (1–366), or null where frost is rare. */
   lastFrost: number | null;
   firstFrost: number | null;

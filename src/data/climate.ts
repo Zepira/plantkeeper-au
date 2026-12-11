@@ -7,10 +7,10 @@ import built from './climate.json';
  * 1. climate.json, built by `npm run climate` from SILO + ABS Postal Areas: every postcode, 30-year normals.
  * 2. Until that has been built, a stand-in: the nearest capital-city BOM station for the postcode's state.
  *    These are real Bureau of Meteorology long-term averages (Climate statistics for Australian locations,
- *    retrieved 8–11 Dec 2026), but one station for a whole state is coarse, so the app says so.
+ *    retrieved 8–11 Dec 2026, incl. mean monthly rainfall), but one station for a whole state is coarse, so the app says so.
  */
 
-type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null];
+type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?];
 const BUILT = built as { meta: { period: string; source: string } | null; postcodes: Record<string, Row> };
 
 const station = (
@@ -30,11 +30,13 @@ export const STATIONS: Record<string, Climate> = {
   scoresby: station('086104', 'Scoresby (outer east Melbourne)', 'VIC', -37.87, 145.26, '1948–2026',
     [26.6, 26.6, 24.3, 20.2, 16.5, 13.7, 13.2, 14.4, 16.7, 19.2, 21.6, 24.2],
     [13.5, 13.9, 12.6, 10.1, 8.2, 6.3, 5.9, 6.4, 7.6, 8.8, 10.4, 11.9],
-    [0, 0, 0, 0.1, 0.6, 2.8, 3.4, 2.1, 1.0, 0.4, 0, 0]),
+    [0, 0, 0, 0.1, 0.6, 2.8, 3.4, 2.1, 1.0, 0.4, 0, 0],
+    [53.5, 50.7, 52.8, 69.7, 84.6, 69.2, 72.4, 78.8, 80.1, 84.4, 82.5, 73.4]),
   sydney: station('066062', 'Sydney (Observatory Hill)', 'NSW', -33.86, 151.2, '1859–2020',
     [26.0, 25.8, 24.8, 22.5, 19.5, 17.0, 16.4, 17.9, 20.1, 22.2, 23.7, 25.3],
     [18.8, 18.9, 17.6, 14.8, 11.6, 9.4, 8.1, 9.0, 11.1, 13.6, 15.7, 17.6],
-    Array(12).fill(0)),
+    Array(12).fill(0),
+    [101.2, 119.3, 131.6, 126.5, 117.4, 133.1, 96.3, 80.2, 68.1, 76.7, 83.8, 77.1]),
   canberra: station('070351', 'Canberra Airport', 'ACT', -35.31, 149.2, '2008–2026',
     [30.0, 28.1, 25.3, 21.0, 16.6, 13.3, 12.9, 14.5, 18.1, 21.4, 24.9, 27.4],
     [14.2, 13.4, 11.3, 6.7, 2.7, 1.0, 0.1, 1.2, 3.2, 6.3, 9.8, 11.9],
@@ -43,23 +45,28 @@ export const STATIONS: Record<string, Climate> = {
   brisbane: station('040913', 'Brisbane', 'QLD', -27.48, 153.03, '1999–2026',
     [30.4, 30.2, 29.1, 27.2, 24.5, 22.1, 22.0, 23.5, 25.7, 27.1, 28.4, 29.7],
     [21.7, 21.4, 20.3, 17.4, 14.0, 11.8, 10.6, 11.1, 13.9, 16.6, 18.9, 20.6],
-    Array(12).fill(0)),
+    Array(12).fill(0),
+    [140.0, 171.7, 146.9, 63.3, 74.5, 56.2, 31.1, 33.3, 27.6, 89.9, 101.1, 137.9]),
   darwin: station('014015', 'Darwin Airport', 'NT', -12.42, 130.89, '1941–2026',
     [31.8, 31.5, 32.0, 32.8, 32.1, 30.8, 30.7, 31.6, 32.7, 33.4, 33.4, 32.8],
     [24.9, 24.8, 24.6, 24.1, 22.2, 20.0, 19.3, 20.4, 23.0, 25.0, 25.4, 25.4],
-    Array(12).fill(0)),
+    Array(12).fill(0),
+    [432.1, 372.4, 313.1, 102.4, 20.0, 1.8, 1.0, 4.4, 16.7, 69.3, 146.4, 255.5]),
   hobart: station('094029', 'Hobart (Ellerslie Road)', 'TAS', -42.89, 147.33, '1882–2026',
     [21.8, 21.8, 20.3, 17.5, 14.6, 12.1, 11.9, 13.2, 15.2, 17.1, 18.8, 20.4],
     [12.1, 12.1, 11.0, 9.0, 7.0, 5.2, 4.7, 5.3, 6.5, 7.9, 9.4, 10.9],
-    [0, 0, 0, 0.1, 0.8, 3.3, 4.5, 2.7, 1.1, 0.2, 0, 0]),
+    [0, 0, 0, 0.1, 0.8, 3.3, 4.5, 2.7, 1.1, 0.2, 0, 0],
+    [46.3, 38.6, 44.1, 49.1, 47.6, 53.6, 51.9, 53.8, 52.8, 61.8, 54.2, 56.6]),
   perth: station('009021', 'Perth Airport', 'WA', -31.93, 115.98, '1944–2026',
     [31.9, 32.1, 29.9, 25.7, 21.9, 19.1, 18.0, 18.7, 20.4, 22.9, 26.2, 29.3],
     [17.1, 17.6, 16.1, 13.0, 10.4, 9.0, 8.1, 8.1, 9.0, 10.4, 12.9, 15.1],
-    [0, 0, 0, 0, 0.2, 0.6, 0.9, 0.6, 0.2, 0, 0, 0]),
+    [0, 0, 0, 0, 0.2, 0.6, 0.9, 0.6, 0.2, 0, 0, 0],
+    [10.2, 14.4, 17.1, 38.8, 95.2, 153.5, 152.8, 118.8, 71.8, 43.0, 25.3, 10.6]),
   adelaide: station('023000', 'Adelaide (West Terrace)', 'SA', -34.93, 138.58, '1887–2026',
     [28.7, 28.6, 26.1, 22.3, 18.6, 15.8, 15.0, 16.1, 18.5, 21.5, 24.4, 26.9],
     [16.6, 16.9, 15.2, 12.8, 10.4, 8.5, 7.6, 8.1, 9.3, 11.2, 13.2, 15.1],
-    [0, 0, 0, 0, 0, 0.1, 0.2, 0, 0, 0, 0, 0]),
+    [0, 0, 0, 0, 0, 0.1, 0.2, 0, 0, 0, 0, 0],
+    [20.1, 20.2, 23.4, 43.3, 67.3, 72.4, 65.9, 61.3, 50.0, 43.8, 31.3, 25.9]),
 };
 
 export function stateOf(pc: string): string {
@@ -76,8 +83,8 @@ export function climateFor(pc: string): Climate | null {
   if (!/^\d{4}$/.test(pc)) return null;
   const row = BUILT.postcodes[pc];
   if (row && BUILT.meta) {
-    const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost] = row;
-    return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, lastFrost, firstFrost, period: BUILT.meta.period, source: BUILT.meta.source };
+    const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint] = row;
+    return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, period: BUILT.meta.period, source: BUILT.meta.source };
   }
   const st = stateOf(pc), key = CAPITAL[st];
   if (!key) return null;

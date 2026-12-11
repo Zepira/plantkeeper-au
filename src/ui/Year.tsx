@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import SunCalc from 'suncalc';
 import type { Climate, Cycle, Plant } from '../domain/types';
-import { YEAR_W } from '../domain/windows';
+import { YEAR_W, muggyAt } from '../domain/windows';
 import { COLOUR } from '../domain/plants';
 import { MONTHS, dateOfWeek, monthWeek, shortDate, todayWeek } from './util';
 import { SANS, T, ground, quiet, quietText, text } from './theme';
@@ -14,7 +14,7 @@ function daylight(week: number, c: Climate) {
   return Number.isFinite(h) ? h : 12;
 }
 
-/* The year: one bar per plant (in punnets, growing, ready to pick), with the frosty and the hot parts of the year shaded
+/* The year: one bar per plant (in punnets, growing, ready to pick), with the frosty, hot and humid parts of the year shaded
    from the postcode's own climate. In the original a single last-frost line did that job; here frost may never come. */
 export function Year({ plants, cycles, climate, week, setWeek, width }: {
   plants: Plant[]; cycles: Record<string, Cycle | null>; climate: Climate; week: number; setWeek: (w: number) => void; width: number;
@@ -61,6 +61,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
   const month = dateOfWeek(week).getMonth(), now = todayWeek();
   const frosty = climate.frostDays.map(n => Math.min(0.3, n / 25));
   const hot = climate.tmax.map(t => (t >= 30 ? Math.min(0.25, (t - 29) / 16) : 0));
+  const muggy = MONTHS.map((_, m) => muggyAt(climate, monthWeek(m) + 2));
 
   return (
     <View style={ground}>
@@ -81,6 +82,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
               <G key={name}>
                 {frosty[m] > 0.01 && <Rect x={from} y={headH} width={to - from} height={bodyH} fill={T.frost} fillOpacity={frosty[m]} />}
                 {hot[m] > 0 && <Rect x={from} y={headH} width={to - from} height={bodyH} fill={T.heat} fillOpacity={hot[m]} />}
+                {muggy[m] && <Rect x={from} y={headH} width={to - from} height={bodyH} fill={T.humid} fillOpacity={0.16} />}
                 <Line x1={from} y1={headH} x2={from} y2={headH + bodyH} stroke={T.sageHair} strokeWidth={1} />
                 <SvgText x={(from + to) / 2} y={22} textAnchor="middle" fontSize={13} fontWeight={m === month ? '600' : '400'} fill={m === month ? T.ink : T.sage2} fontFamily={SANS}>{narrow ? name[0] : name}</SvgText>
               </G>
@@ -113,9 +115,9 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
         <Text style={[text.body, { fontWeight: '600' }]}>{shortDate(dateOfWeek(week))}: {Math.floor(daylight(week, climate))} h {String(Math.round((daylight(week, climate) % 1) * 60)).padStart(2, '0')} min of daylight</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
-          {[[T.punnets, 'In punnets'], [T.grow, 'Growing'], ['#C2452D', 'Ready to pick'], [T.frost, 'Frosty'], [T.heat, 'Hot']].map(([c, w]) => (
+          {[[T.punnets, 'In punnets'], [T.grow, 'Growing'], ['#C2452D', 'Ready to pick'], [T.frost, 'Frosty'], [T.heat, 'Hot'], [T.humid, 'Humid']].map(([c, w]) => (
             <View key={w} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <View style={{ width: 18, height: 10, borderRadius: 4, backgroundColor: c, opacity: w === 'Frosty' || w === 'Hot' ? 0.45 : 1, borderWidth: w === 'In punnets' ? 1 : 0, borderColor: T.hair2 }} />
+              <View style={{ width: 18, height: 10, borderRadius: 4, backgroundColor: c, opacity: w === 'Frosty' || w === 'Hot' || w === 'Humid' ? 0.45 : 1, borderWidth: w === 'In punnets' ? 1 : 0, borderColor: T.hair2 }} />
               <Text style={text.small}>{w}</Text>
             </View>
           ))}

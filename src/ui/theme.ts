@@ -5,7 +5,7 @@ import { Platform, TextStyle, ViewStyle } from 'react-native';
 export const T = {
   paper: '#F5F5F7', card: '#FFFFFF', ink: '#1D1D1F', ink2: '#6E6E73', hair: '#E3E3E8', hair2: '#D2D2D7',
   fill: 'rgba(118,118,128,0.12)', green: '#2F6F4E', red: '#B3382C', goSoft: 'rgba(47,111,78,0.12)', redSoft: 'rgba(179,56,44,0.10)',
-  sage: '#E4EAE3', sage2: '#566058', sageHair: 'rgba(29,29,31,0.14)', frost: '#56788F', heat: '#C9772E',
+  sage: '#E4EAE3', sage2: '#566058', sageHair: 'rgba(29,29,31,0.14)', frost: '#56788F', heat: '#C9772E', humid: '#2E8C8C',
   grow: '#3E7B5A', punnets: '#FFFFFF', shade: 'rgba(39,50,44,0.15)', earth: 'rgba(84,66,44,0.30)',
 };
 

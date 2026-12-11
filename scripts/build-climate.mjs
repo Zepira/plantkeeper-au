@@ -4,7 +4,7 @@
  *
  *   Postcodes: ABS Postal Areas (POA), ASGS Edition 3, 2021. CC BY 4.0. One point inside each postcode's area.
  *   Climate:   SILO (Queensland Government), gridded daily data, 0.05° (~5 km). CC BY 4.0.
- *              Daily minimum and maximum temperature and rainfall, 1995–2024, at each point.
+ *              Daily minimum and maximum temperature, rainfall and vapour pressure, 1995–2024, at each point.
  *
  * Run once (about 20–40 minutes; resumable):
  *   1. Download "Postal Areas - 2021 - Shapefile" (POA_2021_AUST_GDA2020_SHP.zip) from
@@ -63,10 +63,10 @@ async function postcodes() {
 /* 2. SILO Data Drill at the 0.05° grid cell under each point. Points in the same cell share one request. */
 const cell = v => Math.round(v * 20) / 20;
 async function silo(lat, lon) {
-  const key = `${cell(lat).toFixed(2)}_${cell(lon).toFixed(2)}_${FROM}_${TO}.csv`, file = path.join(CACHE, key);
+  const key = `${cell(lat).toFixed(2)}_${cell(lon).toFixed(2)}_${FROM}_${TO}_RXNV.csv`, file = path.join(CACHE, key);
   if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
   const url = `https://www.longpaddock.qld.gov.au/cgi-bin/silo/DataDrillDataset.php?start=${FROM}0101&finish=${TO}1231` +
-    `&lat=${cell(lat)}&lon=${cell(lon)}&format=csv&comment=RXN&username=${encodeURIComponent(EMAIL)}&password=apirequest`;
+    `&lat=${cell(lat)}&lon=${cell(lon)}&format=csv&comment=RXNV&username=${encodeURIComponent(EMAIL)}&password=apirequest`;
   for (let attempt = 1; attempt <= 4; attempt += 1) {
     try {
       const res = await fetch(url);
@@ -86,8 +86,8 @@ const r1 = v => Math.round(v * 10) / 10;
 function normals(csv) {
   const lines = csv.trim().split(/\r?\n/), head = lines[0].split(',');
   const col = name => head.findIndex(h => h.trim().toLowerCase() === name);
-  const iDate = col('yyyy-mm-dd'), iR = col('daily_rain'), iX = col('max_temp'), iN = col('min_temp');
-  const sum = { n: Array(12).fill(0), x: Array(12).fill(0), r: Array(12).fill(0), f: Array(12).fill(0), d: Array(12).fill(0) };
+  const iDate = col('yyyy-mm-dd'), iR = col('daily_rain'), iX = col('max_temp'), iN = col('min_temp'), iV = col('vp');
+  const sum = { n: Array(12).fill(0), x: Array(12).fill(0), r: Array(12).fill(0), f: Array(12).fill(0), d: Array(12).fill(0), v: Array(12).fill(0) };
   const frostDoys = {};
   const years = new Set();
   for (let i = 1; i < lines.length; i += 1) {
@@ -95,7 +95,7 @@ function normals(csv) {
     if (!date) continue;
     const [y, m, d] = date.split('-').map(Number), k = m - 1, tn = Number(c[iN]), tx = Number(c[iX]), rr = Number(c[iR]);
     years.add(y);
-    sum.n[k] += tn; sum.x[k] += tx; sum.r[k] += rr; sum.d[k] += 1;
+    sum.n[k] += tn; sum.x[k] += tx; sum.r[k] += rr; sum.d[k] += 1; sum.v[k] += Number(c[iV]);
     if (tn <= 2) {
       sum.f[k] += 1;
       const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
@@ -112,6 +112,8 @@ function normals(csv) {
     tmax: sum.x.map((v, k) => r1(v / sum.d[k])),
     frost: sum.f.map(v => r1(v / nYears)),
     rain: sum.r.map(v => Math.round(v / nYears)),
+    // Dew point from mean vapour pressure (hPa), Magnus formula.
+    dew: sum.v.map((v, k) => { const g = Math.log(v / sum.d[k] / 6.112); return r1((243.5 * g) / (17.67 - g)); }),
     last: common ? median(withFrost.map(a => Math.max(...a))) : null,
     first: common ? median(withFrost.map(a => Math.min(...a))) : null,
   };
@@ -127,7 +129,7 @@ async function main() {
       const p = queue.shift();
       try {
         const n = normals(await silo(p.lat, p.lon));
-        out[p.pc] = [r1(p.lat * 10) / 10, r1(p.lon * 10) / 10, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first];
+        out[p.pc] = [r1(p.lat * 10) / 10, r1(p.lon * 10) / 10, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew];
       } catch (e) {
         failed += 1;
         console.warn(`\n${p.pc}: ${e.message}`);
@@ -140,7 +142,7 @@ async function main() {
   const meta = {
     period: `${FROM}–${TO}`,
     source: 'SILO (Queensland Government) gridded daily climate data, CC BY 4.0; ABS Postal Areas 2021, CC BY 4.0',
-    columns: ['lat', 'lon', 'state', 'tmin[12]', 'tmax[12]', 'frostDays[12]', 'rain[12]', 'lastFrostDoy', 'firstFrostDoy'],
+    columns: ['lat', 'lon', 'state', 'tmin[12]', 'tmax[12]', 'frostDays[12]', 'rain[12]', 'lastFrostDoy', 'firstFrostDoy', 'dewpoint[12]'],
     built: new Date().toISOString().slice(0, 10),
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

@@ -28,7 +28,7 @@ export function atWeek(monthly: number[], week: number): number {
   return a + (b - a) * t;
 }
 
-export interface WeekClimate { mean: number; min: number; max: number; frostPerWeek: number }
+export interface WeekClimate { mean: number; min: number; max: number; frostPerWeek: number; muggy: boolean }
 export function weekClimate(c: Climate, week: number): WeekClimate {
   const frostPerDay = c.frostDays.map((n, m) => n / DAYS[m]);
   return {
@@ -36,7 +36,21 @@ export function weekClimate(c: Climate, week: number): WeekClimate {
     min: atWeek(c.tmin, week),
     max: atWeek(c.tmax, week),
     frostPerWeek: atWeek(frostPerDay, week) * 7,
+    muggy: muggyAt(c, week),
   };
+}
+
+/*
+ * Humidity. "Muggy" means a mean dew point of 20 °C or more: hot, sticky air in which tomatoes, cucurbits, lettuce and
+ * the like get fungal disease or rot. The SILO build gives each postcode its dew point. The stand-in stations have no
+ * humidity normals, so for them the wet season stands in: a month with 150 mm of rain or more and mean nights of 20 °C
+ * or more (the tropical and northern subtropical wet).
+ */
+export const MUGGY_DEWPOINT = 20;
+export function muggyAt(c: Climate, week: number): boolean {
+  if (c.dewpoint && c.dewpoint.length === 12) return atWeek(c.dewpoint, week) >= MUGGY_DEWPOINT;
+  if (c.rain.length !== 12) return false;
+  return atWeek(c.rain, week) >= 150 && atWeek(c.tmin, week) >= 20;
 }
 
 /** Frost counts as "likely" for tender plants above about one frosty night a month. */
@@ -45,10 +59,11 @@ const FROST_OK = 0.25;
 const GROW_SLACK = 4;
 
 const canStart = (p: Plant, w: WeekClimate) =>
-  w.mean >= p.temp.sowMin && w.max <= p.temp.growMax && (!p.temp.frostTender || w.frostPerWeek < FROST_OK);
+  w.mean >= p.temp.sowMin && w.max <= p.temp.growMax && (!p.temp.frostTender || w.frostPerWeek < FROST_OK) &&
+  !(p.temp.humidTender && w.muggy);
 const canGrow = (p: Plant, w: WeekClimate) =>
   w.mean >= p.temp.sowMin - GROW_SLACK && w.max <= p.temp.growMax + 1 && (!p.temp.frostTender || w.frostPerWeek < FROST_OK) &&
-  (p.temp.nightMax == null || w.min <= p.temp.nightMax);
+  (p.temp.nightMax == null || w.min <= p.temp.nightMax) && !(p.temp.humidTender && w.muggy);
 
 const WEEKS = Array.from({ length: 52 }, (_, i) => i);
 

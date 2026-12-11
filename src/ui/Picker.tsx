@@ -107,10 +107,11 @@ export function Picker(props: {
                     <Fact big={SUN[p.sun]} small="Sun" />
                     <Fact big={WATER[p.water]} small="Water" />
                   </View>
-                  <Text style={text.body}><Text style={{ fontWeight: '600' }}>Where you are: </Text>{suited ? `plant ${windowWords(runs).toLowerCase()}` : 'too hot, too cold or too frosty here for most of the year'}.</Text>
+                  <Text style={text.body}><Text style={{ fontWeight: '600' }}>Where you are: </Text>{suited ? `plant ${windowWords(runs).toLowerCase()}` : 'too hot, too cold, too frosty or too humid here'}.</Text>
                   {bad.map(([name, why]) => <Text key={name} style={text.body}><Text style={{ color: T.red, fontWeight: '600' }}>⊘ Keep apart from {name.toLowerCase()}. </Text>{why}.</Text>)}
                   {good.map(([name, why]) => <Text key={name} style={text.body}><Text style={{ color: T.green, fontWeight: '600' }}>✓ Good next to {name.toLowerCase()}. </Text>{why}.</Text>)}
                   {p.care.map((tip, i) => <Text key={i} style={text.body}>• {tip}</Text>)}
+                  {p.temp.humidTender && <Text style={text.small}>Kept out of muggy weather, when it gets fungal disease.</Text>}
                   {!p.verified && <Text style={text.small}>Plant details not yet checked against published Australian sources.</Text>}
                 </View>
               )}

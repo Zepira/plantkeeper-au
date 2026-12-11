@@ -17,7 +17,7 @@ export const PLANTS: Plant[] = [
     id: 'tomato', name: 'Tomato', latin: 'Solanum lycopersicum', family: 'Solanaceae', category: 'vegetables',
     start: 'seedling', weeksInPunnets: 6, days: 75, pickWeeks: 10, squares: 4, heightCm: 150,
     sun: 'full', water: 'regular', difficulty: 'easy', minPotCm: 50, sill: false,
-    temp: { sowMin: 14, growMax: 33, frostTender: true, nightMax: 22 },
+    temp: { sowMin: 14, growMax: 33, frostTender: true, nightMax: 22, humidTender: true },
     care: [
       'Stake or cage at planting time; tall varieties reach 1.5 m',
       'Water deeply at the base two or three times a week, more in heatwaves',
@@ -39,7 +39,7 @@ export const PLANTS: Plant[] = [
     id: 'capsicum', name: 'Capsicum', latin: 'Capsicum annuum', family: 'Solanaceae', category: 'vegetables',
     start: 'seedling', weeksInPunnets: 8, days: 70, pickWeeks: 8, squares: 2, heightCm: 70,
     sun: 'full', water: 'regular', difficulty: 'easy', minPotCm: 40, sill: false,
-    temp: { sowMin: 16, growMax: 34, frostTender: true },
+    temp: { sowMin: 16, growMax: 34, frostTender: true, humidTender: true },
     care: [
       'Needs warm soil: plant out once nights stay above about 12 °C',
       'Green capsicums are unripe; leave them on for red, yellow or orange',
@@ -58,7 +58,7 @@ export const PLANTS: Plant[] = [
     id: 'lettuce', name: 'Lettuce', latin: 'Lactuca sativa', family: 'Asteraceae', category: 'vegetables',
     start: 'either', weeksInPunnets: 4, days: 45, pickWeeks: 5, squares: 1, perSquare: 4, heightCm: 25,
     sun: 'partial', water: 'regular', difficulty: 'easy', minPotCm: 25, sill: true,
-    temp: { sowMin: 8, growMax: 31.5, frostTender: false },
+    temp: { sowMin: 8, growMax: 31.5, frostTender: false, humidTender: true },
     care: [
       'A cool-season crop: bolts quickly in hot weather',
       'Pick outer leaves and the plant keeps growing',
@@ -76,7 +76,7 @@ export const PLANTS: Plant[] = [
     id: 'carrot', name: 'Carrot', latin: 'Daucus carota', family: 'Apiaceae', category: 'vegetables',
     start: 'sow', days: 75, pickWeeks: 8, squares: 1, perSquare: 16, heightCm: 30,
     sun: 'full', water: 'moderate', difficulty: 'moderate', minPotCm: 30, sill: false,
-    temp: { sowMin: 10, growMax: 30, frostTender: false },
+    temp: { sowMin: 10, growMax: 30, frostTender: false, humidTender: true },
     care: [
       'Sow direct; carrots do not transplant',
       'Keep the seed bed damp until seedlings show, about 2 weeks',
@@ -95,7 +95,7 @@ export const PLANTS: Plant[] = [
     id: 'cucumber', name: 'Cucumber', latin: 'Cucumis sativus', family: 'Cucurbitaceae', category: 'vegetables',
     start: 'either', weeksInPunnets: 3, days: 55, pickWeeks: 8, squares: 4, heightCm: 150,
     sun: 'full', water: 'high', difficulty: 'easy', minPotCm: 35, sill: false,
-    temp: { sowMin: 16, growMax: 34, frostTender: true },
+    temp: { sowMin: 16, growMax: 34, frostTender: true, humidTender: true },
     care: [
       'Grow up a trellis to save space and keep fruit clean',
       'Pick small and often; big cucumbers turn bitter and slow the plant',
@@ -113,7 +113,7 @@ export const PLANTS: Plant[] = [
     id: 'beans', name: 'Bush beans', latin: 'Phaseolus vulgaris', family: 'Fabaceae', category: 'vegetables',
     start: 'sow', days: 55, pickWeeks: 6, squares: 2, perSquare: 9, heightCm: 50,
     sun: 'full', water: 'moderate', difficulty: 'easy', minPotCm: 25, sill: false,
-    temp: { sowMin: 16, growMax: 32, frostTender: true },
+    temp: { sowMin: 16, growMax: 32, frostTender: true, humidTender: true },
     care: [
       'Sow direct into warm soil; seed rots in cold, wet ground',
       'Pick every two or three days to keep the plants producing',
@@ -131,7 +131,7 @@ export const PLANTS: Plant[] = [
     id: 'zucchini', name: 'Zucchini', latin: 'Cucurbita pepo', family: 'Cucurbitaceae', category: 'vegetables',
     start: 'either', weeksInPunnets: 3, days: 50, pickWeeks: 10, squares: 6, heightCm: 70,
     sun: 'full', water: 'regular', difficulty: 'easy', minPotCm: 35, sill: false,
-    temp: { sowMin: 16, growMax: 34, frostTender: true },
+    temp: { sowMin: 16, growMax: 34, frostTender: true, humidTender: true },
     care: [
       'Pick at 15 to 20 cm; check every day, they grow fast',
       'Hand-pollinate with a soft brush if fruit shrivels while small',
@@ -185,7 +185,7 @@ export const PLANTS: Plant[] = [
     id: 'coriander', name: 'Coriander', latin: 'Coriandrum sativum', family: 'Apiaceae', category: 'herbs',
     start: 'sow', days: 40, pickWeeks: 5, squares: 1, heightCm: 40,
     sun: 'partial', water: 'moderate', difficulty: 'easy', minPotCm: 25, sill: true,
-    temp: { sowMin: 8, growMax: 31, frostTender: false },
+    temp: { sowMin: 8, growMax: 31, frostTender: false, humidTender: true },
     care: [
       'A cool-season herb: sow in autumn and early spring in most of Australia',
       'Bolts to seed in heat; sow every few weeks',
@@ -215,7 +215,7 @@ export const PLANTS: Plant[] = [
     id: 'parsley', name: 'Parsley', latin: 'Petroselinum crispum', family: 'Apiaceae', category: 'herbs',
     start: 'either', weeksInPunnets: 8, days: 75, pickWeeks: 20, squares: 1, heightCm: 35,
     sun: 'partial', water: 'regular', difficulty: 'moderate', minPotCm: 25, sill: true,
-    temp: { sowMin: 10, growMax: 30, frostTender: false },
+    temp: { sowMin: 10, growMax: 30, frostTender: false, humidTender: true },
     care: [
       'Slow to come up: soak seed overnight and keep the bed damp for three weeks',
       'Pick outer stems and leave the centre to grow',
@@ -336,7 +336,7 @@ export const PLANTS: Plant[] = [
     id: 'lavender', name: 'Lavender', latin: 'Lavandula angustifolia', family: 'Lamiaceae', category: 'flowers',
     start: 'seedling', days: 90, pickWeeks: 8, squares: 2, heightCm: 60,
     sun: 'full', water: 'low', difficulty: 'moderate', minPotCm: 35, sill: false,
-    temp: { sowMin: 10, growMax: 38, frostTender: false },
+    temp: { sowMin: 10, growMax: 38, frostTender: false, humidTender: true },
     care: [
       'Needs sharp drainage; add grit to heavy clay',
       'Cut stems when half the buds are open',
