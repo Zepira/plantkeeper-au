@@ -1,53 +1,93 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
+import { useFonts } from 'expo-font';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
 import type { Climate, Plant } from './src/domain/types';
-import { byId } from './src/domain/plants';
+import { PLANTS } from './src/domain/plants';
 import { DEFAULT_GARDEN, GardenInput, fill, gardenOf } from './src/domain/garden';
-import { STATIONS, climateFor } from './src/data/climate';
+import { climateFor } from './src/data/climate';
+import { SavedGarden, loadGarden, loadPlants, saveGarden, useUser } from './src/data/firebase';
 import { Setup } from './src/ui/Setup';
 import { Plan } from './src/ui/Plan';
 import { keep } from './src/ui/util';
 import { T } from './src/ui/theme';
 
-interface Saved { view: 'setup' | 'plan'; postcode: string; station: string; garden: GardenInput; selected: string[]; counts: Record<string, number> }
-const KEY = 'plantkeeper-au-v1';
+interface Local extends SavedGarden { view: 'setup' | 'plan' }
+const KEY = 'plantkeeper-au-v2';
+const EMPTY: Local = { view: 'setup', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 
 export default function App() {
-  const saved = useMemo(() => keep.get<Saved | null>(KEY, null), []);
-  const [view, setView] = useState<Saved['view']>(saved?.view ?? 'setup');
-  const [climate, setClimate] = useState<Climate | null>(() =>
-    saved?.postcode ? climateFor(saved.postcode) : saved?.station ? Object.values(STATIONS).find(s => s.place === saved.station) ?? null : null);
-  const [gardenRaw, setGardenRaw] = useState<GardenInput>(saved?.garden ?? DEFAULT_GARDEN);
-  const [selected, setSelected] = useState<Plant[]>(() => (saved?.selected ?? []).map(byId).filter(Boolean) as Plant[]);
-  const [counts, setCounts] = useState<Record<string, number>>(saved?.counts ?? {});
-  const garden = useMemo(() => gardenOf(gardenRaw), [gardenRaw]);
+  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });
+  const { user, ready } = useUser();
 
+  /* The plan: kept in this browser always, and in Firestore when signed in. */
+  const [plan, setPlan] = useState<Local>(() => ({ ...EMPTY, ...keep.get<Partial<Local>>(KEY, {}) }));
+  const [catalogue, setCatalogue] = useState<Plant[]>(PLANTS);
+  const [climate, setClimate] = useState<Climate | null>(null);
+  const [looking, setLooking] = useState(false);
+  const [saving, setSaving] = useState<'saved' | 'saving' | 'error' | null>(null);
+  const loadedFor = useRef<string | null>(null);
+
+  useEffect(() => { loadPlants().then(list => list && setCatalogue(list)); }, []);
+  useEffect(() => { keep.set(KEY, plan); }, [plan]);
+
+  // Climate follows the postcode.
   useEffect(() => {
-    const s: Saved = { view, postcode: climate?.postcode ?? '', station: climate?.postcode ? '' : climate?.place ?? '', garden: gardenRaw, selected: selected.map(p => p.id), counts };
-    keep.set(KEY, s);
-  }, [view, climate, gardenRaw, selected, counts]);
+    if (!plan.postcode) { setClimate(null); return; }
+    let live = true;
+    setLooking(true);
+    climateFor(plan.postcode).then(c => { if (live) { setClimate(c); setLooking(false); } });
+    return () => { live = false; };
+  }, [plan.postcode]);
 
-  const toggle = useCallback((p: Plant) => {
-    setSelected(prev => (prev.some(s => s.id === p.id) ? prev.filter(s => s.id !== p.id) : [...prev, p]));
-    setCounts(prev => { const next = { ...prev }; delete next[p.id]; return next; });
-  }, []);
-  const setCount = useCallback((id: string, n: number) => setCounts(prev => ({ ...prev, [id]: Math.max(1, Math.min(60, n)) })), []);
-  const choose = useCallback((ids: string[]) => {
-    const picked = ids.map(byId).filter(Boolean) as Plant[];
-    if (picked.length) { setSelected(picked); setCounts(Object.fromEntries(picked.map(p => [p.id, 1]))); }
-  }, []);
+  // On sign-in: take the saved plan if there is one; otherwise save what's on screen.
+  useEffect(() => {
+    if (!user || loadedFor.current === user.uid) return;
+    loadedFor.current = user.uid;
+    loadGarden(user.uid).then(saved => {
+      if (saved && saved.postcode) setPlan(p => ({ ...p, ...saved, view: p.view }));
+      setSaving('saved');
+    }).catch(() => setSaving('error'));
+  }, [user]);
+  useEffect(() => { if (!user) loadedFor.current = null; }, [user]);
 
+  // Save a second after the last change.
+  useEffect(() => {
+    if (!user || loadedFor.current !== user.uid || !plan.postcode) return undefined;
+    setSaving('saving');
+    const t = setTimeout(() => {
+      const { view: _view, ...data } = plan;
+      saveGarden(user.uid, data).then(() => setSaving('saved'), () => setSaving('error'));
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [plan, user]);
+
+  const garden = useMemo(() => gardenOf(plan.garden), [plan.garden]);
+  const selected = useMemo(() => plan.selected.map(id => catalogue.find(p => p.id === id)).filter(Boolean) as Plant[], [plan.selected, catalogue]);
+  const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
+  const toggle = useCallback((p: Plant) => setPlan(prev => {
+    const has = prev.selected.includes(p.id), counts = { ...prev.counts };
+    delete counts[p.id];
+    return { ...prev, selected: has ? prev.selected.filter(id => id !== p.id) : [...prev.selected, p.id], counts };
+  }), []);
+  const setCount = useCallback((id: string, n: number) => setPlan(p => ({ ...p, counts: { ...p.counts, [id]: Math.max(1, Math.min(60, n)) } })), []);
+  const choose = useCallback((ids: string[]) => setPlan(p => ({ ...p, selected: ids, counts: Object.fromEntries(ids.map(id => [id, 1])) })), []);
+
+  if (!fontsLoaded || !ready) {
+    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper }}><ActivityIndicator color={T.green} /></View>;
+  }
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
       <StatusBar style="dark" />
-      {view === 'setup' || !climate ? (
-        <Setup climate={climate} setClimate={setClimate} garden={garden}
-          setGarden={patch => setGardenRaw(prev => { const g = gardenOf({ ...prev, ...patch }); return { kind: g.kind, size: g.size, sill: g.sill, pot: g.pot, pots: g.pots }; })}
-          onContinue={() => setView('plan')} />
+      {plan.view === 'setup' || !climate ? (
+        <Setup climate={climate} loading={looking} pickPostcode={pc => update({ postcode: pc })} garden={garden}
+          setGarden={patch => setPlan(p => { const g = gardenOf({ ...p.garden, ...patch }); return { ...p, garden: { kind: g.kind, size: g.size, sill: g.sill, pot: g.pot, pots: g.pots } }; })}
+          onContinue={() => update({ view: 'plan' })} />
       ) : (
-        <Plan climate={climate} garden={garden} selected={selected} counts={counts} toggle={toggle} setCount={setCount} choose={choose}
-          fillBed={() => setCounts(fill(garden, selected))} onBack={() => setView('setup')} />
+        <Plan catalogue={catalogue} climate={climate} garden={garden} selected={selected} counts={plan.counts} saving={user ? saving : null}
+          toggle={toggle} setCount={setCount} choose={choose} fillBed={() => update({ counts: fill(garden, selected) })} onBack={() => update({ view: 'setup' })} />
       )}
     </View>
   );

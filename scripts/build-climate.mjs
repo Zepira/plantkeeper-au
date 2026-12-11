@@ -32,7 +32,7 @@ if (!EMAIL || EMAIL === true) { console.error('Give your email for the SILO API:
 
 const ABS_DIR = path.join(here, 'abs');
 const CACHE = path.join(here, '.silo-cache');
-const OUT = path.join(here, '..', 'src', 'data', 'climate.json');
+const OUT = path.join(here, '..', 'data', 'climate.json');
 fs.mkdirSync(CACHE, { recursive: true });
 
 function stateOf(pc) {

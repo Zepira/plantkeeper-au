@@ -1,0 +1,15 @@
+# Writes the plant table to Firestore (plantCatalogue/{id}). Run it by hand after changing src/domain/plants.ts:
+# Actions -> Seed plants -> Run workflow. Uses the same FIREBASE_SERVICE_ACCOUNT secret as Deploy.
+name: Seed plants
+on: workflow_dispatch
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run seed
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

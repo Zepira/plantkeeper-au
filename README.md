@@ -42,6 +42,10 @@ Firebase Hosting (free plan) via GitHub Actions: push to `main` to go live, and 
 
 See the header of `scripts/build-climate.mjs`. In short: unzip the ABS *Postal Areas 2021* shapefile into `scripts/abs/`, then `npm run climate -- --email you@example.com`. It takes 20–40 minutes, caches every SILO answer, and can be re-run to resume.
 
+## Accounts and data
+
+Sign-in (Google or an emailed link) and saved plans use Firebase Auth and Firestore in `plantkeeper-67879`, shared with the 2024 PlantKeeper app but in separate collections (`plantCatalogue`, `users/{uid}/plans`). Signed out, the plan stays in the browser. Setup: `docs/DEPLOY.md`.
+
 ## Not in v1
 
 "Ask Claude" features (how-to answers, Claude picking plants) need a server holding an API key; left out for now.

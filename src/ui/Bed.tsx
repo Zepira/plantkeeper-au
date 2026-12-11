@@ -55,7 +55,7 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
   return (
     <View style={card}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, minHeight: 44 }}>
-        <Text style={text.h2}>Your {thing} on {shortDate(dateOfWeek(week))}</Text>
+        <Text style={text.serif}>Your {thing} on {shortDate(dateOfWeek(week))}</Text>
         {canFill && <Pressable onPress={onFill} style={quiet}><Text style={quietText}>Fill the {thing}</Text></Pressable>}
       </View>
       <View style={{ alignItems: 'center', marginTop: 8 }}>
@@ -106,7 +106,7 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
       {ground && lay && lay.over > 0 && <Text style={[text.body, { color: T.red, marginTop: 12 }]}>The plants need {lay.over} more squares than the {thing} has, so the drawing shows them shrunk to fit. Use fewer plantings or a bigger {thing}.</Text>}
       {!ground && used > garden.capacity && <Text style={[text.body, { color: T.red, marginTop: 12 }]}>You chose {used} plantings and there is room for {garden.capacity}. The last {used - garden.capacity} are not shown.</Text>}
       {plants.filter(p => garden.misfit(p)).map(p => <Text key={p.id} style={[text.body, { color: T.red, marginTop: 8 }]}>⊘ {p.name}. {garden.misfit(p)}.</Text>)}
-      {lay?.apart.map(([a, b, why], i) => <Text key={'a' + i} style={[text.body, { marginTop: 10 }]}><Text style={{ color: T.red, fontWeight: '600' }}>⊘ {a.name} and {b.name.toLowerCase()} are side by side and should be apart. </Text>{why}.</Text>)}
+      {lay?.apart.map(([a, b, why], i) => <Text key={'a' + i} style={[text.body, { marginTop: 10 }]}><Text style={{ color: T.red, fontFamily: 'Inter_600SemiBold' }}>⊘ {a.name} and {b.name.toLowerCase()} are side by side and should be apart. </Text>{why}.</Text>)}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
         {plants.map(p => {
           const st = stage(p), fill = st === 'pick' ? COLOUR[p.id] : st === 'growing' ? T.grow : st === 'punnets' ? '#FFFFFF' : 'transparent';
@@ -121,8 +121,8 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
       </View>
       {lay && lay.together.length > 0 && (
         <View style={{ marginTop: 14 }}>
-          <Pressable onPress={() => setWhy(!why)}><Text style={[text.body, { color: T.green, fontWeight: '600' }]}>✓ {lay.together.length} good {lay.together.length === 1 ? 'pair' : 'pairs'} side by side {why ? '▲' : '▼'}</Text></Pressable>
-          {why && lay.together.map(([a, b, r], i) => <Text key={i} style={[text.body, { marginTop: 6 }]}><Text style={{ fontWeight: '600' }}>{a.name} and {b.name.toLowerCase()}. </Text>{r}.</Text>)}
+          <Pressable onPress={() => setWhy(!why)}><Text style={[text.strong, { color: T.green }]}>✓ {lay.together.length} good {lay.together.length === 1 ? 'pair' : 'pairs'} side by side {why ? '▲' : '▼'}</Text></Pressable>
+          {why && lay.together.map(([a, b, r], i) => <Text key={i} style={[text.body, { marginTop: 6 }]}><Text style={{ fontFamily: 'Inter_600SemiBold' }}>{a.name} and {b.name.toLowerCase()}. </Text>{r}.</Text>)}
         </View>
       )}
     </View>

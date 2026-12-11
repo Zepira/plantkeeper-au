@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Circle, G, Line, Rect } from 'react-native-svg';
+import { ArrowLeft, BookOpen, CalendarPlus, CaretRight, Copy, ListChecks, Plant as PlantIcon, CalendarBlank } from 'phosphor-react-native';
 import type { Climate, Cycle, Plant } from '../domain/types';
 import { Job, YEAR_W, ZONES, cycleOf, jobsFor, windows, windowWords, zoneOf } from '../domain/windows';
 import { COLOUR } from '../domain/plants';
@@ -7,73 +9,97 @@ import { Garden, usedIn } from '../domain/garden';
 import { Picker } from './Picker';
 import { Year } from './Year';
 import { Bed } from './Bed';
+import { Account } from './Account';
 import { calendarLink, dateOfWeek, shortDate, todayWeek } from './util';
-import { SANS, T, card, go, goText, quiet, quietText, round, text } from './theme';
+import { F, T, card, chip, go, goText, quiet, quietText, round, text, tileIcon } from './theme';
 
 type Pane = 'plants' | 'plan' | 'guides';
 
 export function Plan(props: {
-  climate: Climate; garden: Garden; selected: Plant[]; counts: Record<string, number>;
+  catalogue: Plant[]; climate: Climate; garden: Garden; selected: Plant[]; counts: Record<string, number>; saving: 'saved' | 'saving' | 'error' | null;
   toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void; fillBed: () => void; onBack: () => void;
 }) {
-  const { climate, garden, selected, counts, onBack } = props;
+  const { climate, garden, selected, counts, onBack, saving } = props;
   const { width } = useWindowDimensions();
-  const wide = width >= 900;
+  const wide = width >= 1000;
   const [pane, setPane] = useState<Pane>(selected.length ? 'plan' : 'plants');
   const [week, setWeek] = useState(todayWeek());
   const [guide, setGuide] = useState<null | 'care' | 'list'>(null);
-  const cycles = useMemo(() => { const from = Math.floor(todayWeek()); return Object.fromEntries(selected.map(p => [p.id, cycleOf(p, climate, from)])) as Record<string, Cycle | null>; }, [selected, climate]);
+  const cycles = useMemo(() => {
+    const from = Math.floor(todayWeek());
+    return Object.fromEntries(selected.map(p => [p.id, cycleOf(p, climate, from)])) as Record<string, Cycle | null>;
+  }, [selected, climate]);
   const zone = ZONES[zoneOf(climate)];
-  const where = `${climate.postcode ? `${climate.postcode} ${climate.state}` : climate.place} · ${zone.name}`;
-  const used = usedIn(garden, selected, counts);
-  const mainW = wide ? Math.min(900, width - 380 - 48) : width - 24;
+  const frost = climate.lastFrost != null ? `Last frost ${new Date(2025, 0, climate.lastFrost).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}` : 'Frost is rare';
+  const where = `${climate.postcode || climate.place} · ${zone.name}`;
+  const mainW = wide ? Math.min(1060, width - 420 - 64) : width - 24;
+  const cardInner = mainW - 56;
 
   const picker = <Picker {...props} />;
   const body = guide ? (
-    <GuideView kind={guide} plants={selected} counts={counts} climate={climate} garden={garden} cycles={cycles} onBack={() => setGuide(null)} />
+    <GuideView kind={guide} plants={selected} counts={counts} climate={climate} cycles={cycles} onBack={() => setGuide(null)} />
   ) : !selected.length ? (
     <Empty onPlants={wide ? undefined : () => setPane('plants')} />
   ) : pane === 'guides' && !wide ? (
     <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} cycles={cycles} />
   ) : (
-    <View style={{ gap: 12 }}>
-      <NextUp plants={selected} cycles={cycles} />
-      <Summary garden={garden} plants={selected} used={used} />
-      <Year plants={selected} cycles={cycles} climate={climate} week={week} setWeek={setWeek} width={mainW - 36} />
-      <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={mainW - 40} onFill={props.fillBed} />
+    <View style={{ gap: 16 }}>
+      <View style={{ flexDirection: mainW >= 760 ? 'row' : 'column', gap: 16 }}>
+        <View style={mainW >= 760 ? { flex: 1.25 } : undefined}><NextUp plants={selected} cycles={cycles} /></View>
+        <View style={mainW >= 760 ? { flex: 1 } : undefined}><GardenCard garden={garden} plants={selected} counts={counts} /></View>
+      </View>
+      <Year plants={selected} cycles={cycles} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
+      <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={cardInner} onFill={props.fillBed} />
       <Dates plants={selected} cycles={cycles} week={week} />
       {wide && <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} cycles={cycles} />}
       <Text style={[text.small, { textAlign: 'center', marginTop: 8 }]}>
-        Climate: {climate.source}, {climate.period}.{climate.demo ? ' Stand-in until the postcode data is built.' : ''} Plant details are a draft and not yet checked.
+        Climate: {climate.source}, {climate.period}.{climate.demo ? ' Regional stand-in.' : ''} Plant details are drafts, not yet checked.
       </Text>
+    </View>
+  );
+
+  const header = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, paddingBottom: 8 }}>
+      <Pressable onPress={onBack} style={round} accessibilityLabel="Back to place and size"><ArrowLeft size={20} color={T.ink} /></Pressable>
+      <View style={{ flex: 1 }}>
+        <Text style={text.strong} numberOfLines={1}>{where}</Text>
+        <Text style={text.small}>{frost}</Text>
+      </View>
+      {!wide && <Account saving={saving} />}
     </View>
   );
 
   if (wide) {
     return (
       <View style={{ flex: 1, flexDirection: 'row', backgroundColor: T.paper }}>
-        <View style={{ width: 380, backgroundColor: T.card, borderRightWidth: 1, borderColor: T.hair }}>
-          <Header where={where} onBack={onBack} />
+        <View style={{ width: 420, backgroundColor: T.card, borderTopRightRadius: 28, borderBottomRightRadius: 28 }}>
+          {header}
           {picker}
         </View>
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 24, alignItems: 'center' }}>
-          <View style={{ width: mainW }}>{body}</View>
+          <View style={{ width: mainW }}>
+            <View style={{ flexDirection: 'row', gap: 10, marginBottom: 16, alignItems: 'center' }}>
+              {selected.length > 0 && <Pressable onPress={() => setGuide(guide ? null : 'care')} style={[quiet, { backgroundColor: '#FFFFFF', minHeight: 44 }]}><BookOpen size={18} color={T.ink} /><Text style={[quietText, { fontSize: 15 }]}>Guides</Text></Pressable>}
+              <View style={{ flex: 1 }} />
+              <Account saving={saving} />
+            </View>
+            {body}
+          </View>
         </ScrollView>
       </View>
     );
   }
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
-      <Header where={where} onBack={onBack} sub={pane !== 'plants' ? `${used} of ${garden.capacity} ${garden.unit} planted` : undefined} />
-      {pane === 'plants' && !guide ? <View style={{ flex: 1, backgroundColor: T.card }}>{picker}</View> : (
+      {header}
+      {pane === 'plants' && !guide ? <View style={{ flex: 1, backgroundColor: T.card, borderTopLeftRadius: 24, borderTopRightRadius: 24 }}>{picker}</View> : (
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>{body}</ScrollView>
       )}
       <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: T.hair, backgroundColor: T.card, paddingBottom: 6 }}>
-        {(['plants', 'plan', 'guides'] as Pane[]).map(k => (
-          <Pressable key={k} onPress={() => { setGuide(null); setPane(k); }} accessibilityRole="tab" accessibilityState={{ selected: pane === k }} style={{ flex: 1, minHeight: 54, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={[text.body, { fontWeight: pane === k ? '600' : '400', color: pane === k ? T.ink : T.ink2 }]}>
-              {k === 'plants' ? `Plants${selected.length ? ` (${selected.length})` : ''}` : k === 'plan' ? 'Plan' : 'Guides'}
-            </Text>
+        {([['plants', `Plants${selected.length ? ` (${selected.length})` : ''}`, PlantIcon], ['plan', 'Plan', CalendarBlank], ['guides', 'Guides', BookOpen]] as const).map(([k, word, Icon]) => (
+          <Pressable key={k} onPress={() => { setGuide(null); setPane(k); }} accessibilityRole="tab" accessibilityState={{ selected: pane === k }} style={{ flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+            <Icon size={22} color={pane === k ? T.ink : T.ink2} weight={pane === k ? 'regular' : 'light'} />
+            <Text style={{ fontFamily: pane === k ? F.semi : F.sans, fontSize: 13, color: pane === k ? T.ink : T.ink2 }}>{word}</Text>
           </Pressable>
         ))}
       </View>
@@ -81,24 +107,12 @@ export function Plan(props: {
   );
 }
 
-function Header({ where, onBack, sub }: { where: string; onBack: () => void; sub?: string }) {
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 }}>
-      <Pressable onPress={onBack} style={round} accessibilityLabel="Back to place and size"><Text style={quietText}>←</Text></Pressable>
-      <View style={{ flex: 1 }}>
-        <Text style={[text.body, { fontWeight: '600' }]} numberOfLines={1}>{where}</Text>
-        {sub && <Text style={text.small}>{sub}</Text>}
-      </View>
-    </View>
-  );
-}
-
 function Empty({ onPlants }: { onPlants?: () => void }) {
   return (
-    <View style={{ minHeight: 400, alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-      <Text style={[text.h2, { fontSize: 22 }]}>Choose plants first</Text>
-      <Text style={text.muted}>Your dates, your year and your bed appear here.</Text>
-      {onPlants && <Pressable onPress={onPlants} style={[go, { marginTop: 8 }]}><Text style={goText}>Go to plants</Text></Pressable>}
+    <View style={[card, { minHeight: 420, alignItems: 'center', justifyContent: 'center', gap: 8 }]}>
+      <Text style={text.serif}>Choose plants first</Text>
+      <Text style={text.muted}>Pick your own plants, or start with a set.</Text>
+      {onPlants && <Pressable onPress={onPlants} style={[go, { marginTop: 12 }]}><Text style={goText}>Go to plants</Text></Pressable>}
     </View>
   );
 }
@@ -110,42 +124,64 @@ const upcoming = (plants: Plant[], cycles: Record<string, Cycle | null>, from: n
 
 function NextUp({ plants, cycles }: { plants: Plant[]; cycles: Record<string, Cycle | null> }) {
   const now = todayWeek(), job = upcoming(plants, cycles, now)[0];
-  if (!job) return null;
+  if (!job) return <View style={card}><Text style={text.label}>What to do next</Text><Text style={[text.body, { marginTop: 10 }]}>None of these plants suit your climate.</Text></View>;
   const day = dateOfWeek(job.week), n = Math.round(job.week - now);
   return (
-    <View style={card}>
-      <Text style={[text.muted, { fontWeight: '600' }]}>What to do next</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20, marginTop: 6 }}>
-        <Text style={text.big}>{shortDate(day)}</Text>
-        <View style={{ flex: 1, minWidth: 200 }}>
-          <Text style={[text.h2, { fontSize: 20 }]}>{job.text}</Text>
-          <Text style={text.muted}>{n <= 0 ? 'This week' : `In ${n} week${n === 1 ? '' : 's'}`}</Text>
-        </View>
-        <Pressable onPress={() => Linking.openURL(calendarLink(job.text, day))} style={[go, { minHeight: 48 }]}><Text style={goText}>Add to calendar</Text></Pressable>
+    <View style={[card, { flexGrow: 1 }]}>
+      <Text style={text.label}>What to do next</Text>
+      <Text style={[text.date, { marginTop: 10 }]}>{shortDate(day)}</Text>
+      <Text style={{ fontFamily: F.medium, fontSize: 20, color: T.ink, marginTop: 6 }}>{job.text}</Text>
+      <Text style={[text.muted, { marginTop: 2 }]}>{n <= 0 ? 'This week' : `In ${n} week${n === 1 ? '' : 's'}`}</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
+        <Pressable onPress={() => Linking.openURL(calendarLink(job.text, day))} style={[go, { height: 56, paddingHorizontal: 24 }]}>
+          <CalendarPlus size={20} color="#FFFFFF" /><Text style={[goText, { fontSize: 17 }]}>Add to calendar</Text>
+        </Pressable>
       </View>
     </View>
   );
 }
 
-function Summary({ garden, plants, used }: { garden: Garden; plants: Plant[]; used: number }) {
-  const over = used > garden.capacity;
+function GardenCard({ garden, plants, counts }: { garden: Garden; plants: Plant[]; counts: Record<string, number> }) {
+  const used = usedIn(garden, plants, counts), over = used > garden.capacity;
+  const name = garden.kind === 'bed' ? 'Raised bed' : garden.kind === 'plot' ? 'Garden plot' : garden.kind === 'pots' ? 'Pots' : 'Windowsill';
+  const size = garden.label.split(', ').slice(1).join(', ');
+  const unit = garden.unit === 'squares' ? 'squares' : garden.unit;
   return (
-    <View style={card}>
-      <Text style={[text.body, { fontWeight: '600' }]}>{garden.label}</Text>
-      <Text style={[text.small, over && { color: T.red }]}>{used} of {garden.capacity} {garden.unit} used{over ? `, over by ${used - garden.capacity}` : ''}</Text>
-      <View style={{ flexDirection: 'row', height: 8, borderRadius: 4, overflow: 'hidden', backgroundColor: T.fill, marginTop: 10 }}>
-        {plants.map(p => <View key={p.id} style={{ flex: garden.costOf(p), backgroundColor: COLOUR[p.id], marginRight: 2 }} />)}
-        <View style={{ flex: Math.max(0, garden.capacity - used) }} />
+    <View style={[card, { flexGrow: 1 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <View style={tileIcon}><KindIcon kind={garden.kind} /></View>
+        <View><Text style={{ fontFamily: F.semi, fontSize: 20, color: T.ink }}>{name}</Text><Text style={text.muted}>{size}</Text></View>
       </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 22 }}>
+        <Text style={text.label}>Space used</Text>
+        <Text style={[text.strong, over && { color: T.red }]}>{used} of {garden.capacity} {unit}</Text>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 3, height: 16, borderRadius: 8, overflow: 'hidden', backgroundColor: T.tile, marginTop: 8 }}>
+        {plants.map(p => <View key={p.id} style={{ flex: garden.costOf(p) * (counts[p.id] || 1), backgroundColor: COLOUR[p.id] }} />)}
+        {garden.capacity - used > 0 && <View style={{ flex: garden.capacity - used }} />}
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
         {plants.map(p => (
-          <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: T.paper }}>
-            <View style={{ width: 8, height: 8, borderRadius: 3, backgroundColor: COLOUR[p.id] }} />
-            <Text style={text.small}>{p.name}</Text>
+          <View key={p.id} style={chip}>
+            <View style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: COLOUR[p.id] }} />
+            <Text style={{ fontFamily: F.medium, fontSize: 15, color: T.ink }}>{p.name}</Text>
+            <Text style={{ fontFamily: F.sans, fontSize: 15, color: T.ink2 }}>{counts[p.id] || 1}</Text>
           </View>
         ))}
       </View>
     </View>
+  );
+}
+
+function KindIcon({ kind }: { kind: Garden['kind'] }) {
+  const s = { stroke: T.green, strokeWidth: 1.6, fill: 'none' };
+  return (
+    <Svg width={30} height={30} viewBox="0 0 28 28">
+      {kind === 'bed' && <G><Rect x={3} y={8} width={22} height={12} rx={1.5} {...s} /><Line x1={3} y1={12} x2={25} y2={12} {...s} /><Line x1={3} y1={16} x2={25} y2={16} {...s} /></G>}
+      {kind === 'plot' && <G><Rect x={3} y={4} width={22} height={20} rx={1.5} {...s} /><Line x1={3} y1={14} x2={25} y2={14} {...s} /><Line x1={14} y1={4} x2={14} y2={24} {...s} /></G>}
+      {kind === 'pots' && <G><Circle cx={9.5} cy={12.5} r={6} {...s} /><Circle cx={21} cy={18.5} r={4} {...s} /></G>}
+      {kind === 'sill' && <G><Rect x={2} y={10.5} width={24} height={7} rx={1.5} {...s} /></G>}
+    </Svg>
   );
 }
 
@@ -154,18 +190,21 @@ function Dates({ plants, cycles, week }: { plants: Plant[]; cycles: Record<strin
   if (!list.length) return null;
   return (
     <View style={card}>
-      <Text style={text.h2}>{Math.abs(week - todayWeek()) > 0.5 ? `After ${shortDate(dateOfWeek(week))}` : 'After that'}</Text>
-      {list.map((job: Job, i) => {
-        const day = dateOfWeek(job.week);
-        return (
-          <View key={job.text + i} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, borderTopWidth: i ? 1 : 0, borderColor: T.hair, gap: 10 }}>
-            <Text style={[text.body, { fontWeight: '600', width: 64 }]}>{shortDate(day)}</Text>
-            <View style={{ width: 8, height: 8, borderRadius: 3, backgroundColor: COLOUR[job.plant] }} />
-            <Text style={[text.body, { flex: 1 }]}>{job.text}</Text>
-            <Pressable onPress={() => Linking.openURL(calendarLink(job.text, day))} style={[round, { width: 40, height: 40 }]} accessibilityLabel={`Add "${job.text}" to Google Calendar`}><Text style={quietText}>+</Text></Pressable>
-          </View>
-        );
-      })}
+      <Text style={text.serif}>{Math.abs(week - todayWeek()) > 0.5 ? `After ${shortDate(dateOfWeek(week))}` : 'After that'}</Text>
+      <View style={{ marginTop: 10 }}>
+        {list.map((job: Job, i) => {
+          const day = dateOfWeek(job.week);
+          return (
+            <View key={job.text + i} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 60, borderTopWidth: i ? 1 : 0, borderColor: T.hair, gap: 14 }}>
+              <Text style={[text.strong, { fontSize: 16, width: 68 }]}>{shortDate(day)}</Text>
+              <Text style={[text.body, { flex: 1, fontSize: 16, color: T.ink2 }]}>{job.text}</Text>
+              <Pressable onPress={() => Linking.openURL(calendarLink(job.text, day))} style={{ padding: 10 }} accessibilityLabel={`Add "${job.text}" to Google Calendar`}>
+                <CalendarPlus size={22} color={T.ink2} />
+              </Pressable>
+            </View>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -186,46 +225,47 @@ function Guides({ onOpen, ...rest }: { onOpen: (k: 'care' | 'list') => void; pla
     catch { setCopied('Copying is blocked in this browser'); }
     setTimeout(() => setCopied(''), 2400);
   };
-  const tile = { flex: 1, minWidth: 180, minHeight: 64, padding: 16, borderRadius: 20, backgroundColor: T.card, justifyContent: 'center' as const };
+  const tile = { flex: 1, minWidth: 220, minHeight: 72, paddingHorizontal: 20, borderRadius: 22, backgroundColor: T.card, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 14 };
   return (
     <View style={{ marginTop: 8 }}>
-      <Text style={[text.h2, { marginBottom: 8, marginLeft: 4 }]}>Guides and lists</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        <Pressable style={tile} onPress={() => onOpen('care')}><Text style={[text.body, { fontWeight: '600', fontSize: 17 }]}>Care guide  ›</Text></Pressable>
-        <Pressable style={tile} onPress={() => onOpen('list')}><Text style={[text.body, { fontWeight: '600', fontSize: 17 }]}>Shopping list  ›</Text></Pressable>
-        {Platform.OS === 'web' && <Pressable style={tile} onPress={copy}><Text style={[text.body, { fontWeight: '600', fontSize: 17 }]}>{copied || 'Copy the plan as text'}</Text></Pressable>}
+      <Text style={[text.serif, { marginBottom: 12, marginLeft: 4 }]}>Guides and lists</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        <Pressable style={tile} onPress={() => onOpen('care')}><BookOpen size={26} color={T.ink} weight="light" /><Text style={[text.row, { flex: 1, fontFamily: F.semi }]}>Care guide</Text><CaretRight size={16} color={T.ink2} /></Pressable>
+        <Pressable style={tile} onPress={() => onOpen('list')}><ListChecks size={26} color={T.ink} weight="light" /><Text style={[text.row, { flex: 1, fontFamily: F.semi }]}>Shopping list</Text><CaretRight size={16} color={T.ink2} /></Pressable>
+        {Platform.OS === 'web' && <Pressable style={tile} onPress={copy}><Copy size={26} color={T.ink} weight="light" /><Text style={[text.row, { flex: 1, fontFamily: F.semi }]}>{copied || 'Copy the plan as text'}</Text></Pressable>}
       </View>
     </View>
   );
 }
 
-function GuideView({ kind, plants, counts, climate, cycles, onBack }: { kind: 'care' | 'list'; plants: Plant[]; counts: Record<string, number>; climate: Climate; garden: Garden; cycles: Record<string, Cycle | null>; onBack: () => void }) {
+function GuideView({ kind, plants, counts, climate, cycles, onBack }: { kind: 'care' | 'list'; plants: Plant[]; counts: Record<string, number>; climate: Climate; cycles: Record<string, Cycle | null>; onBack: () => void }) {
   return (
-    <View style={[card, { gap: 14 }]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Pressable onPress={onBack} style={round} accessibilityLabel="Back to the plan"><Text style={quietText}>←</Text></Pressable>
-        <Text style={text.h2}>{kind === 'care' ? 'Care guide' : 'Shopping list'}</Text>
+    <View style={[card, { gap: 16 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Pressable onPress={onBack} style={round} accessibilityLabel="Back to the plan"><ArrowLeft size={20} color={T.ink} /></Pressable>
+        <Text style={text.serif}>{kind === 'care' ? 'Care guide' : 'Shopping list'}</Text>
       </View>
       {kind === 'list' ? (
-        <View style={{ gap: 6 }}>
+        <View>
           {plants.map(p => {
             const c = cycles[p.id], n = counts[p.id] || 1;
             const what = p.start === 'sow' ? 'Seed packet' : p.start === 'seedling' ? `${n} seedling${n === 1 ? '' : 's'} (or seed to raise in punnets)` : `Seed packet or ${n} seedling${n === 1 ? '' : 's'}`;
             return (
-              <View key={p.id} style={{ flexDirection: 'row', gap: 10, paddingVertical: 8, borderTopWidth: 1, borderColor: T.hair }}>
-                <Text style={[text.body, { fontWeight: '600', width: 130 }]}>{p.name}</Text>
+              <View key={p.id} style={{ flexDirection: 'row', gap: 12, paddingVertical: 14, borderTopWidth: 1, borderColor: T.hair }}>
+                <View style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: COLOUR[p.id], marginTop: 6 }} />
+                <Text style={[text.strong, { width: 130 }]}>{p.name}</Text>
                 <Text style={[text.body, { flex: 1 }]}>{what}{c ? `, needed by ${shortDate(dateOfWeek(c.punnets ?? c.out))}` : ''}</Text>
               </View>
             );
           })}
-          <Text style={text.small}>Plus: compost, mulch, stakes for tall plants{plants.some(p => p.start !== 'sow') ? ', seed-raising mix and punnets' : ''}.</Text>
+          <Text style={[text.small, { marginTop: 8 }]}>Plus compost, mulch and stakes for tall plants{plants.some(p => p.start !== 'sow') ? ', seed-raising mix and punnets' : ''}.</Text>
         </View>
       ) : (
         plants.map(p => (
-          <View key={p.id} style={{ gap: 4, paddingTop: 10, borderTopWidth: 1, borderColor: T.hair }}>
-            <Text style={[text.body, { fontWeight: '600', fontSize: 17 }]}>{p.name} <Text style={[text.muted, { fontStyle: 'italic' }]}>{p.latin}</Text></Text>
-            <Text style={text.muted}>Plant {windowWords(windows(p, climate)).toLowerCase()} · {p.days} days to first pick · {p.squares} × 30 cm squares each</Text>
-            {p.care.map((tip, i) => <Text key={i} style={text.body}>• {tip}</Text>)}
+          <View key={p.id} style={{ gap: 6, paddingTop: 14, borderTopWidth: 1, borderColor: T.hair }}>
+            <Text style={[text.row, { fontFamily: F.semi }]}>{p.name}  <Text style={{ fontFamily: F.serifItalic, color: T.ink2, fontSize: 16 }}>{p.latin}</Text></Text>
+            <Text style={text.muted}>Plant {windowWords(windows(p, climate)).toLowerCase()} · {p.days} days to first harvest · {p.squares} × 30 cm squares each</Text>
+            {p.care.map((tip, i) => <Text key={i} style={text.body}>•  {tip}</Text>)}
           </View>
         ))
       )}

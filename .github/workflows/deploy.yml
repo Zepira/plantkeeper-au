@@ -20,7 +20,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck && npm test
-      - run: npx expo export --platform web
+      - run: npm run build:web
         env: { EXPO_OFFLINE: '1', CI: '1' }
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:

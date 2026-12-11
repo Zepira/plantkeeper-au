@@ -1,17 +1,19 @@
-import type { Climate } from '../domain/types';
-import built from './climate.json';
+import type { Climate, ZoneId } from '../domain/types';
 
 /*
  * Climate for a postcode.
  *
- * 1. climate.json, built by `npm run climate` from SILO + ABS Postal Areas: every postcode, 30-year normals.
- * 2. Until that has been built, a stand-in: the nearest capital-city BOM station for the postcode's state.
- *    These are real Bureau of Meteorology long-term averages (Climate statistics for Australian locations,
- *    retrieved 8–11 Dec 2026, incl. mean monthly rainfall), but one station for a whole state is coarse, so the app says so.
+ * 1. Normals for every postcode, built by `npm run climate` from SILO + ABS Postal Areas (data/climate.json), split by
+ *    scripts/split-climate.ts into small files that Firebase Hosting serves: /climate/index.json for the map and
+ *    /climate/<first two digits>.json for the details. Fetched only when needed.
+ * 2. Where SILO has no data (Lord Howe, Norfolk, Christmas and Cocos Islands), or the files can't be reached, a
+ *    stand-in: the capital-city BOM station for the postcode's state (Bureau of Meteorology long-term averages,
+ *    retrieved 8–11 Dec 2026). The app says when it uses one.
  */
 
 type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?];
-const BUILT = built as unknown as { meta: { period: string; source: string } | null; postcodes: Record<string, Row> };
+/** Where the climate files live. Same site on the web; the full address for the phone apps later. */
+export const CLIMATE_BASE = process.env.EXPO_PUBLIC_CLIMATE_BASE || '/climate';
 
 const station = (
   id: string, place: string, state: string, lat: number, lon: number, years: string,
@@ -76,25 +78,33 @@ export function stateOf(pc: string): string {
 }
 const CAPITAL: Record<string, string> = { VIC: 'melbourne', NSW: 'sydney', ACT: 'canberra', QLD: 'brisbane', NT: 'darwin', TAS: 'hobart', WA: 'perth', SA: 'adelaide' };
 
-export const hasPostcodeData = () => Object.keys(BUILT.postcodes).length > 0;
+export interface MapPoint { postcode: string; lat: number; lon: number; zone: ZoneId }
+interface Index { meta: { period: string; source: string }; zones: ZoneId[]; points: Record<string, [number, number, number]> }
 
-/** Climate for a 4-digit postcode, or null if it isn't one. */
-export function climateFor(pc: string): Climate | null {
-  if (!/^\d{4}$/.test(pc)) return null;
-  const row = BUILT.postcodes[pc];
-  if (row && BUILT.meta) {
-    const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint] = row;
-    return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, period: BUILT.meta.period, source: BUILT.meta.source };
-  }
-  const st = stateOf(pc), key = CAPITAL[st];
-  if (!key) return null;
-  return { ...STATIONS[key], postcode: pc };
+let index: Promise<Index | null> | null = null;
+const buckets: Record<string, Promise<Record<string, Row> | null>> = {};
+const getJson = async <T,>(url: string): Promise<T | null> => {
+  try { const r = await fetch(url); return r.ok ? ((await r.json()) as T) : null; } catch { return null; }
+};
+const loadIndex = () => (index ||= getJson<Index>(`${CLIMATE_BASE}/index.json`));
+
+/** Every postcode we have climate for, for the map. Empty if the files can't be reached. */
+export async function mapPoints(): Promise<MapPoint[]> {
+  const ix = await loadIndex();
+  if (!ix) return [];
+  return Object.entries(ix.points).map(([postcode, [lat, lon, z]]) => ({ postcode, lat, lon, zone: ix.zones[z] }));
 }
 
-/** Every point we can draw on the map: postcodes once built, otherwise the stations. */
-export function mapPoints(): Climate[] {
-  if (hasPostcodeData()) {
-    return Object.keys(BUILT.postcodes).map(pc => climateFor(pc)!).filter(Boolean);
+/** Climate for a 4-digit postcode: its own normals, or the state's stand-in station. Null if it isn't a postcode. */
+export async function climateFor(pc: string): Promise<Climate | null> {
+  if (!/^\d{4}$/.test(pc)) return null;
+  const b = pc.slice(0, 2);
+  const [ix, rows] = await Promise.all([loadIndex(), (buckets[b] ||= getJson<Record<string, Row>>(`${CLIMATE_BASE}/${b}.json`))]);
+  const row = rows?.[pc];
+  if (row && ix) {
+    const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint] = row;
+    return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, period: ix.meta.period, source: ix.meta.source };
   }
-  return Object.values(STATIONS);
+  const key = CAPITAL[stateOf(pc)];
+  return key ? { ...STATIONS[key], postcode: pc } : null;
 }
