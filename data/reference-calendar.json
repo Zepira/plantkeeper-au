@@ -1,0 +1,4640 @@
+{
+  "$comment": "Independent reference calendar for the planting-window test (docs/PLAN.md 6a.4). Facts only, from published Australian sources, cited per entry; see docs/REFERENCE-CALENDAR.md. months = calendar months (southern hemisphere, as published) in which the sources say to sow or plant out. Rule when sources differ: 3 or more sources -> months named by more than half; 2 sources -> the more local one (city > region > climate zone), or the months both share if equally local; 1 source -> its months. 'sources' lists every source read for the pair, including those outvoted. zoneUsed = Gardening Australia Vegie Guide zone we mapped the city to. Draft: not verified by a person.",
+  "checked": "2026-12-12",
+  "cities": [
+    {
+      "id": "darwin",
+      "name": "Darwin",
+      "postcode": "0800",
+      "zoneUsed": "tropical"
+    },
+    {
+      "id": "cairns",
+      "name": "Cairns",
+      "postcode": "4870",
+      "zoneUsed": "tropical"
+    },
+    {
+      "id": "brisbane",
+      "name": "Brisbane",
+      "postcode": "4000",
+      "zoneUsed": "subtropical"
+    },
+    {
+      "id": "lismore",
+      "name": "Lismore",
+      "postcode": "2480",
+      "zoneUsed": "subtropical"
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "postcode": "2000",
+      "zoneUsed": "temperate"
+    },
+    {
+      "id": "canberra",
+      "name": "Canberra",
+      "postcode": "2600",
+      "zoneUsed": "cool"
+    },
+    {
+      "id": "melbourne",
+      "name": "Melbourne",
+      "postcode": "3000",
+      "zoneUsed": "temperate"
+    },
+    {
+      "id": "hobart",
+      "name": "Hobart",
+      "postcode": "7000",
+      "zoneUsed": "cool"
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide",
+      "postcode": "5000",
+      "zoneUsed": "temperate"
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "postcode": "6000",
+      "zoneUsed": "temperate"
+    },
+    {
+      "id": "alice-springs",
+      "name": "Alice Springs",
+      "postcode": "0870",
+      "zoneUsed": "arid"
+    }
+  ],
+  "entries": [
+    {
+      "plant": "tomato",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings; sow (seed tray or direct))",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Tomatoes (Growing fruit and vegetables at home)",
+          "publisher": "Northern Territory Government",
+          "url": "https://nt.gov.au/environment/home-gardens/growing-vegetables-at-home/tomatoes",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Months named by most of 3 sources. Differs: ABC tropical Feb-Aug. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "capsicum",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical all year. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "lettuce",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Feb-Nov. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "carrot",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Feb-Nov. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "cucumber",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Feb-Sep. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "beans",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical all year. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "zucchini",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Feb-Sep. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "radish",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical all year. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "basil",
+      "city": "darwin",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Jun-Jan. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "coriander",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Apr-Sep. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "mint",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "parsley",
+      "city": "darwin",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "action": "sow (seed tray or direct)",
+      "sources": [
+        {
+          "title": "Vegetable Sowing Calendar for Darwin & Katherine Regions (IS4, 2005)",
+          "publisher": "Northern Territory Government",
+          "url": "https://daf.nt.gov.au/__data/assets/pdf_file/0003/228090/is4_vegetable_calendar_darwin_katherine_08.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC tropical Apr-Sep. NT IS4 months read by eye from a shaded chart; the first and last month may be off by one."
+    },
+    {
+      "plant": "chives",
+      "city": "darwin",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Darwin found."
+    },
+    {
+      "plant": "sunflower",
+      "city": "darwin",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Darwin found."
+    },
+    {
+      "plant": "tomato",
+      "city": "cairns",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Tropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Climate-zone guide (tropical); no source written for Cairns found. HWQld's Nov 2023 summer-holiday sheet marks tomato for Nov-Dec in all zones, against its own Feb-Aug."
+    },
+    {
+      "plant": "capsicum",
+      "city": "cairns",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "lettuce",
+      "city": "cairns",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Tropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Differs: HWQld tropical all year. Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "carrot",
+      "city": "cairns",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "cucumber",
+      "city": "cairns",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "beans",
+      "city": "cairns",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "zucchini",
+      "city": "cairns",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "radish",
+      "city": "cairns",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Tropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "basil",
+      "city": "cairns",
+      "months": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Tropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Differs: HWQld tropical all year. Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "coriander",
+      "city": "cairns",
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "parsley",
+      "city": "cairns",
+      "months": [
+        4,
+        5
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Tropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Differs: HWQld tropical Mar-May; ABC tropical Apr-Sep. Climate-zone guide (tropical); no source written for Cairns found. HWQld says autumn; read as Mar-May."
+    },
+    {
+      "plant": "chives",
+      "city": "cairns",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "sunflower",
+      "city": "cairns",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, tropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/tropical-months/10017962",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "nasturtium",
+      "city": "cairns",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "action": "seed or seedlings",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Tropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (tropical); no source written for Cairns found."
+    },
+    {
+      "plant": "tomato",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Subtropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Differs: HWQld subtropical all year. Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "capsicum",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "lettuce",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Subtropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "carrot",
+      "city": "brisbane",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "cucumber",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "beans",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "zucchini",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "radish",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Subtropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "basil",
+      "city": "brisbane",
+      "months": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Subtropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Differs: HWQld subtropical Aug-Feb. Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "coriander",
+      "city": "brisbane",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "parsley",
+      "city": "brisbane",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); seed or seedlings)",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Subtropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Months both climate-zone guides share. Differs: ABC subtropical Feb-May. Climate-zone guide (subtropical); no source written for Brisbane found. HWQld says autumn; read as Mar-May."
+    },
+    {
+      "plant": "chives",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "sunflower",
+      "city": "brisbane",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "nasturtium",
+      "city": "brisbane",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "action": "seed or seedlings",
+      "sources": [
+        {
+          "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens, Subtropical zone",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Brisbane found."
+    },
+    {
+      "plant": "tomato",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "capsicum",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "lettuce",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "carrot",
+      "city": "lismore",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "cucumber",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "beans",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "zucchini",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "radish",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "basil",
+      "city": "lismore",
+      "months": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "coriander",
+      "city": "lismore",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "parsley",
+      "city": "lismore",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "chives",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "sunflower",
+      "city": "lismore",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, subtropical zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/subtropical-months/10017988",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (subtropical); no source written for Lismore found. Lismore not named by ABC; we mapped it to subtropical."
+    },
+    {
+      "plant": "tomato",
+      "city": "sydney",
+      "months": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Feb, Aug-Dec."
+    },
+    {
+      "plant": "capsicum",
+      "city": "sydney",
+      "months": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Dec."
+    },
+    {
+      "plant": "lettuce",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "carrot",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May. Ryde shows no spring carrot sowing; doubtful."
+    },
+    {
+      "plant": "cucumber",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "beans",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Jan."
+    },
+    {
+      "plant": "zucchini",
+      "city": "sydney",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Feb, Sep-Dec."
+    },
+    {
+      "plant": "radish",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "basil",
+      "city": "sydney",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "coriander",
+      "city": "sydney",
+      "months": [
+        3,
+        4,
+        8,
+        9,
+        10,
+        11
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Mar."
+    },
+    {
+      "plant": "parsley",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "chives",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "marigold",
+      "city": "sydney",
+      "months": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city"
+    },
+    {
+      "plant": "sunflower",
+      "city": "sydney",
+      "months": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Oct-Feb."
+    },
+    {
+      "plant": "nasturtium",
+      "city": "sydney",
+      "months": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city"
+    },
+    {
+      "plant": "lavender",
+      "city": "sydney",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+          "publisher": "City of Ryde",
+          "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city"
+    },
+    {
+      "plant": "tomato",
+      "city": "canberra",
+      "months": [
+        1,
+        11,
+        12
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Sep-Feb. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "capsicum",
+      "city": "canberra",
+      "months": [
+        11
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Oct-Nov. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "lettuce",
+      "city": "canberra",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Sep-Apr. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "carrot",
+      "city": "canberra",
+      "months": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Sep-Apr. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "cucumber",
+      "city": "canberra",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Feb, Oct-Dec. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "beans",
+      "city": "canberra",
+      "months": [
+        10,
+        11
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Oct-Jan. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "zucchini",
+      "city": "canberra",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool Oct-Dec. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "radish",
+      "city": "canberra",
+      "months": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or transplant (transplant months used for tomato, capsicum)",
+      "sources": [
+        {
+          "title": "Planting Matrix",
+          "publisher": "Canberra Organic Growers Society (community group)",
+          "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC cool all year. COGS is a community group, not a government or botanic-garden source."
+    },
+    {
+      "plant": "basil",
+      "city": "canberra",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found."
+    },
+    {
+      "plant": "coriander",
+      "city": "canberra",
+      "months": [
+        3,
+        4,
+        5,
+        7,
+        9
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Cool to Cold section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found."
+    },
+    {
+      "plant": "mint",
+      "city": "canberra",
+      "months": [
+        1,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Cool to Cold section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found."
+    },
+    {
+      "plant": "parsley",
+      "city": "canberra",
+      "months": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found."
+    },
+    {
+      "plant": "chives",
+      "city": "canberra",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found."
+    },
+    {
+      "plant": "marigold",
+      "city": "canberra",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Cool to Cold section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found. SGA mostly says marigolds without naming French marigold."
+    },
+    {
+      "plant": "sunflower",
+      "city": "canberra",
+      "months": [
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Canberra found."
+    },
+    {
+      "plant": "tomato",
+      "city": "melbourne",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Darebin Aug-Dec; Home Harvest (NE Melbourne) Sep-Jan; Yarra Ranges (outer east, cooler hills) Oct-Dec; ABC temperate Feb, Aug-Dec."
+    },
+    {
+      "plant": "capsicum",
+      "city": "melbourne",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Darebin Aug-Dec; Home Harvest (NE Melbourne) Sep-Nov; Yarra Ranges (outer east, cooler hills) Oct-Dec."
+    },
+    {
+      "plant": "lettuce",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Home Harvest (NE Melbourne) Feb-May, Aug-Dec."
+    },
+    {
+      "plant": "carrot",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Yarra Ranges (outer east, cooler hills) Aug-Apr; ABC temperate Sep-May."
+    },
+    {
+      "plant": "cucumber",
+      "city": "melbourne",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Yarra Ranges (outer east, cooler hills) Oct-Feb; ABC temperate Sep-Feb."
+    },
+    {
+      "plant": "beans",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Home Harvest (NE Melbourne) Oct-Feb; ABC temperate Sep-Jan."
+    },
+    {
+      "plant": "zucchini",
+      "city": "melbourne",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Home Harvest (NE Melbourne) Oct-Jan; Yarra Ranges (outer east, cooler hills) Sep-Jan; ABC temperate Feb, Sep-Dec."
+    },
+    {
+      "plant": "radish",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources."
+    },
+    {
+      "plant": "basil",
+      "city": "melbourne",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Darebin Sep-Feb; Yarra Ranges (outer east, cooler hills) Oct-Feb; ABC temperate Sep-Dec."
+    },
+    {
+      "plant": "coriander",
+      "city": "melbourne",
+      "months": [
+        3,
+        9,
+        10,
+        11
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Darebin Mar-May; Home Harvest (NE Melbourne) Feb-Nov; Yarra Ranges (outer east, cooler hills) Aug-Nov; ABC temperate Sep-Mar."
+    },
+    {
+      "plant": "mint",
+      "city": "melbourne",
+      "months": [
+        3,
+        9
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the region one. Differs: Yarra Ranges (outer east, cooler hills) Aug-Apr. Darebin gives early spring or early autumn (cuttings or division); read as Sep and Mar."
+    },
+    {
+      "plant": "parsley",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant seedlings (some marked best from seed); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Home Harvest (2015), Annual Planting Guide for Seedlings",
+          "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+          "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 4 sources. Differs: Darebin Mar-May, Sep-Nov; Home Harvest (NE Melbourne) Aug-May."
+    },
+    {
+      "plant": "chives",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 3 sources. Differs: Darebin Sep-Apr."
+    },
+    {
+      "plant": "marigold",
+      "city": "melbourne",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Temperate section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Melbourne found. SGA mostly says marigolds without naming French marigold."
+    },
+    {
+      "plant": "sunflower",
+      "city": "melbourne",
+      "months": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); sow seed)",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "When do I plant my vegetables?",
+          "publisher": "Yarra Ranges Council with Knox City Council",
+          "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 3 sources. Differs: ABC temperate Oct-Feb."
+    },
+    {
+      "plant": "nasturtium",
+      "city": "melbourne",
+      "months": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "action": "sow seed",
+      "sources": [
+        {
+          "title": "Sow What When (Darebin, 2021)",
+          "publisher": "City of Darebin",
+          "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Darebin gives spring and autumn; read as Sep-Nov and Mar-May."
+    },
+    {
+      "plant": "tomato",
+      "city": "hobart",
+      "months": [
+        1,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (sources differ: plant (seed or seedling not stated); plant out seedlings; sow or plant out (planting-out months used for tomato, capsicum, cucumber))",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Tomatoes and Show Day: fact or fiction",
+          "publisher": "City of Hobart",
+          "url": "https://www.hobartcity.com.au/Council/News-and-publications/Hobart-News/Tomatoes-and-Show-Day-fact-or-fiction",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Months named by most of 3 sources. Differs: City of Hobart (plant out after Show Day, late Oct) Oct-Nov; ABC cool Sep-Feb."
+    },
+    {
+      "plant": "capsicum",
+      "city": "hobart",
+      "months": [
+        1,
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool Oct-Nov."
+    },
+    {
+      "plant": "lettuce",
+      "city": "hobart",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool Sep-Apr."
+    },
+    {
+      "plant": "carrot",
+      "city": "hobart",
+      "months": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool Sep-Apr."
+    },
+    {
+      "plant": "cucumber",
+      "city": "hobart",
+      "months": [
+        1,
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool Feb, Oct-Dec."
+    },
+    {
+      "plant": "beans",
+      "city": "hobart",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool Oct-Jan."
+    },
+    {
+      "plant": "zucchini",
+      "city": "hobart",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide."
+    },
+    {
+      "plant": "radish",
+      "city": "hobart",
+      "months": [
+        11,
+        12
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool all year. Cundall names radish only in Nov-Dec; doubtful."
+    },
+    {
+      "plant": "basil",
+      "city": "hobart",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Hobart found."
+    },
+    {
+      "plant": "coriander",
+      "city": "hobart",
+      "months": [
+        3,
+        4,
+        5,
+        7,
+        9
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Cool to Cold section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Hobart found."
+    },
+    {
+      "plant": "mint",
+      "city": "hobart",
+      "months": [
+        1,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Cool to Cold section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Hobart found."
+    },
+    {
+      "plant": "parsley",
+      "city": "hobart",
+      "months": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Hobart found."
+    },
+    {
+      "plant": "chives",
+      "city": "hobart",
+      "months": [
+        3,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "action": "sow or plant out (planting-out months used for tomato, capsicum, cucumber)",
+      "sources": [
+        {
+          "title": "Peter Cundall's year-round planting and sowing guide",
+          "publisher": "ABC Hobart",
+          "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "region",
+      "note": "Used the region source over the climate-zone guide. Differs: ABC cool Sep-Apr."
+    },
+    {
+      "plant": "marigold",
+      "city": "hobart",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Cool to Cold section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Hobart found. SGA mostly says marigolds without naming French marigold."
+    },
+    {
+      "plant": "sunflower",
+      "city": "hobart",
+      "months": [
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, cool zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/cool-months/10018040",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (cool); no source written for Hobart found."
+    },
+    {
+      "plant": "tomato",
+      "city": "adelaide",
+      "months": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Feb, Aug-Dec."
+    },
+    {
+      "plant": "capsicum",
+      "city": "adelaide",
+      "months": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Dec."
+    },
+    {
+      "plant": "lettuce",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "carrot",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "cucumber",
+      "city": "adelaide",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Feb."
+    },
+    {
+      "plant": "beans",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Jan."
+    },
+    {
+      "plant": "zucchini",
+      "city": "adelaide",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Feb, Sep-Dec."
+    },
+    {
+      "plant": "radish",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "basil",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Dec."
+    },
+    {
+      "plant": "coriander",
+      "city": "adelaide",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Mar."
+    },
+    {
+      "plant": "mint",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city"
+    },
+    {
+      "plant": "parsley",
+      "city": "adelaide",
+      "months": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "chives",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (the companion chart is headed as sowing months)",
+      "sources": [
+        {
+          "title": "Food gardening: what to plant when",
+          "publisher": "Green Adelaide (SA Department for Environment and Water)",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "marigold",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Temperate section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Adelaide found. Adelaide mapped by us to the temperate zone; check against ABC's zone map. SGA mostly says marigolds without naming French marigold."
+    },
+    {
+      "plant": "sunflower",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Adelaide found. Adelaide mapped by us to the temperate zone; check against ABC's zone map."
+    },
+    {
+      "plant": "nasturtium",
+      "city": "adelaide",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Temperate section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Adelaide found. Adelaide mapped by us to the temperate zone; check against ABC's zone map."
+    },
+    {
+      "plant": "tomato",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Feb, Aug-Dec. The guide's March list also names tomato, against its own table."
+    },
+    {
+      "plant": "capsicum",
+      "city": "perth",
+      "months": [
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Dec."
+    },
+    {
+      "plant": "lettuce",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "carrot",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "cucumber",
+      "city": "perth",
+      "months": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Feb."
+    },
+    {
+      "plant": "beans",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Jan."
+    },
+    {
+      "plant": "zucchini",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Feb, Sep-Dec."
+    },
+    {
+      "plant": "radish",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide."
+    },
+    {
+      "plant": "basil",
+      "city": "perth",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Dec. WasteSorted lists basil in Apr-May but not Nov-Jan (its lists skip those months); doubtful."
+    },
+    {
+      "plant": "coriander",
+      "city": "perth",
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-Mar."
+    },
+    {
+      "plant": "mint",
+      "city": "perth",
+      "months": [
+        9
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Only the September list names mint."
+    },
+    {
+      "plant": "parsley",
+      "city": "perth",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "chives",
+      "city": "perth",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "action": "seed or seedlings (herb lists do not say)",
+      "sources": [
+        {
+          "title": "Edible school garden: planting and maintenance guide (p.11 table; pp.3-10 monthly herb lists)",
+          "publisher": "Government of Western Australia (Waste Authority)",
+          "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+          "checked": "2026-12-12"
+        },
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "city",
+      "note": "Used the city source over the climate-zone guide. Differs: ABC temperate Sep-May."
+    },
+    {
+      "plant": "marigold",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Temperate section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Perth found. Perth mapped by us to the temperate zone; check against ABC's zone map. SGA mostly says marigolds without naming French marigold."
+    },
+    {
+      "plant": "sunflower",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, temperate zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/temperate-months/10018002",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Perth found. Perth mapped by us to the temperate zone; check against ABC's zone map."
+    },
+    {
+      "plant": "nasturtium",
+      "city": "perth",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "SGA monthly 'in your patch' guides, Temperate section",
+          "publisher": "Sustainable Gardening Australia",
+          "url": "https://www.sgaonline.org.au/october-in-your-patch/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (temperate); no source written for Perth found. Perth mapped by us to the temperate zone; check against ABC's zone map."
+    },
+    {
+      "plant": "tomato",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "capsicum",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "lettuce",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "carrot",
+      "city": "alice-springs",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "cucumber",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "beans",
+      "city": "alice-springs",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "zucchini",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "radish",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "basil",
+      "city": "alice-springs",
+      "months": [
+        1,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "coriander",
+      "city": "alice-springs",
+      "months": [
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "parsley",
+      "city": "alice-springs",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "chives",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    },
+    {
+      "plant": "sunflower",
+      "city": "alice-springs",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "action": "plant (seed or seedling not stated)",
+      "sources": [
+        {
+          "title": "Gardening Australia Vegie Guide, arid zone, monthly lists",
+          "publisher": "Australian Broadcasting Corporation (Gardening Australia)",
+          "url": "https://www.abc.net.au/gardening/arid-zone-months/10017912",
+          "checked": "2026-12-12"
+        }
+      ],
+      "basis": "climate zone",
+      "note": "Climate-zone guide (arid); no source written for Alice Springs found."
+    }
+  ]
+}

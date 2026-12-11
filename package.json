@@ -57,7 +57,8 @@
     "rules": "node scripts/rules.mjs",
     "plants:check": "tsx scripts/plants.ts check",
     "plants:build": "tsx scripts/plants.ts build",
-    "plants:report": "tsx scripts/plants.ts report"
+    "plants:report": "tsx scripts/plants.ts report",
+    "reference": "tsx scripts/reference-report.ts"
   },
   "private": true
 }

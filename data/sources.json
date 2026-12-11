@@ -511,6 +511,106 @@
       "use": "source",
       "licenceChecked": "2026-12-12",
       "note": "Marks a value that is an assumption, not a published figure; every such value is also listed in docs/gaps-pending/consumption.md."
+    },
+    {
+      "id": "ryde-council",
+      "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+      "publisher": "City of Ryde",
+      "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+      "licence": "City of Ryde disclaimer: no part may be reproduced without prior written permission. Facts only, cited.",
+      "licenceUrl": "https://www.ryde.nsw.gov.au/Information-Pages/Disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "hwqld",
+      "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens (factsheet, Oct 2023)",
+      "publisher": "Health and Wellbeing Queensland",
+      "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+      "licence": "Queensland Government copyright statement: CC BY 4.0 (the factsheet itself carries no licence line).",
+      "licenceUrl": "https://www.qld.gov.au/legal/copyright",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "darebin-council",
+      "title": "Sow What When: a seasonal guide on when to sow vegetable and herb seeds in Darebin (2021)",
+      "publisher": "City of Darebin",
+      "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+      "licence": "Darebin copyright page: reproduction allowed only for personal or non-commercial use, with acknowledgement and no changes; other use needs written permission. Facts only, cited.",
+      "licenceUrl": "https://www.darebin.vic.gov.au/Copyright-and-disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "home-harvest-2015",
+      "title": "Home Harvest: how to grow your own delicious fresh food (2015), Annual Planting Guide for Seedlings",
+      "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+      "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+      "licence": "Booklet marked (c) Sustainable Gardening Australia 2015; SGA terms are personal, non-commercial use. Facts only, cited.",
+      "licenceUrl": "https://www.sgaonline.org.au/terms-of-use/",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "yarra-ranges-council",
+      "title": "When do I plant my vegetables? (Gardens for Harvest)",
+      "publisher": "Yarra Ranges Council with Knox City Council",
+      "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+      "licence": "Yarra Ranges copyright page: no reproduction without prior written permission. Facts only, cited.",
+      "licenceUrl": "https://www.yarraranges.vic.gov.au/Site-Footer/Sub-Footer-Links/Copyright-disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "abc-hobart-cundall",
+      "title": "Peter Cundall's year-round planting and sowing guide for vegetables",
+      "publisher": "ABC Hobart",
+      "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+      "licence": "ABC: Terms of Use not checked (page blocked automated access). Facts only, cited.",
+      "licenceUrl": "https://help.abc.net.au/hc/en-us/articles/360001548096-ABC-Terms-of-Use",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "city-of-hobart",
+      "title": "Tomatoes and Show Day: fact or fiction (Hobart News, Oct 2024)",
+      "publisher": "City of Hobart",
+      "url": "https://www.hobartcity.com.au/Council/News-and-publications/Hobart-News/Tomatoes-and-Show-Day-fact-or-fiction",
+      "licence": "City of Hobart website disclaimer: licence for personal use only; republishing needs written consent. Facts only, cited.",
+      "licenceUrl": "https://www.hobartcity.com.au/Council/About-Council/Governance-and-transparency/Website-disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "cogs",
+      "title": "Planting Matrix: Seasonal Planting Calendar",
+      "publisher": "Canberra Organic Growers Society (community group)",
+      "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+      "licence": "COGS terms of use: no reproduction without the copyright owner's permission. Facts only, cited. Community group, outside the brief's usual source types.",
+      "licenceUrl": "https://cogs.asn.au/terms-of-use/",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "green-adelaide",
+      "title": "Food gardening: what to plant when",
+      "publisher": "Green Adelaide (SA Department for Environment and Water)",
+      "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+      "licence": "SA DEW copyright page: material may be reproduced with acknowledgement of the Government of South Australia, unaltered without permission.",
+      "licenceUrl": "https://www.environment.sa.gov.au/copyright",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "wa-wastesorted",
+      "title": "Edible school garden: planting and maintenance guide (WasteSorted Schools)",
+      "publisher": "Government of Western Australia (Waste Authority)",
+      "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+      "licence": "Only notice found: (c) Government of Western Australia; no reuse licence stated. Facts only, cited.",
+      "licenceUrl": "https://www.wastesorted.wa.gov.au/disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
     }
   ]
 }

@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import { RECORDS, recordById } from '../../data/catalogue';
@@ -8,14 +5,9 @@ import { Answers } from '../answers';
 import { careTasksFor } from '../care';
 import { checkPlanting } from '../checks';
 import { recommendStarters } from '../recommend';
-import type { Climate } from '../types';
+import { climateOf } from './climates';
 
 /* The real catalogue (src/data/catalogue.json, built from data/plants/) and real postcode climates (data/climate.json). */
-const climates = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'data', 'climate.json'), 'utf8'));
-export function climateOf(pc: string): Climate {
-  const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint, chillHours] = climates.postcodes[pc];
-  return { postcode: pc, place: pc, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, chillHours, period: climates.meta.period, source: climates.meta.source };
-}
 const get = (id: string) => recordById(id)!;
 const beginner = { experience: 'none' as const, pets: [], children: false };
 

@@ -23,6 +23,84 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Icons: only the prototype's 19 plants have their own icon; the other 29 use a generic leaf.
 - Garden layout: fruit trees in a raised-bed layout overflow it (citrus takes many squares). Proper garden areas and trees are M1.
 
+## Reference calendar
+
+- Engine vs calendar: 141 of 162 city/plant pairs don't agree within ±2 weeks (they are test.todo in src/domain/__tests__/reference-calendar.test.ts; summary in docs/REFERENCE-CALENDAR.md). Tropics: the engine is too strict (it needs ~16 growing weeks after a start, so Darwin's short dry season mostly fails; HQ task "Loosen dry-climate rules"). Subtropics: too generous (it allows starts the sources leave out). Not loosened in D1, on purpose.
+- Sources: Darwin read by eye from NT IS4 (blocked downloads); Alice Springs from ABC's arid zone only (NT IS6 unread); Canberra vegetables from the Canberra Organic Growers Society, a community group; Sydney's Ryde PDF was fetched after the server refused curl. Decide whether to keep these.
+- Licences: most calendar sources reserve rights or allow only personal or non-commercial use (Ryde, Darebin, Yarra Ranges, SGA, City of Hobart, COGS, NT). Only Queensland (CC BY 4.0) and Green Adelaide are permissive. We use months as facts, cited, in tests only; confirm that's fine for a paid app.
+- Darwin / French marigold: no allowed published source gives sowing or planting months.
+- Darwin / zinnia: no allowed published source gives sowing or planting months.
+- Darwin / nasturtium: no allowed published source gives sowing or planting months.
+- Darwin / cosmos: no allowed published source gives sowing or planting months.
+- Darwin / lavender: no allowed published source gives sowing or planting months.
+- Cairns / mint: no allowed published source gives sowing or planting months.
+- Cairns / French marigold: no allowed published source gives sowing or planting months.
+- Cairns / zinnia: no allowed published source gives sowing or planting months.
+- Cairns / cosmos: no allowed published source gives sowing or planting months.
+- Cairns / lavender: no allowed published source gives sowing or planting months.
+- Brisbane / mint: no allowed published source gives sowing or planting months.
+- Brisbane / French marigold: no allowed published source gives sowing or planting months.
+- Brisbane / zinnia: no allowed published source gives sowing or planting months.
+- Brisbane / cosmos: no allowed published source gives sowing or planting months.
+- Brisbane / lavender: no allowed published source gives sowing or planting months.
+- Lismore / mint: no allowed published source gives sowing or planting months.
+- Lismore / French marigold: no allowed published source gives sowing or planting months.
+- Lismore / zinnia: no allowed published source gives sowing or planting months.
+- Lismore / nasturtium: no allowed published source gives sowing or planting months.
+- Lismore / cosmos: no allowed published source gives sowing or planting months.
+- Lismore / lavender: no allowed published source gives sowing or planting months.
+- Sydney / mint: no allowed published source gives sowing or planting months.
+- Sydney / zinnia: no allowed published source gives sowing or planting months.
+- Sydney / cosmos: no allowed published source gives sowing or planting months.
+- Canberra / zinnia: no allowed published source gives sowing or planting months.
+- Canberra / nasturtium: no allowed published source gives sowing or planting months.
+- Canberra / cosmos: no allowed published source gives sowing or planting months.
+- Canberra / lavender: no allowed published source gives sowing or planting months.
+- Melbourne / zinnia: no allowed published source gives sowing or planting months.
+- Melbourne / cosmos: no allowed published source gives sowing or planting months.
+- Melbourne / lavender: no allowed published source gives sowing or planting months.
+- Hobart / zinnia: no allowed published source gives sowing or planting months.
+- Hobart / nasturtium: no allowed published source gives sowing or planting months.
+- Hobart / cosmos: no allowed published source gives sowing or planting months.
+- Hobart / lavender: no allowed published source gives sowing or planting months.
+- Adelaide / zinnia: no allowed published source gives sowing or planting months.
+- Adelaide / cosmos: no allowed published source gives sowing or planting months.
+- Adelaide / lavender: no allowed published source gives sowing or planting months.
+- Perth / zinnia: no allowed published source gives sowing or planting months.
+- Perth / cosmos: no allowed published source gives sowing or planting months.
+- Perth / lavender: no allowed published source gives sowing or planting months.
+- Alice Springs / mint: no allowed published source gives sowing or planting months.
+- Alice Springs / French marigold: no allowed published source gives sowing or planting months.
+- Alice Springs / zinnia: no allowed published source gives sowing or planting months.
+- Alice Springs / nasturtium: no allowed published source gives sowing or planting months.
+- Alice Springs / cosmos: no allowed published source gives sowing or planting months.
+- Alice Springs / lavender: no allowed published source gives sowing or planting months.
+- Darwin / all NT-sourced entries: months read by eye from the shaded chart in NT Information Sheet IS4 (2005); the first and last month may be off by one. The PDF couldn't be read as text (the NT sites block automated download). A person should read it and correct `data/reference-calendar.json`.
+- Darwin / chives, sunflower: only the ABC tropical zone guide; IS4 doesn't list them.
+- Alice Springs / all entries: only the ABC arid zone guide. NT Information Sheet IS6, Vegetable Sowing Calendar for the Alice Springs Region (https://dpir.nt.gov.au/__data/assets/pdf_file/0008/228077/is6_vegetable_calendar_alice_springs_08.pdf), is the right source but its chart could only be seen at low resolution; a person should read it and replace the zone values.
+- Alice Springs / tomato, capsicum: ABC arid lists them all year, which looks too wide for frost and summer heat; check against IS6.
+- Cairns, Brisbane / all entries: only Queensland climate-zone guides (HWQld school factsheet and ABC); no Cairns or Brisbane calendar found. Cairns council's food-garden PDF was blocked.
+- Cairns / tomato: HWQld's Nov 2023 summer sheet marks tomato for Nov-Dec in all zones, against its own Feb-Aug for the tropics.
+- Brisbane, Cairns / parsley: HWQld says only "autumn"; read as Mar-May.
+- Lismore / all entries: no Northern Rivers source found; ABC subtropical zone used, mapped by us.
+- Sydney / carrot: City of Ryde shows only Dec-Apr sowing, no spring window; doubtful.
+- Sydney / all entries: Ryde's server refused curl but served the PDF to an ordinary fetch; a person may want to confirm access and keep a copy.
+- Canberra / vegetables: from Canberra Organic Growers Society, a community group outside the usual source types; no ACT Government or botanic-garden calendar found. Decide whether to keep it.
+- Canberra, Hobart / coriander, mint, French marigold: only SGA's cool-zone monthly prose (weak).
+- Hobart / radish: Peter Cundall's guide names radish only in Nov-Dec; ABC cool says all year. Doubtful.
+- Hobart / basil, parsley, sunflower: only the ABC cool zone guide.
+- Melbourne / mint, nasturtium, coriander, parsley: Darebin gives seasons, not months (spring read as Sep-Nov, autumn as Mar-May).
+- Melbourne / tomato, capsicum: four sources span Aug to Jan; Sep-Dec is the majority, but Darebin's August is seed sowing (indoors) and Yarra Ranges is the cooler hills.
+- Perth / basil: WasteSorted lists basil in Apr-May and has no lists for Nov-Jan; doubtful. DPIRD Bulletin 4629 (home vegetable guide) would be the better source but its PDF was blocked.
+- Perth / mint: only the September list names it.
+- Perth / tomato: WasteSorted's March list names tomato, against its own table.
+- Perth, Adelaide, Sydney, Melbourne / ABC and SGA values: mapped by us to the temperate zone; SGA's own zone wording for Perth and Adelaide is inconsistent between months.
+- Adelaide / all entries: Green Adelaide's web page says "plant"; its companion PDF chart is headed as seed-sowing months. Sowing assumed.
+- French marigold / all cities except Sydney: from SGA, which mostly says "marigolds" without naming the type.
+- Zinnia, cosmos / all cities, lavender / all but Sydney: no allowed source gives months. Seed-packet zone charts (Yates, The Seed Collection) are cross-check only.
+- PIRSA, NSW DPI, Agriculture Victoria, Queensland DAF, WA DPIRD, Tasmania NRE: no home-garden sowing calendar found for these cities (DPIRD's bulletin PDF was blocked), so none is cited.
+- Licences: ABC's Terms of Use page blocked automated access, so the ABC licence (Gardening Australia and ABC Hobart) is unchecked. Most other sources reserve rights or allow only personal or non-commercial use; we use months as facts with citations. A person should confirm this is acceptable for a commercial app.
+
 ## Consumption model
 
 - **Hort Innovation, all split baselines: its terms forbid reproduction, automated extraction and AI use without written consent. About 30 per-commodity splits in data/consumption/baselines.json rest on its Handbook. Don't ship them until Hort Innovation agrees in writing (HQ task); otherwise fall back to ABS group figures only.**
