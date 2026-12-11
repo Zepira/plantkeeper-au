@@ -11,7 +11,7 @@ import type { Climate, ZoneId } from '../domain/types';
  *    retrieved 8–11 Dec 2026). The app says when it uses one.
  */
 
-type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?];
+type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?, (number | null)?];
 /** Where the climate files live. Same site on the web; the full address for the phone apps later. */
 export const CLIMATE_BASE = process.env.EXPO_PUBLIC_CLIMATE_BASE || '/climate';
 
@@ -102,8 +102,8 @@ export async function climateFor(pc: string): Promise<Climate | null> {
   const [ix, rows] = await Promise.all([loadIndex(), (buckets[b] ||= getJson<Record<string, Row>>(`${CLIMATE_BASE}/${b}.json`))]);
   const row = rows?.[pc];
   if (row && ix) {
-    const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint] = row;
-    return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, period: ix.meta.period, source: ix.meta.source };
+    const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint, chillHours] = row;
+    return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, chillHours: chillHours ?? null, period: ix.meta.period, source: ix.meta.source };
   }
   const key = CAPITAL[stateOf(pc)];
   return key ? { ...STATIONS[key], postcode: pc } : null;

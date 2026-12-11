@@ -3,7 +3,7 @@ import {
   Auth, GoogleAuthProvider, User, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
   signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
 } from 'firebase/auth';
-import { Firestore, collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
+import { Firestore, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { PlantRecord } from '../../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from '../repository';
@@ -97,5 +97,18 @@ export const firestoreRepository: PlantKeeperRepository = {
   async savePlan(uid, plan) {
     if (!db) return;
     await setDoc(doc(db, 'users', uid, 'plans', MAIN), { ...plan, updatedAt: serverTimestamp() }, { merge: true });
+  },
+  async listUserPlants(uid) {
+    if (!db) return [];
+    const snap = await getDocs(collection(db, 'users', uid, 'plants'));
+    return snap.docs.map(d => PlantRecord.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+  },
+  async saveUserPlant(uid, plant) {
+    if (!db) return;
+    await setDoc(doc(db, 'users', uid, 'plants', plant.id), JSON.parse(JSON.stringify(plant)));
+  },
+  async deleteUserPlant(uid, id) {
+    if (!db) return;
+    await deleteDoc(doc(db, 'users', uid, 'plants', id));
   },
 };

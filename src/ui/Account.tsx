@@ -5,17 +5,20 @@ import { firebaseReady, sendEmailLink, signInWithGoogle, signOut, useUser } from
 import { F, T, go, goText, quiet, quietText, text } from './theme';
 
 /* The account pill: "Sign in to save" when signed out, the person's name with a saved tick when signed in. */
-export function Account({ saving }: { saving?: 'saved' | 'saving' | 'error' | null }) {
+/** `compact` shows the icon only (narrow headers). */
+export function Account({ saving, compact }: { saving?: 'saved' | 'saving' | 'error' | null; compact?: boolean }) {
   const { user } = useUser();
   const [open, setOpen] = useState(false);
   if (!firebaseReady) return null;
   return (
     <>
-      <Pressable onPress={() => setOpen(true)} style={[quiet, { backgroundColor: T.white, minHeight: 44, paddingHorizontal: 16 }]} accessibilityLabel={user ? 'Account' : 'Sign in to save your garden'}>
+      <Pressable onPress={() => setOpen(true)} style={[quiet, { backgroundColor: T.white, minHeight: 44, paddingHorizontal: compact ? 12 : 16 }]} accessibilityLabel={user ? 'Account' : 'Sign in to save your garden'}>
         {user ? <CloudCheck size={18} color={saving === 'error' ? T.red : T.green} weight={saving === 'saving' ? 'regular' : 'fill'} /> : <UserCircle size={20} color={T.ink} />}
-        <Text style={[quietText, { fontSize: 15 }]} numberOfLines={1}>
-          {user ? (saving === 'saving' ? 'Saving…' : saving === 'error' ? 'Not saved' : 'Saved') : 'Sign in to save'}
-        </Text>
+        {!compact && (
+          <Text style={[quietText, { fontSize: 15 }]} numberOfLines={1}>
+            {user ? (saving === 'saving' ? 'Saving…' : saving === 'error' ? 'Not saved' : 'Saved') : 'Sign in to save'}
+          </Text>
+        )}
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable onPress={() => setOpen(false)} style={{ flex: 1, backgroundColor: T.scrim, alignItems: 'center', justifyContent: 'center', padding: 16 }}>

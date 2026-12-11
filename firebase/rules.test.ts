@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 /*
@@ -50,6 +50,33 @@ describe('users/{uid}/plans', () => {
   it('refuses unknown keys and a long postcode', async () => {
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, admin: true }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, postcode: '30000' }));
+  });
+});
+
+describe('users/{uid}/plants', () => {
+  const plant = { id: 'own-black-krim-tomato', schemaVersion: 2, identity: { names: { au: 'Black Krim tomato' } }, provenance: { verified: false } };
+  it('the owner adds, reads and deletes their own plants', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato'), plant));
+    await assertSucceeds(getDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato')));
+    await assertSucceeds(deleteDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato')));
+  });
+  it('nobody else can see them', async () => {
+    await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), 'users/ann/plants/own-black-krim-tomato'), plant));
+    await assertFails(getDoc(doc(as('bob'), 'users/ann/plants/own-black-krim-tomato')));
+    await assertFails(setDoc(doc(as('bob'), 'users/ann/plants/own-black-krim-tomato'), plant));
+  });
+  it('refuses ids that aren\'t own-…, mismatched ids, unknown keys and self-verification', async () => {
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/tomato'), { ...plant, id: 'tomato' }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/own-x'), plant));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato'), { ...plant, admin: true }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato'), { ...plant, provenance: { verified: true } }));
+  });
+});
+
+describe('plan answers', () => {
+  it('keeps the welcome answers as a map', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: { experience: 'none', foods: { tomato: 'loads' } } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: 'none' }));
   });
 });
 

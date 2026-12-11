@@ -62,6 +62,8 @@ export const Identity = z.object({
   kind: Kind,
   /** The plant's tile colour in the app (data, not theme). */
   colour: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  /** A person's own variety of a catalogue plant: the plant it's a variety of. */
+  variantOf: id.optional(),
 });
 
 export const Life = z.object({

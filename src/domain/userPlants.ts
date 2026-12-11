@@ -38,6 +38,7 @@ export function makeVariety(parent: PlantRecord, input: VarietyInput, taken: str
   const r: PlantRecord = JSON.parse(JSON.stringify(parent));
   r.id = ownId(name, taken);
   r.identity.names = { au: name, aliases: [] };
+  r.identity.variantOf = parent.id;
   if (input.daysToFirstPick) r.harvest.daysToFirstPick = input.daysToFirstPick;
   if (input.heightCm) r.space.heightCm = input.heightCm;
   r.neighbours = { companions: parent.neighbours.companions, apart: parent.neighbours.apart };

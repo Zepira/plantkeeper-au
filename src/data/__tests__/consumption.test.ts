@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { Answers } from '../../domain/answers';
-import { estimateConsumption } from '../../domain/consumption';
+import { estimateConsumption, withVarieties } from '../../domain/consumption';
+import { RECORDS } from '../catalogue';
 import { MODEL_DATA } from '../consumption';
 
 describe('the real consumption data', () => {
@@ -28,5 +29,18 @@ describe('the real consumption data', () => {
     const sauce = estimateConsumption({ ...base, preserves: { tomato: { passata: 20 } } }, MODEL_DATA).foods[0].kgPerYear.typical;
     expect(sauce - plain).toBeGreaterThanOrEqual(30);
     expect(sauce - plain).toBeLessThanOrEqual(40);
+  });
+  it('files each food in the same group as its plant record', () => {
+    for (const f of MODEL_DATA.baselines.foods) {
+      const r = RECORDS.find(x => x.id === f.id);
+      expect(r, f.id).toBeDefined();
+      expect(r!.kitchen.foodGroup, f.id).toBe(f.category);
+    }
+  });
+  it('a variety and its parent split the parent\'s baseline instead of doubling it', () => {
+    const data = withVarieties(MODEL_DATA, [{ id: 'own-black-krim-tomato', identity: { variantOf: 'tomato' } }]);
+    const one = estimateConsumption(Answers.parse({ eating: 'usual', foods: { tomato: 'some' } }), MODEL_DATA).categories.salad.tickedKgPerYear.typical;
+    const both = estimateConsumption(Answers.parse({ eating: 'usual', foods: { tomato: 'some', 'own-black-krim-tomato': 'some' } }), data).categories.salad.tickedKgPerYear.typical;
+    expect(both).toBeCloseTo(one, 5);
   });
 });

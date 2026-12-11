@@ -18,6 +18,8 @@ const firebaseFolders = ['src/data/firestore/**', 'firebase/**', 'scripts/**'];
 module.exports = defineConfig([
   expoConfig,
   { ignores: ['dist/*', 'coverage/*', '.expo/*', 'public/*', 'expo-env.d.ts', 'node_modules/*'] },
+  // An HTML rule: in React Native <Text> an apostrophe or quote renders as written.
+  { rules: { 'react/no-unescaped-entities': 'off' } },
   {
     files: ['**/*.{ts,tsx,js,mjs}'],
     ignores: firebaseFolders,

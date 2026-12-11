@@ -14,6 +14,15 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
+## App and model
+
+- Consumption, transfer: when the family ticks only one food in a category, it absorbs 60% of every unticked food's share (CONSUMPTION-MODEL step 4), so "loads of tomatoes, nothing else in salad" gives about 80–160 kg a year for two adults and two children. Proposal: cap the transfer at, say, +100% of a food's own baseline. Needs a decision before changing the model doc.
+- Consumption, default "a bit more veg": raises every estimate by about 1.6× over what Australians eat now. Check this is the default you want.
+- Your plants, ALA search: the search answer has no native status, so the app links to the species page instead of saying "native".
+- Your plants, timing: no "sowing months" field on purpose (months differ by postcode); a new plant follows "same as…" a catalogue plant or its kind's defaults.
+- Icons: only the prototype's 19 plants have their own icon; the other 29 use a generic leaf.
+- Garden layout: fruit trees in a raised-bed layout overflow it (citrus takes many squares). Proper garden areas and trees are M1.
+
 ## Consumption model
 
 - **Hort Innovation, all split baselines: its terms forbid reproduction, automated extraction and AI use without written consent. About 30 per-commodity splits in data/consumption/baselines.json rest on its Handbook. Don't ship them until Hort Innovation agrees in writing (HQ task); otherwise fall back to ABS group figures only.**

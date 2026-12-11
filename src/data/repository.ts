@@ -1,4 +1,5 @@
 import type { GardenInput } from '../domain/garden';
+import type { AnswersInput } from '../domain/answers';
 import type { PlantRecord } from '../domain/schema';
 import type { Prices } from '../domain/value';
 
@@ -9,7 +10,8 @@ import type { Prices } from '../domain/value';
  *
  * Paths in Firestore (project plantkeeper-67879, shared with the 2024 app; see docs/DEPLOY.md):
  *   plantCatalogue/{id}         the plant table (public read; written only by scripts/seed-firestore.ts)
- *   users/{uid}/plans/main      a person's saved plan (owner only)
+ *   users/{uid}/plans/main      a person's saved plan, with their welcome answers and prices (owner only)
+ *   users/{uid}/plants/{id}     their own plants, ids "own-…" (owner only)
  * Never the 2024 app's `users` profile docs, `userGardens`, `userPlants` or `plants`.
  */
 
@@ -22,6 +24,8 @@ export interface SavedPlan {
   counts: Record<string, number>;
   /** What they usually pay, keyed by plant id (replaces our rough prices in their estimates). */
   prices?: Prices;
+  /** The welcome questionnaire's answers (src/domain/answers.ts), edited later in Settings › About us. */
+  answers?: AnswersInput;
 }
 
 export interface PlantKeeperRepository {
@@ -29,4 +33,8 @@ export interface PlantKeeperRepository {
   loadCatalogue(): Promise<PlantRecord[] | null>;
   loadPlan(uid: string): Promise<SavedPlan | null>;
   savePlan(uid: string, plan: SavedPlan): Promise<void>;
+  /** Their own plants (rare varieties and gaps), visible only to them. */
+  listUserPlants(uid: string): Promise<PlantRecord[]>;
+  saveUserPlant(uid: string, plant: PlantRecord): Promise<void>;
+  deleteUserPlant(uid: string, id: string): Promise<void>;
 }

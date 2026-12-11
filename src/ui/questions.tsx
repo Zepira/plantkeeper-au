@@ -1,0 +1,194 @@
+import React, { useState } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
+import { MapPin, Plus, Trash } from 'phosphor-react-native';
+
+import {
+  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, EATING, EXPERIENCE, GOALS, PETS, SPACE, TIME,
+} from '../domain/answers';
+import type { FoodGroup, PlantRecord } from '../domain/schema';
+import { Choice, Chip, Label } from './kit';
+import { F, T, text } from './theme';
+
+/*
+ * The welcome questions, one component each. The welcome flow shows them one per screen; Settings › About us shows
+ * them all as one form. Each takes the answers and a patch function.
+ */
+
+export interface QProps { answers: Answers; set: (patch: Partial<Answers>) => void }
+
+export type QuestionId = 'postcode' | 'goals' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'safety';
+export const QUESTIONS: { id: QuestionId; title: string; why?: string }[] = [
+  { id: 'postcode', title: 'Where is your garden?', why: 'Your postcode sets the planting dates: we use its own climate, not a zone.' },
+  { id: 'goals', title: 'What do you want from your garden?', why: 'Pick any.' },
+  { id: 'experience', title: 'Have you grown food before?' },
+  { id: 'space', title: 'How much space do you have?' },
+  { id: 'time', title: 'How much time a week?' },
+  { id: 'foods', title: 'What does your family eat?', why: 'Tap a food once for "some", again for "loads", again for "a little". We plan around what you actually eat.' },
+  { id: 'household', title: 'Who\'s at home?', why: 'Optional. It lets us estimate how much your family eats in a year. It stays private to your account and is used for nothing else.' },
+  { id: 'safety', title: 'Pets or small children at home?', why: 'Only used to warn you about plants with parts that aren\'t safe to eat.' },
+];
+
+const GOAL_WORD: Record<(typeof GOALS)[number], string> = {
+  learn: 'Learn to grow food', 'save money': 'Save money', 'feed the family': 'Feed the family', 'fresh herbs': 'Fresh herbs',
+  kids: 'Something for the kids', 'flowers for bees': 'Flowers for bees',
+};
+const EXP_WORD: Record<(typeof EXPERIENCE)[number], [string, string]> = {
+  none: ['Never grown anything', 'We\'ll start with the easiest things'], some: ['A few things', 'Some herbs or a tomato or two'],
+  experienced: ['I garden already', 'Skip the basics'],
+};
+const SPACE_WORD: Record<(typeof SPACE)[number], [string, string]> = {
+  pots: ['Pots or a balcony', 'Containers only'], beds: ['A bed or two', 'A raised bed or a small patch'],
+  backyard: ['A backyard', 'Room for beds and a fruit tree'], 'big yard': ['A big yard', 'Room for an orchard'],
+};
+const TIME_WORD: Record<(typeof TIME)[number], string> = { '15 min': 'About 15 minutes', '1 hour': 'About an hour', more: 'More than that' };
+const AGE_WORD: Record<AgeBand, string> = { '0-3': 'Under 4', '4-8': '4–8', '9-13': '9–13', '14-18': '14–18', adult: 'Adult', '70+': '70+' };
+const EATING_WORD: Record<(typeof EATING)[number], string> = { usual: 'Our usual', 'bit more veg': 'A bit more veg', guidelines: 'The dietary guidelines' };
+const AWAY_WORD: Record<(typeof AWAY)[number], string> = { 'mostly home': 'Mostly at home', 'about half': 'About half out', 'often out': 'Often out' };
+const AMOUNT_NEXT: Record<Amount | 'off', Amount | 'off'> = { off: 'some', some: 'loads', loads: 'a little', 'a little': 'off' };
+export const GROUP_WORD: Record<FoodGroup, string> = { salad: 'Salad', 'cooking veg': 'Cooking veg', 'roots and storage': 'Roots and storage', fruit: 'Fruit', herbs: 'Herbs' };
+
+const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
+
+export function PostcodeQ({ postcode, setPostcode, place }: { postcode: string; setPostcode: (pc: string) => void; place?: string }) {
+  const [pc, setPc] = useState(postcode);
+  return (
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: T.card, borderRadius: 18, borderWidth: 2, borderColor: T.hair, paddingHorizontal: 18, minHeight: 60 }}>
+        <MapPin size={20} color={T.ink2} weight={pc.length === 4 ? 'fill' : 'regular'} />
+        <TextInput value={pc} onChangeText={v => { const c = v.replace(/\D/g, '').slice(0, 4); setPc(c); if (c.length === 4) setPostcode(c); }}
+          inputMode="numeric" maxLength={4} placeholder="Postcode, e.g. 3175" placeholderTextColor={T.placeholder} accessibilityLabel="Postcode"
+          style={{ flex: 1, fontFamily: F.semi, fontSize: 20, lineHeight: 26, color: T.ink, outlineStyle: 'none' } as object} />
+      </View>
+      {place ? <Text style={text.small}>{place}</Text> : null}
+    </View>
+  );
+}
+
+export function GoalsQ({ answers, set }: QProps) {
+  return <View style={{ gap: 10 }}>{GOALS.map(g => <Choice key={g} multi label={GOAL_WORD[g]} on={answers.goals.includes(g)} onPress={() => set({ goals: toggle(answers.goals, g) })} />)}</View>;
+}
+
+export function ExperienceQ({ answers, set }: QProps) {
+  return <View style={{ gap: 10 }}>{EXPERIENCE.map(e => <Choice key={e} label={EXP_WORD[e][0]} hint={EXP_WORD[e][1]} on={answers.experience === e} onPress={() => set({ experience: e })} />)}</View>;
+}
+
+export function SpaceQ({ answers, set }: QProps) {
+  return (
+    <View style={{ gap: 10 }}>
+      {SPACE.map(s => <Choice key={s} label={SPACE_WORD[s][0]} hint={SPACE_WORD[s][1]} on={answers.space === s} onPress={() => set({ space: s })} />)}
+      <Label>Do you rent or own?</Label>
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <View style={{ flex: 1 }}><Choice label="We rent" hint="Pots and portable beds" on={answers.renting} onPress={() => set({ renting: true })} /></View>
+        <View style={{ flex: 1 }}><Choice label="We own" on={!answers.renting} onPress={() => set({ renting: false })} /></View>
+      </View>
+    </View>
+  );
+}
+
+export function TimeQ({ answers, set }: QProps) {
+  return <View style={{ gap: 10 }}>{TIME.map(t => <Choice key={t} label={TIME_WORD[t]} on={answers.time === t} onPress={() => set({ time: t })} />)}</View>;
+}
+
+export function FoodsQ({ answers, set, records }: QProps & { records: PlantRecord[] }) {
+  const groups = (Object.keys(GROUP_WORD) as FoodGroup[]).map(g => [g, records.filter(r => r.kitchen.foodGroup === g)] as const).filter(([, rs]) => rs.length);
+  const cycle = (id: string) => {
+    const now = answers.foods[id] ?? 'off', next = AMOUNT_NEXT[now];
+    const foods = { ...answers.foods };
+    if (next === 'off') delete foods[id]; else foods[id] = next;
+    const dislikes = { ...answers.dislikes };
+    delete dislikes[id];
+    set({ foods, dislikes });
+  };
+  const dislike = (id: string) => {
+    const dislikes = { ...answers.dislikes };
+    if (dislikes[id]) delete dislikes[id]; else dislikes[id] = true;
+    const foods = { ...answers.foods };
+    delete foods[id];
+    set({ dislikes, foods });
+  };
+  const own = (r: PlantRecord) => r.id.startsWith('own-');
+  return (
+    <View style={{ gap: 14 }}>
+      {groups.map(([g, rs]) => (
+        <View key={g} style={{ gap: 8 }}>
+          <Label>{GROUP_WORD[g]}</Label>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {rs.map(r => <Chip key={r.id} label={`${r.identity.names.au}${own(r) ? ' (yours)' : ''}`} on={!!answers.foods[r.id]} sub={answers.foods[r.id]} onPress={() => cycle(r.id)} />)}
+          </View>
+        </View>
+      ))}
+      <Label>We don't like…</Label>
+      <Text style={text.small}>We'll never suggest these.</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {records.filter(r => r.kitchen.foodGroup && !answers.foods[r.id]).map(r => (
+          <Chip key={r.id} label={r.identity.names.au} on={!!answers.dislikes[r.id]} onPress={() => dislike(r.id)} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+export function HouseholdQ({ answers, set }: QProps) {
+  const people = Object.entries(answers.household);
+  const put = (id: string, p: Answers['household'][string] | null) => {
+    const household = { ...answers.household };
+    if (p) household[id] = p; else delete household[id];
+    set({ household });
+  };
+  const add = () => {
+    let n = people.length + 1;
+    while (answers.household[`p${n}`]) n += 1;
+    put(`p${n}`, { ageBand: 'adult', appetite: 'average' });
+  };
+  return (
+    <View style={{ gap: 12 }}>
+      {!people.length && <Text style={text.muted}>No one added: we'll assume two adults.</Text>}
+      {people.map(([id, p], i) => (
+        <View key={id} style={{ backgroundColor: T.card, borderRadius: 18, padding: 14, gap: 10, borderWidth: 1, borderColor: T.hair }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={[text.strong, { flex: 1 }]}>Person {i + 1}</Text>
+            <Pressable onPress={() => put(id, null)} accessibilityRole="button" accessibilityLabel={`Remove person ${i + 1}`} style={{ padding: 8 }}><Trash size={18} color={T.ink2} /></Pressable>
+          </View>
+          <Row label="Age">{AGE_BANDS.map(a => <Chip key={a} label={AGE_WORD[a]} on={p.ageBand === a} onPress={() => put(id, { ...p, ageBand: a })} />)}</Row>
+          <Row label="Appetite">{APPETITE.map(a => <Chip key={a} label={a === 'average' ? 'Average' : a === 'small' ? 'Small eater' : 'Big eater'} on={p.appetite === a} onPress={() => put(id, { ...p, appetite: a })} />)}</Row>
+          <Row label="Sex (optional, for the guideline serves)">
+            <Chip label="Not saying" on={!p.sex} onPress={() => put(id, { ageBand: p.ageBand, appetite: p.appetite })} />
+            <Chip label="Female" on={p.sex === 'female'} onPress={() => put(id, { ...p, sex: 'female' })} />
+            <Chip label="Male" on={p.sex === 'male'} onPress={() => put(id, { ...p, sex: 'male' })} />
+          </Row>
+        </View>
+      ))}
+      <Pressable onPress={add} accessibilityRole="button" style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 18, borderWidth: 2, borderStyle: 'dashed', borderColor: T.hair2 }}>
+        <Plus size={18} color={T.green} /><Text style={[text.row, { color: T.green }]}>Add a person</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+export function SafetyQ({ answers, set }: QProps) {
+  return (
+    <View style={{ gap: 10 }}>
+      <Row label="Pets">{PETS.map(p => <Chip key={p} label={p[0].toUpperCase() + p.slice(1)} on={answers.pets.includes(p)} onPress={() => set({ pets: toggle(answers.pets, p) })} />)}</Row>
+      <Choice multi label="Small children at home" on={answers.children} onPress={() => set({ children: !answers.children })} />
+    </View>
+  );
+}
+
+/** Settings only: how the family eats now, for the consumption estimate. */
+export function EatingQ({ answers, set }: QProps) {
+  return (
+    <View style={{ gap: 10 }}>
+      <Row label="How do you eat now?">{EATING.map(e => <Chip key={e} label={EATING_WORD[e]} on={answers.eating === e} onPress={() => set({ eating: e })} />)}</Row>
+      <Row label="Eating out">{AWAY.map(a => <Chip key={a} label={AWAY_WORD[a]} on={answers.away === a} onPress={() => set({ away: a })} />)}</Row>
+    </View>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={text.small}>{label}</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{children}</View>
+    </View>
+  );
+}

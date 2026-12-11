@@ -163,6 +163,23 @@ export function weeklyProfile(kgYear: number, season: 'summer' | 'winter' | 'fla
   return raw.map(x => (kgYear * x) / total);
 }
 
+/**
+ * A person's own varieties share their parent's baseline: the parent and its varieties split it evenly, so ticking
+ * tomato and Black Krim tomato doesn't double what the family eats.
+ */
+export function withVarieties(data: ModelData, own: { id: string; identity: { variantOf?: string } }[]): ModelData {
+  const kids = new Map<string, string[]>();
+  own.forEach(r => { const p = r.identity.variantOf; if (p && data.baselines.foods.some(f => f.id === p)) kids.set(p, [...(kids.get(p) ?? []), r.id]); });
+  if (!kids.size) return data;
+  const foods = data.baselines.foods.flatMap(f => {
+    const ids = kids.get(f.id);
+    if (!ids) return [f];
+    const share = scale(f.gPerPersonDay, 1 / (ids.length + 1));
+    return [{ ...f, gPerPersonDay: share }, ...ids.map(id => ({ ...f, id, gPerPersonDay: share }))];
+  });
+  return { ...data, baselines: { ...data.baselines, foods } };
+}
+
 /* ---------- Step 9: learning from feedback (stub) ---------- */
 
 export type Feedback = 'too much' | 'about right' | 'not enough';

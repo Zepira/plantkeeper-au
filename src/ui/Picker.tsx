@@ -8,15 +8,15 @@ import { Garden, harms, helps } from '../domain/garden';
 import { PlantTile } from './icons';
 import { F, T, chip, text } from './theme';
 
-const TABS: [Category, string][] = [['vegetables', 'Vegetables'], ['herbs', 'Herbs'], ['flowers', 'Flowers']];
+const TABS: [Category, string][] = [['vegetables', 'Veg'], ['herbs', 'Herbs'], ['fruit', 'Fruit'], ['flowers', 'Flowers']];
 const SUN = { full: 'Full sun', partial: 'Part shade' };
 const WATER = { low: 'Low', moderate: 'Moderate', regular: 'Regular', high: 'High' };
 
 export function Picker(props: {
   catalogue: Plant[]; climate: Climate; garden: Garden; selected: Plant[]; counts: Record<string, number>;
-  toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void;
+  toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void; onOpen?: (id: string) => void;
 }) {
-  const { catalogue, climate, garden, selected, counts, toggle, setCount, choose } = props;
+  const { catalogue, climate, garden, selected, counts, toggle, setCount, choose, onOpen } = props;
   const [tab, setTab] = useState<Category>('vegetables');
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
@@ -88,6 +88,7 @@ export function Picker(props: {
                   <View style={{ flex: 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                       <Text style={[text.row, active && { fontFamily: F.semi }]}>{p.name}</Text>
+                      {p.own && <Text style={[text.small, { color: T.green }]}>Your plant</Text>}
                       {shown ? <CaretUp size={14} color={T.ink2} /> : <CaretDown size={14} color={T.ink2} />}
                     </View>
                     {wrong ? <Text style={[text.small, { color: T.red, marginTop: 2 }]}>{wrong}</Text> : (
@@ -122,7 +123,8 @@ export function Picker(props: {
                   {bad.map(([name, why]) => <Line key={name} icon={<Prohibit size={18} color={T.red} />} head={`Keep apart from ${name.toLowerCase()}.`} why={why} />)}
                   {good.map(([name, why]) => <Line key={name} icon={<Check size={18} color={T.green} />} head={`Good next to ${name.toLowerCase()}.`} why={why} />)}
                   {p.care.map((tip, i) => <Text key={i} style={[text.body, { color: T.ink2 }]}>•  {tip}</Text>)}
-                  {!p.verified && <Text style={text.small}>Draft details, not yet checked against Australian sources.</Text>}
+                  {!p.verified && <Text style={[text.small, { color: T.red }]}>Unverified data: a draft, not yet checked against its sources.</Text>}
+                  {onOpen && <Text style={[text.label, { color: T.green, textDecorationLine: 'underline' }]} accessibilityRole="link" onPress={() => onOpen(p.id)}>More about {p.name.toLowerCase()}: care, harvest, safety and sources</Text>}
                 </View>
               )}
             </View>

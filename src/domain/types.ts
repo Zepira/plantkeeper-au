@@ -67,6 +67,8 @@ export interface Plant {
   colour?: string;
   /** A user's own plant (users/{uid}/plants), shown as "Your plant". */
   own?: boolean;
+  /** A variety of this catalogue plant (it borrows the parent's icon). */
+  variantOf?: string;
   /**
    * Perennials, trees and vines: planted when they can establish (not when a whole crop fits), and only where they
    * survive the frosts and get enough chill (windows.ts).

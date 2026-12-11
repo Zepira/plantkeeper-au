@@ -20,6 +20,7 @@ describe('your own plants', () => {
     expect(krim.care).toEqual(tomato.care);
     expect(krim.kitchen.foodGroup).toBe(tomato.kitchen.foodGroup);
     expect(krim.harvest.daysToFirstPick).toBe(80);
+    expect(krim.identity.variantOf).toBe('tomato');
     expect(krim.provenance.verified).toBe(false);
     expect(krim.provenance.notes).toMatch(/variety of Tomato/);
   });

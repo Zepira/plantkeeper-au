@@ -50,6 +50,7 @@ export function toEnginePlant(r: PlantRecord): Plant {
       ? { by: r.provenance.verifiedBy, on: r.provenance.verifiedOn, sources: allSourceIds(r) }
       : false,
     colour: r.identity.colour,
+    variantOf: r.identity.variantOf,
     perennial: r.life.cycle === 'perennial' ? { frost: r.site.frost, chillLow: r.climate.chillHours?.[0] } : undefined,
   };
 }

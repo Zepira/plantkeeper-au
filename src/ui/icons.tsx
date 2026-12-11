@@ -12,7 +12,7 @@ const ICON: Record<string, typeof PlantIcon> = {
 };
 
 export function PlantTile({ plant, size = 40 }: { plant: Plant; size?: number }) {
-  const Icon = ICON[plant.id] || PlantIcon, colour = colourOf(plant);
+  const Icon = ICON[plant.id] || (plant.variantOf && ICON[plant.variantOf]) || PlantIcon, colour = colourOf(plant);
   return (
     <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: `${colour}22`, alignItems: 'center', justifyContent: 'center' }}>
       <Icon size={size * 0.52} color={colour} weight="regular" />

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import Svg, { Circle, G, Line, Rect } from 'react-native-svg';
-import { ArrowLeft, BookOpen, CalendarPlus, CaretRight, Copy, ListChecks, Plant as PlantIcon, CalendarBlank } from 'phosphor-react-native';
+import { ArrowLeft, BookOpen, CalendarPlus, CaretRight, Copy, House, ListChecks, Plant as PlantIcon, CalendarBlank } from 'phosphor-react-native';
 import type { Climate, Cycle, Plant } from '../domain/types';
 import { Job, YEAR_W, ZONES, cycleOf, jobsFor, windows, windowWords, zoneOf } from '../domain/windows';
 import { colourOf } from '../domain/plants';
@@ -18,6 +18,7 @@ type Pane = 'plants' | 'plan' | 'guides';
 export function Plan(props: {
   catalogue: Plant[]; climate: Climate; garden: Garden; selected: Plant[]; counts: Record<string, number>; saving: 'saved' | 'saving' | 'error' | null;
   toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void; fillBed: () => void; onBack: () => void;
+  onOpen: (id: string) => void; onStart: () => void;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
   const { width } = useWindowDimensions();
@@ -65,7 +66,8 @@ export function Plan(props: {
         <Text style={text.strong} numberOfLines={1}>{where}</Text>
         <Text style={text.small}>{frost}</Text>
       </View>
-      {!wide && <Account saving={saving} />}
+      <Pressable onPress={props.onStart} style={round} accessibilityRole="button" accessibilityLabel="Start here: what to plant first"><House size={20} color={T.ink} /></Pressable>
+      {!wide && <Account saving={saving} compact={width < 480} />}
     </View>
   );
 
