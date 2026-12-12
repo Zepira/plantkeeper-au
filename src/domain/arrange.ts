@@ -138,8 +138,8 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
   for (const u of units) {
     const probe = { id: 'probe', areaId: a.id, plantId: u.r.id, method: u.r.start.beginnerMethod, plantedOn: u.plantedOn };
     const size = u.patch ? defaultPatch(u.r, a) : null;
-    const base = u.patch
-      ? { ...probe, patch: { x: 0, y: 0, w: size!.w, h: size!.h, pinned: false }, count: patchHolds(u.r, size!.w, size!.h) }
+    const base: Planting = size
+      ? { ...probe, patch: { x: 0, y: 0, w: size.w, h: size.h, pinned: false }, count: patchHolds(u.r, size.w, size.h) }
       : { ...probe, spots: [{ x: 0, y: 0, pinned: false }], count: 1 };
     const when = inGround(base, u.r, climate);
     const emptyPot = isPot && !u.patch && !placed.some(q => overlapsInTime(when, q.when));
@@ -157,7 +157,7 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     if (u.patch) {
       const id = newPlantingId(u.r.id, taken);
       taken.push(id);
-      made.set(id, { ...base, id, patch: { ...base.patch!, x: at.x, y: at.y } } as Planting);
+      made.set(id, { ...base, id, patch: { ...base.patch!, x: at.x, y: at.y } });
     } else {
       const key = `${u.r.id}|${u.plantedOn}`;
       const spot: Spot = { x: at.x, y: at.y, pinned: false };
