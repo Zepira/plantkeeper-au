@@ -1,19 +1,16 @@
-# Deploys the web build to Firebase Hosting.
-#   push to main  -> live site (https://<project>.web.app)
-#   pull request  -> a preview URL posted on the PR (expires after 7 days)
+# Deploys the web build to Firebase Hosting when main changes: push to main -> live site (https://<project>.web.app).
+# Pull requests don't deploy previews (turned off 12 Dec 2026); CI (ci.yml) checks them.
 # Needs one repository secret, FIREBASE_SERVICE_ACCOUNT (see docs/DEPLOY.md).
 name: Deploy
 on:
   push:
     branches: [main]
-  pull_request:
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       checks: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,4 +24,4 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: plantkeeper-67879
-          channelId: ${{ github.event_name == 'push' && 'live' || '' }}
+          channelId: live

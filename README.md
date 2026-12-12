@@ -49,7 +49,7 @@ Repo rules for people and Claude: `CLAUDE.md`. How the plant data works and how 
 
 ## Deploying
 
-Firebase Hosting (free plan) via GitHub Actions: push to `main` to go live, and each pull request gets a preview link. One-off setup: `docs/DEPLOY.md`.
+Firebase Hosting (free plan) via GitHub Actions: push to `main` to go live. Pull requests run CI only, no preview deploys. One-off setup: `docs/DEPLOY.md`.
 
 ## Building the postcode climate data
 
