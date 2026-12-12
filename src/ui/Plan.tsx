@@ -22,6 +22,8 @@ export function Plan(props: {
   onOpen: (id: string) => void; onStart: () => void;
   /** Stagger plantings into batches so harvests spread out (succession.ts). */
   stagger: boolean; setStagger: (on: boolean) => void;
+  /** The garden's beds and pots the plants can be laid out in (M1), and the one in use. */
+  layoutAreas: { id: string; label: string }[]; layoutAreaId?: string; pickArea: (id: string) => void;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
   const { width } = useWindowDimensions();
@@ -56,6 +58,17 @@ export function Plan(props: {
       </View>
       <Stagger on={props.stagger} set={props.setStagger} batches={batches} plants={selected} />
       <Year plants={selected} cycles={cycles} batches={batches} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
+      {props.layoutAreas.length > 1 && (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          <Text style={text.label}>Lay out in</Text>
+          {props.layoutAreas.map(a => (
+            <Pressable key={a.id} onPress={() => props.pickArea(a.id)} accessibilityRole="radio" accessibilityState={{ selected: a.id === props.layoutAreaId }}
+              style={[chip, { height: 40, paddingHorizontal: 14 }, a.id === props.layoutAreaId && { backgroundColor: T.green }]}>
+              <Text style={{ fontFamily: F.medium, fontSize: 14, lineHeight: 18, color: a.id === props.layoutAreaId ? T.white : T.ink }}>{a.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
       <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={cardInner} onFill={props.fillBed} />
       <Dates plants={selected} batches={batches} week={week} />
       {wide && <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} batches={batches} />}
@@ -67,7 +80,7 @@ export function Plan(props: {
 
   const header = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, paddingBottom: 8 }}>
-      <Pressable onPress={onBack} style={round} accessibilityLabel="Back to place and size"><ArrowLeft size={20} color={T.ink} /></Pressable>
+      <Pressable onPress={onBack} style={round} accessibilityLabel="Back to the garden map"><ArrowLeft size={20} color={T.ink} /></Pressable>
       <View style={{ flex: 1 }}>
         <Text style={text.strong} numberOfLines={1}>{where}</Text>
         <Text style={text.small}>{frost}</Text>

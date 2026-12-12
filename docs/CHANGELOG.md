@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: M1 gardens and areas
+
+- **Your gardens.** Keep more than one garden (the back yard, the balcony, Mum's place), each with its own map. Add, rename or delete them from Start here.
+- **The garden map.** Draw your garden to scale: raised beds, plots, pots, window boxes, grow bags, trellises and fruit trees, plus the house, fences, paths and sheds around them. Drag to move (it snaps to 10 cm and lines up with other beds), drag a corner to resize, turn with the round handle, or type exact sizes in centimetres. Pinch or scroll to zoom, undo and redo, and arrow keys nudge on a computer. Overlapping beds or pots are outlined in red.
+- **Plans use your real beds.** "Lay out in" picks which bed or pot the plan arranges plants in, at its real size.
+- Your old bed, pots or window box move into "My garden" the first time you open the app.
+- The setup screen's bed/pots/windowsill picker is replaced by "Draw your garden".
+
 ## Unreleased: D1 plant database foundation
 
 - **Sign in first.** The app opens on sign-in (Google or an emailed link), so your answers, prices, plants and plan are saved to your account from the start and are there on any device. Signing out clears this browser's copy (ADR 0002).

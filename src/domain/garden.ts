@@ -15,7 +15,11 @@ export const SIZES: Record<'bed' | 'plot', [number, number][]> = {
 };
 const SILL_SPACING = 20; // cm per plant on a windowsill
 
-export interface GardenInput { kind: GardenKind; size: number; sill: number; pot: number; pots: number }
+export interface GardenInput {
+  kind: GardenKind; size: number; sill: number; pot: number; pots: number;
+  /** Exact size in 30 cm squares (a real bed from the garden map), instead of the preset `size`. */
+  rows?: number; cols?: number;
+}
 export const DEFAULT_GARDEN: GardenInput = { kind: 'bed', size: 3, sill: 90, pot: 30, pots: 3 };
 
 export interface Garden extends GardenInput {
@@ -47,7 +51,8 @@ export function gardenOf(g: GardenInput): Garden {
       misfit: p => (p.minPotCm > pot ? `Needs a pot at least ${p.minPotCm} cm across` : ''),
     };
   }
-  const list = SIZES[g.kind], i = Math.max(0, Math.min(list.length - 1, g.size)), [rows, cols] = list[i];
+  const list = SIZES[g.kind], i = Math.max(0, Math.min(list.length - 1, g.size));
+  const [rows, cols] = g.rows && g.cols ? [Math.max(1, Math.round(g.rows)), Math.max(1, Math.round(g.cols))] : list[i];
   return {
     ...g, size: i, capacity: rows * cols, unit: 'squares', rows, cols,
     label: `${g.kind === 'bed' ? 'Raised bed' : 'Garden plot'}, ${metres(rows)} by ${metres(cols)}`,

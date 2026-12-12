@@ -11,6 +11,9 @@ export const T = {
   white: '#FFFFFF', shadow: '#000000', placeholder: '#A1A1A6', rowActive: '#F6F7F4', choiceActive: '#F3F7F3', pin: '#161617',
   pinShadow: 'rgba(22,22,23,0.25)', plantFallback: '#B8923A', pick: '#C2452D', line20: 'rgba(29,29,31,0.2)',
   scrim: 'rgba(29,29,31,0.35)', paperGlass: 'rgba(242,242,240,0.94)',
+  // The garden map (M1): soil, pots, canopy and the things around the garden.
+  soil: '#B98B5E', soilEdge: '#7E5A38', terracotta: '#C97B4A', canopy: '#8FB37F', canopyEdge: '#4F7A45',
+  houseFill: '#CFCFCB', pathFill: '#E8E0CF', timber: '#8B7355', mapGrid: 'rgba(29,29,31,0.07)', mapGridStrong: 'rgba(29,29,31,0.14)',
   glass75: 'rgba(255,255,255,0.75)', glass60: 'rgba(255,255,255,0.6)', glass45: 'rgba(255,255,255,0.45)',
 };
 

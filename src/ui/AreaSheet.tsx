@@ -1,0 +1,116 @@
+import React, { useState } from 'react';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ArrowClockwise, ArrowCounterClockwise, Plant as PlantIcon, Trash, X } from 'phosphor-react-native';
+
+import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, KIND_WORD, ROTATE_STEP_DEG, areaM2, isPlanting, setSize } from '../domain/gardenMap';
+import { Chip, Label } from './kit';
+import { F, T, card, chip, round, text } from './theme';
+
+/*
+ * The selected area's details (M1): exact sizes in cm (drag for rough, type for exact), kind, depth, sun hours, a
+ * name, turning in 15° steps, laying out plants in it, and deleting it.
+ */
+export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan }: {
+  area: Area; clash: boolean; isLayout: boolean; onChange: (a: Area) => void; onDelete: () => void; onClose: () => void; onPlan: () => void;
+}) {
+  const planting = isPlanting(area);
+  return (
+    <View style={[card, { padding: 18, gap: 10, flexShrink: 1 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={[text.h2, { flex: 1 }]} numberOfLines={1}>{area.name || KIND_WORD[area.kind]}</Text>
+        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" style={round}><X size={18} color={T.ink} /></Pressable>
+      </View>
+      <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: 10 }}>
+        {clash && <Text style={[text.small, { color: T.red }]}>This overlaps another bed or pot. Move it, or make it smaller.</Text>}
+        <Label>Name</Label>
+        <Field key={`name-${area.id}`} value={area.name} label="Name" placeholder={KIND_WORD[area.kind]} onCommit={v => onChange({ ...area, name: v.slice(0, 40) })} />
+        <Label>Size (cm)</Label>
+        {area.shape === 'circle' ? (
+          <Num key={`d-${area.id}-${area.diameterCm}`} label="Across" value={area.diameterCm!} onCommit={v => onChange(setSize(area, { diameterCm: v }))} />
+        ) : (
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}><Num key={`w-${area.id}-${area.widthCm}`} label="Width" value={area.widthCm!} onCommit={v => onChange(setSize(area, { widthCm: v }))} /></View>
+            <View style={{ flex: 1 }}><Num key={`l-${area.id}-${area.lengthCm}`} label="Length" value={area.lengthCm!} onCommit={v => onChange(setSize(area, { lengthCm: v }))} /></View>
+          </View>
+        )}
+        <Text style={text.small}>About {areaM2(area) < 10 ? areaM2(area).toFixed(2) : Math.round(areaM2(area))} m².</Text>
+        {planting && (
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}><Num key={`dp-${area.id}-${area.depthCm}`} label="Soil depth" value={area.depthCm ?? 0} optional onCommit={v => onChange({ ...area, depthCm: v || undefined })} /></View>
+            <View style={{ flex: 1 }}><Num key={`sun-${area.id}-${area.sunHours}`} label="Hours of sun" value={area.sunHours ?? 0} optional max={14} onCommit={v => onChange({ ...area, sunHours: v || undefined })} /></View>
+          </View>
+        )}
+        {area.shape === 'rect' && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Text style={[text.body, { flex: 1 }]}>Turned {Math.round(area.rotation)}°</Text>
+            <Pressable onPress={() => onChange({ ...area, rotation: area.rotation - ROTATE_STEP_DEG })} accessibilityRole="button" accessibilityLabel="Turn left 15 degrees" style={round}><ArrowCounterClockwise size={18} color={T.ink} /></Pressable>
+            <Pressable onPress={() => onChange({ ...area, rotation: area.rotation + ROTATE_STEP_DEG })} accessibilityRole="button" accessibilityLabel="Turn right 15 degrees" style={round}><ArrowClockwise size={18} color={T.ink} /></Pressable>
+          </View>
+        )}
+        <Label>What it is</Label>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {(planting ? AREA_KINDS : CONTEXT_KINDS).filter(k => (k === 'pot' || k === 'bag' || k === 'tree' || k === 'existing tree') === (area.shape === 'circle')).map(k => (
+            <Chip key={k} label={KIND_WORD[k as AreaKind]} on={area.kind === k} onPress={() => onChange({ ...area, kind: k as AreaKind })} />
+          ))}
+        </View>
+        {planting && (
+          <Pressable onPress={onPlan} accessibilityRole="button" style={[chip, { height: 48, justifyContent: 'center', backgroundColor: T.green, marginTop: 4 }]}>
+            <PlantIcon size={18} color={T.white} />
+            <Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>{isLayout ? 'Plan plants here' : 'Lay out plants here'}</Text>
+          </Pressable>
+        )}
+        <Pressable onPress={() => { if (globalThis.confirm?.(`Delete ${area.name || KIND_WORD[area.kind].toLowerCase()}?`) ?? true) onDelete(); }} accessibilityRole="button"
+          style={[chip, { height: 44, justifyContent: 'center', backgroundColor: T.redSoft }]}>
+          <Trash size={18} color={T.red} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.red }}>Delete</Text>
+        </Pressable>
+      </ScrollView>
+    </View>
+  );
+}
+
+export function AddAreaSheet({ onAdd, onClose }: { onAdd: (k: AreaKind) => void; onClose: () => void }) {
+  return (
+    <View style={[card, { padding: 18, gap: 10 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Text style={[text.h2, { flex: 1 }]}>Add to the map</Text>
+        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" style={round}><X size={18} color={T.ink} /></Pressable>
+      </View>
+      <Label>Somewhere to grow</Label>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {AREA_KINDS.map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
+      </View>
+      <Label>Around the garden (for shade and paths)</Label>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {CONTEXT_KINDS.map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
+      </View>
+      <Text style={text.small}>New things start at a typical size; drag the corners or type exact sizes.</Text>
+    </View>
+  );
+}
+
+/** A number field that keeps the typing and applies it on blur or Return (so a half-typed size never moves things). */
+function Num({ label, value, onCommit, optional, max }: { label: string; value: number; onCommit: (v: number) => void; optional?: boolean; max?: number }) {
+  const [v, setV] = useState(value ? String(Math.round(value)) : '');
+  const done = () => {
+    const n = Number(v);
+    if (v.trim() === '' && optional) onCommit(0);
+    else if (Number.isFinite(n) && n > 0) onCommit(max ? Math.min(max, n) : n);
+    else setV(value ? String(Math.round(value)) : '');
+  };
+  return (
+    <View style={{ gap: 4 }}>
+      <Text style={text.small}>{label}</Text>
+      <TextInput value={v} onChangeText={t => setV(t.replace(/[^0-9.]/g, ''))} onBlur={done} onSubmitEditing={done} inputMode="decimal" accessibilityLabel={label}
+        placeholder={optional ? '—' : undefined} placeholderTextColor={T.placeholder}
+        style={{ minHeight: 44, borderRadius: 12, backgroundColor: T.tile, paddingHorizontal: 12, fontFamily: F.semi, fontSize: 16, lineHeight: 22, color: T.ink, outlineStyle: 'none' } as object} />
+    </View>
+  );
+}
+
+function Field({ value, label, placeholder, onCommit }: { value: string; label: string; placeholder: string; onCommit: (v: string) => void }) {
+  const [v, setV] = useState(value);
+  return (
+    <TextInput value={v} onChangeText={setV} onBlur={() => onCommit(v.trim())} onSubmitEditing={() => onCommit(v.trim())} placeholder={placeholder} placeholderTextColor={T.placeholder} accessibilityLabel={label}
+      style={{ minHeight: 44, borderRadius: 12, backgroundColor: T.tile, paddingHorizontal: 12, fontFamily: F.sans, fontSize: 16, lineHeight: 22, color: T.ink, outlineStyle: 'none' } as object} />
+  );
+}

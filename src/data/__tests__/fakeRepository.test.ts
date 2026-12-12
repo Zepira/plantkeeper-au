@@ -26,4 +26,13 @@ describe('FakePlantKeeperRepository', () => {
     await repo.savePlan('ann', { ...plan, name: 'Back yard' });
     expect((await repo.loadPlan('ann'))!.name).toBe('Back yard');
   });
+  it('keeps each person\'s gardens apart, and deletes them', async () => {
+    const repo = new FakePlantKeeperRepository();
+    const g = { id: 'garden-1', name: 'Home', postcode: '3175', northDeg: 0, areas: {} };
+    await repo.saveGarden('ann', g);
+    expect(await repo.listGardens('ann')).toEqual([g]);
+    expect(await repo.listGardens('bob')).toEqual([]);
+    await repo.deleteGarden('ann', 'garden-1');
+    expect(await repo.listGardens('ann')).toEqual([]);
+  });
 });

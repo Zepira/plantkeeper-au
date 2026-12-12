@@ -27,7 +27,7 @@ module.exports = defineConfig([
   },
   {
     // zod schemas share a name with their inferred type (`export const X = z.object(…); export type X = z.infer<…>`).
-    files: ['src/domain/schema.ts', 'src/domain/answers.ts'],
+    files: ['src/domain/schema.ts', 'src/domain/answers.ts', 'src/domain/gardenMap.ts'],
     rules: { '@typescript-eslint/no-redeclare': 'off' },
   },
   {

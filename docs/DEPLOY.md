@@ -14,7 +14,7 @@ Deploying is manual (12 Dec 2026): run the Deploy workflow when you want the liv
 
 ## Sign-in and database (one-off)
 
-The app uses Firebase Authentication and the project's existing Firestore database, which it shares with the 2024 PlantKeeper app. The new app only touches three new places: `plantCatalogue/{id}`, `users/{uid}/plans/{planId}` and `users/{uid}/plants/{id}`. It never reads or writes the old `users` profile docs, `userGardens`, `userPlants` or `plants`.
+The app uses Firebase Authentication and the project's existing Firestore database, which it shares with the 2024 PlantKeeper app. The new app only touches four new places: `plantCatalogue/{id}`, `users/{uid}/plans/{planId}`, `users/{uid}/plants/{id}` and `users/{uid}/gardens/{id}`. It never reads or writes the old `users` profile docs, `userGardens`, `userPlants` or `plants`.
 
 1. **Sign-in methods.** Authentication → Sign-in method: enable **Google**, and **Email/Password** with **Email link (passwordless sign-in)** switched on. `plantkeeper-67879.web.app` and `.firebaseapp.com` are authorised domains by default. Add any custom domain under Authentication → Settings → Authorised domains.
 2. **Security rules. Merge, don't replace.** Firestore → Rules: copy the `ownUserTree` function and the blocks marked NEW from `firestore.rules` into the rules already there, next to the existing `match` blocks, then Publish. Publishing the file as it is would replace the old app's rules.

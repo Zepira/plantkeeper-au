@@ -23,7 +23,7 @@ service cloud.firestore {
     match /users/{uid}/plans/{planId} {
       allow read, delete: if ownUserTree(uid);
       allow create, update: if ownUserTree(uid)
-        && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'prices', 'answers', 'stagger', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'prices', 'answers', 'stagger', 'gardenId', 'areaId', 'updatedAt'])
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
         && request.resource.data.selected is list && request.resource.data.selected.size() <= 100
         && (!('prices' in request.resource.data) || (request.resource.data.prices is map && request.resource.data.prices.size() <= 300))
@@ -41,6 +41,18 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['id', 'schemaVersion', 'identity', 'life', 'start', 'space', 'site', 'climate',
              'care', 'harvest', 'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree', 'provenance'])
         && request.resource.data.provenance.verified == false;
+    }
+
+    // NEW: a person's gardens (M1), each with its areas as a map keyed by id. Only they can see them.
+    match /users/{uid}/gardens/{gardenId} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && gardenId.matches('[a-z0-9-]{1,40}')
+        && request.resource.data.id == gardenId
+        && request.resource.data.keys().hasOnly(['id', 'name', 'postcode', 'northDeg', 'areas', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
+        && request.resource.data.areas is map && request.resource.data.areas.size() <= 300;
     }
   }
 }
