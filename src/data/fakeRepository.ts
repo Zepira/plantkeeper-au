@@ -1,4 +1,5 @@
 import type { Garden } from '../domain/gardenMap';
+import type { Planting } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from './repository';
 
@@ -7,6 +8,7 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   private plans = new Map<string, SavedPlan>();
   private plants = new Map<string, Map<string, PlantRecord>>();
   private gardens = new Map<string, Map<string, Garden>>();
+  private plantings = new Map<string, Map<string, Planting>>();
   constructor(private catalogue: PlantRecord[] | null = null) {}
 
   async loadCatalogue() {
@@ -38,6 +40,17 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   }
   async deleteGarden(uid: string, id: string) {
     this.gardens.get(uid)?.delete(id);
+    this.plantings.delete(`${uid}/${id}`);
+  }
+  async listPlantings(uid: string, gardenId: string) {
+    return [...(this.plantings.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);
+  }
+  async savePlantings(uid: string, gardenId: string, changed: Planting[], removed: string[]) {
+    const key = `${uid}/${gardenId}`;
+    if (!this.plantings.has(key)) this.plantings.set(key, new Map());
+    const m = this.plantings.get(key)!;
+    changed.forEach(p => m.set(p.id, clone(p)));
+    removed.forEach(id => m.delete(id));
   }
 }
 

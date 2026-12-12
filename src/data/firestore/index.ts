@@ -3,9 +3,10 @@ import {
   Auth, GoogleAuthProvider, User, connectAuthEmulator, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
   signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
 } from 'firebase/auth';
-import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
+import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { Garden } from '../../domain/gardenMap';
+import { Planting } from '../../domain/plantings';
 import { PlantRecord } from '../../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from '../repository';
 
@@ -15,6 +16,8 @@ import type { PlantKeeperRepository, SavedPlan } from '../repository';
  *
  *   plantCatalogue/{id}        the plant table (public read; written only by scripts/seed-firestore.ts)
  *   users/{uid}/plans/{planId} a user's saved plan (only that user can read or write it)
+ *   users/{uid}/plants/{id}    their own plants
+ *   users/{uid}/gardens/{id}   their gardens, with areas (M1), and plantings/{id} under each (M2)
  *
  * The project (plantkeeper-67879) also holds the 2024 PlantKeeper app's collections: users (profile docs),
  * userGardens, userPlants and plants (older format). This app never reads or writes those, so both can coexist.
@@ -22,6 +25,9 @@ import type { PlantKeeperRepository, SavedPlan } from '../repository';
  * The web config below is not a secret: it identifies the project to the browser. Access is controlled by
  * firestore.rules. measurementId is left out on purpose (no analytics).
  */
+/** Firestore allows 500 writes in a batch. */
+const BATCH = 400;
+
 const config = {
   apiKey: 'AIzaSyDoc-ySKA5K9ZQhrEfpGN-3eKhjwFlASo8',
   authDomain: 'plantkeeper-67879.firebaseapp.com',
@@ -132,6 +138,30 @@ export const firestoreRepository: PlantKeeperRepository = {
   },
   async deleteGarden(uid, id) {
     if (!db) return;
+    // Firestore doesn't delete sub-collections with their document: remove the plantings first.
+    const plantings = await getDocs(collection(db, 'users', uid, 'gardens', id, 'plantings'));
+    for (let i = 0; i < plantings.docs.length; i += BATCH) {
+      const batch = writeBatch(db);
+      plantings.docs.slice(i, i + BATCH).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
     await deleteDoc(doc(db, 'users', uid, 'gardens', id));
+  },
+  async listPlantings(uid, gardenId) {
+    if (!db) return [];
+    const snap = await getDocs(collection(db, 'users', uid, 'gardens', gardenId, 'plantings'));
+    return snap.docs.map(d => Planting.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+  },
+  async savePlantings(uid, gardenId, changed, removed) {
+    if (!db) return;
+    const ops = [...changed.map(p => ({ p })), ...removed.map(id => ({ id }))];
+    for (let i = 0; i < ops.length; i += BATCH) {
+      const batch = writeBatch(db);
+      for (const op of ops.slice(i, i + BATCH)) {
+        if ('p' in op) batch.set(doc(db, 'users', uid, 'gardens', gardenId, 'plantings', op.p.id), { ...JSON.parse(JSON.stringify(op.p)), updatedAt: serverTimestamp() });
+        else batch.delete(doc(db, 'users', uid, 'gardens', gardenId, 'plantings', op.id));
+      }
+      await batch.commit();
+    }
   },
 };

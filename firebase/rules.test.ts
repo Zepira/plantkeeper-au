@@ -96,10 +96,39 @@ describe('users/{uid}/gardens', () => {
   });
 });
 
+describe('users/{uid}/gardens/{gardenId}/plantings', () => {
+  const path = 'users/ann/gardens/garden-1/plantings/tomato-1';
+  const planting = { id: 'tomato-1', areaId: 'bed-1', plantId: 'tomato', method: 'seedling', plantedOn: '2026-10-25', spots: [{ x: 0, y: 0, pinned: false }], count: 1 };
+  it('the owner keeps the plants in their beds', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), path), planting));
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1/plantings/radish-1'), { id: 'radish-1', areaId: 'bed-1', plantId: 'radish', method: 'direct seed', plantedOn: '2026-10-25', patch: { x: 0, y: 0, w: 30, h: 30, pinned: false }, count: 16 }));
+    await assertSucceeds(getDoc(doc(as('ann'), path)));
+    await assertSucceeds(deleteDoc(doc(as('ann'), path)));
+  });
+  it('nobody else can see or change them', async () => {
+    await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), path), planting));
+    await assertFails(getDoc(doc(as('bob'), path)));
+    await assertFails(setDoc(doc(as('bob'), path), planting));
+  });
+  it('refuses mismatched ids, unknown keys, missing fields, bad dates and counts', async () => {
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1/plantings/tomato-2'), planting));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, owner: 'bob' }));
+    const { plantId: _drop, ...noPlant } = planting;
+    await assertFails(setDoc(doc(as('ann'), path), noPlant));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, plantedOn: 'spring' }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, count: 0 }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, spots: 'here' }));
+  });
+});
+
 describe('plan stagger setting', () => {
   it('is a yes or no', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: 'often' }));
+  });
+  it('remembers that the plan\'s plants were placed in a bed (M2), as a yes or no', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, placed: true }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, placed: 'yes' }));
   });
 });
 
