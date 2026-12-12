@@ -75,6 +75,16 @@ const todayISO = () => new Date().toLocaleDateString('en-CA');
 const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }: Local): SavedPlan =>
   JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }));
 
+/**
+ * Moves on from a screen that can't be shown, such as a bed, plant or lesson that no longer exists, or a garden
+ * deleted on another device. The saved view would otherwise give a blank page. Runs after render, so no state is set
+ * while rendering.
+ */
+function Redirect({ onGo }: { onGo: () => void }) {
+  useEffect(() => { onGo(); }, [onGo]);
+  return null;
+}
+
 export default function App() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });
   const { user, ready } = useUser();
@@ -407,6 +417,10 @@ export default function App() {
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
 
   let screen: React.ReactNode;
+  const spinner = <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>;
+  const redirect = (to: Screen) => <Redirect key={`to-${to}`} onGo={() => setPlan(p => ({ ...p, view: to }))} />;
+  /** No climate yet: still looking it up, or no postcode (setup asks for one). */
+  const noClimate = () => (looking ? spinner : redirect('setup'));
   switch (plan.view) {
     case 'welcome':
       screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
@@ -422,7 +436,7 @@ export default function App() {
       break;
     case 'detail': {
       const record = records.find(r => r.id === plan.detail);
-      if (!record) { screen = null; break; }
+      if (!record) { screen = redirect(plan.back && plan.back !== 'detail' ? plan.back : 'start'); break; }
       const issues = climate ? checkPlanting({ plant: record, method: record.start.beginnerMethod, plantedOn: today }, climate, answers) : [];
       screen = <PlantDetail record={record} climate={climate} sources={SOURCES} issues={issues} own={isOwn(record.id)} nameOf={id => records.find(r => r.id === id)?.identity.names.au} onBack={() => go(plan.back ?? 'start')}
         howTo={kind => { const d = howToFor(LEARN, kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc} />;
@@ -435,8 +449,9 @@ export default function App() {
         postcode={climate ? undefined : { value: plan.postcode, set: setPostcode, looking }} />;
       break;
     case 'today': {
-      if (!current || !climate || !jobs || !gardenExtras) {
-        screen = current && !climate && !looking
+      if (!current) { screen = redirect('start'); break; }
+      if (!climate || !jobs || !gardenExtras) {
+        screen = !climate && !looking
           ? <Setup climate={climate} loading={looking} pickPostcode={setPostcode} gardenSummary={`${current.name}: ${areaSummary(Object.values(current.areas))}`} onMap={() => go('map')} onContinue={() => go('today')} />
           : <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>;
         break;
@@ -458,7 +473,9 @@ export default function App() {
       break;
     }
     case 'harvests': {
-      if (!current || !climate || !gardenExtras) { screen = null; break; }
+      if (!current) { screen = redirect('today'); break; }
+      if (!climate) { screen = noClimate(); break; }
+      if (!gardenExtras) { screen = spinner; break; }
       const nameOfArea = (id: string) => { const a = current.areas[id]; return a ? (a.name || KIND_WORD[a.kind]).toLowerCase() : ''; };
       const growing = inGroundOn(gardenPlantings, recordsById, climate, today).map(p => ({
         planting: p, label: `${recordsById[p.plantId]?.identity.names.au ?? p.plantId}, ${nameOfArea(p.areaId)}`, info: harvestInfo(p.id),
@@ -478,7 +495,7 @@ export default function App() {
       break;
     case 'lesson': {
       const doc = LEARN.find(d => docKey(d) === plan.doc);
-      if (!doc) { screen = null; break; }
+      if (!doc) { screen = redirect('learn'); break; }
       const lessons = course(LEARN);
       const next = doc.type === 'lesson' ? lessons[lessons.indexOf(doc) + 1] : undefined;
       const back = plan.docBack ?? 'learn';
@@ -492,7 +509,7 @@ export default function App() {
         <Journal gardenName={current.name} entries={gardenExtras.journal} areas={plantingAreas}
           plantingName={id => { const p = gardenPlantings.find(x => x.id === id); return p ? recordsById[p.plantId]?.identity.names.au : undefined; }}
           onAdd={e => addNote(e)} onDelete={deleteNote} onBack={() => go('today')} />
-      ) : null;
+      ) : current ? spinner : redirect('today');
       break;
     case 'gardens':
       screen = <GardenList gardens={gardens} currentId={current?.id} onBack={() => go('start')}
@@ -509,11 +526,13 @@ export default function App() {
       screen = current ? (
         <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants}
           onPlan={areaId => setPlan(p => ({ ...p, areaId, view: climate ? 'area' : 'setup' }))} />
-      ) : null;
+      ) : redirect('gardens');
       break;
     case 'area': {
       const area = current && layoutArea;
-      if (!current || !area || !climate) { screen = null; break; }
+      if (!current) { screen = redirect('gardens'); break; }
+      if (!area) { screen = redirect('map'); break; }
+      if (!climate) { screen = noClimate(); break; }
       screen = plantings?.gardenId !== current.id ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>
       ) : (
