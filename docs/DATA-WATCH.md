@@ -13,4 +13,4 @@ Things to re-check on a schedule, because they change outside our control. Revie
 | **State department pages** | Many refused automated reading during drafting; when read by a person, confidence can go up. | As records are verified | `data/plants/` |
 | **Reference calendar** | Engine vs published sowing months; re-run after changing climate rules or climate data. | After any climate-rule change: `npm run reference` | `docs/REFERENCE-CALENDAR.md` |
 | **Plants marked "wrong for me"** | Once people can say a date or a pick was wrong for them, the most-flagged plants are the first to review. | Monthly, once the feedback exists (M3+) | `data/plants/` |
-| **Spark plan limits** | Email-link sign-in is limited on Spark (about 5 emails a day, per Feed Shed's findings). | Before inviting real users | Sign-in |
+| **Spark plan limits** | Email-link sign-in is limited on Spark (about 5 emails a day, per Feed Shed's findings), and sign-in is now required (ADR 0002). | Before inviting real users | Sign-in |

@@ -11,7 +11,8 @@ A garden planner that teaches beginners to grow food in Australia, from their po
 
 ```
 npm install
-npm run web            # dev server
+npm run web            # dev server (real Firebase project)
+npm run dev:emulator   # dev server on the Firebase emulators (port 8082): try sign-in and saving locally
 npm test               # unit tests (vitest)
 npm run typecheck
 npm run lint           # ESLint with the studio's boundaries
@@ -56,7 +57,7 @@ See the header of `scripts/build-climate.mjs`. In short: unzip the ABS *Postal A
 
 ## Accounts and data
 
-Sign-in (Google or an emailed link), saved plans (with welcome answers and prices) and people's own plants use Firebase Auth and Firestore in `plantkeeper-67879`, shared with the 2024 PlantKeeper app but in separate places (`plantCatalogue`, `users/{uid}/plans`, `users/{uid}/plants`). Signed out, the plan stays in the browser. Setup: `docs/DEPLOY.md`.
+Sign-in comes first (Google or an emailed link; ADR 0002). Saved plans (with welcome answers and prices) and people's own plants use Firebase Auth and Firestore in `plantkeeper-67879`, shared with the 2024 PlantKeeper app but in separate places (`plantCatalogue`, `users/{uid}/plans`, `users/{uid}/plants`). Signed out, the plan stays in the browser. Setup: `docs/DEPLOY.md`.
 
 ## Not in v1
 

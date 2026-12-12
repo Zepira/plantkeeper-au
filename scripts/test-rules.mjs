@@ -8,6 +8,10 @@
  * fail with "port taken", so we stop it afterwards (studio Feed Shed's scripts/test-rules.js).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync } from 'node:fs';
+
+// The emulator only reads rules inside its config's folder: use a copy of the real firestore.rules (gitignored).
+copyFileSync('firestore.rules', 'firebase/firestore.rules');
 
 const result = spawnSync(
   'npx firebase emulators:exec --config firebase/emulator.json --only firestore --project demo-plantkeeper "npx vitest run -c firebase/vitest.rules.config.ts"',

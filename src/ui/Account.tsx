@@ -44,7 +44,8 @@ function SignedIn({ email, onDone }: { email: string; onDone: () => void }) {
   );
 }
 
-function SignIn() {
+/** The sign-in form: Google, or an emailed link. Used in the account sheet and on the first screen. */
+export function SignIn({ intro }: { intro?: string }) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -52,7 +53,7 @@ function SignIn() {
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   return (
     <>
-      <Text style={text.muted}>Sign in to keep your plan and pick it up on any device. Without signing in, it stays in this browser.</Text>
+      <Text style={text.muted}>{intro ?? 'Sign in to keep your plan and pick it up on any device.'}</Text>
       <Pressable onPress={() => signInWithGoogle().catch(fail)} style={[quiet, { backgroundColor: T.tile }]}>
         <GoogleLogo size={18} color={T.ink} weight="bold" /><Text style={quietText}>Continue with Google</Text>
       </Pressable>

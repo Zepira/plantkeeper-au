@@ -5,7 +5,7 @@ import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
 
-import { SavedPlan, repository, useUser } from './src/data/backend';
+import { SavedPlan, firebaseReady, repository, useUser } from './src/data/backend';
 import { RECORDS } from './src/data/catalogue';
 import { climateFor } from './src/data/climate';
 import { MODEL_DATA } from './src/data/consumption';
@@ -27,6 +27,7 @@ import { weekClimate } from './src/domain/windows';
 import { Plan } from './src/ui/Plan';
 import { PlantDetail } from './src/ui/PlantDetail';
 import { Settings } from './src/ui/Settings';
+import { SignInScreen } from './src/ui/SignInScreen';
 import { Setup } from './src/ui/Setup';
 import { StartHere } from './src/ui/StartHere';
 import { T } from './src/ui/theme';
@@ -78,27 +79,39 @@ export default function App() {
   const climate = plan.postcode && found?.postcode === plan.postcode ? found.climate : null;
   const looking = !!plan.postcode && found?.postcode !== plan.postcode;
 
-  // On sign-in: take the saved plan and their own plants; otherwise save what's on screen.
+  // Sign-in comes first (ADR 0002). On sign-in: take the saved plan and their own plants, then show the app; with
+  // nothing saved yet, what's on screen (a fresh plan) is saved from the first answer on.
+  const [loadedUid, setLoadedUid] = useState<string | null>(null);
   useEffect(() => {
     if (!user || loadedFor.current === user.uid) return;
     loadedFor.current = user.uid;
     Promise.all([repository.loadPlan(user.uid), repository.listUserPlants(user.uid)]).then(([saved, plants]) => {
-      if (saved && saved.postcode) setPlan(p => ({ ...p, ...saved, view: p.view }));
-      if (plants.length) setOwn(plants);
+      if (saved) {
+        const done = readAnswers(saved.answers).done;
+        setPlan(p => ({ ...p, ...saved, view: done ? (p.view === 'welcome' ? 'start' : p.view) : 'welcome' }));
+      }
+      setOwn(plants);
       setSaving('saved');
-    }).catch(() => setSaving('error'));
+    }).catch(() => setSaving('error')).finally(() => setLoadedUid(user.uid));
   }, [user]);
+  // Signed out: forget this browser's copy, so the next person to sign in here starts clean.
+  const uid = user?.uid ?? null;
+  const [lastUid, setLastUid] = useState(uid);
+  if (uid !== lastUid) {
+    setLastUid(uid);
+    if (!uid && lastUid) { setLoadedUid(null); setPlan(EMPTY); setOwn([]); }
+  }
   useEffect(() => { if (!user) loadedFor.current = null; }, [user]);
 
   // Save a second after the last change.
   useEffect(() => {
-    if (!user || loadedFor.current !== user.uid || !plan.postcode) return undefined;
-    setSaving('saving');
+    if (!user || loadedUid !== user.uid) return undefined;
     const t = setTimeout(() => {
+      setSaving('saving');
       repository.savePlan(user.uid, toSaved(plan)).then(() => setSaving('saved'), () => setSaving('error'));
     }, 1000);
     return () => clearTimeout(t);
-  }, [plan, user]);
+  }, [plan, user, loadedUid]);
 
   /* Derived: records (catalogue + own), the engine's view, answers and what they drive. */
   const records = useMemo(() => [...catalogueRecords, ...own], [catalogueRecords, own]);
@@ -140,7 +153,10 @@ export default function App() {
     if (user) repository.deleteUserPlant(user.uid, id).catch(() => setSaving('error'));
   }, [user]);
 
-  if (!fontsLoaded || !ready) {
+  if (fontsLoaded && ready && firebaseReady && !user) {
+    return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen /></View>;
+  }
+  if (!fontsLoaded || !ready || (firebaseReady && user && loadedUid !== user.uid)) {
     return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper }}><ActivityIndicator color={T.green} /></View>;
   }
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;

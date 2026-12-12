@@ -52,7 +52,8 @@ scripts/.silo-cache/
 
 public/climate/
 
-# Firebase emulator
+# Firebase emulator (and its copy of firestore.rules)
+firebase/firestore.rules
 firebase-debug.log
 firestore-debug.log
 ui-debug.log

@@ -126,7 +126,7 @@ Checks: `npm run lint` (ESLint boundaries, `eslint.config.js`), `npm run rules` 
 | L-F3 | Pure domain; only the Firestore folder imports Firebase; a Fake repository | **Applies now:** `PlantKeeperRepository` (`src/data/repository.ts`), the Firestore adapter in `src/data/firestore/`, `FakePlantKeeperRepository` with tests, and ESLint boundaries for `src/domain` and Firebase imports. |
 | L-F4 | Read instants as number or Timestamp | **Applies when we read `updatedAt`** (not yet); convert in one pure function. |
 | L-F5 | Enable APIs before creating Firestore | **Doesn't apply:** no new project. |
-| L-F6 | Optional sign-in | **Applies now:** sign-in is optional; the app works signed out. Note Feed Shed's finding below on email-link limits. |
+| L-F6 | Optional sign-in | **Departed from (ADR 0002):** sign-in comes first, at Alana's request, so every answer is on the account. The app still runs signed out only when Firebase isn't configured. Email-link limits matter more now (Feed Shed's finding below). |
 | L-F7 | Shared top-level collections and id reuse | **Doesn't apply:** all user data is under `users/{uid}`. |
 | L-F8 | Emulator tests wait with `waitForPendingWrites` | **Applies when the repository itself is tested on the emulator** (rules-only tests for now). |
 | L-F9 | Compare server timestamps with `toMillis()` in rules | **Doesn't apply yet.** |

@@ -4,7 +4,8 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: D1 plant database foundation
 
-- **Welcome questions** on first visit, one per screen and skippable at every step: postcode, what you want from the garden, experience, space and renting, time, what your family eats (with how much, and what you don't like), who's at home, and pets or small children.
+- **Sign in first.** The app opens on sign-in (Google or an emailed link), so your answers, prices, plants and plan are saved to your account from the start and are there on any device. Signing out clears this browser's copy (ADR 0002).
+- **Welcome questions** right after signing in, one per screen and skippable at every step: postcode, what you want from the garden, experience, space and renting, time, what your family eats (with how much, and what you don't like), who's at home, and pets or small children.
 - **Start here**: what to plant first for your family, in three groups (a tree to plant now, easy herbs, this season's food), each with a plain reason, plus beginner tips.
 - **Your family's year**: roughly how much of each food your household eats in a year, as a range, with "how we worked this out".
 - **Settings › About us**: change any answer later; picks and estimates update as you go. Includes how you eat now, eating out, and what you usually pay for foods (replacing our rough prices in your own estimates).

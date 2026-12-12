@@ -1,9 +1,9 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
-  Auth, GoogleAuthProvider, User, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
+  Auth, GoogleAuthProvider, User, connectAuthEmulator, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
   signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
 } from 'firebase/auth';
-import { Firestore, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
+import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { PlantRecord } from '../../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from '../repository';
@@ -31,11 +31,20 @@ const config = {
 };
 export const firebaseReady = !!(config.apiKey && config.appId);
 
+/*
+ * Local testing: `npm run dev:emulator` sets EXPO_PUBLIC_FIREBASE_EMULATOR=1, and the app talks to the Auth and
+ * Firestore emulators on the demo project demo-plantkeeper instead of the real one (nothing leaves the machine).
+ */
+const EMULATOR = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR === '1';
 let app: FirebaseApp | null = null, auth: Auth | null = null, db: Firestore | null = null;
 if (firebaseReady) {
-  app = getApps()[0] ?? initializeApp(config);
+  app = getApps()[0] ?? initializeApp(EMULATOR ? { ...config, projectId: 'demo-plantkeeper' } : config);
   auth = getAuth(app);
   db = getFirestore(app);
+  if (EMULATOR) {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    connectFirestoreEmulator(db, '127.0.0.1', 8085);
+  }
 }
 
 /* ---------- Signing in ---------- */

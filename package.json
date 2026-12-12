@@ -58,7 +58,8 @@
     "plants:check": "tsx scripts/plants.ts check",
     "plants:build": "tsx scripts/plants.ts build",
     "plants:report": "tsx scripts/plants.ts report",
-    "reference": "tsx scripts/reference-report.ts"
+    "reference": "tsx scripts/reference-report.ts",
+    "dev:emulator": "node scripts/dev-emulator.mjs"
   },
   "private": true
 }
