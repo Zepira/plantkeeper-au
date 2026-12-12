@@ -8,9 +8,9 @@ Firebase Hosting on the free Spark plan (no Blaze needed: the app is a static si
 2. **Turn on Hosting.** In the project: Build → Hosting → Get started. You can skip the CLI steps it shows.
 3. **Make a deploy key.** Project settings → Service accounts → Generate new private key. A JSON file downloads. It is a secret: don't commit it or paste it into chat.
 4. **Give it to GitHub.** github.com/Zepira/plantkeeper-au → Settings → Secrets and variables → Actions → New repository secret. Name: `FIREBASE_SERVICE_ACCOUNT`; value: the whole contents of the JSON file. Then delete the downloaded file.
-5. **Deploy.** Actions → Deploy → Run workflow (or push to `main`). The site goes live at `https://plantkeeper-67879.web.app` (and `.firebaseapp.com`). For a nicer address, add a custom domain or a second site (Hosting → Add another site) and set `site` in `firebase.json`.
+5. **Deploy.** Actions → Deploy → Run workflow (on `main`). Pushing to `main` doesn't deploy: do the sign-in and rules steps below first. The site goes live at `https://plantkeeper-67879.web.app` (and `.firebaseapp.com`). For a nicer address, add a custom domain or a second site (Hosting → Add another site) and set `site` in `firebase.json`.
 
-After that, every push to `main` deploys. Pull requests don't deploy previews (turned off 12 Dec 2026); CI checks them.
+Deploying is manual (12 Dec 2026): run the Deploy workflow when you want the live site updated. Pull requests and pushes run CI only.
 
 ## Sign-in and database (one-off)
 
