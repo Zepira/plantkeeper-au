@@ -1,0 +1,283 @@
+import { z } from 'zod';
+
+import { type GardenInput, POTS, SILLS } from './garden';
+
+/*
+ * Gardens and areas (M1): a person's gardens, each a map of areas drawn to scale in centimetres. Pure.
+ *
+ * Coordinates: x grows east, y grows south (the screen's down), with north at the top of the map (northDeg rotates
+ * the drawing later if a garden isn't square to the compass). An area's (x, y) is its CENTRE; it rotates about it.
+ * Rectangles have widthCm (along x before rotation) and lengthCm (along y); circles have diameterCm.
+ * Areas live in the garden document as a map keyed by id (studio LEARNINGS L-F2; docs/adr/0003-gardens-and-areas.md).
+ */
+
+export const AREA_KINDS = ['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree'] as const;
+/** Things on the map that aren't for planting, drawn for context (shade and paths later). */
+export const CONTEXT_KINDS = ['house', 'fence', 'path', 'shed', 'existing tree'] as const;
+export type AreaKind = (typeof AREA_KINDS)[number] | (typeof CONTEXT_KINDS)[number];
+
+export const GRID_CM = 10;
+export const SNAP_EDGE_CM = 15;
+export const ROTATE_STEP_DEG = 15;
+export const MIN_SIDE_CM = 10;
+export const MAX_SIDE_CM = 100_00; // 100 m
+export const HISTORY_LIMIT = 50;
+
+const cm = z.number().min(MIN_SIDE_CM).max(MAX_SIDE_CM);
+export const Area = z.object({
+  id: z.string().regex(/^[a-z0-9-]{1,40}$/),
+  kind: z.enum([...AREA_KINDS, ...CONTEXT_KINDS]),
+  name: z.string().max(40).default(''),
+  shape: z.enum(['rect', 'circle']),
+  widthCm: cm.optional(),
+  lengthCm: cm.optional(),
+  diameterCm: cm.optional(),
+  /** Soil or mix depth (beds, pots, boxes). */
+  depthCm: z.number().min(0).max(300).optional(),
+  x: z.number(),
+  y: z.number(),
+  rotation: z.number().min(-360).max(360).default(0),
+  /** Hours of direct sun on a typical day in the growing season, as the person sees it. */
+  sunHours: z.number().min(0).max(14).optional(),
+  notes: z.string().max(500).optional(),
+}).refine(a => (a.shape === 'circle' ? a.diameterCm != null : a.widthCm != null && a.lengthCm != null), 'a rectangle needs width and length; a circle needs a diameter');
+export type Area = z.infer<typeof Area>;
+
+export const Garden = z.object({
+  id: z.string().regex(/^[a-z0-9-]{1,40}$/),
+  name: z.string().min(1).max(60),
+  postcode: z.string().regex(/^(\d{4})?$/),
+  /** Degrees the map's "up" is turned from true north (0 = north up). */
+  northDeg: z.number().min(-180).max(180).default(0),
+  areas: z.record(z.string(), Area).default({}),
+});
+export type Garden = z.infer<typeof Garden>;
+
+export const isPlanting = (a: Area) => (AREA_KINDS as readonly string[]).includes(a.kind);
+
+/* ---------- Geometry ---------- */
+
+export interface Pt { x: number; y: number }
+export interface Box { minX: number; minY: number; maxX: number; maxY: number }
+
+const rad = (deg: number) => (deg * Math.PI) / 180;
+export const halfSize = (a: Area): Pt => (a.shape === 'circle' ? { x: a.diameterCm! / 2, y: a.diameterCm! / 2 } : { x: a.widthCm! / 2, y: a.lengthCm! / 2 });
+
+/** A point in the area's own frame (centre at 0, unrotated) to map coordinates. */
+export function toMap(a: Area, p: Pt): Pt {
+  const c = Math.cos(rad(a.rotation)), s = Math.sin(rad(a.rotation));
+  return { x: a.x + p.x * c - p.y * s, y: a.y + p.x * s + p.y * c };
+}
+/** A map point into the area's own frame. */
+export function toLocal(a: Area, p: Pt): Pt {
+  const c = Math.cos(rad(a.rotation)), s = Math.sin(rad(a.rotation)), dx = p.x - a.x, dy = p.y - a.y;
+  return { x: dx * c + dy * s, y: -dx * s + dy * c };
+}
+
+/** Corners of a rectangle (top-left, top-right, bottom-right, bottom-left) in map coordinates. */
+export function corners(a: Area): Pt[] {
+  const h = halfSize(a);
+  return [{ x: -h.x, y: -h.y }, { x: h.x, y: -h.y }, { x: h.x, y: h.y }, { x: -h.x, y: h.y }].map(p => toMap(a, p));
+}
+
+export function bounds(a: Area): Box {
+  if (a.shape === 'circle') { const r = a.diameterCm! / 2; return { minX: a.x - r, minY: a.y - r, maxX: a.x + r, maxY: a.y + r }; }
+  const cs = corners(a);
+  return { minX: Math.min(...cs.map(p => p.x)), minY: Math.min(...cs.map(p => p.y)), maxX: Math.max(...cs.map(p => p.x)), maxY: Math.max(...cs.map(p => p.y)) };
+}
+
+/** Everything on the map, with a margin; a 5 × 5 m default when empty. */
+export function gardenBounds(areas: Area[], marginCm = 100): Box {
+  if (!areas.length) return { minX: 0, minY: 0, maxX: 500, maxY: 500 };
+  const bs = areas.map(bounds);
+  return {
+    minX: Math.min(...bs.map(b => b.minX)) - marginCm, minY: Math.min(...bs.map(b => b.minY)) - marginCm,
+    maxX: Math.max(...bs.map(b => b.maxX)) + marginCm, maxY: Math.max(...bs.map(b => b.maxY)) + marginCm,
+  };
+}
+
+/** Area in square metres. */
+export const areaM2 = (a: Area) => (a.shape === 'circle' ? Math.PI * (a.diameterCm! / 200) ** 2 : (a.widthCm! / 100) * (a.lengthCm! / 100));
+
+/* ---------- Overlap (separating axis theorem; circles against rectangles by nearest point) ---------- */
+
+const project = (pts: Pt[], axis: Pt) => { const d = pts.map(p => p.x * axis.x + p.y * axis.y); return [Math.min(...d), Math.max(...d)]; };
+export function overlaps(a: Area, b: Area): boolean {
+  if (a.shape === 'circle' && b.shape === 'circle') return Math.hypot(a.x - b.x, a.y - b.y) < (a.diameterCm! + b.diameterCm!) / 2 - 0.01;
+  if (a.shape === 'circle' || b.shape === 'circle') {
+    const [c, r] = a.shape === 'circle' ? [a, b] : [b, a];
+    const local = toLocal(r, c), h = halfSize(r);
+    const nx = Math.max(-h.x, Math.min(h.x, local.x)), ny = Math.max(-h.y, Math.min(h.y, local.y));
+    return Math.hypot(local.x - nx, local.y - ny) < c.diameterCm! / 2 - 0.01;
+  }
+  const pa = corners(a), pb = corners(b);
+  for (const poly of [pa, pb]) {
+    for (let i = 0; i < 4; i += 1) {
+      const e = { x: poly[(i + 1) % 4].x - poly[i].x, y: poly[(i + 1) % 4].y - poly[i].y };
+      const axis = { x: -e.y, y: e.x }, len = Math.hypot(axis.x, axis.y) || 1;
+      const n = { x: axis.x / len, y: axis.y / len };
+      const [a0, a1] = project(pa, n), [b0, b1] = project(pb, n);
+      if (a1 <= b0 + 0.01 || b1 <= a0 + 0.01) return false;
+    }
+  }
+  return true;
+}
+
+/** Pairs of planting areas that overlap (context shapes like paths may sit under things). */
+export function overlapping(areas: Area[]): [string, string][] {
+  const out: [string, string][] = [];
+  const ps = areas.filter(isPlanting);
+  ps.forEach((a, i) => ps.slice(i + 1).forEach(b => { if (overlaps(a, b)) out.push([a.id, b.id]); }));
+  return out;
+}
+
+/* ---------- Editing: move, resize, rotate, with snapping ---------- */
+
+export const snap = (v: number, step = GRID_CM) => Math.round(v / step) * step;
+
+/**
+ * Move an area by (dx, dy) cm. Its box edges snap to other areas' edges within SNAP_EDGE_CM (so beds line up), and
+ * otherwise its centre snaps to the 10 cm grid.
+ */
+export function moveArea(a: Area, dx: number, dy: number, others: Area[]): Area {
+  const moved = { ...a, x: a.x + dx, y: a.y + dy };
+  const b = bounds(moved);
+  const best = (mine: number[], theirs: number[]) => {
+    let d: number | null = null;
+    for (const m of mine) for (const t of theirs) { const diff = t - m; if (Math.abs(diff) <= SNAP_EDGE_CM && (d == null || Math.abs(diff) < Math.abs(d))) d = diff; }
+    return d;
+  };
+  const ob = others.filter(o => o.id !== a.id).map(bounds);
+  const sx = best([b.minX, b.maxX], ob.flatMap(o => [o.minX, o.maxX]));
+  const sy = best([b.minY, b.maxY], ob.flatMap(o => [o.minY, o.maxY]));
+  return { ...moved, x: sx != null ? moved.x + sx : snap(moved.x), y: sy != null ? moved.y + sy : snap(moved.y) };
+}
+
+export type Handle = 'nw' | 'ne' | 'se' | 'sw';
+const SIGN: Record<Handle, Pt> = { nw: { x: -1, y: -1 }, ne: { x: 1, y: -1 }, se: { x: 1, y: 1 }, sw: { x: -1, y: 1 } };
+
+/**
+ * Drag a corner handle by (dx, dy) cm on the map: the opposite corner stays where it is, sizes snap to 10 cm and never
+ * go below MIN_SIDE_CM. Circles keep their centre and change diameter.
+ */
+export function resizeArea(a: Area, handle: Handle, dx: number, dy: number): Area {
+  const c = Math.cos(rad(a.rotation)), s = Math.sin(rad(a.rotation));
+  const lx = dx * c + dy * s, ly = -dx * s + dy * c; // the drag in the area's own frame
+  const sg = SIGN[handle];
+  if (a.shape === 'circle') {
+    const grow = (sg.x * lx + sg.y * ly) / Math.SQRT2;
+    return { ...a, diameterCm: clamp(snap(a.diameterCm! + grow * 2)) };
+  }
+  const w = clamp(snap(a.widthCm! + sg.x * lx)), l = clamp(snap(a.lengthCm! + sg.y * ly));
+  // Keep the opposite corner fixed: move the centre by half the growth, along the area's own axes.
+  const gx = ((w - a.widthCm!) / 2) * sg.x, gy = ((l - a.lengthCm!) / 2) * sg.y;
+  return { ...a, widthCm: w, lengthCm: l, x: a.x + gx * c - gy * s, y: a.y + gx * s + gy * c };
+}
+const clamp = (v: number) => Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, v));
+
+/** Turn an area to face a map point (from its centre), snapping to 15° steps; 0° when the handle is straight up. */
+export function rotateTowards(a: Area, p: Pt, free = false): Area {
+  const deg = (Math.atan2(p.y - a.y, p.x - a.x) * 180) / Math.PI + 90;
+  const r = free ? deg : Math.round(deg / ROTATE_STEP_DEG) * ROTATE_STEP_DEG;
+  return { ...a, rotation: ((((r + 180) % 360) + 360) % 360) - 180 };
+}
+
+/** Exact sizes typed into the size sheet (cm), rounded to whole centimetres and kept in range. */
+export function setSize(a: Area, size: { widthCm?: number; lengthCm?: number; diameterCm?: number }): Area {
+  const fix = (v: number | undefined, keep: number | undefined) => (v != null && Number.isFinite(v) ? Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, Math.round(v))) : keep);
+  return { ...a, widthCm: fix(size.widthCm, a.widthCm), lengthCm: fix(size.lengthCm, a.lengthCm), diameterCm: fix(size.diameterCm, a.diameterCm) };
+}
+
+/* ---------- New areas ---------- */
+
+/** Sensible starting sizes, so "Add a pot" gives something real to adjust. */
+export const PRESETS: Record<AreaKind, Pick<Area, 'shape' | 'widthCm' | 'lengthCm' | 'diameterCm' | 'depthCm'>> = {
+  bed: { shape: 'rect', widthCm: 240, lengthCm: 120, depthCm: 30 },
+  plot: { shape: 'rect', widthCm: 400, lengthCm: 300 },
+  pot: { shape: 'circle', diameterCm: 40, depthCm: 35 },
+  box: { shape: 'rect', widthCm: 90, lengthCm: 20, depthCm: 18 },
+  bag: { shape: 'circle', diameterCm: 45, depthCm: 35 },
+  vertical: { shape: 'rect', widthCm: 120, lengthCm: 20 },
+  tree: { shape: 'circle', diameterCm: 300 },
+  house: { shape: 'rect', widthCm: 1000, lengthCm: 300 },
+  fence: { shape: 'rect', widthCm: 600, lengthCm: 10 },
+  path: { shape: 'rect', widthCm: 300, lengthCm: 90 },
+  shed: { shape: 'rect', widthCm: 240, lengthCm: 180 },
+  'existing tree': { shape: 'circle', diameterCm: 400 },
+};
+export const KIND_WORD: Record<AreaKind, string> = {
+  bed: 'Raised bed', plot: 'Garden plot', pot: 'Pot', box: 'Window box', bag: 'Grow bag', vertical: 'Trellis or wall',
+  tree: 'Fruit tree', house: 'House', fence: 'Fence', path: 'Path', shed: 'Shed', 'existing tree': 'Existing tree',
+};
+
+/** A new id that isn't taken. */
+export function newId(prefix: string, taken: string[]): string {
+  let n = taken.length + 1;
+  while (taken.includes(`${prefix}-${n}`)) n += 1;
+  return `${prefix}-${n}`;
+}
+
+/** A new area of a kind, placed at a free spot near `at` (moved east until it doesn't overlap a planting area). */
+export function newArea(kind: AreaKind, at: Pt, existing: Area[]): Area {
+  const id = newId(kind.replace(/\s+/g, '-'), existing.map(a => a.id));
+  let a: Area = { id, kind, name: '', rotation: 0, x: snap(at.x), y: snap(at.y), ...PRESETS[kind] };
+  const blockers = existing.filter(isPlanting);
+  for (let i = 0; i < 40 && isPlanting(a) && blockers.some(b => overlaps(a, b)); i += 1) {
+    a = { ...a, x: a.x + bounds(a).maxX - bounds(a).minX + GRID_CM * 2 };
+  }
+  return a;
+}
+
+/* ---------- Using an area for the plan's bed layout (until M2 puts plants straight into areas) ---------- */
+
+/** The bed-layout input for an area: beds and plots in exact 30 cm squares, pots and boxes by size. */
+export function layoutInputFor(a: Area): GardenInput {
+  const SQ = 30;
+  if (a.kind === 'box') {
+    const sill = SILLS.reduce((best, s) => (Math.abs(s - (a.widthCm ?? 90)) < Math.abs(best - (a.widthCm ?? 90)) ? s : best), SILLS[0]);
+    return { kind: 'sill', size: 0, sill, pot: 30, pots: 1 };
+  }
+  if (a.shape === 'circle' && a.kind !== 'tree') {
+    const pot = POTS.reduce((best, p) => (Math.abs(p - a.diameterCm!) < Math.abs(best - a.diameterCm!) ? p : best), POTS[0]);
+    return { kind: 'pots', size: 0, sill: 90, pot, pots: 1 };
+  }
+  const w = a.shape === 'circle' ? a.diameterCm! : a.widthCm!, l = a.shape === 'circle' ? a.diameterCm! : a.lengthCm!;
+  return { kind: a.kind === 'plot' ? 'plot' : 'bed', size: 0, sill: 90, pot: 30, pots: 1, rows: Math.max(1, Math.round(l / SQ)), cols: Math.max(1, Math.round(w / SQ)) };
+}
+
+/* ---------- Moving a D1 plan into a garden ---------- */
+
+/** The first garden, built from an old plans/main: its postcode, and its one bed, pots or window box as real areas. */
+export function gardenFromPlan(plan: { name?: string; postcode?: string; garden?: GardenInput }): Garden {
+  const g = plan.garden;
+  const areas: Area[] = [];
+  const place = (kind: AreaKind, size: Partial<Area>) => {
+    const a = newArea(kind, { x: 150, y: 150 }, areas);
+    areas.push({ ...a, ...size } as Area);
+  };
+  if (g?.kind === 'pots') {
+    for (let i = 0; i < Math.max(1, g.pots); i += 1) place('pot', { diameterCm: g.pot, depthCm: Math.round(g.pot * 0.85) });
+  } else if (g?.kind === 'sill') {
+    place('box', { widthCm: g.sill, lengthCm: 20 });
+  } else if (g) {
+    const SIZES = { bed: [[2, 4], [4, 4], [3, 6], [4, 8], [4, 12], [4, 16]], plot: [[8, 8], [8, 12], [10, 12], [10, 16], [12, 16], [12, 20], [15, 20], [16, 25], [20, 25]] } as const;
+    const list = SIZES[g.kind === 'plot' ? 'plot' : 'bed'];
+    const [rows, cols] = list[Math.max(0, Math.min(list.length - 1, g.size))];
+    place(g.kind === 'plot' ? 'plot' : 'bed', { widthCm: cols * 30, lengthCm: rows * 30 });
+  }
+  return Garden.parse({
+    id: 'garden-1', name: plan.name && plan.name !== 'My garden' ? plan.name : 'My garden', postcode: plan.postcode ?? '', northDeg: 0,
+    areas: Object.fromEntries(areas.map(a => [a.id, a])),
+  });
+}
+
+/* ---------- Undo and redo ---------- */
+
+export interface History<T> { past: T[]; present: T; future: T[] }
+export const historyOf = <T,>(present: T): History<T> => ({ past: [], present, future: [] });
+export function commit<T>(h: History<T>, next: T): History<T> {
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present].slice(-HISTORY_LIMIT), present: next, future: [] };
+}
+export const undo = <T,>(h: History<T>): History<T> => (h.past.length ? { past: h.past.slice(0, -1), present: h.past[h.past.length - 1], future: [h.present, ...h.future] } : h);
+export const redo = <T,>(h: History<T>): History<T> => (h.future.length ? { past: [...h.past, h.present], present: h.future[0], future: h.future.slice(1) } : h);
