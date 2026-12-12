@@ -38,7 +38,8 @@ data/reference-calendar.json  published sowing months for 11 cities (tests)
 data/climate.json           postcode climate (SILO + ABS), with chill hours
 src/domain/                 pure TypeScript, tested: schema, windows, seasons, care, checks, recommend,
                             consumption, value, user plants, tips, garden map, plantings, checkPlan,
-                            auto-arrange (property-tested with fast-check), next crop, today (jobs), journal, learn
+                            auto-arrange (property-tested with fast-check), next crop, today (jobs), journal, learn,
+                            harvests (log, forecasts, calibration)
 src/data/                   the repository (Firestore adapter in firestore/, a fake for tests), catalogue,
                             climate loader, ALA name search
 src/ui/                     screens (Today, Journal, Learn, GardenMap and AreaEditor: one hit-tested gesture each), tab bar

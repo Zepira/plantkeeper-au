@@ -14,6 +14,15 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
+## Yields and forecasts (M5)
+
+- Only 13 of 48 plants have a `yield` block, all low confidence, most from US extension tables. Herbs, leafy greens (lettuce, silverbeet, kale), zucchini, cucumber, garlic, spring onion and every fruit tree have none, so they get no forecast. This is the "Compile the yield table" task.
+- Snow peas, `yield` 0.2–0.7 kg per m² per crop: gives 18–63 g for a 30 cm patch of 6 plants, which looks low for home-grown snow peas. Check against an Australian or per-plant figure.
+- Asparagus, 0.18–0.45 kg per m²: a single crown at 30 cm spacing forecasts 22–54 g in year 3. Plausible for one crown, but check whether the figure is per m² of bed or per m² of crowns.
+- Beans, `yield` low = typical = high = 0.11 kg per plant: one figure, no range. Find a low and high.
+- Forecasts for "per plant" and "per m² per crop" crops scale down when the season cuts picking short (weeks picked ÷ `harvest.pickWeeks`). Plants that are picked once ignore it. Check this suits carrots and beetroot, which are "continuous" in the records (see their pick-type gap).
+- Fruit trees in their first years: `rampYears` is set only on asparagus and rhubarb. Trees need it with `per tree per year` figures.
+
 ## Learn (M4)
 
 - All 12 lessons and 19 how-tos are drafted from general gardening knowledge, so `sources: []` and `confidence: low`. Check each against Sustainable Gardening Australia, Gardening Australia fact sheets or a state agriculture department, cite what you read in `sources`, and raise the confidence. Facts worth checking first: mulch depth ("a few centimetres"), the six-hour sun figure for fruiting crops, sowing depth "about twice the seed's width", the stake tie spacing (20–30 cm), the potting mix health warning wording, and the rotation order (leafy, fruiting, roots, legumes).

@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: M5 Harvest log and yields
+
+- **Log a harvest** in one tap (50 g, 100 g, 250 g, 500 g, 1 kg) or type a weight ("450 g", "1.2 kg"). You can log from Today's "Ready to pick", from a plant's sheet in the bed editor, or from the Harvests page.
+- **What to expect:** each planting shows what you've picked and what it should give, as a range. Beginners see the low end ("expect at least 4.5 kg"), so the app never over-promises.
+- **Harvests page** (from Today): your total for the last 12 months and each crop's harvest against its forecast, plus recent entries you can remove.
+- **It learns from you.** Once a planting's picking is over, what you picked tunes that crop's future forecasts. It moves only gently until there are a few seasons of your own figures.
+- Only 13 of the 48 plants have a yield figure so far. The rest say "no yield figure yet" and still count what you pick.
+
 ## Unreleased: M4 Learn
 
 - **A Learn tab** next to Today, Garden and Plan.

@@ -168,6 +168,28 @@ describe('users/{uid}/gardens/{gardenId}/journal', () => {
   });
 });
 
+describe('users/{uid}/gardens/{gardenId}/harvests', () => {
+  const entry = { id: 'h-2027-01-20-1', date: '2027-01-20', plantingId: 'tomato-1', plantId: 'tomato', grams: 450 };
+  const at = (id: string) => `users/ann/gardens/garden-1/harvests/${id}`;
+  it('the owner logs and removes harvests', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), at(entry.id)), { ...entry, note: 'First ones' }));
+    await assertSucceeds(getDoc(doc(as('ann'), at(entry.id))));
+    await assertSucceeds(deleteDoc(doc(as('ann'), at(entry.id))));
+  });
+  it('nobody else can read or write them', async () => {
+    await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), at(entry.id)), entry));
+    await assertFails(getDoc(doc(as('bob'), at(entry.id))));
+    await assertFails(setDoc(doc(as('bob'), `users/ann/gardens/garden-1/harvests/h-2027-01-20-2`), { ...entry, id: 'h-2027-01-20-2' }));
+  });
+  it('refuses bad weights, ids and unknown keys', async () => {
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, grams: 0 }));
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, grams: 100001 }));
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, grams: 4.5 }));
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, price: 3 }));
+    await assertFails(setDoc(doc(as('ann'), at('harvest-1')), { ...entry, id: 'harvest-1' }));
+  });
+});
+
 describe('plan stagger setting', () => {
   it('is a yes or no', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));

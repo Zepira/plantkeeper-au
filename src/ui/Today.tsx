@@ -10,6 +10,7 @@ import type { Job, ReadyToPick, SnoozeFor, Today as TodayList } from '../domain/
 import { Account } from './Account';
 import { PlantGlyph } from './icons';
 import { Card, Page, Unverified } from './kit';
+import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
 import { F, T, chip, round, text } from './theme';
 
 /*
@@ -28,6 +29,8 @@ export function Today(props: {
   onGarden: () => void; onStart: () => void; onSettings: () => void;
   /** The how-to for a job (M4), and opening it. */
   howTo?: (j: Job) => { key: string; title: string } | undefined; onHowTo?: (key: string) => void;
+  /** Harvests (M5): what's been picked and expected, logging one, and the harvests page. */
+  harvestInfo?: (plantingId: string) => HarvestInfo; onLog?: (plantingId: string, grams: number) => string | null; onHarvests?: () => void; beginner?: boolean;
 }) {
   const { list } = props;
   const { width } = useWindowDimensions();
@@ -66,7 +69,7 @@ export function Today(props: {
           </View>
         </Card>
       )}
-      {list.ready.length > 0 && <Ready ready={list.ready} nameOf={nameOf} records={props.records} />}
+      {list.ready.length > 0 && <Ready ready={list.ready} nameOf={nameOf} records={props.records} areas={props.areas} info={props.harvestInfo} onLog={props.onLog} onHarvests={props.onHarvests} beginner={!!props.beginner} />}
       {list.overdue.length > 0 && <Section title="Still to do" note="From the last two weeks. Older jobs drop off on their own.">{list.overdue.map(row)}</Section>}
       <Section title="Today">
         {list.today.length ? list.today.map(row) : <Text style={text.muted}>Nothing due today.</Text>}
@@ -179,23 +182,37 @@ function LaterRow({ job }: { job: Job }) {
   );
 }
 
-function Ready({ ready, nameOf, records }: { ready: ReadyToPick[]; nameOf: (id: string) => string; records: Record<string, PlantRecord> }) {
-  const ids = [...new Set(ready.map(r => r.plantId))];
+function Ready({ ready, nameOf, records, areas, info, onLog, onHarvests, beginner }: {
+  ready: ReadyToPick[]; nameOf: (id: string) => string; records: Record<string, PlantRecord>; areas: Area[];
+  info?: (plantingId: string) => HarvestInfo; onLog?: (plantingId: string, grams: number) => string | null; onHarvests?: () => void; beginner: boolean;
+}) {
+  const areaName = (id: string) => { const a = areas.find(x => x.id === id); return a ? (a.name || '') : ''; };
+  const multiArea = new Set(ready.map(r => r.areaId)).size > 1;
   return (
     <Card style={{ backgroundColor: T.goSoft }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Basket size={20} color={T.green} /><Text style={text.h2}>Ready to pick</Text></View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-        {ids.map(id => {
-          const until = ready.filter(r => r.plantId === id).map(r => r.until).sort().pop()!;
-          return (
-            <View key={id} style={[chip, { height: 40, backgroundColor: T.card }]}>
-              <PlantGlyph id={id} variantOf={records[id]?.identity.variantOf} size={16} color={records[id]?.identity.colour ?? T.green} />
-              <Text style={{ fontFamily: F.medium, fontSize: 14, lineHeight: 18, color: T.ink }}>{nameOf(id)}</Text>
-              <Text style={text.small}>to {short(until)}</Text>
-            </View>
-          );
-        })}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Basket size={20} color={T.green} /><Text style={[text.h2, { flex: 1 }]}>Ready to pick</Text>
+        {onHarvests && (
+          <Pressable onPress={onHarvests} accessibilityRole="link" style={{ minHeight: 36, justifyContent: 'center' }}>
+            <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 20, color: T.green }}>Harvests</Text>
+          </Pressable>
+        )}
       </View>
+      {ready.map(r => {
+        const label = `${nameOf(r.plantId)}${multiArea && areaName(r.areaId) ? `, ${areaName(r.areaId)}` : ''}`;
+        const i = info?.(r.plantingId);
+        return (
+          <View key={r.plantingId} style={{ gap: 6, paddingTop: 8, borderTopWidth: 1, borderColor: T.line20 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <PlantGlyph id={r.plantId} variantOf={records[r.plantId]?.identity.variantOf} size={18} color={records[r.plantId]?.identity.colour ?? T.green} />
+              <Text style={[text.strong, { flex: 1 }]}>{label}</Text>
+              <Text style={text.small}>to {short(r.until)}</Text>
+            </View>
+            {i ? <Text style={text.small}>{harvestLine(i, beginner)}</Text> : null}
+            {onLog ? <QuickLog label={label} onLog={g => onLog(r.plantingId, g)} /> : null}
+          </View>
+        );
+      })}
     </Card>
   );
 }

@@ -26,6 +26,7 @@ import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleSt
 import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
+import { type HarvestEntry, calibrate, forecastPlanting, harvestSummary, loggedFor, makeHarvest } from './src/domain/harvests';
 import { type LearnDoc, course, howToFor, setLearned } from './src/domain/learn';
 import { type Tip, tipsFor } from './src/domain/tips';
 import type { Climate, Plant } from './src/domain/types';
@@ -37,7 +38,9 @@ import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
 import { GardenMap, type MiniPlant, areaSummary, sizeWords } from './src/ui/GardenMap';
 import { Plan } from './src/ui/Plan';
+import { Harvests } from './src/ui/Harvests';
 import { LearnDocView, LearnHome, docKey } from './src/ui/Learn';
+import type { HarvestInfo } from './src/ui/QuickLog';
 import { PlantDetail } from './src/ui/PlantDetail';
 import { Settings } from './src/ui/Settings';
 import { SignInScreen } from './src/ui/SignInScreen';
@@ -50,7 +53,7 @@ import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen }
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
@@ -58,6 +61,7 @@ const GARDENS_KEY = 'plantkeeper-au-gardens';
 const PLANTINGS_KEY = 'plantkeeper-au-plantings';
 const TASKS_KEY = 'plantkeeper-au-tasks';
 const JOURNAL_KEY = 'plantkeeper-au-journal';
+const HARVESTS_KEY = 'plantkeeper-au-harvests';
 const EMPTY: Local = { view: 'welcome', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 const TIPS = tipsJson as Tip[];
 const LEARN = learnJson as LearnDoc[];
@@ -85,7 +89,7 @@ export default function App() {
   /* The open garden's plantings (M2). */
   const [plantings, setPlantings] = useState<{ gardenId: string; list: Planting[] } | null>(null);
   /* The open garden's job states and own jobs, and its journal (M3). */
-  const [extras, setExtras] = useState<{ gardenId: string; tasks: Record<string, TaskDoc>; journal: JournalEntry[] } | null>(null);
+  const [extras, setExtras] = useState<{ gardenId: string; tasks: Record<string, TaskDoc>; journal: JournalEntry[]; harvests: HarvestEntry[] } | null>(null);
   /* Bumped when plantings arrive from outside the editor (a load, the one-time move), so it starts afresh. */
   const [plantingsLoad, setPlantingsLoad] = useState(0);
   const [found, setFound] = useState<{ postcode: string; climate: Climate | null } | null>(null);
@@ -228,17 +232,18 @@ export default function App() {
     const load = firebaseReady && user
       ? repository.listPlantings(user.uid, currentId)
       : Promise.resolve(keep.get<Record<string, Planting[]>>(PLANTINGS_KEY, {})[currentId] ?? []);
-    // M3: the garden's job states and journal, tidying tick states older than 60 days.
+    // M3: the garden's job states and journal, tidying tick states older than 60 days. M5: its harvest log.
     Promise.all(firebaseReady && user
-      ? [repository.listTasks(user.uid, currentId), repository.listJournal(user.uid, currentId)]
-      : [Promise.resolve(keep.get<Record<string, TaskDoc[]>>(TASKS_KEY, {})[currentId] ?? []), Promise.resolve(keep.get<Record<string, JournalEntry[]>>(JOURNAL_KEY, {})[currentId] ?? [])],
-    ).then(([taskList, journal]) => {
+      ? [repository.listTasks(user.uid, currentId), repository.listJournal(user.uid, currentId), repository.listHarvests(user.uid, currentId)]
+      : [Promise.resolve(keep.get<Record<string, TaskDoc[]>>(TASKS_KEY, {})[currentId] ?? []), Promise.resolve(keep.get<Record<string, JournalEntry[]>>(JOURNAL_KEY, {})[currentId] ?? []),
+        Promise.resolve(keep.get<Record<string, HarvestEntry[]>>(HARVESTS_KEY, {})[currentId] ?? [])],
+    ).then(([taskList, journal, harvests]) => {
       if (!live) return;
       const tasks = Object.fromEntries((taskList as TaskDoc[]).map(t => [t.id, t]));
       const stale = staleStates(tasks, todayISO());
       stale.forEach(id => delete tasks[id]);
       if (stale.length && firebaseReady && user) repository.saveTasks(user.uid, currentId, [], stale).catch(() => setSaving('error'));
-      setExtras({ gardenId: currentId, tasks, journal: journal as JournalEntry[] });
+      setExtras({ gardenId: currentId, tasks, journal: journal as JournalEntry[], harvests: harvests as HarvestEntry[] });
     }).catch(() => setSaving('error'));
     load.then(async list => {
       if (!live) return;
@@ -297,6 +302,34 @@ export default function App() {
 
   const gardenPlantings = useMemo(() => (plantings && plantings.gardenId === currentId ? plantings.list : []), [plantings, currentId]);
   const recordsById = useMemo(() => Object.fromEntries(records.map(r => [r.id, r])), [records]);
+
+  /* Harvests (M5): log one against a planting, remove one, and what each planting has given and should give. */
+  const addHarvest = useCallback((plantingId: string, grams: number): string | null => {
+    const planting = gardenPlantings.find(p => p.id === plantingId);
+    if (!currentId || !gardenExtras || !planting) return 'Your garden is still loading.';
+    const made = makeHarvest({ date: todayISO(), planting, grams }, gardenExtras.harvests.map(e => e.id));
+    if (!made.ok) return made.error;
+    const harvests = [...gardenExtras.harvests, made.entry];
+    setExtras(x => (x && x.gardenId === currentId ? { ...x, harvests } : x));
+    if (firebaseReady && user) repository.saveHarvest(user.uid, currentId, made.entry).catch(() => setSaving('error'));
+    else keep.set(HARVESTS_KEY, { ...keep.get<Record<string, HarvestEntry[]>>(HARVESTS_KEY, {}), [currentId]: harvests });
+    return null;
+  }, [currentId, gardenExtras, gardenPlantings, user]);
+  const deleteHarvest = useCallback((id: string) => {
+    if (!currentId || !gardenExtras) return;
+    const harvests = gardenExtras.harvests.filter(e => e.id !== id);
+    setExtras(x => (x && x.gardenId === currentId ? { ...x, harvests } : x));
+    if (firebaseReady && user) repository.deleteHarvest(user.uid, currentId, id).catch(() => setSaving('error'));
+    else keep.set(HARVESTS_KEY, { ...keep.get<Record<string, HarvestEntry[]>>(HARVESTS_KEY, {}), [currentId]: harvests });
+  }, [currentId, gardenExtras, user]);
+  const harvestCalibration = useMemo(() => (climate && gardenExtras
+    ? calibrate(gardenExtras.harvests, gardenPlantings, recordsById, climate, todayISO()) : {}), [climate, gardenExtras, gardenPlantings, recordsById]);
+  const harvestInfo = useCallback((plantingId: string): HarvestInfo => {
+    const p = gardenPlantings.find(x => x.id === plantingId);
+    const r = p && recordsById[p.plantId];
+    const f = p && r && climate ? forecastPlanting(p, r, climate, todayISO(), harvestCalibration[p.plantId]?.multiplier ?? 1) : null;
+    return { logged: loggedFor(gardenExtras?.harvests ?? [], plantingId), forecast: f ? { low: f.low, typical: f.typical, high: f.high } : null };
+  }, [gardenPlantings, recordsById, climate, harvestCalibration, gardenExtras]);
   const wants = useMemo(() => wantsFromPlan(plan.selected, plan.counts), [plan.selected, plan.counts]);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
@@ -352,7 +385,7 @@ export default function App() {
     return here.length ? `${plants} plant${plants === 1 ? '' : 's'} placed, in ${here.length} planting${here.length === 1 ? '' : 's'}.` : 'Nothing placed yet.';
   };
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', harvests: 'today', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -403,8 +436,19 @@ export default function App() {
           onOpenArea={areaId => setPlan(p => ({ ...p, areaId, view: 'area' }))}
           onAddNote={t => { addNote({ text: t }); }} onJournal={() => go('journal')}
           onGarden={() => go('map')} onStart={() => go('start')} onSettings={() => go('settings')}
-          howTo={(j: Job) => { const d = howToFor(LEARN, j.kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc} />
+          howTo={(j: Job) => { const d = howToFor(LEARN, j.kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc}
+          harvestInfo={harvestInfo} onLog={addHarvest} onHarvests={() => go('harvests')} beginner={answers.experience === 'none'} />
       );
+      break;
+    }
+    case 'harvests': {
+      if (!current || !climate || !gardenExtras) { screen = null; break; }
+      const nameOfArea = (id: string) => { const a = current.areas[id]; return a ? (a.name || KIND_WORD[a.kind]).toLowerCase() : ''; };
+      const growing = inGroundOn(gardenPlantings, recordsById, climate, today).map(p => ({
+        planting: p, label: `${recordsById[p.plantId]?.identity.names.au ?? p.plantId}, ${nameOfArea(p.areaId)}`, info: harvestInfo(p.id),
+      }));
+      screen = <Harvests gardenName={current.name} summary={harvestSummary(gardenExtras.harvests, gardenPlantings, recordsById, climate, today)} records={recordsById}
+        beginner={answers.experience === 'none'} growing={growing} onLog={addHarvest} onDelete={deleteHarvest} onBack={() => go('today')} />;
       break;
     }
     case 'learn':
@@ -455,6 +499,7 @@ export default function App() {
           setPlantings={list => changePlantings(current.id, list)} records={recordsById} catalogue={catalogueRecords} climate={climate}
           household={answers} today={today} wants={wants} stagger={plan.stagger !== false}
           notes={gardenExtras?.journal.filter(e => e.areaId === area.id) ?? []} addNote={(t, plantingId) => addNote({ text: t, areaId: area.id, plantingId })}
+          harvestInfo={harvestInfo} onLog={addHarvest} beginner={answers.experience === 'none'}
           onBack={() => go('map')} onChoosePlants={() => go('plan')} onOpen={open} />
       );
       break;
