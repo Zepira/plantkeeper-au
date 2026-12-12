@@ -170,7 +170,8 @@ export default function App() {
     case 'start':
       screen = <StartHere picks={picks} tips={tips} place={placeShort} skipped={answers.done === 'skipped'} renting={answers.renting || answers.space === 'pots'} family={family}
         onPlan={ids => setPlan(p => ({ ...p, selected: [...new Set([...p.selected, ...ids])], view: climate ? 'plan' : 'setup' }))}
-        onSettings={() => go('settings')} onOpen={open} />;
+        onSettings={() => go('settings')} onOpen={open}
+        postcode={climate ? undefined : { value: plan.postcode, set: pc => update({ postcode: pc }), looking }} />;
       break;
     default:
       screen = plan.view === 'setup' || !climate ? (

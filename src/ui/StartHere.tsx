@@ -9,6 +9,7 @@ import { Account } from './Account';
 import { FamilyYear, type FamilyYearProps } from './FamilyYear';
 import { PlantTile } from './icons';
 import { Button, Card, Page, Unverified } from './kit';
+import { PostcodeQ } from './questions';
 import { T, round, text } from './theme';
 
 /*
@@ -18,6 +19,8 @@ import { T, round, text } from './theme';
 export function StartHere(props: {
   picks: Picks; tips: Tip[]; place: string; skipped: boolean; renting: boolean; family: FamilyYearProps | null;
   onPlan: (ids: string[]) => void; onSettings: () => void; onOpen: (id: string) => void;
+  /** Set when there's no postcode yet: Start here asks for one instead of guessing. */
+  postcode?: { value: string; set: (pc: string) => void; looking: boolean };
 }) {
   const { picks } = props;
   const { width } = useWindowDimensions();
@@ -37,11 +40,22 @@ export function StartHere(props: {
         {props.skipped ? 'An easy first garden' : 'Picked for your family'} for {props.place}.{' '}
         <Text style={[text.muted, { color: T.green, textDecorationLine: 'underline' }]} accessibilityRole="link" onPress={props.onSettings}>Change your answers</Text>
       </Text>
+      {props.postcode && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Where is your garden?</Text>
+          <Text style={text.body}>Add your postcode and we'll show what to plant now, from its own climate.</Text>
+          <PostcodeQ postcode={props.postcode.value} setPostcode={props.postcode.set} place={props.postcode.looking ? 'Looking up your climate…' : undefined} />
+        </Card>
+      )}
       {picks.tree.length > 0 && <Group title="Plant a tree now" note="Trees take years to crop, so they go in first." recs={picks.tree} onOpen={props.onOpen} />}
       {props.renting && <Text style={text.small}>Renting: we've left out trees and anything that goes in the ground for good. Large pots move with you.</Text>}
-      <Group title="Easy herbs" note="Cheap to grow, and they cost a lot in shops." recs={picks.herbs} onOpen={props.onOpen} />
-      <Group title="This season's food" note="Right for now where you live." recs={picks.season} onOpen={props.onOpen}
-        empty="Nothing you eat is in season right now. Herbs and trees are the place to start; we'll suggest food as the season turns." />
+      {!props.postcode && (
+        <>
+          <Group title="Easy herbs" note="Cheap to grow, and they cost a lot in shops." recs={picks.herbs} onOpen={props.onOpen} />
+          <Group title="This season's food" note="Right for now where you live." recs={picks.season} onOpen={props.onOpen}
+            empty="Nothing you eat is in season right now. Herbs and trees are the place to start; we'll suggest food as the season turns." />
+        </>
+      )}
       {props.family && <FamilyYear {...props.family} />}
       {props.tips.length > 0 && (
         <Card>
