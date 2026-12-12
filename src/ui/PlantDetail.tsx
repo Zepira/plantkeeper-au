@@ -1,10 +1,10 @@
 import React from 'react';
-import { Linking, Text, View } from 'react-native';
-import { Check, Prohibit, Warning } from 'phosphor-react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
+import { BookOpen, Check, Prohibit, Warning } from 'phosphor-react-native';
 
 import { allSourceIds, toEnginePlant } from '../domain/catalogue';
 import type { Issue } from '../domain/checks';
-import type { Evidence, PlantRecord, When } from '../domain/schema';
+import type { CareKind, Evidence, PlantRecord, When } from '../domain/schema';
 import type { Climate } from '../domain/types';
 import { windowWords, windows } from '../domain/windows';
 import { PlantTile } from './icons';
@@ -14,7 +14,7 @@ import { T, text } from './theme';
 /*
  * A plant's full record (D1 step 14): when to plant here, how to start it, care tasks, harvest, permaculture roles,
  * neighbours with how good the evidence is, the kitchen, safety, and where every value came from. Drafts carry an
- * "Unverified data" label.
+ * "Unverified data" label. In Learn (M4) it's the crop guide: common mistakes, and each care job links to its how-to.
  */
 
 export interface SourceInfo { id: string; title: string; publisher?: string; url?: string; licence?: string }
@@ -41,7 +41,8 @@ export function whenWords(w: When): string {
   return `${EVENT[w.climate]}${from(w.fromYear)}`;
 }
 
-export function PlantDetail(props: { record: PlantRecord; climate: Climate | null; sources: SourceInfo[]; issues: Issue[]; onBack: () => void; own?: boolean; nameOf?: (id: string) => string | undefined }) {
+export function PlantDetail(props: { record: PlantRecord; climate: Climate | null; sources: SourceInfo[]; issues: Issue[]; onBack: () => void; own?: boolean; nameOf?: (id: string) => string | undefined;
+  howTo?: (kind: CareKind) => { key: string; title: string } | undefined; onHowTo?: (key: string) => void }) {
   const r = props.record;
   const engine = toEnginePlant(r);
   const runs = props.climate ? windows(engine, props.climate) : [];
@@ -65,6 +66,18 @@ export function PlantDetail(props: { record: PlantRecord; climate: Climate | nul
         <Text style={text.body}><Text style={text.strong}>For beginners: </Text>{r.beginner.score}/5. {r.beginner.reason}</Text>
         <Text style={text.body}><Text style={text.strong}>First year: </Text>{r.beginner.firstYear}</Text>
       </Card>
+
+      {r.beginner.mistakes.length > 0 && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Common mistakes</Text>
+          {r.beginner.mistakes.map((m, k) => (
+            <View key={k} style={{ flexDirection: 'row', gap: 8 }}>
+              <Warning size={18} color={T.ink2} />
+              <Text style={[text.body, { flex: 1 }]}>{m}</Text>
+            </View>
+          ))}
+        </Card>
+      )}
 
       {props.issues.length > 0 && (
         <Card>
@@ -97,6 +110,7 @@ export function PlantDetail(props: { record: PlantRecord; climate: Climate | nul
           <View key={k} style={{ gap: 2 }}>
             <Text style={text.strong}>{c.kind[0].toUpperCase() + c.kind.slice(1)}: {whenWords(c.when)}{c.optional ? ' (optional)' : ''}{c.potsOnly ? ' (in pots)' : ''}</Text>
             <Text style={text.body}>{c.howTo} <Text style={{ color: T.ink2 }}>{c.why}</Text></Text>
+            <HowLink how={props.howTo?.(c.kind)} onHow={props.onHowTo} />
           </View>
         ))}
       </Card>
@@ -142,5 +156,16 @@ export function PlantDetail(props: { record: PlantRecord; climate: Climate | nul
         {!srcs.length && <Text style={text.small}>No sources yet.</Text>}
       </Card>
     </Page>
+  );
+}
+
+function HowLink({ how, onHow }: { how?: { key: string; title: string }; onHow?: (key: string) => void }) {
+  if (!how || !onHow) return null;
+  return (
+    <Pressable onPress={() => onHow(how.key)} accessibilityRole="link" accessibilityLabel={`How to: ${how.title}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 32 }}>
+      <BookOpen size={14} color={T.green} />
+      <Text style={[text.small, { color: T.green, textDecorationLine: 'underline' }]}>How to: {how.title.toLowerCase()}</Text>
+    </Pressable>
   );
 }

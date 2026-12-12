@@ -14,6 +14,13 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
+## Learn (M4)
+
+- All 12 lessons and 19 how-tos are drafted from general gardening knowledge, so `sources: []` and `confidence: low`. Check each against Sustainable Gardening Australia, Gardening Australia fact sheets or a state agriculture department, cite what you read in `sources`, and raise the confidence. Facts worth checking first: mulch depth ("a few centimetres"), the six-hour sun figure for fruiting crops, sowing depth "about twice the seed's width", the stake tie spacing (20–30 cm), the potting mix health warning wording, and the rotation order (leafy, fruiting, roots, legumes).
+- How-tos have no diagrams yet (PLAN §7 asks for simple ones): pinching out, tying in a figure eight, hand pollinating and thinning would gain most.
+- Crop guides: no `problems` field (pests and diseases per plant, with signs and fixes). PLAN §7 lists "problems" for each crop guide; the plant page shows `beginner.mistakes` for now. Adding it is a schema change plus sourced data for 48 plants.
+- Tomato, "pinch out": the care rule means removing side shoots (laterals), but the general how-to was about pinching tips. The how-to now covers both; a separate "remove side shoots" care kind would be clearer.
+
 ## App and model
 
 - Garden map, shapes: rectangles and circles only; L-shaped and curved beds later.

@@ -10,9 +10,9 @@ export interface PlantFile { file: string; json: unknown }
 export interface CheckResult { records: PlantRecord[]; problems: string[] }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const MONTH_RE = new RegExp(`\\b(${[...MONTHS, 'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Sept', 'Oct', 'Nov', 'Dec'].join('|')})\\b`);
+export const MONTH_RE = new RegExp(`\\b(${[...MONTHS, 'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Sept', 'Oct', 'Nov', 'Dec'].join('|')})\\b`);
 /** Northern-hemisphere orientation advice: in Australia the sun is to the north. */
-const NORTHERN_RE = /\b(south[- ]facing|southern exposure|south side for sun|sunny south)\b/i;
+export const NORTHERN_RE = /\b(south[- ]facing|southern exposure|south side for sun|sunny south)\b/i;
 
 /** Every string in a value, with its path. */
 function strings(v: unknown, at: string, out: [string, string][] = []): [string, string][] {

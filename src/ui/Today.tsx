@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, Text, TextInput, View, useWindowDimensions } from 'react-native';
-import { ArrowCounterClockwise, Basket, CalendarPlus, Check, Circle, Clock, GearSix, Lightbulb, NotePencil, Plus, Trash } from 'phosphor-react-native';
+import { ArrowCounterClockwise, Basket, BookOpen, CalendarPlus, Check, Circle, Clock, GearSix, Lightbulb, NotePencil, Plus, Trash } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
 import type { Area } from '../domain/gardenMap';
@@ -26,6 +26,8 @@ export function Today(props: {
   onAddJob: (job: { title: string; due: ISODate; areaId?: string; repeat?: 'weekly' | 'fortnightly' }) => void; onDeleteJob: (id: string) => void;
   onOpenArea: (areaId: string) => void; onAddNote: (text: string) => void; onJournal: () => void;
   onGarden: () => void; onStart: () => void; onSettings: () => void;
+  /** The how-to for a job (M4), and opening it. */
+  howTo?: (j: Job) => { key: string; title: string } | undefined; onHowTo?: (key: string) => void;
 }) {
   const { list } = props;
   const { width } = useWindowDimensions();
@@ -34,7 +36,8 @@ export function Today(props: {
   const nameOf = (id: string) => props.records[id]?.identity.names.au ?? id;
   const row = (j: Job) => (
     <JobRow key={j.key} job={j} records={props.records} onTick={() => props.onTick(j)} onSnooze={how => props.onSnooze(j, how)}
-      onSkip={() => props.onSkip(j)} onDelete={j.custom ? () => props.onDeleteJob(j.key) : undefined} onOpenArea={j.areaId ? () => props.onOpenArea(j.areaId!) : undefined} />
+      onSkip={() => props.onSkip(j)} onDelete={j.custom ? () => props.onDeleteJob(j.key) : undefined} onOpenArea={j.areaId ? () => props.onOpenArea(j.areaId!) : undefined}
+      how={props.howTo?.(j)} onHow={props.onHowTo} />
   );
   return (
     <Page title="Today"
@@ -102,9 +105,9 @@ function Section({ title, note, children }: { title: string; note?: string; chil
   );
 }
 
-function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea }: {
+function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea, how, onHow }: {
   job: Job; records: Record<string, PlantRecord>; onTick: () => void; onSnooze: (how: SnoozeFor) => void; onSkip: () => void;
-  onDelete?: () => void; onOpenArea?: () => void;
+  onDelete?: () => void; onOpenArea?: () => void; how?: { key: string; title: string }; onHow?: (key: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const first = job.plantIds[0] ? records[job.plantIds[0]] : undefined;
@@ -136,6 +139,13 @@ function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea }
             <Text key={i} style={text.body}>{h.plantId ? <Text style={text.strong}>{records[h.plantId]?.identity.names.au}: </Text> : null}{h.text}</Text>
           ))}
           {job.why ? <Text style={text.small}>Why: {job.why}</Text> : null}
+          {how && onHow ? (
+            <Pressable onPress={() => onHow(how.key)} accessibilityRole="link" accessibilityLabel={`How to: ${how.title}`}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 36 }}>
+              <BookOpen size={16} color={T.green} />
+              <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 20, color: T.green, textDecorationLine: 'underline' }}>How to: {how.title.toLowerCase()}</Text>
+            </Pressable>
+          ) : null}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {(['tomorrow', '3 days', 'next week'] as SnoozeFor[]).map(how => (
               <Pressable key={how} onPress={() => onSnooze(how)} accessibilityRole="button" accessibilityLabel={`Snooze until ${how === '3 days' ? 'in 3 days' : how}`} style={[chip, { height: 36 }]}>

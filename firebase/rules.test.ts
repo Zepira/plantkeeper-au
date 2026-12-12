@@ -173,6 +173,11 @@ describe('plan stagger setting', () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: 'often' }));
   });
+  it('remembers the lessons read (M4), as a short list', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, learned: ['start-small', 'watering'] }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, learned: 'watering' }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, learned: Array.from({ length: 101 }, (_, i) => `l${i}`) }));
+  });
   it('remembers that the plan\'s plants were placed in a bed (M2), as a yes or no', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, placed: true }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, placed: 'yes' }));

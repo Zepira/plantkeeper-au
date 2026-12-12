@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: M4 Learn
+
+- **A Learn tab** next to Today, Garden and Plan.
+- **Beginner course:** 12 short lessons (starting small, choosing a spot, soil and compost, what to grow first, seeds or seedlings, watering, feeding, mulch, pests, harvesting, saving seed, through the year). Mark each one done; your progress is saved with your plan and shows as "3 of 12 read".
+- **How-tos** for every kind of job on Today, step by step. Each job on Today links to its how-to, and so does each care task on a plant's page.
+- **Crop guides:** every plant in the catalogue, with search. A plant's page now lists common mistakes too.
+- The beginner tips are all in Learn as well.
+- Lessons and how-tos are drafts until a person checks them, and are labelled "Unverified data" like the plant details.
+
 ## Unreleased: M3 Today and journal
 
 - **Today.** This week's jobs from the plants in your beds and your climate: sow, plant out, water, feed, stake, pinch out, pick and pull out. Jobs are grouped by bed, so it's "Water tomato and basil in the raised bed", not one line per plant. Tap a job for how and why.

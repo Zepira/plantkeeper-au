@@ -19,7 +19,7 @@ npm run lint           # ESLint with the studio's boundaries
 npm run rules          # checks ESLint can't express
 npm run test:rules     # Firestore rules on the emulator (needs Java)
 npm run plants:check   # plant data checks (also in CI)
-npm run plants:build   # data/plants -> src/data/catalogue.json (+ tips)
+npm run plants:build   # data/plants -> src/data/catalogue.json (+ tips, learn)
 npm run plants:report  # docs/DATA-COVERAGE.md
 npm run reference      # engine vs published sowing months -> docs/REFERENCE-CALENDAR.md
 npm run build:web      # static site in dist/
@@ -33,14 +33,15 @@ data/plants/<id>.json       the plant database: 48 draft records, schema v2, one
 data/sources.json           every source, its licence and how we may use it
 data/consumption/           baselines, serves and preserve yields for "Your family's year"
 data/tips/                  beginner tips with conditions
+data/learn/                 the beginner course (course/) and job how-tos (how/), Markdown drafts
 data/reference-calendar.json  published sowing months for 11 cities (tests)
 data/climate.json           postcode climate (SILO + ABS), with chill hours
 src/domain/                 pure TypeScript, tested: schema, windows, seasons, care, checks, recommend,
                             consumption, value, user plants, tips, garden map, plantings, checkPlan,
-                            auto-arrange (property-tested with fast-check), next crop, today (jobs), journal
+                            auto-arrange (property-tested with fast-check), next crop, today (jobs), journal, learn
 src/data/                   the repository (Firestore adapter in firestore/, a fake for tests), catalogue,
                             climate loader, ALA name search
-src/ui/                     screens (Today, Journal, GardenMap and AreaEditor: one hit-tested gesture each), tab bar
+src/ui/                     screens (Today, Journal, Learn, GardenMap and AreaEditor: one hit-tested gesture each), tab bar
 scripts/                    climate build (+ chill.mjs), plant tools, seed, rules checks
 docs/                       PLAN, CONSUMPTION-MODEL, ADRs, PLANT-DATA (workflow), DATA-SOURCES, DATA-GAPS,
                             DATA-COVERAGE, DATA-WATCH, REFERENCE-CALENDAR, PERMACULTURE, STUDIO-LEARNINGS, CHANGELOG
