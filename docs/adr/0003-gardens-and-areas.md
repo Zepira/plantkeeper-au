@@ -1,0 +1,23 @@
+# ADR 0003: Gardens with their areas in one document
+
+- **Status:** accepted, 12 Dec 2026 (M1)
+- **Departs from:** `docs/PLAN.md` §4, which has `gardens/{gardenId}/areas/{areaId}` as a sub-collection.
+
+## Context
+
+M1 adds gardens (a person can have several) and areas inside them: beds, plots, pots, window boxes, grow bags, trellises and trees, with exact sizes and positions on a map, plus context shapes (house, fence, path, shed, existing tree). An editor moves, resizes and turns areas many times a session, with undo.
+
+## Decision
+
+- **`users/{uid}/gardens/{gardenId}`** holds `id`, `name`, `postcode`, `northDeg` and **`areas` as a map keyed by area id** (`src/domain/gardenMap.ts`, zod-validated on read).
+- An area: `kind`, `shape` (rect or circle), `widthCm` and `lengthCm` or `diameterCm`, `depthCm`, centre `x`, `y` and `rotation` (cm and degrees on the map, north up), `sunHours` (typed in for now), `name`, `notes`.
+- **Why a map, not a sub-collection:** one read loads a whole garden; edits from two devices merge per area (studio LEARNINGS L-F2); a typical yard is a few dozen areas, far under Firestore's 1 MiB document limit (the rules cap a garden at 300 areas). Saves are debounced, so dragging doesn't write on every frame.
+- **`plans/main` stays** for person-level things: welcome answers, prices, the staggering switch, the selected plants (until M2), plus `gardenId` (the open garden) and `areaId` (the area the plan lays plants out in). It isn't renamed, to avoid a second migration.
+- **Migration:** on the first sign-in after M1, a person with a saved plan and no gardens gets "My garden" built from the plan's postcode and its one bed, pots or window box, at the same size (`gardenFromPlan`, tested). A new account gets an empty garden. Old fields are kept.
+- **Rules:** owner-only (`ownUserTree`), the id must match, known keys only, a name of 1–60 characters, `areas` as a map; tested on the emulator.
+
+## Consequences
+
+- Plantings (M2) can't live inside the garden document if they grow large (photos, journals). They get their own sub-collection then, keyed to an area id.
+- Positions are stored relative to the garden, not to a bed, so plants placed in M2 should store positions relative to their area, so moving a bed moves its plants (PLAN §4).
+- Shade from the house, fences and trees on the map isn't worked out yet; `sunHours` is typed in until M2's shade checks.

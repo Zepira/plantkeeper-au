@@ -39,7 +39,7 @@ src/domain/                 pure TypeScript, tested: schema, windows, seasons, c
                             consumption, value, user plants, tips
 src/data/                   the repository (Firestore adapter in firestore/, a fake for tests), catalogue,
                             climate loader, ALA name search
-src/ui/                     screens
+src/ui/                     screens (GardenMap: the drawn garden, one hit-tested gesture)
 scripts/                    climate build (+ chill.mjs), plant tools, seed, rules checks
 docs/                       PLAN, CONSUMPTION-MODEL, ADRs, PLANT-DATA (workflow), DATA-SOURCES, DATA-GAPS,
                             DATA-COVERAGE, DATA-WATCH, REFERENCE-CALENDAR, PERMACULTURE, STUDIO-LEARNINGS, CHANGELOG
@@ -57,7 +57,7 @@ See the header of `scripts/build-climate.mjs`. In short: unzip the ABS *Postal A
 
 ## Accounts and data
 
-Sign-in comes first (Google or an emailed link; ADR 0002). Saved plans (with welcome answers and prices) and people's own plants use Firebase Auth and Firestore in `plantkeeper-67879`, shared with the 2024 PlantKeeper app but in separate places (`plantCatalogue`, `users/{uid}/plans`, `users/{uid}/plants`). Signed out, the plan stays in the browser. Setup: `docs/DEPLOY.md`.
+Sign-in comes first (Google or an emailed link; ADR 0002). Saved plans (with welcome answers and prices), people's own plants and their gardens use Firebase Auth and Firestore in `plantkeeper-67879`, shared with the 2024 PlantKeeper app but in separate places (`plantCatalogue`, `users/{uid}/plans`, `users/{uid}/plants`, `users/{uid}/gardens`; ADR 0003). Signed out, the plan stays in the browser. Setup: `docs/DEPLOY.md`.
 
 ## Not in v1
 
