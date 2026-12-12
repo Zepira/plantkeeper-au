@@ -60,7 +60,7 @@ const TIMING: PlanIssueCode[] = ['method-not-ok', 'method-hard-for-beginners', '
 const lower = (r: PlantRecord) => r.identity.names.au.toLowerCase();
 const named = (r: PlantRecord) => r.identity.names.au;
 const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const harmed = (a: PlantRecord, b: PlantRecord) =>
+export const harmed = (a: PlantRecord, b: PlantRecord) =>
   a.neighbours.apart.find(n => n.id === b.id) ?? b.neighbours.apart.find(n => n.id === a.id) ?? null;
 
 function minGap(a: Footprint[], b: Footprint[]): { gap: number; size: number } {
@@ -73,7 +73,7 @@ function minGap(a: Footprint[], b: Footprint[]): { gap: number; size: number } {
 }
 
 /** Is any footprint of `s` in the shadow of a footprint of `t` (on its south side, within reach of its height)? */
-function inShadow(t: Footprint[], s: Footprint[], reach: number, north: { x: number; y: number }): boolean {
+export function inShadow(t: Footprint[], s: Footprint[], reach: number, north: { x: number; y: number }): boolean {
   const south = { x: -north.x, y: -north.y }, east = { x: -north.y, y: north.x };
   return t.some(ft => s.some(fs => {
     const v = { x: fs.x - ft.x, y: fs.y - ft.y };
@@ -82,7 +82,8 @@ function inShadow(t: Footprint[], s: Footprint[], reach: number, north: { x: num
   }));
 }
 
-const isTall = (t: PlantRecord, s: PlantRecord) => {
+/** Is `t` tall enough to shade `s` (40 cm and half again taller)? */
+export const isTall = (t: PlantRecord, s: PlantRecord) => {
   const ht = heightOf(t), hs = heightOf(s);
   return ht - hs >= SHADE_DIFF_CM && ht >= hs * 1.5;
 };
