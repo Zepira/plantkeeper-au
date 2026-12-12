@@ -1,5 +1,7 @@
 import type { Garden } from '../domain/gardenMap';
+import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
+import type { TaskDoc } from '../domain/today';
 import type { PlantRecord } from '../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from './repository';
 
@@ -9,6 +11,8 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   private plants = new Map<string, Map<string, PlantRecord>>();
   private gardens = new Map<string, Map<string, Garden>>();
   private plantings = new Map<string, Map<string, Planting>>();
+  private tasks = new Map<string, Map<string, TaskDoc>>();
+  private journal = new Map<string, Map<string, JournalEntry>>();
   constructor(private catalogue: PlantRecord[] | null = null) {}
 
   async loadCatalogue() {
@@ -41,6 +45,8 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   async deleteGarden(uid: string, id: string) {
     this.gardens.get(uid)?.delete(id);
     this.plantings.delete(`${uid}/${id}`);
+    this.tasks.delete(`${uid}/${id}`);
+    this.journal.delete(`${uid}/${id}`);
   }
   async listPlantings(uid: string, gardenId: string) {
     return [...(this.plantings.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);
@@ -51,6 +57,27 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
     const m = this.plantings.get(key)!;
     changed.forEach(p => m.set(p.id, clone(p)));
     removed.forEach(id => m.delete(id));
+  }
+  async listTasks(uid: string, gardenId: string) {
+    return [...(this.tasks.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);
+  }
+  async saveTasks(uid: string, gardenId: string, changed: TaskDoc[], removed: string[]) {
+    const key = `${uid}/${gardenId}`;
+    if (!this.tasks.has(key)) this.tasks.set(key, new Map());
+    const m = this.tasks.get(key)!;
+    changed.forEach(d => m.set(d.id, clone(d)));
+    removed.forEach(id => m.delete(id));
+  }
+  async listJournal(uid: string, gardenId: string) {
+    return [...(this.journal.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);
+  }
+  async saveJournalEntry(uid: string, gardenId: string, entry: JournalEntry) {
+    const key = `${uid}/${gardenId}`;
+    if (!this.journal.has(key)) this.journal.set(key, new Map());
+    this.journal.get(key)!.set(entry.id, clone(entry));
+  }
+  async deleteJournalEntry(uid: string, gardenId: string, id: string) {
+    this.journal.get(`${uid}/${gardenId}`)?.delete(id);
   }
 }
 

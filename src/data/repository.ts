@@ -1,7 +1,9 @@
 import type { GardenInput } from '../domain/garden';
 import type { AnswersInput } from '../domain/answers';
 import type { Garden } from '../domain/gardenMap';
+import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
+import type { TaskDoc } from '../domain/today';
 import type { PlantRecord } from '../domain/schema';
 import type { Prices } from '../domain/value';
 
@@ -56,4 +58,11 @@ export interface PlantKeeperRepository {
   listPlantings(uid: string, gardenId: string): Promise<Planting[]>;
   /** Writes the changed plantings and deletes the removed ones, together. */
   savePlantings(uid: string, gardenId: string, changed: Planting[], removed: string[]): Promise<void>;
+  /** Ticks, snoozes and skips on a garden's jobs, and the person's own jobs (M3). */
+  listTasks(uid: string, gardenId: string): Promise<TaskDoc[]>;
+  saveTasks(uid: string, gardenId: string, changed: TaskDoc[], removed: string[]): Promise<void>;
+  /** The garden journal (M3). */
+  listJournal(uid: string, gardenId: string): Promise<JournalEntry[]>;
+  saveJournalEntry(uid: string, gardenId: string, entry: JournalEntry): Promise<void>;
+  deleteJournalEntry(uid: string, gardenId: string, id: string): Promise<void>;
 }
