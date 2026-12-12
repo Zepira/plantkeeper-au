@@ -1,5 +1,6 @@
 import { toEnginePlant } from './catalogue';
-import type { Estimate } from './consumption';
+import type { Estimate, FeedbackLog } from './consumption';
+import { lifeOf } from './care';
 import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
 import { type Calibration, forecastPlanting } from './harvests';
 import type { Planting } from './plantings';
@@ -221,4 +222,23 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
 export function m2ForAll(needKgYear: number, r: PlantRecord): number | null {
   const per = kgPerM2(r);
   return per ? needKgYear / per : null;
+}
+
+/** How long after a planting's picking ends we still ask how its amount suited the family (step 9). */
+export const ASK_WITHIN_DAYS = 120;
+
+/** Finished plantings of foods the family eats that haven't been asked about yet, most recent first. */
+export function feedbackDue(plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, today: ISODate, foods: Set<string>, log: FeedbackLog):
+  { plantingId: string; foodId: string; ended: ISODate }[] {
+  const out: { plantingId: string; foodId: string; ended: ISODate }[] = [];
+  for (const p of plantings) {
+    const r = records[p.plantId];
+    const food = r && foodOf(r, foods);
+    if (!r || !food || log[food]?.[p.id]) continue;
+    const life = lifeOf({ id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn }, r, climate, today);
+    const done = life.picks.filter(k => toDay(k.last) < toDay(today)).pop();
+    const ended = done && p.removedOn && toDay(p.removedOn) < toDay(done.last) ? p.removedOn : done?.last;
+    if (ended && daysBetween(ended, today) <= ASK_WITHIN_DAYS) out.push({ plantingId: p.id, foodId: food, ended });
+  }
+  return out.sort((a, b) => toDay(b.ended) - toDay(a.ended));
 }

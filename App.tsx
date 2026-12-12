@@ -68,8 +68,8 @@ const LEARN = learnJson as LearnDoc[];
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }));
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });

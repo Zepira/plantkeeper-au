@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers } from '../answers';
-import { estimateConsumption } from '../consumption';
-import { HORIZON, feedMyFamily, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood } from '../family';
+import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
+import { HORIZON, feedbackDue, feedMyFamily, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -91,5 +91,29 @@ describe('feed my family', () => {
     const from = nextStart(get('tomato'), MELB, TODAY);
     expect(from).not.toBeNull();
     expect(from! >= TODAY).toBe(true);
+  });
+});
+
+describe('season-end feedback', () => {
+  it('asks once about each finished planting, for foods the family eats', () => {
+    const p = [at('tomato', '2025-10-01', 'old'), at('tomato', '2026-10-01', 'new'), at('basil', '2025-10-01', 'b')];
+    const foods = new Set(estimate.foods.map(f => f.id));
+    const due = feedbackDue(p, records, MELB, '2026-04-20', foods, {});
+    expect(due.map(d => d.plantingId)).toEqual(['old']);
+    expect(feedbackDue(p, records, MELB, '2026-04-20', foods, { tomato: { old: 'about right' } })).toEqual([]);
+    expect(feedbackDue(p, records, MELB, '2027-12-01', foods, {})).toEqual([]); // too long ago
+  });
+  it('moves a food\'s estimate and its category with the answers', () => {
+    const tomato = estimate.foods.find(f => f.id === 'tomato')!;
+    const after = applyFeedback(estimate, { tomato: { a: 'too much', b: 'too much', c: 'too much' } });
+    const t2 = after.foods.find(f => f.id === 'tomato')!;
+    expect(t2.kgPerYear.typical).toBeLessThan(tomato.kgPerYear.typical);
+    expect(t2.kgPerYear.typical).toBeGreaterThan(0);
+    expect(after.categories.salad.kgPerYear.typical).toBeCloseTo(estimate.categories.salad.kgPerYear.typical - (tomato.kgPerYear.typical - t2.kgPerYear.typical), 6);
+    expect(applyFeedback(estimate, {})).toEqual(estimate);
+  });
+  it('reads a stored log, dropping what it doesn\'t understand', () => {
+    expect(readFeedback({ tomato: { 'tomato-1': 'not enough', bad: 'meh' }, 'Bad Id': { x: 'too much' } })).toEqual({ tomato: { 'tomato-1': 'not enough' } });
+    expect(readFeedback(null)).toEqual({});
   });
 });

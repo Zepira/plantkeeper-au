@@ -191,8 +191,41 @@ export function feedbackMultiplier(answers: Feedback[]): number {
   const shrunk = 1 + (m - 1) * weight;
   return Math.min(4, Math.max(0.25, shrunk));
 }
-/** Where feedback will be kept and read (M5–M6). D1 ships only this interface. */
-export interface FeedbackStore {
-  answersFor(foodId: string): Promise<Feedback[]>;
-  record(foodId: string, answer: Feedback): Promise<void>;
+/**
+ * The family's season-end answers (M6), kept on the plan document: food id → planting id → answer, so each finished
+ * planting is asked about once.
+ */
+export type FeedbackLog = Record<string, Record<string, Feedback>>;
+export const FEEDBACK = ['too much', 'about right', 'not enough'] as const satisfies readonly Feedback[];
+
+/** Reads a stored log, dropping anything malformed. */
+export function readFeedback(raw: unknown): FeedbackLog {
+  const out: FeedbackLog = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [food, byPlanting] of Object.entries(raw as Record<string, unknown>)) {
+    if (!/^[a-z0-9-]{1,80}$/.test(food) || !byPlanting || typeof byPlanting !== 'object') continue;
+    for (const [pid, a] of Object.entries(byPlanting as Record<string, unknown>)) {
+      if (/^[a-z0-9-]{1,60}$/.test(pid) && (FEEDBACK as readonly string[]).includes(a as string)) (out[food] ??= {})[pid] = a as Feedback;
+    }
+  }
+  return out;
+}
+
+/** Step 9: each food's estimate scaled by its feedback multiplier; category totals move by the same amounts. */
+export function applyFeedback(e: Estimate, log: FeedbackLog): Estimate {
+  const categories = Object.fromEntries(Object.entries(e.categories).map(([g, c]) => [g, { kgPerYear: { ...c.kgPerYear }, tickedKgPerYear: { ...c.tickedKgPerYear } }])) as Estimate['categories'];
+  const foods = e.foods.map(f => {
+    const answers = Object.values(log[f.id] ?? {});
+    if (!answers.length) return f;
+    const m = feedbackMultiplier(answers);
+    const kgPerYear = scale(f.kgPerYear, m);
+    const delta = { low: kgPerYear.low - f.kgPerYear.low, typical: kgPerYear.typical - f.kgPerYear.typical, high: kgPerYear.high - f.kgPerYear.high };
+    const c = categories[f.category];
+    c.kgPerYear = add(c.kgPerYear, delta);
+    c.tickedKgPerYear = add(c.tickedKgPerYear, delta);
+    return { ...f, kgPerYear, kgPerWeek: scale(f.kgPerWeek, m), weekly: f.weekly.map(x => x * m), preserveKg: scale(f.preserveKg, m) };
+  });
+  const all = Object.values(categories).reduce((s, c) => s + c.kgPerYear.typical, 0);
+  const grow = Object.values(categories).reduce((s, c) => s + c.tickedKgPerYear.typical, 0);
+  return { ...e, foods, categories, growableShare: all > 0 ? grow / all : 0 };
 }
