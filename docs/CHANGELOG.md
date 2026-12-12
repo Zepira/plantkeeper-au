@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: fixes
+
+- Reopening the app on something that no longer exists (a bed or garden deleted on another device, a removed plant or lesson) no longer shows a blank page: it goes back to the nearest screen that still makes sense.
+
 ## Unreleased: M6 Feed my family
 
 - **Feed my family** (from the Plan page): how much of your vegetables and fruit your garden covers over the next 52 weeks, always as a range. Beginners see the low end, and a week's glut doesn't count toward another week's gap.
