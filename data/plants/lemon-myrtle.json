@@ -1,0 +1,126 @@
+{
+  "id": "lemon-myrtle",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Lemon myrtle", "aliases": ["lemon-scented myrtle", "lemon ironwood"] },
+    "latin": "Backhousia citriodora",
+    "family": "Myrtaceae",
+    "kind": "bush food",
+    "colour": "#8FA46A"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [20, 50], "firstPickYear": 2, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Buy a potted plant from a nursery; it's the easy way to start." },
+      { "method": "cutting", "ok": true, "beginnerFriendly": false, "notes": "Tip cuttings in early autumn, dipped in rooting hormone; they can be slow to strike." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "notes": "Seed is hard to germinate, and seedlings vary in how lemony they are." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 300, "betweenRows": 300 },
+    "squares": 100,
+    "heightCm": [200, 600],
+    "spreadCm": [200, 400],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "part", "sunHoursMin": 4, "water": "medium", "ph": [5, 6], "frost": "half-hardy", "heat": "medium", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 14, "growMax": 36, "frostTender": true },
+  "care": [
+    { "kind": "protect from frost", "when": { "climate": "before first frost" }, "howTo": "For the first few winters, cover young plants with frost cloth or keep pots under shelter.", "why": "Young plants are damaged by frost and cold wind; older ones cope better.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "whole life" }, "howTo": "Water deeply in dry spells, especially through summer.", "why": "It comes from rainforest and suffers in dry soil.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "mid" }, "howTo": "Keep a thick layer of leaf mulch or compost over the root area, clear of the trunk.", "why": "Copies the rainforest floor and keeps the roots cool and moist.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "spring", "part": "early" }, "howTo": "Scatter a slow-release native or organic fertiliser, or aged manure, and water it in.", "why": "It's slow growing and responds well to feeding.", "skill": "easy" },
+    { "kind": "prune", "when": { "season": "summer", "part": "late", "fromYear": 2 }, "howTo": "Trim the tips to keep it bushy and within reach, or clip it as a hedge. Use the cut leaves.", "why": "Keeps fresh leaves at picking height and stops it becoming a tall tree.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Look at new shoots for yellow powdery spots or twisted, dying tips, and report suspected myrtle rust to your state agency.", "why": "Myrtle rust attacks this tree's soft new growth.", "skill": "easy" },
+    { "kind": "repot", "when": { "everyYears": 2, "season": "spring" }, "howTo": "Move up a pot size or trim roots and refresh the mix.", "why": "Potted trees run out of room and food.", "skill": "moderate", "potsOnly": true }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 60,
+    "pickWeeks": 40,
+    "signs": "Mature, glossy leaves that smell strongly of lemon when crushed.",
+    "how": "Snip leafy tips as needed, never more than a third of the plant at once.",
+    "storage": "Use fresh, or dry flat at room temperature and keep in a sealed jar.",
+    "keepsDays": [5, 180]
+  },
+  "yield": null,
+  "permaculture": { "layer": "sub-canopy", "functions": ["pollinator attractor", "windbreak"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": { "companions": [], "apart": [] },
+  "kitchen": {
+    "eatParts": ["leaves"],
+    "uses": "Fresh or dried leaves flavour tea, fish, chicken, biscuits and ice cream.",
+    "mealTags": ["herb", "drink", "baking"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 4, "high": 8, "per": "each", "gramsPerUnit": 20, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["concentrated leaf oil (can irritate skin)"],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "The leaves are fine as food; keep bottled lemon myrtle oil away from children."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "A tough, slow tree that needs little once settled; young plants need shelter from frost.",
+    "mistakes": ["Planting a young tree in a frosty, windy spot.", "Letting it dry out in summer.", "Leaving it unpruned so the leaves end up out of reach."],
+    "firstYear": "Plant a nursery tree in a sheltered spot or a large pot, mulch well and keep it watered. Pick lightly from the second year."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-12" },
+        { "id": "anbg", "url": "https://anbg.gov.au/gnp/gnp14/backhousia-citriodora.html", "checked": "2026-12-12" }
+      ],
+      "life": [
+        { "id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-12", "note": "Slow growing evergreen tree. Lifespan is our estimate." }
+      ],
+      "start": [
+        { "id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-12", "note": "Cuttings best but slow; seed difficult." },
+        { "id": "anbg", "url": "https://anbg.gov.au/gnp/gnp14/backhousia-citriodora.html", "checked": "2026-12-12", "note": "Tip cuttings with rooting hormone." },
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12", "note": "Tip cuttings in early autumn, or seed." }
+      ],
+      "space": [
+        { "id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-12", "note": "Rarely over about 5 m in gardens; 20 m in the wild." },
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12", "note": "4–6 m around Sydney, 2–4 m around Melbourne; suits a large pot." },
+        { "id": "anbg", "url": "https://anbg.gov.au/gnp/gnp14/backhousia-citriodora.html", "checked": "2026-12-12", "note": "Up to 8 m; grows in a container indoors." }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12", "note": "pH 5–6, well-drained, needs water in summer." },
+        { "id": "anbg", "url": "https://anbg.gov.au/gnp/gnp14/backhousia-citriodora.html", "checked": "2026-12-12", "note": "Semi-shade, sheltered; survived -8 °C under canopy in Canberra." }
+      ],
+      "climate": [
+        { "id": "anbg", "url": "https://anbg.gov.au/gnp/gnp14/backhousia-citriodora.html", "checked": "2026-12-12", "note": "Slightly frost-tender when young. sowMin and growMax are our estimates." },
+        { "id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-12", "note": "Coastal Queensland rainforest; grown in cooler districts too." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/edible-aussies/9557470", "checked": "2026-12-12", "note": "Small tree or clipped hedge." }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12", "note": "Use leaves fresh or dried flat at room temperature. Timing is our estimate." }
+      ],
+      "kitchen": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/an-aussie-feast/11303618", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12" }
+      ],
+      "safety": [
+        { "id": "sga", "url": "https://sgaonline.org.au/lemon-myrtle-2", "checked": "2026-12-12", "note": "Concentrated oil may cause contact dermatitis." },
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Backhousia isn't listed." }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "low", "start": "high", "space": "high", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "high", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from ANPSA, ANBG, SGA and ABC Gardening Australia pages. The myrtle rust care task is not backed by a page read this session (government pages refused the fetch); see the gaps file."
+  }
+}

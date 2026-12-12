@@ -1,0 +1,1464 @@
+{
+  "$comment": "National per-person intake for the consumption model (docs/CONSUMPTION-MODEL.md), grams per person per day, low/typical/high. Drafted by Claude 12 Dec 2026; not verified. Retail figures are a floor: they miss home-grown food, eating out and some markets, and are not reduced for waste. Food 'typical' values are ABS group figures split by Hort Innovation per-commodity shares; Hort Innovation figures are single cited facts and need its permission before shipping (docs/gaps-pending/consumption.md). Category totals include foods not in the catalogue, so the model can keep their share. Herbs and minor foods are assumptions (confidence low). 'season' and 'storage' are judgements: ABS Table 1.2 (monthly, 2024-25) shows leaf and stalk vegetables about 15% above average in summer (Jan 14.4 g vs Jul 10.7 g) and brassicas about 15% above in winter (Jul 14.3 g vs Dec 10.5 g), while tomatoes, carrots and potatoes vary by under 10%, which supports a mild seasonal lean; storage = keeps for weeks after harvest (on the shelf, in the fridge or on the tree).",
+  "checked": "2026-12-12",
+  "categories": {
+    "salad": {
+      "gPerPersonDay": {
+        "low": 43.5,
+        "typical": 54.3,
+        "high": 87.5
+      },
+      "basis": "ABS 2024-25 retail vegetables total 180.9 g a day per person, split into PlantKeeper's categories by AUSNUT group and, where a group mixes categories, by Hort Innovation's 2024/25 fresh supply shares. Includes foods PlantKeeper doesn't grow (in brackets in the working: (avocado)). Low = 0.8 x typical; high = the sum of each part's high (see the foods' basis).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: AUSNUT groups 244, 246, 247 and 248"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "2024/25 fresh supply per person, single figures per food (see foods)"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium"
+    },
+    "cooking veg": {
+      "gPerPersonDay": {
+        "low": 32.0,
+        "typical": 39.9,
+        "high": 63.3
+      },
+      "basis": "ABS 2024-25 retail vegetables total 180.9 g a day per person, split into PlantKeeper's categories by AUSNUT group and, where a group mixes categories, by Hort Innovation's 2024/25 fresh supply shares. Includes foods PlantKeeper doesn't grow (in brackets in the working: (English spinach), (celery), (leafy Asian vegetable), (fennel), (frozen and other peas and beans), (mushroom), (sweet corn), (eggplant), (chilli), (leek), (mixed and other vegetables), (cabbage, cauliflower, broccoli and other brassicas), (vegetable dishes)). Low = 0.8 x typical; high = the sum of each part's high (see the foods' basis). Celery, mushrooms, sweet corn and all of 'Dishes where vegetable is the major component' (5.7 g, which includes some salads) are counted here: a judgement.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: AUSNUT groups 242, 244, 245, 247, 248 and 249"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "2024/25 fresh supply per person, single figures per food"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium"
+    },
+    "roots and storage": {
+      "gPerPersonDay": {
+        "low": 68.9,
+        "typical": 86.1,
+        "high": 115.4
+      },
+      "basis": "ABS 2024-25 retail vegetables total 180.9 g a day per person, split into PlantKeeper's categories by AUSNUT group and, where a group mixes categories, by Hort Innovation's 2024/25 fresh supply shares. Includes foods PlantKeeper doesn't grow (in brackets in the working: (parsnip and other roots), (onion)). Low = 0.8 x typical; high = the sum of each part's high (see the foods' basis). Onions and pumpkin are counted here as storage foods.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: AUSNUT groups 241, 243, 247 and 248"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "2024/25 fresh supply per person, single figures per food"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium"
+    },
+    "herbs": {
+      "gPerPersonDay": {
+        "low": 1.2,
+        "typical": 2.7,
+        "high": 5.4
+      },
+      "basis": "No national figure by herb. Typical = the sum of the herb assumptions (about 3 g of fresh herb per person per use x uses a week; woody herbs 1-2 g) plus 0.3 g a day for herbs not in the catalogue. Low = Hort Innovation's national fresh supply of parsley and other fresh herbs, 0.42 kg a year per person (about 1.2 g a day across all channels), which is lower because many households use few fresh herbs and home-grown herbs aren't counted. High = 2 x typical. Assumption.",
+      "sources": [
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year"
+        },
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Fresh herbs are AUSNUT 24403 inside 'Leaf and stalk vegetables'; not published separately"
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low"
+    },
+    "fruit": {
+      "gPerPersonDay": {
+        "low": 110.5,
+        "typical": 138.1,
+        "high": 179.5
+      },
+      "basis": "Typical = ABS 2024-25 'Fruit products' total, 138.1 g a day per person (fresh, canned, dried and fruit dishes; excludes juice, and avocado, which ABS counts as a vegetable and PlantKeeper counts in salad). Includes all fruit not in the catalogue (bananas 13.42 kg a year and melons 9.26 kg a year per person by Hort Innovation's 2024/25 supply figures, oranges, mandarins, grapes, stone fruit...). Low = 0.8 x typical; high = 1.3 x typical (Hort Innovation's 2024/25 fresh fruit supply per person excluding avocado and olives, about 172 g a day across all channels, sits just under this).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Fruit products (AUSNUT 16), 138.1 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: all fruit 69.58 kg a year (includes avocado 4.64 kg and olives 2.23 kg)"
+        }
+      ],
+      "confidence": "high"
+    }
+  },
+  "foods": [
+    {
+      "id": "tomato",
+      "category": "salad",
+      "gPerPersonDay": {
+        "low": 18.4,
+        "typical": 23.0,
+        "high": 29.9
+      },
+      "basis": "Typical = ABS 2024-25 'Tomato and tomato products' (23.0 g a day), which includes canned tomatoes, paste and similar, all of which home-grown tomatoes can replace. Hort Innovation's fresh tomato supply (8.06 kg a year, about 22 g a day across all channels) is close. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste). Note: passata the family makes is added separately as a preserve, so a little of it may be counted twice.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Tomato and tomato products (AUSNUT 246), 23.0 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: tomato 8.06 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "high",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "potato",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 31.4,
+        "typical": 39.2,
+        "high": 51.0
+      },
+      "basis": "Typical = ABS 2024-25 'Potatoes, chips and other potato products' (39.2 g a day), which includes frozen chips and other products as sold. Hort Innovation's fresh potato supply is 16.86 kg a year (about 46 g a day across all channels). High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Potatoes, chips and other potato products (AUSNUT 241), 39.2 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: potato 16.86 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "high",
+      "storage": true,
+      "season": "winter"
+    },
+    {
+      "id": "carrot",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 11.3,
+        "typical": 14.1,
+        "high": 19.9
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Carrot and similar root vegetables (AUSNUT 243), 21.5 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: carrot 7.26 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "beetroot",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 0.4,
+        "typical": 0.51,
+        "high": 0.71
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Carrot and similar root vegetables (AUSNUT 243), 21.5 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: beetroot 0.26 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "low",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "sweet-potato",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 4.9,
+        "typical": 6.1,
+        "high": 8.6
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Carrot and similar root vegetables (AUSNUT 243), 21.5 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: sweet-potato 3.14 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": true,
+      "season": "winter"
+    },
+    {
+      "id": "radish",
+      "category": "salad",
+      "gPerPersonDay": {
+        "low": 0.2,
+        "typical": 0.5,
+        "high": 1.0
+      },
+      "basis": "No national figure for radish (it sits inside ABS 'Carrot and similar root vegetables' and Hort Innovation has no radish page). Assumed about 0.5 g a day per person (roughly one 250 g bunch per person every 16 weeks); the other foods in that ABS group are scaled down to make room. Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Carrot and similar root vegetables (AUSNUT 243), 21.5 g; radish is AUSNUT 24302"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "lettuce",
+      "category": "salad",
+      "gPerPersonDay": {
+        "low": 7.0,
+        "typical": 8.8,
+        "high": 24.2
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste). Lettuce here = head lettuce plus Hort Innovation's 'leafy salad vegetable' (baby leaf and salad mixes, which include baby spinach). The ABS leaf-and-stalk group is less than half of what Hort Innovation's supply figures imply, so the range is wide.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Leaf and stalk vegetables (AUSNUT 244), 12.7 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: head lettuce 5.85 kg and leafy salad vegetable 2.98 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "silverbeet",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 0.06,
+        "typical": 0.07,
+        "high": 0.38
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit.  Hort Innovation reports English spinach, silverbeet and kale together (0.21 kg a year); this record assumes a third each. High = twice the usual rule, because bunched greens are probably under-recorded. Low confidence.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Leaf and stalk vegetables (AUSNUT 244), 12.7 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: English spinach/silverbeet/kale 0.21 kg a year (combined)"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "kale",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 0.06,
+        "typical": 0.07,
+        "high": 0.38
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit.  Hort Innovation reports English spinach, silverbeet and kale together (0.21 kg a year); this record assumes a third each. High = twice the usual rule, because bunched greens are probably under-recorded. Low confidence.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Leaf and stalk vegetables (AUSNUT 244), 12.7 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: English spinach/silverbeet/kale 0.21 kg a year (combined)"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "asparagus",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 0.19,
+        "typical": 0.24,
+        "high": 0.66
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Leaf and stalk vegetables (AUSNUT 244), 12.7 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: asparagus 0.24 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "warrigal-greens",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 0,
+        "typical": 0.02,
+        "high": 0.1
+      },
+      "basis": "No national figure; warrigal greens are rarely sold (AUSNUT lists them as a wild-harvested vegetable, 24001). Assumed almost nil nationally (0.02 g a day); families who tick it will mostly gain share moved from other greens. Assumption.",
+      "sources": [
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "beans",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 1.8,
+        "typical": 2.2,
+        "high": 2.9
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Peas and beans (AUSNUT 245), 5.2 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: beans 0.99 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "snow-peas",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 0.3,
+        "typical": 0.38,
+        "high": 0.49
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste). Hort Innovation's fresh peas figure (0.17 kg a year) is mostly snow peas and sugar snaps sold fresh; garden peas go mainly to freezing. Taken as snow peas plus sugar snaps.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Peas and beans (AUSNUT 245), 5.2 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: peas (fresh, incl. snow peas) 0.17 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "pumpkin",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 6.1,
+        "typical": 7.6,
+        "high": 11.1
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Other fruiting vegetables (AUSNUT 247), 38.8 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: pumpkin 4.04 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": true,
+      "season": "winter"
+    },
+    {
+      "id": "capsicum",
+      "category": "salad",
+      "gPerPersonDay": {
+        "low": 4.4,
+        "typical": 5.4,
+        "high": 7.9
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Other fruiting vegetables (AUSNUT 247), 38.8 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: capsicum 2.9 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "cucumber",
+      "category": "salad",
+      "gPerPersonDay": {
+        "low": 5.9,
+        "typical": 7.4,
+        "high": 10.7
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Other fruiting vegetables (AUSNUT 247), 38.8 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: cucumber 3.92 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "zucchini",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 1.9,
+        "typical": 2.4,
+        "high": 3.5
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Other fruiting vegetables (AUSNUT 247), 38.8 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: zucchini 1.29 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "garlic",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 0.82,
+        "typical": 1.0,
+        "high": 1.3
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Other vegetables and vegetable combinations (AUSNUT 248), 22.2 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: garlic 0.46 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "spring-onion",
+      "category": "salad",
+      "gPerPersonDay": {
+        "low": 0.1,
+        "typical": 0.5,
+        "high": 1.0
+      },
+      "basis": "No separate national consumption figure. Hort Innovation counts shallots and spring onions inside onions (1,107 t produced in 2024/25, which would be only about 0.1 g a day per person, so that is the low). Assumed about 0.5 g a day (one 150 g bunch per person every 10 weeks). Counted inside the ABS 'other vegetables' group (AUSNUT 24802 onion, leek and garlic). Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25: Other vegetables and vegetable combinations (AUSNUT 248), 22.2 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25: shallots and spring onions, 1,107 t production (inside onion)"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "apple",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 14.6,
+        "typical": 18.3,
+        "high": 23.8
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Pome fruit (AUSNUT 161), 22.6 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: apple 7.76 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "strawberry",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 4.8,
+        "typical": 6.1,
+        "high": 7.9
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Berry fruit (AUSNUT 162), 14.5 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: strawberry 2.57 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "passionfruit",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 0.3,
+        "typical": 0.38,
+        "high": 0.49
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste).",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Tropical and subtropical fruit (AUSNUT 165), 39.7 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: passionfruit 0.18 kg a year"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "medium",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "lemon",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 1.6,
+        "typical": 2.0,
+        "high": 4.5
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste). Hort Innovation reports lemons and limes together; split 63% by their share of 2024/25 production (lemons 63%, limes 37%), assuming supply follows production.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Citrus fruit (AUSNUT 163), 18.9 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: lemon/lime 2.59 kg a year; production by variety 2024/25: lemons 63%, limes 37%"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "low",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "lime",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 0.95,
+        "typical": 1.2,
+        "high": 2.6
+      },
+      "basis": "Typical = the ABS 2024-25 retail figure for the food's AUSNUT group, split between the foods in that group in proportion to Hort Innovation's 2024/25 fresh supply per person (retail share only: 81% of fresh vegetable supply, 86% of fresh fruit supply, Hort Innovation 2024/25). If the split foods add up to more than the ABS group, all are scaled down to fit. High = the larger of typical x 1.3 and Hort Innovation's full fresh supply per person (retail plus food service, before household waste); retail scanner data misses eating out, home-grown produce and some markets. Low = typical x 0.8 (retail figures are not reduced for household waste). Hort Innovation reports lemons and limes together; split 37% by their share of 2024/25 production (lemons 63%, limes 37%), assuming supply follows production.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-12",
+          "note": "Table 1.1, 2024-25, mean daily grams per capita: Citrus fruit (AUSNUT 163), 18.9 g"
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: lemon/lime 2.59 kg a year; production by variety 2024/25: lemons 63%, limes 37%"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        }
+      ],
+      "confidence": "low",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "fig",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 0.09,
+        "typical": 0.3,
+        "high": 0.9
+      },
+      "basis": "No national figure (Hort Innovation has no fig page; ABS counts fresh figs in 'Tropical and subtropical fruit', AUSNUT 16501). Assumed about 0.3 g a day per person (a few figs a year); fresh figs are a short-season, mostly specialty purchase. Assumption.",
+      "sources": [
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "feijoa",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 0.03,
+        "typical": 0.1,
+        "high": 0.3
+      },
+      "basis": "No national figure (AUSNUT 16502; no Hort Innovation page). Feijoas are rarely sold in shops; assumed about 0.1 g a day nationally. Assumption.",
+      "sources": [
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "mulberry",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 0.01,
+        "typical": 0.05,
+        "high": 0.15
+      },
+      "basis": "No national figure (AUSNUT 16201 berry fruit; no Hort Innovation page). Fresh mulberries are rarely sold because they do not travel; assumed about 0.05 g a day nationally. Assumption.",
+      "sources": [
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "rhubarb",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 0.09,
+        "typical": 0.3,
+        "high": 0.9
+      },
+      "basis": "No national figure (AUSNUT counts rhubarb as 'Other fruit', 16601; no Hort Innovation page). Assumed about 0.3 g a day per person (roughly one 500 g bunch a year for every 4 people). Assumption.",
+      "sources": [
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-12",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "basil",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.19,
+        "typical": 0.43,
+        "high": 0.86
+      },
+      "basis": "No national figure for this herb. Assumed 1.0 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.43 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "parsley",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.19,
+        "typical": 0.43,
+        "high": 0.86
+      },
+      "basis": "No national figure for this herb. Assumed 1.0 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.43 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "coriander",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.14,
+        "typical": 0.32,
+        "high": 0.64
+      },
+      "basis": "No national figure for this herb. Assumed 0.75 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.32 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "mint",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.1,
+        "typical": 0.21,
+        "high": 0.43
+      },
+      "basis": "No national figure for this herb. Assumed 0.5 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.21 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "chives",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.1,
+        "typical": 0.21,
+        "high": 0.43
+      },
+      "basis": "No national figure for this herb. Assumed 0.5 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.21 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "rosemary",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.03,
+        "typical": 0.07,
+        "high": 0.14
+      },
+      "basis": "No national figure for this herb. Assumed 0.5 use(s) a week x 1 g of fresh herb per person per use (woody herb: a sprig or leaf weighs less than a soft-herb handful) = 0.07 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "thyme",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.03,
+        "typical": 0.07,
+        "high": 0.14
+      },
+      "basis": "No national figure for this herb. Assumed 0.5 use(s) a week x 1 g of fresh herb per person per use (woody herb: a sprig or leaf weighs less than a soft-herb handful) = 0.07 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "oregano",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.04,
+        "typical": 0.09,
+        "high": 0.17
+      },
+      "basis": "No national figure for this herb. Assumed 0.3 use(s) a week x 2 g of fresh herb per person per use (woody herb: a sprig or leaf weighs less than a soft-herb handful) = 0.09 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "sage",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.03,
+        "typical": 0.06,
+        "high": 0.11
+      },
+      "basis": "No national figure for this herb. Assumed 0.2 use(s) a week x 2 g of fresh herb per person per use (woody herb: a sprig or leaf weighs less than a soft-herb handful) = 0.06 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "lemongrass",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.04,
+        "typical": 0.09,
+        "high": 0.17
+      },
+      "basis": "No national figure for this herb. Assumed 0.2 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.09 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "vietnamese-mint",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.04,
+        "typical": 0.09,
+        "high": 0.17
+      },
+      "basis": "No national figure for this herb. Assumed 0.2 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.09 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "garlic-chives",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.06,
+        "typical": 0.13,
+        "high": 0.26
+      },
+      "basis": "No national figure for this herb. Assumed 0.3 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.13 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "perennial-basil",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.06,
+        "typical": 0.13,
+        "high": 0.26
+      },
+      "basis": "No national figure for this herb. Assumed 0.3 use(s) a week x 3 g of fresh herb per person per use (about a small handful) = 0.13 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "lemon-myrtle",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.01,
+        "typical": 0.01,
+        "high": 0.03
+      },
+      "basis": "No national figure for this herb. Assumed 0.1 use(s) a week x 1 g of fresh herb per person per use (woody herb: a sprig or leaf weighs less than a soft-herb handful) = 0.01 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "flat"
+    },
+    {
+      "id": "nasturtium",
+      "category": "herbs",
+      "gPerPersonDay": {
+        "low": 0.02,
+        "typical": 0.04,
+        "high": 0.09
+      },
+      "basis": "No national figure for this herb. Assumed 0.1 use(s) a week x 3 g of fresh leaves or flowers per person per use (about a small handful) = 0.04 g a day. Low = 0.45 x typical, so that all herbs together match the national fresh-herb supply; high = 2 x typical for heavy users (pesto, salads). Assumption.",
+      "sources": [
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-12",
+          "note": "PlantKeeper assumption, not a published figure."
+        },
+        {
+          "id": "hort-innovation-handbook",
+          "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+          "checked": "2026-12-12",
+          "note": "Hort Innovation 2024/25 fresh supply per person: parsley and other fresh herbs 0.42 kg a year (used only to set the low)"
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    }
+  ]
+}

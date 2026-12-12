@@ -3,9 +3,10 @@ import { GestureResponderEvent, Platform, Pressable, Text, View } from 'react-na
 import Svg, { Defs, G, LinearGradient, Line, Path, Rect, Stop, Text as SvgText } from 'react-native-svg';
 import { ArrowsHorizontal, Play, Snowflake, Stop as StopIcon } from 'phosphor-react-native';
 import SunCalc from 'suncalc';
+import type { Batch } from '../domain/succession';
 import type { Climate, Cycle, Plant } from '../domain/types';
 import { YEAR_W, muggyAt } from '../domain/windows';
-import { COLOUR } from '../domain/plants';
+import { colourOf } from '../domain/plants';
 import { MONTHS, dateOfWeek, monthWeek, shortDate, todayWeek } from './util';
 import { F, SANS, SANS_SEMI, T, card, text } from './theme';
 
@@ -22,8 +23,8 @@ const clampWeek = (w: number) => (Number.isFinite(w) ? Math.max(0, Math.min(YEAR
  * last-frost line; here the line is drawn only where the postcode actually gets frost, and hot and humid months are
  * shaded too.
  */
-export function Year({ plants, cycles, climate, week, setWeek, width }: {
-  plants: Plant[]; cycles: Record<string, Cycle | null>; climate: Climate; week: number; setWeek: (w: number) => void; width: number;
+export function Year({ plants, cycles, batches, climate, week, setWeek, width }: {
+  plants: Plant[]; cycles: Record<string, Cycle | null>; batches?: Record<string, Batch[]>; climate: Climate; week: number; setWeek: (w: number) => void; width: number;
 }) {
   const [playing, setPlaying] = useState(false);
   const raf = useRef(0);
@@ -67,12 +68,13 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
   };
 
   const bandY = narrow ? 24 : (rowH - 38) / 2, bandH = narrow ? 24 : 38;
-  const bar = (key: string, from: number, to: number, fill: string, capL: boolean, capR: boolean) => {
+  const bar = (key: string, from: number, to: number, fill: string, capL: boolean, capR: boolean, slot = 0, slots = 1) => {
     const a = ((from % YEAR_W) + YEAR_W) % YEAR_W, len = to - from;
     if (!(len > 0)) return null;
     const parts: [number, number, boolean, boolean][] = a + len <= YEAR_W ? [[a, a + len, capL, capR]] : [[a, YEAR_W, capL, false], [0, a + len - YEAR_W, false, capR]];
     return parts.map(([f, t, l, r], i) => {
-      const x0 = x(f), w = Math.max(3, x(t) - x0), rl = l ? Math.min(10, w / 2) : 0, rr = r ? Math.min(10, w / 2) : 0, y = bandY, h = bandH;
+      const gap = slots > 1 ? 2 : 0, h = (bandH - gap * (slots - 1)) / slots, y = bandY + slot * (h + gap);
+      const x0 = x(f), w = Math.max(3, x(t) - x0), rl = l ? Math.min(10, w / 2, h / 2) : 0, rr = r ? Math.min(10, w / 2, h / 2) : 0;
       const d = `M${x0 + rl},${y}H${x0 + w - rr}${rr ? `a${rr},${rr} 0 0 1 ${rr},${rr}` : ''}V${y + h - rr}${rr ? `a${rr},${rr} 0 0 1 ${-rr},${rr}` : ''}H${x0 + rl}${rl ? `a${rl},${rl} 0 0 1 ${-rl},${-rl}` : ''}V${y + rl}${rl ? `a${rl},${rl} 0 0 1 ${rl},${-rl}` : ''}Z`;
       return <Path key={key + i} d={d} fill={fill} />;
     });
@@ -139,9 +141,13 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
                   : <SvgText x={0} y={rowH / 2 + 6} fontSize={19} fill={c ? T.ink : T.ink2} fontFamily={SANS}>{p.name}</SvgText>}
                 {c ? (
                   <G>
-                    {c.punnets != null && bar('a', c.punnets, c.out, T.punnets, true, false)}
-                    {bar('b', c.out, c.pickStart, T.grow, c.punnets == null, false)}
-                    {bar('c', c.pickStart, c.pickEnd, COLOUR[p.id] || '#B8923A', false, true)}
+                    {(batches?.[p.id]?.length ? batches[p.id].map(b => b.cycle) : [c]).map((cy, k, all) => (
+                      <G key={k}>
+                        {cy.punnets != null && bar(`a${k}`, cy.punnets, cy.out, T.punnets, true, false, k, all.length)}
+                        {bar(`b${k}`, cy.out, cy.pickStart, T.grow, cy.punnets == null, false, k, all.length)}
+                        {bar(`c${k}`, cy.pickStart, cy.pickEnd, colourOf(p), false, true, k, all.length)}
+                      </G>
+                    ))}
                   </G>
                 ) : !narrow && <SvgText x={labelW + 8} y={rowH / 2 + 5} fontSize={14} fill={T.ink2} fontFamily={SANS}>Not suited to this climate</SvgText>}
               </G>
@@ -158,7 +164,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
             <Snowflake size={16} color={T.frost} weight="bold" />
           </View>
         )}
-        <View pointerEvents="none" style={{ position: 'absolute', left: x(week) - 28, top: headH + bodyH / 2 - 28, width: 56, height: 56, borderRadius: 999, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }}>
+        <View pointerEvents="none" style={{ position: 'absolute', left: x(week) - 28, top: headH + bodyH / 2 - 28, width: 56, height: 56, borderRadius: 999, backgroundColor: T.white, alignItems: 'center', justifyContent: 'center', shadowColor: T.shadow, shadowOpacity: 0.14, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }}>
           <ArrowsHorizontal size={22} color={T.ink} />
         </View>
       </View>
@@ -168,7 +174,7 @@ export function Year({ plants, cycles, climate, week, setWeek, width }: {
           {frostWeek != null && <Legend swatch={<View style={{ width: 0, height: 16, borderLeftWidth: 1.5, borderStyle: 'dashed', borderColor: T.frost }} />} word="Last frost" />}
           <Legend swatch={<Swatch c={T.punnets} />} word="In punnets" />
           <Legend swatch={<Swatch c={T.grow} />} word="Growing" />
-          <Legend swatch={<Swatch c="#C2452D" />} word="Ready to pick" />
+          <Legend swatch={<Swatch c={T.pick} />} word="Ready to pick" />
           {hot.some(h => h > 0) && <Legend swatch={<Swatch c={T.heat} faint />} word="Hot" />}
           {muggy.some(Boolean) && <Legend swatch={<Swatch c={T.humid} faint />} word="Humid" />}
         </View>

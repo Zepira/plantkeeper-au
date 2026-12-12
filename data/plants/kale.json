@@ -1,0 +1,384 @@
+{
+  "id": "kale",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Kale",
+      "aliases": [
+        "Borecole",
+        "Cavolo nero",
+        "Tuscan kale",
+        "Collards"
+      ]
+    },
+    "latin": "Brassica oleracea (Acephala Group)",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#3F6B5C"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      2
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 7,
+        "germDays": [
+          5,
+          10
+        ],
+        "notes": "Sow thickly in fine seed-raising mix and thin later."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Often patchy in beds; only when the soil is not hot."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 60
+    },
+    "squares": 2,
+    "heightCm": [
+      40,
+      90
+    ],
+    "spreadCm": [
+      40,
+      60
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 7,
+    "growMax": 27,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply when the top of the soil is dry.",
+      "why": "Steady moisture gives tender leaves.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Mulch around the plants, clear of the stems.",
+      "why": "Holds moisture in the soil.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in fish emulsion or seaweed, or scatter a little aged manure.",
+      "why": "Leafy crops need steady nitrogen.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "transplant",
+        "weeks": 0
+      },
+      "howTo": "Cover with fine insect netting in warm weather.",
+      "why": "Stops cabbage white butterflies laying eggs.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check under leaves for green caterpillars, cabbage aphids and harlequin bugs; pick or hose them off.",
+      "why": "Caterpillars can strip a plant in days.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pick a few outer leaves from each plant.",
+      "why": "The top keeps growing and cropping for months.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 56,
+    "pickWeeks": 16,
+    "signs": "Outer leaves are hand-sized or bigger.",
+    "how": "Snap lower outer leaves off at the stem, leaving the top growing.",
+    "storage": "In a bag in the fridge.",
+    "keepsDays": [
+      4,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "mint",
+        "why": "Mint is said to deter cabbage white butterflies; grow it in a pot nearby.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves"
+    ],
+    "uses": "Kale chips, stir-fries, soups and smoothies; young leaves raw in salads.",
+    "mealTags": [
+      "stir-fry",
+      "soup",
+      "salad",
+      "snack"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3.5,
+      "high": 5,
+      "per": "bunch",
+      "gramsPerUnit": 250,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat. Raw kale is best in small amounts for anyone with thyroid problems."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Hardy and crops for months in cool weather; caterpillars are the main fight.",
+    "mistakes": [
+      "Planting in summer heat.",
+      "Not checking under leaves for caterpillars.",
+      "Picking the growing top."
+    ],
+    "firstYear": "Plant a few seedlings in autumn and pick the outer leaves all winter."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/kale/9672574",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-kale/105275424",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/growing-kale/9429812",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/kale/9672574",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/growing-kale/9427454",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12",
+          "note": "Varieties only; spacing, height and pot size are estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-kale/105275424",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-kale/105275424",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-kale/105275424",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/kale/9672574",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-kale/105275424",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-kale/105275424",
+          "checked": "2026-12-12",
+          "note": "Thyroid note. Kale is not listed by ASPCA, so pets are unknown."
+        }
+      ]
+    },
+    "fieldSources": {
+      "start.methods": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/growing-kale/9427454",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "high",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "harvest": "high",
+      "safety": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "sowMin and growMax are our estimates from cool-season advice (SGA, ABC), not a published threshold."
+  }
+}

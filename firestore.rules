@@ -2,10 +2,16 @@ rules_version = '2';
 // Rules for the new PlantKeeper web app.
 //
 // This Firestore database is shared with the 2024 PlantKeeper app (collections: users, userGardens, userPlants, plants).
-// Publishing a rules file REPLACES all existing rules, so do not publish this file as it is. Copy the two match blocks
-// marked NEW into the rules already in the console (Firestore → Rules), next to what is there, and publish that.
+// Publishing a rules file REPLACES all existing rules, so do not publish this file as it is. Copy the ownUserTree function and
+// the match blocks marked NEW into the rules already in the console (Firestore → Rules), next to what is there, and publish that.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // NEW: @zepira/config ownUserTree (packages/config/firebase/ownUserTree.rules). Paste unchanged;
+    // npm run rules checks every app's copy. Each user reads and writes only users/{uid}/**.
+    function ownUserTree(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
 
     // NEW: the plant table. Anyone can read it; only the seed script (admin) writes it.
     match /plantCatalogue/{plantId} {
@@ -15,11 +21,26 @@ service cloud.firestore {
 
     // NEW: a person's own saved plans. Nobody else can read or change them.
     match /users/{uid}/plans/{planId} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'updatedAt'])
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'prices', 'answers', 'stagger', 'updatedAt'])
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
-        && request.resource.data.selected is list && request.resource.data.selected.size() <= 100;
+        && request.resource.data.selected is list && request.resource.data.selected.size() <= 100
+        && (!('prices' in request.resource.data) || (request.resource.data.prices is map && request.resource.data.prices.size() <= 300))
+        && (!('answers' in request.resource.data) || (request.resource.data.answers is map && request.resource.data.answers.size() <= 20))
+        && (!('stagger' in request.resource.data) || request.resource.data.stagger is bool);
+    }
+
+    // NEW: a person's own plants (rare varieties, gaps in the catalogue). Only they can see them.
+    match /users/{uid}/plants/{plantId} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && plantId.matches('own-[a-z0-9-]{1,60}')
+        && request.resource.data.id == plantId
+        && request.resource.data.schemaVersion == 2
+        && request.resource.data.keys().hasOnly(['id', 'schemaVersion', 'identity', 'life', 'start', 'space', 'site', 'climate',
+             'care', 'harvest', 'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree', 'provenance'])
+        && request.resource.data.provenance.verified == false;
     }
   }
 }

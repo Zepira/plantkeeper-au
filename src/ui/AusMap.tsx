@@ -45,12 +45,12 @@ export function AusMap({ points, chosen, onPick, width }: { points: MapPoint[]; 
   return (
     <View style={{ width, height: H * scale }}>
       <Svg width={width} height={H * scale} viewBox={`0 0 ${W} ${H}`} accessibilityLabel="Map of Australia's growing zones. Type a postcode or tap the map.">
-        <Path d={OUTLINE} fill="#FFFFFF" fillOpacity={0.6} stroke={T.sage2} strokeOpacity={0.45} strokeWidth={1} />
+        <Path d={OUTLINE} fill={T.white} fillOpacity={0.6} stroke={T.sage2} strokeOpacity={0.45} strokeWidth={1} />
         <Dots points={points} onPick={onPick} />
         {pin && chosen && (
           <G>
-            <Circle cx={pin[0]} cy={pin[1] + 3} r={11} fill="rgba(22,22,23,0.25)" />
-            <Circle cx={pin[0]} cy={pin[1]} r={10} fill="#FFFFFF" stroke="#161617" strokeWidth={2} />
+            <Circle cx={pin[0]} cy={pin[1] + 3} r={11} fill={T.pinShadow} />
+            <Circle cx={pin[0]} cy={pin[1]} r={10} fill={T.white} stroke={T.pin} strokeWidth={2} />
             <Circle cx={pin[0]} cy={pin[1]} r={4.5} fill={ZONES[zoneOf(chosen)].colour} />
           </G>
         )}

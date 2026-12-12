@@ -1,0 +1,388 @@
+{
+  "id": "mint",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Mint",
+      "aliases": [
+        "Spearmint",
+        "Common mint",
+        "Garden mint"
+      ]
+    },
+    "latin": "Mentha spp.",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#5B9673"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Stem pieces root in a glass of water."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Cut a rooted piece off an existing clump."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Seed-grown mint varies; most mint is grown from plants or cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 45
+    },
+    "squares": 2,
+    "heightCm": [
+      30,
+      60
+    ],
+    "spreadCm": [
+      60,
+      100
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 35,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "high",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the mix damp; stand the pot in a saucer in hot weather.",
+      "why": "Mint wilts fast in dry soil.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in worm tea or liquid seaweed.",
+      "why": "Steady food keeps fresh leaves coming.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pick stems often, just above a pair of leaves.",
+      "why": "Keeps it bushy and under control.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for orange rust spots under the leaves and cut off affected stems.",
+      "why": "Rust spreads quickly in damp weather.",
+      "skill": "easy"
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "Cut the stems almost to the soil.",
+      "why": "Clears tired growth; fresh shoots come in spring.",
+      "skill": "easy"
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Lift it, cut the root ball into halves or quarters and replant one piece in fresh mix.",
+      "why": "Roots fill the pot and growth slows.",
+      "skill": "moderate",
+      "potsOnly": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 30,
+    "pickWeeks": 30,
+    "signs": "Stems are 15 cm or longer with plenty of leaves.",
+    "how": "Snip stems just above a pair of leaves.",
+    "storage": "Stems in a glass of water, or wrapped in damp paper in the fridge.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "kale",
+        "why": "Said to deter cabbage white butterflies; keep the mint in a pot nearby.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves"
+    ],
+    "uses": "Tea, salads, sauces, drinks and Asian dishes.",
+    "mealTags": [
+      "drink",
+      "salad",
+      "herb",
+      "sauce"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 40,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "mild",
+      "cats": "mild",
+      "horses": "mild",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Very hard to kill if kept damp; the main job is keeping it contained.",
+    "mistakes": [
+      "Planting it straight into a bed, where it spreads by runners.",
+      "Letting the pot dry out."
+    ],
+    "firstYear": "Buy one plant, put it in a big pot, and pick it often."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mint",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/controlling-mint/13353612",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/controlling-mint/13353612",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/controlling-mint/13353612",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/controlling-mint/13353612",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mint",
+          "checked": "2026-12-12",
+          "note": "Listed toxic to dogs, cats and horses (essential oils); vomiting and diarrhoea after large amounts. Set as mild."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "high",
+      "start": "high",
+      "space": "medium",
+      "site": "high",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "medium",
+      "value": "low",
+      "beginner": "medium",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype. Repot interval of two years not confirmed on a page read in this session."
+  }
+}

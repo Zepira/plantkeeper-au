@@ -1,0 +1,380 @@
+{
+  "id": "lavender",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Lavender",
+      "aliases": [
+        "English lavender"
+      ]
+    },
+    "latin": "Lavandula angustifolia",
+    "family": "Lamiaceae",
+    "kind": "flower",
+    "colour": "#6C5CA3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Soft tip cuttings with a heel, or half-hardened cuttings; take off flowers first."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 12,
+        "sowDepthMm": 2,
+        "germTempC": [
+          15,
+          22
+        ],
+        "germDays": [
+          14,
+          42
+        ],
+        "needs": [
+          "stratify"
+        ],
+        "notes": "Slow and variable, and seedlings may not match the parent."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 60
+    },
+    "squares": 2,
+    "heightCm": [
+      40,
+      80
+    ],
+    "spreadCm": [
+      40,
+      80
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 35,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "high",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water while it settles in, then only in long dry spells.",
+      "why": "Established plants root deep and hate wet feet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Trim the whole bush by about a third, always leaving green leaves; never cut into bare old wood.",
+      "why": "Keeps it compact; old wood often won't regrow.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Scatter a little dolomite lime; skip rich fertiliser.",
+      "why": "Likes slightly alkaline soil and flowers better lean.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Scatter a little dolomite lime again.",
+      "why": "Keeps the soil slightly alkaline.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Look for grey, collapsing stems after wet weather and improve drainage.",
+      "why": "Root rot in wet or humid conditions is the usual killer.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "renew",
+      "when": {
+        "everyYears": 6,
+        "season": "spring"
+      },
+      "howTo": "Replace old, woody, open-centred bushes with young plants.",
+      "why": "Old bushes go woody in the middle and won't regrow.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 90,
+    "pickWeeks": 8,
+    "signs": "About half the buds on the spike are open.",
+    "how": "Cut long stems near the base of the flower stalk.",
+    "storage": "Hang bunches upside down somewhere dry and shady; fresh stems last about a week in water.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor",
+      "beneficial-insect habitat"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "rosemary",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "thyme",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "mint",
+        "why": "Mint needs moist soil that would rot lavender.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "flowers"
+    ],
+    "uses": "A few flowers in baking, teas or sugar; mostly grown for scent and bees.",
+    "mealTags": [
+      "baking",
+      "drink"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "low",
+    "retailAud": null
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves and flowers (to pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Use only small amounts in food; lavender oil should not be swallowed."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in a sunny, free-draining spot, but sulks in humid summers and wet soil.",
+    "mistakes": [
+      "Heavy clay or wet soil.",
+      "Cutting into bare old wood.",
+      "Growing English lavender in a humid subtropical summer."
+    ],
+    "firstYear": "Plant a potted English lavender in the sunniest, best-drained spot, add grit to clay, and trim after flowering."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "safety": "medium",
+      "kitchen": "medium",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md. Climate rules (sowMin, growMax, frostTender, humidTender), squares and pot diameter kept from the prototype (src/domain/plants.ts)."
+  }
+}

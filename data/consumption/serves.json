@@ -1,0 +1,73 @@
+{
+  "$comment": "Recommended average daily serves of vegetables (and legumes/beans) and fruit from the 2013 Australian Dietary Guidelines, mapped onto PlantKeeper's household age bands. Drafted by Claude 12 Dec 2026; not verified. The guidelines are being revised: NHMRC opened public consultation on the revised guidelines in December 2026 (submissions close 18 February 2027) and the final guidelines will be published in 2027. Swap this table when they are final. 'unknown' sex = the average of male and female. Where a PlantKeeper band covers more than one guideline band, the value is the average weighted by years of age (noted per band). Additional serves for taller or more active people are not included.",
+  "checked": "2026-12-12",
+  "guidelines": "Australian Dietary Guidelines 2013 (NHMRC)",
+  "serveSizeG": {
+    "vegetables": 75,
+    "fruit": 150,
+    "note": "A standard serve is about 75 g of vegetables or 150 g of fruit (Eat for Health, Serve sizes)."
+  },
+  "bands": {
+    "0-3": {
+      "vegetables": { "male": 2.5, "female": 2.5, "unknown": 2.5 },
+      "fruit": { "male": 0.75, "female": 0.75, "unknown": 0.75 },
+      "note": "Guidelines give toddlers 1-2 years 2-3 serves of vegetables (midpoint 2.5) and 1/2 serve of fruit, and children 2-3 years 2 1/2 serves of vegetables and 1 serve of fruit (same for boys and girls). Fruit here = the average of 1/2 and 1. Babies under 1 have no serves in the table; the model should treat them as 0 or ask."
+    },
+    "4-8": {
+      "vegetables": { "male": 4.5, "female": 4.5, "unknown": 4.5 },
+      "fruit": { "male": 1.5, "female": 1.5, "unknown": 1.5 },
+      "note": "Guideline band 4-8 years, boys and girls the same."
+    },
+    "9-13": {
+      "vegetables": { "male": 5.2, "female": 5, "unknown": 5.1 },
+      "fruit": { "male": 2, "female": 2, "unknown": 2 },
+      "note": "Boys 9-11 years 5 serves and 12-13 years 5 1/2 serves of vegetables (weighted 3:2 by years = 5.2); girls 5 serves in both bands. Fruit 2 serves for all."
+    },
+    "14-18": {
+      "vegetables": { "male": 5.5, "female": 5, "unknown": 5.25 },
+      "fruit": { "male": 2, "female": 2, "unknown": 2 },
+      "note": "Guideline band 14-18 years."
+    },
+    "adult": {
+      "vegetables": { "male": 6, "female": 5, "unknown": 5.5 },
+      "fruit": { "male": 2, "female": 2, "unknown": 2 },
+      "note": "Uses 19-50 years. For 51-70 years the guidelines give men 5 1/2 and women 5 serves of vegetables, fruit 2 for both (see adult51to70). Pregnancy (vegetables 5) and breastfeeding (vegetables 7 1/2 for women 19-50) are not modelled."
+    },
+    "adult51to70": {
+      "vegetables": { "male": 5.5, "female": 5, "unknown": 5.25 },
+      "fruit": { "male": 2, "female": 2, "unknown": 2 },
+      "note": "Guideline band 51-70 years, for reference; PlantKeeper's 'adult' band uses 19-50."
+    },
+    "70+": {
+      "vegetables": { "male": 5, "female": 5, "unknown": 5 },
+      "fruit": { "male": 2, "female": 2, "unknown": 2 },
+      "note": "Guideline band 70+ years."
+    }
+  },
+  "sources": [
+    {
+      "id": "nhmrc-adg",
+      "url": "https://www.eatforhealth.gov.au/food-essentials/how-much-do-we-need-each-day/recommended-number-serves-children-adolescents-and",
+      "checked": "2026-12-12",
+      "note": "Recommended number of serves for children, adolescents and toddlers (vegetables & legumes/beans, fruit columns)."
+    },
+    {
+      "id": "nhmrc-adg",
+      "url": "https://www.eatforhealth.gov.au/food-essentials/how-much-do-we-need-each-day/recommended-number-serves-adults",
+      "checked": "2026-12-12",
+      "note": "Recommended number of serves for adults (men and women 19-50, 51-70, 70+)."
+    },
+    {
+      "id": "nhmrc-adg",
+      "url": "https://www.eatforhealth.gov.au/food-essentials/how-much-do-we-need-each-day/serve-sizes",
+      "checked": "2026-12-12",
+      "note": "Serve sizes: about 75 g vegetables, about 150 g fruit."
+    },
+    {
+      "id": "nhmrc-adg-review",
+      "url": "https://www.nhmrc.gov.au/about-us/news-centre/revised-australian-dietary-guidelines-public-consultation-now-open",
+      "checked": "2026-12-12",
+      "note": "Consultation on the revised guidelines open; submissions close 5 pm AEDT 18 February 2027; final guidelines to be published in 2027."
+    }
+  ]
+}

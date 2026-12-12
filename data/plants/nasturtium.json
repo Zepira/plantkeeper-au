@@ -1,0 +1,310 @@
+{
+  "id": "nasturtium",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Nasturtium",
+      "aliases": [
+        "Indian cress"
+      ]
+    },
+    "latin": "Tropaeolum majus",
+    "family": "Tropaeolaceae",
+    "kind": "flower",
+    "colour": "#D8642A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Sow where it is to grow once the risk of frost has passed."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 3
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Basal cuttings root, but seed is simpler."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 40
+    },
+    "squares": 2,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      40,
+      100
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 30,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when the top of the soil is dry; don't feed.",
+      "why": "Rich, wet soil gives lots of leaves and few flowers.",
+      "skill": "easy"
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Trim stems that sprawl over other plants or paths.",
+      "why": "It grows fast and can smother small plants.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check under leaves for aphids and caterpillars; pull or squash badly infested stems.",
+      "why": "Pests gather on nasturtiums, so it's a good place to catch them early.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "Pull out spent plants before they drop much seed, and keep it out of bushland edges.",
+      "why": "It self-seeds freely and is a weed in some areas.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 45,
+    "pickWeeks": 16,
+    "signs": "Young leaves any time; flowers fully open; seed pods green and plump.",
+    "how": "Pick young leaves and flowers by hand; pickle green seed pods like capers.",
+    "storage": "Leaves and flowers in a sealed container in the fridge.",
+    "keepsDays": [
+      1,
+      3
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover",
+      "pest confuser",
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": true
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "tomato",
+        "why": "Said to act as a trap crop, drawing aphids away from tomatoes.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "cucumber",
+        "why": "Said to draw pests away from cucumbers.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers",
+      "green seed pods"
+    ],
+    "uses": "Peppery leaves and flowers in salads; pickled pods as a caper swap.",
+    "mealTags": [
+      "salad",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": null
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Large seeds, fast growth, few needs and you can eat it.",
+    "mistakes": [
+      "Feeding it, which gives leaves instead of flowers.",
+      "Letting it seed everywhere.",
+      "Planting it next to bushland where it can escape."
+    ],
+    "firstYear": "Sow a few seeds at the edge of a bed or in a pot and pick leaves and flowers for salads."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Fast growing; may become invasive."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Seed after late frost; basal cuttings."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Small cultivars used as bedding. Sizes are prototype values or our estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Full or part sun; moist, well-drained soil."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Sow after late frosts. sowMin, growMax and frostTender kept from the prototype."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Can need trimming; check weed potential locally."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-12",
+          "note": "Flowers as garnish. Days and weeks kept from the prototype."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/nasturtium",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "medium",
+      "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from the ABC Gardening Australia plant finder. Climate rules are the prototype's values, kept unchanged."
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "$comment": "Source registry (docs/adr/0001-plant-data-model.md). use: source = cite facts from it; starting point = draft from it, cite, check every value for Australia; cross-check only = read to check a value, never cite as the source of one; dont-use = never. licenceChecked = the date someone read the licence page, or null if not yet checked.",
+  "sources": [
+    {
+      "id": "silo",
+      "title": "SILO gridded climate data",
+      "publisher": "Queensland Government",
+      "url": "https://www.longpaddock.qld.gov.au/silo/",
+      "licence": "CC BY 4.0",
+      "use": "source",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "abs-poa-2021",
+      "title": "Postal Areas, ASGS Edition 3 (2021)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3",
+      "licence": "CC BY 4.0",
+      "use": "source",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "bom-climate-stats",
+      "title": "Climate statistics for Australian locations",
+      "publisher": "Bureau of Meteorology",
+      "url": "http://www.bom.gov.au/climate/averages/",
+      "licence": "© Commonwealth of Australia; facts used with attribution",
+      "use": "source",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "ala",
+      "title": "Atlas of Living Australia (species, APNI/APC names)",
+      "publisher": "Atlas of Living Australia (CSIRO)",
+      "url": "https://www.ala.org.au/",
+      "licence": "Per dataset: mostly CC BY, some CC BY-NC",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Check the licence of each dataset used; names and native status only."
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://www.wikidata.org/",
+      "licence": "CC0",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Names and taxon ids. Commons photos carry their own licences."
+    },
+    {
+      "id": "openfarm",
+      "title": "OpenFarm crop data (archived)",
+      "publisher": "OpenFarm",
+      "url": "https://github.com/openfarmcc/OpenFarm",
+      "licence": "CC0 (data)",
+      "use": "starting point",
+      "licenceChecked": "2026-12-12",
+      "note": "Service closed April 2025; US-centric; re-check every value for Australia."
+    },
+    {
+      "id": "usda-plants",
+      "title": "USDA PLANTS Database",
+      "publisher": "USDA NRCS",
+      "url": "https://plants.usda.gov/",
+      "licence": "US government work, public domain",
+      "use": "starting point",
+      "licenceChecked": "2026-12-12",
+      "note": "US conditions; flag values used."
+    },
+    {
+      "id": "fao-ecocrop",
+      "title": "EcoCrop",
+      "publisher": "FAO",
+      "url": "https://gaez.fao.org/pages/ecocrop",
+      "licence": "FAO terms; usually CC BY-NC-SA",
+      "use": "cross-check only",
+      "licenceChecked": "2026-12-12",
+      "note": "Until FAO grants commercial use (HQ task)."
+    },
+    {
+      "id": "pfaf-web",
+      "title": "Plants For A Future (web pages)",
+      "publisher": "Plants For A Future",
+      "url": "https://pfaf.org/",
+      "licence": "Web text CC BY 4.0 per the research doc; database non-commercial",
+      "use": "cross-check only",
+      "licenceChecked": "2026-12-12",
+      "note": "Our rule: cross-check only. The database download is not used."
+    },
+    {
+      "id": "pfaf-database",
+      "title": "PFAF database download",
+      "publisher": "Plants For A Future",
+      "url": "https://pfaf.org/",
+      "licence": "Non-commercial unless licensed",
+      "use": "dont-use",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "practical-plants",
+      "title": "Practical Plants",
+      "publisher": "Practical Plants",
+      "url": "https://practicalplants.org/",
+      "licence": "Non-commercial",
+      "use": "dont-use",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "permapeople",
+      "title": "Permapeople",
+      "publisher": "Permapeople",
+      "url": "https://permapeople.org/",
+      "licence": "CC BY-SA, non-commercial; commercial use by negotiated fee",
+      "use": "dont-use",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "gardenate",
+      "title": "Gardenate planting calendars",
+      "publisher": "Gardenate",
+      "url": "https://www.gardenate.com/",
+      "licence": "© Gardenate",
+      "use": "cross-check only",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "yates",
+      "title": "Yates sowing guides",
+      "publisher": "Yates Australia",
+      "url": "https://www.yates.com.au/",
+      "licence": "© Yates",
+      "use": "cross-check only",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "seed-collection",
+      "title": "The Seed Collection sowing charts",
+      "publisher": "The Seed Collection",
+      "url": "https://www.theseedcollection.com.au/",
+      "licence": "© The Seed Collection",
+      "use": "cross-check only",
+      "licenceChecked": "2026-12-11"
+    },
+    {
+      "id": "food-plants-international",
+      "title": "Food Plants International database",
+      "publisher": "Food Plants International",
+      "url": "https://foodplantsinternational.com/",
+      "licence": "Not stated",
+      "use": "cross-check only",
+      "licenceChecked": "2026-12-12",
+      "note": "Ask permission before using as a source (HQ task)."
+    },
+    {
+      "id": "sga",
+      "title": "Sustainable Gardening Australia growing guides",
+      "publisher": "Sustainable Gardening Australia",
+      "url": "https://www.sgaonline.org.au/",
+      "licence": "© Sustainable Gardening Australia, all rights reserved; terms allow personal, non-commercial use and forbid copying content. Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Read the footer on each page; the Terms of Use page itself was not opened. Pages give sowing by climate zone (warm, temperate, cool) and few numbers (depths and germination temperatures mostly missing)."
+    },
+    {
+      "id": "abc-gardening-australia",
+      "title": "Gardening Australia fact sheets, how-to pages and plant finder",
+      "publisher": "ABC (Australian Broadcasting Corporation)",
+      "url": "https://www.abc.net.au/gardening/",
+      "licence": "© ABC, ABC Terms of Use (personal, non-commercial use); plant-finder cultivation text is © Global Book Publishing (Flora's Gardening Cards). Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "The ABC terms page refused automated reading (403): a person should read it."
+    },
+    {
+      "id": "aspca",
+      "title": "ASPCA Animal Poison Control: Toxic and Non-Toxic Plants",
+      "publisher": "American Society for the Prevention of Cruelty to Animals",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants",
+      "licence": "© ASPCA, all rights reserved; personal, non-commercial use, reprints need permission. Species-level toxicity facts cited.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US list; covers dogs, cats and horses, not chickens."
+    },
+    {
+      "id": "wa-dpird",
+      "title": "Farmnote 50/99: Growing snow peas and sugar snaps in Western Australia (J. Burt)",
+      "publisher": "Department of Agriculture and Food, Western Australia (now DPIRD)",
+      "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf",
+      "licence": "© State of Western Australia, 2008 (on the farmnote); facts cited in our own words",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Read the copy hosted by AUSVEG (the agric.wa.gov.au page returns 404; original at agric.wa.gov.au/objtwr/imported_assets/content/hort/veg/cp/peas/f05099.pdf). Commercial, Perth-focused, reviewed 2005."
+    },
+    {
+      "id": "cornell-garden-yields",
+      "title": "Recommended Spacing & Expected Yield for Garden Vegetables in New York (S. Reiners, 2017)",
+      "publisher": "Cornell Cooperative Extension",
+      "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+      "licence": "No licence or copyright line on the sheet; Cornell University publication; numbers cited as facts, table not copied",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US (New York) home-garden figures. Several crops are fruit counts, not weights."
+    },
+    {
+      "id": "psu-extension",
+      "title": "Crop Yield Estimates for Vegetables (E. Sánchez, updated 2025)",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/crop-yield-estimates-for-vegetables",
+      "licence": "© 2026 The Pennsylvania State University (page footer); numbers cited as facts",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US trial yields per plant, depend on the trial's growing methods."
+    },
+    {
+      "id": "nt-dital",
+      "title": "Growing fruit and vegetables at home (NT.GOV.AU)",
+      "publisher": "Northern Territory Government",
+      "url": "https://nt.gov.au/environment/home-gardens/growing-vegetables-at-home",
+      "licence": "© Northern Territory Government; Copyright Act 1968, no reuse beyond fair dealing unless a Creative Commons licence is stated; facts cited in our own words",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Copyright page: https://nt.gov.au/page/copyright-disclaimer-and-privacy. Read in a browser (automated fetch is refused)."
+    },
+    {
+      "id": "lsu-agcenter-yields",
+      "title": "Expected Vegetable Garden Yields",
+      "publisher": "LSU AgCenter (Louisiana State University)",
+      "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields",
+      "licence": "Copyright © LSU AgCenter; facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US Deep South home-garden yields per 100 ft of row; we convert to per plant at our own spacing, so values are rough. Garlic in heads and green shallots in bunches, no Swiss chard."
+    },
+    {
+      "id": "abc-everyday",
+      "title": "ABC Everyday gardening articles",
+      "publisher": "Australian Broadcasting Corporation",
+      "url": "https://www.abc.net.au/everyday",
+      "licence": "© ABC; facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Same ABC terms as Gardening Australia (terms page not readable, 403). Journalism quoting gardeners, so weaker than a fact sheet."
+    },
+    {
+      "id": "daleys-fruit",
+      "title": "Daleys Fruit Tree Nursery plant pages",
+      "publisher": "Daleys Fruit Tree Nursery",
+      "url": "https://daleysfruit.com.au/",
+      "licence": "© Daleys Fruit Tree Nursery ('This website is copyright'); facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "A retail nursery (northern NSW), not an extension body; footer says only that the site is copyright. Use for nursery-trade facts (habit, size, propagation) and prefer a better source when one exists."
+    },
+    {
+      "id": "anpsa",
+      "title": "Australian Native Plants Society (Australia) plant profiles",
+      "publisher": "Australian Native Plants Society (Australia)",
+      "url": "https://anpsa.org.au/",
+      "licence": "Copyright 2026 ANPSA (footer); no reuse licence stated; facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "vro-archive",
+      "title": "Victorian Resources Online (archived): salt-tolerant plants",
+      "publisher": "State of Victoria (Agriculture Victoria), archived by CeRDI, Federation University",
+      "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/",
+      "licence": "CC BY 4.0 AU",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Archived and no longer maintained; not endorsed by Agriculture Victoria. Use for plant descriptions, not current advice."
+    },
+    {
+      "id": "scu-news",
+      "title": "Southern Cross University news (warrigal greens research, 2015)",
+      "publisher": "Southern Cross University",
+      "url": "https://www.scu.edu.au/news/",
+      "licence": "© Southern Cross University (footer); facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "News article citing earlier studies on oxalate levels and salt tolerance."
+    },
+    {
+      "id": "clemson-hgic",
+      "title": "Clemson Home & Garden Information Center fact sheets",
+      "publisher": "Clemson University Cooperative Extension",
+      "url": "https://hgic.clemson.edu/",
+      "licence": "© 2026 Clemson University; facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US (South Carolina) conditions; re-check values for Australia."
+    },
+    {
+      "id": "uf-ifas",
+      "title": "UF/IFAS Extension fact sheets",
+      "publisher": "University of Florida IFAS Extension",
+      "url": "https://blogs.ifas.ufl.edu/",
+      "licence": "Copyright © 2026 (University of Florida); facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US (Florida) conditions; useful for subtropical crops; re-check for Australia."
+    },
+    {
+      "id": "anbg",
+      "title": "Growing Native Plants (Australian National Botanic Gardens)",
+      "publisher": "Australian National Botanic Gardens / Director of National Parks",
+      "url": "https://www.anbg.gov.au/gnp/",
+      "licence": "© ANBG and CANBR; not public domain; copying for personal or non-commercial educational use with acknowledgement; commercial use needs a licence",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Copyright page https://anbg.gov.au/copyright.html read. Cite facts only; never copy text or photos."
+    },
+    {
+      "id": "uvm-yield-estimates",
+      "title": "Vegetable and Berry Crop Yield Estimates for New England (V. Grubinger, 2013)",
+      "publisher": "University of Vermont Extension",
+      "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+      "licence": "© University of Vermont, all rights reserved (UVM terms of use); yield figures cited as facts, converted to kg/m²",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US commercial farm yields per acre; home-garden yields differ. Used because the MSU chart PDF was blocked by bot protection."
+    },
+    {
+      "id": "abc-news",
+      "title": "ABC News (rural reporting)",
+      "publisher": "Australian Broadcasting Corporation (ABC)",
+      "url": "https://www.abc.net.au/news/rural/",
+      "licence": "© ABC; content for personal, non-commercial use; facts cited in our own words",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "News reporting of grower experience; weaker than a fact sheet. Licence as for abc-gardening-australia."
+    },
+    {
+      "id": "qld-daf",
+      "title": "Queensland DAF horticulture publications (QMDB crop summaries; DCAP Critical Temperature Thresholds)",
+      "publisher": "Queensland Government, Department of Agriculture and Fisheries",
+      "url": "https://www.publications.qld.gov.au/dataset/high-value-horticulture-value-chains-for-the-queensland-murray-darling-basin-project-activity-1",
+      "licence": "QMDB crop summaries (fig, citrus): © State of Queensland 2015, CC BY 3.0 AU. DCAP Apple CTT (longpaddock.qld.gov.au): no licence statement in the document; © State of Queensland; facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "QMDB summaries are commercial-orchard suitability reports; the DCAP Apple CTT (Carey and Deuter) is at https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf."
+    },
+    {
+      "id": "beeaware",
+      "title": "BeeAware: Apples and pears (pollination)",
+      "publisher": "Plant Health Australia",
+      "url": "https://beeaware.org.au/pollination/pollinator-reliant-crops/apples-pears/",
+      "licence": "CC BY 3.0 AU (site copyright page), except material supplied by other contributors; the apple text is an excerpt from Goodwin (2012), AgriFutures publication 12/059",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "abs-apparent-consumption",
+      "title": "Apparent Consumption of Selected Foodstuffs, Australia, 2024-25 (data cube 4316DO001, released 30 October 2026)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+      "licence": "CC BY 4.0",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Retail scanner data (major supermarkets about 78% of food retail sales; other outlets imputed). Excludes eating out, home-grown and wild food; not adjusted for waste or inedible parts. Published by AUSNUT sub-major group only (e.g. 'Carrot and similar root vegetables'), not by single food. Tables used: 1.1 (annual) and 1.2 (monthly)."
+    },
+    {
+      "id": "hort-innovation-handbook",
+      "title": "Australian Horticulture Statistics Handbook 2024/25 (vegetables and fruit)",
+      "publisher": "Hort Innovation (Horticulture Innovation Australia Limited)",
+      "url": "https://www.horticulture.com.au/about-hort-innovation/what-we-do/data-and-insights/australian-horticulture-statistics-handbook",
+      "licence": "© Horticulture Innovation Australia Limited. Website terms of use: personal or internal business use only; no reproducing, publishing or distributing content, no automated extraction, and no use to develop AI, without prior written consent.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Terms of use forbid reproducing or publishing content, automated extraction and use for AI development without prior written consent. D1 baselines use about 30 single per-commodity figures from it: DO NOT SHIP them until Hort Innovation gives written consent (HQ task). Claude downloaded the Handbook PDFs with curl while researching, which may itself fall under \"automated extraction\"."
+    },
+    {
+      "id": "nhmrc-adg",
+      "title": "Australian Dietary Guidelines (2013): recommended number of serves and serve sizes (Eat for Health)",
+      "publisher": "National Health and Medical Research Council",
+      "url": "https://www.eatforhealth.gov.au/food-essentials/how-much-do-we-need-each-day",
+      "licence": "CC BY 4.0 where the material is marked CC BY (Eat for Health copyright page; it names the licence as 'CC BY Attribution 3.4 international' but links to CC BY 4.0). Otherwise © Commonwealth of Australia, personal or internal use only. Coat of Arms, NHMRC logo, images and third-party content excluded.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Serves are cited as facts with attribution, which is fine either way. The serves pages themselves were not seen to carry a CC BY mark. Attribution must not suggest NHMRC endorses PlantKeeper. Copyright page: https://www.eatforhealth.gov.au/copyright-information"
+    },
+    {
+      "id": "nhmrc-adg-review",
+      "title": "Revised Australian Dietary Guidelines: public consultation now open",
+      "publisher": "National Health and Medical Research Council",
+      "url": "https://www.nhmrc.gov.au/about-us/news-centre/revised-australian-dietary-guidelines-public-consultation-now-open",
+      "licence": "© Commonwealth of Australia; facts used with attribution (NHMRC site licence not read separately)",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Consultation closes 18 February 2027; final guidelines to be published in 2027."
+    },
+    {
+      "id": "fsanz-ausnut-2023",
+      "title": "AUSNUT 2023: food and dietary supplement classification system, and food details",
+      "publisher": "Food Standards Australia New Zealand",
+      "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+      "licence": "CC BY 4.0 (FSANZ site copyright page: material provided under Creative Commons Attribution 4.0 unless noted; credit '© Food Standards Australia New Zealand')",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Used for which AUSNUT group each food sits in and edible portions. The FSANZ copyright page doesn't name AUSNUT specifically. Different from the Australian Food Composition Database, whose data-user licence says CC BY-SA 3.0 AU (see docs/research/planta-yield-nutrition.md §3)."
+    },
+    {
+      "id": "nchfp-strawberry-jam-pectin",
+      "title": "Strawberry Jam (with powdered pectin)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams/strawberry-jam-pectin/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts (quantities, yields) used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "US tested recipe; US cups, pints and pounds converted."
+    },
+    {
+      "id": "nchfp-berry-jam-no-pectin",
+      "title": "Berry Jams without Added Pectin",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams/berry-jams-without-pectin/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-tomato-apple-chutney",
+      "title": "Tomato-Apple Chutney",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/chutneys/tomato-apple-chutney/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-apple-chutney",
+      "title": "Apple Chutney",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/chutneys/apple-chutney/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-tomato-juice",
+      "title": "Tomato Juice (canning)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/tomato-juice/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-crushed-tomatoes",
+      "title": "Crushed Tomatoes (with no added liquid)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/crushed-tomatoes-with-no-added-liquid/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-tomato-sauce",
+      "title": "Standard Tomato Sauce",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/standard-tomato-sauce/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-bread-butter-pickles",
+      "title": "Bread-and-Butter Pickles",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/cucumber-pickles/bread-and-butter-pickles/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "nchfp-pickled-beets",
+      "title": "Pickled Beets",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/pickle/vegetable-pickles/pickled-beets/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "csu-drying-fruits",
+      "title": "Drying Fruits (fact sheet)",
+      "publisher": "Colorado State University Extension",
+      "url": "https://extension.colostate.edu/resource/drying-fruits/",
+      "licence": "© Colorado State University; no reuse terms stated on the page. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Table 1, yield of dried fruits."
+    },
+    {
+      "id": "usu-home-drying",
+      "title": "Home Drying Foods",
+      "publisher": "Utah State University Extension",
+      "url": "https://extension.usu.edu/preserve-the-harvest/research/home-drying-foods.php",
+      "licence": "Not read: the page links a USU copyright page that wasn't opened. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": null,
+      "note": "Apples 25 lb to about 4 lb dried; onions 25 lb to about 3 lb."
+    },
+    {
+      "id": "plantkeeper-assumption",
+      "title": "PlantKeeper working assumption (consumption model)",
+      "publisher": "PlantKeeper",
+      "url": "docs/CONSUMPTION-MODEL.md",
+      "licence": "Our own",
+      "use": "source",
+      "licenceChecked": "2026-12-12",
+      "note": "Marks a value that is an assumption, not a published figure; every such value is also listed in docs/gaps-pending/consumption.md."
+    },
+    {
+      "id": "ryde-council",
+      "title": "Seasonal Planting Guide (Eastwood Seed Library)",
+      "publisher": "City of Ryde",
+      "url": "https://www.ryde.nsw.gov.au/files/assets/public/v/3/library/2024-01-seasonal-planting-guide.pdf",
+      "licence": "City of Ryde disclaimer: no part may be reproduced without prior written permission. Facts only, cited.",
+      "licenceUrl": "https://www.ryde.nsw.gov.au/Information-Pages/Disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "hwqld",
+      "title": "Pick of the Crop: Grow What? Qld School Veggie Gardens (factsheet, Oct 2023)",
+      "publisher": "Health and Wellbeing Queensland",
+      "url": "https://hw.qld.gov.au/wp-content/uploads/2026/07/HWQld_Pick_of_the_Crop_Factsheet-Qld-School-Veggie-Gardens-Oct-2023.pdf",
+      "licence": "Queensland Government copyright statement: CC BY 4.0 (the factsheet itself carries no licence line).",
+      "licenceUrl": "https://www.qld.gov.au/legal/copyright",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "darebin-council",
+      "title": "Sow What When: a seasonal guide on when to sow vegetable and herb seeds in Darebin (2021)",
+      "publisher": "City of Darebin",
+      "url": "https://www.darebin.vic.gov.au/files/assets/public/v/1/waste-environment-and-climate/documents/sowwhatwhen2021webversion.pdf",
+      "licence": "Darebin copyright page: reproduction allowed only for personal or non-commercial use, with acknowledgement and no changes; other use needs written permission. Facts only, cited.",
+      "licenceUrl": "https://www.darebin.vic.gov.au/Copyright-and-disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "home-harvest-2015",
+      "title": "Home Harvest: how to grow your own delicious fresh food (2015), Annual Planting Guide for Seedlings",
+      "publisher": "Banyule, Nillumbik, Whittlesea and Manningham councils, text by Sustainable Gardening Australia",
+      "url": "https://nillumbik.vic.gov.au/files/assets/public/environment/activities-and-events/homeharvest-2015_webfile.pdf",
+      "licence": "Booklet marked (c) Sustainable Gardening Australia 2015; SGA terms are personal, non-commercial use. Facts only, cited.",
+      "licenceUrl": "https://www.sgaonline.org.au/terms-of-use/",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "yarra-ranges-council",
+      "title": "When do I plant my vegetables? (Gardens for Harvest)",
+      "publisher": "Yarra Ranges Council with Knox City Council",
+      "url": "https://www.yarraranges.vic.gov.au/Our-services/Climate-and-environment/Sustainable-communities/Gardens-for-Harvest/When-do-I-plant-my-vegetables",
+      "licence": "Yarra Ranges copyright page: no reproduction without prior written permission. Facts only, cited.",
+      "licenceUrl": "https://www.yarraranges.vic.gov.au/Site-Footer/Sub-Footer-Links/Copyright-disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "abc-hobart-cundall",
+      "title": "Peter Cundall's year-round planting and sowing guide for vegetables",
+      "publisher": "ABC Hobart",
+      "url": "https://www.abc.net.au/hobart/peter-cundalls-year-round-planting-guide/10514064",
+      "licence": "ABC: Terms of Use not checked (page blocked automated access). Facts only, cited.",
+      "licenceUrl": "https://help.abc.net.au/hc/en-us/articles/360001548096-ABC-Terms-of-Use",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "city-of-hobart",
+      "title": "Tomatoes and Show Day: fact or fiction (Hobart News, Oct 2024)",
+      "publisher": "City of Hobart",
+      "url": "https://www.hobartcity.com.au/Council/News-and-publications/Hobart-News/Tomatoes-and-Show-Day-fact-or-fiction",
+      "licence": "City of Hobart website disclaimer: licence for personal use only; republishing needs written consent. Facts only, cited.",
+      "licenceUrl": "https://www.hobartcity.com.au/Council/About-Council/Governance-and-transparency/Website-disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "cogs",
+      "title": "Planting Matrix: Seasonal Planting Calendar",
+      "publisher": "Canberra Organic Growers Society (community group)",
+      "url": "https://cogs.asn.au/organic-gardening/planting-matrix/",
+      "licence": "COGS terms of use: no reproduction without the copyright owner's permission. Facts only, cited. Community group, outside the brief's usual source types.",
+      "licenceUrl": "https://cogs.asn.au/terms-of-use/",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "green-adelaide",
+      "title": "Food gardening: what to plant when",
+      "publisher": "Green Adelaide (SA Department for Environment and Water)",
+      "url": "https://www.greenadelaide.sa.gov.au/discover/food-gardening/food-gardening-what-to-plant-when",
+      "licence": "SA DEW copyright page: material may be reproduced with acknowledgement of the Government of South Australia, unaltered without permission.",
+      "licenceUrl": "https://www.environment.sa.gov.au/copyright",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "wa-wastesorted",
+      "title": "Edible school garden: planting and maintenance guide (WasteSorted Schools)",
+      "publisher": "Government of Western Australia (Waste Authority)",
+      "url": "https://www.wastesorted.wa.gov.au/assets/wss/resources/Toolkits%20and%20Factsheets/Edible_School_Garden_Guide.pdf",
+      "licence": "Only notice found: (c) Government of Western Australia; no reuse licence stated. Facts only, cited.",
+      "licenceUrl": "https://www.wastesorted.wa.gov.au/disclaimer",
+      "use": "source",
+      "licenceChecked": "2026-12-12"
+    }
+  ]
+}

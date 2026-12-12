@@ -1,0 +1,120 @@
+{
+  "id": "zucchini",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Zucchini", "aliases": ["courgette", "summer squash"] },
+    "latin": "Cucurbita pepo",
+    "family": "Cucurbitaceae",
+    "kind": "vegetable",
+    "colour": "#DDAE36"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Plant out once seedlings have a few true leaves and the soil is above 16 °C." },
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "germDays": [7, 14], "notes": "Sow straight into a low mound in warm areas; sow thickly and thin to the strongest." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "weeksToTransplant": 5, "germDays": [7, 14], "notes": "Best way in cool areas: start in small pots somewhere warm and plant out after 4 to 6 weeks." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 60, "betweenRows": 100 },
+    "squares": 6,
+    "heightCm": [50, 80],
+    "spreadCm": [80, 120],
+    "rootDepthCm": 45,
+    "pot": { "minDiameterCm": 45, "minDepthCm": 35 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "high", "ph": [6, 7], "frost": "tender", "heat": "medium", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 34, "frostTender": true, "humidTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Water the root zone two or three times a week, or one deep soak; keep water off the leaves.", "why": "Big leaves need lots of water, and wet leaves get mildew.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "planting", "weeks": 1 }, "howTo": "Mulch with pea or lucerne straw.", "why": "Holds moisture in the soil.", "skill": "easy" },
+    { "kind": "feed", "when": { "after": "flowering", "weeks": 0 }, "howTo": "Side dress with compost or manure, or give a seaweed liquid feed, when flowering starts.", "why": "A hungry plant that keeps cropping for weeks.", "skill": "easy" },
+    { "kind": "hand pollinate", "when": { "after": "flowering", "weeks": 1 }, "howTo": "If small fruit shrivel and drop, brush pollen from a male flower onto a female flower (the one with a baby zucchini behind it) in the morning.", "why": "Not enough bees means fruit don't set.", "skill": "moderate", "optional": true },
+    { "kind": "harvest regularly", "when": { "every": 2, "unit": "days", "during": "picking" }, "howTo": "Check the plant every day or two and pick fruit at 12 to 20 cm.", "why": "Fruit grow fast; big ones go tough and slow the plant down.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Watch for powdery mildew; pull off badly affected lower leaves and spray with 1 part milk to 10 parts water.", "why": "Mildew is the most common zucchini problem, especially late in the season.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 50,
+    "pickWeeks": 10,
+    "signs": "Fruit 12 to 20 cm long, still small and glossy.",
+    "how": "Cut the stalk with a knife. Male flowers can be picked to eat too.",
+    "storage": "In the fridge crisper.",
+    "keepsDays": [4, 7]
+  },
+  "yield": null,
+  "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "ground cover"], "zone": 1, "guild": ["nasturtium", "beans"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "nasturtium", "why": "Nasturtiums bring in bees that pollinate zucchini flowers.", "evidence": "practical" },
+      { "id": "beans", "why": "Part of the three-sisters planting; beans are said to feed the soil.", "evidence": "traditional" }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": ["young fruit", "flowers"],
+    "uses": "Grated into muffins and fritters, sliced into stir-fries, roasted; flowers stuffed or battered.",
+    "mealTags": ["stir-fry", "roast", "baking", "soup"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": { "low": 4, "high": 9, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "safe", "cats": "safe", "horses": "safe", "chickens": "unknown" },
+    "children": "Don't eat fruit that tastes very bitter."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Fast, forgiving and heavy cropping: one or two plants feed a family.",
+    "mistakes": ["Planting too many.", "Missing a few days of picking and finding marrows.", "Crowding plants so mildew spreads.", "Waterlogged soil, which rots the roots."],
+    "firstYear": "Plant one or two seedlings on a mound and check them every day once flowering starts."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zucchini/9672472", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" }],
+      "start": [
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zucchini/9672472", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plow-into-summer/103216158", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430608", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zucchini/9672472", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plow-into-summer/103216158", "checked": "2026-12-12", "note": "Values kept from the prototype; ABC gives soil above 16 °C in cool areas." }],
+      "care": [
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/cucurbits/9432208", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430608", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zucchini/9672472", "checked": "2026-12-12" }
+      ],
+      "neighbours": [{ "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash", "checked": "2026-12-12" }]
+    },
+    "confidence": {
+      "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
+      "harvest": "high", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Climate rules kept from the prototype. Yield left empty: the US extension tables give fruit counts, not weights."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "sunflower",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Sunflower", "aliases": [] },
+    "latin": "Helianthus annuus",
+    "family": "Asteraceae",
+    "kind": "flower",
+    "colour": "#E0AE2E"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "sowDepthMm": 20, "notes": "Sow about twice as deep as the seed is wide, in spring or early summer. Protect seed from birds until it sprouts." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "weeksToTransplant": 3, "notes": "Possible in deep pots, but the taproot dislikes being moved." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": false, "notes": "Plant out young, before the roots fill the pot." }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": { "inRow": 45, "betweenRows": 60 },
+    "squares": 2,
+    "heightCm": [60, 200],
+    "spreadCm": [30, 60],
+    "rootDepthCm": 200,
+    "pot": { "minDiameterCm": 35, "minDepthCm": 40 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "low", "ph": [6, 7.5], "frost": "tender", "heat": "high", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 16, "growMax": 38, "frostTender": true },
+  "care": [
+    { "kind": "check for pests", "when": { "after": "sowing", "weeks": 0 }, "howTo": "Cover sown seed with netting or a cloche and set snail traps.", "why": "Birds take the seed and snails eat young seedlings.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water deeply once a week; as buds form, water two or three times a week.", "why": "Deep watering grows a deep taproot; buds need more.", "skill": "easy" },
+    { "kind": "stake or trellis", "when": { "after": "sowing", "weeks": 5 }, "howTo": "Tie tall kinds loosely to a strong stake, or plant in a spot sheltered from wind.", "why": "Heavy heads on tall stems blow over.", "skill": "easy", "optional": true },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Pick off caterpillars with gloves; watch for mildew and rust in humid spells.", "why": "Good airflow and early action keep plants healthy.", "skill": "easy" },
+    { "kind": "net", "when": { "after": "flowering", "weeks": 3 }, "howTo": "Cover ripening heads with a mesh bag if you want the seed.", "why": "Birds strip the seed as it ripens.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 80,
+    "pickWeeks": 4,
+    "signs": "For seed: the back of the head yellows and seeds are plump and hard. For a vase: petals just opening.",
+    "how": "Cut the head with a length of stem and dry it in the sun until the seeds rub out.",
+    "storage": "Dry seed thoroughly and keep it in an airtight jar.",
+    "keepsDays": [30, 180]
+  },
+  "yield": null,
+  "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "food for wildlife or poultry", "mulch or biomass"], "zone": 1, "guild": [], "chopAndDrop": true },
+  "neighbours": {
+    "companions": [
+      { "id": "cucumber", "why": "Gives light shade and shelter from wind in hot weather.", "evidence": "practical" }
+    ],
+    "apart": [
+      { "id": "beans", "why": "Sunflowers are said to slow the growth of beans nearby.", "evidence": "traditional" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["seeds"],
+    "uses": "Seeds are roasted for snacks or fed to chickens and birds; mostly grown for flowers.",
+    "mealTags": ["snack"],
+    "kids": { "snackable": true, "sweet": false },
+    "foodGroup": null
+  },
+  "value": { "band": "low", "retailAud": null },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Some caterpillars on sunflowers can irritate skin; wear gloves to remove them."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Big seeds, fast growth and a striking result; great with children.",
+    "mistakes": ["Sowing before the soil warms.", "Leaving seed unprotected from birds.", "Planting tall kinds where they shade the vegie bed."],
+    "firstYear": "Sow a few seeds direct in spring along the southern edge of the garden, where their shade won't fall on other plants."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-12" }],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-12", "note": "Some varieties may become weedy." }],
+      "start": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210", "checked": "2026-12-12", "note": "Sow direct, about twice the seed's width deep, spring or early summer." }],
+      "space": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210", "checked": "2026-12-12", "note": "At least 30 cm apart; 60 cm to 2 m tall; taproot reaches about 2 m." }],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210", "checked": "2026-12-12", "note": "Fertile, well-drained soil; needs less water than most annuals." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-12", "note": "Shelter from wind." }
+      ],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210", "checked": "2026-12-12", "note": "Spring or early summer sowing. sowMin, growMax and frostTender kept from the prototype." }],
+      "care": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210", "checked": "2026-12-12" }],
+      "harvest": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-12", "note": "Seed harvest and drying." }
+      ],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/sunflower", "checked": "2026-12-12", "note": "The ASPCA entry is Helianthus angustifolius (non-toxic); H. annuus isn't listed." }]
+    },
+    "confidence": {
+      "identity": "medium", "life": "medium", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from ABC Gardening Australia pages. Climate rules are the prototype's values, kept unchanged."
+  }
+}

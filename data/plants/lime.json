@@ -1,0 +1,125 @@
+{
+  "id": "lime",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Lime", "aliases": ["Tahitian lime", "Persian lime"] },
+    "latin": "Citrus × latifolia",
+    "family": "Rutaceae",
+    "kind": "fruit tree",
+    "colour": "#7E9C4B"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [20, 40], "firstPickYear": 3, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "grafted tree", "ok": true, "beginnerFriendly": true, "notes": "Buy a grafted Tahitian lime; it is seedless and nearly thornless. Dwarfing rootstock suits pots." },
+      { "method": "cutting", "ok": true, "beginnerFriendly": false, "notes": "Possible, but cutting-grown trees lack a rootstock's disease resistance." },
+      { "method": "punnet seed", "ok": false, "beginnerFriendly": false, "notes": "Tahitian lime fruit is seedless, so it is not grown from seed." }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": { "inRow": 300, "betweenRows": 350 },
+    "squares": 100,
+    "heightCm": [240, 450],
+    "spreadCm": [200, 300],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [5.5, 7], "frost": "tender", "heat": "high", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 15, "growMax": 38, "frostTender": true, "humidTender": false },
+  "care": [
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water deeply each week in dry weather so the root zone stays evenly moist.", "why": "Steady water gives heavy crops; dry spells make fruit drop.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "winter", "part": "late" }, "howTo": "Scatter citrus food or poultry manure around the drip line and water it in.", "why": "Feeds the spring flush of growth.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "summer", "part": "late" }, "howTo": "Feed again once flowering has finished, not during it.", "why": "Too much nitrogen while it flowers can make flowers drop.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "late" }, "howTo": "Mulch the root zone, keeping mulch clear of the trunk.", "why": "Shallow roots dry out fast in summer.", "skill": "easy" },
+    { "kind": "prune", "when": { "season": "spring", "part": "early", "fromYear": 1 }, "howTo": "At planting and each spring, take out crossing and crowded branches and any shoots below the graft.", "why": "Keeps an open, easy-to-pick tree.", "skill": "moderate" },
+    { "kind": "check for pests", "when": { "every": 4, "unit": "weeks", "during": "growing" }, "howTo": "Look for leaf miner trails on new leaves, scale and sooty mould, and gall swellings on stems.", "why": "Early action with oil sprays or pruning keeps damage small.", "skill": "moderate" },
+    { "kind": "protect from frost", "when": { "climate": "before first frost" }, "howTo": "Cover the tree on frosty nights or move a potted lime against a sunny north wall.", "why": "Limes are among the most frost-sensitive citrus.", "skill": "easy" },
+    { "kind": "repot", "when": { "everyYears": 3, "season": "spring" }, "howTo": "Lift the tree, trim the outer roots and refresh the potting mix.", "why": "Potted citrus use up their mix and get root-bound.", "skill": "moderate", "potsOnly": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 210,
+    "pickWeeks": 13,
+    "signs": "Full size, smooth glossy skin and heavy for its size; it can be picked green or left to turn pale yellow.",
+    "how": "Clip or twist off with a short stalk.",
+    "storage": "Fridge.",
+    "keepsDays": [7, 21]
+  },
+  "yield": null,
+  "permaculture": { "layer": "sub-canopy", "functions": ["pollinator attractor"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "nasturtium", "why": "Said to draw aphids away and to cover bare soil under the tree.", "evidence": "traditional" }
+    ],
+    "apart": [
+      { "id": "passionfruit", "why": "A vigorous vine competes with the shallow citrus roots and can smother the canopy.", "evidence": "practical" }
+    ]
+  },
+  "kitchen": { "eatParts": ["fruit", "juice", "zest"], "uses": "Juice and zest for drinks, dressings, curries and Asian cooking.", "mealTags": ["drink", "sauce", "stir-fry", "preserve"], "kids": { "snackable": false, "sweet": false }, "foodGroup": "fruit" },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 0.6, "high": 1.5, "per": "each", "gramsPerUnit": 70, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["peel oils", "leaves and stems"],
+    "pets": { "dogs": "mild", "cats": "mild", "horses": "mild", "chickens": "unknown" },
+    "children": "The fruit is safe to eat. Lime juice and peel oil on skin in strong sun can cause a blistering rash."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in warm, frost-free gardens; needs frost shelter or a pot that can be moved in cooler places.",
+    "mistakes": ["Planting in a frost hollow.", "Feeding heavily while it flowers.", "Letting the pot dry out in summer."],
+    "firstYear": "Prune lightly at planting and keep it watered; a few fruit may come in year two or three."
+  },
+  "tree": {
+    "yearsToFirstFruit": [2, 4],
+    "pollination": "self-fertile",
+    "dwarfOrPot": "Grafted on dwarfing rootstock, a Tahitian lime suits a large pot that can be moved to shelter in winter."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" },
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lime", "checked": "2026-12-12" }
+      ],
+      "life": [{ "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12", "note": "Citrus as a group." }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/love-ya-lemons/11235316", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/potted-fruit/9433706", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" }
+      ],
+      "climate": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" },
+        { "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12", "note": "sowMin and growMax are our estimates." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/citrus-care/9428848", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" }
+      ],
+      "harvest": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lime", "checked": "2026-12-12" }],
+      "tree": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/potted-fruit/9433706", "checked": "2026-12-12" }
+      ]
+    },
+    "confidence": {
+      "identity": "medium", "life": "low", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
+      "safety": "medium", "beginner": "low", "tree": "low"
+    },
+    "verified": false,
+    "notes": "Species-level record for the common Tahitian (Persian) lime. ASPCA's lime entry is Citrus aurantifolia (West Indian/Key lime), not C. × latifolia; the toxic principles are the same citrus oils. The lime-juice sun rash note is general knowledge, not from a cited page."
+  }
+}

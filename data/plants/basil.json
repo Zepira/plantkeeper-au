@@ -1,0 +1,392 @@
+{
+  "id": "basil",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Basil",
+      "aliases": [
+        "Sweet basil"
+      ]
+    },
+    "latin": "Ocimum basilicum",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#4F8048"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 6,
+        "notes": "Needs warmth to come up; harder than buying seedlings."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Only once the soil and nights are warm."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Tip cuttings root in a glass of water."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 40
+    },
+    "squares": 1,
+    "heightCm": [
+      30,
+      60
+    ],
+    "spreadCm": [
+      30,
+      45
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 16,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water in the morning when the top of the soil feels dry.",
+      "why": "Wet leaves on cool nights invite disease.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in liquid seaweed, worm wee or a liquid manure.",
+      "why": "Basil is a hungry plant, and heavy picking needs more food.",
+      "skill": "easy"
+    },
+    {
+      "kind": "pinch out",
+      "when": {
+        "after": "transplant",
+        "weeks": 2
+      },
+      "howTo": "Pinch out the growing tips.",
+      "why": "Makes a bushier plant with more leaves.",
+      "skill": "easy"
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Snip off flower spikes as they appear.",
+      "why": "Flowering slows new leaves and dulls the flavour.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 2
+      },
+      "howTo": "Spread pea straw around the plant, clear of the stem.",
+      "why": "Keeps the soil evenly damp.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for snails, slugs and caterpillars, especially after rain.",
+      "why": "They can strip young plants overnight.",
+      "skill": "easy"
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Root a few tip cuttings on a sunny sill, or cover the plant on cold nights.",
+      "why": "Basil blackens and dies in the cold.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 30,
+    "pickWeeks": 14,
+    "signs": "The plant is 10–20 cm tall and leafy.",
+    "how": "Pinch off the top pairs of leaves just above a leaf joint.",
+    "storage": "Stems in a glass of water on the bench; it blackens in the fridge.",
+    "keepsDays": [
+      2,
+      5
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "tomato",
+        "why": "Said to deter aphids and whitefly; both like a warm, sunny bed.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "capsicum",
+        "why": "Said to deter aphids; both like warmth and steady water.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "sage",
+        "why": "Sage likes much drier soil than basil does.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Pesto, pasta sauces, salads and pizza.",
+    "mealTags": [
+      "sauce",
+      "salad",
+      "herb"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4.5,
+      "per": "bunch",
+      "gramsPerUnit": 40,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy from seedlings in warm weather, but it sulks and dies in the cold.",
+    "mistakes": [
+      "Planting out before the nights have warmed.",
+      "Letting it flower.",
+      "Watering late in the day."
+    ],
+    "firstYear": "Buy two or three seedlings once nights are warm, and pick the tips often."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/ocimum/9442206",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/basil",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/basil",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/ocimum/9442206",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-everyday",
+          "url": "https://abc.net.au/everyday/how-to-grow-basil-in-colder-climate/101967230",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-everyday",
+          "url": "https://abc.net.au/everyday/how-to-grow-basil-in-colder-climate/101967230",
+          "checked": "2026-12-12",
+          "note": "Pot size only; spacing, height and root depth are estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/basil",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-everyday",
+          "url": "https://abc.net.au/everyday/how-to-grow-basil-in-colder-climate/101967230",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/basil",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/basil",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/ocimum/9442206",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-everyday",
+          "url": "https://abc.net.au/everyday/how-to-grow-basil-in-colder-climate/101967230",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-everyday",
+          "url": "https://abc.net.au/everyday/how-to-grow-basil-in-colder-climate/101967230",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/basil",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/basil",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "high",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "harvest": "medium",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype. Germination temperature, sowing depth and days not sourced yet."
+  }
+}

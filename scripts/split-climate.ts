@@ -10,7 +10,7 @@ import path from 'node:path';
 import { zoneOf } from '../src/domain/windows';
 import type { Climate, ZoneId } from '../src/domain/types';
 
-type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?];
+type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?, (number | null)?];
 const root = path.join(__dirname, '..');
 const src = JSON.parse(fs.readFileSync(path.join(root, 'data', 'climate.json'), 'utf8')) as { meta: { period: string; source: string }; postcodes: Record<string, Row> };
 const out = path.join(root, 'public', 'climate');

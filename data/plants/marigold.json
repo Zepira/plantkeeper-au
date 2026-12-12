@@ -1,0 +1,95 @@
+{
+  "id": "marigold",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Marigold", "aliases": ["French marigold", "African marigold", "Tagetes"] },
+    "latin": "Tagetes patula",
+    "family": "Asteraceae",
+    "kind": "flower",
+    "colour": "#DE8E2A"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": true, "weeksToTransplant": 6, "notes": "Usually started in trays in early spring and planted out once frost has passed." },
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "notes": "Sow into warm soil after the last frost." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 20, "betweenRows": 30 },
+    "squares": 1,
+    "heightCm": [20, 50],
+    "spreadCm": [20, 30],
+    "rootDepthCm": 30,
+    "pot": { "minDiameterCm": 25, "minDepthCm": 20 },
+    "climbs": false,
+    "sill": true
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "low", "ph": [6, 7.5], "frost": "tender", "heat": "high", "wind": "medium", "salt": "medium" },
+  "climate": { "sowMin": 15, "growMax": 35, "frostTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water well at the base, more often in pots.", "why": "Copes with short dry spells but flowers less if it stays dry.", "skill": "easy" },
+    { "kind": "feed", "when": { "every": 4, "unit": "weeks", "during": "growing" }, "howTo": "Give a liquid feed if the leaves turn yellow.", "why": "Yellow leaves mean it's short of food.", "skill": "easy", "optional": true },
+    { "kind": "deadhead", "when": { "every": 1, "unit": "weeks", "during": "picking" }, "howTo": "Pinch off faded flowers. Leave a few at the end of the season to save seed.", "why": "Keeps it flowering for months.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Check for snails on seedlings and for grey mould in wet weather.", "why": "Snails can strip young plants overnight.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 55,
+    "pickWeeks": 14,
+    "signs": "Flowers fully open.",
+    "how": "Cut stems for a vase, or pick petals to scatter over food.",
+    "storage": "Stems in water; petals in a sealed container in the fridge.",
+    "keepsDays": [3, 7]
+  },
+  "yield": null,
+  "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "beneficial-insect habitat", "pest confuser"], "zone": 1, "guild": ["tomato"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "tomato", "why": "French marigolds are said to keep root-knot nematodes down near tomatoes.", "evidence": "traditional" },
+      { "id": "cucumber", "why": "Said to bring in predators of cucumber pests.", "evidence": "traditional" }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": ["petals (garnish)"],
+    "uses": "Petals add colour to salads; grown mainly for flowers and the garden.",
+    "mealTags": ["salad"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": null
+  },
+  "value": { "band": "low", "retailAud": null },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Only eat petals from plants you've grown without sprays."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Cheap, quick and forgiving; it flowers for months in sun.",
+    "mistakes": ["Planting out before the last frost.", "Forgetting to deadhead.", "Overwatering in heavy soil."],
+    "firstYear": "Buy a punnet of French marigolds and tuck them among the vegies."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12" }],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Flowers spring to autumn. Self-seeding is our addition." }],
+      "start": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "From seed, usually started indoors in early spring." }],
+      "space": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Suits containers. Spacing and sizes are prototype values or our estimates." }],
+      "site": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Warm, sunny spot; light, well-drained soil; coastal." }],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Warm-season annual. sowMin, growMax and frostTender kept from the prototype, unsourced." }],
+      "care": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Water well, feed if leaves yellow, deadhead often." }],
+      "harvest": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Cut flowers; edible flowers. Days and weeks kept from the prototype." }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Tagetes isn't listed (only Calendula, a different 'marigold')." }]
+    },
+    "confidence": {
+      "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "low", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from the ABC Gardening Australia plant finder. Climate rules are the prototype's values, kept unchanged."
+  }
+}

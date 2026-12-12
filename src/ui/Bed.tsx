@@ -3,10 +3,10 @@ import { Pressable, Text, View } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { Cycle, Plant, Stage } from '../domain/types';
 import { STAGE_WORD, grownAt, stageAt } from '../domain/windows';
-import { COLOUR } from '../domain/plants';
+import { colourOf } from '../domain/plants';
 import { Garden, arrange, gridIn, layoutBed, metres, usedIn } from '../domain/garden';
 import { dateOfWeek, shortDate } from './util';
-import { SANS, T, card, quiet, quietText, text } from './theme';
+import { SANS, SANS_SEMI, T, card, quiet, quietText, text } from './theme';
 
 /* One planting seen from above: a circle as wide as it grows. Dashed in the plant's colour before it starts, a seedling
    while in punnets, a green disc that widens as it grows, the plant's colour when ready, a faint ring when finished. */
@@ -17,9 +17,9 @@ function Canopy({ x, y, R, stage, grown, colour }: { x: number; y: number; R: nu
   return (
     <G x={x} y={y}>
       {live && <Circle cx={s * 0.6} cy={s * 0.8} r={r} fill={T.shade} />}
-      <Circle r={r} fill={stage === 'pick' ? colour : live ? T.grow : 'none'} stroke={live ? 'rgba(29,29,31,0.2)' : stage === 'punnets' ? T.grow : colour}
+      <Circle r={r} fill={stage === 'pick' ? colour : live ? T.grow : 'none'} stroke={live ? T.line20 : stage === 'punnets' ? T.grow : colour}
         strokeOpacity={stage === 'done' ? 0.45 : 0.8} strokeWidth={1.2} strokeDasharray={live || stage === 'done' ? undefined : '3 3'} />
-      {stage === 'punnets' && <Circle r={Math.max(2.5, Math.min(5, R * 0.24))} fill="#FFFFFF" stroke={T.grow} strokeWidth={1.5} />}
+      {stage === 'punnets' && <Circle r={Math.max(2.5, Math.min(5, R * 0.24))} fill={T.white} stroke={T.grow} strokeWidth={1.5} />}
     </G>
   );
 }
@@ -28,8 +28,8 @@ function Tag({ x, y, word }: { x: number; y: number; word: string }) {
   const w = word.length * 7.2 + 16;
   return (
     <G x={x} y={y}>
-      <Rect x={-w / 2} y={-10} width={w} height={20} rx={10} fill="#FFFFFF" stroke="rgba(29,29,31,0.1)" />
-      <SvgText y={4.5} textAnchor="middle" fontSize={13} fontWeight="600" fill={T.ink} fontFamily={SANS}>{word}</SvgText>
+      <Rect x={-w / 2} y={-10} width={w} height={20} rx={10} fill={T.white} stroke={T.sageHair} />
+      <SvgText y={4.5} textAnchor="middle" fontSize={13} fill={T.ink} fontFamily={SANS_SEMI}>{word}</SvgText>
     </G>
   );
 }
@@ -64,7 +64,7 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
             {/* North is up: tall plants are placed along the south (bottom) edge so they don't shade the rest. */}
             <G x={w + left + 14} y={14}>
               <Path d="M0,-9 L5,5 L0,2 L-5,5 Z" fill={T.ink2} />
-              <SvgText y={20} textAnchor="middle" fontSize={11} fontWeight="600" fill={T.ink2} fontFamily={SANS}>N</SvgText>
+              <SvgText y={20} textAnchor="middle" fontSize={11} fill={T.ink2} fontFamily={SANS_SEMI}>N</SvgText>
             </G>
             <G>
               <Line x1={left} y1={top - board - 14} x2={left + w} y2={top - board - 14} stroke={T.ink2} />
@@ -73,12 +73,12 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
             </G>
             <G x={left} y={top}>
               {board > 0 && <Rect x={-board + 5} y={-board + 6} width={w + 2 * board} height={h + 2 * board} rx={3} fill={T.shade} />}
-              {board > 0 && <Rect x={-board} y={-board} width={w + 2 * board} height={h + 2 * board} rx={3} fill="#FFFFFF" stroke={T.ink} strokeWidth={1.25} />}
+              {board > 0 && <Rect x={-board} y={-board} width={w + 2 * board} height={h + 2 * board} rx={3} fill={T.white} stroke={T.ink} strokeWidth={1.25} />}
               <Rect width={w} height={h} fill={T.paper} />
               {Array.from({ length: cols - 1 }, (_, i) => <Line key={'v' + i} x1={(i + 1) * cell} y1={0} x2={(i + 1) * cell} y2={h} stroke={T.hair2} strokeWidth={0.5} />)}
               {Array.from({ length: rows - 1 }, (_, i) => <Line key={'h' + i} x1={0} y1={(i + 1) * cell} x2={w} y2={(i + 1) * cell} stroke={T.hair2} strokeWidth={0.5} />)}
               {lay.blocks.map(b => {
-                const colour = COLOUR[b.plant.id] || '#B8923A', n = counts[b.plant.id] || 1, bw = b.w * cell, bh = b.h * cell;
+                const colour = colourOf(b.plant), n = counts[b.plant.id] || 1, bw = b.w * cell, bh = b.h * cell;
                 const strip = bh >= 50 && bw >= 34 ? 22 : 0, roomH = bh - strip;
                 const { across, down } = gridIn(n, bw, roomH);
                 const cw = bw / across, ch = roomH / down, R = Math.max(1.5, Math.min(cw, ch) / 2 - Math.max(2, Math.min(cw, ch) * 0.08));
@@ -109,7 +109,7 @@ export function Bed({ plants, counts, cycles, garden, week, width, onFill }: {
       {lay?.apart.map(([a, b, why], i) => <Text key={'a' + i} style={[text.body, { marginTop: 10 }]}><Text style={{ color: T.red, fontFamily: 'Inter_600SemiBold' }}>⊘ {a.name} and {b.name.toLowerCase()} are side by side and should be apart. </Text>{why}.</Text>)}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
         {plants.map(p => {
-          const st = stage(p), fill = st === 'pick' ? COLOUR[p.id] : st === 'growing' ? T.grow : st === 'punnets' ? '#FFFFFF' : 'transparent';
+          const st = stage(p), fill = st === 'pick' ? colourOf(p) : st === 'growing' ? T.grow : st === 'punnets' ? T.white : 'transparent';
           return (
             <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minWidth: 190 }}>
               <View style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: fill, borderWidth: 1.5, borderColor: st === 'punnets' ? T.grow : T.hair2 }} />
@@ -138,18 +138,18 @@ function Slots({ garden, plants, counts, cycles, week, width }: { garden: Garden
   const W = per * (d + gap) - gap + 20, H = rowsN * (d + 24 + gap) + 20;
   return (
     <Svg width={W} height={H}>
-      {!pots && <Rect x={1} y={1} width={W - 2} height={H - 2} rx={12} fill="#FFFFFF" stroke={T.ink} strokeWidth={1.5} />}
+      {!pots && <Rect x={1} y={1} width={W - 2} height={H - 2} rx={12} fill={T.white} stroke={T.ink} strokeWidth={1.5} />}
       {Array.from({ length: n }, (_, i) => {
         const p = items[i], cx = 10 + (i % per) * (d + gap) + d / 2, cy = 10 + Math.floor(i / per) * (d + 24 + gap) + d / 2, R = d / 2 - 1;
         const c = p ? cycles[p.id] ?? null : null;
         return (
           <G key={i}>
             {pots && <Circle cx={cx + 4} cy={cy + 5} r={R} fill={T.shade} />}
-            {pots && <Circle cx={cx} cy={cy} r={R} fill="#FFFFFF" stroke={T.ink} strokeWidth={1.5} />}
+            {pots && <Circle cx={cx} cy={cy} r={R} fill={T.white} stroke={T.ink} strokeWidth={1.5} />}
             <Circle cx={cx} cy={cy} r={R * 0.82} fill={T.paper} />
-            {p ? <Canopy x={cx} y={cy} R={R * 0.66} stage={stageAt(c, week)} grown={grownAt(c, week)} colour={COLOUR[p.id]} />
+            {p ? <Canopy x={cx} y={cy} R={R * 0.66} stage={stageAt(c, week)} grown={grownAt(c, week)} colour={colourOf(p)} />
               : <Circle cx={cx} cy={cy} r={R * 0.45} fill="none" stroke={T.ink2} strokeOpacity={0.5} strokeDasharray="2.5 2.5" />}
-            {p && <SvgText x={cx} y={cy + d / 2 + 16} textAnchor="middle" fontSize={13} fontWeight="600" fill={T.ink} fontFamily={SANS}>{p.name.length > 11 ? p.name.slice(0, 10) + '…' : p.name}</SvgText>}
+            {p && <SvgText x={cx} y={cy + d / 2 + 16} textAnchor="middle" fontSize={13} fill={T.ink} fontFamily={SANS_SEMI}>{p.name.length > 11 ? p.name.slice(0, 10) + '…' : p.name}</SvgText>}
           </G>
         );
       })}

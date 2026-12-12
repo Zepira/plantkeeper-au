@@ -1,0 +1,118 @@
+{
+  "id": "fig",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Fig", "aliases": ["Common fig", "Edible fig"] },
+    "latin": "Ficus carica",
+    "family": "Moraceae",
+    "kind": "fruit tree",
+    "colour": "#6B4A5C"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [20, 50], "firstPickYear": 2, "selfSeeds": false, "deciduous": true },
+  "start": {
+    "methods": [
+      { "method": "cutting", "ok": true, "beginnerFriendly": true, "notes": "Buy a potted tree (they are grown from cuttings), or strike a hardwood cutting 12 to 15 cm long, taken while the tree is bare and dormant." },
+      { "method": "grafted tree", "ok": true, "beginnerFriendly": true, "notes": "Some nurseries sell grafted figs; not needed, as figs root easily." },
+      { "method": "direct seed", "ok": false, "beginnerFriendly": false, "notes": "Common figs set fruit without pollination, so their seeds are empty." }
+    ],
+    "beginnerMethod": "cutting"
+  },
+  "space": {
+    "spacingCm": { "inRow": 400, "betweenRows": 500 },
+    "squares": 144,
+    "heightCm": [300, 1000],
+    "spreadCm": [300, 600],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 6.5], "frost": "hardy", "heat": "medium", "wind": "medium", "salt": "medium" },
+  "climate": { "sowMin": 10, "growMax": 38, "frostTender": false, "humidTender": false },
+  "care": [
+    { "kind": "protect from frost", "when": { "climate": "before first frost", "fromYear": 1 }, "howTo": "In the first two winters, cover a young tree on frosty nights.", "why": "Young figs are easily frost-damaged; mature trees cope with hard frosts.", "skill": "easy", "optional": true },
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "picking" }, "howTo": "Water steadily at the base of the tree while fruit is developing; avoid sudden heavy soakings as it ripens.", "why": "Dry spells give hollow figs and a sudden flood of water splits ripe fruit.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "mid" }, "howTo": "Spread organic mulch wide over the root zone and don't dig near the tree.", "why": "Fig roots are shallow; digging damages them and causes suckers.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "spring", "part": "early" }, "howTo": "Give a light liquid feed as new leaves open; repeat once in early summer.", "why": "Figs need little food; too much gives leaves instead of fruit.", "skill": "easy" },
+    { "kind": "net", "when": { "after": "flowering", "weeks": 6 }, "howTo": "Throw bird netting over the tree before the figs start to colour.", "why": "Birds take ripening figs in most areas.", "skill": "moderate" },
+    { "kind": "prune", "when": { "climate": "dormant", "fromYear": 2 }, "howTo": "Lightly prune while bare: remove broken, diseased or crossing branches and keep the tree at picking height, leaving some older wood for the early crop.", "why": "The main crop fruits on new growth, which pruning encourages.", "skill": "moderate" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "picking" }, "howTo": "Check ripening figs for fruit fly stings and beetles, pick up fallen fruit, and watch leaves for rust spots in humid coastal areas.", "why": "Clean-up stops pests breeding in dropped fruit.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 150,
+    "pickWeeks": 8,
+    "signs": "Full colour, soft when gently pressed, and the neck starts to droop.",
+    "how": "Lift and twist off; wear gloves and long sleeves as the sap irritates skin.",
+    "storage": "Eat within a day or two, or keep in the fridge for up to about a week.",
+    "keepsDays": [1, 7]
+  },
+  "yield": null,
+  "permaculture": { "layer": "sub-canopy", "functions": ["food for wildlife or poultry"], "zone": 2, "guild": [], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [],
+    "apart": [
+      { "id": "passionfruit", "why": "Spreading fig roots and shade compete with a passionfruit vine.", "evidence": "practical" }
+    ]
+  },
+  "kitchen": { "eatParts": ["fruit"], "uses": "Fresh, with cheese, in baking, jam and dried.", "mealTags": ["snack", "baking", "preserve", "lunchbox"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 15, "high": 30, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["milky sap (latex) in leaves, stems and unripe fruit"],
+    "pets": { "dogs": "mild", "cats": "mild", "horses": "mild", "chickens": "unknown" },
+    "children": "Ripe fruit is safe. The milky sap irritates skin, so wear gloves when picking or pruning."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, needs little feeding, roots from cuttings and crops within a few years in most climates.",
+    "mistakes": ["Planting in poorly drained soil.", "Letting birds get the crop.", "Uneven watering that splits or hollows the fruit."],
+    "firstYear": "Water steadily and protect the young tree from frost; fruit usually comes from year two or three."
+  },
+  "tree": {
+    "yearsToFirstFruit": [2, 3],
+    "pollination": "self-fertile",
+    "dwarfOrPot": "Pruned each winter, a fig can be kept small, and compact types grow in a large pot."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" }],
+      "life": [{ "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" }],
+      "start": [{ "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" }],
+      "space": [
+        { "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/forever-figs/9437552", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12", "note": "No winter chill needed; young trees frost-sensitive. sowMin and growMax are our estimates." }],
+      "care": [
+        { "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/forever-figs/9437552", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/forever-figs/9437552", "checked": "2026-12-12" }
+      ],
+      "safety": [
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/weeping-fig", "checked": "2026-12-12", "note": "ASPCA entry is Ficus sp. (weeping fig, also called fig); Ficus carica is not listed separately." },
+        { "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12", "note": "Latex skin irritation at harvest." }
+      ],
+      "tree": [
+        { "id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/forever-figs/9437552", "checked": "2026-12-12" }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "medium",
+      "care": "high", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
+      "safety": "medium", "beginner": "medium", "tree": "high"
+    },
+    "verified": false,
+    "notes": "Species-level record for common (persistent) figs, which need no pollinating wasp. ASPCA rates Ficus sp. toxic to dogs, cats and horses (ficin and psoralen; gut and skin irritation); recorded as mild. Pot suitability and size are not from a cited page."
+  }
+}

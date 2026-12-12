@@ -65,11 +65,31 @@ const canGrow = (p: Plant, w: WeekClimate) =>
   w.mean >= p.temp.sowMin - GROW_SLACK && w.max <= p.temp.growMax + 1 && (!p.temp.frostTender || w.frostPerWeek < FROST_OK) &&
   (p.temp.nightMax == null || w.min <= p.temp.nightMax) && !(p.temp.humidTender && w.muggy);
 
+/** Can a planting keep growing in this week of the year (not too hot, cold, frosty or muggy)? */
+export const growsAt = (p: Plant, c: Climate, week: number) => canGrow(p, weekClimate(c, week));
+/** Can a planting start in this week of the year? */
+export const startsAt = (p: Plant, c: Climate, week: number) => canStart(p, weekClimate(c, week));
+
 const WEEKS = Array.from({ length: 52 }, (_, i) => i);
 
-/** Weeks (0–51) in which a planting can start and run long enough to pay off. */
+/*
+ * Perennials, trees and vines live through every season, so the "whole crop must fit" test doesn't suit them: they
+ * can start in any week followed by ESTABLISH_WEEKS of growing weather, where they survive the frosts (FROST_LIMIT
+ * frosty nights a year for their hardiness) and get at least half the winter chill their fruit needs.
+ */
+export const ESTABLISH_WEEKS = 8;
+export const FROST_LIMIT = { tender: 10, 'half-hardy': 40, hardy: Infinity } as const;
+export function perennialSuits(p: Plant, c: Climate): boolean {
+  if (!p.perennial) return true;
+  if (c.frostDays.reduce((a, b) => a + b, 0) > FROST_LIMIT[p.perennial.frost]) return false;
+  if (p.perennial.chillLow && c.chillHours != null && c.chillHours < p.perennial.chillLow * 0.5) return false;
+  return true;
+}
+
+/** Weeks (0–51) in which a planting can start and run long enough to pay off (perennials: to establish). */
 export function startWeeks(p: Plant, c: Climate): boolean[] {
-  const need = Math.ceil(p.days / 7 + p.pickWeeks / 2);
+  if (!perennialSuits(p, c)) return WEEKS.map(() => false);
+  const need = p.perennial ? ESTABLISH_WEEKS : Math.ceil(p.days / 7 + p.pickWeeks / 2);
   return WEEKS.map(start => {
     if (!canStart(p, weekClimate(c, start))) return false;
     for (let k = 1; k <= need; k += 1) if (!canGrow(p, weekClimate(c, start + k))) return false;
@@ -181,7 +201,8 @@ export function jobsFor(plants: Plant[], cycles: Record<string, Cycle | null>): 
     if (!c) return;
     const name = p.name.toLowerCase();
     if (c.punnets != null) jobs.push({ week: c.punnets, plant: p.id, text: `Sow ${name} in punnets`, kind: 'punnets' });
-    jobs.push({ week: c.out, plant: p.id, text: c.punnets != null ? `Plant ${name} seedlings out` : `Sow ${name} direct`, kind: 'out' });
+    const goesIn = c.punnets != null ? `Plant ${name} seedlings out` : p.start === 'sow' ? `Sow ${name} direct` : `Plant ${name}`;
+    jobs.push({ week: c.out, plant: p.id, text: goesIn, kind: 'out' });
     jobs.push({ week: c.pickStart, plant: p.id, text: `First ${name} ready to pick`, kind: 'pick' });
     jobs.push({ week: c.pickEnd, plant: p.id, text: `Last week to pick ${name}`, kind: 'last' });
   });

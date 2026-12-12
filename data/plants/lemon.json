@@ -1,0 +1,129 @@
+{
+  "id": "lemon",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Lemon", "aliases": [] },
+    "latin": "Citrus limon",
+    "family": "Rutaceae",
+    "kind": "fruit tree",
+    "colour": "#D4BE4A"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [20, 50], "firstPickYear": 3, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "grafted tree", "ok": true, "beginnerFriendly": true, "notes": "Buy a grafted tree; the rootstock sets its size and gives better pest and disease resistance. Dwarfing rootstock such as Flying Dragon suits small gardens and pots." },
+      { "method": "cutting", "ok": true, "beginnerFriendly": false, "notes": "Possible, but cutting-grown trees lack the rootstock's disease resistance." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "needs": ["fresh seed"], "notes": "Seedlings are slow to fruit and may not match the parent; mostly used to raise rootstocks." }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": { "inRow": 350, "betweenRows": 400 },
+    "squares": 100,
+    "heightCm": [250, 500],
+    "spreadCm": [200, 300],
+    "rootDepthCm": 60,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [5.5, 7], "frost": "half-hardy", "heat": "high", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 13, "growMax": 38, "frostTender": true, "humidTender": false },
+  "care": [
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Give a deep soak each week in warm weather so the soil never dries right out.", "why": "Citrus roots are shallow, and uneven watering makes the tree drop fruit.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "winter", "part": "late" }, "howTo": "Scatter citrus food around the drip line and water it in.", "why": "Feeds the spring flush of leaves and flowers.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "summer", "part": "late" }, "howTo": "Give a second, smaller feed of citrus food or composted manure at the drip line.", "why": "Keeps the developing fruit sizing up.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "late" }, "howTo": "Spread mulch over the root zone, keeping it clear of the trunk.", "why": "Stops the shallow roots drying out over summer.", "skill": "easy" },
+    { "kind": "prune", "when": { "season": "spring", "part": "early", "fromYear": 2 }, "howTo": "Cut out dead, crossing and tall lanky growth, open the centre, and remove any shoots from below the graft.", "why": "Lets air through to cut disease and keeps fruit within reach.", "skill": "moderate" },
+    { "kind": "check for pests", "when": { "every": 4, "unit": "weeks", "during": "growing" }, "howTo": "Look for silvery trails on new leaves (leaf miner), scale and sooty mould, and swellings on stems (gall wasp); cut galls off and bin them.", "why": "Caught early, these are easy to manage with oil sprays and pruning.", "skill": "moderate" },
+    { "kind": "protect from frost", "when": { "climate": "before first frost" }, "howTo": "Cover young trees on frosty nights, or move potted trees to a sheltered spot near a sunny north wall.", "why": "Lemons only handle light frost, and young trees are hit hardest.", "skill": "easy", "optional": true },
+    { "kind": "repot", "when": { "everyYears": 3, "season": "spring" }, "howTo": "Lift the tree, trim the outer roots and refresh the potting mix.", "why": "Potted citrus use up their mix and get root-bound.", "skill": "moderate", "potsOnly": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 240,
+    "pickWeeks": 16,
+    "signs": "Full yellow colour and a slight give when squeezed.",
+    "how": "Clip or twist off with a short stalk.",
+    "storage": "Bench for a week or two, or the fridge for longer.",
+    "keepsDays": [14, 42]
+  },
+  "yield": null,
+  "permaculture": { "layer": "sub-canopy", "functions": ["pollinator attractor"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "nasturtium", "why": "Said to draw aphids away and to cover bare soil under the tree.", "evidence": "traditional" },
+      { "id": "garlic-chives", "why": "Said to deter pests; its flowers bring in beneficial insects.", "evidence": "traditional" }
+    ],
+    "apart": [
+      { "id": "passionfruit", "why": "A vigorous vine competes with the shallow citrus roots and can smother the canopy.", "evidence": "practical" }
+    ]
+  },
+  "kitchen": { "eatParts": ["fruit", "juice", "zest"], "uses": "Juice and zest for drinks, dressings, baking and cooking.", "mealTags": ["drink", "baking", "sauce", "preserve"], "kids": { "snackable": false, "sweet": false }, "foodGroup": "fruit" },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 0.7, "high": 1.5, "per": "each", "gramsPerUnit": 130, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["peel oils", "leaves and stems"],
+    "pets": { "dogs": "mild", "cats": "mild", "horses": "mild", "chickens": "unknown" },
+    "children": "The fruit is safe to eat. Peel oils can irritate skin in sunlight."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "A grafted tree in a sunny, sheltered spot crops for years with simple feeding and watering.",
+    "mistakes": ["Letting the soil dry out, then flooding it, so fruit drops.", "Burying the graft or letting rootstock shoots grow.", "Planting in heavy, badly drained clay."],
+    "firstYear": "Water well and let the tree put on leaves; expect only a few fruit until year three."
+  },
+  "tree": {
+    "yearsToFirstFruit": [2, 4],
+    "pollination": "self-fertile",
+    "dwarfOrPot": "Grafted on dwarfing rootstock (such as Flying Dragon), a lemon suits a large pot, which can be moved to shelter in cold areas."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lemon", "checked": "2026-12-12" }],
+      "life": [
+        { "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12", "note": "Citrus as a group: first fruit by the third year, full production around year eight." }
+      ],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/love-ya-lemons/11235316", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/citrus/9441782", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/potted-fruit/9433706", "checked": "2026-12-12" },
+        { "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/citrus/9441782", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" }
+      ],
+      "climate": [
+        { "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12", "note": "Frost sensitivity and heat tolerance; sowMin and growMax are our estimates from these statements." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/citrus-care/9428848", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/pruning-lemon-trees/13399134", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12", "note": "North-facing wall for frost shelter; potted citrus moved in winter." }
+      ],
+      "harvest": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" },
+        { "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12" }
+      ],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lemon", "checked": "2026-12-12" }],
+      "tree": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/love-ya-lemons/11235316", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/potted-fruit/9433706", "checked": "2026-12-12" }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "low", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
+      "safety": "medium", "beginner": "low", "tree": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude at species level. ASPCA rates lemon toxic to dogs, cats and horses from peel oils and psoralens, with vomiting, diarrhoea and skin irritation; recorded here as mild. pH range is an estimate for 'slightly acidic'."
+  }
+}

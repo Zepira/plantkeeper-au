@@ -1,0 +1,125 @@
+{
+  "id": "asparagus",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Asparagus", "aliases": [] },
+    "latin": "Asparagus officinalis",
+    "family": "Asparagaceae",
+    "kind": "vegetable",
+    "colour": "#6E8B4E"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [15, 20], "firstPickYear": 3, "selfSeeds": false, "deciduous": true },
+  "start": {
+    "methods": [
+      { "method": "crown", "ok": true, "beginnerFriendly": true, "notes": "Buy two-year-old crowns, usually sold bare-rooted while dormant. Spread the roots over a ridge in a trench and cover lightly." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": false, "notes": "Slower to start cropping than crowns." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "notes": "Adds a year or more before the first spears." },
+      { "method": "division", "ok": true, "beginnerFriendly": false, "notes": "Crowns can be pulled apart by hand; trim dead, papery roots first." }
+    ],
+    "beginnerMethod": "crown"
+  },
+  "space": {
+    "spacingCm": { "inRow": 40, "betweenRows": 90 },
+    "squares": 2,
+    "heightCm": [100, 180],
+    "spreadCm": [50, 90],
+    "rootDepthCm": 120,
+    "pot": null,
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 7.5], "frost": "hardy", "heat": "medium", "wind": "low", "salt": "high" },
+  "climate": { "sowMin": 8, "growMax": 34, "frostTender": false },
+  "care": [
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water deeply through the warm months.", "why": "The ferns are feeding next year's spears.", "skill": "easy" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Pull weeds by hand around the crowns; don't dig deep.", "why": "Asparagus can't compete with weeds, and digging damages the crowns.", "skill": "easy" },
+    { "kind": "cut back", "when": { "climate": "dormant" }, "howTo": "Once the ferns turn yellow, cut them off at ground level.", "why": "Clears the bed for the next season's spears.", "skill": "easy" },
+    { "kind": "feed", "when": { "climate": "dormant", "fromYear": 2 }, "howTo": "Spread a thick layer of compost or aged cow manure over the bed.", "why": "Feeds the crowns before the spears come up.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "late" }, "howTo": "Mulch the bed with pea straw or lucerne.", "why": "Keeps weeds down and the soil moist.", "skill": "easy" },
+    { "kind": "harvest regularly", "when": { "every": 2, "unit": "days", "during": "picking" }, "howTo": "Cut or snap spears every two or three days at peak.", "why": "Spears turn woody and open fast in warm weather.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 30,
+    "pickWeeks": 10,
+    "signs": "Spears are firm with tight tips. In year two, leave spears thinner than a pencil.",
+    "how": "Snap or cut at soil level. Pick nothing in year one, no more than half in year two, then most spears for about ten weeks.",
+    "storage": "Stand upright in a little water in the fridge.",
+    "keepsDays": [3, 7]
+  },
+  "yield": { "basis": "per m2 per crop", "low": 0.18, "typical": 0.22, "high": 0.45, "rampYears": 4 },
+  "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "parsley", "why": "Said to help asparagus; it also fills gaps in the bed without deep roots.", "evidence": "traditional" },
+      { "id": "tomato", "why": "Said to help each other ward off pests.", "evidence": "traditional" }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": ["young shoots (spears)"],
+    "uses": "Steamed, grilled or roasted as a side dish.",
+    "mealTags": ["roast", "stir-fry", "soup"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 2.5, "high": 5, "per": "bunch", "gramsPerUnit": 250, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Female plants can carry small red berries. Our sources don't say whether they're harmful, so teach children not to eat them."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy to keep, but you wait two years for a real harvest and the bed is taken for good.",
+    "mistakes": ["Picking in the first year.", "Planting where tree roots compete.", "Letting weeds take over the bed.", "Digging around the crowns."],
+    "firstYear": "Plant crowns, keep the bed weeded and watered, and let every spear grow into fern."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" }
+      ],
+      "life": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12", "note": "Productive 15–20 years; no pick in year one." }
+      ],
+      "start": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12", "note": "Crowns 40 cm apart." }
+      ],
+      "site": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12", "note": "Sunny, sheltered, away from trees." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12", "note": "Coastal plant, tolerates salt." }
+      ],
+      "climate": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12", "note": "Crowns planted in winter; dormant over winter. sowMin and growMax are our estimates." }
+      ],
+      "care": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12" }
+      ],
+      "harvest": [
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12", "note": "Half the spears in year two; about ten weeks of picking every 2–3 days once mature." }
+      ],
+      "yield": [
+        { "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-12", "note": "US farm figures per acre, converted to kg/m²." }
+      ],
+      "safety": [
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Only Asparagus densiflorus (asparagus fern) is listed, as toxic; A. officinalis isn't listed." }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from SGA and ABC Gardening Australia pages; numbers not marked as sourced are estimates."
+  }
+}

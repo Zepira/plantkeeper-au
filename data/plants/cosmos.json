@@ -1,0 +1,96 @@
+{
+  "id": "cosmos",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Cosmos", "aliases": ["Mexican aster"] },
+    "latin": "Cosmos bipinnatus",
+    "family": "Asteraceae",
+    "kind": "flower",
+    "colour": "#D98CA9"
+  },
+  "life": { "cycle": "annual", "lifespanYears": [1, 1], "firstPickYear": 1, "selfSeeds": true, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "direct seed", "ok": true, "beginnerFriendly": true, "sowDepthMm": 6, "notes": "Sow into moist, well-drained soil once frost has passed; seed comes up quickly." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": true, "weeksToTransplant": 4, "sowDepthMm": 6, "notes": "Harden seedlings off over about a week before planting out." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": true }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": { "inRow": 40, "betweenRows": 40 },
+    "squares": 2,
+    "heightCm": [50, 180],
+    "spreadCm": [40, 60],
+    "rootDepthCm": 40,
+    "pot": { "minDiameterCm": 30, "minDepthCm": 30 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "low", "ph": [6, 7.5], "frost": "tender", "heat": "high", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 15, "growMax": 36, "frostTender": true },
+  "care": [
+    { "kind": "pinch out", "when": { "after": "sowing", "weeks": 5 }, "howTo": "Pinch out the growing tip when plants are about 30 cm tall.", "why": "Makes bushier plants with more flowers.", "skill": "easy", "optional": true },
+    { "kind": "stake or trellis", "when": { "after": "sowing", "weeks": 6 }, "howTo": "Give tall kinds a stake or a ring of string, or plant in a sheltered spot.", "why": "Tall stems flop in wind and rain.", "skill": "easy", "optional": true },
+    { "kind": "water", "when": { "every": 10, "unit": "days", "during": "growing" }, "howTo": "Water in long dry spells only; don't fertilise.", "why": "Rich feeding makes floppy, leafy plants with fewer flowers.", "skill": "easy" },
+    { "kind": "deadhead", "when": { "every": 1, "unit": "weeks", "during": "picking" }, "howTo": "Cut flowers often and snip off faded heads before they seed.", "why": "Keeps it flowering and stops it spreading.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 14,
+    "signs": "Buds just opening.",
+    "how": "Cut long stems in the cool of the morning.",
+    "storage": "In a vase of clean water.",
+    "keepsDays": [4, 7]
+  },
+  "yield": null,
+  "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "beneficial-insect habitat", "mulch or biomass"], "zone": 1, "guild": [], "chopAndDrop": true },
+  "neighbours": { "companions": [], "apart": [] },
+  "kitchen": {
+    "eatParts": ["none (grown for cut flowers)"],
+    "uses": "Grown for cut flowers and to feed bees and hoverflies.",
+    "mealTags": [],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": null
+  },
+  "value": { "band": "low", "retailAud": null },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Copes with heat, poor soil and some neglect, and flowers for months.",
+    "mistakes": ["Overfeeding, which makes top-heavy plants.", "Letting it seed freely; it's an emerging weed in some states.", "Forgetting to stake tall kinds."],
+    "firstYear": "Sow a patch in spring in a sunny spot and keep cutting the flowers."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12" }],
+      "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "Annual; flowers into early winter where frost-free." }],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "ABC News cut-flower guide: sow about 6 mm deep; germinates quickly; harden off seedlings." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "From seed after frost." }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "Cultivars range from dwarf forms up to 1.8 m. Spacing is our estimate." }
+      ],
+      "site": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "Protected, sunny spot; moist, well-drained soil; tolerates neglect." }],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "Plant out after frost. sowMin, growMax and frostTender kept from the prototype." }],
+      "care": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "Avoid overfeeding; staking may be needed." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Cut often; deadhead before seed to stop spread." }
+      ],
+      "harvest": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "Days and weeks kept from the prototype." }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Cosmos isn't listed." }]
+    },
+    "confidence": {
+      "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
+      "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude from ABC Gardening Australia and ABC News pages. Climate rules are the prototype's values, kept unchanged."
+  }
+}

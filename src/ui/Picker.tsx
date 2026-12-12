@@ -8,15 +8,15 @@ import { Garden, harms, helps } from '../domain/garden';
 import { PlantTile } from './icons';
 import { F, T, chip, text } from './theme';
 
-const TABS: [Category, string][] = [['vegetables', 'Vegetables'], ['herbs', 'Herbs'], ['flowers', 'Flowers']];
+const TABS: [Category, string][] = [['vegetables', 'Veg'], ['herbs', 'Herbs'], ['fruit', 'Fruit'], ['flowers', 'Flowers']];
 const SUN = { full: 'Full sun', partial: 'Part shade' };
 const WATER = { low: 'Low', moderate: 'Moderate', regular: 'Regular', high: 'High' };
 
 export function Picker(props: {
   catalogue: Plant[]; climate: Climate; garden: Garden; selected: Plant[]; counts: Record<string, number>;
-  toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void;
+  toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void; onOpen?: (id: string) => void;
 }) {
-  const { catalogue, climate, garden, selected, counts, toggle, setCount, choose } = props;
+  const { catalogue, climate, garden, selected, counts, toggle, setCount, choose, onOpen } = props;
   const [tab, setTab] = useState<Category>('vegetables');
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
@@ -64,7 +64,7 @@ export function Picker(props: {
             <Pressable key={key} onPress={() => setTab(key)} accessibilityRole="tab" accessibilityState={{ selected: on }}
               style={{ paddingVertical: 12, marginRight: 22, borderBottomWidth: 2, borderColor: on ? T.green : 'transparent', marginBottom: -1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Text style={{ fontFamily: on ? F.semi : F.medium, fontSize: 16, color: on ? T.green : T.ink2 }}>{word}</Text>
-              {n > 0 && <View style={{ minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 999, backgroundColor: T.green, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontFamily: F.semi, color: '#FFF', fontSize: 12 }}>{n}</Text></View>}
+              {n > 0 && <View style={{ minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 999, backgroundColor: T.green, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontFamily: F.semi, color: T.white, fontSize: 12 }}>{n}</Text></View>}
             </Pressable>
           );
         })}
@@ -81,13 +81,14 @@ export function Picker(props: {
           const { good, bad } = relations(p);
           const tag = wrong || !suited ? null : bad.length ? ['Keep apart', T.red, T.redSoft] : good.length ? ['Good match', T.green, T.goSoft] : null;
           return (
-            <View key={p.id} style={{ borderRadius: 16, backgroundColor: active ? '#F6F7F4' : 'transparent', marginBottom: 4 }}>
+            <View key={p.id} style={{ borderRadius: 16, backgroundColor: active ? T.rowActive : 'transparent', marginBottom: 4 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 8 }}>
                 <Pressable onPress={() => setOpen(shown ? '' : p.id)} accessibilityRole="button" accessibilityState={{ expanded: shown }} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10 }}>
                   <PlantTile plant={p} size={48} />
                   <View style={{ flex: 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                       <Text style={[text.row, active && { fontFamily: F.semi }]}>{p.name}</Text>
+                      {p.own && <Text style={[text.small, { color: T.green }]}>Your plant</Text>}
                       {shown ? <CaretUp size={14} color={T.ink2} /> : <CaretDown size={14} color={T.ink2} />}
                     </View>
                     {wrong ? <Text style={[text.small, { color: T.red, marginTop: 2 }]}>{wrong}</Text> : (
@@ -122,7 +123,8 @@ export function Picker(props: {
                   {bad.map(([name, why]) => <Line key={name} icon={<Prohibit size={18} color={T.red} />} head={`Keep apart from ${name.toLowerCase()}.`} why={why} />)}
                   {good.map(([name, why]) => <Line key={name} icon={<Check size={18} color={T.green} />} head={`Good next to ${name.toLowerCase()}.`} why={why} />)}
                   {p.care.map((tip, i) => <Text key={i} style={[text.body, { color: T.ink2 }]}>•  {tip}</Text>)}
-                  {!p.verified && <Text style={text.small}>Draft details, not yet checked against Australian sources.</Text>}
+                  {!p.verified && <Text style={[text.small, { color: T.red }]}>Unverified data: a draft, not yet checked against its sources.</Text>}
+                  {onOpen && <Text style={[text.label, { color: T.green, textDecorationLine: 'underline' }]} accessibilityRole="link" onPress={() => onOpen(p.id)}>More about {p.name.toLowerCase()}: care, harvest, safety and sources</Text>}
                 </View>
               )}
             </View>
@@ -134,7 +136,7 @@ export function Picker(props: {
   );
 }
 
-const stepBtn = { width: 44, height: 44, borderRadius: 999, borderWidth: 1, borderColor: T.hair2, backgroundColor: '#FFFFFF', alignItems: 'center' as const, justifyContent: 'center' as const };
+const stepBtn = { width: 44, height: 44, borderRadius: 999, borderWidth: 1, borderColor: T.hair2, backgroundColor: T.white, alignItems: 'center' as const, justifyContent: 'center' as const };
 const Fact = ({ big, small }: { big: string; small: string }) => (
   <View><Text style={text.strong}>{big}</Text><Text style={text.small}>{small}</Text></View>
 );

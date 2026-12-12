@@ -1,0 +1,119 @@
+{
+  "id": "passionfruit",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Passionfruit", "aliases": ["Passion fruit", "Purple granadilla"] },
+    "latin": "Passiflora edulis",
+    "family": "Passifloraceae",
+    "kind": "fruit",
+    "colour": "#5A3A5C"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [3, 7], "firstPickYear": 2, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "grafted tree", "ok": true, "beginnerFriendly": true, "notes": "Grafted vines resist soil-borne disease and cope better with cool winters. Plant with the graft above the soil: the rootstock (often blue passionflower) suckers, especially when the vine is stressed or the graft is buried." },
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Own-root (ungrafted) vines can't throw rootstock suckers; a good choice in warm areas with free-draining soil." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "needs": ["fresh seed"], "notes": "Slower, and fruit may differ from the parent." }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": { "inRow": 400, "betweenRows": 200 },
+    "squares": 24,
+    "heightCm": [200, 300],
+    "spreadCm": [300, 400],
+    "rootDepthCm": 40,
+    "pot": { "minDiameterCm": 60, "minDepthCm": 50 },
+    "climbs": true,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "high", "ph": [6, 7], "frost": "tender", "heat": "high", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 15, "growMax": 35, "frostTender": true, "humidTender": false },
+  "care": [
+    { "kind": "stake or trellis", "when": { "after": "planting", "weeks": 0 }, "howTo": "Put up a strong trellis or wires in full sun before planting, away from trees and their roots.", "why": "The vine is heavy and climbs by tendrils.", "skill": "moderate" },
+    { "kind": "pinch out", "when": { "after": "planting", "weeks": 8 }, "howTo": "Grow one main stem to the top of the support, rubbing off side shoots, then nip out its tip.", "why": "Forces side shoots to spread along the wires, where it fruits.", "skill": "easy" },
+    { "kind": "tie in", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Tie new side shoots loosely along the wires, never tight around the main stem.", "why": "Tight ties split the bark.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water deeply, much more in summer; a mature vine in full crop uses a lot of water.", "why": "Too little water means fewer, poorer fruit.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "spring", "part": "early" }, "howTo": "Scatter pelletised chook manure or a fertiliser not too high in nitrogen about a metre around the roots.", "why": "A hungry plant; too much nitrogen gives leaves and few flowers.", "skill": "easy" },
+    { "kind": "feed", "when": { "season": "summer", "part": "late" }, "howTo": "Give a second feed the same way.", "why": "Keeps fruit coming.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "mid" }, "howTo": "Mulch thickly over the root zone, clear of the stem.", "why": "Keeps the shallow roots cool and moist.", "skill": "easy" },
+    { "kind": "prune", "when": { "season": "spring", "part": "early", "fromYear": 2 }, "howTo": "Just before new growth starts, cut back the outer growth and remove dead or diseased stems.", "why": "New growth carries the flowers and fruit, within reach.", "skill": "moderate" },
+    { "kind": "prune", "when": { "every": 4, "unit": "weeks", "during": "whole life" }, "howTo": "Cut off any shoot coming from below the graft or from the ground (rootstock leaves are five-fingered, flowers blue).", "why": "Rootstock suckers take over and don't bear good fruit.", "skill": "easy" },
+    { "kind": "hand pollinate", "when": { "after": "flowering", "weeks": 0 }, "howTo": "If flowers fall without fruit, move pollen between flowers with a soft paintbrush.", "why": "Some types, such as Panama Red, need insects to set fruit.", "skill": "moderate", "optional": true },
+    { "kind": "renew", "when": { "everyYears": 5, "season": "spring", "fromYear": 4 }, "howTo": "Plant a new vine nearby before the old one declines.", "why": "Vines usually crop well for only about five to seven years.", "skill": "easy" }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 120,
+    "pickWeeks": 16,
+    "signs": "Fruit colours fully and drops from the vine; wrinkling skin is fine.",
+    "how": "Gather fallen fruit every day or two.",
+    "storage": "Bench for a week, or the fridge for longer; pulp freezes well.",
+    "keepsDays": [7, 21]
+  },
+  "yield": null,
+  "permaculture": { "layer": "vine", "functions": ["pollinator attractor", "living trellis"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [],
+    "apart": [
+      { "id": "lemon", "why": "Needs an open spot away from tree roots; a vine can smother a nearby tree.", "evidence": "practical" },
+      { "id": "lime", "why": "Needs an open spot away from tree roots; a vine can smother a nearby tree.", "evidence": "practical" },
+      { "id": "fig", "why": "Fig roots and shade compete with the vine.", "evidence": "practical" },
+      { "id": "mulberry", "why": "Mulberry roots and shade compete with the vine.", "evidence": "practical" }
+    ]
+  },
+  "kitchen": { "eatParts": ["fruit pulp and seeds"], "uses": "Scooped fresh, on pavlova and yoghurt, in drinks, icing and slices.", "mealTags": ["snack", "baking", "drink", "lunchbox"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 0.8, "high": 2, "per": "each", "gramsPerUnit": 40, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Eat only ripe fruit."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Fast and productive in a sunny spot with a strong trellis, water and food; suckers and a short life are the catches.",
+    "mistakes": ["Burying the graft.", "Letting rootstock suckers grow.", "Planting near trees or in shade.", "Too much nitrogen, giving leaves and no flowers."],
+    "firstYear": "Train one stem up the support and keep it watered; fruit usually comes about 18 months after planting, sooner in the tropics."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12" }],
+      "life": [
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/planting-passionfruit/9431804", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit/9431932", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12" }
+      ],
+      "start": [
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/planting-passionfruit/9431804", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit-101/9436902", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit/9431932", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit-101/9436902", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12", "note": "Variety suitability by region only; frost tenderness, sowMin and growMax are our estimates." }],
+      "care": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/planting-passionfruit/9431804", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit-101/9436902", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit/9431932", "checked": "2026-12-12" }
+      ],
+      "harvest": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/passionfruit/9431932", "checked": "2026-12-12" }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Passiflora is not listed on the dog, cat or horse lists, so pet risk is unknown." }]
+    },
+    "confidence": {
+      "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
+      "care": "high", "harvest": "low", "permaculture": "low", "neighbours": "medium", "kitchen": "medium", "value": "low",
+      "safety": "low", "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Species-level record (black/purple passionfruit and its hybrids such as Panama and Nellie Kelly). A perennial vine: kind 'fruit', no tree block. The 'grafted tree' start method stands for a grafted vine. ABC sources disagree on grafted vs ungrafted (one presenter prefers ungrafted because grafted vines sucker when stressed). Rootstock-sucker identification and the cool-winter advantage of grafted vines come from search summaries of other pages and need checking."
+  }
+}

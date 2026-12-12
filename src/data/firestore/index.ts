@@ -1,15 +1,16 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
-  Auth, GoogleAuthProvider, User, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
+  Auth, GoogleAuthProvider, User, connectAuthEmulator, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
   signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
 } from 'firebase/auth';
-import { Firestore, collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
+import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import type { Plant } from '../domain/types';
-import type { GardenInput } from '../domain/garden';
+import { PlantRecord } from '../../domain/schema';
+import type { PlantKeeperRepository, SavedPlan } from '../repository';
 
 /*
- * Firebase: sign-in and saved gardens (Firestore), on the free Spark plan.
+ * The Firebase adapter: sign-in, and the Firestore PlantKeeperRepository, on the free Spark plan.
+ * Only this folder imports Firebase (studio LEARNINGS L-F3; ESLint enforces it).
  *
  *   plantCatalogue/{id}        the plant table (public read; written only by scripts/seed-firestore.ts)
  *   users/{uid}/plans/{planId} a user's saved plan (only that user can read or write it)
@@ -30,11 +31,20 @@ const config = {
 };
 export const firebaseReady = !!(config.apiKey && config.appId);
 
+/*
+ * Local testing: `npm run dev:emulator` sets EXPO_PUBLIC_FIREBASE_EMULATOR=1, and the app talks to the Auth and
+ * Firestore emulators on the demo project demo-plantkeeper instead of the real one (nothing leaves the machine).
+ */
+const EMULATOR = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR === '1';
 let app: FirebaseApp | null = null, auth: Auth | null = null, db: Firestore | null = null;
 if (firebaseReady) {
-  app = getApps()[0] ?? initializeApp(config);
+  app = getApps()[0] ?? initializeApp(EMULATOR ? { ...config, projectId: 'demo-plantkeeper' } : config);
   auth = getAuth(app);
   db = getFirestore(app);
+  if (EMULATOR) {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    connectFirestoreEmulator(db, '127.0.0.1', 8085);
+  }
 }
 
 /* ---------- Signing in ---------- */
@@ -75,33 +85,39 @@ async function finishEmailLink() {
 
 export const signOut = () => (auth ? fbSignOut(auth) : Promise.resolve());
 
-/* ---------- Saved gardens ---------- */
-export interface SavedGarden {
-  name: string;
-  postcode: string;
-  garden: GardenInput;
-  selected: string[];
-  counts: Record<string, number>;
-}
+/* ---------- The repository ---------- */
 const MAIN = 'main'; // one plan per person for now; the path allows more later
 
-export async function loadGarden(uid: string): Promise<SavedGarden | null> {
-  if (!db) return null;
-  const snap = await getDoc(doc(db, 'users', uid, 'plans', MAIN));
-  return snap.exists() ? (snap.data() as SavedGarden) : null;
-}
-export async function saveGarden(uid: string, g: SavedGarden) {
-  if (!db) return;
-  await setDoc(doc(db, 'users', uid, 'plans', MAIN), { ...g, updatedAt: serverTimestamp() }, { merge: true });
-}
-
-/* ---------- Plants ---------- */
-/** The plant table from Firestore, if it has been seeded; otherwise null and the bundled table is used. */
-export async function loadPlants(): Promise<Plant[] | null> {
-  if (!db) return null;
-  try {
-    const snap = await getDocs(collection(db, 'plantCatalogue'));
-    const list = snap.docs.map(d => d.data() as Plant).filter(p => p && p.id && p.temp);
-    return list.length ? list : null;
-  } catch { return null; }
-}
+export const firestoreRepository: PlantKeeperRepository = {
+  async loadCatalogue() {
+    if (!db) return null;
+    try {
+      const snap = await getDocs(collection(db, 'plantCatalogue'));
+      // Only schema v2 records that validate; anything else (older docs) is ignored and the bundled copy is used.
+      const list = snap.docs.map(d => PlantRecord.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+      return list.length ? list : null;
+    } catch { return null; }
+  },
+  async loadPlan(uid) {
+    if (!db) return null;
+    const snap = await getDoc(doc(db, 'users', uid, 'plans', MAIN));
+    return snap.exists() ? (snap.data() as SavedPlan) : null;
+  },
+  async savePlan(uid, plan) {
+    if (!db) return;
+    await setDoc(doc(db, 'users', uid, 'plans', MAIN), { ...plan, updatedAt: serverTimestamp() }, { merge: true });
+  },
+  async listUserPlants(uid) {
+    if (!db) return [];
+    const snap = await getDocs(collection(db, 'users', uid, 'plants'));
+    return snap.docs.map(d => PlantRecord.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+  },
+  async saveUserPlant(uid, plant) {
+    if (!db) return;
+    await setDoc(doc(db, 'users', uid, 'plants', plant.id), JSON.parse(JSON.stringify(plant)));
+  },
+  async deleteUserPlant(uid, id) {
+    if (!db) return;
+    await deleteDoc(doc(db, 'users', uid, 'plants', id));
+  },
+};

@@ -1,0 +1,423 @@
+# Data gaps
+
+One line each: the plant (or area), the field, and what's missing or doubtful. Add to it whenever you notice something (`CLAUDE.md`). Remove a line only when it's fixed, and say how in the commit.
+
+## General
+
+- All plants, all fields: every record is a draft (`verified: false`). A person must check each one against its sources.
+- All plants, sources: NSW DPI, Agriculture Victoria, NT and Qld DPI pages refused automated reads (403 or bot checks) while drafting, so most records rest on ABC Gardening Australia and Sustainable Gardening Australia. A person reading the state pages could raise many groups to high confidence.
+- All plants, climate: sowMin and growMax for the new (non-prototype) plants are Claude's estimates from sowing guides, not published thresholds (low confidence). The reference calendar test (docs/REFERENCE-CALENDAR.md) checks them.
+- All plants, safety: ASPCA covers dogs, cats and horses only; chickens are unknown everywhere. Decide a rule for "toxic" vs "mild" where ASPCA says only "toxic" but the signs are mild stomach upset (oregano, lavender, parsley, mint, citrus, fig).
+- All plants, yield: many are null or converted from US tables (Cornell, Penn State, LSU, UVM); no Australian per-crop yield table. The MSU chart PDF was blocked.
+- All plants, value: retail prices are Claude's rough estimates, never checked against a shop.
+- Schema, start: no start method for cloves or bulbs (garlic uses "division"); add "clove" or "bulb".
+- Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
+- Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
+
+## App and model
+
+- All plants, harvest.successionWeeks: not set on any record yet, so every crop uses the default interval (about 60% of its picking weeks, 2–6 weeks). Source a sowing interval for the quick crops (radish, lettuce, coriander, beans, spring onion).
+- Succession, family needs: batches are sized by how many plantings you choose, not yet by how much the family eats each week (M6 Feed my family).
+- Consumption, transfer: when the family ticks only one food in a category, it absorbs 60% of every unticked food's share (CONSUMPTION-MODEL step 4), so "loads of tomatoes, nothing else in salad" gives about 80–160 kg a year for two adults and two children. Proposal: cap the transfer at, say, +100% of a food's own baseline. Needs a decision before changing the model doc.
+- Consumption, default "a bit more veg": raises every estimate by about 1.6× over what Australians eat now. Check this is the default you want.
+- Your plants, ALA search: the search answer has no native status, so the app links to the species page instead of saying "native".
+- Your plants, timing: no "sowing months" field on purpose (months differ by postcode); a new plant follows "same as…" a catalogue plant or its kind's defaults.
+- Icons: only the prototype's 19 plants have their own icon; the other 29 use a generic leaf.
+- Garden layout: fruit trees in a raised-bed layout overflow it (citrus takes many squares). Proper garden areas and trees are M1.
+
+## Climate
+
+- Chill hours: Weinberger count (hours ≤ 7.2 °C, May–August) from Linvill hourly estimates; it overstates useful chill in mild coastal and subtropical places. Add the Dynamic model (chill portions) later.
+- Chill hours, CBD points: Brisbane 4000 (91 h) comes out above Sydney 2000 (74 h); both are low-chill. The gridded CBD points have similar winter nights and Brisbane's are clearer. Suburbs order as expected (Parramatta 360, Ipswich 309). Not tuned to force an order.
+- 3921 (French Island): SILO returned no temperatures for its point (a water cell); the app now uses the Victorian stand-in. Move its point onto land in scripts/build-climate.mjs.
+- Islands (2898 Lord Howe, 2899 Norfolk, 6798 Christmas, 6799 Cocos): outside SILO's grid; stand-in stations as before.
+
+## Reference calendar
+
+- Engine vs calendar: 141 of 162 city/plant pairs don't agree within ±2 weeks (they are test.todo in src/domain/__tests__/reference-calendar.test.ts; summary in docs/REFERENCE-CALENDAR.md). Tropics: the engine is too strict (it needs ~16 growing weeks after a start, so Darwin's short dry season mostly fails; HQ task "Loosen dry-climate rules"). Subtropics: too generous (it allows starts the sources leave out). Not loosened in D1, on purpose.
+- Sources: Darwin read by eye from NT IS4 (blocked downloads); Alice Springs from ABC's arid zone only (NT IS6 unread); Canberra vegetables from the Canberra Organic Growers Society, a community group; Sydney's Ryde PDF was fetched after the server refused curl. Decide whether to keep these.
+- Licences: most calendar sources reserve rights or allow only personal or non-commercial use (Ryde, Darebin, Yarra Ranges, SGA, City of Hobart, COGS, NT). Only Queensland (CC BY 4.0) and Green Adelaide are permissive. We use months as facts, cited, in tests only; confirm that's fine for a paid app.
+- Darwin / French marigold: no allowed published source gives sowing or planting months.
+- Darwin / zinnia: no allowed published source gives sowing or planting months.
+- Darwin / nasturtium: no allowed published source gives sowing or planting months.
+- Darwin / cosmos: no allowed published source gives sowing or planting months.
+- Darwin / lavender: no allowed published source gives sowing or planting months.
+- Cairns / mint: no allowed published source gives sowing or planting months.
+- Cairns / French marigold: no allowed published source gives sowing or planting months.
+- Cairns / zinnia: no allowed published source gives sowing or planting months.
+- Cairns / cosmos: no allowed published source gives sowing or planting months.
+- Cairns / lavender: no allowed published source gives sowing or planting months.
+- Brisbane / mint: no allowed published source gives sowing or planting months.
+- Brisbane / French marigold: no allowed published source gives sowing or planting months.
+- Brisbane / zinnia: no allowed published source gives sowing or planting months.
+- Brisbane / cosmos: no allowed published source gives sowing or planting months.
+- Brisbane / lavender: no allowed published source gives sowing or planting months.
+- Lismore / mint: no allowed published source gives sowing or planting months.
+- Lismore / French marigold: no allowed published source gives sowing or planting months.
+- Lismore / zinnia: no allowed published source gives sowing or planting months.
+- Lismore / nasturtium: no allowed published source gives sowing or planting months.
+- Lismore / cosmos: no allowed published source gives sowing or planting months.
+- Lismore / lavender: no allowed published source gives sowing or planting months.
+- Sydney / mint: no allowed published source gives sowing or planting months.
+- Sydney / zinnia: no allowed published source gives sowing or planting months.
+- Sydney / cosmos: no allowed published source gives sowing or planting months.
+- Canberra / zinnia: no allowed published source gives sowing or planting months.
+- Canberra / nasturtium: no allowed published source gives sowing or planting months.
+- Canberra / cosmos: no allowed published source gives sowing or planting months.
+- Canberra / lavender: no allowed published source gives sowing or planting months.
+- Melbourne / zinnia: no allowed published source gives sowing or planting months.
+- Melbourne / cosmos: no allowed published source gives sowing or planting months.
+- Melbourne / lavender: no allowed published source gives sowing or planting months.
+- Hobart / zinnia: no allowed published source gives sowing or planting months.
+- Hobart / nasturtium: no allowed published source gives sowing or planting months.
+- Hobart / cosmos: no allowed published source gives sowing or planting months.
+- Hobart / lavender: no allowed published source gives sowing or planting months.
+- Adelaide / zinnia: no allowed published source gives sowing or planting months.
+- Adelaide / cosmos: no allowed published source gives sowing or planting months.
+- Adelaide / lavender: no allowed published source gives sowing or planting months.
+- Perth / zinnia: no allowed published source gives sowing or planting months.
+- Perth / cosmos: no allowed published source gives sowing or planting months.
+- Perth / lavender: no allowed published source gives sowing or planting months.
+- Alice Springs / mint: no allowed published source gives sowing or planting months.
+- Alice Springs / French marigold: no allowed published source gives sowing or planting months.
+- Alice Springs / zinnia: no allowed published source gives sowing or planting months.
+- Alice Springs / nasturtium: no allowed published source gives sowing or planting months.
+- Alice Springs / cosmos: no allowed published source gives sowing or planting months.
+- Alice Springs / lavender: no allowed published source gives sowing or planting months.
+- Darwin / all NT-sourced entries: months read by eye from the shaded chart in NT Information Sheet IS4 (2005); the first and last month may be off by one. The PDF couldn't be read as text (the NT sites block automated download). A person should read it and correct `data/reference-calendar.json`.
+- Darwin / chives, sunflower: only the ABC tropical zone guide; IS4 doesn't list them.
+- Alice Springs / all entries: only the ABC arid zone guide. NT Information Sheet IS6, Vegetable Sowing Calendar for the Alice Springs Region (https://dpir.nt.gov.au/__data/assets/pdf_file/0008/228077/is6_vegetable_calendar_alice_springs_08.pdf), is the right source but its chart could only be seen at low resolution; a person should read it and replace the zone values.
+- Alice Springs / tomato, capsicum: ABC arid lists them all year, which looks too wide for frost and summer heat; check against IS6.
+- Cairns, Brisbane / all entries: only Queensland climate-zone guides (HWQld school factsheet and ABC); no Cairns or Brisbane calendar found. Cairns council's food-garden PDF was blocked.
+- Cairns / tomato: HWQld's Nov 2023 summer sheet marks tomato for Nov-Dec in all zones, against its own Feb-Aug for the tropics.
+- Brisbane, Cairns / parsley: HWQld says only "autumn"; read as Mar-May.
+- Lismore / all entries: no Northern Rivers source found; ABC subtropical zone used, mapped by us.
+- Sydney / carrot: City of Ryde shows only Dec-Apr sowing, no spring window; doubtful.
+- Sydney / all entries: Ryde's server refused curl but served the PDF to an ordinary fetch; a person may want to confirm access and keep a copy.
+- Canberra / vegetables: from Canberra Organic Growers Society, a community group outside the usual source types; no ACT Government or botanic-garden calendar found. Decide whether to keep it.
+- Canberra, Hobart / coriander, mint, French marigold: only SGA's cool-zone monthly prose (weak).
+- Hobart / radish: Peter Cundall's guide names radish only in Nov-Dec; ABC cool says all year. Doubtful.
+- Hobart / basil, parsley, sunflower: only the ABC cool zone guide.
+- Melbourne / mint, nasturtium, coriander, parsley: Darebin gives seasons, not months (spring read as Sep-Nov, autumn as Mar-May).
+- Melbourne / tomato, capsicum: four sources span Aug to Jan; Sep-Dec is the majority, but Darebin's August is seed sowing (indoors) and Yarra Ranges is the cooler hills.
+- Perth / basil: WasteSorted lists basil in Apr-May and has no lists for Nov-Jan; doubtful. DPIRD Bulletin 4629 (home vegetable guide) would be the better source but its PDF was blocked.
+- Perth / mint: only the September list names it.
+- Perth / tomato: WasteSorted's March list names tomato, against its own table.
+- Perth, Adelaide, Sydney, Melbourne / ABC and SGA values: mapped by us to the temperate zone; SGA's own zone wording for Perth and Adelaide is inconsistent between months.
+- Adelaide / all entries: Green Adelaide's web page says "plant"; its companion PDF chart is headed as seed-sowing months. Sowing assumed.
+- French marigold / all cities except Sydney: from SGA, which mostly says "marigolds" without naming the type.
+- Zinnia, cosmos / all cities, lavender / all but Sydney: no allowed source gives months. Seed-packet zone charts (Yates, The Seed Collection) are cross-check only.
+- PIRSA, NSW DPI, Agriculture Victoria, Queensland DAF, WA DPIRD, Tasmania NRE: no home-garden sowing calendar found for these cities (DPIRD's bulletin PDF was blocked), so none is cited.
+- Licences: ABC's Terms of Use page blocked automated access, so the ABC licence (Gardening Australia and ABC Hobart) is unchecked. Most other sources reserve rights or allow only personal or non-commercial use; we use months as facts with citations. A person should confirm this is acceptable for a commercial app.
+
+## Consumption model
+
+- **Hort Innovation, all split baselines: its terms forbid reproduction, automated extraction and AI use without written consent. About 30 per-commodity splits in data/consumption/baselines.json rest on its Handbook. Don't ship them until Hort Innovation agrees in writing (HQ task); otherwise fall back to ABS group figures only.**
+- **Hort Innovation, permission (HQ task):** ask Hort Innovation for written consent to use its Handbook figures. Its website terms forbid reproducing, publishing, distributing or automated extraction of content, and using it for AI development, without prior written consent. baselines.json cites about 30 single "supply per capita" figures (one per food) to split ABS groups. Treat every food value whose sources include `hort-innovation-handbook` as unshippable until permission is granted. If it's refused, split the ABS groups by assumption instead.
+- **All foods, gPerPersonDay:** ABS publishes only AUSNUT sub-major groups (e.g. "Carrot and similar root vegetables"), so only tomato (246) and potato (241) have a direct ABS figure. Every other food is the ABS group split by Hort Innovation shares (a method, not a published figure). Ask ABS whether minor-group (5-digit AUSNUT) figures are available on request.
+- **ABS vs Hort mismatch, leafy vegetables:** ABS leaf and stalk vegetables (12.7 g a day) is under half of what Hort Innovation's retail supply implies (about 28 g). So lettuce typical (8.8 g) is far below high (24.2 g). The same happens with citrus (ABS 18.9 g vs about 36 g). The cause is unknown (loose produce weights in scanner data? waste in the supply chain?). Lettuce, silverbeet, kale, asparagus, lemon and lime are the most doubtful.
+- **Tomato and potato, typical:** the ABS groups include processed products (canned tomato and paste; frozen chips), counted at product weight, not fresh weight. The tomato baseline may partly double-count passata the family makes (preserves are added on top).
+- **Beetroot, typical:** the Hort share is fresh beetroot only (0.26 kg a year), but Australians eat a lot of canned beetroot (inside ABS 243). The beetroot baseline (0.51 g a day) is probably too low.
+- **Silverbeet, kale, typical:** Hort reports English spinach, silverbeet and kale together (0.21 kg a year); the even three-way split is an assumption. AUSNUT puts kale with the brassicas (242), not leaf vegetables. Bunched greens are probably under-recorded at retail.
+- **Snow peas, typical:** Hort's fresh peas figure (0.17 kg a year) is taken as snow peas plus sugar snaps. That is an assumption from the 2024/25 production split (snow peas 3,270 t and sugar snap 623 t, the rest grown for processing).
+- **Lemon, lime, typical:** Hort reports lemon and lime together; the split uses production (lemons 63%, limes 37%), not supply.
+- **Radish, spring onion, warrigal greens, fig, feijoa, mulberry, rhubarb:** no national figure; the baselines are assumptions (confidence low). Spring onion's low (0.1 g a day) comes from Hort's 1,107 t shallot and spring onion production. Treating production as supply is an assumption.
+- **All herbs (basil, parsley, coriander, mint, chives, rosemary, thyme, oregano, sage, lemongrass, vietnamese-mint, garlic-chives, perennial-basil, lemon-myrtle, nasturtium):** per-herb amounts are assumptions (uses a week × about 3 g fresh per person per use; 1–2 g for woody herbs). Together they make about 2.4 g a day, about twice Hort's national fresh-herb supply (0.42 kg a year, about 1.2 g a day). That national figure sets the herbs low.
+- **Herbs, category:** ABS counts fresh herbs inside leaf and stalk vegetables (AUSNUT 24403) and doesn't publish them separately. Dried herbs and spices (313) are left out.
+- **Categories, judgement:** celery, mushrooms, sweet corn and all ABS vegetable dishes (249, which includes some salads) are counted as cooking veg; avocado (ABS counts it as a vegetable) as salad; onion and pumpkin as roots and storage; rhubarb as fruit (as AUSNUT does).
+- **All foods, season and storage:** judgements, lightly backed by ABS monthly data (Table 1.2). Leaf and stalk vegetables peak in summer and brassicas in winter by about 15%. Tomato, carrot and potato vary by under 10%. No curve per food.
+- **Fruit, high:** 1.3 × ABS. Hort's fresh fruit supply (excluding avocado and olives, about 172 g a day) supports it, but home-grown fruit is unmeasured anywhere.
+- **Home-grown share:** no source found for how much of Australians' vegetables or fruit is home-grown; "high" allows for it only by judgement.
+- **Serves, 0-3:** the guidelines give no serves for babies under 1. The band uses the toddler (1–2) and 2–3 values, with fruit averaged (0.75).
+- **Serves, 9-13 boys:** 5.2 is a years-weighted average of 9–11 (5) and 12–13 (5.5); it isn't a guideline figure.
+- **Serves, revision:** the revised Australian Dietary Guidelines (consultation closes 18 February 2027, final in 2027) may change the serves. Swap serves.json when they're final.
+- **Eat for Health, licence:** the copyright page says CC BY applies only to material marked CC BY (and names it "3.4 international" while linking 4.0). The serves pages weren't seen to carry the mark. We use the figures as facts with attribution; confirm with NHMRC if needed.
+- **Preserves, all:** conversions come from US tested recipes (NCHFP, Colorado State, Utah State); no Australian government or university guide with yields was found. Cup-to-gram conversions (about 237 g per cup of crushed fruit) and apple weight (180 g) are assumptions.
+- **Preserves, chutney:** only two recipes, which differ two-fold (0.37 vs 0.77 kg per 500 ml); confidence low.
+- **Preserves, passata:** the model doc's test "20 litres adds about 30–40 kg" holds for passata (30–36 kg). A thin sauce reaches 48 kg and a thick sauce about 62 kg; suggest the test accepts 30–48 kg.
+- **Preserves, dried apple:** the Virginia Tech figure (20 lb to 2 lb) came from a search summary and wasn't read in the source; Utah State gives 6.25:1 vs Colorado State's 9.6:1.
+- **Sources, licences:** NCHFP and Colorado State pages are "all rights reserved" with no reuse terms; we cite single quantities as facts. The Utah State copyright page wasn't read (licenceChecked null).
+- **AUSNUT licence:** the FSANZ copyright page says CC BY 4.0 for site material but doesn't name AUSNUT; confirm. Note it differs from the Food Composition Database user licence (CC BY-SA 3.0 AU).
+
+## By plant
+
+### Tomato, capsicum, cucumber, zucchini, pumpkin, beans, snow peas, lettuce
+
+- All batch a plants, sources: NSW DPI, NT, and Qld DPI (eRA) pages and PDFs refused automated fetches (403 or bot check), so no state agriculture source except one WA farmnote. Records lean on SGA and ABC Gardening Australia; a state-department check would raise confidence.
+- All batch a plants, start: no source read gave sow depth in mm or a germination temperature range, except snow peas (depth) and capsicum (about 20–21 °C soil, used as germTempC). Tomato, cucumber, zucchini, pumpkin, beans and lettuce lack sowDepthMm and germTempC.
+- All batch a plants, safety: ASPCA covers dogs, cats and horses only; chickens are `unknown` throughout.
+- All batch a plants, value: retail prices are rough estimates, not checked against a shop.
+- All batch a plants, space: rootDepthCm and most pot sizes are Claude's estimates; squares are kept from the prototype (zucchini's 6 squares looks small for a 1 m spread).
+- Tomato, climate: sources give soil at least 16 °C (18–20 better) to plant out; prototype sowMin 14 (air mean) kept. Check against sowing calendars.
+- Tomato, start.sowDepthMm and germTempC: not found in a source read.
+- Tomato, site.ph: SGA gives 6.5–6.7, ABC Top Tomato Tips says neutral, another ABC page (seen only in a search summary) says 5–6.5; record uses 6–7.
+- Tomato, space.spacingCm: from the Cornell (US) table only; no Australian spacing read.
+- Tomato, yield: Cornell 10–20 lb per staked plant (US) looks high for Australian home gardens; low confidence.
+- Tomato, neighbours: fennel and cabbage (prototype keep-aparts) not in catalogue; dropped. Basil and marigold benefits are lore.
+- Tomato, harvest.keepsDays: not from a source.
+- Capsicum, climate: SGA says sow all year in warm frost-free areas, but prototype humidTender true would keep it out of muggy weeks; kept, check against tropical calendars.
+- Capsicum, life: perennial in frost-free areas (ABC); recorded as annual.
+- Capsicum, harvest.daysToFirstPick: 70 from the prototype; an ABC plant-finder page (seen only in a search summary) gives about 12 weeks from sowing.
+- Capsicum, site.ph: not in any source read.
+- Capsicum, safety: not on the ASPCA list; pet risk `unknown`.
+- Capsicum, neighbours: fennel (prototype keep-apart) not in catalogue; dropped.
+- Cucumber, yield: Cornell gives 4 fruit per plant, no weight; `yield: null`.
+- Cucumber, neighbours: corn and melon (prototype) not in catalogue; dropped. ABC also suggests sweet corn as a living stake.
+- Cucumber, site.ph: not in any source read.
+- Cucumber, Zucchini, Pumpkin, safety.children: "don't eat very bitter fruit" (cucurbitacin) is general knowledge; needs a source.
+- Zucchini, yield: Cornell gives 4–5 fruit per plant, no weight; `yield: null`.
+- Zucchini, site.ph and harvest.keepsDays: not from a source.
+- Zucchini, neighbours: corn (prototype three-sisters partner) not in catalogue; dropped.
+- Pumpkin, climate: sowMin 16, growMax 35 and humidTender are Claude's reading of ABC (soil 15 °C or more; above 22 °C to mature; mildew in humid weather). Check against sowing calendars, especially the subtropics where ABC sows from late winter.
+- Pumpkin, identity: one record covers C. maxima and C. moschata (and Jap types); decide whether the app needs one record or several.
+- Pumpkin, yield: mix of Cornell winter squash (10 lb per plant) and Penn State butternut and buttercup trials (US); typical 6 kg is Claude's middle value.
+- Pumpkin, safety: ASPCA has no 'pumpkin' entry; `safe` is based on the buttercup squash (C. maxima) and zucchini (C. pepo) entries. No C. moschata entry seen.
+- Beans, start: SGA says don't pre-soak bean seed; an ABC episode says soak overnight. Left out of `needs`.
+- Beans, start.sowDepthMm: ABC says about two knuckles deep; no figure in mm.
+- Beans, yield: Cornell gives one figure (4 oz per plant); low, typical and high are the same.
+- Beans, safety: raw dried bean seeds (lectins) as a toxic part is general knowledge; needs a source. Not on the ASPCA list.
+- Beans, neighbours: corn (prototype) not in catalogue; dropped. Onion keep-apart mapped to spring-onion and garlic.
+- Snow peas, climate: sowMin 8 is Claude's estimate (WA farmnote: soil 10 °C minimum for growth); growMax 30 from the farmnote's pollination limit; frostTender false although frost damages flowers and pods. Check against sowing calendars.
+- Snow peas, start: sow depth differs between sources (WA 2–3 cm, ABC 1–2 cm and 5 cm); used 25 mm.
+- Snow peas, harvest: first pick from 6–7 weeks (ABC summary) to 11–14 weeks (SGA); WA says 8–12 weeks. Used 70 days.
+- Snow peas, yield: from commercial WA yields (2–7 t/ha); home gardens may differ.
+- Snow peas, identity: Pisum sativum is now often treated as Lathyrus oleraceus; confirm which name to show.
+- Snow peas, neighbours: cabbage, cauliflower, corn, eggplant and shallots (SGA pea companions and keep-aparts) not in catalogue; dropped.
+- Snow peas, safety: not on the ASPCA list; pet risk `unknown`.
+- Lettuce, start: lettuce seed's need for light and its failure to germinate in heat are not from a source read; `needs` left empty.
+- Lettuce, yield: Cornell gives "1 plant" per plant, no weight; `yield: null`. Csortan 2020 supplementary tables not read.
+- Lettuce, space: spacing from the Cornell (US) table only.
+- Lettuce, safety: not on the ASPCA list; pet risk `unknown`.
+- Yield, batch a: the MSU Table 4 PDF returned no text, so it wasn't used; Cornell and Penn State tables used instead.
+
+### Carrot, radish, beetroot, potato, sweet potato, garlic, spring onion, silverbeet
+
+- All batch b, sources: NSW DPI (Primefact 259, garlic), WA DPIRD (home vegetable bulletin 4629), NT sowing calendars and Agnote 759 (carrots) all refuse automated fetching; a person should read them, since each would raise confidence to high.
+- All batch b, climate: sowMin/growMax for the new plants (beetroot, potato, sweet-potato, garlic, spring-onion, silverbeet) are estimates from the seasonal sowing windows in SGA pages, not from published temperature thresholds. Check against a sowing calendar.
+- All batch b, safety.pets.chickens: ASPCA doesn't cover chickens; set to unknown everywhere.
+- All batch b, yield: converted from LSU AgCenter (Louisiana) per-100-ft-row figures to per plant at our own in-row spacing. US conditions; rough. No Australian per-crop yield found (Csortan 2020 reports by garden type, not crop).
+- Carrot, climate: kept prototype values (sowMin 10, growMax 30, humidTender true). SGA says warm areas can sow all year except mid-summer, which fits; humidTender has no source.
+- Carrot, start.sowDepthMm: SGA describes a 2 cm trench half-filled with mix; another (unread) NT page reportedly says 0.5 cm. Set 6 mm; check.
+- Carrot, site.ph: no pH in the sources read; [6, 7.5] is general knowledge.
+- Carrot, neighbours: prototype companion "onion" isn't in the catalogue; replaced with spring-onion (SGA: spring onions as carrot fly decoys).
+- Carrot, harvest.daysToFirstPick: prototype had 75; SGA says from about 8 weeks, all lifted by 16 to 18 weeks. Set 70.
+- Radish, safety.pets: ASPCA has no radish (Raphanus sativus) entry; all unknown.
+- Radish, harvest.daysToFirstPick: prototype had 28; ABC says about 6 weeks. Set 30 (small round types); long types take longer.
+- Radish, neighbours: radish as a row marker for carrot and silverbeet was seen only in a search snippet; the ABC page it was attributed to didn't contain it. Kept as practical (spacing and timing), unsourced.
+- Radish, climate: kept prototype values (sowMin 8, growMax 32). ABC suggests cool-season sowing; fine.
+- Beetroot, climate: estimated sowMin 10, growMax 30. SGA says warm areas can sow all year avoiding very wet periods; no temperature figure.
+- Beetroot, start.methods: SGA and ABC differ on depth and spacing (SGA 2 cm deep, thin to 6 to 8 cm; ABC 1 to 2 cm, sow 5 to 10 cm apart, one ABC transcript says thin to 20 to 30 cm, which looks wrong). Check.
+- Beetroot, harvest.daysToFirstPick: ABC plant finder 8 to 10 weeks, SGA about 10 weeks, an older ABC transcript about 15 weeks. Set 60.
+- Beetroot and silverbeet, identity.family: SGA says Amaranthaceae; ABC and ASPCA say Chenopodiaceae (older family). Used Amaranthaceae.
+- Potato, safety.pets: ASPCA has no Solanum tuberosum page (the URL lands on the index). Dogs/cats set "mild" from an ASPCA article saying raw potato upsets pets; leaves, stems and green tubers contain solanine and may deserve "toxic". Needs a vet source.
+- Potato, climate: estimated sowMin 10, growMax 30, frostTender true. SGA: warm areas plant in the cooler months; ABC: in frosty areas plant before spring only where frost allows. No temperature thresholds read.
+- Potato, site.ph: SGA gives about 5.5 to 6 (to avoid scab); some guides allow up to 6.5.
+- Potato, space: SGA says 25 cm apart; ABC says 40 cm apart with 40 to 50 cm between trenches. Used 25 x 50.
+- Potato, care: potato moth, aphids and blight named from general knowledge, not from the pages read.
+- Sweet potato, climate: sowMin 18 estimated from NT (prefers 24 °C or more, growth suffers below 10 °C) and SGA (plant after last frost, cool areas 4 weeks after). growMax 38 is a guess.
+- Sweet potato, harvest: SGA 16 to 18 weeks in warm areas; NT 18 to 22 weeks. Set 120 days.
+- Sweet potato, harvest.storage: SGA says store cool and dry up to 5 months; NT gives 13 to 16 °C at 85 to 95% humidity (commercial). Not the fridge.
+- Sweet potato, neighbours: SGA lists carrot and radish among alternate hosts of sweet potato weevil; that seems doubtful (the weevil feeds on Ipomoea and relatives). Check before showing.
+- Sweet potato, identity.names: alias "kumara" added; check whether "kumara" belongs to a specific variety in Australia.
+- Garlic, start.methods: the schema has no "clove" or "bulb" method; used "division". Consider adding a "clove/bulb" start method.
+- Garlic, climate.dayLength: set "intermediate" as a guess. Australian garlics range from short-day softnecks to long-day hardnecks; also garlic needs a cold spell to form cloves, which the schema can't express (chillHours is for fruit).
+- Garlic, climate: sowMin 5 and growMax 28 are estimates. SGA planting windows: warm and temperate zones in late autumn to early winter, cool zones from early autumn.
+- Garlic, yield: LSU gives 350 heads per 100 ft but no weight; set null. Need a bulb weight or kg/m² source.
+- Garlic, space: SGA gives rows 10 to 15 cm apart but no in-row spacing; ABC's 15 to 20 cm and 5 cm depth are for elephant garlic. Used 12 x 15 cm and 3 cm depth.
+- Spring onion, identity: species doubtful. Spring onions in Australia are sold as Allium fistulosum or young Allium cepa; NSW calls them "shallots". Check naming and aliases.
+- Spring onion, safety.pets: ASPCA has an onion (Allium cepa) entry (toxic to dogs, cats, horses) but none for Allium fistulosum; applied the onion rating.
+- Spring onion, space and site: SGA spacing figures are for bulb onions; spring onions "not usually thinned". 5 x 20 cm and pH are estimates.
+- Spring onion, yield: LSU gives green shallots in bunches per 100 ft, no weight; set null.
+- Silverbeet, harvest.daysToFirstPick: ABC says ready from 3 to 4 weeks (presumably from seedlings); set 35 from planting out. pickWeeks 26 is an estimate (an unread ABC snippet said up to 12 months per plant).
+- Silverbeet, climate: humidTender true because SGA advises the cooler months in the tropics; estimate.
+- Silverbeet, yield: not in the LSU table; null.
+- All batch b, care.when: timing is by stage and interval only. Sowing windows from SGA (given by month per zone) were not copied; the engine works them out from climate.
+
+### Kale, basil, coriander, parsley, mint, chives, garlic chives, perennial basil
+
+- Perennial basil, identity: "perennial basil" means different plants in Australian nurseries. This record means the African blue type (Ocimum kilimandscharicum × O. basilicum). Daleys lists it only as "Ocimum sp."; ABC Gardening Australia's Compost Collective uses the name for O. gratissimum (tree basil); ABC Everyday mentions "perennial Greek basil". A search snippet says Herb Cottage sells a basilicum × kilimandscharicum cross as "perennial basil", but the page returned 429 every time and wasn't read. A person should decide which plant the app means, or split it into two records.
+- Perennial basil, start/life: we couldn't confirm from a source that African blue basil is sterile (so cuttings only, no self-seeding); `punnet seed ok: false` and `selfSeeds: false` rest on that belief. Daleys has a customer saving seed from its plant, which suggests their plant may not be African blue.
+- Perennial basil, space/site/climate/care: only one source (Daleys, a retailer). Spacing, spread, pot size, pH, sowMin 15, growMax 38, prune and renew timing are estimates.
+- Perennial basil, safety: not on the ASPCA list (only O. basilicum, non-toxic to dogs and cats); pets set to unknown.
+- Perennial basil, value: no retail price exists; the sweet-basil price is a stand-in.
+- All batch c plants, yield: no sourced yield. The MSU yield chart (Table 4 PDF) is behind bot protection; the UVM yield PDF couldn't be parsed; UC ANR's yield table has no herbs or kale; Csortan 2020 gives only mixed-bed yields (its S4 table wasn't read). `yield: null` for all eight.
+- All batch c plants, start: germination temperature, sowing depth and days to germinate are mostly unsourced (only kale emergence in about 5 days and parsley in under three weeks, both from ABC). The usual sources (Yates, Seed Collection, Gardenate) are cross-check only.
+- All batch c plants, safety: chickens set to unknown; ASPCA doesn't cover poultry.
+- All batch c plants, climate: sowMin and growMax for the five prototype herbs are kept from plants.ts; none of the sources read give monthly-mean thresholds, so they're still unsourced numbers.
+- Coriander, climate: ABC (Planting Winter Herbs) says sow into soil below 20 °C, ideally about 10 °C, and SGA and ABC both say heat makes it bolt; growMax 31 (kept from the prototype) looks too high for leaf crops. Worth checking against sowing calendars.
+- Coriander, neighbours: prototype's keep-apart "fennel" dropped (not in catalogue).
+- Coriander, space: "punnet seed ok: false" is our reading of ABC's advice to sow direct because transplanting causes bolting; nurseries do sell seedlings.
+- Basil, harvest: daysToFirstPick set to 30 (from planting out seedlings, the beginner method); the prototype's 40 looks like days from sowing.
+- Basil, site: sunHoursMin 4 follows SGA's minimum for cool climates; full sun is still best.
+- Basil, safety: ASPCA lists basil as non-toxic to dogs and cats but says nothing about horses; horses set to unknown.
+- Parsley, safety: ASPCA lists parsley as toxic to dogs, cats and horses (furanocoumarins, photosensitisation) but only in large amounts; set to mild. A person should decide whether "toxic" is the safer label.
+- Parsley, neighbours: the prototype's "carrot (same family, similar needs)" was dropped; being in the same family more likely means shared pests. Companions now come from SGA's parsley page (tomato, asparagus; lettuce as a keep-apart), all garden lore.
+- Parsley, climate: SGA says flat-leaf parsley wants full sun and curly parsley about four hours; one record can't say both. Varieties aren't modelled.
+- Mint, neighbours: the prototype's companion "cabbage" isn't in the catalogue; the same cabbage-white claim was moved to kale.
+- Mint, care: the two-year repot interval came from an ABC search snippet ("divide and repot every couple of years"); the page itself wasn't read. ABC's Controlling Mint page gives no interval.
+- Mint, safety: ASPCA lists Mentha as toxic to dogs, cats and horses (essential oils; vomiting and diarrhoea after large amounts); set to mild.
+- Mint, identity: "Mentha spp." covers spearmint, peppermint and others; the app may want a default species (Mentha spicata is the common garden mint in ABC's examples).
+- Chives, neighbours: the SGA chives page also names apple (said to prevent apple scab); added as a traditional companion.
+- Chives, life: ABC says chives die back to the bulb at the end of autumn and reshoot in spring, so `deciduous: true`. In warm areas they may stay green all year.
+- Garlic chives, safety: not on the ASPCA list. Every other Allium on it (chives, garlic) is toxic to dogs, cats and horses, so garlic chives are very likely toxic too, but pets are set to unknown as the brief requires. A person should consider marking them toxic.
+- Garlic chives, neighbours: SGA calls garlic chives a companion for roses; roses aren't in the catalogue.
+- Garlic chives, life: `deciduous: true` follows ABC's note for chives in general; in the subtropics garlic chives grow most of the year (ABC search snippet, page not read).
+- Garlic chives, care: the self-seeding and weediness warning comes from search-result text and general knowledge; no page read in this session says it outright.
+- Garlic chives, climate: sowMin 12 and growMax 36 are estimates; no source gives thresholds.
+- Kale, safety: not on the ASPCA list (its "Roman kale" is a beet synonym); pets set to unknown. Brassicas fed in bulk are known to cause anaemia in livestock; this needs a source.
+- Kale, climate: sowMin 7 and growMax 27 are our estimates from SGA and ABC cool-season advice (part shade in hot regions; bolts as spring warms); no published thresholds found.
+- Kale, site: SGA gives pH 5.5–6.5; an ABC search result mentioned about 7. Set to 5.5–7; check it.
+- Kale, life: SGA's edible perennials notes (search snippet, PDF not read) say careful harvesting stretches kale to two years; set to biennial [1, 2].
+- Kale, start: ABC disagrees with itself on direct sowing (one episode says seed does poorly in beds; the plant finder says direct sowing is fine). Direct seed is marked ok but not beginner-friendly.
+- Kale, identity: "Collards" added as an alias because ABC's plant finder lists them together; collards are a separate crop to most cooks, so check whether it belongs.
+- Kale, space: spacing (45 × 60 cm), height and pot size are estimates; the ABC search results mentioned 50 cm for large varieties but that page wasn't read.
+- Kale, value: no state-agency growing guide found (the WA DPIRD kale page returned 404; the Queensland brassica handbook is for commercial growers).
+
+### Rosemary, thyme, oregano, sage, lemongrass, Vietnamese mint, lavender, warrigal greens
+
+- All batch d plants, yield: no yield source found for any of these herbs or warrigal greens; `yield: null`.
+- All batch d plants, climate: `sowMin`, `growMax` and `humidTender` for rosemary, thyme, oregano, sage, lemongrass, Vietnamese mint and warrigal greens are Claude's estimates (no source gives these thresholds); check against sowing calendars.
+- All batch d plants, space: spacing, height/spread, root depth and smallest pot are mostly Claude's estimates; ABC pages rarely give sizes. Need an Australian source with spacings for herbs.
+- All batch d plants, start: seed depth, germination temperature and germination days are Claude's estimates (no source read gave them).
+- All batch d plants, safety: ASPCA covers dogs, cats and horses only; chickens are `unknown` throughout.
+- All batch d plants, value: retail prices are rough estimates, not checked against a shop.
+- Rosemary, identity: accepted name is now Salvia rosmarinus; ABC and ASPCA still use Rosmarinus officinalis. Confirm which name the app shows.
+- Rosemary, site.ph: ABC says "slightly alkaline" and recommends dolomite; the 6.5–8 range is an estimate.
+- Thyme, start: "light to germinate" for seed is general knowledge, not from a source read.
+- Oregano, identity: ABC plant finder spells it "Oreganum vulgare"; ASPCA lists Greek oregano (Origanum vulgare hirtum). Record uses Origanum vulgare; decide whether Greek oregano is the default.
+- Oregano, safety: ASPCA lists oregano as toxic to dogs, cats and horses (mild stomach upset); set as `toxic`. Check whether `mild` suits the app better.
+- Oregano, neighbours: "said to help tomatoes" is lore with no source read.
+- Sage, neighbours: "said to deter cabbage pests" (kale) is lore; SGA mentions sage as a pest-deterring companion but I only saw it in a search snippet, not a page I read.
+- Sage, climate: Clemson says sage can be hard in humid coastal areas; humidTender set true on that basis only.
+- Lemongrass, space/harvest: sizes, spacing and harvest stalk thickness come from a US (Florida) extension page; need an Australian source.
+- Lemongrass, site.water: set `high` from UF/IFAS (likes moisture); ABC Gardening Australia notes it is tough and needs little fertiliser in another episode (not read in full). Check.
+- Lemongrass, safety: ASPCA says toxic to dogs, cats and horses (horses rarely fatal); keep away from horse paddocks.
+- Vietnamese mint, identity: ABC plant-finder entry wrongly gives "Polygonium odoratum" and Lamiaceae; ABC FAQ and herbs pages give Persicaria odorata, Polygonaceae (used).
+- Vietnamese mint, safety: not on the ASPCA list; pet risk `unknown`.
+- Vietnamese mint, site: sun hours (part sun, 3 h) and water are estimates; ABC says it suits boggy ground but gives no sun advice.
+- Vietnamese mint, neighbours: no study or source for companions; practical only.
+- Lavender, climate: prototype values kept (sowMin 10, growMax 38, frostTender false, humidTender true); no source read gives these thresholds.
+- Lavender, identity: record is English lavender (L. angustifolia, as the prototype). French/Spanish types suit humid areas better (prototype note); topped lavender (L. stoechas) is a declared restricted weed in Victoria (seen in search results, not read in full); consider a warning in the app.
+- Lavender, kitchen/value: kind is `flower` (prototype category) but foodGroup is `herbs` for its culinary flowers; retailAud null. Decide whether lavender counts as food in the family tick list.
+- Lavender, safety: ASPCA lists L. angustifolia as toxic to dogs, cats and horses (linalool; nausea, vomiting).
+- Warrigal greens, life.cycle: VRO archive says annual; it often persists as a short-lived perennial in frost-free areas. Set annual.
+- Warrigal greens, safety: blanching time differs between sources (ANPSA 3–4 minutes; some recipes a few seconds). Record says about 3 minutes, discard water. SCU cites oxalate highest in young leaves (12%) vs older (1.5%), which runs against "pick young tips" advice; check how the app should phrase this.
+- Warrigal greens, start: seed soaking and germination figures are general knowledge, not from a source read.
+- Warrigal greens, safety: not on the ASPCA list; pets `unknown`. Oxalate may matter for pets and chickens too.
+- Warrigal greens, identity: ANPSA and others note it is an agricultural weed in parts of Queensland; consider a note.
+- Warrigal greens, neighbours: no companions or keep-aparts found in any source; left empty.
+
+### Marigold, zinnia, sunflower, nasturtium, cosmos, rhubarb, asparagus, lemon myrtle, strawberry
+
+- Rhubarb, climate: sowMin 5 and growMax 30 are our estimates (sources only say crowns go in over winter and it does best in cool climates); humidTender from SGA's note on fungal trouble in the subtropics.
+- Rhubarb, harvest: daysToFirstPick, pickWeeks and keepsDays are estimates; the WA DPIRD rhubarb fact sheet (agric.wa.gov.au) returned 404, so no Australian harvest-season or yield figures.
+- Rhubarb, kitchen: foodGroup set to "fruit" (cooked like fruit); could be "cooking veg".
+- Rhubarb, safety: chickens unknown; ASPCA covers dogs, cats and horses only.
+- Rhubarb, space: pot size and lifespan low end (8 years) are estimates; ABC says about 20 years.
+- Rhubarb, neighbours: no companions sourced.
+- Asparagus, climate: sowMin 8 and growMax 34 are estimates; soil above 10 °C for planting seen only on a retailer page.
+- Asparagus, site: pH range not given by SGA or ABC; [6, 7.5] is an estimate.
+- Asparagus, safety: ASPCA lists only Asparagus densiflorus (asparagus fern, toxic), not A. officinalis; berries on female plants unconfirmed either way.
+- Asparagus, neighbours: parsley and tomato are garden lore with no source read this session.
+- Asparagus, care: asparagus beetle and other Australian pests not covered by the sources read.
+- Strawberry, climate: sowMin 8, growMax 30 are estimates. SGA says plant year round in all zones, which doesn't fit a single sowMin well; check against a planting calendar.
+- Strawberry, care: bird netting isn't in SGA or ABC pages read; it's general knowledge. Two-spotted mite, slaters and fruit fly not covered.
+- Strawberry, harvest: daysToFirstPick 100, pickWeeks 10, keepsDays are estimates.
+- Strawberry, neighbours: potato and eggplant also share viruses per one retailer page (not cited); potato is in the catalogue but left out until sourced.
+- Strawberry, safety: chickens unknown.
+- Lemon myrtle, care: myrtle rust check is included but unsourced this session. Agriculture Victoria and NSW DPI myrtle rust pages refused the fetch (403); search snippets list Backhousia citriodora as a host. Needs a citable page.
+- Lemon myrtle, space: squares 100 (3 m square) for a garden tree is our call; spread [2, 4] m isn't stated by any source.
+- Lemon myrtle, life: lifespan [20, 50] years is an estimate.
+- Lemon myrtle, climate: sowMin 14 and growMax 36 are estimates; ANBG notes survival to -8 °C under canopy once established.
+- Lemon myrtle, harvest: pickWeeks, daysToFirstPick and keepsDays are estimates. Yield null: no source.
+- Lemon myrtle, value: retail is a guess for a small packet of dried leaf; rarely sold fresh in supermarkets.
+- Lemon myrtle, safety: Backhousia not on the ASPCA list; pets unknown.
+- Lemon myrtle, site: SGA and ANBG disagree a little on light (ANBG: semi-shade); many growers use full sun. Set "part".
+- Marigold, start: sow depth, germination temperature and days not found in a citable source.
+- Marigold, neighbours: nematode suppression by French marigold has research behind it, but no study was read this session, so it's "traditional" for now.
+- Marigold, safety: Tagetes isn't on the ASPCA list (only Calendula); pets unknown.
+- Marigold, space: spacing, height and pH are prototype values or estimates.
+- Zinnia, start: sow depth, germination temperature and days not found in a citable source.
+- Zinnia, care: powdery mildew advice comes from the prototype, not a source read this session.
+- Zinnia, space: spacing is an estimate.
+- Sunflower, neighbours: corn not in catalogue (dropped from the prototype's companions).
+- Sunflower, start: germination temperature and days not sourced; sowDepthMm 20 is our reading of "twice the seed's width".
+- Sunflower, safety: ASPCA lists only Helianthus angustifolius (non-toxic); H. annuus not listed, so pets unknown.
+- Nasturtium, neighbours: cabbage not in catalogue (dropped). An ABC episode uses nasturtium as a decoy near brassicas (kale is in the catalogue), seen only in a search snippet.
+- Nasturtium, start: sow depth, germination temperature and days not sourced.
+- Nasturtium, value: edible but retailAud left null; edible flowers are rarely sold in supermarkets.
+- Cosmos, start: germination temperature and days not sourced.
+- Cosmos, safety: not on the ASPCA list; pets unknown.
+- Cosmos, identity: ABC News says C. bipinnatus is an emerging weed in some states (not named); check state weed lists.
+- Marigold, zinnia, sunflower, nasturtium, cosmos, climate: prototype sowMin, growMax and frostTender kept unchanged; no source read gives these numbers.
+- Marigold, zinnia, sunflower, nasturtium, cosmos, harvest: daysToFirstPick and pickWeeks kept from the prototype, unsourced.
+- All batch e plants, yield: UVM figures are US commercial per-acre yields; home-garden yields need an Australian or per-bed source (Csortan 2020 supplement not checked). MSU chart PDF was blocked by bot protection.
+
+### Lemon, lime, fig, mulberry, apple, feijoa, passionfruit
+
+- All seven, yield: no home-garden per-tree yield source found; set to null. Qld DAF citrus summary gives orchard figures (about 9 kg a tree in year three, 150–180 kg for a mature tree in year ten) that could anchor lemon and lime once checked for backyard trees.
+- All seven, harvest.daysToFirstPick: meaning for perennials (days from what, in the first cropping year?) is unclear; values are rough estimates (citrus 210–240, fig 150, mulberry 60, apple 150, feijoa 180, passionfruit 120).
+- All seven, climate.sowMin and growMax: our estimates for the planting window, not from a published sowing calendar.
+- All seven, safety.pets.chickens: ASPCA doesn't cover poultry; set to unknown.
+- All seven, value.retailAud: Claude's rough estimates, not checked against shops.
+- Lemon, lime, fig, apple, safety.pets: ASPCA says "toxic" for lemon, lime, Ficus sp. and apple; recorded lemon, lime and fig as "mild" (signs are gut and skin irritation) and apple as "toxic" (cyanogenic glycosides). The mapping from ASPCA's yes/no to our levels needs a rule.
+- Source licences: ABC and ASPCA terms were read from search summaries only, not the terms pages themselves.
+- Lemon, site.ph: sources say "slightly acidic" only; 5.5–7 is our estimate.
+- Lemon, life.lifespanYears: 20–50 is an estimate; no source.
+- Lemon, care (feed): ABC (feed three times a year) and SGA (late winter and late summer) differ; we used the two SGA timings.
+- Lemon, care (repot every 3 years in pots): general practice, not sourced.
+- Lemon, start (seed): need for fresh seed is general knowledge.
+- Lemon, neighbours: nasturtium and garlic-chives are garden lore only; no study.
+- Lime, identity: ASPCA's lime is Citrus aurantifolia (West Indian lime), not Tahitian lime (C. × latifolia); toxic principles assumed the same.
+- Lime, tree.pollination: "self-fertile" not sourced (Tahitian lime is seedless and sets fruit without pollination, by general knowledge).
+- Lime, climate.frostTender and site.frost: ABC says limes need frost-free sites; the WA DPIRD "Healthy citrus" page (seen only in a search summary) says Tahitian is more cold-tolerant than West Indian lime. Check.
+- Lime, safety.children: lime juice sun rash (phytophotodermatitis) is general knowledge.
+- Fig, safety.pets: ASPCA's entry is Ficus sp. (weeping fig, "also called fig"); Ficus carica isn't listed separately.
+- Fig, space.pot: pot suitability and size not sourced.
+- Fig, climate.humidTender: set false, but Qld DAF says coastal summer rain splits fruit and fig rust and anthracnose are coastal problems; consider true.
+- Fig, harvest.keepsDays: Qld DAF gives 1–2 days at room temperature and about 8 days cool-stored at 4–6 °C; 1–7 is our home-fridge range.
+- Mulberry, identity: black mulberry (Morus nigra) chosen as the species; dwarf black mulberry sold in Australia may be a different species or hybrid; white mulberry (M. alba) and Shahtoot (M. macroura) differ in size and chill.
+- Mulberry, climate.chillHours: ABC says black mulberry is low-chill but gives no number; left out.
+- Mulberry, site.ph, heat, wind, salt: not sourced.
+- Mulberry, space.pot and lifespanYears: not sourced.
+- Mulberry, start (hardwood cuttings in winter): from a search summary of the ABC "Soft and Hardwood Cuttings" page, not read in full; ABC News confirms cuttings planted straight in the ground.
+- Mulberry, life.selfSeeds: set false; birds may spread seedlings (weediness of M. alba in some regions not checked).
+- Apple, tree.yearsToFirstFruit: 2–5 is an estimate; only a nursery listing (not a citable source) gives 2–3 for dwarf trees, and Qld DAF gives 4–6 years to full yield.
+- Apple, care (codling moth, fruit thinning): general knowledge; Agriculture Victoria codling moth page blocked.
+- Apple, site.ph: not sourced.
+- Apple, life.lifespanYears: Qld DAF gives a 10–20 year commercial productive life; backyard trees often live longer; 10–30 is our range.
+- Apple, neighbours: chives and nasturtium are garden lore only.
+- Apple, harvest.keepsDays: 14–60 days in a home fridge is an estimate.
+- Feijoa, site.water: set "low" (drought tolerant) from a search summary of the ABC "Edible Hedges" page, which was not read in full.
+- Feijoa, site.frost, wind, salt, ph: not sourced (ABC only says it grows from Tasmania to the subtropics).
+- Feijoa, tree.pollination: "partial" is a guess from ABC's hand-pollination tip; self-fertility varies by variety (check).
+- Feijoa, tree.yearsToFirstFruit: 2–4 for grafted trees is an estimate; ABC only says grafted trees crop sooner than seedlings (up to 10 years).
+- Feijoa, climate.chillHours: one ABC page says about 100 hours below 7 °C for good fruit set; no range found.
+- Feijoa, safety.pets: not on the ASPCA lists.
+- Passionfruit, climate.frostTender: set true from general knowledge; no fetched page states frost tolerance.
+- Passionfruit, start: ABC pages disagree; one prefers ungrafted vines because grafted ones sucker when stressed, another plants grafted. Grafted vines doing better in cool climates, and blue passionflower (P. caerulea) as the usual home rootstock, come from search summaries only.
+- Passionfruit, safety.toxicParts: leaves and unripe fruit are often said to contain cyanogenic compounds; not sourced, so left empty. Passiflora isn't on the ASPCA lists.
+- Passionfruit, life.lifespanYears: ABC gives 2–3 years (Darwin) and 6–7 years (elsewhere); 3–7 used.
+- Passionfruit, site.ph and space.pot: not sourced.
+- Passionfruit, pollination: black passionfruit is commonly self-fertile while Panama Red needs insects (ABC); no tree block holds this for a vine.
+
+## Fruit tree details
+
+Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per variety, pollination groups and partners, ripening seasons.
+
+- Lemon, varieties: Eureka, Lisbon and Meyer not added (no fetched source compared them); need chill (none), frost hardiness (Meyer said to be hardier), thorniness and ripening season per variety.
+- Lemon, rootstocks: Flying Dragon (dwarfing, Citrus trifoliata) named by ABC; no other rootstocks, sizes or soil suitability captured.
+- Lemon, pollination partners: none needed (self-fertile); not checked per variety.
+- Lime, varieties: Tahitian (main), West Indian, makrut (for leaves), finger lime and Splitzer named by ABC; need size, frost tolerance and ripening per variety. Tahitian bears mid autumn to mid winter per ABC.
+- Lime, rootstocks: not found.
+- Fig, varieties: Black Genoa, Brown Turkey, Preston Prolific, White Adriatic and Cape White described by Qld DAF (breba crop or not, splitting, ripening); also Blue Province, Conandria, Excel, Green and White Ischia, Tena, Flanders named. Not entered as varieties; need size and chill (none needed) per variety and early/mid/late ripening.
+- Fig, rootstocks: none (figs are grown on their own roots from cuttings).
+- Mulberry, varieties: dwarf black, black (M. nigra), Shahtoot (grafted, longer shelf life); white mulberry not covered; need size, chill and ripening per variety.
+- Mulberry, rootstocks: not found for grafted types.
+- Apple, varieties and chill: Qld DAF table gives Dorsett Golden about 100 h, Anna 300–400, Granny Smith 400, Gordon 300–500, Pink Lady 400–500, Fuji 400–500, Gala 500, Crispin 500, Golden Delicious 600–700, Gravenstein, Braeburn and Newton 700, Red Delicious 800–900, Honeycrisp 800–1000. Tropic Sweet named as low-chill in nursery listings only. Chill figures conflict between sources (some give Anna 250–300 or 600–700).
+- Apple, pollination partners: BeeAware says most apples need another variety flowering at the same time; Anna, Dorsett Golden and Tropic Sweet are commonly paired (University of Florida, not fetched); crab apples as pollinisers not covered by a fetched source. Need pollination groups.
+- Apple, rootstocks: ABC mentions dwarf and miniature rootstocks without naming them (e.g. M26, MM106 not sourced); need size per rootstock.
+- Apple, ripening: early/mid/late per variety not captured; Qld DAF gives Gala as earliest on the Granite Belt.
+- Apple, low chill for warm areas: in the dwarfOrPot note; the planner should pick varieties by the postcode's chill once varieties are in the record.
+- Feijoa, varieties: Mammoth (late), White Goose (early), Nazemetz (long shelf life), Apollo (late), Duffy (Australian) named by ABC; need self-fertility and partners per variety.
+- Feijoa, rootstocks: not found.

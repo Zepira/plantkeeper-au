@@ -1,0 +1,341 @@
+{
+  "id": "radish",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Radish",
+      "aliases": []
+    },
+    "latin": "Raphanus sativus",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#B8405F"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 5,
+        "germDays": [
+          3,
+          7
+        ],
+        "needs": [],
+        "notes": "Sow in a shallow drill and cover lightly."
+      },
+      {
+        "method": "punnet seed",
+        "ok": false,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Too quick to be worth transplanting; sow where they will grow."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 5,
+      "betweenRows": 20
+    },
+    "perSquare": 16,
+    "squares": 0.5,
+    "heightCm": [
+      10,
+      20
+    ],
+    "spreadCm": [
+      5,
+      15
+    ],
+    "rootDepthCm": 15,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 1
+      },
+      "howTo": "When seedlings have two leaves, thin to one every 5 cm.",
+      "why": "Crowded radishes make leaves but no root.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water at the base, in the morning, so the soil never dries out.",
+      "why": "Dry spells make them hot, woody and quick to bolt.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Pull them as soon as they reach size.",
+      "why": "Left in the ground they turn woody.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for holes from cabbage white caterpillars and flea beetles.",
+      "why": "They share the pests of cabbages and broccoli.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 30,
+    "pickWeeks": 2,
+    "signs": "Roots about 2 to 3 cm across, showing at the soil line.",
+    "how": "Pull by the leaves, a few at a time.",
+    "storage": "Cut off the tops and keep the roots in the fridge.",
+    "keepsDays": [
+      5,
+      14
+    ]
+  },
+  "yield": {
+    "basis": "per plant",
+    "low": 0.01,
+    "typical": 0.02,
+    "high": 0.03,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "root",
+    "functions": [],
+    "zone": 1,
+    "guild": [
+      "carrot",
+      "lettuce",
+      "silverbeet"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "lettuce",
+        "why": "Radishes are up and out before the lettuce needs the room.",
+        "evidence": "practical"
+      },
+      {
+        "id": "carrot",
+        "why": "Radishes mark the slow carrot row and are pulled before the carrots need space.",
+        "evidence": "practical"
+      },
+      {
+        "id": "silverbeet",
+        "why": "Fast radishes mark a silverbeet row while it establishes.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "root",
+      "young leaves",
+      "young seed pods"
+    ],
+    "uses": "Sliced raw into salads and sandwiches, or quick-pickled.",
+    "mealTags": [
+      "salad",
+      "snack",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": false
+    },
+    "foodGroup": "salad"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 250,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Comes up in days and is ready in about six weeks; almost foolproof in cool weather.",
+    "mistakes": [
+      "Leaving them in the ground too long.",
+      "Sowing too thickly and not thinning.",
+      "Sowing in the hottest weeks, when they bolt."
+    ],
+    "firstYear": "Sow a short row every week or two through the cooler months."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/winter-vegie-tips/9432812",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/visiting-petes-patch/9429252",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/visiting-petes-patch/9429252",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/visiting-petes-patch/9429252",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-12"
+        }
+      ],
+      "yield": [
+        {
+          "id": "lsu-agcenter-yields",
+          "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "medium"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype. ASPCA has no radish entry, so pet risk is unknown. Yield converted from a US per-row figure; rough."
+  }
+}

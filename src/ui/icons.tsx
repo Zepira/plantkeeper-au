@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { Carrot, Flower, FlowerLotus, FlowerTulip, Leaf, Orange, Pepper, Plant as PlantIcon, Sparkle } from 'phosphor-react-native';
 import type { Plant } from '../domain/types';
-import { COLOUR } from '../domain/plants';
+import { colourOf } from '../domain/plants';
 
 /* Each plant gets a line icon in a soft tile of its own colour, as in the original's plant list. Phosphor icons (MIT). */
 const ICON: Record<string, typeof PlantIcon> = {
@@ -12,7 +12,7 @@ const ICON: Record<string, typeof PlantIcon> = {
 };
 
 export function PlantTile({ plant, size = 40 }: { plant: Plant; size?: number }) {
-  const Icon = ICON[plant.id] || PlantIcon, colour = COLOUR[plant.id] || '#3E7B5A';
+  const Icon = ICON[plant.id] || (plant.variantOf && ICON[plant.variantOf]) || PlantIcon, colour = colourOf(plant);
   return (
     <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: `${colour}22`, alignItems: 'center', justifyContent: 'center' }}>
       <Icon size={size * 0.52} color={colour} weight="regular" />

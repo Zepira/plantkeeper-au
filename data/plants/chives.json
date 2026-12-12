@@ -1,0 +1,393 @@
+{
+  "id": "chives",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Chives",
+      "aliases": [
+        "Onion chives",
+        "Common chives"
+      ]
+    },
+    "latin": "Allium schoenoprasum",
+    "family": "Amaryllidaceae",
+    "kind": "herb",
+    "colour": "#7A5AA0"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Split an existing clump into bunches of bulbs."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 8
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Slow to make a usable clump."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 30
+    },
+    "perSquare": 4,
+    "squares": 1,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      20,
+      50
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Cut leaves to about 5 cm above the soil.",
+      "why": "They regrow fresh and tender.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells; pots may need it twice a week.",
+      "why": "Clumps stall and yellow when bone dry.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Weed around the clump, then mulch.",
+      "why": "Chives dislike competition from weeds.",
+      "skill": "easy"
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Snip off the flowers (they are edible) unless you want seed.",
+      "why": "More leaves and less self-seeding.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 3,
+        "season": "autumn"
+      },
+      "howTo": "Lift the clump with a fork, split it into bunches of 10–12 bulbs, trim the leaves and replant.",
+      "why": "Keeps the clump vigorous.",
+      "skill": "moderate"
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "Refresh the potting mix, dividing the clump if it is crowded.",
+      "why": "Old mix runs out of food.",
+      "skill": "easy",
+      "potsOnly": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 60,
+    "pickWeeks": 20,
+    "signs": "Leaves are 15–20 cm long.",
+    "how": "Cut a handful of leaves near the base with scissors.",
+    "storage": "Best fresh; chop and freeze in ice-cube trays to keep.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "pest confuser"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "carrot",
+        "why": "Onion scent is said to confuse carrot pests.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "tomato",
+        "why": "Said to help keep aphids away.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "apple",
+        "why": "Said to help prevent apple scab when grown under apple trees.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "beans",
+        "why": "Onion relatives are said to stunt beans.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Eggs, potato salad, soups and dips; flowers in salads.",
+    "mealTags": [
+      "herb",
+      "salad",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 25,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, long-lived and regrows after every cut.",
+    "mistakes": [
+      "Snipping only the tips instead of cutting whole leaves low.",
+      "Leaving a crowded clump for years without dividing it."
+    ],
+    "firstYear": "Plant a clump in a pot or at a bed edge and cut often once it has settled in."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-chives/9436126",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/all-the-alliums/103948118",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chives",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-chives/9436126",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-chives/9436126",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/all-the-alliums/103948118",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-chives/9436126",
+          "checked": "2026-12-12"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-chives/9436126",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/all-the-alliums/103948118",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/all-the-alliums/103948118",
+          "checked": "2026-12-12"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chives",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "high",
+      "start": "medium",
+      "space": "medium",
+      "site": "high",
+      "climate": "low",
+      "care": "high",
+      "harvest": "medium",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "medium",
+      "value": "low",
+      "beginner": "medium",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Climate values kept from the prototype. Companions from SGA chives page (garden lore)."
+  }
+}

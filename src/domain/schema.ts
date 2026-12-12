@@ -1,0 +1,338 @@
+import { z } from 'zod';
+
+/*
+ * Plant record, schema v2 (docs/adr/0001-plant-data-model.md). One record per plant, in data/plants/<id>.json.
+ * Pure: zod only. The engine's older, smaller `Plant` view is derived from this by toEnginePlant() (./catalogue.ts).
+ *
+ * Units are in the field names (cm, mm, °C, kg, days, weeks). Timing never names a month: months are worked out from
+ * the postcode's climate.
+ */
+
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'ids are lowercase words joined by dashes');
+const range = z.tuple([z.number(), z.number()]).refine(([a, b]) => a <= b, 'a range is [low, high]');
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'dates are YYYY-MM-DD');
+const text = z.string().min(1);
+
+/* ---------- Provenance ---------- */
+
+/** The groups that sources, confidence and coverage are tracked by. */
+export const GROUPS = [
+  'identity', 'life', 'start', 'space', 'site', 'climate', 'care', 'harvest',
+  'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree',
+] as const;
+export type Group = (typeof GROUPS)[number];
+/** Groups every record must source before plants:check passes (ADR 0001). */
+export const REQUIRED_GROUPS: Group[] = ['identity', 'life', 'start', 'space', 'site', 'climate', 'care', 'harvest', 'safety'];
+
+export const Confidence = z.enum(['low', 'medium', 'high']);
+export const SourceRef = z.object({
+  /** An id in data/sources.json. */
+  id,
+  /** The page the fact came from. */
+  url: z.url().optional(),
+  /** When the page was read. */
+  checked: date,
+  note: z.string().optional(),
+});
+export type SourceRef = z.infer<typeof SourceRef>;
+
+const groupMap = <T extends z.ZodType>(value: T) => z.partialRecord(z.enum(GROUPS), value);
+
+export const Provenance = z.object({
+  sources: groupMap(z.array(SourceRef).min(1)),
+  confidence: groupMap(Confidence),
+  /** A per-field override, keyed by a dotted path such as "space.rootDepthCm", where one value has its own source. */
+  fieldSources: z.record(z.string(), z.array(SourceRef).min(1)).optional(),
+  /** Only a person sets this, after checking the record against its sources. */
+  verified: z.boolean(),
+  verifiedBy: z.string().optional(),
+  verifiedOn: date.optional(),
+  notes: z.string().optional(),
+}).refine(p => !p.verified || (p.verifiedBy && p.verifiedOn), 'a verified record says who verified it and when');
+
+/* ---------- Identity and life ---------- */
+
+export const Kind = z.enum(['vegetable', 'herb', 'fruit', 'fruit tree', 'flower', 'bush food', 'green manure']);
+export type Kind = z.infer<typeof Kind>;
+
+export const Identity = z.object({
+  names: z.object({ au: text, aliases: z.array(text).default([]) }),
+  latin: text,
+  family: text,
+  kind: Kind,
+  /** The plant's tile colour in the app (data, not theme). */
+  colour: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  /** A person's own variety of a catalogue plant: the plant it's a variety of. */
+  variantOf: id.optional(),
+});
+
+export const Life = z.object({
+  cycle: z.enum(['annual', 'biennial', 'perennial']),
+  /** How many years a planting keeps producing, [typical low, high]. Annuals: [1, 1]. */
+  lifespanYears: range,
+  /** 1 = picked in the year it's planted; 2+ for asparagus, rhubarb, fruit trees. */
+  firstPickYear: z.number().int().min(1),
+  selfSeeds: z.boolean(),
+  deciduous: z.boolean(),
+});
+
+/* ---------- Starting ---------- */
+
+export const StartMethodId = z.enum(['direct seed', 'punnet seed', 'seedling', 'crown', 'tuber', 'cutting', 'grafted tree', 'division', 'runner']);
+export type StartMethodId = z.infer<typeof StartMethodId>;
+
+export const StartMethod = z.object({
+  method: StartMethodId,
+  ok: z.boolean(),
+  beginnerFriendly: z.boolean(),
+  /** Seed in punnets: weeks before planting out. */
+  weeksToTransplant: z.number().optional(),
+  sowDepthMm: z.number().optional(),
+  germTempC: range.optional(),
+  germDays: range.optional(),
+  needs: z.array(z.enum(['stratify', 'soak', 'light to germinate', 'scarify', 'fresh seed'])).default([]),
+  notes: z.string().optional(),
+});
+export type StartMethod = z.infer<typeof StartMethod>;
+
+export const Start = z.object({
+  methods: z.array(StartMethod).min(1),
+  /** The method a beginner should use. Must be one of `methods` with ok: true. */
+  beginnerMethod: StartMethodId,
+}).refine(s => s.methods.some(m => m.method === s.beginnerMethod && m.ok), 'beginnerMethod must be an ok method');
+
+/* ---------- Space and site ---------- */
+
+export const Space = z.object({
+  spacingCm: z.object({ inRow: z.number().positive(), betweenRows: z.number().positive() }),
+  /** Plants per 30 cm square for small crops (radish 16, lettuce 4). */
+  perSquare: z.number().positive().optional(),
+  /** 30 cm squares one planting takes in the bed layout (the square-foot method in metric). */
+  squares: z.number().positive(),
+  heightCm: range,
+  spreadCm: range,
+  rootDepthCm: z.number().positive(),
+  /** Smallest pot it does well in, or null if it shouldn't be grown in a pot. */
+  pot: z.object({ minDiameterCm: z.number().positive(), minDepthCm: z.number().positive() }).nullable(),
+  /** Needs a stake, trellis or frame. */
+  climbs: z.boolean(),
+  /** Suits a windowsill box. */
+  sill: z.boolean(),
+});
+
+const tolerance = z.enum(['low', 'medium', 'high']);
+export const Site = z.object({
+  sun: z.enum(['full', 'part', 'shade-tolerant']),
+  /** Fewest hours of direct sun a day for a decent crop. */
+  sunHoursMin: z.number().min(0).max(12),
+  water: z.enum(['low', 'medium', 'high']),
+  ph: range,
+  frost: z.enum(['tender', 'half-hardy', 'hardy']),
+  heat: tolerance,
+  wind: tolerance,
+  salt: tolerance,
+});
+
+/* ---------- Climate rules (the engine's, see windows.ts) ---------- */
+
+export const ClimateRules = z.object({
+  /** Lowest monthly mean temperature to sow or plant out, °C. */
+  sowMin: z.number(),
+  /** Highest mean daily maximum while it grows; above this it bolts or stalls, °C. */
+  growMax: z.number(),
+  frostTender: z.boolean(),
+  /** Highest mean daily minimum it tolerates (tomatoes stop setting fruit on hot nights), °C. */
+  nightMax: z.number().optional(),
+  /** Fails in muggy weather: kept out of weeks with a mean dew point of 20 °C or more. */
+  humidTender: z.boolean().optional(),
+  /** Winter chill it needs to fruit well: hours at or below 7.2 °C, [low, high] across common varieties. */
+  chillHours: range.optional(),
+  /** Bulbing response to day length (onions, garlic). */
+  dayLength: z.enum(['short-day', 'intermediate', 'long-day', 'neutral']).optional(),
+});
+
+/* ---------- Care ---------- */
+
+export const CareKind = z.enum([
+  'water', 'feed', 'mulch', 'prune', 'deadhead', 'pinch out', 'thin', 'pot on', 'repot', 'divide', 'stake or trellis',
+  'tie in', 'net', 'hand pollinate', 'side dress', 'chop-and-drop', 'cut back', 'renew', 'protect from frost',
+  'protect from heat', 'check for pests', 'harvest regularly',
+]);
+export type CareKind = z.infer<typeof CareKind>;
+
+/** Points in a planting's life that care can hang off. */
+export const StageEvent = z.enum(['sowing', 'transplant', 'flowering', 'first pick', 'last pick', 'planting']);
+/** Spans a repeat can run through. */
+export const StageSpan = z.enum(['growing', 'picking', 'whole life']);
+export const Season = z.enum(['spring', 'summer', 'autumn', 'winter', 'wet', 'dry']);
+export const ClimateEvent = z.enum(['dormant', 'before first frost', 'after last frost', 'hottest weeks', 'coolest weeks', 'before the wet']);
+
+/**
+ * When a care task falls. Never a month: seasons and climate events come from the postcode's climate (care.ts).
+ *   { after: 'transplant', weeks: 2 }                 two weeks after planting out
+ *   { every: 14, unit: 'days', during: 'picking' }     every two weeks while picking
+ *   { season: 'winter', part: 'late' }                 late winter where you live
+ *   { climate: 'before first frost' }
+ *   { everyYears: 2, season: 'spring' }                every second spring (repotting)
+ */
+export const When = z.union([
+  z.object({ after: StageEvent, weeks: z.number().default(0) }).strict(),
+  z.object({ every: z.number().positive(), unit: z.enum(['days', 'weeks']), during: StageSpan }).strict(),
+  z.object({ season: Season, part: z.enum(['early', 'mid', 'late']).optional(), fromYear: z.number().int().min(1).optional() }).strict(),
+  z.object({ climate: ClimateEvent, fromYear: z.number().int().min(1).optional() }).strict(),
+  z.object({ everyYears: z.number().int().positive(), season: Season.optional(), fromYear: z.number().int().min(1).optional() }).strict(),
+]);
+export type When = z.infer<typeof When>;
+
+export const CareRule = z.object({
+  kind: CareKind,
+  when: When,
+  /** Short, in our own words. */
+  howTo: text,
+  /** One line for beginners. */
+  why: text,
+  skill: z.enum(['easy', 'moderate']),
+  optional: z.boolean().default(false),
+  /** Only for plants in pots (repotting). */
+  potsOnly: z.boolean().optional(),
+});
+export type CareRule = z.infer<typeof CareRule>;
+
+/* ---------- Harvest and yield ---------- */
+
+export const Harvest = z.object({
+  pick: z.enum(['once', 'continuous', 'cut-and-come-again']),
+  /** Days from sowing (or planting out, for seedlings and crowns) to the first pick, in a year it can be picked. */
+  daysToFirstPick: z.number().positive(),
+  /** Weeks of picking after the first pick, each year. */
+  pickWeeks: z.number().positive(),
+  /** Weeks between succession sowings so harvests overlap instead of all coming at once (default: about 60% of pickWeeks). */
+  successionWeeks: z.number().int().min(1).max(12).optional(),
+  signs: text,
+  how: text,
+  storage: text,
+  /** How long it keeps once picked, days [low, high]. */
+  keepsDays: range,
+});
+
+export const Yield = z.object({
+  basis: z.enum(['per plant per pick week', 'per plant', 'per m2 per crop', 'per tree per year']),
+  low: z.number().nonnegative(),
+  typical: z.number().nonnegative(),
+  high: z.number().nonnegative(),
+  /** Years until full yield (trees, asparagus); 1 for annuals. */
+  rampYears: z.number().int().min(1).default(1),
+}).refine(y => y.low <= y.typical && y.typical <= y.high, 'yield is low ≤ typical ≤ high');
+
+/* ---------- Permaculture and neighbours ---------- */
+
+export const Permaculture = z.object({
+  layer: z.enum(['canopy', 'sub-canopy', 'shrub', 'herb', 'groundcover', 'vine', 'root']),
+  functions: z.array(z.enum([
+    'nitrogen fixer', 'pollinator attractor', 'beneficial-insect habitat', 'pest confuser', 'mulch or biomass',
+    'ground cover', 'windbreak', 'living trellis', 'soil breaker', 'food for wildlife or poultry', 'dynamic accumulator',
+  ])).default([]),
+  /** 0 kitchen bench or window, 1 by the back door, 2 orchard and further out. */
+  zone: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  /** Plant ids that make a good guild with it. */
+  guild: z.array(id).default([]),
+  chopAndDrop: z.boolean(),
+});
+
+export const Evidence = z.enum(['research', 'practical', 'traditional']);
+export type Evidence = z.infer<typeof Evidence>;
+export const Neighbour = z.object({ id, why: text, evidence: Evidence });
+export type Neighbour = z.infer<typeof Neighbour>;
+
+/* ---------- Kitchen, value, safety, beginner ---------- */
+
+export const FoodGroup = z.enum(['salad', 'cooking veg', 'roots and storage', 'fruit', 'herbs']);
+export type FoodGroup = z.infer<typeof FoodGroup>;
+export const MealTag = z.enum(['salad', 'stir-fry', 'roast', 'sauce', 'snack', 'herb', 'preserve', 'lunchbox', 'soup', 'baking', 'drink']);
+
+export const Kitchen = z.object({
+  eatParts: z.array(text).min(1),
+  /** How families commonly use it, one short line. */
+  uses: text,
+  mealTags: z.array(MealTag).default([]),
+  kids: z.object({ snackable: z.boolean(), sweet: z.boolean() }),
+  /** Where it sits in the family tick list; null for plants grown for flowers, not food. */
+  foodGroup: FoodGroup.nullable(),
+});
+
+export const PriceUnit = z.enum(['kg', 'bunch', 'punnet', 'each']);
+export type PriceUnit = z.infer<typeof PriceUnit>;
+export const Value = z.object({
+  band: z.enum(['low', 'medium', 'high']),
+  /** A rough shop price. The app says "roughly" and never quotes it as current. */
+  retailAud: z.object({
+    low: z.number().nonnegative(), high: z.number().nonnegative(), per: PriceUnit,
+    /** Grams in one bunch, punnet or each, to compare with kg. */
+    gramsPerUnit: z.number().positive().optional(),
+    estimatedOn: date,
+    basis: text,
+  }).nullable(),
+});
+
+const petRisk = z.enum(['safe', 'mild', 'toxic', 'unknown']);
+export const Safety = z.object({
+  toxicParts: z.array(text).default([]),
+  pets: z.object({ dogs: petRisk, cats: petRisk, horses: petRisk, chickens: petRisk }),
+  children: z.string().optional(),
+});
+
+export const Beginner = z.object({
+  score: z.number().int().min(1).max(5),
+  reason: text,
+  mistakes: z.array(text).default([]),
+  firstYear: text,
+});
+
+/* ---------- Fruit trees ---------- */
+
+export const Variety = z.object({
+  name: text,
+  chillHours: range.optional(),
+  rootstock: z.string().optional(),
+  sizeM: range.optional(),
+  pollinationGroup: z.string().optional(),
+  partners: z.array(z.string()).default([]),
+  ripens: z.enum(['early', 'mid', 'late']).optional(),
+  notes: z.string().optional(),
+});
+export const Tree = z.object({
+  yearsToFirstFruit: range,
+  pollination: z.enum(['self-fertile', 'partial', 'partner needed']),
+  /** Dwarf rootstocks or varieties, and whether it suits a large pot. */
+  dwarfOrPot: text,
+  varieties: z.array(Variety).optional(),
+});
+
+/* ---------- The record ---------- */
+
+export const PlantRecord = z.object({
+  id,
+  schemaVersion: z.literal(2),
+  identity: Identity,
+  life: Life,
+  start: Start,
+  space: Space,
+  site: Site,
+  climate: ClimateRules,
+  care: z.array(CareRule),
+  harvest: Harvest,
+  yield: Yield.nullable(),
+  permaculture: Permaculture,
+  neighbours: z.object({ companions: z.array(Neighbour).default([]), apart: z.array(Neighbour).default([]) }),
+  kitchen: Kitchen,
+  value: Value,
+  safety: Safety,
+  beginner: Beginner,
+  tree: Tree.optional(),
+  provenance: Provenance,
+}).superRefine((p, ctx) => {
+  if (p.identity.kind === 'fruit tree' && !p.tree) ctx.addIssue({ code: 'custom', path: ['tree'], message: 'fruit trees need a tree block' });
+  if (p.life.cycle === 'annual' && p.life.firstPickYear !== 1) ctx.addIssue({ code: 'custom', path: ['life', 'firstPickYear'], message: 'annuals are picked in year 1' });
+});
+export type PlantRecord = z.infer<typeof PlantRecord>;
+export type PlantRecordInput = z.input<typeof PlantRecord>;

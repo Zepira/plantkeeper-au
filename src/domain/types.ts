@@ -1,6 +1,6 @@
 /* Pure domain types. No React Native, no Expo, no network. */
 
-export type Category = 'vegetables' | 'herbs' | 'flowers';
+export type Category = 'vegetables' | 'herbs' | 'fruit' | 'flowers';
 export type Sun = 'full' | 'partial';
 export type Water = 'low' | 'moderate' | 'regular' | 'high';
 export type Difficulty = 'easy' | 'moderate';
@@ -9,9 +9,14 @@ export type Difficulty = 'easy' | 'moderate';
 export interface Neighbour {
   id: string;
   why: string;
+  /** research | practical | traditional (schema v2). Older records have none. */
+  evidence?: 'research' | 'practical' | 'traditional';
 }
 
 /**
+ * The engine's view of a plant (windows.ts, garden.ts). Since schema v2 it is derived from a PlantRecord by
+ * toEnginePlant() in catalogue.ts; the full record lives in data/plants/<id>.json.
+ *
  * One plant, described by rules rather than by month lists, so the same record works in Darwin and in Hobart.
  * Temperatures are monthly normals: mean = (mean min + mean max) / 2, max = mean daily maximum.
  */
@@ -58,6 +63,19 @@ export interface Plant {
   apart: Neighbour[];
   /** Has a person checked this record against published Australian sources? */
   verified: false | { by: string; on: string; sources: string[] };
+  /** The plant's tile colour (schema v2 identity.colour). */
+  colour?: string;
+  /** A user's own plant (users/{uid}/plants), shown as "Your plant". */
+  own?: boolean;
+  /** Weeks between succession batches, when the record sets its own (succession.ts). */
+  successionWeeks?: number;
+  /** A variety of this catalogue plant (it borrows the parent's icon). */
+  variantOf?: string;
+  /**
+   * Perennials, trees and vines: planted when they can establish (not when a whole crop fits), and only where they
+   * survive the frosts and get enough chill (windows.ts).
+   */
+  perennial?: { frost: 'tender' | 'half-hardy' | 'hardy'; chillLow?: number };
 }
 
 /** Climate normals for one postcode, built by scripts/build-climate from SILO. Arrays are Jan..Dec. */
@@ -79,6 +97,11 @@ export interface Climate {
   /** Median day of year of the last spring frost and first autumn frost (1–366), or null where frost is rare. */
   lastFrost: number | null;
   firstFrost: number | null;
+  /**
+   * Median winter chill hours (hours ≤ 7.2 °C, May–August) estimated from SILO daily min/max with Linvill's hourly
+   * model (scripts/chill.mjs). Undefined where not built (stand-in stations); null where it couldn't be worked out.
+   */
+  chillHours?: number | null;
   /** Years of data the normals come from, e.g. "1995–2024". */
   period: string;
   /** Where the numbers came from, shown in the app. */

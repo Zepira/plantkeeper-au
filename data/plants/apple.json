@@ -1,0 +1,124 @@
+{
+  "id": "apple",
+  "schemaVersion": 2,
+  "identity": {
+    "names": { "au": "Apple", "aliases": [] },
+    "latin": "Malus domestica",
+    "family": "Rosaceae",
+    "kind": "fruit tree",
+    "colour": "#B04A3F"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [10, 30], "firstPickYear": 3, "selfSeeds": false, "deciduous": true },
+  "start": {
+    "methods": [
+      { "method": "grafted tree", "ok": true, "beginnerFriendly": true, "notes": "Apples are always sold grafted; the rootstock sets the tree's size. Bare-rooted trees are sold and planted in winter." },
+      { "method": "punnet seed", "ok": false, "beginnerFriendly": false, "notes": "Each seed gives a different tree, usually with poor fruit, which is why named apples are grafted." }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": { "inRow": 300, "betweenRows": 400 },
+    "squares": 100,
+    "heightCm": [150, 600],
+    "spreadCm": [100, 500],
+    "rootDepthCm": 90,
+    "pot": { "minDiameterCm": 50, "minDepthCm": 50 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 7], "frost": "hardy", "heat": "low", "wind": "medium", "salt": "low" },
+  "climate": { "sowMin": 5, "growMax": 32, "frostTender": false, "chillHours": [100, 1000] },
+  "care": [
+    { "kind": "prune", "when": { "climate": "dormant", "fromYear": 1 }, "howTo": "While bare, keep a central leader, remove crowded, crossing and low branches, shorten the tips to five or six buds and keep the short fruiting spurs.", "why": "Keeps the tree a pickable size with good light and steady crops.", "skill": "moderate" },
+    { "kind": "feed", "when": { "season": "winter", "part": "late" }, "howTo": "Spread blood and bone or composted manure around the drip line; add a little dolomite on acid soils.", "why": "Feeds the spring flush of leaves and flowers.", "skill": "easy" },
+    { "kind": "mulch", "when": { "season": "spring", "part": "mid" }, "howTo": "Mulch the root zone, keeping it clear of the trunk.", "why": "Holds moisture through summer.", "skill": "easy" },
+    { "kind": "water", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Water deeply each week in dry weather while fruit is sizing.", "why": "Dry spells shrink and drop fruit.", "skill": "easy" },
+    { "kind": "thin", "when": { "after": "flowering", "weeks": 4 }, "howTo": "Thin each cluster to one or two apples.", "why": "Fewer apples grow bigger, and the tree is less likely to crop only every second year.", "skill": "moderate", "optional": true },
+    { "kind": "net", "when": { "after": "flowering", "weeks": 4 }, "howTo": "Net the tree, or bag the fruit, once it has set.", "why": "Keeps out birds and, where it occurs, fruit fly.", "skill": "moderate" },
+    { "kind": "check for pests", "when": { "every": 2, "unit": "weeks", "during": "growing" }, "howTo": "Look for grubs tunnelling into fruit (codling moth), black spot and powdery mildew; pick up and bin fallen fruit.", "why": "Clean-up breaks the pest cycle without sprays.", "skill": "moderate" },
+    { "kind": "protect from heat", "when": { "climate": "hottest weeks" }, "howTo": "On days over about 32 °C, shade the tree or keep it well watered.", "why": "Hot sun burns the skin of ripening apples.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 150,
+    "pickWeeks": 4,
+    "signs": "Full colour for the variety, seeds turned brown, and the apple lifts off with a twist.",
+    "how": "Cup the apple and lift and twist; don't pull.",
+    "storage": "Fridge crisper.",
+    "keepsDays": [14, 60]
+  },
+  "yield": null,
+  "permaculture": { "layer": "sub-canopy", "functions": ["pollinator attractor"], "zone": 2, "guild": [], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "chives", "why": "Said to help ward off apple scab and pests when planted around the base.", "evidence": "traditional" },
+      { "id": "nasturtium", "why": "Said to lure aphids away from the tree.", "evidence": "traditional" }
+    ],
+    "apart": []
+  },
+  "kitchen": { "eatParts": ["fruit"], "uses": "Eaten fresh, in lunchboxes, stewed, baked and juiced.", "mealTags": ["snack", "lunchbox", "baking", "preserve", "drink"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "value": {
+    "band": "low",
+    "retailAud": { "low": 4, "high": 7, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": ["seeds", "leaves", "stems"],
+    "pets": { "dogs": "toxic", "cats": "toxic", "horses": "toxic", "chickens": "unknown" },
+    "children": "The flesh is safe; seeds contain cyanide-forming compounds, so don't let small children chew handfuls of seeds. Wilted leaves are the most toxic to animals."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Needs the right variety for your winter chill, a pollination partner and yearly pruning.",
+    "mistakes": ["Buying a high-chill variety for a warm area.", "Planting one tree of a variety that needs a partner.", "Leaving fallen fruit under the tree, where pests breed."],
+    "firstYear": "Prune to shape at planting and pick off any first fruit so the tree puts its energy into roots and branches."
+  },
+  "tree": {
+    "yearsToFirstFruit": [2, 5],
+    "pollination": "partner needed",
+    "dwarfOrPot": "Dwarf rootstocks keep trees small enough for a large pot or an espalier. In warm areas choose low-chill varieties such as Dorsett Golden (about 100 chill hours) or Anna (about 300 to 400); Anna is sold as self-pollinating, so one tree can crop."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12" }],
+      "life": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12", "note": "Commercial productive life 10 to 20 years; 4 to 6 years to full yield." }],
+      "start": [
+        { "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" }
+      ],
+      "space": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/dwarf-apples/9432130", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/factsheet-template/105108320", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" }
+      ],
+      "climate": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12", "note": "Chill categories and cultivar examples; 32 °C upper threshold for fruit development and sunburn." }],
+      "care": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/pruning-fruit-trees/9426236", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/dwarf-apples/9432130", "checked": "2026-12-12" },
+        { "id": "sga", "url": "https://sgaonline.org.au/growing-fruit-trees", "checked": "2026-12-12" },
+        { "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12" }
+      ],
+      "harvest": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12" }],
+      "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/apple", "checked": "2026-12-12" }],
+      "tree": [
+        { "id": "beeaware", "url": "https://beeaware.org.au/pollination/pollinator-reliant-crops/apples-pears/", "checked": "2026-12-12" },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/potted-fruit/9433706", "checked": "2026-12-12" },
+        { "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12" }
+      ]
+    },
+    "confidence": {
+      "identity": "high", "life": "low", "start": "high", "space": "medium", "site": "medium", "climate": "medium",
+      "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "high", "value": "low",
+      "safety": "medium", "beginner": "low", "tree": "medium"
+    },
+    "fieldSources": {
+      "climate.chillHours": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12", "note": "Dorsett Golden about 100 h up to Honeycrisp 800 to 1000 h." }],
+      "tree.pollination": [{ "id": "beeaware", "url": "https://beeaware.org.au/pollination/pollinator-reliant-crops/apples-pears/", "checked": "2026-12-12" }]
+    },
+    "verified": false,
+    "notes": "Species-level record. Chill varies hugely by variety, so the planner should match variety to the postcode's chill. Years to first fruit, harvest timing and pH are not from a cited page; codling moth and fruit thinning are general knowledge."
+  }
+}

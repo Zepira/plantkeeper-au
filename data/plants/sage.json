@@ -1,0 +1,381 @@
+{
+  "id": "sage",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Sage",
+      "aliases": [
+        "Common sage",
+        "Garden sage"
+      ]
+    },
+    "latin": "Salvia officinalis",
+    "family": "Lamiaceae",
+    "kind": "herb",
+    "colour": "#8A9A86"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Softwood cuttings root easily through the growing season."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 8,
+        "sowDepthMm": 5,
+        "germTempC": [
+          15,
+          24
+        ],
+        "germDays": [
+          10,
+          21
+        ],
+        "needs": [],
+        "notes": "Sow in spring."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 60
+    },
+    "squares": 2,
+    "heightCm": [
+      40,
+      70
+    ],
+    "spreadCm": [
+      40,
+      70
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 35,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply but only when the soil has dried out.",
+      "why": "Sage rots in wet soil, especially in humid weather.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Remove straggly, bare or frost-damaged stems.",
+      "why": "Keeps the bush leafy and tidy.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Cut the whole plant back by about half.",
+      "why": "Keeps it a compact bush instead of a woody sprawl.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Look for white powdery mildew on leaves and space or thin plants for airflow.",
+      "why": "Mildew and rot are the main problems in humid areas.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "renew",
+      "when": {
+        "everyYears": 4,
+        "season": "spring"
+      },
+      "howTo": "Replace the plant with a rooted cutting.",
+      "why": "Sage gets woody and less leafy after a few years.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 75,
+    "pickWeeks": 40,
+    "signs": "Plenty of soft, full-sized leaves.",
+    "how": "Pick single leaves or snip stem tips.",
+    "storage": "Fridge in a damp paper towel, or dry the leaves.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "rosemary",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "thyme",
+        "why": "Likes the same hot, dry, well-drained spot.",
+        "evidence": "practical"
+      },
+      {
+        "id": "kale",
+        "why": "Said to deter cabbage pests.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "cucumber",
+        "why": "Cucumbers want rich, wet soil that sage dislikes.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Stuffings, roast pork and chicken, and brown-butter pasta.",
+    "mealTags": [
+      "herb",
+      "roast"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 15,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Safe to touch and taste in kitchen amounts."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in a sunny, dry spot; struggles in humid, wet places.",
+    "mistakes": [
+      "Overwatering.",
+      "Planting in a crowded, shady bed.",
+      "Never cutting back, so it goes woody."
+    ],
+    "firstYear": "Buy a potted plant, pick freely and cut it back by half after it flowers."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sage",
+          "checked": "2026-12-12"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-12"
+        }
+      ],
+      "space": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/designing-with-herbs-and-edible-flowers/",
+          "checked": "2026-12-12"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/bloomin-herbs/13290930",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sage",
+          "checked": "2026-12-12"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/bloomin-herbs/13290930",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "low",
+      "safety": "medium",
+      "kitchen": "low",
+      "neighbours": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md."
+  }
+}

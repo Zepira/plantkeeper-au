@@ -1,4 +1,5 @@
 import { YEAR_W } from '../domain/windows';
+import { T } from './theme';
 
 const year = () => new Date().getFullYear();
 export const dayOfYear = (d: Date) =>
@@ -31,5 +32,5 @@ export function inkOn(hex: string) {
     return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
   };
   const L = lum(hex);
-  return (L + 0.05) / (lum('#1D1D1F') + 0.05) >= 1.05 / (L + 0.05) ? '#1D1D1F' : '#FFFFFF';
+  return (L + 0.05) / (lum(T.ink) + 0.05) >= 1.05 / (L + 0.05) ? T.ink : T.white;
 }

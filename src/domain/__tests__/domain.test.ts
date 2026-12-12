@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTS, byId } from '../plants';
+import { PLANTS, RECORDS } from '../../data/catalogue';
 import { atWeek, cycleOf, jobsFor, muggyAt, stageAt, windows, windowWords, zoneOf } from '../windows';
 import { fill, gardenOf, layoutBed, usedIn } from '../garden';
 import type { Climate } from '../types';
+
+const byId = (id: string) => PLANTS.find(p => p.id === id);
 
 /*
  * SYNTHETIC test climates. Shaped like a cool southern city and a tropical northern one so the rules can be tested.
@@ -132,7 +134,8 @@ describe('plant table', () => {
       expect(p.days).toBeGreaterThan(0);
       expect(p.squares).toBeGreaterThan(0);
       expect(p.temp.growMax).toBeGreaterThan(p.temp.sowMin);
-      expect(p.care.length).toBeGreaterThanOrEqual(3);
+      expect(p.care.length).toBeGreaterThanOrEqual(1);
     });
+    RECORDS.forEach(r => expect(r.care.length).toBeGreaterThanOrEqual(3)); // every plant has real care tasks
   });
 });

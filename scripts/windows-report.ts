@@ -1,5 +1,5 @@
 /* Prints each plant's computed planting window for the reference stations. Run: npm run windows */
-import { PLANTS } from '../src/domain/plants';
+import { PLANTS } from '../src/data/catalogue';
 import { windows, windowWords, zoneOf } from '../src/domain/windows';
 import { STATIONS } from '../src/data/climate';
 
