@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures } from 'react-native-gesture-handler';
 import {
   ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, MagicWand, MagnifyingGlassMinus, MagnifyingGlassPlus,
@@ -9,6 +9,7 @@ import {
 import { type Want, autoArrange, followOn } from '../domain/arrange';
 import { type PlanIssue, checkPlan, worstByPlanting } from '../domain/checkPlan';
 import type { Household, Severity } from '../domain/checks';
+import type { JournalEntry } from '../domain/journal';
 import { type ISODate, addDays, toDay } from '../domain/dates';
 import { type Area, type Garden, type History, KIND_WORD, type Pt, commit, halfSize, historyOf, redo, undo } from '../domain/gardenMap';
 import { nextCrops, startWithin } from '../domain/nextCrop';
@@ -53,6 +54,8 @@ export function AreaEditor(props: {
   records: Record<string, PlantRecord>; catalogue: PlantRecord[]; climate: Climate; household: Household; today: ISODate;
   /** The plan's chosen plants and how many of each (the tray). */
   wants: Want[]; stagger: boolean;
+  /** This area's journal notes (M3), and adding one (returns an error message or null). */
+  notes: JournalEntry[]; addNote: (text: string, plantingId?: string) => string | null;
   onBack: () => void; onChoosePlants: () => void; onOpen: (plantId: string) => void;
 }) {
   const { area, records, climate, today } = props;
@@ -276,6 +279,7 @@ export function AreaEditor(props: {
   const panel = selectedPlanting && records[selectedPlanting.plantId] ? (
     <PlantingSheet p={selectedPlanting} spot={selected!.spot} r={records[selectedPlanting.plantId]} area={area} climate={climate} catalogue={props.catalogue}
       issues={issues.filter(i => i.plantingId === selectedPlanting.id)} all={all}
+      notes={props.notes.filter(n => n.plantingId === selectedPlanting.id)} addNote={t => props.addNote(t, selectedPlanting.id)}
       onChange={next => change(all.map(p => (p.id === next.id ? next : p)))} onAdd={p => { change([...all, p]); setSelected({ id: p.id, spot: 0 }); }}
       onRemove={removeSelected} onClose={() => setSelected(null)} onOpen={() => props.onOpen(selectedPlanting.plantId)} />
   ) : (
@@ -495,8 +499,9 @@ function Health({ issues, records, onPick }: { issues: PlanIssue[]; records: Rec
 }
 
 /* ---------- The selected planting ---------- */
-function PlantingSheet({ p, spot, r, area, climate, catalogue, issues, all, onChange, onAdd, onRemove, onClose, onOpen }: {
+function PlantingSheet({ p, spot, r, area, climate, catalogue, issues, all, notes, addNote, onChange, onAdd, onRemove, onClose, onOpen }: {
   p: Planting; spot: number; r: PlantRecord; area: Area; climate: Climate; catalogue: PlantRecord[]; issues: PlanIssue[]; all: Planting[];
+  notes: JournalEntry[]; addNote: (text: string) => string | null;
   onChange: (p: Planting) => void; onAdd: (p: Planting) => void; onRemove: () => void; onClose: () => void; onOpen: () => void;
 }) {
   const g = inGround(p, r, climate), pick = picksOf(p, r, climate);
@@ -573,7 +578,30 @@ function PlantingSheet({ p, spot, r, area, climate, catalogue, issues, all, onCh
           </>
         )}
         {isPinned(p) && <Text style={text.small}>Auto-arrange leaves pinned plants where they are.</Text>}
+        <PlantNotes key={p.id} notes={notes} addNote={addNote} />
       </ScrollView>
+    </View>
+  );
+}
+
+/* ---------- A planting's journal notes (M3) ---------- */
+function PlantNotes({ notes, addNote }: { notes: JournalEntry[]; addNote: (text: string) => string | null }) {
+  const [draft, setDraft] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={text.label}>Notes</Text>
+      {[...notes].sort((a, b) => (a.id < b.id ? 1 : -1)).slice(0, 5).map(n => (
+        <Text key={n.id} style={text.body}><Text style={text.small}>{short(n.date)} </Text>{n.text}</Text>
+      ))}
+      <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+        <TextInput value={draft} onChangeText={setDraft} placeholder="Add a note" maxLength={2000} accessibilityLabel="A note about this plant" placeholderTextColor={T.placeholder}
+          style={{ flex: 1, fontFamily: F.sans, fontSize: 15, color: T.ink, backgroundColor: T.tile, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8 }} />
+        <Pressable onPress={() => { const e = addNote(draft); setError(e); if (!e) setDraft(''); }} accessibilityRole="button" style={[chip, { height: 38 }]}>
+          <Text style={{ fontFamily: F.medium, fontSize: 14, lineHeight: 18, color: T.green }}>Save</Text>
+        </Pressable>
+      </View>
+      {error && <Text style={[text.small, { color: T.red }]}>{error}</Text>}
     </View>
   );
 }
