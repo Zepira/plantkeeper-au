@@ -1,4 +1,5 @@
 import type { Garden } from '../domain/gardenMap';
+import type { HarvestEntry } from '../domain/harvests';
 import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
 import type { TaskDoc } from '../domain/today';
@@ -13,6 +14,7 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   private plantings = new Map<string, Map<string, Planting>>();
   private tasks = new Map<string, Map<string, TaskDoc>>();
   private journal = new Map<string, Map<string, JournalEntry>>();
+  private harvests = new Map<string, Map<string, HarvestEntry>>();
   constructor(private catalogue: PlantRecord[] | null = null) {}
 
   async loadCatalogue() {
@@ -47,6 +49,7 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
     this.plantings.delete(`${uid}/${id}`);
     this.tasks.delete(`${uid}/${id}`);
     this.journal.delete(`${uid}/${id}`);
+    this.harvests.delete(`${uid}/${id}`);
   }
   async listPlantings(uid: string, gardenId: string) {
     return [...(this.plantings.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);
@@ -78,6 +81,17 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   }
   async deleteJournalEntry(uid: string, gardenId: string, id: string) {
     this.journal.get(`${uid}/${gardenId}`)?.delete(id);
+  }
+  async listHarvests(uid: string, gardenId: string) {
+    return [...(this.harvests.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);
+  }
+  async saveHarvest(uid: string, gardenId: string, entry: HarvestEntry) {
+    const key = `${uid}/${gardenId}`;
+    if (!this.harvests.has(key)) this.harvests.set(key, new Map());
+    this.harvests.get(key)!.set(entry.id, clone(entry));
+  }
+  async deleteHarvest(uid: string, gardenId: string, id: string) {
+    this.harvests.get(`${uid}/${gardenId}`)?.delete(id);
   }
 }
 

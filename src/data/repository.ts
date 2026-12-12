@@ -1,6 +1,7 @@
 import type { GardenInput } from '../domain/garden';
 import type { AnswersInput } from '../domain/answers';
 import type { Garden } from '../domain/gardenMap';
+import type { HarvestEntry } from '../domain/harvests';
 import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
 import type { TaskDoc } from '../domain/today';
@@ -67,4 +68,8 @@ export interface PlantKeeperRepository {
   listJournal(uid: string, gardenId: string): Promise<JournalEntry[]>;
   saveJournalEntry(uid: string, gardenId: string, entry: JournalEntry): Promise<void>;
   deleteJournalEntry(uid: string, gardenId: string, id: string): Promise<void>;
+  /** The harvest log (M5). */
+  listHarvests(uid: string, gardenId: string): Promise<HarvestEntry[]>;
+  saveHarvest(uid: string, gardenId: string, entry: HarvestEntry): Promise<void>;
+  deleteHarvest(uid: string, gardenId: string, id: string): Promise<void>;
 }

@@ -6,6 +6,7 @@ import {
 import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { Garden } from '../../domain/gardenMap';
+import { HarvestEntry } from '../../domain/harvests';
 import { JournalEntry } from '../../domain/journal';
 import { Planting } from '../../domain/plantings';
 import { TaskDoc } from '../../domain/today';
@@ -21,6 +22,7 @@ import type { PlantKeeperRepository, SavedPlan } from '../repository';
  *   users/{uid}/plants/{id}    their own plants
  *   users/{uid}/gardens/{id}   their gardens, with areas (M1), and under each: plantings/{id} (M2), tasks/{id} and
  *                              journal/{id} (M3)
+ *                              harvests/{id} (M5)
  *
  * The project (plantkeeper-67879) also holds the 2024 PlantKeeper app's collections: users (profile docs),
  * userGardens, userPlants and plants (older format). This app never reads or writes those, so both can coexist.
@@ -141,8 +143,8 @@ export const firestoreRepository: PlantKeeperRepository = {
   },
   async deleteGarden(uid, id) {
     if (!db) return;
-    // Firestore doesn't delete sub-collections with their document: remove plantings, tasks and journal first.
-    for (const sub of ['plantings', 'tasks', 'journal']) {
+    // Firestore doesn't delete sub-collections with their document: remove plantings, tasks, journal and harvests first.
+    for (const sub of ['plantings', 'tasks', 'journal', 'harvests']) {
       const docs = (await getDocs(collection(db, 'users', uid, 'gardens', id, sub))).docs;
       for (let i = 0; i < docs.length; i += BATCH) {
         const batch = writeBatch(db);
@@ -186,6 +188,19 @@ export const firestoreRepository: PlantKeeperRepository = {
   async deleteJournalEntry(uid, gardenId, id) {
     if (!db) return;
     await deleteDoc(doc(db, 'users', uid, 'gardens', gardenId, 'journal', id));
+  },
+  async listHarvests(uid, gardenId) {
+    if (!db) return [];
+    const snap = await getDocs(collection(db, 'users', uid, 'gardens', gardenId, 'harvests'));
+    return snap.docs.map(d => HarvestEntry.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+  },
+  async saveHarvest(uid, gardenId, entry) {
+    if (!db) return;
+    await setDoc(doc(db, 'users', uid, 'gardens', gardenId, 'harvests', entry.id), { ...JSON.parse(JSON.stringify(entry)), updatedAt: serverTimestamp() });
+  },
+  async deleteHarvest(uid, gardenId, id) {
+    if (!db) return;
+    await deleteDoc(doc(db, 'users', uid, 'gardens', gardenId, 'harvests', id));
   },
   async savePlantings(uid, gardenId, changed, removed) {
     if (!db) return;

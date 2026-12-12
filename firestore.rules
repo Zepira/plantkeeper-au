@@ -101,5 +101,19 @@ service cloud.firestore {
         && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
         && request.resource.data.kind in ['note', 'problem'];
     }
+
+    // NEW: the harvest log (M5): grams picked from a planting on a day. Only the owner can see it.
+    match /users/{uid}/gardens/{gardenId}/harvests/{harvestId} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && harvestId.matches('h-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{1,4}')
+        && request.resource.data.id == harvestId
+        && request.resource.data.keys().hasOnly(['id', 'date', 'plantingId', 'plantId', 'grams', 'note', 'updatedAt'])
+        && request.resource.data.date is string && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.plantingId is string && request.resource.data.plantingId.size() <= 60
+        && request.resource.data.plantId is string && request.resource.data.plantId.size() <= 80
+        && request.resource.data.grams is int && request.resource.data.grams >= 1 && request.resource.data.grams <= 100000
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 200));
+    }
   }
 }
