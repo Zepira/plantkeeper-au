@@ -11,6 +11,12 @@ const ICON: Record<string, typeof PlantIcon> = {
   marigold: Flower, zinnia: FlowerLotus, sunflower: Flower, nasturtium: FlowerTulip, cosmos: Flower, lavender: FlowerTulip,
 };
 
+/** A plant's line icon on its own (its parent's for a variety, or a generic plant). */
+export function PlantGlyph({ id, variantOf, size, color, weight = 'regular' }: { id: string; variantOf?: string; size: number; color: string; weight?: 'regular' | 'bold' }) {
+  const Icon = ICON[id] || (variantOf && ICON[variantOf]) || PlantIcon;
+  return <Icon size={size} color={color} weight={weight} />;
+}
+
 export function PlantTile({ plant, size = 40 }: { plant: Plant; size?: number }) {
   const Icon = ICON[plant.id] || (plant.variantOf && ICON[plant.variantOf]) || PlantIcon, colour = colourOf(plant);
   return (

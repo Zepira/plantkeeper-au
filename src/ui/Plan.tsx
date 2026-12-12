@@ -24,6 +24,8 @@ export function Plan(props: {
   stagger: boolean; setStagger: (on: boolean) => void;
   /** The garden's beds and pots the plants can be laid out in (M1), and the one in use. */
   layoutAreas: { id: string; label: string }[]; layoutAreaId?: string; pickArea: (id: string) => void;
+  /** Open the chosen bed's own editor (M2), and a line on what's placed in it. */
+  onOpenArea?: () => void; areaSummary?: string;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
   const { width } = useWindowDimensions();
@@ -60,7 +62,7 @@ export function Plan(props: {
       <Year plants={selected} cycles={cycles} batches={batches} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
       {props.layoutAreas.length > 1 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-          <Text style={text.label}>Lay out in</Text>
+          <Text style={text.label}>Plant in</Text>
           {props.layoutAreas.map(a => (
             <Pressable key={a.id} onPress={() => props.pickArea(a.id)} accessibilityRole="radio" accessibilityState={{ selected: a.id === props.layoutAreaId }}
               style={[chip, { height: 40, paddingHorizontal: 14 }, a.id === props.layoutAreaId && { backgroundColor: T.green }]}>
@@ -69,7 +71,17 @@ export function Plan(props: {
           ))}
         </View>
       )}
-      <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={cardInner} onFill={props.fillBed} />
+      {props.onOpenArea ? (
+        <View style={[card, { padding: 22, gap: 10 }]}>
+          <Text style={text.h2}>{props.layoutAreas.find(a => a.id === props.layoutAreaId)?.label ?? 'Your bed'}</Text>
+          <Text style={text.muted}>{props.areaSummary} Put the plants in where you want them, or let Auto-arrange do it: tall plants on the south side, thirsty ones together.</Text>
+          <Pressable onPress={props.onOpenArea} accessibilityRole="button" style={[go, { alignSelf: 'flex-start' }]}>
+            <PlantIcon size={18} color={T.white} /><Text style={goText}>Open the bed</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={cardInner} onFill={props.fillBed} />
+      )}
       <Dates plants={selected} batches={batches} week={week} />
       {wide && <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} batches={batches} />}
       <Text style={[text.small, { textAlign: 'center', marginTop: 8 }]}>

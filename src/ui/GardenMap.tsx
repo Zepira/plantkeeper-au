@@ -35,8 +35,13 @@ function fitView(list: Area[], size: { w: number; h: number }): View2 {
   return { s, ox: b.minX - (size.w / s - (b.maxX - b.minX)) / 2, oy: b.minY - (size.h / s - (b.maxY - b.minY)) / 2 };
 }
 
+/** A plant drawn small inside its bed on the map: cm in the area's own frame. */
+export interface MiniPlant { x: number; y: number; w: number; h: number; round: boolean; colour?: string }
+
 export function GardenMap(props: {
   garden: Garden; save: (g: Garden) => void; onBack: () => void; onPlan: (areaId: string) => void; layoutAreaId?: string;
+  /** Today's plants in each area (M2). */
+  plantsIn?: Record<string, MiniPlant[]>;
 }) {
   const { width: winW } = useWindowDimensions();
   const wide = winW >= 900;
@@ -220,7 +225,7 @@ export function GardenMap(props: {
               accessibilityLabel={`Map of ${props.garden.name}: ${planting.length} planting areas`}>
               <Grid view={view} w={size.w} h={size.h} northDeg={props.garden.northDeg} />
               {ordered.map(a => (
-                <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={a.id === selected} clash={clashes.has(a.id)} />
+                <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={a.id === selected} clash={clashes.has(a.id)} plants={props.plantsIn?.[a.id]} />
               ))}
               {sel && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
               {!planting.length && (
@@ -308,7 +313,7 @@ const FILL: Partial<Record<AreaKind, [string, string]>> = {
 export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} cm across` : `${fmt(a.widthCm!)} × ${fmt(a.lengthCm!)}`);
 const fmt = (cm: number) => (cm >= 100 ? `${Math.round(cm) / 100} m` : `${Math.round(cm)} cm`);
 
-function AreaView({ area, view, selected, clash }: { area: Area; view: View2; selected: boolean; clash: boolean }) {
+function AreaView({ area, view, selected, clash, plants }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[] }) {
   const h = halfSize(area);
   const W = h.x * 2 * view.s, H = h.y * 2 * view.s;
   const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
@@ -317,7 +322,7 @@ function AreaView({ area, view, selected, clash }: { area: Area; view: View2; se
   const showLabel = Math.min(W, H) > 22 && W > 50;
   const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed';
   return (
-    <View pointerEvents="none" accessibilityRole="button" accessibilityLabel={`${label}, ${sizeWords(area)}`} accessibilityState={{ selected }}
+    <View pointerEvents="none" accessibilityRole="button" accessibilityLabel={`${label}, ${sizeWords(area)}${plants?.length ? `, ${plants.length} plants` : ''}`} accessibilityState={{ selected }}
       style={{
         position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H, transform: [{ rotate: `${area.rotation}deg` }],
         backgroundColor: fill, opacity: isPlanting(area) ? 1 : 0.85,
@@ -326,7 +331,13 @@ function AreaView({ area, view, selected, clash }: { area: Area; view: View2; se
         borderStyle: area.kind === 'existing tree' || area.kind === 'tree' ? 'dashed' : 'solid',
         alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
-      {showLabel && (
+      {plants?.map((p, i) => (
+        <View key={i} style={{
+          position: 'absolute', left: (p.x + h.x) * view.s - (p.w * view.s) / 2, top: (p.y + h.y) * view.s - (p.h * view.s) / 2,
+          width: p.w * view.s, height: p.h * view.s, borderRadius: p.round ? 9999 : 3, backgroundColor: p.colour ?? T.plantFallback, opacity: 0.75,
+        }} />
+      ))}
+      {showLabel && !plants?.length && (
         <View style={{ alignItems: 'center', paddingHorizontal: 4 }}>
           <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 16, color: dark ? T.ink : T.white }}>{label}</Text>
           {H > 40 && <Text numberOfLines={1} style={{ fontFamily: F.sans, fontSize: 11, lineHeight: 14, color: dark ? T.ink2 : T.white }}>{sizeWords(area)}</Text>}

@@ -125,7 +125,8 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
   const spots = candidates(a, north);
   const isPot = !!potOf(a);
   const fits = (r: PlantRecord, f: Footprint, when: Placed['when']) => {
-    if (f.kind === 'rect' ? !footprintInside(a, f) : !insideArea(a, f, Math.min(f.r, Math.min(halfSize(a).x, halfSize(a).y)) * 0.5)) return false;
+    // Keep spacing circles inside the area (in an area narrower than the circle, on its centre line).
+    if (f.kind === 'rect' ? !footprintInside(a, f) : !insideArea(a, f, Math.min(f.r, Math.min(halfSize(a).x, halfSize(a).y)))) return false;
     for (const q of placed) {
       if (!overlapsInTime(when, q.when)) continue;
       const apart = harmed(r, q.r) ? KEEP_APART_CM : 0;
