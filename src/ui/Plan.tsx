@@ -26,6 +26,8 @@ export function Plan(props: {
   layoutAreas: { id: string; label: string }[]; layoutAreaId?: string; pickArea: (id: string) => void;
   /** Open the chosen bed's own editor (M2), and a line on what's placed in it. */
   onOpenArea?: () => void; areaSummary?: string;
+  /** Feed my family (M6): open it, and its one-line headline. */
+  onFamily?: () => void; familyLine?: string;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
   const { width } = useWindowDimensions();
@@ -58,6 +60,13 @@ export function Plan(props: {
         <View style={mainW >= 760 ? { flex: 1.25 } : undefined}><NextUp plants={selected} batches={batches} /></View>
         <View style={mainW >= 760 ? { flex: 1 } : undefined}><GardenCard garden={garden} plants={selected} counts={counts} /></View>
       </View>
+      {props.onFamily && (
+        <Pressable onPress={props.onFamily} accessibilityRole="button" style={[card, { padding: 22, gap: 4 }]}>
+          <Text style={text.h2}>Feed my family</Text>
+          <Text style={text.body}>{props.familyLine ?? 'How much of what you eat could your garden grow?'}</Text>
+          <Text style={[text.strong, { color: T.green }]}>Open</Text>
+        </Pressable>
+      )}
       <Stagger on={props.stagger} set={props.setStagger} batches={batches} plants={selected} />
       <Year plants={selected} cycles={cycles} batches={batches} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
       {props.layoutAreas.length > 1 && (
