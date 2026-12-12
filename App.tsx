@@ -17,7 +17,8 @@ import { type Answers, readAnswers, householdFor } from './src/domain/answers';
 import { autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
-import { estimateConsumption, withVarieties } from './src/domain/consumption';
+import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
+import { feedMyFamily, feedbackDue } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
@@ -38,6 +39,7 @@ import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
 import { GardenMap, type MiniPlant, areaSummary, sizeWords } from './src/ui/GardenMap';
 import { Plan } from './src/ui/Plan';
+import { FeedFamily, coverageWords } from './src/ui/FeedFamily';
 import { Harvests } from './src/ui/Harvests';
 import { LearnDocView, LearnHome, docKey } from './src/ui/Learn';
 import type { HarvestInfo } from './src/ui/QuickLog';
@@ -53,7 +55,7 @@ import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen }
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
@@ -65,11 +67,13 @@ const HARVESTS_KEY = 'plantkeeper-au-harvests';
 const EMPTY: Local = { view: 'welcome', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 const TIPS = tipsJson as Tip[];
 const LEARN = learnJson as LearnDoc[];
+/** Foods that keep for weeks after picking (the consumption baselines' storage flag). */
+const STORAGE = new Set(MODEL_DATA.baselines.foods.filter(f => f.storage).map(f => f.id));
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }));
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });
@@ -168,9 +172,10 @@ export default function App() {
   const family = useMemo(() => {
     if (!Object.keys(answers.foods).length) return null;
     const warmest = climate ? Array.from({ length: 52 }, (_, w) => weekClimate(climate, w).mean).reduce((b, v, w, a) => (v > a[b] ? w : b), 0) : 2;
-    const estimate = estimateConsumption(answers, withVarieties(MODEL_DATA, own), warmest);
+    // M6: the family's season-end answers tune each food (model step 9).
+    const estimate = applyFeedback(estimateConsumption(answers, withVarieties(MODEL_DATA, own), warmest), readFeedback(plan.feedback));
     return { estimate, names: Object.fromEntries(records.map(r => [r.id, r.identity.names.au])), people: householdFor(answers).people.length };
-  }, [answers, climate, own, records]);
+  }, [answers, climate, own, records, plan.feedback]);
 
   // The open garden, and the area the plan lays plants out in (the plan's own bed until there's a drawn one).
   const current = useMemo(() => gardens.find(g => g.id === plan.gardenId) ?? gardens[0] ?? null, [gardens, plan.gardenId]);
@@ -324,6 +329,17 @@ export default function App() {
   }, [currentId, gardenExtras, user]);
   const harvestCalibration = useMemo(() => (climate && gardenExtras
     ? calibrate(gardenExtras.harvests, gardenPlantings, recordsById, climate, todayISO()) : {}), [climate, gardenExtras, gardenPlantings, recordsById]);
+  // Feed my family (M6): the family's need against the garden's forecasts, and the season-end check.
+  const familyPicture = useMemo(() => (family && climate ? feedMyFamily({
+    estimate: family.estimate, plantings: gardenPlantings, records: recordsById, climate, today: todayISO(), calibration: harvestCalibration, storage: STORAGE,
+  }) : null), [family, climate, gardenPlantings, recordsById, harvestCalibration]);
+  const feedbackAsks = useMemo(() => (family && climate
+    ? feedbackDue(gardenPlantings, recordsById, climate, todayISO(), new Set(family.estimate.foods.map(f => f.id)), readFeedback(plan.feedback)) : []),
+  [family, climate, gardenPlantings, recordsById, plan.feedback]);
+  const recordFeedback = useCallback((foodId: string, plantingId: string, answer: Feedback) => setPlan(p => {
+    const log = readFeedback(p.feedback);
+    return { ...p, feedback: { ...log, [foodId]: { ...(log[foodId] ?? {}), [plantingId]: answer } } };
+  }), []);
   const harvestInfo = useCallback((plantingId: string): HarvestInfo => {
     const p = gardenPlantings.find(x => x.id === plantingId);
     const r = p && recordsById[p.plantId];
@@ -385,7 +401,7 @@ export default function App() {
     return here.length ? `${plants} plant${plants === 1 ? '' : 's'} placed, in ${here.length} planting${here.length === 1 ? '' : 's'}.` : 'Nothing placed yet.';
   };
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', harvests: 'today', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -448,9 +464,15 @@ export default function App() {
         planting: p, label: `${recordsById[p.plantId]?.identity.names.au ?? p.plantId}, ${nameOfArea(p.areaId)}`, info: harvestInfo(p.id),
       }));
       screen = <Harvests gardenName={current.name} summary={harvestSummary(gardenExtras.harvests, gardenPlantings, recordsById, climate, today)} records={recordsById}
-        beginner={answers.experience === 'none'} growing={growing} onLog={addHarvest} onDelete={deleteHarvest} onBack={() => go('today')} />;
+        beginner={answers.experience === 'none'} growing={growing} onLog={addHarvest} onDelete={deleteHarvest} onBack={() => go('today')}
+        asks={feedbackAsks} onFeedback={recordFeedback} />;
       break;
     }
+    case 'family':
+      screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={Object.keys(answers.foods).length}
+        household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}
+        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open} />;
+      break;
     case 'learn':
       screen = <LearnHome docs={LEARN} learned={plan.learned ?? []} records={records} tips={TIPS} onDoc={openDoc} onPlant={open} />;
       break;
@@ -514,7 +536,8 @@ export default function App() {
           onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })}
           layoutAreas={plantingAreas.map(a => ({ id: a.id, label: `${a.name || KIND_WORD[a.kind]} (${sizeWords(a)})` }))} layoutAreaId={layoutArea?.id}
           pickArea={areaId => update({ areaId })} onOpenArea={layoutArea ? () => go('area') : undefined}
-          areaSummary={layoutArea ? areaLine(layoutArea.id) : undefined} />
+          areaSummary={layoutArea ? areaLine(layoutArea.id) : undefined}
+          onFamily={() => go('family')} familyLine={familyPicture ? `Your garden covers ${coverageWords(familyPicture.coverage.veg, answers.experience === 'none')} of your vegetables.` : undefined} />
       );
   }
   return (

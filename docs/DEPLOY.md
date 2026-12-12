@@ -12,6 +12,8 @@ Firebase Hosting on the free Spark plan (no Blaze needed: the app is a static si
 
 Deploying is manual (12 Dec 2026): run the Deploy workflow when you want the live site updated. Pull requests and pushes run CI only.
 
+The workflow first runs `npm run release:check` (ADR 0006), which fails while shipped data cites a source marked `needsPermission` in `data/sources.json` without a recorded `permission`. Today that's Hort Innovation's Handbook (the per-food consumption figures). When written consent arrives, add `"permission": { "grantedOn": "YYYY-MM-DD", "by": "<who agreed>" }` to that source.
+
 ## Sign-in and database (one-off)
 
 The app uses Firebase Authentication and the project's existing Firestore database, which it shares with the 2024 PlantKeeper app. The new app only touches four new places: `plantCatalogue/{id}`, `users/{uid}/plans/{planId}`, `users/{uid}/plants/{id}`, `users/{uid}/gardens/{id}`, and `plantings`, `tasks`, `journal` and `harvests` under each garden. It never reads or writes the old `users` profile docs, `userGardens`, `userPlants` or `plants`.

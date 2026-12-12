@@ -1,3 +1,4 @@
+import type { FeedbackLog } from '../domain/consumption';
 import type { GardenInput } from '../domain/garden';
 import type { AnswersInput } from '../domain/answers';
 import type { Garden } from '../domain/gardenMap';
@@ -41,6 +42,8 @@ export interface SavedPlan {
   placed?: boolean;
   /** The Learn lessons they've read (M4), by id. */
   learned?: string[];
+  /** Season-end answers (M6): food id → planting id → too much / about right / not enough. */
+  feedback?: FeedbackLog;
 }
 
 export interface PlantKeeperRepository {

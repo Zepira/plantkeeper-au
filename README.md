@@ -31,7 +31,7 @@ npm run build:web      # static site in dist/
 App.tsx                     screens and state (welcome, Start here, settings, your plants, detail, setup, plan)
 data/plants/<id>.json       the plant database: 48 draft records, schema v2, one file each
 data/sources.json           every source, its licence and how we may use it
-data/consumption/           baselines, serves and preserve yields for "Your family's year"
+data/consumption/           baselines, serves and preserve yields for "Your family's year" and Feed my family
 data/tips/                  beginner tips with conditions
 data/learn/                 the beginner course (course/) and job how-tos (how/), Markdown drafts
 data/reference-calendar.json  published sowing months for 11 cities (tests)
@@ -39,11 +39,11 @@ data/climate.json           postcode climate (SILO + ABS), with chill hours
 src/domain/                 pure TypeScript, tested: schema, windows, seasons, care, checks, recommend,
                             consumption, value, user plants, tips, garden map, plantings, checkPlan,
                             auto-arrange (property-tested with fast-check), next crop, today (jobs), journal, learn,
-                            harvests (log, forecasts, calibration)
+                            harvests (log, forecasts, calibration), family (need vs harvest by week)
 src/data/                   the repository (Firestore adapter in firestore/, a fake for tests), catalogue,
                             climate loader, ALA name search
 src/ui/                     screens (Today, Journal, Learn, GardenMap and AreaEditor: one hit-tested gesture each), tab bar
-scripts/                    climate build (+ chill.mjs), plant tools, seed, rules checks
+scripts/                    climate build (+ chill.mjs), plant tools, seed, rules checks, release gate
 docs/                       PLAN, CONSUMPTION-MODEL, ADRs, PLANT-DATA (workflow), DATA-SOURCES, DATA-GAPS,
                             DATA-COVERAGE, DATA-WATCH, REFERENCE-CALENDAR, PERMACULTURE, STUDIO-LEARNINGS, CHANGELOG
 ```

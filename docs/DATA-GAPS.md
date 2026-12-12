@@ -14,6 +14,13 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
+## Feed my family (M6)
+
+- Deploys are blocked by `npm run release:check` until Hort Innovation gives written consent (record it as `permission` on `hort-innovation-handbook` in data/sources.json) or the per-food baselines are rebuilt from ABS groups only. This blocks "Your family's year" too.
+- Storage crops count for `harvest.keepsDays[0]` days after picking. Pumpkin's low keeping figure still leaves a surplus at harvest and a gap later. Check pumpkin, potato, sweet potato and garlic keeping times.
+- Suggestions convert yields to kg per m² using in-row × between-row spacing. For trees it's the in-row spacing squared. Check this against per-m² figures where sources give both.
+- Herbs: a herb's need is a few grams a week, so a single plant "covers" it with no forecast. Herbs have no yield figures, so they show as "no figure". A per-plant herb yield (bunches a week) would let the screen say "one pot is plenty".
+
 ## Yields and forecasts (M5)
 
 - Only 13 of 48 plants have a `yield` block, all low confidence, most from US extension tables. Herbs, leafy greens (lettuce, silverbeet, kale), zucchini, cucumber, garlic, spring onion and every fruit tree have none, so they get no forecast. This is the "Compile the yield table" task.

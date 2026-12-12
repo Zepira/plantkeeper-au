@@ -28,7 +28,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 8. **Output.** Per food: kg per year and per week as a range, plus totals per category and "% of what the family eats that the garden could grow". Feed my family compares this with the garden forecast week by week:
    - **gap:** "plant more", or "a neighbour or friend might grow this"
    - **surplus:** "share it, swap it, or preserve it", with preserving ideas for that food (later)
-9. **It learns.** Each season end, a 10-second check per crop: *too much / about right / not enough*, plus harvest logs and (once the expense tracker exists) what they still bought. Each answer moves that food's personal multiplier, pulled towards the table until there's enough data (shrinkage), and capped at ×0.25–×4. After a year or two the estimate is mostly theirs.
+   _Built in M6 (`src/domain/family.ts`, Plan → Feed my family)._
+9. **It learns.** Each season end, a 10-second check per crop: *too much / about right / not enough*, plus harvest logs and (once the expense tracker exists) what they still bought. Each answer moves that food's personal multiplier, pulled towards the table until there's enough data (shrinkage), and capped at ×0.25–×4. After a year or two the estimate is mostly theirs. _M6 asks the question on the Harvests page for each planting whose picking ended in the last 120 days and stores the answers on the plan (`feedback`); harvest logs tune the yield side (M5). The expense-tracker signal is later._
 
 ## Honesty rules in the UI
 

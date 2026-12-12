@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: M6 Feed my family
+
+- **Feed my family** (from the Plan page): how much of your vegetables and fruit your garden covers over the next 52 weeks, always as a range. Beginners see the low end, and a week's glut doesn't count toward another week's gap.
+- **A weekly chart** of what you eat against what the garden gives, split into the harvest you'll eat and what's beyond your need. Tap a week for its numbers.
+- **To cover more:** the biggest gaps, with how much ground to add and the next date you can plant it where you live. Crops without yield figures are named rather than guessed.
+- **More than you'll eat:** surplus weeks by crop, with a nudge to share, swap or preserve, or to spread plantings out.
+- **By food:** what you eat and what the garden covers, food by food.
+- **How did we do?** When a picking season ends, the Harvests page asks whether our estimate of how much your family eats was too much, about right or not enough. Your answers tune the estimate.
+
 ## Unreleased: M5 Harvest log and yields
 
 - **Log a harvest** in one tap (50 g, 100 g, 250 g, 500 g, 1 kg) or type a weight ("450 g", "1.2 kg"). You can log from Today's "Ready to pick", from a plant's sheet in the bed editor, or from the Harvests page.

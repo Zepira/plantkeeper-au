@@ -14,6 +14,8 @@ export const T = {
   // The garden map (M1): soil, pots, canopy and the things around the garden.
   soil: '#B98B5E', soilEdge: '#7E5A38', terracotta: '#C97B4A', canopy: '#8FB37F', canopyEdge: '#4F7A45',
   houseFill: '#CFCFCB', pathFill: '#E8E0CF', timber: '#8B7355', mapGrid: 'rgba(29,29,31,0.07)', mapGridStrong: 'rgba(29,29,31,0.14)',
+  // Feed my family (M6): harvest that feeds you, and harvest beyond what you eat. Checked with the dataviz validator.
+  chartFed: '#23804F', chartSpare: '#86C06B',
   glass75: 'rgba(255,255,255,0.75)', glass60: 'rgba(255,255,255,0.6)', glass45: 'rgba(255,255,255,0.45)',
 };
 

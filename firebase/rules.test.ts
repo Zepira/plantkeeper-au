@@ -195,6 +195,10 @@ describe('plan stagger setting', () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: 'often' }));
   });
+  it('remembers season-end feedback (M6), as a map of foods', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, feedback: { tomato: { 'tomato-1': 'too much' } } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, feedback: ['too much'] }));
+  });
   it('remembers the lessons read (M4), as a short list', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, learned: ['start-small', 'watering'] }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, learned: 'watering' }));

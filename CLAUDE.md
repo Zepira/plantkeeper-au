@@ -50,6 +50,7 @@ npm run test:rules      # Firestore rules on the emulator
 npm run plants:build    # data/plants/*.json -> src/data/catalogue.json (+ tips, data/learn -> learn.json)
 npm run plants:check    # schema, ids, sources, no month names, Learn how-tos cover every job (CI)
 npm run plants:report   # docs/DATA-COVERAGE.md
+npm run release:check   # fails while shipped data cites a source still waiting on permission (Deploy runs it)
 npm run climate -- --email <your SILO email>   # rebuild postcode climate (in PowerShell quote the -- : '--')
 npm run windows         # planting windows for the reference cities
 ```

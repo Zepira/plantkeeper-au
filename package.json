@@ -59,6 +59,7 @@
     "test:rules": "node scripts/test-rules.mjs",
     "lint": "eslint .",
     "rules": "node scripts/rules.mjs",
+    "release:check": "tsx scripts/release-check.ts",
     "plants:check": "tsx scripts/plants.ts check",
     "plants:build": "tsx scripts/plants.ts build",
     "plants:report": "tsx scripts/plants.ts report",

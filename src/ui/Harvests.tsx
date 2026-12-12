@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Basket, Trash } from 'phosphor-react-native';
 
+import { FEEDBACK, type Feedback } from '../domain/consumption';
 import type { ISODate } from '../domain/dates';
 import { type HarvestSummary, rangeWords, weightWords } from '../domain/harvests';
 import type { Planting } from '../domain/plantings';
@@ -24,6 +25,8 @@ export function Harvests(props: {
   /** Plantings in the ground now, with a label ("Tomato, raised bed"), for logging. */
   growing: { planting: Planting; label: string; info: HarvestInfo }[];
   onLog: (plantingId: string, grams: number) => string | null; onDelete: (id: string) => void; onBack: () => void;
+  /** Season-end check (M6, model step 9): finished plantings to ask about, and recording an answer. */
+  asks?: { plantingId: string; foodId: string }[]; onFeedback?: (foodId: string, plantingId: string, answer: Feedback) => void;
 }) {
   const s = props.summary;
   const nameOf = (id: string) => props.records[id]?.identity.names.au ?? id;
@@ -42,6 +45,26 @@ export function Harvests(props: {
         </Text>
         <Unverified note="yield figures are drafts; your harvests tune them" />
       </Card>
+
+      {props.asks && props.asks.length > 0 && props.onFeedback && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">How did we do?</Text>
+          <Text style={text.small}>A picking season is over. Was our estimate of how much your family eats right? Your answer tunes Feed my family.</Text>
+          {props.asks.slice(0, 3).map(a => (
+            <View key={a.plantingId} style={{ gap: 6, paddingTop: 8, borderTopWidth: 1, borderColor: T.hair }}>
+              <Text style={text.strong}>{nameOf(a.foodId)}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                {FEEDBACK.map(f => (
+                  <Pressable key={f} onPress={() => props.onFeedback!(a.foodId, a.plantingId, f)} accessibilityRole="button"
+                    accessibilityLabel={`${nameOf(a.foodId)}: our estimate was ${f}`} style={[chip, { height: 36 }]}>
+                    <Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.ink }}>{f === 'too much' ? 'Too much' : f === 'about right' ? 'About right' : 'Not enough'}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ))}
+        </Card>
+      )}
 
       {props.growing.length > 0 && (
         <Card>
