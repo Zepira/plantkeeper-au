@@ -43,7 +43,7 @@ src/domain/                 pure TypeScript, tested: schema, windows, seasons, c
 src/data/                   the repository (Firestore adapter in firestore/, a fake for tests), catalogue,
                             climate loader, ALA name search
 src/ui/                     screens (Today, Journal, Learn, GardenMap and AreaEditor: one hit-tested gesture each), tab bar
-scripts/                    climate build (+ chill.mjs), plant tools, seed, rules checks
+scripts/                    climate build (+ chill.mjs), plant tools, seed, rules checks, release gate
 docs/                       PLAN, CONSUMPTION-MODEL, ADRs, PLANT-DATA (workflow), DATA-SOURCES, DATA-GAPS,
                             DATA-COVERAGE, DATA-WATCH, REFERENCE-CALENDAR, PERMACULTURE, STUDIO-LEARNINGS, CHANGELOG
 ```
