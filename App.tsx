@@ -11,6 +11,7 @@ import { RECORDS } from './src/data/catalogue';
 import { climateFor } from './src/data/climate';
 import { MODEL_DATA } from './src/data/consumption';
 import { SOURCES } from './src/data/sources';
+import learnJson from './src/data/learn.json';
 import tipsJson from './src/data/tips.json';
 import { type Answers, readAnswers, householdFor } from './src/domain/answers';
 import { autoArrange, wantsFromPlan } from './src/domain/arrange';
@@ -25,6 +26,7 @@ import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleSt
 import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
+import { type LearnDoc, course, howToFor, setLearned } from './src/domain/learn';
 import { type Tip, tipsFor } from './src/domain/tips';
 import type { Climate, Plant } from './src/domain/types';
 import type { Prices } from './src/domain/value';
@@ -35,6 +37,7 @@ import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
 import { GardenMap, type MiniPlant, areaSummary, sizeWords } from './src/ui/GardenMap';
 import { Plan } from './src/ui/Plan';
+import { LearnDocView, LearnHome, docKey } from './src/ui/Learn';
 import { PlantDetail } from './src/ui/PlantDetail';
 import { Settings } from './src/ui/Settings';
 import { SignInScreen } from './src/ui/SignInScreen';
@@ -47,8 +50,8 @@ import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal';
-interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen }
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson';
+interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen }
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
 const GARDENS_KEY = 'plantkeeper-au-gardens';
@@ -57,11 +60,12 @@ const TASKS_KEY = 'plantkeeper-au-tasks';
 const JOURNAL_KEY = 'plantkeeper-au-journal';
 const EMPTY: Local = { view: 'welcome', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 const TIPS = tipsJson as Tip[];
+const LEARN = learnJson as LearnDoc[];
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned }));
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });
@@ -317,6 +321,8 @@ export default function App() {
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
   const go = useCallback((view: Screen) => setPlan(p => ({ ...p, view })), []);
   const open = useCallback((id: string) => setPlan(p => ({ ...p, view: 'detail', detail: id, back: p.view === 'detail' ? p.back : p.view })), []);
+  // A lesson or how-to (M4), by its key (course/<id> or how/<id>). Back returns to where the first one was opened from.
+  const openDoc = useCallback((key: string) => setPlan(p => ({ ...p, view: 'lesson', doc: key, docBack: p.view === 'lesson' ? p.docBack : p.view })), []);
   const toggle = useCallback((p: Plant) => setPlan(prev => {
     const has = prev.selected.includes(p.id), counts = { ...prev.counts };
     delete counts[p.id];
@@ -346,7 +352,7 @@ export default function App() {
     return here.length ? `${plants} plant${plants === 1 ? '' : 's'} placed, in ${here.length} planting${here.length === 1 ? '' : 's'}.` : 'Nothing placed yet.';
   };
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -369,7 +375,8 @@ export default function App() {
       const record = records.find(r => r.id === plan.detail);
       if (!record) { screen = null; break; }
       const issues = climate ? checkPlanting({ plant: record, method: record.start.beginnerMethod, plantedOn: today }, climate, answers) : [];
-      screen = <PlantDetail record={record} climate={climate} sources={SOURCES} issues={issues} own={isOwn(record.id)} nameOf={id => records.find(r => r.id === id)?.identity.names.au} onBack={() => go(plan.back ?? 'start')} />;
+      screen = <PlantDetail record={record} climate={climate} sources={SOURCES} issues={issues} own={isOwn(record.id)} nameOf={id => records.find(r => r.id === id)?.identity.names.au} onBack={() => go(plan.back ?? 'start')}
+        howTo={kind => { const d = howToFor(LEARN, kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc} />;
       break;
     }
     case 'start':
@@ -395,8 +402,23 @@ export default function App() {
           onDeleteJob={id => writeTasks([], [id])}
           onOpenArea={areaId => setPlan(p => ({ ...p, areaId, view: 'area' }))}
           onAddNote={t => { addNote({ text: t }); }} onJournal={() => go('journal')}
-          onGarden={() => go('map')} onStart={() => go('start')} onSettings={() => go('settings')} />
+          onGarden={() => go('map')} onStart={() => go('start')} onSettings={() => go('settings')}
+          howTo={(j: Job) => { const d = howToFor(LEARN, j.kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc} />
       );
+      break;
+    }
+    case 'learn':
+      screen = <LearnHome docs={LEARN} learned={plan.learned ?? []} records={records} tips={TIPS} onDoc={openDoc} onPlant={open} />;
+      break;
+    case 'lesson': {
+      const doc = LEARN.find(d => docKey(d) === plan.doc);
+      if (!doc) { screen = null; break; }
+      const lessons = course(LEARN);
+      const next = doc.type === 'lesson' ? lessons[lessons.indexOf(doc) + 1] : undefined;
+      const back = plan.docBack ?? 'learn';
+      screen = <LearnDocView key={plan.doc} doc={doc} read={(plan.learned ?? []).includes(doc.id)} next={next} sources={SOURCES}
+        setRead={on => setPlan(p => ({ ...p, learned: setLearned(p.learned ?? [], doc.id, on) }))}
+        onDoc={openDoc} onBack={() => go(back)} backLabel={back === 'today' ? 'Today' : back === 'detail' ? 'Back' : 'Learn'} />;
       break;
     }
     case 'journal':
@@ -456,7 +478,7 @@ export default function App() {
       <View style={{ flex: 1 }}>{screen}</View>
       {tab !== undefined && (
         <Tabs on={tab} badge={jobs ? jobs.overdue.length + jobs.today.length : undefined}
-          go={(t: Tab) => go(t === 'today' ? 'today' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup')} />
+          go={(t: Tab) => go(t === 'today' ? 'today' : t === 'learn' ? 'learn' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup')} />
       )}
     </GestureHandlerRootView>
   );

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { CheckSquare, MapTrifold, Plant as PlantIcon } from 'phosphor-react-native';
+import { BookOpen, CheckSquare, MapTrifold, Plant as PlantIcon } from 'phosphor-react-native';
 
 import { F, T } from './theme';
 
-/* The tab bar (M3, PLAN §3 navigation): Today, Garden and Plan. Shown on the main screens only. */
-export type Tab = 'today' | 'garden' | 'plan';
+/* The tab bar (PLAN §3 navigation): Today, Garden, Plan (M3) and Learn (M4). Shown on the main screens only. */
+export type Tab = 'today' | 'garden' | 'plan' | 'learn';
 
 export function Tabs({ on, go, badge }: { on: Tab | null; go: (t: Tab) => void; badge?: number }) {
   const item = (t: Tab, label: string, Icon: typeof PlantIcon) => {
@@ -31,6 +31,7 @@ export function Tabs({ on, go, badge }: { on: Tab | null; go: (t: Tab) => void; 
       {item('today', 'Today', CheckSquare)}
       {item('garden', 'Garden', MapTrifold)}
       {item('plan', 'Plan', PlantIcon)}
+      {item('learn', 'Learn', BookOpen)}
     </View>
   );
 }
