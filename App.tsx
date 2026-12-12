@@ -44,8 +44,8 @@ const TIPS = tipsJson as Tip[];
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger }));
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });
@@ -197,7 +197,7 @@ export default function App() {
       ) : (
         <Plan catalogue={catalogue} climate={climate} garden={garden} selected={selected} counts={plan.counts} saving={user ? saving : null}
           toggle={toggle} setCount={setCount} choose={choose} fillBed={() => update({ counts: fill(garden, selected) })} onBack={() => go('setup')}
-          onOpen={open} onStart={() => go('start')} />
+          onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })} />
       );
   }
   return (

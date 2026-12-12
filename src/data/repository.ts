@@ -26,6 +26,8 @@ export interface SavedPlan {
   prices?: Prices;
   /** The welcome questionnaire's answers (src/domain/answers.ts), edited later in Settings › About us. */
   answers?: AnswersInput;
+  /** Plant several of a crop in batches a few weeks apart so harvests spread out (default on). */
+  stagger?: boolean;
 }
 
 export interface PlantKeeperRepository {

@@ -31,6 +31,7 @@ export function toEnginePlant(r: PlantRecord): Plant {
     weeksInPunnets: punnet?.weeksToTransplant,
     days: r.harvest.daysToFirstPick,
     pickWeeks: r.harvest.pickWeeks,
+    successionWeeks: r.harvest.successionWeeks,
     squares: r.space.squares,
     perSquare: r.space.perSquare,
     heightCm: r.space.heightCm[1],

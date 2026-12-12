@@ -206,6 +206,8 @@ export const Harvest = z.object({
   daysToFirstPick: z.number().positive(),
   /** Weeks of picking after the first pick, each year. */
   pickWeeks: z.number().positive(),
+  /** Weeks between succession sowings so harvests overlap instead of all coming at once (default: about 60% of pickWeeks). */
+  successionWeeks: z.number().int().min(1).max(12).optional(),
   signs: text,
   how: text,
   storage: text,

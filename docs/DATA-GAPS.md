@@ -16,6 +16,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 ## App and model
 
+- All plants, harvest.successionWeeks: not set on any record yet, so every crop uses the default interval (about 60% of its picking weeks, 2–6 weeks). Source a sowing interval for the quick crops (radish, lettuce, coriander, beans, spring onion).
+- Succession, family needs: batches are sized by how many plantings you choose, not yet by how much the family eats each week (M6 Feed my family).
 - Consumption, transfer: when the family ticks only one food in a category, it absorbs 60% of every unticked food's share (CONSUMPTION-MODEL step 4), so "loads of tomatoes, nothing else in salad" gives about 80–160 kg a year for two adults and two children. Proposal: cap the transfer at, say, +100% of a food's own baseline. Needs a decision before changing the model doc.
 - Consumption, default "a bit more veg": raises every estimate by about 1.6× over what Australians eat now. Check this is the default you want.
 - Your plants, ALA search: the search answer has no native status, so the app links to the species page instead of saying "native".

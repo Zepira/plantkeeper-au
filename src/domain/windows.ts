@@ -201,7 +201,8 @@ export function jobsFor(plants: Plant[], cycles: Record<string, Cycle | null>): 
     if (!c) return;
     const name = p.name.toLowerCase();
     if (c.punnets != null) jobs.push({ week: c.punnets, plant: p.id, text: `Sow ${name} in punnets`, kind: 'punnets' });
-    jobs.push({ week: c.out, plant: p.id, text: c.punnets != null ? `Plant ${name} seedlings out` : `Sow ${name} direct`, kind: 'out' });
+    const goesIn = c.punnets != null ? `Plant ${name} seedlings out` : p.start === 'sow' ? `Sow ${name} direct` : `Plant ${name}`;
+    jobs.push({ week: c.out, plant: p.id, text: goesIn, kind: 'out' });
     jobs.push({ week: c.pickStart, plant: p.id, text: `First ${name} ready to pick`, kind: 'pick' });
     jobs.push({ week: c.pickEnd, plant: p.id, text: `Last week to pick ${name}`, kind: 'last' });
   });

@@ -3,7 +3,8 @@ import { Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensio
 import Svg, { Circle, G, Line, Rect } from 'react-native-svg';
 import { ArrowLeft, BookOpen, CalendarPlus, CaretRight, Copy, House, ListChecks, Plant as PlantIcon, CalendarBlank } from 'phosphor-react-native';
 import type { Climate, Cycle, Plant } from '../domain/types';
-import { Job, YEAR_W, ZONES, cycleOf, jobsFor, windows, windowWords, zoneOf } from '../domain/windows';
+import { Job, YEAR_W, ZONES, windows, windowWords, zoneOf } from '../domain/windows';
+import { type Batch, jobsForBatches, successionOf } from '../domain/succession';
 import { colourOf } from '../domain/plants';
 import { Garden, usedIn } from '../domain/garden';
 import { Picker } from './Picker';
@@ -19,6 +20,8 @@ export function Plan(props: {
   catalogue: Plant[]; climate: Climate; garden: Garden; selected: Plant[]; counts: Record<string, number>; saving: 'saved' | 'saving' | 'error' | null;
   toggle: (p: Plant) => void; setCount: (id: string, n: number) => void; choose: (ids: string[]) => void; fillBed: () => void; onBack: () => void;
   onOpen: (id: string) => void; onStart: () => void;
+  /** Stagger plantings into batches so harvests spread out (succession.ts). */
+  stagger: boolean; setStagger: (on: boolean) => void;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
   const { width } = useWindowDimensions();
@@ -26,10 +29,12 @@ export function Plan(props: {
   const [pane, setPane] = useState<Pane>(selected.length ? 'plan' : 'plants');
   const [week, setWeek] = useState(todayWeek());
   const [guide, setGuide] = useState<null | 'care' | 'list'>(null);
-  const cycles = useMemo(() => {
+  // Each plant's plantings, in batches a few weeks apart when staggering is on; the bed shows the first batch.
+  const batches = useMemo(() => {
     const from = Math.floor(todayWeek());
-    return Object.fromEntries(selected.map(p => [p.id, cycleOf(p, climate, from)])) as Record<string, Cycle | null>;
-  }, [selected, climate]);
+    return Object.fromEntries(selected.map(p => [p.id, successionOf(p, climate, counts[p.id] || 1, from, props.stagger)])) as Record<string, Batch[]>;
+  }, [selected, climate, counts, props.stagger]);
+  const cycles = useMemo(() => Object.fromEntries(selected.map(p => [p.id, batches[p.id][0]?.cycle ?? null])) as Record<string, Cycle | null>, [selected, batches]);
   const zone = ZONES[zoneOf(climate)];
   const frost = climate.lastFrost != null ? `Last frost ${new Date(2025, 0, climate.lastFrost).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}` : 'Frost is rare';
   const where = `${climate.postcode || climate.place} · ${zone.name}`;
@@ -42,17 +47,18 @@ export function Plan(props: {
   ) : !selected.length ? (
     <Empty onPlants={wide ? undefined : () => setPane('plants')} />
   ) : pane === 'guides' && !wide ? (
-    <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} cycles={cycles} />
+    <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} batches={batches} />
   ) : (
     <View style={{ gap: 16 }}>
       <View style={{ flexDirection: mainW >= 760 ? 'row' : 'column', gap: 16 }}>
-        <View style={mainW >= 760 ? { flex: 1.25 } : undefined}><NextUp plants={selected} cycles={cycles} /></View>
+        <View style={mainW >= 760 ? { flex: 1.25 } : undefined}><NextUp plants={selected} batches={batches} /></View>
         <View style={mainW >= 760 ? { flex: 1 } : undefined}><GardenCard garden={garden} plants={selected} counts={counts} /></View>
       </View>
-      <Year plants={selected} cycles={cycles} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
+      <Stagger on={props.stagger} set={props.setStagger} batches={batches} plants={selected} />
+      <Year plants={selected} cycles={cycles} batches={batches} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
       <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={cardInner} onFill={props.fillBed} />
-      <Dates plants={selected} cycles={cycles} week={week} />
-      {wide && <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} cycles={cycles} />}
+      <Dates plants={selected} batches={batches} week={week} />
+      {wide && <Guides onOpen={setGuide} plants={selected} counts={counts} climate={climate} garden={garden} batches={batches} />}
       <Text style={[text.small, { textAlign: 'center', marginTop: 8 }]}>
         Climate: {climate.source}, {climate.period}.{climate.demo ? ' Regional stand-in.' : ''} Plant details are drafts, not yet checked.
       </Text>
@@ -119,13 +125,13 @@ function Empty({ onPlants }: { onPlants?: () => void }) {
   );
 }
 
-const upcoming = (plants: Plant[], cycles: Record<string, Cycle | null>, from: number) => {
-  const all = jobsFor(plants, cycles);
+const upcoming = (plants: Plant[], batches: Record<string, Batch[]>, from: number) => {
+  const all = jobsForBatches(plants, batches);
   return all.filter(j => j.week >= from - 0.5).concat(all.filter(j => j.week < from - 0.5).map(j => ({ ...j, week: j.week + YEAR_W })));
 };
 
-function NextUp({ plants, cycles }: { plants: Plant[]; cycles: Record<string, Cycle | null> }) {
-  const now = todayWeek(), job = upcoming(plants, cycles, now)[0];
+function NextUp({ plants, batches }: { plants: Plant[]; batches: Record<string, Batch[]> }) {
+  const now = todayWeek(), job = upcoming(plants, batches, now)[0];
   if (!job) return <View style={card}><Text style={text.label}>What to do next</Text><Text style={[text.body, { marginTop: 10 }]}>None of these plants suit your climate.</Text></View>;
   const day = dateOfWeek(job.week), n = Math.round(job.week - now);
   return (
@@ -187,8 +193,8 @@ function KindIcon({ kind }: { kind: Garden['kind'] }) {
   );
 }
 
-function Dates({ plants, cycles, week }: { plants: Plant[]; cycles: Record<string, Cycle | null>; week: number }) {
-  const list = upcoming(plants, cycles, week).slice(1, 7);
+function Dates({ plants, batches, week }: { plants: Plant[]; batches: Record<string, Batch[]>; week: number }) {
+  const list = upcoming(plants, batches, week).slice(1, 7);
   if (!list.length) return null;
   return (
     <View style={card}>
@@ -212,18 +218,18 @@ function Dates({ plants, cycles, week }: { plants: Plant[]; cycles: Record<strin
 }
 
 /* ---------- Guides and lists ---------- */
-function planText(plants: Plant[], counts: Record<string, number>, climate: Climate, garden: Garden, cycles: Record<string, Cycle | null>) {
+function planText(plants: Plant[], counts: Record<string, number>, climate: Climate, garden: Garden, batches: Record<string, Batch[]>) {
   const lines = [`PlantKeeper plan: ${garden.label}, ${climate.postcode || climate.place} (${ZONES[zoneOf(climate)].name})`, ''];
-  jobsFor(plants, cycles).forEach(j => lines.push(`${shortDate(dateOfWeek(j.week))}  ${j.text}`));
+  jobsForBatches(plants, batches).forEach(j => lines.push(`${shortDate(dateOfWeek(j.week))}  ${j.text}`));
   lines.push('', 'Plants:');
   plants.forEach(p => lines.push(`- ${p.name} × ${counts[p.id] || 1}: plant ${windowWords(windows(p, climate)).toLowerCase()}`));
   return lines.join('\n');
 }
 
-function Guides({ onOpen, ...rest }: { onOpen: (k: 'care' | 'list') => void; plants: Plant[]; counts: Record<string, number>; climate: Climate; garden: Garden; cycles: Record<string, Cycle | null> }) {
+function Guides({ onOpen, ...rest }: { onOpen: (k: 'care' | 'list') => void; plants: Plant[]; counts: Record<string, number>; climate: Climate; garden: Garden; batches: Record<string, Batch[]> }) {
   const [copied, setCopied] = useState('');
   const copy = async () => {
-    try { await (globalThis.navigator as any)?.clipboard?.writeText(planText(rest.plants, rest.counts, rest.climate, rest.garden, rest.cycles)); setCopied('Copied'); }
+    try { await (globalThis.navigator as any)?.clipboard?.writeText(planText(rest.plants, rest.counts, rest.climate, rest.garden, rest.batches)); setCopied('Copied'); }
     catch { setCopied('Copying is blocked in this browser'); }
     setTimeout(() => setCopied(''), 2400);
   };
@@ -271,6 +277,31 @@ function GuideView({ kind, plants, counts, climate, cycles, onBack }: { kind: 'c
           </View>
         ))
       )}
+    </View>
+  );
+}
+
+/** Succession planting: spread harvests out by planting in batches, or plant everything at once. */
+function Stagger({ on, set, batches, plants }: { on: boolean; set: (on: boolean) => void; batches: Record<string, Batch[]>; plants: Plant[] }) {
+  const staggered = plants.filter(p => (batches[p.id]?.length ?? 0) > 1);
+  return (
+    <View style={[card, { gap: 10, paddingVertical: 20 }]}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+        <Text style={[text.h2, { flex: 1, minWidth: 200 }]}>Harvests</Text>
+        {([[true, 'Spread out'], [false, 'All at once']] as const).map(([v, word]) => (
+          <Pressable key={word} onPress={() => set(v)} accessibilityRole="radio" accessibilityState={{ selected: on === v }}
+            style={[chip, { height: 40, paddingHorizontal: 16 }, on === v && { backgroundColor: T.green }]}>
+            <Text style={{ fontFamily: F.medium, fontSize: 15, lineHeight: 20, color: on === v ? T.white : T.ink }}>{word}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text style={text.muted}>
+        {on
+          ? staggered.length
+            ? `Plantings go in a few weeks apart so you're not swamped: ${staggered.map(p => `${p.name.toLowerCase()} in ${batches[p.id].length} batches`).join(', ')}.`
+            : 'With more than one planting of a crop, they go in a few weeks apart so the harvest spreads out. Add plantings with + to see it.'
+          : 'Everything of a crop goes in together, so it all comes ready together.'}
+      </Text>
     </View>
   );
 }

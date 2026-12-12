@@ -73,6 +73,13 @@ describe('users/{uid}/plants', () => {
   });
 });
 
+describe('plan stagger setting', () => {
+  it('is a yes or no', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: 'often' }));
+  });
+});
+
 describe('plan answers', () => {
   it('keeps the welcome answers as a map', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: { experience: 'none', foods: { tomato: 'loads' } } }));

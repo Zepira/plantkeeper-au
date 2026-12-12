@@ -67,6 +67,8 @@ export interface Plant {
   colour?: string;
   /** A user's own plant (users/{uid}/plants), shown as "Your plant". */
   own?: boolean;
+  /** Weeks between succession batches, when the record sets its own (succession.ts). */
+  successionWeeks?: number;
   /** A variety of this catalogue plant (it borrows the parent's icon). */
   variantOf?: string;
   /**
