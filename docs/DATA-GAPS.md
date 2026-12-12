@@ -16,9 +16,12 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 ## App and model
 
-- Garden map, sun hours: typed in per area; shade from the house, fences and trees drawn on the map isn't worked out yet (M2 shade checks).
 - Garden map, shapes: rectangles and circles only; L-shaped and curved beds later.
-- Garden map, plants: plants aren't placed inside areas yet; the plan lays out the selected plants in one chosen bed or pot (M2).
+- Spacing circles (M2): drawn as wide as `space.spacingCm.inRow`, which is smaller than the plant's spread for sprawling crops (zucchini: 60 cm in-row, about a metre across). Consider using the spread where it's larger, once spreads are checked.
+- Shade (M2): uses the middle of `space.heightCm`, and the ranges are wide (tomato 60–200 cm). A staked tomato's height, or height by growth stage, would sharpen the shade check.
+- Carrot and beetroot, harvest.pick: "continuous" in the records, but home gardeners usually pull a sowing over a few weeks and then the ground is free. As "once", the gap check would suggest what to sow next. Check against sources.
+- Beans and snow peas, space.perSquare (9 and 6): makes them patches in the area editor, which suits bush beans; climbing beans and peas would be better as a row along a trellis.
+- Shade from the house, fences and trees on the map: still not worked out; sun hours are typed in per area. Planned as its own step after M2.
 - All plants, harvest.successionWeeks: not set on any record yet, so every crop uses the default interval (about 60% of its picking weeks, 2–6 weeks). Source a sowing interval for the quick crops (radish, lettuce, coriander, beans, spring onion).
 - Succession, family needs: batches are sized by how many plantings you choose, not yet by how much the family eats each week (M6 Feed my family).
 - Consumption, transfer: when the family ticks only one food in a category, it absorbs 60% of every unticked food's share (CONSUMPTION-MODEL step 4), so "loads of tomatoes, nothing else in salad" gives about 80–160 kg a year for two adults and two children. Proposal: cap the transfer at, say, +100% of a food's own baseline. Needs a decision before changing the model doc.

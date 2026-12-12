@@ -2,6 +2,28 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: M2 plants in areas
+
+- **Put plants in your beds.** Open a bed or pot to see it to scale with its plants. Each plant shows a circle as wide as it needs. Small crops like carrots and radishes go in as a patch, with how many plants it holds. Tap a plant in the tray, then tap the bed (or drag it in). Drag plants around, pin the ones you want to keep, and resize patches.
+- **Auto-arrange.** Fills the empty ground with the plants in your plan. Tall plants and climbers go on the south side so they don't shade the rest, and thirsty plants go together. Pinned plants stay where they are. With "Spread out" on, crops go in as batches a few weeks apart. It tells you what didn't fit.
+- **Plan health.** Live checks as you place plants:
+  - plants too close together or outside the bed
+  - patches sown too thickly
+  - too little sun for the plant
+  - short plants on the south side of tall ones
+  - dry-loving and thirsty plants together
+  - neighbours that grow badly together
+  - planting at the wrong time or into frost
+  - pots too small
+  - the same family in the same spot within 3 years
+  - empty ground after a one-off harvest, with what to plant next
+
+  Plants with a problem are outlined red (fix) or amber (check).
+- **Through the year.** Step the bed forward two weeks at a time to see what's in it then, and what's going in soon.
+- **What next in that spot.** When a crop like radish or garlic comes out, the plant's sheet suggests what to follow it with, and puts it in the same ground.
+- The garden map draws today's plants inside their beds. The plan's "Lay out in" is now "Plant in", and "Open the bed" replaces the squares layout.
+- The plants you'd already chosen are placed in your bed for you the first time you open the app.
+
 ## Unreleased: M1 gardens and areas
 
 - **Your gardens.** Keep more than one garden (the back yard, the balcony, Mum's place), each with its own map. Add, rename or delete them from Start here.
