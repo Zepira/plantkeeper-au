@@ -30,7 +30,7 @@ An app that teaches beginners to grow food in Australia and plans the year from 
 
 ## Firebase (shared project: be careful)
 
-- Project `plantkeeper-67879` is **shared with the 2024 PlantKeeper app.** Never read or write its `users` profile docs (`users/{uid}` itself), `userGardens`, `userPlants` or `plants`. This app uses only `plantCatalogue/{id}`, `users/{uid}/plans/{planId}`, `users/{uid}/plants/{id}`, `users/{uid}/gardens/{id}` and `users/{uid}/gardens/{id}/plantings/{id}`.
+- Project `plantkeeper-67879` is **shared with the 2024 PlantKeeper app.** Never read or write its `users` profile docs (`users/{uid}` itself), `userGardens`, `userPlants` or `plants`. This app uses only `plantCatalogue/{id}`, `users/{uid}/plans/{planId}`, `users/{uid}/plants/{id}`, `users/{uid}/gardens/{id}`, and `plantings`, `tasks` and `journal` under each garden.
 - **Never publish `firestore.rules` as it is.** It holds only our new blocks, which Alana merges by hand in the console. Keep `firestore` out of the root `firebase.json` (a bare `firebase deploy` would publish it); the emulator uses `firebase/emulator.json`.
 - Rules tests run on the emulator (`demo-plantkeeper`, needs Java): `npm run test:rules`. Sign-in comes first (`docs/adr/0002-sign-in-first.md`); try it locally with `npm run dev:emulator` (sign in with an emailed link: the emulator records it, nothing is sent; read it from `http://127.0.0.1:9099/emulator/v1/projects/demo-plantkeeper/oobCodes`).
 - **Don't deploy, and don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. Firebase stays on the Spark plan; no new paid services.

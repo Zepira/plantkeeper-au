@@ -2,6 +2,16 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: M3 Today and journal
+
+- **Today.** This week's jobs from the plants in your beds and your climate: sow, plant out, water, feed, stake, pinch out, pick and pull out. Jobs are grouped by bed, so it's "Water tomato and basil in the raised bed", not one line per plant. Tap a job for how and why.
+- **Tick, snooze, skip.** Tick a job off (with undo), snooze it to tomorrow, in 3 days or next week, or skip it if it's optional. Jobs more than two weeks old drop off on their own, so the list never piles up.
+- **Ready to pick** shows what's in its picking window now.
+- **Your own jobs.** Add jobs like "Turn the compost", once or every week or two, for the whole garden or one bed.
+- **Journal.** Jot down notes and problems for the garden, a bed, or one plant (from its sheet in the bed editor). Text only for now.
+- **A tab bar** (Today, Garden, Plan) under the main screens, with a count of what's due. Today is home once your garden has plants.
+- No reminders on the web yet: phone notifications come with the phone apps.
+
 ## Unreleased: M2 plants in areas
 
 - **Put plants in your beds.** Open a bed or pot to see it to scale with its plants. Each plant shows a circle as wide as it needs. Small crops like carrots and radishes go in as a patch, with how many plants it holds. Tap a plant in the tray, then tap the bed (or drag it in). Drag plants around, pin the ones you want to keep, and resize patches.
