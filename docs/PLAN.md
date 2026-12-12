@@ -143,7 +143,7 @@ In the original artifact, the auto-layout and dates come from thin plant data, a
 
 - **Beginner course** (10–12 short lessons): choosing a spot, soil and compost, what to grow first, sowing vs seedlings, watering, feeding, mulch, pests the friendly way, harvesting, saving seed.
 - **Crop guides** for every catalogue plant: when (from the climate engine), how to sow, care, problems, harvest, store and cook (links to the future meal planner).
-- **Task how-tos** with simple diagrams, each linked from Today.
+- **Task how-tos** with simple diagrams, each linked from Today. (M4 shipped them as text; diagrams are logged in `docs/DATA-GAPS.md`.)
 - **Sources and voice:** written in-house in plain Australian English, checked against state agriculture departments and Gardening Australia fact sheets (facts only, our own words). Claude can draft; a person checks before publishing (same rule as plant data).
 
 ## 8. Later

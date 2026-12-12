@@ -47,8 +47,8 @@ npm run typecheck
 npm run lint            # ESLint with the studio's boundaries
 npm run rules           # checks ESLint can't express (scripts/rules.mjs)
 npm run test:rules      # Firestore rules on the emulator
-npm run plants:build    # data/plants/*.json -> src/data/catalogue.json
-npm run plants:check    # schema, ids, sources, no month names (CI)
+npm run plants:build    # data/plants/*.json -> src/data/catalogue.json (+ tips, data/learn -> learn.json)
+npm run plants:check    # schema, ids, sources, no month names, Learn how-tos cover every job (CI)
 npm run plants:report   # docs/DATA-COVERAGE.md
 npm run climate -- --email <your SILO email>   # rebuild postcode climate (in PowerShell quote the -- : '--')
 npm run windows         # planting windows for the reference cities
