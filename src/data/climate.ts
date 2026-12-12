@@ -101,7 +101,8 @@ export async function climateFor(pc: string): Promise<Climate | null> {
   const b = pc.slice(0, 2);
   const [ix, rows] = await Promise.all([loadIndex(), (buckets[b] ||= getJson<Record<string, Row>>(`${CLIMATE_BASE}/${b}.json`))]);
   const row = rows?.[pc];
-  if (row && ix) {
+  // A row with no temperatures (e.g. 3921 French Island, whose point falls on a water cell) counts as missing.
+  if (row && ix && row[3].every(v => typeof v === 'number')) {
     const [lat, lon, state, tmin, tmax, frostDays, rain, lastFrost, firstFrost, dewpoint, chillHours] = row;
     return { postcode: pc, place: `Postcode ${pc}`, state, lat, lon, tmin, tmax, frostDays, rain, dewpoint, lastFrost, firstFrost, chillHours: chillHours ?? null, period: ix.meta.period, source: ix.meta.source };
   }

@@ -5,6 +5,8 @@
  *   Postcodes: ABS Postal Areas (POA), ASGS Edition 3, 2021. CC BY 4.0. One point inside each postcode's area.
  *   Climate:   SILO (Queensland Government), gridded daily data, 0.05° (~5 km). CC BY 4.0.
  *              Daily minimum and maximum temperature, rainfall and vapour pressure, 1995–2024, at each point.
+ *   Chill:     median winter chill hours (≤ 7.2 °C, May–August) from the daily min/max by Linvill's hourly model
+ *              (scripts/chill.mjs says which model and why).
  *
  * Run once (about 20–40 minutes; resumable):
  *   1. Download "Postal Areas - 2021 - Shapefile" (POA_2021_AUST_GDA2020_SHP.zip) from
@@ -14,13 +16,14 @@
  *      SILO's API uses your email address as the username (no sign-up). Be kind to it: the script runs 3 requests at
  *      a time and caches every answer in scripts/.silo-cache/, so a second run only fetches what is missing.
  *
- * Options: --from 1995 --to 2024 --only 3000,4000 (a few postcodes, for testing) --concurrency 3
+ * Options: --from 1995 --to 2024 --only 3000,4000 (a few postcodes, for testing; use with --out) --out <file> --concurrency 3
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as shapefile from 'shapefile';
 import polylabel from 'polylabel';
+import { chillHours } from './chill.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith('--') ? [...acc, [a.slice(2), all[i + 1] && !all[i + 1].startsWith('--') ? all[i + 1] : true]] : acc), []));
@@ -32,7 +35,8 @@ if (!EMAIL || EMAIL === true) { console.error('Give your email for the SILO API:
 
 const ABS_DIR = path.join(here, 'abs');
 const CACHE = path.join(here, '.silo-cache');
-const OUT = path.join(here, '..', 'data', 'climate.json');
+// --out writes elsewhere (for a trial run with --only, so data/climate.json isn't replaced by a handful of postcodes).
+const OUT = args.out && args.out !== true ? path.resolve(String(args.out)) : path.join(here, '..', 'data', 'climate.json');
 fs.mkdirSync(CACHE, { recursive: true });
 
 function stateOf(pc) {
@@ -83,18 +87,20 @@ async function silo(lat, lon) {
 
 /* 3. Normals from the daily rows. Frost = a screen minimum at or below 2 °C, the threshold BOM's frost-potential maps use. */
 const r1 = v => Math.round(v * 10) / 10;
-function normals(csv) {
+function normals(csv, lat) {
   const lines = csv.trim().split(/\r?\n/), head = lines[0].split(',');
   const col = name => head.findIndex(h => h.trim().toLowerCase() === name);
   const iDate = col('yyyy-mm-dd'), iR = col('daily_rain'), iX = col('max_temp'), iN = col('min_temp'), iV = col('vp');
   const sum = { n: Array(12).fill(0), x: Array(12).fill(0), r: Array(12).fill(0), f: Array(12).fill(0), d: Array(12).fill(0), v: Array(12).fill(0) };
   const frostDoys = {};
   const years = new Set();
+  const days = [];
   for (let i = 1; i < lines.length; i += 1) {
     const c = lines[i].split(','), date = c[iDate];
     if (!date) continue;
     const [y, m, d] = date.split('-').map(Number), k = m - 1, tn = Number(c[iN]), tx = Number(c[iX]), rr = Number(c[iR]);
     years.add(y);
+    days.push({ y, m, d, doy: Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1, tmin: tn, tmax: tx });
     sum.n[k] += tn; sum.x[k] += tx; sum.r[k] += rr; sum.d[k] += 1; sum.v[k] += Number(c[iV]);
     if (tn <= 2) {
       sum.f[k] += 1;
@@ -116,6 +122,7 @@ function normals(csv) {
     dew: sum.v.map((v, k) => { const g = Math.log(v / sum.d[k] / 6.112); return r1((243.5 * g) / (17.67 - g)); }),
     last: common ? median(withFrost.map(a => Math.max(...a))) : null,
     first: common ? median(withFrost.map(a => Math.min(...a))) : null,
+    chill: chillHours(lat, days),
   };
 }
 
@@ -128,8 +135,8 @@ async function main() {
     while (queue.length) {
       const p = queue.shift();
       try {
-        const n = normals(await silo(p.lat, p.lon));
-        out[p.pc] = [Math.round(p.lat * 100) / 100, Math.round(p.lon * 100) / 100, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew];
+        const n = normals(await silo(p.lat, p.lon), p.lat);
+        out[p.pc] = [Math.round(p.lat * 100) / 100, Math.round(p.lon * 100) / 100, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew, n.chill];
       } catch (e) {
         failed += 1;
         console.warn(`\n${p.pc}: ${e.message}`);
@@ -142,7 +149,7 @@ async function main() {
   const meta = {
     period: `${FROM}–${TO}`,
     source: 'SILO (Queensland Government) gridded daily climate data, CC BY 4.0; ABS Postal Areas 2021, CC BY 4.0',
-    columns: ['lat', 'lon', 'state', 'tmin[12]', 'tmax[12]', 'frostDays[12]', 'rain[12]', 'lastFrostDoy', 'firstFrostDoy', 'dewpoint[12]'],
+    columns: ['lat', 'lon', 'state', 'tmin[12]', 'tmax[12]', 'frostDays[12]', 'rain[12]', 'lastFrostDoy', 'firstFrostDoy', 'dewpoint[12]', 'chillHours'],
     built: new Date().toISOString().slice(0, 10),
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

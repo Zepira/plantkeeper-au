@@ -23,6 +23,13 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Icons: only the prototype's 19 plants have their own icon; the other 29 use a generic leaf.
 - Garden layout: fruit trees in a raised-bed layout overflow it (citrus takes many squares). Proper garden areas and trees are M1.
 
+## Climate
+
+- Chill hours: Weinberger count (hours ≤ 7.2 °C, May–August) from Linvill hourly estimates; it overstates useful chill in mild coastal and subtropical places. Add the Dynamic model (chill portions) later.
+- Chill hours, CBD points: Brisbane 4000 (91 h) comes out above Sydney 2000 (74 h); both are low-chill. The gridded CBD points have similar winter nights and Brisbane's are clearer. Suburbs order as expected (Parramatta 360, Ipswich 309). Not tuned to force an order.
+- 3921 (French Island): SILO returned no temperatures for its point (a water cell); the app now uses the Victorian stand-in. Move its point onto land in scripts/build-climate.mjs.
+- Islands (2898 Lord Howe, 2899 Norfolk, 6798 Christmas, 6799 Cocos): outside SILO's grid; stand-in stations as before.
+
 ## Reference calendar
 
 - Engine vs calendar: 141 of 162 city/plant pairs don't agree within ±2 weeks (they are test.todo in src/domain/__tests__/reference-calendar.test.ts; summary in docs/REFERENCE-CALENDAR.md). Tropics: the engine is too strict (it needs ~16 growing weeks after a start, so Darwin's short dry season mostly fails; HQ task "Loosen dry-climate rules"). Subtropics: too generous (it allows starts the sources leave out). Not loosened in D1, on purpose.

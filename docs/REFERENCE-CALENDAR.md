@@ -282,7 +282,7 @@ Gardenate, Yates and The Seed Collection were not used. Several sources limit re
 
 ## How the engine compares
 
-_Written by `npm run reference` on 2026-12-12 from `data/climate.json` (1995–2024, built 2026-12-11). Don't edit by hand._
+_Written by `npm run reference` on 2026-12-12 from `data/climate.json` (1995–2024, built 2026-12-12). Don't edit by hand._
 
 A pair agrees when the engine suggests no start more than 2 weeks outside the sources' months, and misses no source month by more than 2 weeks. **21 of 162 pairs agree.** The others are `test.todo` in `src/domain/__tests__/reference-calendar.test.ts`; the engine has not been loosened to pass them (`docs/DATA-GAPS.md`, "Reference calendar").
 
