@@ -22,4 +22,4 @@ M2 puts plants into the areas drawn in M1. PLAN §4 sketches a planting as `area
 
 - Plantings from earlier years stay in the collection, so rotation can be checked ("the same family in this spot within 3 years").
 - The plan document still holds the chosen plants and amounts: they fill the area editor's tray and Auto-arrange.
-- Tasks (M3) and harvest logs (M5) will hang off planting ids.
+- Tasks (M3) hang off planting ids: a job's state is stored under `gardens/{id}/tasks/{key}`, keyed by planting, kind and date, and only ticks, snoozes, skips and the person's own jobs are stored; the jobs themselves are worked out each time. Harvest logs (M5) will do the same.

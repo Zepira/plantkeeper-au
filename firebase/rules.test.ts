@@ -121,6 +121,53 @@ describe('users/{uid}/gardens/{gardenId}/plantings', () => {
   });
 });
 
+describe('users/{uid}/gardens/{gardenId}/tasks', () => {
+  const tick = { id: 't-tomato-1--water--2026-11-20', custom: false, doneOn: '2026-11-20' };
+  const own = { id: 'c-1', custom: true, title: 'Fix the tap', due: '2026-11-20', repeat: 'weekly' };
+  const at = (id: string) => `users/ann/gardens/garden-1/tasks/${id}`;
+  it('the owner keeps ticks, snoozes and their own jobs', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), at(tick.id)), tick));
+    await assertSucceeds(setDoc(doc(as('ann'), at(tick.id)), { ...tick, snoozedTo: '2026-11-27' }));
+    await assertSucceeds(setDoc(doc(as('ann'), at('c-1')), own));
+    await assertSucceeds(getDoc(doc(as('ann'), at('c-1'))));
+    await assertSucceeds(deleteDoc(doc(as('ann'), at('c-1'))));
+  });
+  it('nobody else can see or change them', async () => {
+    await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), at('c-1')), own));
+    await assertFails(getDoc(doc(as('bob'), at('c-1'))));
+    await assertFails(setDoc(doc(as('bob'), at('c-1')), own));
+  });
+  it('refuses mismatched ids, unknown keys, bad dates, no title and odd repeats', async () => {
+    await assertFails(setDoc(doc(as('ann'), at('c-2')), own));
+    await assertFails(setDoc(doc(as('ann'), at('c-1')), { ...own, owner: 'bob' }));
+    await assertFails(setDoc(doc(as('ann'), at(tick.id)), { ...tick, doneOn: 'today' }));
+    await assertFails(setDoc(doc(as('ann'), at('c-1')), { ...own, title: '' }));
+    await assertFails(setDoc(doc(as('ann'), at('c-1')), { ...own, repeat: 'daily' }));
+    await assertFails(setDoc(doc(as('ann'), at('c-1')), { ...own, custom: 'yes' }));
+  });
+});
+
+describe('users/{uid}/gardens/{gardenId}/journal', () => {
+  const entry = { id: 'j-2026-11-20-1', date: '2026-11-20', text: 'First tomato flowers.', kind: 'note', areaId: 'bed-1' };
+  const at = (id: string) => `users/ann/gardens/garden-1/journal/${id}`;
+  it('the owner keeps notes', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), at(entry.id)), entry));
+    await assertSucceeds(getDoc(doc(as('ann'), at(entry.id))));
+    await assertSucceeds(deleteDoc(doc(as('ann'), at(entry.id))));
+  });
+  it('nobody else can read them', async () => {
+    await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), at(entry.id)), entry));
+    await assertFails(getDoc(doc(as('bob'), at(entry.id))));
+  });
+  it('refuses empty or long text, other kinds and unknown keys', async () => {
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, text: '' }));
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, text: 'x'.repeat(2001) }));
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, kind: 'harvest' }));
+    await assertFails(setDoc(doc(as('ann'), at(entry.id)), { ...entry, photo: 'a.jpg' }));
+    await assertFails(setDoc(doc(as('ann'), at('note-1')), { ...entry, id: 'note-1' }));
+  });
+});
+
 describe('plan stagger setting', () => {
   it('is a yes or no', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));

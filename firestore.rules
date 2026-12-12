@@ -71,5 +71,34 @@ service cloud.firestore {
         && (!('spots' in request.resource.data) || (request.resource.data.spots is list && request.resource.data.spots.size() <= 200))
         && (!('patch' in request.resource.data) || request.resource.data.patch is map);
     }
+
+    // NEW: ticks and snoozes on a garden's jobs, and the person's own jobs (M3). Only the owner can see them.
+    match /users/{uid}/gardens/{gardenId}/tasks/{taskId} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && taskId.matches('[a-z0-9-]{1,160}')
+        && request.resource.data.id == taskId
+        && request.resource.data.custom is bool
+        && request.resource.data.keys().hasOnly(['id', 'custom', 'doneOn', 'snoozedTo', 'skipped', 'title', 'due', 'areaId', 'plantingId', 'repeat', 'updatedAt'])
+        && (!('doneOn' in request.resource.data) || request.resource.data.doneOn.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'))
+        && (!('snoozedTo' in request.resource.data) || request.resource.data.snoozedTo.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'))
+        && (!('skipped' in request.resource.data) || request.resource.data.skipped is bool)
+        && (request.resource.data.custom == false
+          || (request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120
+            && request.resource.data.due is string && request.resource.data.due.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+            && (!('repeat' in request.resource.data) || request.resource.data.repeat in ['weekly', 'fortnightly'])));
+    }
+
+    // NEW: the garden journal (M3): dated text notes. Only the owner can see them.
+    match /users/{uid}/gardens/{gardenId}/journal/{entryId} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && entryId.matches('j-[a-z0-9-]{1,60}')
+        && request.resource.data.id == entryId
+        && request.resource.data.keys().hasOnly(['id', 'date', 'text', 'kind', 'areaId', 'plantingId', 'updatedAt'])
+        && request.resource.data.date is string && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+        && request.resource.data.kind in ['note', 'problem'];
+    }
   }
 }

@@ -17,6 +17,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 ## App and model
 
 - Garden map, shapes: rectangles and circles only; L-shaped and curved beds later.
+- Care engine, repeats (M3): "every N weeks while growing" starts on the planting day, so a new planting gets feed and check-for-pests jobs on the day it goes in (17 rules start at week 0 after an event; the "every" rules all start at day 0). Watering on day one is right; feeding a just-sown carrot isn't. Proposed: repeats other than watering start one interval in. Needs a decision, as it changes care.ts.
+- Care rules, frequency (M3): watering every 2–3 days for every crop, and lettuce checked for pests every 3 days, make Today busy. Different watering intervals in one bed (2 and 3 days) give near-daily watering jobs. Watering should follow the weather and the bed, not each plant (weather is a later step).
 - Spacing circles (M2): drawn as wide as `space.spacingCm.inRow`, which is smaller than the plant's spread for sprawling crops (zucchini: 60 cm in-row, about a metre across). Consider using the spread where it's larger, once spreads are checked.
 - Shade (M2): uses the middle of `space.heightCm`, and the ranges are wide (tomato 60–200 cm). A staked tomato's height, or height by growth stage, would sharpen the shade check.
 - Carrot and beetroot, harvest.pick: "continuous" in the records, but home gardeners usually pull a sowing over a few weeks and then the ground is free. As "once", the gap check would suggest what to sow next. Check against sources.
