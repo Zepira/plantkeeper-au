@@ -73,6 +73,29 @@ describe('users/{uid}/plants', () => {
   });
 });
 
+describe('users/{uid}/gardens', () => {
+  const garden = { id: 'garden-1', name: 'My garden', postcode: '3175', northDeg: 0, areas: { 'bed-1': { id: 'bed-1', kind: 'bed', shape: 'rect', widthCm: 240, lengthCm: 120, x: 0, y: 0, rotation: 0 } } };
+  it('the owner keeps gardens with their areas', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), garden));
+    await assertSucceeds(getDoc(doc(as('ann'), 'users/ann/gardens/garden-1')));
+    await assertSucceeds(deleteDoc(doc(as('ann'), 'users/ann/gardens/garden-1')));
+  });
+  it('nobody else can see or change them', async () => {
+    await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), 'users/ann/gardens/garden-1'), garden));
+    await assertFails(getDoc(doc(as('bob'), 'users/ann/gardens/garden-1')));
+    await assertFails(setDoc(doc(as('bob'), 'users/ann/gardens/garden-1'), garden));
+  });
+  it('refuses mismatched ids, unknown keys, no name and areas that aren\'t a map', async () => {
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-2'), garden));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, owner: 'bob' }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, name: '' }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, areas: [] }));
+  });
+  it('lets the plan remember the open garden and area', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, gardenId: 'garden-1', areaId: 'bed-1' }));
+  });
+});
+
 describe('plan stagger setting', () => {
   it('is a yes or no', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, stagger: false }));

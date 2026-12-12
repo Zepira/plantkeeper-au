@@ -1,5 +1,6 @@
 import type { GardenInput } from '../domain/garden';
 import type { AnswersInput } from '../domain/answers';
+import type { Garden } from '../domain/gardenMap';
 import type { PlantRecord } from '../domain/schema';
 import type { Prices } from '../domain/value';
 
@@ -12,6 +13,7 @@ import type { Prices } from '../domain/value';
  *   plantCatalogue/{id}         the plant table (public read; written only by scripts/seed-firestore.ts)
  *   users/{uid}/plans/main      a person's saved plan, with their welcome answers and prices (owner only)
  *   users/{uid}/plants/{id}     their own plants, ids "own-…" (owner only)
+ *   users/{uid}/gardens/{id}    their gardens, each with its areas as a map (owner only; M1, ADR 0003)
  * Never the 2024 app's `users` profile docs, `userGardens`, `userPlants` or `plants`.
  */
 
@@ -28,6 +30,9 @@ export interface SavedPlan {
   answers?: AnswersInput;
   /** Plant several of a crop in batches a few weeks apart so harvests spread out (default on). */
   stagger?: boolean;
+  /** The garden open now, and the area the plan lays plants out in (M1; plants move into areas in M2). */
+  gardenId?: string;
+  areaId?: string;
 }
 
 export interface PlantKeeperRepository {
@@ -39,4 +44,8 @@ export interface PlantKeeperRepository {
   listUserPlants(uid: string): Promise<PlantRecord[]>;
   saveUserPlant(uid: string, plant: PlantRecord): Promise<void>;
   deleteUserPlant(uid: string, id: string): Promise<void>;
+  /** Their gardens, each with its areas. */
+  listGardens(uid: string): Promise<Garden[]>;
+  saveGarden(uid: string, garden: Garden): Promise<void>;
+  deleteGarden(uid: string, id: string): Promise<void>;
 }

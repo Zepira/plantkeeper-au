@@ -5,6 +5,7 @@ import {
 } from 'firebase/auth';
 import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
+import { Garden } from '../../domain/gardenMap';
 import { PlantRecord } from '../../domain/schema';
 import type { PlantKeeperRepository, SavedPlan } from '../repository';
 
@@ -119,5 +120,18 @@ export const firestoreRepository: PlantKeeperRepository = {
   async deleteUserPlant(uid, id) {
     if (!db) return;
     await deleteDoc(doc(db, 'users', uid, 'plants', id));
+  },
+  async listGardens(uid) {
+    if (!db) return [];
+    const snap = await getDocs(collection(db, 'users', uid, 'gardens'));
+    return snap.docs.map(d => Garden.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+  },
+  async saveGarden(uid, garden) {
+    if (!db) return;
+    await setDoc(doc(db, 'users', uid, 'gardens', garden.id), { ...JSON.parse(JSON.stringify(garden)), updatedAt: serverTimestamp() });
+  },
+  async deleteGarden(uid, id) {
+    if (!db) return;
+    await deleteDoc(doc(db, 'users', uid, 'gardens', id));
   },
 };
