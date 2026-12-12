@@ -38,6 +38,8 @@ export interface SavedPlan {
   areaId?: string;
   /** The plan's plants have been placed in its area as plantings (M2's one-time move). */
   placed?: boolean;
+  /** The Learn lessons they've read (M4), by id. */
+  learned?: string[];
 }
 
 export interface PlantKeeperRepository {
