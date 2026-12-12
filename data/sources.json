@@ -368,6 +368,7 @@
       "licence": "© Horticulture Innovation Australia Limited. Website terms of use: personal or internal business use only; no reproducing, publishing or distributing content, no automated extraction, and no use to develop AI, without prior written consent.",
       "use": "source",
       "licenceChecked": "2026-12-12",
+      "needsPermission": true,
       "note": "Terms of use forbid reproducing or publishing content, automated extraction and use for AI development without prior written consent. D1 baselines use about 30 single per-commodity figures from it: DO NOT SHIP them until Hort Innovation gives written consent (HQ task). Claude downloaded the Handbook PDFs with curl while researching, which may itself fall under \"automated extraction\"."
     },
     {

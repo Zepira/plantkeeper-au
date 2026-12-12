@@ -17,6 +17,8 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck && npm test
+      # Stops the release while anything shipped cites a source still waiting on permission (e.g. Hort Innovation).
+      - run: npm run release:check
       - run: npm run build:web
         env: { EXPO_OFFLINE: '1', CI: '1' }
       - uses: FirebaseExtended/action-hosting-deploy@v0
