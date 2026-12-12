@@ -1,6 +1,7 @@
 import type { GardenInput } from '../domain/garden';
 import type { AnswersInput } from '../domain/answers';
 import type { Garden } from '../domain/gardenMap';
+import type { Planting } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
 import type { Prices } from '../domain/value';
 
@@ -33,6 +34,8 @@ export interface SavedPlan {
   /** The garden open now, and the area the plan lays plants out in (M1; plants move into areas in M2). */
   gardenId?: string;
   areaId?: string;
+  /** The plan's plants have been placed in its area as plantings (M2's one-time move). */
+  placed?: boolean;
 }
 
 export interface PlantKeeperRepository {
@@ -47,5 +50,10 @@ export interface PlantKeeperRepository {
   /** Their gardens, each with its areas. */
   listGardens(uid: string): Promise<Garden[]>;
   saveGarden(uid: string, garden: Garden): Promise<void>;
+  /** Deletes the garden and its plantings. */
   deleteGarden(uid: string, id: string): Promise<void>;
+  /** The plants in a garden's areas (M2). */
+  listPlantings(uid: string, gardenId: string): Promise<Planting[]>;
+  /** Writes the changed plantings and deletes the removed ones, together. */
+  savePlantings(uid: string, gardenId: string, changed: Planting[], removed: string[]): Promise<void>;
 }

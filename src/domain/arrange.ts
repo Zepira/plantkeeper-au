@@ -29,6 +29,10 @@ export interface Want {
   count: number;
 }
 
+/** The plan's chosen plants and amounts (D1/M1), as wants for auto-arrange. */
+export const wantsFromPlan = (selected: string[], counts: Record<string, number>): Want[] =>
+  selected.map(plantId => ({ plantId, count: Math.max(1, Math.round(counts[plantId] || 1)) }));
+
 export interface ArrangeInput {
   area: Area;
   northDeg: number;

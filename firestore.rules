@@ -23,12 +23,13 @@ service cloud.firestore {
     match /users/{uid}/plans/{planId} {
       allow read, delete: if ownUserTree(uid);
       allow create, update: if ownUserTree(uid)
-        && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'prices', 'answers', 'stagger', 'gardenId', 'areaId', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'postcode', 'garden', 'selected', 'counts', 'prices', 'answers', 'stagger', 'gardenId', 'areaId', 'placed', 'updatedAt'])
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
         && request.resource.data.selected is list && request.resource.data.selected.size() <= 100
         && (!('prices' in request.resource.data) || (request.resource.data.prices is map && request.resource.data.prices.size() <= 300))
         && (!('answers' in request.resource.data) || (request.resource.data.answers is map && request.resource.data.answers.size() <= 20))
-        && (!('stagger' in request.resource.data) || request.resource.data.stagger is bool);
+        && (!('stagger' in request.resource.data) || request.resource.data.stagger is bool)
+        && (!('placed' in request.resource.data) || request.resource.data.placed is bool);
     }
 
     // NEW: a person's own plants (rare varieties, gaps in the catalogue). Only they can see them.
@@ -53,6 +54,22 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
         && request.resource.data.areas is map && request.resource.data.areas.size() <= 300;
+    }
+
+    // NEW: the plants in a garden's areas (M2). Only the owner can see them.
+    match /users/{uid}/gardens/{gardenId}/plantings/{plantingId} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && plantingId.matches('[a-z0-9-]{1,60}')
+        && request.resource.data.id == plantingId
+        && request.resource.data.keys().hasOnly(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'sownOn', 'spots', 'patch', 'count', 'removedOn', 'succession', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'count'])
+        && request.resource.data.areaId is string && request.resource.data.areaId.matches('[a-z0-9-]{1,40}')
+        && request.resource.data.plantId is string && request.resource.data.plantId.size() > 0 && request.resource.data.plantId.size() <= 80
+        && request.resource.data.plantedOn is string && request.resource.data.plantedOn.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.count is int && request.resource.data.count >= 1 && request.resource.data.count <= 2000
+        && (!('spots' in request.resource.data) || (request.resource.data.spots is list && request.resource.data.spots.size() <= 200))
+        && (!('patch' in request.resource.data) || request.resource.data.patch is map);
     }
   }
 }
