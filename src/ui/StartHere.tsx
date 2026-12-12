@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
-import { GearSix } from 'phosphor-react-native';
+import { GearSix, MapTrifold } from 'phosphor-react-native';
 
 import { toEnginePlant } from '../domain/catalogue';
 import type { Recommendation, StartHere as Picks } from '../domain/recommend';
@@ -18,7 +18,7 @@ import { T, round, text } from './theme';
  */
 export function StartHere(props: {
   picks: Picks; tips: Tip[]; place: string; skipped: boolean; renting: boolean; family: FamilyYearProps | null;
-  onPlan: (ids: string[]) => void; onSettings: () => void; onOpen: (id: string) => void;
+  onPlan: (ids: string[]) => void; onSettings: () => void; onOpen: (id: string) => void; onGardens: () => void;
   /** Set when there's no postcode yet: Start here asks for one instead of guessing. */
   postcode?: { value: string; set: (pc: string) => void; looking: boolean };
 }) {
@@ -31,6 +31,7 @@ export function StartHere(props: {
       right={(
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Account compact={width < 480} />
+          <Pressable onPress={props.onGardens} style={round} accessibilityRole="button" accessibilityLabel="Your gardens"><MapTrifold size={20} color={T.ink} /></Pressable>
           <Pressable onPress={props.onSettings} style={round} accessibilityRole="button" accessibilityLabel="Settings: about us"><GearSix size={20} color={T.ink} /></Pressable>
         </View>
       )}

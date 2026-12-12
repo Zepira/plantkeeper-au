@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_GARDEN, gardenOf } from '../garden';
 import {
-  type Area, Garden, MIN_SIDE_CM, areaM2, bounds, commit, corners, gardenBounds, gardenFromPlan, historyOf,
+  type Area, Garden, MIN_SIDE_CM, areaAt, areaM2, bounds, contains, commit, corners, gardenBounds, gardenFromPlan, historyOf,
   layoutInputFor, moveArea, newArea, overlapping, overlaps, redo, resizeArea, rotateTowards, setSize, toLocal, toMap,
   undo,
 } from '../gardenMap';
@@ -131,6 +131,23 @@ describe('moving a D1 plan into a garden', () => {
   });
   it('gives an empty garden when there was no garden yet', () => {
     expect(gardenFromPlan({ postcode: '2000' }).areas).toEqual({});
+  });
+});
+
+describe('hit testing', () => {
+  it('knows whether a point is inside a rotated rectangle or a circle', () => {
+    expect(contains(bed(), { x: 310, y: 150 })).toBe(true);
+    expect(contains(bed({ rotation: 90 }), { x: 310, y: 150 })).toBe(false);
+    expect(contains(pot({ x: 0, y: 0 }), { x: 19, y: 0 })).toBe(true);
+    expect(contains(pot({ x: 0, y: 0 }), { x: 15, y: 15 })).toBe(false);
+  });
+  it('picks the selected area first, then planting over context, then the smaller one', () => {
+    const path: Area = bed({ id: 'path-1', kind: 'path', widthCm: 600, lengthCm: 400 });
+    const b = bed(), p = pot({ x: 200, y: 100 });
+    expect(areaAt([path, b, p], { x: 200, y: 100 })!.id).toBe('pot-1');
+    expect(areaAt([path, b, p], { x: 200, y: 100 }, 'bed-1')!.id).toBe('bed-1');
+    expect(areaAt([path, b], { x: 450, y: 250 })!.id).toBe('path-1');
+    expect(areaAt([b], { x: 1000, y: 1000 })).toBeNull();
   });
 });
 

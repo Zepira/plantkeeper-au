@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
@@ -16,6 +17,7 @@ import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
 import { estimateConsumption, withVarieties } from './src/domain/consumption';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
+import { type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
@@ -24,6 +26,8 @@ import type { Climate, Plant } from './src/domain/types';
 import type { Prices } from './src/domain/value';
 import { isOwn } from './src/domain/userPlants';
 import { weekClimate } from './src/domain/windows';
+import { GardenList } from './src/ui/GardenList';
+import { GardenMap, areaSummary, sizeWords } from './src/ui/GardenMap';
 import { Plan } from './src/ui/Plan';
 import { PlantDetail } from './src/ui/PlantDetail';
 import { Settings } from './src/ui/Settings';
@@ -35,17 +39,18 @@ import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen }
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
+const GARDENS_KEY = 'plantkeeper-au-gardens';
 const EMPTY: Local = { view: 'welcome', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 const TIPS = tipsJson as Tip[];
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId }));
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Newsreader_400Regular, Newsreader_400Regular_Italic });
@@ -60,6 +65,8 @@ export default function App() {
   const [catalogueRecords, setCatalogueRecords] = useState<PlantRecord[]>(RECORDS);
   /* Their own plants: Firestore when signed in, this browser when not. */
   const [own, setOwn] = useState<PlantRecord[]>(() => keep.get<PlantRecord[]>(OWN_KEY, []));
+  /* Their gardens (M1): Firestore when signed in, this browser when Firebase isn't set up. */
+  const [gardens, setGardens] = useState<Garden[]>(() => (firebaseReady ? [] : keep.get<Garden[]>(GARDENS_KEY, [])));
   const [found, setFound] = useState<{ postcode: string; climate: Climate | null } | null>(null);
   const [saving, setSaving] = useState<'saved' | 'saving' | 'error' | null>(null);
   const loadedFor = useRef<string | null>(null);
@@ -67,6 +74,7 @@ export default function App() {
   useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogueRecords(list)); }, []);
   useEffect(() => { keep.set(KEY, plan); }, [plan]);
   useEffect(() => { if (!user) keep.set(OWN_KEY, own); }, [own, user]);
+  useEffect(() => { if (!firebaseReady) keep.set(GARDENS_KEY, gardens); }, [gardens]);
 
   // Climate follows the postcode.
   useEffect(() => {
@@ -85,11 +93,20 @@ export default function App() {
   useEffect(() => {
     if (!user || loadedFor.current === user.uid) return;
     loadedFor.current = user.uid;
-    Promise.all([repository.loadPlan(user.uid), repository.listUserPlants(user.uid)]).then(([saved, plants]) => {
+    Promise.all([repository.loadPlan(user.uid), repository.listUserPlants(user.uid), repository.listGardens(user.uid)]).then(([saved, plants, found]) => {
+      // M1: a D1 plan becomes the first garden (its bed, pots or window box as real areas); a new account starts empty.
+      let list = found;
+      if (!list.length) {
+        const first = saved ? gardenFromPlan(saved) : { ...gardenFromPlan({ postcode: '' }), areas: {} };
+        list = [first];
+        repository.saveGarden(user.uid, first).catch(() => setSaving('error'));
+      }
+      const gardenId = saved?.gardenId && list.some(g => g.id === saved.gardenId) ? saved.gardenId : list[0].id;
+      setGardens(list);
       if (saved) {
         const done = readAnswers(saved.answers).done;
-        setPlan(p => ({ ...p, ...saved, view: done ? (p.view === 'welcome' ? 'start' : p.view) : 'welcome' }));
-      }
+        setPlan(p => ({ ...p, ...saved, gardenId, view: done ? (p.view === 'welcome' ? 'start' : p.view) : 'welcome' }));
+      } else setPlan(p => ({ ...p, gardenId }));
       setOwn(plants);
       setSaving('saved');
     }).catch(() => setSaving('error')).finally(() => setLoadedUid(user.uid));
@@ -99,7 +116,7 @@ export default function App() {
   const [lastUid, setLastUid] = useState(uid);
   if (uid !== lastUid) {
     setLastUid(uid);
-    if (!uid && lastUid) { setLoadedUid(null); setPlan(EMPTY); setOwn([]); }
+    if (!uid && lastUid) { setLoadedUid(null); setPlan(EMPTY); setOwn([]); setGardens([]); }
   }
   useEffect(() => { if (!user) loadedFor.current = null; }, [user]);
 
@@ -130,7 +147,19 @@ export default function App() {
     return { estimate, names: Object.fromEntries(records.map(r => [r.id, r.identity.names.au])), people: householdFor(answers).people.length };
   }, [answers, climate, own, records]);
 
-  const garden = useMemo(() => gardenOf(plan.garden), [plan.garden]);
+  // The open garden, and the area the plan lays plants out in (the plan's own bed until there's a drawn one).
+  const current = useMemo(() => gardens.find(g => g.id === plan.gardenId) ?? gardens[0] ?? null, [gardens, plan.gardenId]);
+  const plantingAreas = useMemo(() => (current ? Object.values(current.areas).filter(isPlanting) : []), [current]);
+  const layoutArea = plantingAreas.find(a => a.id === plan.areaId) ?? plantingAreas[0] ?? null;
+  const garden = useMemo(() => gardenOf(layoutArea ? layoutInputFor(layoutArea) : plan.garden), [layoutArea, plan.garden]);
+  const saveGarden = useCallback((g: Garden) => {
+    setGardens(list => (list.some(x => x.id === g.id) ? list.map(x => (x.id === g.id ? g : x)) : [...list, g]));
+    if (user) repository.saveGarden(user.uid, g).catch(() => setSaving('error'));
+  }, [user]);
+  const setPostcode = useCallback((pc: string) => {
+    setPlan(p => ({ ...p, postcode: pc }));
+    if (current && current.postcode !== pc) saveGarden({ ...current, postcode: pc });
+  }, [current, saveGarden]);
   const selected = useMemo(() => plan.selected.map(id => catalogue.find(p => p.id === id)).filter(Boolean) as Plant[], [plan.selected, catalogue]);
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
@@ -165,11 +194,11 @@ export default function App() {
   let screen: React.ReactNode;
   switch (plan.view) {
     case 'welcome':
-      screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={pc => update({ postcode: pc })} place={place}
+      screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'start' }))} />;
       break;
     case 'settings':
-      screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={pc => update({ postcode: pc })} place={place}
+      screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         prices={plan.prices ?? {}} setPrices={(prices: Prices) => update({ prices })} today={today} family={family} ownCount={own.length}
         onBack={() => go('start')} onYourPlants={() => go('plants')} onWelcome={() => go('welcome')} />;
       break;
@@ -185,25 +214,43 @@ export default function App() {
     }
     case 'start':
       screen = <StartHere picks={picks} tips={tips} place={placeShort} skipped={answers.done === 'skipped'} renting={answers.renting || answers.space === 'pots'} family={family}
-        onPlan={ids => setPlan(p => ({ ...p, selected: [...new Set([...p.selected, ...ids])], view: climate ? 'plan' : 'setup' }))}
-        onSettings={() => go('settings')} onOpen={open}
-        postcode={climate ? undefined : { value: plan.postcode, set: pc => update({ postcode: pc }), looking }} />;
+        onPlan={ids => setPlan(p => ({ ...p, selected: [...new Set([...p.selected, ...ids])], view: !plantingAreas.length ? 'map' : climate ? 'plan' : 'setup' }))}
+        onSettings={() => go('settings')} onOpen={open} onGardens={() => go('gardens')}
+        postcode={climate ? undefined : { value: plan.postcode, set: setPostcode, looking }} />;
+      break;
+    case 'gardens':
+      screen = <GardenList gardens={gardens} currentId={current?.id} onBack={() => go('start')}
+        onOpen={id => { const g = gardens.find(x => x.id === id); setPlan(p => ({ ...p, gardenId: id, areaId: undefined, postcode: g?.postcode || p.postcode, view: 'map' })); }}
+        onAdd={name => { const g: Garden = { id: newId('garden', gardens.map(x => x.id)), name, postcode: plan.postcode, northDeg: 0, areas: {} }; saveGarden(g); setPlan(p => ({ ...p, gardenId: g.id, areaId: undefined, view: 'map' })); }}
+        onRename={(id, name) => { const g = gardens.find(x => x.id === id); if (g) saveGarden({ ...g, name }); }}
+        onDelete={id => {
+          setGardens(list => list.filter(x => x.id !== id));
+          if (user) repository.deleteGarden(user.uid, id).catch(() => setSaving('error'));
+          if (plan.gardenId === id) setPlan(p => ({ ...p, gardenId: gardens.find(x => x.id !== id)?.id, areaId: undefined }));
+        }} />;
+      break;
+    case 'map':
+      screen = current ? (
+        <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id}
+          onPlan={areaId => setPlan(p => ({ ...p, areaId, view: climate ? 'plan' : 'setup' }))} />
+      ) : null;
       break;
     default:
       screen = plan.view === 'setup' || !climate ? (
-        <Setup climate={climate} loading={looking} pickPostcode={pc => update({ postcode: pc })} garden={garden}
-          setGarden={patch => setPlan(p => { const g = gardenOf({ ...p.garden, ...patch }); return { ...p, garden: { kind: g.kind, size: g.size, sill: g.sill, pot: g.pot, pots: g.pots } }; })}
-          onContinue={() => go('plan')} />
+        <Setup climate={climate} loading={looking} pickPostcode={setPostcode} gardenSummary={current ? `${current.name}: ${areaSummary(Object.values(current.areas))}` : 'Nothing drawn yet.'}
+          onMap={() => go('map')} onContinue={() => go(plantingAreas.length ? 'plan' : 'map')} />
       ) : (
         <Plan catalogue={catalogue} climate={climate} garden={garden} selected={selected} counts={plan.counts} saving={user ? saving : null}
-          toggle={toggle} setCount={setCount} choose={choose} fillBed={() => update({ counts: fill(garden, selected) })} onBack={() => go('setup')}
-          onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })} />
+          toggle={toggle} setCount={setCount} choose={choose} fillBed={() => update({ counts: fill(garden, selected) })} onBack={() => go('map')}
+          onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })}
+          layoutAreas={plantingAreas.map(a => ({ id: a.id, label: `${a.name || KIND_WORD[a.kind]} (${sizeWords(a)})` }))} layoutAreaId={layoutArea?.id}
+          pickArea={areaId => update({ areaId })} />
       );
   }
   return (
-    <View style={{ flex: 1, backgroundColor: T.paper }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: T.paper }}>
       <StatusBar style="dark" />
       {screen}
-    </View>
+    </GestureHandlerRootView>
   );
 }

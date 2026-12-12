@@ -1,22 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
-import Svg, { Circle, G, Line, Rect, Text as SvgText } from 'react-native-svg';
-import { ArrowRight, MapPin, Minus, Plus } from 'phosphor-react-native';
-import type { Climate, GardenKind } from '../domain/types';
+import { G, Line, Text as SvgText } from 'react-native-svg';
+import { ArrowRight, MapPin } from 'phosphor-react-native';
+import type { Climate } from '../domain/types';
 import { ZONES, zoneOf } from '../domain/windows';
-import { Garden, GardenInput, POTS, SILLS, SIZES, metres } from '../domain/garden';
 import { MapPoint, mapPoints } from '../data/climate';
 import { AusMap } from './AusMap';
 import { F, SANS, T, card, go, goText, ground, text } from './theme';
 import { Account } from './Account';
 
-const KINDS: [GardenKind, string][] = [['sill', 'Window'], ['pots', 'Pots'], ['bed', 'Bed'], ['plot', 'Plot']];
-
 export function Setup(props: {
   climate: Climate | null; pickPostcode: (pc: string) => void; loading: boolean;
-  garden: Garden; setGarden: (patch: Partial<GardenInput>) => void; onContinue: () => void;
+  /** What's drawn so far, e.g. "1 raised bed and 3 pots". */
+  gardenSummary: string; onMap: () => void; onContinue: () => void;
 }) {
-  const { climate, pickPostcode, loading, garden, setGarden, onContinue } = props;
+  const { climate, pickPostcode, loading, gardenSummary, onMap, onContinue } = props;
   const { width } = useWindowDimensions();
   const wide = width >= 980;
   const [pc, setPc] = useState(climate?.postcode || '');
@@ -78,23 +76,14 @@ export function Setup(props: {
             </View>
           </View>
 
-          <View style={[ground, { width: colW, padding: 26 }]}>
-            <Step n={2} title="What are you planting in?" />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
-              {KINDS.map(([k, name]) => {
-                const on = garden.kind === k;
-                return (
-                  <Pressable key={k} onPress={() => setGarden({ kind: k })} accessibilityRole="button" accessibilityState={{ selected: on }}
-                    style={{ width: (colW - 52 - 10) / 2, height: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, borderRadius: 14, backgroundColor: on ? T.choiceActive : T.white, borderWidth: 1.5, borderColor: on ? T.green : 'transparent' }}>
-                    <KindMark kind={k} colour={on ? T.green : T.ink} />
-                    <Text style={{ fontFamily: on ? F.semi : F.medium, fontSize: 17, color: T.ink }}>{name}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-            <View style={[card, { marginTop: 14, padding: 22 }]}>
-              <SizeControl garden={garden} setGarden={setGarden} />
-              <GardenDrawing garden={garden} width={colW - 52 - 44} />
+          <View style={[ground, { width: colW, padding: 26, gap: 14 }]}>
+            <Step n={2} title="Draw your garden" />
+            <Text style={text.muted}>Beds, pots, window boxes and trees, at their real sizes, where they are in your yard.</Text>
+            <View style={[card, { padding: 22, gap: 12 }]}>
+              <Text style={text.body}>{gardenSummary}</Text>
+              <Pressable onPress={onMap} accessibilityRole="button" style={[go, { alignSelf: 'flex-start' }]}>
+                <Text style={goText}>Open the garden map</Text>
+              </Pressable>
             </View>
           </View>
         </View>
@@ -131,115 +120,6 @@ function Step({ n, title }: { n: number; title: string }) {
 }
 
 /* Plain plan-view marks for the four kinds of garden. */
-function KindMark({ kind, colour }: { kind: GardenKind; colour: string }) {
-  const s = { stroke: colour, strokeWidth: 1.6, fill: 'none' };
-  return (
-    <Svg width={28} height={28} viewBox="0 0 28 28">
-      {kind === 'sill' && <G><Rect x={2} y={10.5} width={24} height={7} rx={1.5} {...s} /><Circle cx={8} cy={14} r={0.9} fill={colour} /><Circle cx={14} cy={14} r={0.9} fill={colour} /><Circle cx={20} cy={14} r={0.9} fill={colour} /></G>}
-      {kind === 'pots' && <G><Circle cx={9.5} cy={12.5} r={6} {...s} /><Circle cx={21} cy={18.5} r={4} {...s} /></G>}
-      {kind === 'bed' && <G><Rect x={3} y={8} width={22} height={12} rx={1.5} {...s} /><Line x1={14} y1={8} x2={14} y2={20} {...s} /></G>}
-      {kind === 'plot' && <G><Rect x={3} y={4} width={22} height={20} rx={1.5} {...s} /><Line x1={3} y1={14} x2={25} y2={14} {...s} /><Line x1={10.3} y1={4} x2={10.3} y2={24} {...s} /><Line x1={17.6} y1={4} x2={17.6} y2={24} {...s} /></G>}
-    </Svg>
-  );
-}
-
-function SizeControl({ garden, setGarden }: { garden: Garden; setGarden: (p: Partial<GardenInput>) => void }) {
-  const list: number[] = garden.kind === 'sill' ? SILLS : garden.kind === 'pots' ? POTS : SIZES[garden.kind].map((_, i) => i);
-  const index = garden.kind === 'sill' ? SILLS.indexOf(garden.sill) : garden.kind === 'pots' ? POTS.indexOf(garden.pot) : garden.size;
-  const step = (d: number) => {
-    const i = Math.max(0, Math.min(list.length - 1, index + d));
-    if (garden.kind === 'sill') setGarden({ sill: SILLS[i] });
-    else if (garden.kind === 'pots') setGarden({ pot: POTS[i] });
-    else setGarden({ size: i });
-  };
-  const readout = garden.kind === 'sill' ? `${garden.sill} cm` : garden.kind === 'pots' ? `${garden.pot} cm` : `${metres(garden.rows)} × ${metres(garden.cols)}`;
-  const title = garden.kind === 'pots' ? 'Pot size' : garden.kind === 'sill' ? 'Box length' : garden.kind === 'bed' ? 'Bed size' : 'Plot size';
-  const detail = garden.kind === 'sill' ? `Room for ${garden.capacity} small plants` : garden.kind === 'pots' ? 'Measured across the top' : `${(garden.capacity * 0.09).toFixed(1)} square metres`;
-  return (
-    <View style={{ gap: 14 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-        <View><Text style={[text.strong, { fontSize: 18 }]}>{title}</Text><Text style={text.muted}>{detail}</Text></View>
-        <Text style={{ fontFamily: F.semi, fontSize: 22, color: T.ink }}>{readout}</Text>
-      </View>
-      <Stepper onLess={() => step(-1)} onMore={() => step(1)} at={index} of={list.length} />
-      {garden.kind === 'pots' && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={[text.strong, { fontSize: 16 }]}>How many pots</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <RoundBtn onPress={() => setGarden({ pots: garden.pots - 1 })} label="Fewer pots"><Minus size={16} color={T.ink} /></RoundBtn>
-            <Text style={{ fontFamily: F.semi, fontSize: 17, minWidth: 24, textAlign: 'center' }}>{garden.pots}</Text>
-            <RoundBtn onPress={() => setGarden({ pots: garden.pots + 1 })} label="More pots"><Plus size={16} color={T.ink} /></RoundBtn>
-          </View>
-        </View>
-      )}
-    </View>
-  );
-}
-
-/* A notched track with − and + at the ends, standing in for the original's slider. */
-function Stepper({ onLess, onMore, at, of }: { onLess: () => void; onMore: () => void; at: number; of: number }) {
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <RoundBtn onPress={onLess} label="Smaller"><Minus size={16} color={T.ink} /></RoundBtn>
-      <View style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
-        {Array.from({ length: of }, (_, i) => <View key={i} style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: i <= at ? T.green : T.hair }} />)}
-      </View>
-      <RoundBtn onPress={onMore} label="Bigger"><Plus size={16} color={T.ink} /></RoundBtn>
-    </View>
-  );
-}
-const RoundBtn = ({ onPress, label, children }: { onPress: () => void; label: string; children: React.ReactNode }) => (
-  <Pressable onPress={onPress} accessibilityLabel={label} style={{ width: 40, height: 40, borderRadius: 999, backgroundColor: T.tile, alignItems: 'center', justifyContent: 'center' }}>{children}</Pressable>
-);
-
-/* The kind of garden, drawn from above to scale, with its measurements, as on a site plan. */
-function GardenDrawing({ garden, width }: { garden: Garden; width: number }) {
-  const H = 200;
-  if (garden.kind === 'pots') {
-    const n = garden.pots, d = Math.min(76, 30 + garden.pot), gap = 16, per = Math.max(1, Math.floor((width + gap) / (d + gap)));
-    const rows = Math.ceil(n / per), h = rows * (d + gap) + 24;
-    return (
-      <Svg width={width} height={h} style={{ marginTop: 16 }}>
-        {Array.from({ length: n }, (_, i) => {
-          const cx = (i % per) * (d + gap) + d / 2 + 6, cy = Math.floor(i / per) * (d + gap) + d / 2 + 10;
-          return (
-            <G key={i}>
-              <Circle cx={cx + 4} cy={cy + 5} r={d / 2} fill={T.shade} />
-              <Circle cx={cx} cy={cy} r={d / 2} fill={T.white} stroke={T.ink} strokeWidth={1.5} />
-              <Circle cx={cx} cy={cy} r={d / 2 - 6} fill={T.paper} />
-            </G>
-          );
-        })}
-      </Svg>
-    );
-  }
-  if (garden.kind === 'sill') {
-    const len = Math.min(width - 20, 80 + garden.sill * 1.7), deep = 46, x0 = (width - len) / 2, y0 = 60;
-    return (
-      <Svg width={width} height={160} style={{ marginTop: 16 }}>
-        <Rect x={x0 - 18} y={y0 - 34} width={len + 36} height={22} fill={T.glass60} stroke={T.ink2} strokeOpacity={0.5} />
-        <Rect x={x0 + 4} y={y0 + 5} width={len} height={deep} rx={5} fill={T.shade} />
-        <Rect x={x0} y={y0} width={len} height={deep} rx={5} fill={T.white} stroke={T.ink} strokeWidth={1.5} />
-        <Rect x={x0 + 5} y={y0 + 5} width={len - 10} height={deep - 10} rx={3} fill={T.paper} />
-        <Dim x1={x0} x2={x0 + len} y={y0 + deep + 26} label={`${garden.sill} cm`} />
-      </Svg>
-    );
-  }
-  const room = width - 70, cell = Math.max(6, Math.min(26, Math.floor(Math.min(room / garden.cols, (H - 50) / garden.rows))));
-  const w = garden.cols * cell, h = garden.rows * cell, x0 = 48 + (room - w) / 2, y0 = 34, board = garden.kind === 'bed' ? 6 : 0;
-  return (
-    <Svg width={width} height={h + 64} style={{ marginTop: 16 }}>
-      {board > 0 && <Rect x={x0 - board + 6} y={y0 - board + 7} width={w + 2 * board} height={h + 2 * board} rx={3} fill={T.shade} />}
-      {board > 0 && <Rect x={x0 - board} y={y0 - board} width={w + 2 * board} height={h + 2 * board} rx={3} fill={T.white} stroke={T.ink} strokeWidth={1.25} />}
-      <Rect x={x0} y={y0} width={w} height={h} fill={T.paper} stroke={T.ink} strokeWidth={1} strokeDasharray={board ? undefined : '5 3'} />
-      {Array.from({ length: garden.cols - 1 }, (_, i) => <Line key={'v' + i} x1={x0 + (i + 1) * cell} y1={y0} x2={x0 + (i + 1) * cell} y2={y0 + h} stroke={T.hair2} strokeWidth={0.6} />)}
-      {Array.from({ length: garden.rows - 1 }, (_, i) => <Line key={'h' + i} x1={x0} y1={y0 + (i + 1) * cell} x2={x0 + w} y2={y0 + (i + 1) * cell} stroke={T.hair2} strokeWidth={0.6} />)}
-      <Dim x1={x0} x2={x0 + w} y={y0 - board - 14} label={metres(garden.cols)} />
-      <SvgText x={x0 - board - 12} y={y0 + h / 2 + 5} textAnchor="end" fontSize={14} fill={T.ink2} fontFamily={SANS}>{metres(garden.rows)}</SvgText>
-    </Svg>
-  );
-}
-
 export function Dim({ x1, x2, y, label }: { x1: number; x2: number; y: number; label: string }) {
   return (
     <G>

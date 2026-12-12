@@ -281,3 +281,24 @@ export function commit<T>(h: History<T>, next: T): History<T> {
 }
 export const undo = <T,>(h: History<T>): History<T> => (h.past.length ? { past: h.past.slice(0, -1), present: h.past[h.past.length - 1], future: [h.present, ...h.future] } : h);
 export const redo = <T,>(h: History<T>): History<T> => (h.future.length ? { past: [...h.past, h.present], present: h.future[0], future: h.future.slice(1) } : h);
+
+/* ---------- Hit testing ---------- */
+
+/** Is a map point inside the area (rotated rectangles and circles)? */
+export function contains(a: Area, p: Pt): boolean {
+  const l = toLocal(a, p), h = halfSize(a);
+  return a.shape === 'circle' ? Math.hypot(l.x, l.y) <= h.x : Math.abs(l.x) <= h.x && Math.abs(l.y) <= h.y;
+}
+
+/**
+ * The area under a map point, as the person sees it: the selected one first, then planting areas over context shapes
+ * (a bed on a path), then smaller over larger (a pot on a bed). Null for bare ground.
+ */
+export function areaAt(areas: Area[], p: Pt, selectedId?: string | null): Area | null {
+  const hits = areas.filter(a => contains(a, p));
+  if (!hits.length) return null;
+  return hits.sort((a, b) =>
+    Number(b.id === selectedId) - Number(a.id === selectedId) ||
+    Number(isPlanting(b)) - Number(isPlanting(a)) ||
+    areaM2(a) - areaM2(b))[0];
+}
