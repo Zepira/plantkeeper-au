@@ -21,6 +21,7 @@ import type { PlantRecord } from '../domain/schema';
 import type { Climate } from '../domain/types';
 import { PlantGlyph } from './icons';
 import { Header } from './kit';
+import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
 import { F, T, card, chip, round, text } from './theme';
 
 /*
@@ -56,6 +57,8 @@ export function AreaEditor(props: {
   wants: Want[]; stagger: boolean;
   /** This area's journal notes (M3), and adding one (returns an error message or null). */
   notes: JournalEntry[]; addNote: (text: string, plantingId?: string) => string | null;
+  /** Harvests (M5): what a planting has given and should give, and logging one. */
+  harvestInfo?: (plantingId: string) => HarvestInfo; onLog?: (plantingId: string, grams: number) => string | null; beginner?: boolean;
   onBack: () => void; onChoosePlants: () => void; onOpen: (plantId: string) => void;
 }) {
   const { area, records, climate, today } = props;
@@ -280,6 +283,7 @@ export function AreaEditor(props: {
     <PlantingSheet p={selectedPlanting} spot={selected!.spot} r={records[selectedPlanting.plantId]} area={area} climate={climate} catalogue={props.catalogue}
       issues={issues.filter(i => i.plantingId === selectedPlanting.id)} all={all}
       notes={props.notes.filter(n => n.plantingId === selectedPlanting.id)} addNote={t => props.addNote(t, selectedPlanting.id)}
+      harvest={props.harvestInfo?.(selectedPlanting.id)} onLog={props.onLog && toDay(selectedPlanting.plantedOn) <= toDay(props.today) ? g => props.onLog!(selectedPlanting.id, g) : undefined} beginner={!!props.beginner}
       onChange={next => change(all.map(p => (p.id === next.id ? next : p)))} onAdd={p => { change([...all, p]); setSelected({ id: p.id, spot: 0 }); }}
       onRemove={removeSelected} onClose={() => setSelected(null)} onOpen={() => props.onOpen(selectedPlanting.plantId)} />
   ) : (
@@ -499,9 +503,9 @@ function Health({ issues, records, onPick }: { issues: PlanIssue[]; records: Rec
 }
 
 /* ---------- The selected planting ---------- */
-function PlantingSheet({ p, spot, r, area, climate, catalogue, issues, all, notes, addNote, onChange, onAdd, onRemove, onClose, onOpen }: {
+function PlantingSheet({ p, spot, r, area, climate, catalogue, issues, all, notes, addNote, harvest, onLog, beginner, onChange, onAdd, onRemove, onClose, onOpen }: {
   p: Planting; spot: number; r: PlantRecord; area: Area; climate: Climate; catalogue: PlantRecord[]; issues: PlanIssue[]; all: Planting[];
-  notes: JournalEntry[]; addNote: (text: string) => string | null;
+  notes: JournalEntry[]; addNote: (text: string) => string | null; harvest?: HarvestInfo; onLog?: (grams: number) => string | null; beginner: boolean;
   onChange: (p: Planting) => void; onAdd: (p: Planting) => void; onRemove: () => void; onClose: () => void; onOpen: () => void;
 }) {
   const g = inGround(p, r, climate), pick = picksOf(p, r, climate);
@@ -578,6 +582,13 @@ function PlantingSheet({ p, spot, r, area, climate, catalogue, issues, all, note
           </>
         )}
         {isPinned(p) && <Text style={text.small}>Auto-arrange leaves pinned plants where they are.</Text>}
+        {harvest && (
+          <View style={{ gap: 6 }}>
+            <Text style={text.strong}>Harvest</Text>
+            <Text style={text.small}>{harvestLine(harvest, beginner)}</Text>
+            {onLog ? <QuickLog key={p.id} label={r.identity.names.au} onLog={onLog} /> : null}
+          </View>
+        )}
         <PlantNotes key={p.id} notes={notes} addNote={addNote} />
       </ScrollView>
     </View>
