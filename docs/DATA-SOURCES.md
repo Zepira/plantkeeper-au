@@ -45,6 +45,7 @@ Every source a plant record, the consumption data or the reference calendar cite
 - **starting point**: draft from it, cite it, check every value for Australia (OpenFarm, USDA PLANTS).
 - **cross-check only**: read to check a value, never cited as the source of one (Gardenate, Yates, The Seed Collection, PFAF web pages, FAO EcoCrop, Food Plants International). `npm run plants:check` refuses them.
 - **dont-use**: Practical Plants, the PFAF database download, Permapeople.
+- **needsPermission** (a flag on any source): its terms need written consent. `npm run release:check` blocks deploys while shipped data cites it, until `permission: { grantedOn, by }` is recorded (ADR 0006).
 
 Many "source" entries reserve all rights or allow only personal or non-commercial use. We take facts only (temperatures, distances, months, yes/no toxicity), cited, never wording, charts or tables. Before launch, a person should confirm this is acceptable for a paid app, especially for ABC, SGA, ASPCA and the council sowing guides (`docs/DATA-GAPS.md`). Hort Innovation forbids use without written consent; see the consumption section of DATA-GAPS.
 
