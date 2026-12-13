@@ -6,6 +6,7 @@ kinds: [hand pollinate]
 sources: []
 confidence: low
 verified: false
+diagram: hand-pollinate
 ---
 Zucchini, pumpkins, cucumbers and melons have separate male and female flowers. If small fruit shrivel and rot before growing, the flowers probably weren't pollinated.
 

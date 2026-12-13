@@ -6,6 +6,7 @@ kinds: [stake or trellis, tie in]
 sources: []
 confidence: low
 verified: false
+diagram: tie-in
 ---
 1. Put stakes or a trellis in at planting time, so you don't spear roots later.
 2. Use a stake that will be as tall as the grown plant, pushed firmly into the soil.

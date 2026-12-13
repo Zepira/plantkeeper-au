@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Learn diagrams
+
+- Simple drawings in four how-tos: pinching out, tying in with a figure eight, hand pollinating, and thinning seedlings.
+
 ## Unreleased: delete my account
 
 - **Delete my account** (About us › Your account): removes your plan, gardens, plants, jobs, journal and harvests, then your sign-in. It says first that the older PlantKeeper app's sign-in ends too. You confirm by typing DELETE, and if you signed in a while ago you're asked to sign in again first.
