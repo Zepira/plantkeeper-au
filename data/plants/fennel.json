@@ -1,0 +1,497 @@
+{
+  "id": "fennel",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Florence fennel",
+      "aliases": [
+        "Bulb fennel",
+        "Fennel",
+        "Finocchio"
+      ]
+    },
+    "latin": "Foeniculum vulgare var. azoricum",
+    "family": "Apiaceae",
+    "kind": "vegetable",
+    "colour": "#A9BC8C"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 8,
+        "germTempC": [
+          10,
+          24
+        ],
+        "germDays": [
+          7,
+          10
+        ],
+        "notes": "Sow in a shallow trench and thin to 30 cm once the seedlings are up. Fennel dislikes being moved."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant young seedlings without disturbing the roots, in a furrow you can fill in later. Root damage makes it bolt."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 5,
+        "sowDepthMm": 6,
+        "germTempC": [
+          10,
+          24
+        ],
+        "germDays": [
+          7,
+          10
+        ],
+        "notes": "Use deep cells and plant out small; transplant shock often makes it run to seed."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 45
+    },
+    "squares": 1,
+    "heightCm": [
+      60,
+      90
+    ],
+    "spreadCm": [
+      30,
+      45
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      6.5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 27,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water evenly so the soil never dries out.",
+      "why": "A dry spell shocks fennel into flowering instead of making a bulb.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "sowing",
+        "weeks": 6
+      },
+      "howTo": "As the base starts to swell, mound soil or mulch up around it, filling in the furrow.",
+      "why": "Blanches the bulb so it's paler and milder, and steadies the top-heavy plant.",
+      "skill": "easy"
+    },
+    {
+      "kind": "side dress",
+      "when": {
+        "after": "sowing",
+        "weeks": 6
+      },
+      "howTo": "When the bulb starts forming, scatter a little nitrogen-rich fertiliser or compost along the row and water it in.",
+      "why": "Fennel needs only moderate feeding, timed for when the bulb grows.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check for snails and slugs at the base and aphids on the fronds; hand-pick or hose them off.",
+      "why": "Snails and slugs love the tender stems.",
+      "skill": "easy"
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "whole life"
+      },
+      "howTo": "Cut off any flower stems as soon as they appear, and pull bolted plants before they set seed.",
+      "why": "Keeps the bulb growing, and fennel seed can turn into a weed in bushland.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 85,
+    "pickWeeks": 3,
+    "successionWeeks": 3,
+    "signs": "Bulb firm and about 8–10 cm across; pick young fronds any time.",
+    "how": "Cut just below the bulb, leaving the root in; it may sprout small leafy shoots but won't make another bulb.",
+    "storage": "Trim the fronds and keep the bulb in a bag in the fridge.",
+    "keepsDays": [
+      5,
+      14
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": [
+      {
+        "id": "tomato",
+        "why": "Fennel is said to release substances that hold back tomato growth.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "bulb",
+      "fronds",
+      "seeds"
+    ],
+    "uses": "Shaved raw into salads, roasted, braised or in soups; the fronds work like dill and the seeds as a spice.",
+    "mealTags": [
+      "salad",
+      "roast",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3,
+      "high": 5,
+      "per": "each",
+      "gramsPerUnit": 350,
+      "estimatedOn": "2026-12-13",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat. Never eat wild 'fennel' you can't identify: hemlock, a poisonous weed in the same family, looks similar."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy to grow, but it bolts readily if it's hot, dry or disturbed. Common fennel is a weed in parts of Australia, so never let it seed.",
+    "mistakes": [
+      "Sowing so the bulb forms in hot weather, so it bolts.",
+      "Letting the soil dry out.",
+      "Moving seedlings roughly or planting old ones.",
+      "Letting bolted plants flower and drop seed."
+    ],
+    "firstYear": "Sow as the weather cools, keep the soil moist, earth up the swelling bulbs and pick them young. In Tasmania fennel is a declared weed: check your state's rules before you grow it."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#8DAE6C",
+        "#C9D6AE"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      0.2,
+      0.3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "seed"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/florence-fennel/9636736",
+          "checked": "2026-12-13",
+          "note": "Foeniculum vulgare var. azoricum, Apiaceae."
+        },
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=FOVU",
+          "checked": "2026-12-13",
+          "note": "Species Foeniculum vulgare (sweet fennel); biennial or perennial, grown as an annual for the bulb."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fennel",
+          "checked": "2026-12-13",
+          "note": "Aliases Florence fennel, finocchio."
+        }
+      ],
+      "life": [
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=FOVU",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/fennel-anise-aniseed/",
+          "checked": "2026-12-13",
+          "note": "Spreads by seed; cultivated forms can escape; remove spent flower heads before seed set."
+        }
+      ],
+      "start": [
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/fennel-in-the-garden.php",
+          "checked": "2026-12-13",
+          "note": "6 mm deep; up in 7–10 days at soil 10–24 °C; start 4–6 weeks ahead; direct seeding often better (transplant shock)."
+        },
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=15760",
+          "checked": "2026-12-13",
+          "note": "Sow direct about 8 mm deep; dislikes transplanting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch-autumn-vegies/9436142",
+          "checked": "2026-12-13",
+          "note": "Seedlings planted in a deep furrow."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/a-little-ray-of-sunshine/10481018",
+          "checked": "2026-12-13",
+          "note": "Seedlings about 30 cm apart."
+        },
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/fennel-in-the-garden.php",
+          "checked": "2026-12-13",
+          "note": "Rows 45 cm; thin to 20–30 cm."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/vegetables/florence-fennel/grow-your-own",
+          "checked": "2026-12-13",
+          "note": "30 cm each way; up to three plants in a 40 cm container. Height, spread and root depth are our estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/fennel-in-the-garden.php",
+          "checked": "2026-12-13",
+          "note": "Full sun; pH 6.5–8; loamy, well-drained, rich soil; don't let it dry out."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch-autumn-vegies/9436142",
+          "checked": "2026-12-13",
+          "note": "Loose, well-worked soil."
+        },
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=15760",
+          "checked": "2026-12-13",
+          "note": "Florence fennel needs better soil and more water than common fennel; dislikes extreme heat or cold."
+        }
+      ],
+      "climate": [
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/fennel-in-the-garden.php",
+          "checked": "2026-12-13",
+          "note": "Bolts in hot weather and long days; soil 10–24 °C to sow."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch-autumn-vegies/9436142",
+          "checked": "2026-12-13",
+          "note": "Planted in autumn in a cool-climate garden."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/vegetables/florence-fennel/grow-your-own",
+          "checked": "2026-12-13",
+          "note": "Cold snaps, root disturbance and dry soil cause bolting. sowMin and growMax are our estimates from these."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/florence-fennel/9636736",
+          "checked": "2026-12-13",
+          "note": "Water regularly; remove flower stems; snails and slugs; cover swelling stems to blanch."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/a-little-ray-of-sunshine/10481018",
+          "checked": "2026-12-13",
+          "note": "Even watering against bolting; bank soil around the bulbs."
+        },
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/fennel-in-the-garden.php",
+          "checked": "2026-12-13",
+          "note": "Nitrogen side-dressing when bulbs form; aphids, thrips, caterpillars."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/florence-fennel/9636736",
+          "checked": "2026-12-13",
+          "note": "10–12 weeks."
+        },
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=15760",
+          "checked": "2026-12-13",
+          "note": "Bulbs ready at about 8 cm across."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/vegetables/florence-fennel/grow-your-own",
+          "checked": "2026-12-13",
+          "note": "Cut below the bulb leaving the root; leafy regrowth, no second bulb. Keeping time is our estimate."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fennel",
+          "checked": "2026-12-13",
+          "note": "Non-toxic to dogs, cats and horses; avoid concentrated fennel oil."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/fennel-anise-aniseed/",
+          "checked": "2026-12-13",
+          "note": "Not generally poisonous to people or stock; hemlock is a poisonous look-alike."
+        },
+        {
+          "id": "tas-nre",
+          "url": "https://nre.tas.gov.au/invasive-species/weeds/weeds-index/declared-weeds-index/fennel",
+          "checked": "2026-12-13",
+          "note": "Declared weed in Tasmania; import, sale and distribution prohibited (exceptions for culinary use)."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/companion-planting/",
+          "checked": "2026-12-13",
+          "note": "Lists fennel among tomato's bad neighbours (garden lore)."
+        }
+      ],
+      "beginner": [
+        {
+          "id": "tas-nre",
+          "url": "https://nre.tas.gov.au/invasive-species/weeds/weeds-index/declared-weeds-index/fennel",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/weeds_herbs_annual_fennel.html",
+          "checked": "2026-12-13",
+          "note": "Archived page lists fennel as a declared noxious weed in Victoria; status not rechecked."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/fennel-anise-aniseed/",
+          "checked": "2026-12-13",
+          "note": "Declared in Tasmania and Victoria; recorded in every state and the ACT."
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/vegetables/florence-fennel/grow-your-own",
+          "checked": "2026-12-13",
+          "note": "Upright with feathery foliage. Colours and timing are Claude's general knowledge."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "medium",
+      "permaculture": "low",
+      "look": "low"
+    },
+    "verified": false,
+    "notes": "Drafted 13 Dec 2026 (batch-e). Weed status: common fennel is a declared weed in Tasmania (sale and distribution prohibited) and, per an archived page, in Victoria; an environmental weed in other states. No source said whether Florence fennel is covered or exempt; a person should check. sowMin 10 and growMax 27 are estimates. No yield source found. Not in the consumption baselines."
+  }
+}

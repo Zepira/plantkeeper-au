@@ -659,6 +659,56 @@
       "licence": "© The Royal Horticultural Society 2026; no reuse terms shown on the page. Facts cited (UK conditions: never for timing).",
       "use": "source",
       "licenceChecked": "2026-12-13"
+    },
+    {
+      "id": "tas-nre",
+      "title": "Declared weeds index (Fennel page)",
+      "publisher": "Tasmanian Government, Department of Natural Resources and Environment Tasmania",
+      "url": "https://nre.tas.gov.au/invasive-species/weeds/weeds-index/declared-weeds-index",
+      "licence": "© State of Tasmania; no licence statement on the page (footer links to a tas.gov.au Disclaimer & Copyright page, which refused automated reading). Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "Official declared-weed status for Tasmania. The tas.gov.au copyright page returned 403: a person should read it."
+    },
+    {
+      "id": "weeds-australia",
+      "title": "Weeds Australia weed profiles",
+      "publisher": "Centre for Invasive Species Solutions",
+      "url": "https://weeds.org.au/",
+      "licence": "© Centre for Invasive Species Solutions; no licence or reuse terms shown on the profile page. Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "National weed profiles with state declaration status, spread and toxicity notes (e.g. fennel). The site's terms page was not opened."
+    },
+    {
+      "id": "abc-organic-gardener",
+      "title": "ABC Organic Gardener magazine plant guides",
+      "publisher": "nextmedia Pty Ltd, under licence from the Australian Broadcasting Corporation",
+      "url": "https://www.organicgardener.com.au/",
+      "licence": "Copyright © 2026 nextmedia Pty Ltd, all rights reserved. Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "Australian organic gardening magazine. Plant pages give few numbers; zone sowing tables were empty on the fennel page."
+    },
+    {
+      "id": "usu-extension",
+      "title": "Utah State University Extension yard and garden fact sheets",
+      "publisher": "Utah State University Extension",
+      "url": "https://extension.usu.edu/yardandgarden/",
+      "licence": "© Utah State University, all rights reserved (usu.edu/copyright: no redistribution or reproduction without permission). Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "US (Utah) peer-reviewed fact sheets, e.g. Fennel in the Garden (Adams and Drost, 2020). Northern hemisphere: use numbers only, low confidence for Australia."
+    },
+    {
+      "id": "region-com-au",
+      "title": "Region (Canberra and regional NSW news): kitchen garden columns",
+      "publisher": "Region Group Pty Ltd",
+      "url": "https://region.com.au/",
+      "licence": "© Region Group Pty Ltd, all rights reserved; facts cited, wording not copied",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "Practising Canberra-region kitchen gardeners writing for a news site (e.g. Joyce Wilkie, 2020, on onion day length). Personal experience, not extension advice: use for local context, low confidence alone."
     }
   ]
 }

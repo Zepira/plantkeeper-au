@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: five more plants
+
+- **Cauliflower, fennel, eggplant, rockmelon and onion** are in the catalogue, with planting times for your postcode, care jobs, harvest signs and neighbours. They're drafts, labelled "Unverified data" until checked. Fennel's page notes that common fennel is a declared weed in Tasmania and a weed elsewhere: cut off its flower stems so it never seeds.
+
 ## Unreleased: better shade estimates
 
 - On the garden map, a tree can be marked **Bare in winter**, so it lets the winter sun through to your beds.
