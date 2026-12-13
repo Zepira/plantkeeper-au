@@ -597,7 +597,7 @@ export default function App() {
       screen = plantings?.gardenId !== current.id ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>
       ) : (
-        <AreaEditor key={`${current.id}-${area.id}-${plantingsLoad}`} garden={current} area={area} plantings={gardenPlantings}
+        <AreaEditor key={`${current.id}-${area.id}-${plantingsLoad}`} garden={current} area={area} plantings={gardenPlantings} casters={casters}
           setPlantings={list => changePlantings(current.id, list)} records={recordsById} catalogue={catalogueRecords} climate={climate}
           household={answers} today={today} wants={wants} stagger={plan.stagger !== false}
           notes={gardenExtras?.journal.filter(e => e.areaId === area.id) ?? []} addNote={(t, plantingId) => addNote({ text: t, areaId: area.id, plantingId })}

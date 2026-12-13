@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: sun checks by season
+
+- When a bed's sun comes from the garden map, the plan's sun check now uses the season each crop grows in. A winter crop behind the house is flagged even if the bed gets plenty of sun in summer. Sun hours you type yourself still win.
+
 ## Unreleased: which onions to grow
 
 - Onion's page now says which kind to buy for where you live: short-day varieties in the north, intermediate in the south.

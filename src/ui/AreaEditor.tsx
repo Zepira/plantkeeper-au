@@ -8,6 +8,7 @@ import {
 
 import { type Want, autoArrange, followOn } from '../domain/arrange';
 import { type PlanIssue, checkPlan, worstByPlanting } from '../domain/checkPlan';
+import { type Casters, areaSun } from '../domain/shade';
 import type { Household, Severity } from '../domain/checks';
 import type { JournalEntry } from '../domain/journal';
 import { type ISODate, addDays, toDay } from '../domain/dates';
@@ -52,6 +53,8 @@ function fitView(a: Area, size: { w: number; h: number }): View2 {
 
 export function AreaEditor(props: {
   garden: Garden; area: Area; plantings: Planting[]; setPlantings: (list: Planting[]) => void;
+  /** The tallest plant in each planting area, for the shade it casts (shade.ts). */
+  casters?: Casters;
   records: Record<string, PlantRecord>; catalogue: PlantRecord[]; climate: Climate; household: Household; today: ISODate;
   /** The plan's chosen plants and how many of each (the tray). */
   wants: Want[]; stagger: boolean;
@@ -99,9 +102,12 @@ export function AreaEditor(props: {
     }).filter(Boolean) as { p: Planting; r: PlantRecord; state: 'in' | 'soon'; f: Footprint[] }[];
   }, [here, day, records, climate]);
 
+  // The map's sun estimate for this area (shade.ts), so the sun check uses the season each crop grows in.
+  const est = useMemo(() => areaSun(area, props.garden, climate.lat, props.casters), [area, props.garden, climate.lat, props.casters]);
   const issues = useMemo(() => checkPlan({
     garden: props.garden, plantings: all, records, climate, household: props.household, today, catalogue: props.catalogue,
-  }).filter(i => i.areaId === area.id), [props.garden, all, records, climate, props.household, today, props.catalogue, area.id]);
+    sun: est ? { [area.id]: est } : undefined,
+  }).filter(i => i.areaId === area.id), [props.garden, all, records, climate, props.household, today, props.catalogue, area.id, est]);
   const worst = useMemo(() => worstByPlanting(issues), [issues]);
 
   // Refs for the gesture callbacks.
