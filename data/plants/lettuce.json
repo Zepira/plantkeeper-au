@@ -47,7 +47,7 @@
     "storage": "Wrapped or in a bag in the fridge.",
     "keepsDays": [3, 7]
   },
-  "yield": null,
+  "yield": { "basis": "per m2 per crop", "low": 2.24, "typical": 2.69, "high": 3.36, "rampYears": 1 },
   "permaculture": { "layer": "groundcover", "functions": [], "zone": 0, "guild": ["beans", "carrot", "radish"], "chopAndDrop": false },
   "neighbours": {
     "companions": [
@@ -81,6 +81,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Leaf lettuce: 20,000, 24,000 and 30,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" },
         { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12" }
@@ -112,7 +113,7 @@
     },
     "confidence": {
       "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
-      "harvest": "high", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
+      "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
     },
     "verified": false,
     "notes": "Climate rules kept from the prototype."

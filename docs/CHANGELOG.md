@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: more yield figures
+
+- Forecasts and Feed my family now cover cucumber, zucchini, lettuce, silverbeet, kale, garlic, spring onion, basil and parsley too. Bean and snow pea figures were revised: snow peas had been too low.
+
 ## Unreleased: delete my account
 
 - **Delete my account** (About us › Your account): removes your plan, gardens, plants, jobs, journal and harvests, then your sign-in. It says first that the older PlantKeeper app's sign-in ends too. You confirm by typing DELETE, and if you signed in a while ago you're asked to sign in again first.

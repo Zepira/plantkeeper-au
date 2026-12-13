@@ -17,7 +17,7 @@ const at = (id: string, plantedOn: string, pid: string, count = 1): Planting => 
   const p = { ...placeAt(get(id), bed, { x: 0, y: 0 }, plantedOn, []), id: pid };
   return p.spots && count > 1 ? { ...p, count, spots: Array.from({ length: count }, (_, i) => ({ x: i * 40, y: 0, pinned: false })) } : p;
 };
-const answers = Answers.parse({ foods: { tomato: 'some', capsicum: 'some', pumpkin: 'some', lettuce: 'some', lemon: 'some' } });
+const answers = Answers.parse({ foods: { tomato: 'some', capsicum: 'some', pumpkin: 'some', coriander: 'some', lemon: 'some' } });
 const estimate = estimateConsumption(answers, MODEL_DATA, 2);
 const storage = new Set(MODEL_DATA.baselines.foods.filter(f => f.storage).map(f => f.id));
 const TODAY = '2026-10-01';
@@ -73,9 +73,9 @@ describe('feed my family', () => {
       expect(s.m2).toBeGreaterThan(0);
       expect(s.m2).toBeLessThanOrEqual(10);
     }
-    // Lettuce and lemon have no yield figure: named, not suggested.
-    expect(pic.noFigures).toEqual(expect.arrayContaining(['lettuce', 'lemon']));
-    expect(pic.suggestions.some(s => s.plantId === 'lettuce')).toBe(false);
+    // Coriander and lemon have no yield figure: named, not suggested.
+    expect(pic.noFigures).toEqual(expect.arrayContaining(['coriander', 'lemon']));
+    expect(pic.suggestions.some(s => s.plantId === 'coriander')).toBe(false);
   });
   it('builds 52 weeks for the chart', () => {
     expect(pic.weeks).toHaveLength(HORIZON);
@@ -84,7 +84,7 @@ describe('feed my family', () => {
     expect(pic.weeks.every(w => w.need > 0)).toBe(true);
   });
   it('works out ground and timing from the plant data', () => {
-    expect(kgPerM2(get('basil'))).toBeNull();
+    expect(kgPerM2(get('mint'))).toBeNull();
     const t = kgPerM2(get('tomato'))!;
     expect(t).toBeGreaterThan(0);
     expect(m2ForAll(10 * t, get('tomato'))).toBeCloseTo(10);

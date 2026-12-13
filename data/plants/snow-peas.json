@@ -46,7 +46,7 @@
     "storage": "In a bag in the fridge.",
     "keepsDays": [5, 10]
   },
-  "yield": { "basis": "per m2 per crop", "low": 0.2, "typical": 0.45, "high": 0.7, "rampYears": 1 },
+  "yield": { "basis": "per m2 per crop", "low": 0.67, "typical": 0.97, "high": 1.57, "rampYears": 1 },
   "permaculture": { "layer": "vine", "functions": ["nitrogen fixer", "mulch or biomass"], "zone": 1, "guild": ["lettuce", "beetroot"], "chopAndDrop": true },
   "neighbours": {
     "companions": [
@@ -115,7 +115,7 @@
         { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "First pick 8 to 12 weeks after planting, picking for 8 to 10 weeks." },
         { "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }
       ],
-      "yield": [{ "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "Commercial snow pea yields 2 to 7 t/ha, converted to kg/m²; typical is the midpoint." }],
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Pod peas (low and high): 6,000, 9,000 and 14,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }, { "id": "lsu-agcenter-yields", "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields", "checked": "2026-12-13", "note": "Snow peas: 65 lb per 100 ft row, about 0.97 kg per metre of row (the typical here, at rows about a metre apart)." }, { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-13", "note": "Commercial snow pea yields 2 to 7 t/ha: lower than garden figures, kept as a cross-check." }],
       "neighbours": [{ "id": "sga", "url": "https://www.sgaonline.org.au/peas/", "checked": "2026-12-12" }],
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Pisum sativum is not on the ASPCA list." }]
     },

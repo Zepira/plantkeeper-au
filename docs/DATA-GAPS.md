@@ -23,10 +23,15 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 ## Yields and forecasts (M5)
 
-- Only 13 of 48 plants have a `yield` block, all low confidence, most from US extension tables. Herbs, leafy greens (lettuce, silverbeet, kale), zucchini, cucumber, garlic, spring onion and every fruit tree have none, so they get no forecast. This is the "Compile the yield table" task.
-- Snow peas, `yield` 0.2–0.7 kg per m² per crop: gives 18–63 g for a 30 cm patch of 6 plants, which looks low for home-grown snow peas. Check against an Australian or per-plant figure.
+- 24 of 48 plants now have a `yield` block (11 added 13 Dec 2026), all low confidence. The new ones come mostly from UVM's per-acre commercial figures, which understate intensive beds, plus Cornell, LSU and Queensland DAF (garlic).
+  - Still none: the fruit trees (lemon, lime, apple, fig, mulberry, feijoa, passionfruit) and most herbs and flowers.
+  - Citrus: Queensland DAF's citrus summary gives 150–180 kg per tree at maturity, but that's for commercial orchards of citrus in general, so it isn't used.
+  - Pages to read by hand, because they refused automated reading: the NSW DPI Eureka SL lemon primefact (per-tree kg tables), the NT passionfruit FG3 and the Queensland passionfruit growing guide (Rigden 2011).
+  - Silverbeet has one figure (Cornell 1.5 lb per plant), with no range. The Cornell PDF lost some characters when its text was extracted, so check it visually.
+  - Lettuce has no head weight. Kale, basil and parsley have only commercial per-acre figures.
+- Snow peas: now 0.67–1.57 kg per m² (UVM pod peas, LSU 0.97 kg per metre of row). The earlier 0.2–0.7 was a commercial Australian range and stays cited as a cross-check. UVM's "pod" and "snap" labels don't say which is snow pea.
 - Asparagus, 0.18–0.45 kg per m²: a single crown at 30 cm spacing forecasts 22–54 g in year 3. Plausible for one crown, but check whether the figure is per m² of bed or per m² of crowns.
-- Beans, `yield` low = typical = high = 0.11 kg per plant: one figure, no range. Find a low and high.
+- Beans: now per m² (0.45–1.95: UVM snap beans, with Cornell's 8 lb per 10 ft row at 24 in rows as the high). LSU's bean bushel weights are inconsistent between bush and pole beans.
 - Forecasts for "per plant" and "per m² per crop" crops scale down when the season cuts picking short (weeks picked ÷ `harvest.pickWeeks`). Plants that are picked once ignore it. Check this suits carrots and beetroot, which are "continuous" in the records (see their pick-type gap).
 - Fruit trees in their first years: `rampYears` is set only on asparagus and rhubarb. Trees need it with `per tree per year` figures.
 

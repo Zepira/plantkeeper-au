@@ -145,7 +145,7 @@
       300
     ]
   },
-  "yield": null,
+  "yield": { "basis": "per m2 per crop", "low": 0.4, "typical": 0.6, "high": 0.8, "rampYears": 1 },
   "permaculture": {
     "layer": "root",
     "functions": [
@@ -237,6 +237,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/084d017b-9938-42a6-b174-6d5482645326/download/qmdb-crop-summarygarlic.pdf", "checked": "2026-12-13", "note": "QMDB crop summary, garlic: average yields 4–8 t/ha (no average given; typical here is the midpoint), converted to kg/m²." }, { "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Garlic (cross-check): 2,000, 4,000 and 6,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
           "id": "sga",
@@ -341,7 +342,7 @@
       "site": "medium",
       "climate": "low",
       "care": "medium",
-      "harvest": "medium",
+      "harvest": "medium", "yield": "low",
       "permaculture": "low",
       "neighbours": "low",
       "kitchen": "low",
