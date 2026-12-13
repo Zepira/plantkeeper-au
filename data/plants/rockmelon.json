@@ -1,0 +1,512 @@
+{
+  "id": "rockmelon",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Rockmelon",
+      "aliases": [
+        "Cantaloupe",
+        "Muskmelon"
+      ]
+    },
+    "latin": "Cucumis melo (Cantalupensis/Reticulatus Group)",
+    "family": "Cucurbitaceae",
+    "kind": "fruit",
+    "colour": "#C8A06A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 15,
+        "germTempC": [
+          20,
+          30
+        ],
+        "notes": "Sow a few seeds per spot into warm soil once frost is over, then keep the strongest."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant without disturbing the roots, into a mound of compost-rich soil."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 3,
+        "sowDepthMm": 15,
+        "germTempC": [
+          20,
+          30
+        ],
+        "notes": "Useful in cooler areas to get a head start; plant out young, at about 3 weeks, before roots fill the cell."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 180
+    },
+    "squares": 9,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      150,
+      300
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      5.8,
+      6.6
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 18,
+    "growMax": 35,
+    "frostTender": true,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply at the base in the morning, keeping the leaves dry; ease off in the last week before the fruit ripens.",
+      "why": "Steady water sizes the fruit; wet leaves invite mildew, and too much water at the end makes melons less sweet.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Mulch around the plant and under the vines with straw or sugar cane.",
+      "why": "Keeps moisture in, weeds down, and stops fruit sitting on wet soil and rotting.",
+      "skill": "easy"
+    },
+    {
+      "kind": "side dress",
+      "when": {
+        "after": "transplant",
+        "weeks": 3
+      },
+      "howTo": "Before the vines start to run, scatter compost or a little balanced fertiliser around the plant and water it in.",
+      "why": "Builds the vine that will carry the fruit; too much nitrogen gives leaves, not melons.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "after": "flowering",
+        "weeks": 2
+      },
+      "howTo": "Once small fruit are forming, give a second feed or a liquid feed every few weeks.",
+      "why": "Feeds the swelling fruit.",
+      "skill": "easy"
+    },
+    {
+      "kind": "hand pollinate",
+      "when": {
+        "after": "flowering",
+        "weeks": 0
+      },
+      "howTo": "If few bees visit, brush pollen from an open flower onto the centre of the flowers with a tiny melon behind them, early in the morning.",
+      "why": "Melon flowers need insects to move pollen and are only open for a few hours; poor pollination means few or misshapen fruit.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for white powdery patches on leaves, aphids and beetles. Remove badly mildewed leaves and spray early mildew with 1 part milk to 10 parts water.",
+      "why": "Powdery mildew is common in warm, humid weather and weakens the vine before the fruit ripens.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Check ripening melons often: pick when the stalk comes away from the fruit with a gentle push.",
+      "why": "Melons sweeten on the vine and spoil quickly once fully ripe.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 90,
+    "pickWeeks": 4,
+    "signs": "The tendril nearest the fruit dries and hardens, the netted skin turns from green to tan, it smells sweet at the stalk end, and the stalk slips off with a light push.",
+    "how": "Lift the melon and push the stalk sideways with your thumb; a ripe one comes away cleanly.",
+    "storage": "Eat soon after picking, or keep whole in the fridge. Wash the rind before cutting.",
+    "keepsDays": [
+      3,
+      14
+    ]
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.9,
+    "typical": 1.79,
+    "high": 2.24,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover",
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [
+      "sweet-corn"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "sweet-corn",
+        "why": "Corn gives shelter and light shade while the melon vines cover the ground and keep weeds down.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "pumpkin",
+        "why": "Both sprawl widely and share powdery mildew and pests; give each its own space and rotate the family.",
+        "evidence": "practical"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "fruit"
+    ],
+    "uses": "Eaten fresh in slices or cubes, in fruit salads and smoothies, or with prosciutto.",
+    "mealTags": [
+      "snack",
+      "lunchbox",
+      "salad",
+      "drink"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit"
+  },
+  "value": {
+    "band": "low",
+    "retailAud": {
+      "low": 3,
+      "high": 6,
+      "per": "each",
+      "gramsPerUnit": 1500,
+      "estimatedOn": "2026-12-13",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat. Wash the rind before cutting, as the netted skin can carry germs from the soil onto the flesh."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Grows readily in a long hot summer, but takes a lot of space, needs bees, and mildew is common in humid areas.",
+    "mistakes": [
+      "Planting into cold soil before the weather has properly warmed.",
+      "Watering over the leaves in the evening, inviting powdery mildew.",
+      "Picking too early: unripe melons don't sweeten off the vine.",
+      "Spraying insecticide on open flowers and killing the bees that set the fruit."
+    ],
+    "firstYear": "Plant one or two seedlings into a compost mound in the sunniest spot once it's properly warm, mulch under the vines, and wait for the stalk to slip."
+  },
+  "look": {
+    "form": "spreading",
+    "foliage": {
+      "colour": [
+        "#4F6B3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E8C640"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "showy": false
+    },
+    "fruitDisplay": {
+      "colour": "#C9B27A",
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    "yearsToMature": [
+      0.2,
+      0.3
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rockmelon/9672008",
+          "checked": "2026-12-13",
+          "note": "Rockmelon or cantaloupe; Cucumis melo cantaloupensis; Cucurbitaceae."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Muskmelon and true cantaloupe listed as Cucumis melo, Cucurbitaceae."
+        }
+      ],
+      "life": [
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "Warm-season crop; several pickings because fruit set at different times."
+        }
+      ],
+      "start": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "Seed 13–19 mm deep; soil at least 16–18 °C; after frost; transplants crop up to two weeks earlier."
+        },
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "Transplants raised 18–24 days before planting out."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/mini-melons/103198132",
+          "checked": "2026-12-13",
+          "note": "Melon seed needs soil above 20 °C; start in containers in cool areas; sow three, keep the strongest. (Page is about mini watermelons; upper germination temperature is Claude's estimate.)"
+        }
+      ],
+      "space": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "45–60 cm in the row, rows 1.8–2.4 m apart."
+        },
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "60–75 cm in the row, rows 1.5–1.8 m. Height, spread, root depth and pot size are Claude's estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "pH 5.8–6.6, good drainage and water-holding soil; very frost tender."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/tips-for-summer/9434300",
+          "checked": "2026-12-13",
+          "note": "Compost-and-manure mound for drainage; cropped with about six hours of sun under corn."
+        }
+      ],
+      "climate": [
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "Best at 18–35 °C; growth slows above 35 °C or below 10 °C; even mild frost injures it."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "Best average air 18–24 °C; plant after frost into soil of 16–18 °C."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/powdery-mildew/13544994",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew is more common in humid areas and warm, wet weather; cucurbits are main hosts (humidTender)."
+        }
+      ],
+      "care": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "Drip or morning watering; extra water at fruit set, less in the last week for sweetness; mulch cuts fruit rot; side-dress before vines run and after bloom; too much nitrogen gives vine; poor bee pollination is a common cause of few fruit; aphids, cucumber beetles."
+        },
+        {
+          "id": "beeaware",
+          "url": "https://beeaware.org.au/pollination/pollinator-reliant-crops/melons/",
+          "checked": "2026-12-13",
+          "note": "Flowers self-fertile but need insects to move pollen; without pollinators little or no crop; pollen can only be taken up for a few morning hours."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/powdery-mildew/13544994",
+          "checked": "2026-12-13",
+          "note": "Keep leaves dry, water in the morning, remove bad leaves, milk spray 1:10."
+        },
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "Insecticides on open flowers harm pollinators."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rockmelon/9672008",
+          "checked": "2026-12-13",
+          "note": "About 12–14 weeks; nearest tendril dries and hardens; ripe fruit pulls easily off the vine."
+        },
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/cantaloupe-muskmelon-production",
+          "checked": "2026-12-13",
+          "note": "Pick at full slip; several pickings; refrigerate, keeps 14–21 days in cool storage."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "30–35 days from pollination; full slip means full sugar."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-13",
+          "note": "Muskmelon: 8,000, 16,000 and 20,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Cucumis melo (muskmelon, true cantaloupe, casaba and honeydew) listed as non-toxic to dogs; also on the cat list and the horse non-toxic list. Chickens aren't covered."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-13",
+          "note": "Casaba melon (Cucumis melo) in the non-toxic to horses section."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/tips-for-summer/9434300",
+          "checked": "2026-12-13",
+          "note": "Rockmelon grown in a gap in a corn block: corn shelters it, melon leaves suppress weeds."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "Don't follow melons with watermelon, cucumber, squash or pumpkin for three years (shared problems)."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rockmelon/9672008",
+          "checked": "2026-12-13",
+          "note": "Trailing cucurbit vine. Colours, form and timing are Claude's general knowledge."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "medium",
+      "care": "medium",
+      "harvest": "medium",
+      "yield": "low",
+      "safety": "medium",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low",
+      "look": "low"
+    },
+    "verified": false,
+    "notes": "Drafted 13 Dec 2026. No full Australian growing guide could be read (SGA has no melon page; NT and Qld DPI pages refused automated reading), so start, space and climate lean on US extension pages. sowMin 18 °C is Claude's setting from the soil and air temperatures cited. Pot size and spread are estimates. Yield is US commercial."
+  }
+}

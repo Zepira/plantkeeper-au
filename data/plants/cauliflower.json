@@ -1,0 +1,516 @@
+{
+  "id": "cauliflower",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Cauliflower",
+      "aliases": [
+        "Cauli"
+      ]
+    },
+    "latin": "Brassica oleracea (Botrytis Group)",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#D6CFAE"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Choose sturdy young seedlings, not overgrown ones; a check in growth can stop a good head forming."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 6,
+        "sowDepthMm": 6,
+        "notes": "Sow one or two seeds per cell, keep warm and moist, and plant out with 4–5 true leaves."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "sowDepthMm": 10,
+        "notes": "Works in a well-prepared bed, but punnets give more even plants and easier timing."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 60
+    },
+    "squares": 2,
+    "heightCm": [
+      40,
+      70
+    ],
+    "spreadCm": [
+      50,
+      80
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 35,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      6.5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 25,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply so it reaches the roots, and never let the bed dry out.",
+      "why": "Dry spells are the most common reason cauliflowers fail to make a head.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "transplant",
+        "weeks": 0
+      },
+      "howTo": "Cover with fine insect netting on hoops from the day you plant.",
+      "why": "Keeps cabbage white butterflies from laying the eggs that hatch into green caterpillars.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Spread mulch around the plants, clear of the stems; pull it back or water under it.",
+      "why": "Keeps the shallow roots cool and moist.",
+      "skill": "easy"
+    },
+    {
+      "kind": "side dress",
+      "when": {
+        "after": "transplant",
+        "weeks": 3
+      },
+      "howTo": "Scatter a little compost or balanced fertiliser around each plant, away from the stem, and water it in.",
+      "why": "Cauliflower is a hungry crop, but too much nitrogen gives leaves instead of a head.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in a weak liquid feed such as seaweed, worm wee or fish emulsion.",
+      "why": "Steady feeding keeps growth going, which the head needs.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look under the leaves for green caterpillars and aphids; pick off caterpillars or spray Bt.",
+      "why": "Caterpillars can strip a young plant in days.",
+      "skill": "easy"
+    },
+    {
+      "kind": "tie in",
+      "when": {
+        "after": "transplant",
+        "weeks": 8
+      },
+      "howTo": "When the small white head shows, fold or tie the outer leaves over it with soft twine.",
+      "why": "Shades a white head so it stays creamy, and shields it from frost. Coloured types don't need it.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 84,
+    "pickWeeks": 3,
+    "successionWeeks": 3,
+    "signs": "Head firm, tight and well formed, before the curd starts to loosen or go grainy.",
+    "how": "Cut the stem below the head with a sharp knife, keeping a few leaves to protect it.",
+    "storage": "In a bag in the fridge.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": {
+    "basis": "per plant",
+    "low": 0.45,
+    "typical": 0.8,
+    "high": 1.1,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "sage",
+        "why": "Said to put cabbage white butterflies off laying.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "mint",
+        "why": "Said to deter cabbage white butterflies; keep it in a pot nearby so it doesn't spread.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "nasturtium",
+        "why": "Said to draw aphids away from brassicas.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "beetroot",
+        "why": "A traditional pairing that shares a bed without competing much.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "lettuce",
+        "why": "Quick lettuce fills the gaps while the cauliflowers are small.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "strawberry",
+        "why": "Traditionally kept apart from brassicas.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "tomato",
+        "why": "Traditionally kept apart from brassicas.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "garlic",
+        "why": "Said to hold back brassica growth.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "head",
+      "stem",
+      "young leaves"
+    ],
+    "uses": "Roasted, in cauliflower cheese, curries and soups, mashed or riced, or raw in salads and pickles.",
+    "mealTags": [
+      "roast",
+      "soup",
+      "stir-fry",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3,
+      "high": 7,
+      "per": "each",
+      "gramsPerUnit": 1000,
+      "estimatedOn": "2026-12-13",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat."
+  },
+  "beginner": {
+    "score": 2,
+    "reason": "The fussiest brassica: heat, cold snaps, dry soil or a check in growth can all stop a good head forming.",
+    "mistakes": [
+      "Planting late, so the head forms in hot weather and turns loose or grainy.",
+      "Letting the soil dry out.",
+      "Planting old, root-bound seedlings.",
+      "Leaving plants unnetted for the cabbage white butterfly.",
+      "Too much nitrogen, giving big leaves and a small head."
+    ],
+    "firstYear": "Plant sturdy seedlings early in the cool season, net them, keep them well watered and fed, and try a quick or mini variety first."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#6F8E86",
+        "#9AB2A6"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      0.23,
+      0.35
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=BROL",
+          "checked": "2026-12-13",
+          "note": "Species Brassica oleracea; the Botrytis Group name is from general knowledge and the brief."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/71bb34e3-162a-46a7-bb64-e002a60a014e/download/qmdb-crop-summarycauliflower.pdf",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Grown as an annual; cauliflower makes no side shoots after the head."
+        }
+      ],
+      "start": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Start 5–7 weeks ahead in cells, 3–6 mm deep, warm; plant out at 4–5 true leaves."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430892",
+          "checked": "2026-12-13",
+          "note": "Direct-sown about 1 cm deep."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/petes-patch/9428418",
+          "checked": "2026-12-13",
+          "note": "Buy sturdy seedlings."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bountiful-brassicas/9437310",
+          "checked": "2026-12-13",
+          "note": "About 50 cm apart, rows 60 cm; roots to about 30 cm."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/",
+          "checked": "2026-12-13",
+          "note": "About 40 cm apart."
+        },
+        {
+          "id": "cornell-garden-yields",
+          "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+          "checked": "2026-12-13",
+          "note": "18 in. in the row, rows 24 in. Height, spread and pot size are our estimates."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/",
+          "checked": "2026-12-13",
+          "note": "Sunny and sheltered from strong wind; pH 6.5–7; deep, consistent water."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/71bb34e3-162a-46a7-bb64-e002a60a014e/download/qmdb-crop-summarycauliflower.pdf",
+          "checked": "2026-12-13",
+          "note": "pH about 6.5; light frost tolerated, heavy frost damages; regular irrigation."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "At least 6 h sun; very sensitive to drought."
+        }
+      ],
+      "climate": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/71bb34e3-162a-46a7-bb64-e002a60a014e/download/qmdb-crop-summarycauliflower.pdf",
+          "checked": "2026-12-13",
+          "note": "Best at a mean of 15–20 °C; quality falls above 27 °C; yield loss for each 10 days over 30 °C."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Best curds at 16–18 °C, poorer above 20 °C; 10+ days at 2–10 °C causes buttoning; sensitive near freezing."
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/",
+          "checked": "2026-12-13",
+          "note": "Weekly seaweed or compost tea; cabbage white caterpillars and aphids; water under mulch."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Side-dress 3–4 weeks after planting; blanch by tying leaves when the head is 2.5–5 cm; coloured types need light."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bountiful-brassicas/9437310",
+          "checked": "2026-12-13",
+          "note": "Heavy feeder; too much nitrogen gives leaf instead of head."
+        },
+        {
+          "id": "abc-news",
+          "url": "https://www.abc.net.au/news/2018-08-18/gardening-australia-recap/10128784",
+          "checked": "2026-12-13",
+          "note": "Tie leaves around the head against frost."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/",
+          "checked": "2026-12-13",
+          "note": "12 weeks or more; firm, tight heads; cut with a sharp knife."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/petes-patch/9428418",
+          "checked": "2026-12-13",
+          "note": "Mini cauliflowers ready about 12 weeks after planting. Pick weeks and keeping time are our estimates."
+        }
+      ],
+      "yield": [
+        {
+          "id": "cornell-garden-yields",
+          "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+          "checked": "2026-12-13",
+          "note": "12 lb per 10 ft row of 7 plants, about 0.8 kg a plant (typical)."
+        },
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-13",
+          "note": "Farm yields of 8,000 / 14,000 / 20,000 lb per acre; that low:good:excellent ratio scaled the Cornell figure to low and high."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Brassica oleracea is not on the dog, cat or horse lists, so pets are unknown."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/",
+          "checked": "2026-12-13",
+          "note": "Good and poor companion lists (garden lore)."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/companion-planting/",
+          "checked": "2026-12-13",
+          "note": "Brassica companions: nasturtium said to repel aphids, sage the cabbage white."
+        }
+      ],
+      "look": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "White domed curd inside large leaves. Colours, form and timing are Claude's general knowledge."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "high",
+      "climate": "medium",
+      "care": "medium",
+      "harvest": "medium",
+      "yield": "low",
+      "safety": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low",
+      "look": "low"
+    },
+    "verified": false,
+    "notes": "Drafted 13 Dec 2026 (batch-e). sowMin 10 and growMax 25 are our reading of the Qld DAF and LSU temperatures (buttoning below about 10 °C on young plants; quality falls above 20–27 °C). Days to first pick is from planting seedlings; full-size varieties can take longer. Height, spread, pot size, pick weeks and keeping time are estimates. Not in the consumption baselines."
+  }
+}

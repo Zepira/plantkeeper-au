@@ -29,7 +29,7 @@ npm run build:web      # static site in dist/
 
 ```
 App.tsx                     screens and state (welcome, Start here, settings, your plants, detail, setup, plan)
-data/plants/<id>.json       the plant database: 51 draft records, schema v2, one file each
+data/plants/<id>.json       the plant database: 100 draft records (56 food plants, 44 ornamentals), schema v3, one file each
 data/sources.json           every source, its licence and how we may use it
 data/consumption/           baselines, serves and preserve yields for "Your family's year" and Feed my family
 data/tips/                  beginner tips with conditions

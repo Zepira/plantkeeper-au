@@ -1,0 +1,548 @@
+{
+  "id": "onion",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Onion",
+      "aliases": [
+        "bulb onion",
+        "brown onion",
+        "red onion",
+        "white onion"
+      ]
+    },
+    "latin": "Allium cepa",
+    "family": "Amaryllidaceae",
+    "kind": "vegetable",
+    "colour": "#B08A5B"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lay seedlings along a shallow furrow and cover just the roots. Avoid big, overgrown seedlings: they're more likely to flower early."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 9,
+        "sowDepthMm": 6,
+        "germTempC": [
+          7,
+          35
+        ],
+        "germDays": [
+          7,
+          14
+        ],
+        "needs": [],
+        "notes": "Sow thinly in trays or a seedbed and plant out when about 10 cm tall."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "sowDepthMm": 6,
+        "germTempC": [
+          7,
+          35
+        ],
+        "germDays": [
+          10,
+          14
+        ],
+        "needs": [],
+        "notes": "Sprinkle thinly in a narrow furrow, cover lightly and thin later. Slow, fine seedlings are easily lost to weeds."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 10,
+      "betweenRows": 25
+    },
+    "perSquare": 9,
+    "squares": 1,
+    "heightCm": [
+      40,
+      60
+    ],
+    "spreadCm": [
+      10,
+      20
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6.2,
+      6.8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 7,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": true,
+    "dayLength": "intermediate"
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 4,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil evenly moist while leaves grow, then ease off once the bulbs are swelling and stop when the tops start falling over.",
+      "why": "Roots are shallow and sparse, but wet soil at the end rots bulbs and spoils their keeping.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 5
+      },
+      "howTo": "Thin direct-sown rows to about 10 cm apart; eat the thinnings like spring onions.",
+      "why": "Crowded onions make small bulbs.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 3
+      },
+      "howTo": "Weed by hand, then spread a thin mulch between the rows, keeping it off the bulbs.",
+      "why": "Onions' thin upright leaves can't shade out weeds, and weeds cut the bulb size.",
+      "skill": "easy"
+    },
+    {
+      "kind": "side dress",
+      "when": {
+        "after": "transplant",
+        "weeks": 4
+      },
+      "howTo": "Scatter a little compost or a low-nitrogen fertiliser along the rows and water it in; skip it in a bed already dug with manure.",
+      "why": "Too much nitrogen gives soft, leafy plants and thick necks that don't keep.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look for onion thrips (silvery streaks on leaves) and downy mildew (pale patches with grey fuzz) in damp weather.",
+      "why": "Both are hard to stop once they spread.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 160,
+    "pickWeeks": 3,
+    "signs": "Most of the tops have yellowed and fallen over and the necks have softened.",
+    "how": "Ease the bulbs out with a fork on a dry day, then dry them in the sun or a warm, airy spot until the skins and necks are papery.",
+    "storage": "Trim tops and roots once dry and keep in mesh bags or wire baskets somewhere cool, dry and dark.",
+    "keepsDays": [
+      30,
+      240
+    ]
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 3.4,
+    "typical": 4.5,
+    "high": 5.6,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "root",
+    "functions": [
+      "pest confuser"
+    ],
+    "zone": 1,
+    "guild": [
+      "lettuce"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "lettuce",
+        "why": "Quick lettuce fits between young onion rows and is picked before the onions need the room.",
+        "evidence": "practical"
+      }
+    ],
+    "apart": [
+      {
+        "id": "beans",
+        "why": "Said to hold back beans.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "sweet-corn",
+        "why": "Said not to grow well together; tall corn would also shade the onions.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "bulb",
+      "young green leaves"
+    ],
+    "uses": "The base of most savoury cooking; red and mild white onions raw in salads.",
+    "mealTags": [
+      "sauce",
+      "soup",
+      "roast",
+      "stir-fry",
+      "salad",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "roots and storage"
+  },
+  "value": {
+    "band": "low",
+    "retailAud": {
+      "low": 2,
+      "high": 4.5,
+      "per": "kg",
+      "estimatedOn": "2026-12-13",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Safe for people to eat. Keep bulbs, scraps and plants away from dogs, cats and horses: onion damages their red blood cells."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Seedlings are easy to plant, but onions take about half a year, need weeding, and fail if the variety doesn't suit your area's day length.",
+    "mistakes": [
+      "Growing a variety meant for another part of Australia, so it never bulbs or bulbs tiny.",
+      "Planting at the wrong time, so plants flower (bolt) instead of bulbing.",
+      "Letting weeds crowd the rows.",
+      "Too much nitrogen or water late in the season, so bulbs rot or won't keep."
+    ],
+    "firstYear": "Buy seedlings of a variety labelled for your region, plant them as the weather cools, and keep the rows weeded."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#6F8F78"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      0.4,
+      0.67
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "QMDB crop summary, onions: bulb onions are Allium cepa; brown, red and white types."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Bulbs in the first year, flowers and seeds in the second; grown as an annual."
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Seed in beds or punnets, transplant at about 10 cm; direct-sown seed emerges in about two weeks; lay seedlings with roots just covered."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-onions/13881170",
+          "checked": "2026-12-13",
+          "note": "Seed or seedlings both work; overdeveloped seedlings can flower early."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene4983.html",
+          "checked": "2026-12-13",
+          "note": "US: seed about 6 mm deep, germinates 7–35 °C, start 8–10 weeks before planting out."
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "10–15 cm apart in rows 20–30 cm apart."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene4983.html",
+          "checked": "2026-12-13",
+          "note": "About 10 cm apart for large bulbs."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-onions/13881170",
+          "checked": "2026-12-13",
+          "note": "Full sun, good drainage, pH around 6.5, not too much nitrogen."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Sunny, open spot with well-drained soil."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene4983.html",
+          "checked": "2026-12-13",
+          "note": "pH 6.2–6.8."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Shallow sparse roots; seedlings need low-salt water, older plants tolerate more."
+        }
+      ],
+      "climate": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Day-length types: short day (10–12 h, Queensland and NSW, north of about 35°), intermediate (13–14 h, south of about 35°), and late southern types that need 15 h or more. Southern long-day types don't bulb in Queensland. Cold spells of 9–13 °C trigger bolting in larger plants. Prefers a cool, dry climate."
+        },
+        {
+          "id": "region-com-au",
+          "url": "https://region.com.au/notes-from-the-kitchen-garden-the-multilayered-appeal-of-onions/382442/",
+          "checked": "2026-12-13",
+          "note": "Canberra kitchen gardener: intermediate or short-day onions suit Canberra; sowing too early makes onions flower in their first year."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-onions/13881170",
+          "checked": "2026-12-13",
+          "note": "Needs a long, cool growing season; start as the weather cools."
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Thin direct-sown rows; downy mildew in damp weather; onion thrips; white rot; manured bed needs no more fertiliser."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-onions/13881170",
+          "checked": "2026-12-13",
+          "note": "Excess nitrogen gives soft, leafy growth."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene4983.html",
+          "checked": "2026-12-13",
+          "note": "Even moisture, mulch, weed well."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Six to eight months from sowing; ready when leaves dry and fall; sun-cure then store in mesh bags; early varieties store poorly, brown storage types keep well."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-onions/13881170",
+          "checked": "2026-12-13",
+          "note": "About six months in the ground; harvest as leaves yellow and die back; store dry and dark."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Short-day onions have a shorter shelf life; red onions keep 3–4 months in good conditions."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-13",
+          "note": "Onions, dry bulb: 30,000, 40,000 and 50,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Cross-check: Australian state commercial averages 2008–09 of about 32–62 t/ha (3.2–6.2 kg/m²)."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Keep away from corn and beans; said to repel pests around the garden."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene4983.html",
+          "checked": "2026-12-13",
+          "note": "A good intercrop with early greens."
+        }
+      ],
+      "permaculture": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Brown onions for cooking; red and mild short-day onions eaten raw in salads."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
+          "checked": "2026-12-13",
+          "note": "Allium cepa: toxic to dogs, cats and horses (N-propyl disulfide; red blood cell damage and anaemia). No entry for chickens."
+        }
+      ],
+      "beginner": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Choosing a variety that doesn't suit the climate is a common cause of failure; wrong timing causes bolting."
+        }
+      ],
+      "look": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Leaves dry and fall over at maturity. Colours, form and growth rate are Claude's general knowledge."
+        }
+      ]
+    },
+    "fieldSources": {
+      "climate.dayLength": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Set to the middle type; the right type depends on latitude (see notes)."
+        },
+        {
+          "id": "region-com-au",
+          "url": "https://region.com.au/notes-from-the-kitchen-garden-the-multilayered-appeal-of-onions/382442/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety.pets": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
+          "checked": "2026-12-13"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "harvest": "high",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "high",
+      "beginner": "low",
+      "look": "low"
+    },
+    "verified": false,
+    "notes": "Onions bulb when the days grow long enough, so the variety must suit how far north or south you live. Australian sources describe three groups: short-day varieties for the north and warm areas (Queensland, northern NSW and the tropics), intermediate varieties for the middle and south (south of about 35°, including Canberra, the southern capitals and inland southern NSW), and later, longer-day varieties in the far south (Tasmania, southern Victoria, and late South Australian crops). Long-day southern onions won't bulb in the north; short-day onions planted in the south bulb too early and stay small. dayLength is set to intermediate as the middle case only. Sow as the weather cools in warm areas, later through the cool months further south; too early risks bolting, too late gives small bulbs. sowMin, growMax and humidTender are Claude's estimates from the sources (cool, dry climate preferred; germinates from about 7 °C; downy mildew in damp weather). daysToFirstPick counts from planting out seedlings; from seed it's about six to eight months. Botanically biennial (bulb in year one, seed in year two), grown as an annual. Rotate: white rot (major in south Queensland) stays in soil for years, so don't follow onions with any onion-family crop in the same bed. ASPCA lists onion under Liliaceae; the current family is Amaryllidaceae."
+  }
+}

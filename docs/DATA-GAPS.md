@@ -17,7 +17,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 ## Look and ornamentals (schema v3, 13 Dec 2026)
 
 - **All 91 plants, look:** every `look` is a draft. Foliage colours, growth rate, years to mature and nursery size are mostly Claude's estimates; each record's `provenance.sources.look` note says what the page read supports. A person should check them against photos and a nursery.
-- **51 food plants, look:** most of the pages already cited say little about appearance (beetroot, coriander, tomato, lettuce, parsley, potato, strawberry, silverbeet, radish, spring onion pages gave almost nothing), so their look is low confidence. A source with appearance data (flower colour, foliage colour and texture, growth rate) would lift this; USDA PLANTS characteristics were empty for broccoli.
+- **Food plants, look:** most of the pages already cited say little about appearance (beetroot, coriander, tomato, lettuce, parsley, potato, strawberry, silverbeet, radish, spring onion pages gave almost nothing), so their look is low confidence. A source with appearance data (flower colour, foliage colour and texture, growth rate) would lift this; USDA PLANTS characteristics were empty for broccoli.
 - **Annual crops, look.yearsToMature:** worked out as 0.8 to 1.2 × days to first pick, in years; the planner should treat annuals by their planting windows instead.
 - **Annual crops, look.flowers:** set to null for crops picked before they flower (lettuce, kale, carrot, broccoli and more); a flowering or bolting state isn't modelled.
 - **Schema, look:** no flower-spike height (kangaroo paw, agapanthus, foxglove, society garlic flower well above their leaves); no per-variety flower colour (roses, camellia, cordyline and bromeliad use one placeholder colour).
@@ -217,6 +217,53 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **AUSNUT licence:** the FSANZ copyright page says CC BY 4.0 for site material but doesn't name AUSNUT; confirm. Note it differs from the Food Composition Database user licence (CC BY-SA 3.0 AU).
 
 ## By plant
+
+### Cauliflower, fennel, eggplant, rockmelon, onion (added 13 Dec 2026)
+
+- Fennel, safety/beginner: common fennel (Foeniculum vulgare) is a declared weed in Tasmania (import, sale and distribution prohibited; NRE page) and listed as a declared noxious weed in Victoria on an archived VRO page (current Victorian status not checked); environmental weed in Qld, NSW and the ACT per secondary sources. No source said whether Florence fennel (var. azoricum) is exempt or covered; check with Tas NRE and Agriculture Victoria before shipping. The app may need to warn or hide fennel by state.
+- Fennel, climate: sowMin 10 and growMax 27 are estimates from US/UK bolting notes (heat, long days, cold snaps) and USU soil temperatures; no Australian source gave temperatures or a sowing calendar. Check against a published Australian calendar.
+- Fennel, yield: no yield figure in Cornell, UVM or other registered yield sources; yield null.
+- Fennel, start: sow depth differs between sources (USU 6 mm, Organic Gardener 8 mm, RHS 15 mm); best beginner method (direct seed vs seedling) is disputed: USU prefers direct seed, ABC presenters plant seedlings in a furrow.
+- Fennel, harvest: time to harvest varies widely (ABC plant finder 10–12 weeks; ABC 2015 episode four to eight weeks after planting seedlings; another ABC episode about 15 weeks from a spring sowing; USU 60–90 days); keepsDays is an estimate.
+- Fennel, space: height, spread and root depth are estimates; no allowed source gave them for Florence fennel.
+- Fennel, neighbours: only tomato (SGA lore) kept apart; prototype keep-aparts for beans and coriander have no source found. Companion claims for fennel (said to inhibit most crops) are lore only.
+- Fennel, safety: ASPCA lists Foeniculum vulgare as non-toxic for dogs, cats and horses; chickens unknown.
+- Cauliflower, climate: sowMin 10 and growMax 25 are our reading of Qld DAF (best at a mean of 15–20 °C, quality falls above 27 °C) and LSU (buttoning after 10+ days at 2–10 °C; curd quality drops above 20 °C). Tropical/heat-tolerant varieties could stretch growMax; none listed.
+- Cauliflower, harvest: days to first pick (84 from seedlings) is from SGA and ABC "12 weeks or more"; full-size, late varieties take much longer (BHG, not cited, says 14–18 weeks). Days from sowing not sourced; consider variety maturity groups (early, mid, late, mini).
+- Cauliflower, yield: Cornell gives about 0.8 kg a plant; low and high scaled from UVM farm yields (US). No Australian home-garden figure.
+- Cauliflower, start: no germination temperature or days from an allowed source (LSU gives only an optimum of 29 °C); germTempC and germDays left out.
+- Cauliflower, space: height, spread and pot size are estimates. Spacing varies (SGA 40 cm, ABC 50 cm with 60 cm rows, ABC mini types six per square metre).
+- Cauliflower, neighbours: dill (SGA brassica companion) and rue not in catalogue; dropped.
+- Cauliflower, care: no "blanch" care kind; blanching is entered as "tie in". A blanch or earth-up kind would also suit fennel (entered as "mulch").
+- Cauliflower, identity: Botrytis Group name not on a fetched page (USDA gives species only); SARE and others use it.
+- NT DAF cauliflower agnotes (daf.nt.gov.au) and the UMN cauliflower page refused automated reading (403). SGA has no fennel growing guide.
+- Eggplant, start.methods: no allowed source gave sowing depth or germination days; left out.
+- Eggplant, climate.sowMin: 18 °C is Claude's setting (SGA: needs more warmth than tomatoes; ABC: soil at least 24 °C to germinate); check against published sowing calendars.
+- Eggplant, climate.humidTender: left unset (ABC Top End page says it fruits through wet and dry); confirm it copes with humid summers.
+- Eggplant, space.heightCm / spreadCm / rootDepthCm / pot: Claude's estimates; no allowed source gave them.
+- Eggplant, safety.toxicParts: leaves, stems and flowers listed from general nightshade knowledge; no source read. Solanum melongena isn't on the ASPCA lists, so pets are unknown.
+- Eggplant, care: Australian pests named only from SGA (caterpillars, thrips, possums, fruit fly) and ABC (aphids); 28-spotted ladybird and mites are likely but not sourced.
+- Eggplant, harvest.pickWeeks: 10 weeks is an estimate; picking runs until the weather cools.
+- Eggplant, neighbours: basil and marigold are traditional only; SGA gives no named companion list.
+- Eggplant, start/climate: NSW DPI eggplant Primefact (dpi.nsw.gov.au) refused automated reading (403); it has climate and spacing figures worth adding.
+- Rockmelon, all groups: no full Australian home-garden guide read. SGA has no melon page (404); NT DAF FG5 rockmelon note and the NT sweet melons page refused (403); Qld DPI eRA rockmelon guide blocked by bot protection. Start, space and climate lean on Clemson and Penn State.
+- Rockmelon, identity.latin: ABC says Cucumis melo cantaloupensis, but Australian netted rockmelons are usually put in the Reticulatus Group; settle the group name.
+- Rockmelon, climate.sowMin: 18 °C is Claude's setting from soil 16–18 °C (Clemson), above 20 °C for melon seed (ABC mini melons page) and a best range of 18–35 °C (Penn State).
+- Rockmelon, start.germTempC: upper value 30 °C is an estimate; germination days not found.
+- Rockmelon, space: squares, spread, root depth and pot size are estimates; trellis growing (with slings) not covered for rockmelon in a source read.
+- Rockmelon, care: Australian pests (pumpkin beetle, fruit fly, 28-spotted ladybird) not sourced; only beetles, rats (ABC) and aphids and cucumber beetles (US) are named.
+- Rockmelon, harvest.signs: rind colour change and smell are general knowledge; only tendril, slip and ease of picking are sourced.
+- Rockmelon, harvest.pickWeeks / keepsDays: 4 weeks is an estimate; keepsDays low end is a guess for home fridges (Penn State gives 14–21 days in cool commercial storage).
+- Rockmelon, neighbours: cucumber prototype listed melon as a companion while this record keeps pumpkin apart for shared mildew; settle cucurbit pairings.
+- Eggplant and rockmelon, yield: UVM per-acre commercial figures converted to kg/m²; the Cornell home-garden sheet's text extraction was scrambled, so its eggplant and muskmelon rows weren't used.
+- Onion, climate.dayLength: the planting engine doesn't use `dayLength` yet (only temperatures), so it can't steer short-day varieties north and intermediate/longer-day varieties south; the record holds one value ("intermediate") as the middle case. Needs a per-region variety recommendation (by latitude: short day north of about 35°, intermediate south of it, per QLD DAF).
+- Onion, climate.dayLength: the "long-day in the far south (Tasmania, southern Victoria)" grouping isn't directly sourced. QLD DAF's QMDB summary says true long-day onions (45°+) aren't really grown in Australia and calls late South Australian varieties "early long day" (15 h+); it names Tasmanian crops as intermediate (e.g. Red Emperor). Southern Harvest's guide reportedly lists Tasmania as long-day only, but its page refused automated reading (HTTP 429). Needs a Tasmanian or Victorian source (Tas NRE, Agriculture Victoria).
+- Onion, climate.sowMin/growMax/humidTender: Claude's estimates (7 °C from the germination minimum; 30 °C because bulbs mature through warm weather; humid-tender from downy mildew and the "cool and dry" preference). No source gives these as engine numbers; check against Australian sowing calendars.
+- Onion, harvest.daysToFirstPick: 160 days from planting out seedlings is inferred from SGA's six to eight months from seed and Cornell's 8–10 weeks to transplant; check against a source that counts from transplanting.
+- Onion, yield: UVM commercial dry-bulb figures (3.4/4.5/5.6 kg/m²) with QLD DAF state averages as a cross-check; home-garden yields likely lower. Needs a home-garden figure (Csortan 2020 or Edmondson 2020).
+- Onion, start.germDays/germTempC: from Cornell (US: 4–5 days, 7–35 °C) and SGA (about two weeks direct-sown); no Australian germination temperature source read.
+- Onion, sources: the NT DITT onion agnote (daf.nt.gov.au …/764.pdf) refused automated reading (403) and the QLD DAF ERA onion info kit pages are behind bot protection; both would help with northern short-day timing.
+- Onion, neighbours: SGA's "good companion that repels pests" claim is traditional; carrot (common lore against carrot fly) left out because no source read here supports it.
 
 ### Sweet corn, broccoli, cabbage (added 13 Dec 2026)
 
