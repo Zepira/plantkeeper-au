@@ -6,6 +6,10 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - Onion's page now says which kind to buy for where you live: short-day varieties in the north, intermediate in the south.
 
+## Unreleased: the five new plants in Feed my family
+
+- Feed my family and Your family's year now count cauliflower, fennel, eggplant, onion and rockmelon. Their amounts are rough estimates for now.
+
 ## Unreleased: five more plants
 
 - **Cauliflower, fennel, eggplant, rockmelon and onion** are in the catalogue, with planting times for your postcode, care jobs, harvest signs and neighbours. They're drafts, labelled "Unverified data" until checked. Fennel's page notes that common fennel is a declared weed in Tasmania and a weed elsewhere: cut off its flower stems so it never seeds.
