@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: delete my account
+
+- **Delete my account** (About us › Your account): removes your plan, gardens, plants, jobs, journal and harvests, then your sign-in. It says first that the older PlantKeeper app's sign-in ends too. You confirm by typing DELETE, and if you signed in a while ago you're asked to sign in again first.
+- The same screen opens from a web link (the site address with `?delete`), for the app stores' deletion requirement.
+
 ## Unreleased: fixes
 
 - Reopening the app on something that no longer exists (a bed or garden deleted on another device, a removed plant or lesson) no longer shows a blank page: it goes back to the nearest screen that still makes sense.
