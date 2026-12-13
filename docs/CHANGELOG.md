@@ -7,6 +7,10 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 - On the garden map, a tree can be marked **Bare in winter**, so it lets the winter sun through to your beds.
 - Fruit trees, corn and other plants taller than 1.5 m now shade the beds behind them in the sun estimate. Deciduous fruit trees let the winter sun through.
 
+## Unreleased: corn, broccoli and cabbage in Feed my family
+
+- Feed my family and Your family's year now count sweet corn, broccoli and cabbage. Their amounts are rough estimates for now.
+
 ## Unreleased: shared plant catalogue
 
 - Nothing changes on PlantKeeper's screens. Behind them, the plant catalogue now also holds 44 ornamentals and how every plant looks through the year, for PlantKeeper's sister app, a 3D garden bed planner. All of it is draft data, labelled "Unverified data" until checked.
