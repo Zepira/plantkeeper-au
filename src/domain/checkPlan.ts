@@ -1,5 +1,5 @@
 import { type Household, type Issue, type IssueCode, type Severity, checkPlanting } from './checks';
-import { type ISODate, addDays, toDay } from './dates';
+import { type ISODate, addDays, fromDay, toDay, yearOf } from './dates';
 import { type Area, type Garden, isPlanting } from './gardenMap';
 import { nextCrops, potOf } from './nextCrop';
 import {
@@ -47,6 +47,37 @@ export interface PlanInput {
   today: ISODate;
   /** The plants to suggest for gaps (usually the catalogue). Without it, gaps aren't checked. */
   catalogue?: PlantRecord[];
+  /** Sun hours worked out from the map (shade.ts areaSun), by area id: the sun check then uses the season each
+   * planting grows in, unless the person typed their own sun hours for the area. */
+  sun?: Record<string, SeasonSun>;
+}
+
+export interface SeasonSun { summer: number; spring: number; winter: number }
+export type SunSeason = keyof SeasonSun;
+
+/** The season a day of the year falls in for the sun check (southern hemisphere): summer from about day 335 to day
+ * 59, winter from about day 152 to day 243, otherwise spring or autumn (the equinox figure). */
+export function sunSeasonOf(doy: number): SunSeason {
+  if (doy >= 335 || doy < 60) return 'summer';
+  if (doy >= 152 && doy < 244) return 'winter';
+  return 'spring';
+}
+
+const SEASON_WORD: Record<SunSeason, string> = { summer: 'in summer', winter: 'in winter', spring: 'in spring and autumn' };
+
+/**
+ * The sun hours to check a planting against, and when: the map's figure for the season in the middle of its time in
+ * the ground, or the area's own sun hours when the person set them (a value equal to the map's equinox figure came
+ * from "Use N h", so the map still decides).
+ */
+export function sunFor(a: Area, est: SeasonSun | undefined, from: ISODate, to: ISODate): { hours: number; when: string } | null {
+  if (est && (a.sunHours == null || a.sunHours === est.spring)) {
+    const mid = fromDay(Math.round((toDay(from) + toDay(to)) / 2));
+    const doy = toDay(mid) - toDay(`${yearOf(mid)}-01-01`) + 1;
+    const season = sunSeasonOf(doy);
+    return { hours: est[season], when: SEASON_WORD[season] };
+  }
+  return a.sunHours != null ? { hours: a.sunHours, when: '' } : null;
 }
 
 export const KEEP_APART_CM = 30;
@@ -110,7 +141,7 @@ export function checkPlan(input: PlanInput): PlanIssue[] {
   const live = all.filter(x => toDay(x.when.to) > t);
 
   // One planting at a time.
-  for (const { p, r, a, f } of live) {
+  for (const { p, r, a, f, when } of live) {
     // Timing, pots and safety (checks.ts).
     const pot = potOf(a);
     const planted = toDay(p.plantedOn) < t;
@@ -134,8 +165,9 @@ export function checkPlan(input: PlanInput): PlanIssue[] {
       }
     }
     // Sun hours.
-    if (a.sunHours != null && r.site.sun !== 'shade-tolerant' && a.sunHours < r.site.sunHoursMin) {
-      add(p, 'too-little-sun', 'warning', `${named(r)} needs at least ${r.site.sunHoursMin} hours of sun a day; this spot gets about ${a.sunHours}.`, `Grow it in a sunnier spot, or choose a plant for part shade.`);
+    const sun = sunFor(a, input.sun?.[a.id], when.from, when.to);
+    if (sun && r.site.sun !== 'shade-tolerant' && sun.hours < r.site.sunHoursMin) {
+      add(p, 'too-little-sun', 'warning', `${named(r)} needs at least ${r.site.sunHoursMin} hours of sun a day; this spot gets about ${sun.hours}${sun.when ? ` ${sun.when}, when it grows` : ''}.`, `Grow it in a sunnier spot, or choose a plant for part shade.`);
     }
   }
 

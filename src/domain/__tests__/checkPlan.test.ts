@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { RECORDS, recordById } from '../../data/catalogue';
-import { type PlanInput, checkPlan, worstByPlanting } from '../checkPlan';
+import { type PlanInput, checkPlan, sunFor, sunSeasonOf, worstByPlanting } from '../checkPlan';
 import type { Area, Garden } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -61,6 +61,22 @@ describe('sun', () => {
     const shady = { ...bed, sunHours: 3 };
     const issues = checkPlan({ garden: garden([shady]), plantings: [plant('tomato', 0, 0)], records, climate: MELB, household: beginner, today: '2026-10-01' });
     expect(issues.find(i => i.code === 'too-little-sun')?.reason).toMatch(/at least 7 hours/);
+  });
+  it('uses the map\'s sun for the season the crop grows in', () => {
+    const sun = { 'bed-1': { summer: 12, spring: 8, winter: 3 } };
+    // Tomato planted in late spring grows through summer: 12 h is plenty.
+    expect(codes(run([plant('tomato', 0, 0, '2026-10-25')], { sun }))).not.toContain('too-little-sun');
+    // Broccoli planted in autumn grows through winter: 3 h is too little, and the reason says when.
+    const winter = run([plant('broccoli', 0, 0, '2026-04-20')], { sun, today: '2026-04-01' }).find(i => i.code === 'too-little-sun');
+    expect(winter?.reason).toMatch(/about 3 in winter, when it grows/);
+  });
+  it('keeps the person\'s own sun hours over the map', () => {
+    const est = { summer: 12, spring: 8, winter: 3 };
+    expect(sunFor({ ...bed, sunHours: 6 }, est, '2026-05-01', '2026-08-01')).toEqual({ hours: 6, when: '' });
+    // "Use 8 h" copied the equinox figure, so the map still decides.
+    expect(sunFor({ ...bed, sunHours: 8 }, est, '2026-05-01', '2026-08-01')?.hours).toBe(3);
+    expect(sunFor(bed, undefined, '2026-05-01', '2026-08-01')).toBeNull();
+    expect([sunSeasonOf(10), sunSeasonOf(180), sunSeasonOf(100), sunSeasonOf(340)]).toEqual(['summer', 'winter', 'spring', 'summer']);
   });
   it('catches a short plant on the south side of a tall one, using the hemisphere', () => {
     // North is up (-y), so south is +y: capsicum 60 cm south of a tomato is in its shade.
