@@ -1459,6 +1459,105 @@
       "confidence": "low",
       "storage": false,
       "season": "summer"
+    },
+    {
+      "id": "broccoli",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 2.5,
+        "typical": 5.0,
+        "high": 7.5
+      },
+      "basis": "The ABS 2024-25 brassica group (cabbage, cauliflower, broccoli and similar, 12.5 g a day) is the only published national figure; ABS doesn't split it by food, and Hort Innovation's split isn't used until its permission is recorded. Assumed broccoli is 40% of the group (5.0 g, about one 400 g head per person every 11 weeks). Low = half, high = 1.5 x typical, because the share is a guess. Low confidence.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Table 1.1, 2024-25: Cabbage, cauliflower, broccoli and similar brassica vegetables (AUSNUT 242), 12.5 g"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "cabbage",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 1.9,
+        "typical": 3.8,
+        "high": 5.6
+      },
+      "basis": "The ABS 2024-25 brassica group (cabbage, cauliflower, broccoli and similar, 12.5 g a day) is the only published national figure; ABS doesn't split it by food, and Hort Innovation's split isn't used until its permission is recorded. Assumed cabbage is 30% of the group (3.8 g, about one 1.5 kg head per person a year). Low = half, high = 1.5 x typical, because the share is a guess. The rest of the group (cauliflower, Brussels sprouts, bok choy and similar) stays in the category total. Low confidence.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Table 1.1, 2024-25: Cabbage, cauliflower, broccoli and similar brassica vegetables (AUSNUT 242), 12.5 g"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": true,
+      "season": "winter"
+    },
+    {
+      "id": "sweet-corn",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 1.0,
+        "typical": 2.0,
+        "high": 4.0
+      },
+      "basis": "ABS 2024-25 doesn't report sweet corn separately (its vegetable groups on the release page don't name it), and Hort Innovation's figure isn't used until its permission is recorded. Assumed about 2 g a day (one cob, about 100 g of kernels, per person every 7 weeks), counted inside the cooking veg category total as before. Low = half, high = twice typical. Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Release page, 2024-25 vegetable groups: no separate sweet corn figure"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
     }
   ]
 }
