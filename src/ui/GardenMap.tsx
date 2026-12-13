@@ -42,12 +42,16 @@ export function GardenMap(props: {
   garden: Garden; save: (g: Garden) => void; onBack: () => void; onPlan: (areaId: string) => void; layoutAreaId?: string;
   /** Today's plants in each area (M2). */
   plantsIn?: Record<string, MiniPlant[]>;
+  /** The garden's latitude, for the shade estimate on a selected bed; absent without a postcode. */
+  lat?: number;
 }) {
   const { width: winW } = useWindowDimensions();
   const wide = winW >= 900;
   const [hist, setHist] = useState<History<Record<string, Area>>>(() => historyOf(props.garden.areas));
   const areas = hist.present;
   const list = useMemo(() => Object.values(areas), [areas]);
+  // The garden as drawn now, for the selected bed's shade estimate (recomputed only when the drawing changes).
+  const drawn = useMemo(() => ({ ...props.garden, areas }), [props.garden, areas]);
   const [selected, setSelected] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -207,7 +211,8 @@ export function GardenMap(props: {
   const planting = list.filter(isPlanting);
   const sheet = adding
     ? <AddAreaSheet onAdd={add} onClose={() => setAdding(false)} />
-    : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id} /> : null;
+    : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
+      garden={drawn} lat={props.lat} /> : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>

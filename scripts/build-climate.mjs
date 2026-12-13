@@ -5,8 +5,8 @@
  *   Postcodes: ABS Postal Areas (POA), ASGS Edition 3, 2021. CC BY 4.0. One point inside each postcode's area.
  *   Climate:   SILO (Queensland Government), gridded daily data, 0.05° (~5 km). CC BY 4.0.
  *              Daily minimum and maximum temperature, rainfall and vapour pressure, 1995–2024, at each point.
- *   Chill:     median winter chill hours (≤ 7.2 °C, May–August) from the daily min/max by Linvill's hourly model
- *              (scripts/chill.mjs says which model and why).
+ *   Chill:     median winter chill hours (≤ 7.2 °C, May–August) from the daily min/max by Linvill's hourly model,
+ *              and median chill portions (Dynamic model) from the same hours (scripts/chill.mjs says which models and why).
  *
  * Run once (about 20–40 minutes; resumable):
  *   1. Download "Postal Areas - 2021 - Shapefile" (POA_2021_AUST_GDA2020_SHP.zip) from
@@ -23,7 +23,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as shapefile from 'shapefile';
 import polylabel from 'polylabel';
-import { chillHours } from './chill.mjs';
+import { chillHours, chillPortionsByYear } from './chill.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith('--') ? [...acc, [a.slice(2), all[i + 1] && !all[i + 1].startsWith('--') ? all[i + 1] : true]] : acc), []));
@@ -38,6 +38,13 @@ const CACHE = path.join(here, '.silo-cache');
 // --out writes elsewhere (for a trial run with --only, so data/climate.json isn't replaced by a handful of postcodes).
 const OUT = args.out && args.out !== true ? path.resolve(String(args.out)) : path.join(here, '..', 'data', 'climate.json');
 fs.mkdirSync(CACHE, { recursive: true });
+
+/**
+ * Postcodes whose pole of inaccessibility falls in a SILO water cell (blank temperatures). [lon, lat] of a point on
+ * land inside the same postcode instead.
+ *   3921 French Island: a cell in the island's interior (57 m); the pole of inaccessibility's cell is open water in SILO.
+ */
+const POINT_ON_LAND = { 3921: [145.40, -38.35] };
 
 function stateOf(pc) {
   const n = Number(pc);
@@ -58,7 +65,7 @@ async function postcodes() {
     const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
     const area = ring => Math.abs(ring.reduce((s, [x1, y1], i) => { const [x2, y2] = ring[(i + 1) % ring.length]; return s + x1 * y2 - x2 * y1; }, 0) / 2);
     const big = polys.slice().sort((a, b) => area(b[0]) - area(a[0]))[0];
-    const [lon, lat] = polylabel(big, 0.001);
+    const [lon, lat] = POINT_ON_LAND[pc] ?? polylabel(big, 0.001);
     out.push({ pc, lat, lon });
   }
   return out;
@@ -123,6 +130,7 @@ function normals(csv, lat) {
     last: common ? median(withFrost.map(a => Math.max(...a))) : null,
     first: common ? median(withFrost.map(a => Math.min(...a))) : null,
     chill: chillHours(lat, days),
+    portions: chillPortionsByYear(lat, days),
   };
 }
 
@@ -136,7 +144,7 @@ async function main() {
       const p = queue.shift();
       try {
         const n = normals(await silo(p.lat, p.lon), p.lat);
-        out[p.pc] = [Math.round(p.lat * 100) / 100, Math.round(p.lon * 100) / 100, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew, n.chill];
+        out[p.pc] = [Math.round(p.lat * 100) / 100, Math.round(p.lon * 100) / 100, stateOf(p.pc), n.tmin, n.tmax, n.frost, n.rain, n.last, n.first, n.dew, n.chill, n.portions];
       } catch (e) {
         failed += 1;
         console.warn(`\n${p.pc}: ${e.message}`);
@@ -149,7 +157,7 @@ async function main() {
   const meta = {
     period: `${FROM}–${TO}`,
     source: 'SILO (Queensland Government) gridded daily climate data, CC BY 4.0; ABS Postal Areas 2021, CC BY 4.0',
-    columns: ['lat', 'lon', 'state', 'tmin[12]', 'tmax[12]', 'frostDays[12]', 'rain[12]', 'lastFrostDoy', 'firstFrostDoy', 'dewpoint[12]', 'chillHours'],
+    columns: ['lat', 'lon', 'state', 'tmin[12]', 'tmax[12]', 'frostDays[12]', 'rain[12]', 'lastFrostDoy', 'firstFrostDoy', 'dewpoint[12]', 'chillHours', 'chillPortions'],
     built: new Date().toISOString().slice(0, 10),
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

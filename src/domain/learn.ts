@@ -13,10 +13,15 @@ import { CareKind } from './schema';
  *   summary: One line for the list.         kinds: [water] (how-tos: the job kinds it explains)
  *   sources: [sga, abc-gardening-australia] ids from data/sources.json; [] when it's general knowledge
  *   confidence: low | medium | high         verified: false (a person sets true, with verifiedBy and verifiedOn)
+ *   diagram: pinch-out                      optional: one of DIAGRAMS, drawn by the app above the steps
  *
  * The body is a small Markdown subset: paragraphs, `## ` headings, `- ` lists, `1. ` steps, and **bold**.
  * Like the plant data, Claude drafts and a person checks; drafts carry the app's "Unverified" label.
  */
+
+/** The simple diagrams the app can draw for a how-to (src/ui/Diagrams.tsx). */
+export const DIAGRAMS = ['pinch-out', 'tie-in', 'hand-pollinate', 'thin'] as const;
+export type Diagram = (typeof DIAGRAMS)[number];
 
 export const LIFE_KINDS = ['sow', 'plant out', 'first pick', 'last pick', 'pull out', 'renew'] as const;
 export const TASK_KINDS: TaskKind[] = [...new Set<TaskKind>([...CareKind.options, ...LIFE_KINDS])];
@@ -41,10 +46,11 @@ export interface LearnDoc {
   verified: boolean;
   verifiedBy?: string;
   verifiedOn?: string;
+  diagram?: Diagram;
   body: Block[];
 }
 
-const KEYS = new Set(['title', 'summary', 'order', 'minutes', 'kinds', 'sources', 'confidence', 'verified', 'verifiedBy', 'verifiedOn']);
+const KEYS = new Set(['title', 'summary', 'order', 'minutes', 'kinds', 'sources', 'confidence', 'verified', 'verifiedBy', 'verifiedOn', 'diagram']);
 
 /** Turns the body's Markdown subset into blocks. */
 export function parseBody(md: string): Block[] {
@@ -109,6 +115,10 @@ export function parseLearnDoc(type: LearnDoc['type'], id: string, text: string):
   };
   if (meta.verifiedBy) doc.verifiedBy = meta.verifiedBy;
   if (meta.verifiedOn) doc.verifiedOn = meta.verifiedOn;
+  if (meta.diagram) {
+    if (!(DIAGRAMS as readonly string[]).includes(meta.diagram)) throw new Error(`${id}: unknown diagram "${meta.diagram}"`);
+    doc.diagram = meta.diagram as Diagram;
+  }
   if (!Number.isFinite(doc.order) || !Number.isFinite(doc.minutes)) throw new Error(`${id}: order and minutes are numbers`);
   return doc;
 }

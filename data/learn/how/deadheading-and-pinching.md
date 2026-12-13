@@ -6,6 +6,7 @@ kinds: [deadhead, pinch out]
 sources: []
 confidence: low
 verified: false
+diagram: pinch-out
 ---
 ## Deadheading
 Snip or pinch off flowers once they fade, back to the next leaf or bud. The plant puts its energy into new flowers instead of seed.

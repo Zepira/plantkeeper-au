@@ -577,7 +577,7 @@ export default function App() {
       break;
     case 'map':
       screen = current ? (
-        <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants}
+        <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} lat={climate?.lat}
           onPlan={areaId => setPlan(p => ({ ...p, areaId, view: climate ? 'area' : 'setup' }))} />
       ) : redirect('gardens');
       break;

@@ -60,6 +60,10 @@ It smells sweet.
     expect(() => parseLearnDoc('lesson', 'x', lessonText(1).replace('confidence: low', 'confidence: sure'))).toThrow(/confidence/);
     expect(() => parseLearnDoc('lesson', 'x', lessonText(1).replace('sources: [sga]', 'sources: sga'))).toThrow(/list/);
   });
+  it('reads an optional diagram, and refuses one it can\'t draw', () => {
+    expect(parseLearnDoc('how-to', 'p', lessonText(1, '\ndiagram: pinch-out')).diagram).toBe('pinch-out');
+    expect(() => parseLearnDoc('how-to', 'p', lessonText(1, '\ndiagram: rocket'))).toThrow(/unknown diagram/);
+  });
   it('splits bold text', () => {
     expect(inline('Water **deeply**, not often.')).toEqual([
       { text: 'Water ', bold: false }, { text: 'deeply', bold: true }, { text: ', not often.', bold: false },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { chillHours, dayLength, hourly } from '../chill.mjs';
+import { chillHours, chillPortions, chillPortionsByYear, dayLength, hourly } from '../chill.mjs';
 
 const winter = (tmin: number, tmax: number, years = [2001, 2002, 2003]) =>
   years.flatMap(y => Array.from({ length: 123 }, (_, i) => {
@@ -45,5 +45,29 @@ describe('chill hours', () => {
   });
   it('ignores days outside May to August and gives null with no winter days', () => {
     expect(chillHours(-42.9, [{ y: 2001, m: 1, d: 1, doy: 1, tmin: 0, tmax: 5 }])).toBeNull();
+  });
+});
+
+describe('the Dynamic model (chill portions)', () => {
+  it('banks about one portion a day or so at the best chilling temperatures', () => {
+    // Constant 6 °C for 30 days: published Dynamic-model behaviour is roughly 0.8–1 portion a day near its optimum.
+    const p = chillPortions(Array(30 * 24).fill(6));
+    expect(p).toBeGreaterThan(20);
+    expect(p).toBeLessThan(35);
+  });
+  it('banks nothing when it is always warm, and little when below freezing', () => {
+    expect(chillPortions(Array(30 * 24).fill(20))).toBeLessThan(0.5);
+    expect(chillPortions(Array(30 * 24).fill(-5))).toBeLessThan(chillPortions(Array(30 * 24).fill(6)) / 2);
+  });
+  it('lets warm afternoons undo chill that cold nights would give', () => {
+    const cold = Array.from({ length: 30 * 24 }, (_, h) => (h % 24 < 16 ? 4 : 8));
+    const swingy = Array.from({ length: 30 * 24 }, (_, h) => (h % 24 < 16 ? 4 : 24));
+    expect(chillPortions(swingy)).toBeLessThan(chillPortions(cold));
+  });
+  it('gives a cold winter more portions than a mild one, like chill hours', () => {
+    const cold = chillPortionsByYear(-37.8, winter(1, 11))!;
+    const mild = chillPortionsByYear(-37.8, winter(9, 19))!;
+    expect(cold).toBeGreaterThan(mild);
+    expect(chillPortionsByYear(-37.8, [])).toBeNull();
   });
 });

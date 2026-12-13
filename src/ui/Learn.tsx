@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { BookOpen, CaretRight, CheckCircle, Circle, Wrench } from 'phosphor-react-native';
 
 import { toEnginePlant } from '../domain/catalogue';
 import { type Block, type LearnDoc, course, howTos, inline, progress } from '../domain/learn';
 import type { PlantRecord } from '../domain/schema';
 import type { Tip } from '../domain/tips';
+import { HowToDiagram } from './Diagrams';
 import { PlantTile } from './icons';
 import { Button, Card, Page, Unverified } from './kit';
 import type { SourceInfo } from './PlantDetail';
@@ -139,6 +140,7 @@ export function LearnDocView(props: {
   const d = props.doc;
   const lesson = d.type === 'lesson';
   const srcs = d.sources.map(id => props.sources.find(s => s.id === id) ?? { id, title: id });
+  const { width } = useWindowDimensions();
   return (
     <Page title={d.title} onBack={props.onBack} backLabel={props.backLabel ?? 'Learn'}>
       <Card>
@@ -149,6 +151,7 @@ export function LearnDocView(props: {
         <Text style={text.serif}>{d.title}</Text>
         <Text style={text.muted}>{d.summary}</Text>
         {!d.verified && <Unverified note="a draft, not yet checked by a person" />}
+        {d.diagram ? <HowToDiagram kind={d.diagram} width={Math.min(width - 72, 620)} /> : null}
         <Body blocks={d.body} />
       </Card>
       {lesson && (
