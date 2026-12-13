@@ -154,6 +154,14 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "tube"
+    },
+    "model": {
+      "id": "mondo-grass",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
