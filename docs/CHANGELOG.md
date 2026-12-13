@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for Mexican sage and foxglove (catalogue)
+
+- Catalogue: Mexican sage and foxglove now name their garden bed planner 3D models (`look.model`).
+
 ## Unreleased: 3D models for society garlic, chives, garlic chives and lemongrass (catalogue)
 
 - Catalogue: society garlic, chives, garlic chives and lemongrass now name their garden bed planner 3D models (`look.model`).

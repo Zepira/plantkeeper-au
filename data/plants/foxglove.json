@@ -180,6 +180,14 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "model": {
+      "id": "foxglove",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
