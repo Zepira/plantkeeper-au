@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Learn diagrams
+
+- Simple drawings in four how-tos: pinching out, tying in with a figure eight, hand pollinating, and thinning seedlings.
+
 ## Unreleased: shade on the garden map
 
 - **Sun from your map:** select a bed or pot to see about how many hours of direct sun it gets in midsummer, spring and autumn, and midwinter. It's worked out from your postcode and the house, fences, sheds and trees you've drawn, and it names what shades it. "Use 6 h" fills in the bed's sun hours, which the plan checks use.
