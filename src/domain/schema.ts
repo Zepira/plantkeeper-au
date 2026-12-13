@@ -383,6 +383,19 @@ export const Look = z.object({
     /** Clipped shapes that have their own model files; any other shape draws the default model. */
     shapes: z.array(z.enum(['round', 'square'])).optional(),
   }).optional(),
+  /**
+   * A reference photo of the plant growing, for the planner, from Wikimedia Commons under a licence that allows
+   * commercial use (CC BY, CC BY-SA, CC0 or public domain). Not a fact about the plant, so it needs no source; the
+   * credit shows with the photo.
+   */
+  photo: z.object({
+    /** The Commons file page, e.g. https://commons.wikimedia.org/wiki/File:Buxus_sempervirens.jpg */
+    page: z.string().regex(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/),
+    /** The image itself (a thumbnail about 640 px wide on upload.wikimedia.org). */
+    image: z.string().regex(/^https:\/\/upload\.wikimedia\.org\//),
+    author: z.string().min(1),
+    licence: z.enum(['CC0', 'Public domain', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0']),
+  }).optional(),
 });
 export type Look = z.infer<typeof Look>;
 

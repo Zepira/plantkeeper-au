@@ -70,6 +70,14 @@ describe('schema v3', () => {
     expect(bad({ ...LOOK, yearsToMature: [3, 2] })).toBe(false);
     expect(bad({ ...LOOK, flowers: null })).toBe(true);
   });
+  it('takes a Commons reference photo under a licence that allows commercial use only', () => {
+    const ok = (photo: unknown) => OrnamentalRecord.safeParse({ ...SHRUB_IN, look: { ...LOOK, photo } }).success;
+    const photo = { page: 'https://commons.wikimedia.org/wiki/File:Test_shrub.jpg', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Test_shrub.jpg/640px-Test_shrub.jpg', author: 'A. Photographer', licence: 'CC BY-SA 4.0' };
+    expect(ok(photo)).toBe(true);
+    expect(ok({ ...photo, licence: 'CC BY-NC 4.0' })).toBe(false);
+    expect(ok({ ...photo, page: 'https://www.inaturalist.org/photos/1' })).toBe(false);
+    expect(ok({ ...photo, image: 'https://example.com/a.jpg' })).toBe(false);
+  });
 });
 
 describe('plants:check with look', () => {
