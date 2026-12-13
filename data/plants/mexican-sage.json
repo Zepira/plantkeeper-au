@@ -1,0 +1,281 @@
+{
+  "id": "mexican-sage",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Mexican bush sage",
+      "aliases": [
+        "Salvia leucantha",
+        "Velvet sage"
+      ]
+    },
+    "latin": "Salvia leucantha",
+    "family": "Lamiaceae",
+    "kind": "shrub",
+    "colour": "#8B5FB3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      4,
+      8
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Divide big clumps every 2 to 4 years."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 120,
+      "betweenRows": 120
+    },
+    "squares": 16.0,
+    "heightCm": [
+      150,
+      150
+    ],
+    "spreadCm": [
+      150,
+      150
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 45,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Cut back to the young shoots at the base once flowering finishes.",
+      "why": "It gets straggly otherwise.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Scatter slow-release fertiliser.",
+      "why": "Helps it regrow after cutting back.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Cover young plants on frosty nights.",
+      "why": "Frost tender in its first years.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Big, easy autumn colour; cut it to the ground and it comes back.",
+    "mistakes": [
+      "Not cutting it back, so it sprawls."
+    ],
+    "firstYear": "Plant in sun with room to spread and cut back hard after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#8C9A80",
+        "#B5BDAA"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8B5FB3",
+        "#F4F1EA"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-salvias/9430360",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Flower colour and season are not on the page read: purple and white, autumn to winter, is Claude's general knowledge (DATA-GAPS). ASPCA lists S. coccinea as non-toxic, not this species."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "warrigal-greens",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Warrigal greens",
@@ -253,8 +253,19 @@
     ],
     "firstYear": "Plant one or two seedlings at a bed edge or under a fruit tree, pick tips often, and always blanch before eating."
   },
+  "look": {
+    "form": "spreading",
+    "foliage": {"colour": ["#5C7F4A"], "texture": "medium", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.12, 0.18],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "anpsa", "url": "https://anpsa.org.au/?p=8471", "checked": "2026-12-13", "note": "Read for soft oval to diamond leaves, a prostrate habit spreading about 2 m and small greenish-yellow flowers (not part of the look). Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "anpsa",
@@ -402,6 +413,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high",
       "life": "medium",
       "start": "medium",

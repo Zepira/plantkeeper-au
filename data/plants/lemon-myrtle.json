@@ -1,6 +1,6 @@
 {
   "id": "lemon-myrtle",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Lemon myrtle", "aliases": ["lemon-scented myrtle", "lemon ironwood"] },
     "latin": "Backhousia citriodora",
@@ -72,8 +72,19 @@
     "mistakes": ["Planting a young tree in a frosty, windy spot.", "Letting it dry out in summer.", "Leaving it unpruned so the leaves end up out of reach."],
     "firstYear": "Plant a nursery tree in a sheltered spot or a large pot, mulch well and keep it watered. Pick lightly from the second year."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#4F6E3A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6"], "seasons": ["summer", "autumn"], "showy": true},
+    "yearsToMature": [6, 10],
+    "growthRate": "slow",
+    "plantingSize": {"pot": "200mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-13", "note": "Read for size in gardens (about 5 m or less), white flower clusters in summer and autumn, and slow growth. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "anpsa", "url": "https://anpsa.org.au/?p=6578", "checked": "2026-12-12" },
         { "id": "anbg", "url": "https://anbg.gov.au/gnp/gnp14/backhousia-citriodora.html", "checked": "2026-12-12" }
@@ -116,6 +127,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high", "life": "low", "start": "high", "space": "high", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "high", "value": "low", "safety": "low", "beginner": "medium"

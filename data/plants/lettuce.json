@@ -1,6 +1,6 @@
 {
   "id": "lettuce",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Lettuce", "aliases": ["cos", "iceberg", "butterhead", "mignonette", "loose-leaf lettuce"] },
     "latin": "Lactuca sativa",
@@ -79,8 +79,19 @@
     "mistakes": ["Letting the soil dry out, so it bolts.", "Growing hearting types in hot weather.", "Sowing too much at once instead of a little every few weeks.", "Ignoring snails."],
     "firstYear": "Grow loose-leaf or mignonette lettuce in a trough and pick the outer leaves."
   },
+  "look": {
+    "form": "rosette",
+    "foliage": {"colour": ["#A9C46C", "#8E3A3A"], "texture": "medium", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.1, 0.15],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-13", "note": "Read for loose-leaf and hearting types and fast picking. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Leaf lettuce: 20,000, 24,000 and 30,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-12" },
@@ -112,6 +123,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Lactuca sativa is not on the ASPCA list." }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
     },

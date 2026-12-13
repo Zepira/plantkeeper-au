@@ -1,0 +1,266 @@
+{
+  "id": "cordyline",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Cordyline",
+      "aliases": [
+        "Ti plant",
+        "Good luck plant",
+        "Cordyline fruticosa"
+      ]
+    },
+    "latin": "Cordyline fruticosa",
+    "family": "Asparagaceae",
+    "kind": "shrub",
+    "colour": "#8E2A3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      20
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Cut a stem into pieces about 15 cm long and plant the top and middle pieces."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      150,
+      300
+    ],
+    "spreadCm": [
+      60,
+      100
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 35,
+      "minDepthCm": 35
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 2,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 14,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in dry spells; it pauses in drought and regrows after rain.",
+      "why": "Keeps leaves full.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "High-potash fertiliser.",
+      "why": "Brighter leaves.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "High-potash fertiliser again.",
+      "why": "Brighter leaves.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Look for snail and grasshopper damage.",
+      "why": "Chewed leaves spoil the look.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves (to pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Bold year-round colour in warm shade; brown tips mean it's too cold.",
+    "mistakes": [
+      "Cold, exposed spots."
+    ],
+    "firstYear": "Plant in bright shade sheltered from cold wind and feed in spring."
+  },
+  "look": {
+    "form": "palm-like",
+    "foliage": {
+      "colour": [
+        "#8E2A3A",
+        "#3D4F2E"
+      ],
+      "texture": "bold",
+      "variegated": true
+    },
+    "flowers": null,
+    "yearsToMature": [
+      3,
+      5
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cordylines/9426568",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Ti plant (Cordyline terminalis, a synonym of C. fruticosa) is in the toxic list for dogs; cats taken as the same."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Height and spread are Claude's estimates (DATA-GAPS). Leaf colour varies by variety; a red form is used here."
+  }
+}

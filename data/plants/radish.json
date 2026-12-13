@@ -1,6 +1,6 @@
 {
   "id": "radish",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Radish",
@@ -230,8 +230,19 @@
     ],
     "firstYear": "Sow a short row every week or two through the cooler months."
   },
+  "look": {
+    "form": "rosette",
+    "foliage": {"colour": ["#5C8A3A"], "texture": "medium", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.07, 0.1],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296", "checked": "2026-12-13", "note": "Read for the quick turnaround (about 6 weeks). Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -319,6 +330,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "medium",
       "life": "low",
       "start": "medium",

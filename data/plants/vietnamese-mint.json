@@ -1,6 +1,6 @@
 {
   "id": "vietnamese-mint",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Vietnamese mint",
@@ -241,8 +241,19 @@
     ],
     "firstYear": "Root a few stems in water, then grow them in a pot that stays damp."
   },
+  "look": {
+    "form": "spreading",
+    "foliage": {"colour": ["#5F7F55"], "texture": "medium", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [1, 1],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "140mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/vietnamese-mint/9672278", "checked": "2026-12-13", "note": "Read for the herbaceous, rampant habit. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -331,6 +342,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "medium",

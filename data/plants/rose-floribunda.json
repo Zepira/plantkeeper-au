@@ -1,0 +1,288 @@
+{
+  "id": "rose-floribunda",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Floribunda rose",
+      "aliases": [
+        "Cluster-flowered rose"
+      ]
+    },
+    "latin": "Rosa hybrids",
+    "family": "Rosaceae",
+    "kind": "shrub",
+    "colour": "#E58AA3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Potted or bare-root plants; bare-root roses are planted in winter."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      80,
+      120
+    ],
+    "spreadCm": [
+      60,
+      90
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 45,
+      "minDepthCm": 45
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 36,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "whole life"
+      },
+      "howTo": "Water deeply once or twice a week in warm weather.",
+      "why": "Deep watering keeps roses flowering.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "mid"
+      },
+      "howTo": "Remove dead canes, then cut about half the height and thin the canes; prune a little softer than a hybrid tea.",
+      "why": "Keeps it full of flowering stems.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed once each season in warm weather; in winter add compost, then mulch, then a liquid seaweed.",
+      "why": "Hungry plants flower less.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "winter"
+      },
+      "howTo": "Clear dead leaves and prunings and spray the bush and the ground with lime sulphur.",
+      "why": "Cuts down black spot and scale next season.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Snip off spent flowers.",
+      "why": "Repeat-flowering roses then flower again.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "thorns (scratches)"
+    ],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Rewarding but needs sun, feeding, pruning and an eye on black spot in humid summers.",
+    "mistakes": [
+      "Too little sun.",
+      "Wetting the leaves late in the day."
+    ],
+    "firstYear": "Plant in full sun with compost, water deeply, and learn the winter prune."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#3A5A32"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E58AA3"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/looking-after-roses/9431348",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rose",
+          "checked": "2026-12-13"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. One record per rose type; flower colour varies by variety (the colour here is a placeholder). Sizes, sun hours and soil are Claude's estimates; the page read covers care and pruning (DATA-GAPS)."
+  }
+}

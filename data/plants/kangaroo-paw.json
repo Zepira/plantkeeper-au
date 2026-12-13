@@ -1,0 +1,264 @@
+{
+  "id": "kangaroo-paw",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Kangaroo paw",
+      "aliases": [
+        "Tall kangaroo paw",
+        "Anigozanthos flavidus"
+      ]
+    },
+    "latin": "Anigozanthos flavidus",
+    "family": "Haemodoraceae",
+    "kind": "perennial",
+    "colour": "#C9C440"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      8
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 80,
+      "betweenRows": 80
+    },
+    "squares": 7.0,
+    "heightCm": [
+      40,
+      50
+    ],
+    "spreadCm": [
+      80,
+      100
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Cut spent flower stems down to the base, and old leaves with them.",
+      "why": "New fans grow and flower again.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Look for black, blotchy leaves (ink disease) and cut them off.",
+      "why": "Ink disease spreads in humid weather.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Showy and quick; cut back after flowering and it keeps going.",
+    "mistakes": [
+      "Wet, poorly drained soil.",
+      "Leaving spent stems on."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil and cut the stems after flowering."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#4E6E3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C9C440",
+        "#8DA33A"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/1060",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Sizes are for the species from Plant Selector+; flower stems stand well above the leaves, so the planner may need a flower-spike height (DATA-GAPS). Ink disease note is Claude's general knowledge."
+  }
+}

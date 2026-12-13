@@ -1,0 +1,296 @@
+{
+  "id": "society-garlic",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Society garlic",
+      "aliases": [
+        "Tulbaghia",
+        "Tulbaghia violacea",
+        "Wild garlic"
+      ]
+    },
+    "latin": "Tulbaghia violacea",
+    "family": "Amaryllidaceae",
+    "kind": "bulb",
+    "colour": "#A98BC7"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Divide the clumps of rhizomes."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 35,
+      "betweenRows": 35
+    },
+    "squares": 1.5,
+    "heightCm": [
+      30,
+      50
+    ],
+    "spreadCm": [
+      30,
+      50
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring"
+      },
+      "howTo": "Compost or a seaweed feed.",
+      "why": "Keeps it flowering.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Cut spent flower stems at the base.",
+      "why": "Tidier and more flowers.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "pest confuser"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough edging that flowers for months; leaves and flowers are edible.",
+    "mistakes": [
+      "Brushing the leaves near a door: they smell of garlic."
+    ],
+    "firstYear": "Plant along a sunny edge and water through the first summer."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#7E8F7A",
+        "#97A592"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#A98BC7"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      5
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/18484/i-Tulbaghia-violacea-i/Details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/18484/i-Tulbaghia-violacea-i/Details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/18484/i-Tulbaghia-violacea-i/Details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/18484/i-Tulbaghia-violacea-i/Details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/18484/i-Tulbaghia-violacea-i/Details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/18484/i-Tulbaghia-violacea-i/Details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "daleys-fruit",
+          "url": "https://www.daleysfruit.com.au/Society-Garlic.htm",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Flowering seasons follow the months Daleys lists for picking leaves and buds; the RHS (UK) gives colour, size and habit only. Not an Allium, so ASPCA's garlic entry doesn't apply; pets are unknown (DATA-GAPS). It's edible but kept as an ornamental here, without harvest data."
+  }
+}

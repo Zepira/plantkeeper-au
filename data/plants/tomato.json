@@ -1,6 +1,6 @@
 {
   "id": "tomato",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Tomato", "aliases": ["cherry tomato"] },
     "latin": "Solanum lycopersicum",
@@ -83,8 +83,20 @@
     "mistakes": ["Planting out before the soil warms.", "Putting the stake in after the roots have spread.", "Watering on and off, which causes blossom end rot.", "Crowding plants so fungal disease spreads."],
     "firstYear": "Start with one or two cherry tomato seedlings and a tall stake each."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#E3C94A"], "seasons": ["summer"], "showy": false},
+    "fruitDisplay": {"colour": "#C2452D", "seasons": ["summer", "autumn"]},
+    "yearsToMature": [0.16, 0.25],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190", "checked": "2026-12-13", "note": "Read for staking at planting. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190", "checked": "2026-12-12" },
         { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/tomato-plant", "checked": "2026-12-12" }
@@ -119,6 +131,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/tomato-plant", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
     },

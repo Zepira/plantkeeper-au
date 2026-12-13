@@ -1,6 +1,6 @@
 {
   "id": "snow-peas",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Snow peas", "aliases": ["mangetout", "sugar snap peas", "edible-podded peas"] },
     "latin": "Pisum sativum var. macrocarpon",
@@ -84,8 +84,19 @@
     "mistakes": ["Watering seed before it comes up, so it rots.", "Forgetting the trellis until the vines flop.", "Sowing too late so flowering hits hot weather.", "Leaving old pods on the vine."],
     "firstYear": "Sow a short row along a fence or mesh panel in the cooler months and let the kids pick."
   },
+  "look": {
+    "form": "climbing",
+    "foliage": {"colour": ["#7FA88A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6"], "seasons": ["winter", "spring"], "showy": false},
+    "yearsToMature": [0.15, 0.23],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-13", "note": "Read for the vigorous climbing habit (about 2 m, dwarf types 1 to 1.8 m) and flat pods. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-12", "note": "Farmnote 50/99, Growing snow peas and sugar snaps in Western Australia (copy hosted by AUSVEG)." },
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804", "checked": "2026-12-12" }
@@ -120,6 +131,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Pisum sativum is not on the ASPCA list." }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "high", "climate": "low", "care": "high",
       "harvest": "medium", "yield": "low", "permaculture": "medium", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
     },

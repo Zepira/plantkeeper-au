@@ -1,0 +1,257 @@
+{
+  "id": "echeveria",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Echeveria",
+      "aliases": [
+        "Hen and chicks",
+        "Mexican snowball",
+        "Echeveria elegans"
+      ]
+    },
+    "latin": "Echeveria elegans",
+    "family": "Crassulaceae",
+    "kind": "succulent",
+    "colour": "#A9C2C2"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Pull off offsets and replant."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 20
+    },
+    "squares": 0.5,
+    "heightCm": [
+      10,
+      20
+    ],
+    "spreadCm": [
+      20,
+      30
+    ],
+    "rootDepthCm": 15,
+    "pot": {
+      "minDiameterCm": 15,
+      "minDepthCm": 12
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 40,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "whole life"
+      },
+      "howTo": "Water only when the soil is completely dry.",
+      "why": "Rots in wet soil.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Snap off spent flower stalks.",
+      "why": "Tidier rosettes.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Needs almost nothing but sun and drainage.",
+    "mistakes": [
+      "Overwatering.",
+      "Heavy soil."
+    ],
+    "firstYear": "Plant in gritty soil in sun and water rarely."
+  },
+  "look": {
+    "form": "rosette",
+    "foliage": {
+      "colour": [
+        "#A9C2C2",
+        "#C9D6D4"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E8A14B",
+        "#E06C6C"
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/627",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Blue echeveria (E. glauca) is in the non-toxic list for dogs; E. elegans and cats weren't checked."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Plant Selector+ warns it can spread vegetatively: keep it away from bushland."
+  }
+}

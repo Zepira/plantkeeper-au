@@ -14,6 +14,36 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
+## Look and ornamentals (schema v3, 13 Dec 2026)
+
+- **All 91 plants, look:** every `look` is a draft. Foliage colours, growth rate, years to mature and nursery size are mostly Claude's estimates; each record's `provenance.sources.look` note says what the page read supports. A person should check them against photos and a nursery.
+- **51 food plants, look:** most of the pages already cited say little about appearance (beetroot, coriander, tomato, lettuce, parsley, potato, strawberry, silverbeet, radish, spring onion pages gave almost nothing), so their look is low confidence. A source with appearance data (flower colour, foliage colour and texture, growth rate) would lift this; USDA PLANTS characteristics were empty for broccoli.
+- **Annual crops, look.yearsToMature:** worked out as 0.8 to 1.2 × days to first pick, in years; the planner should treat annuals by their planting windows instead.
+- **Annual crops, look.flowers:** set to null for crops picked before they flower (lettuce, kale, carrot, broccoli and more); a flowering or bolting state isn't modelled.
+- **Schema, look:** no flower-spike height (kangaroo paw, agapanthus, foxglove, society garlic flower well above their leaves); no per-variety flower colour (roses, camellia, cordyline and bromeliad use one placeholder colour).
+- **Schema, look:** no "flowers most of the year" flag; native violet, French lavender, bird of paradise and gaura flower longer than their listed seasons.
+- **Ornamentals, sources:** most rest on one source, Plant Selector+ (Adelaide, Mediterranean climate). Flowering seasons there may differ a little from Sydney's. A Sydney source (Royal Botanic Garden Sydney, a Sydney council planting guide) would be a better second source.
+- **Ornamentals, climate:** sowMin, growMax and frostTender are Claude's estimates from each plant's frost tolerance (low confidence).
+- **Ornamentals, care and start:** mostly general knowledge plus the pruning notes on Plant Selector+; low confidence.
+- **Ornamentals, safety:** ASPCA's dogs list was read for toxic entries only (the non-toxic part didn't load fully), so many ornamentals are `unknown`. Read the cats and horses lists, and the ASPCA pages for agave and agapanthus (they didn't load). Society garlic isn't an Allium; find a toxicity source. ASPCA lists Lavandula angustifolia, not L. dentata, and Salvia coccinea, not S. leucantha or S. microphylla.
+- Camellia sasanqua · space: Plant Selector+ gives 5 to 6 m for the species; most garden varieties and hedges are 2 to 4 m.
+- Bird of paradise · space: Plant Selector+ calls the entry dwarf (0.3 to 0.9 m); typical clumps are 1 to 1.5 m. Flowers much of the year in Sydney, not only spring.
+- Hardenbergia · look.flowers: Plant Selector+ says pink; the species is usually purple. Both colours given.
+- Cut-leaf daisy (Brachyscome multifida) · look.flowers: Plant Selector+ says pink; usually described as mauve.
+- Native fuchsia (Correa reflexa) · space: the species ranges from prostrate to 3 m; pick a common garden form and size it.
+- Banksia 'Birthday Candles' · look.flowers, site: flowering season, sun, soil and water aren't on the pages read; APS NSW says it flowers unreliably further north on the east coast.
+- Mexican bush sage · look.flowers: colour and season not on the page read (general knowledge: purple and white, autumn to winter).
+- Gardenia, dwarf agapanthus, hellebore, foxglove, bromeliad, cordyline, the three roses · space: heights and spreads are Claude's estimates; the pages read covered the genus or care only.
+- Bromeliad · all: the record is the genus Neoregelia; light, frost and size vary a lot by variety.
+- Roses · site: sun hours, water and soil pH are estimates; the ABC page read covers pruning, feeding and disease only.
+- Murraya, dwarf nandina, agapanthus, echeveria, Agave attenuata · weed risk: check NSW and council weed lists (Plant Selector+ warns about vegetative spread for echeveria and agave; agapanthus seed spreads into bushland).
+- Prostrate rosemary · look.flowers: ABC says rosemary flowers in summer, its plant finder says winter and spring; check for Sydney.
+- English box, Camellia sasanqua · space: sizes are for unclipped plants; the schema has no clipped hedge height. English box may struggle in Sydney's humid summers (ABC: unreliable in subtropical warmth).
+- Giant bird of paradise · look.flowers: flowering season comes from the RHS (UK), converted; pets unknown (ASPCA lists only S. reginae). It is becoming an environmental weed: check council lists.
+- Canna (bronze-leaved) · identity, look: one record for peach-flowered, dark-leaved varieties; ABC gives purple leaves and coral and orange flowers. Name a variety and its exact colours.
+- Mexican orange blossom · safety: not found in ASPCA's toxic list; pets unknown.
+- Kangaroo paw · identity: the record is the species Anigozanthos flavidus; most nursery kangaroo paws are smaller hybrids (Bush Gems and others) that may suit beds better.
+
 ## Feed my family (M6)
 
 - Deploys are blocked by `npm run release:check` until Hort Innovation gives written consent (record it as `permission` on `hort-innovation-handbook` in data/sources.json) or the per-food baselines are rebuilt from ABS groups only. This blocks "Your family's year" too.

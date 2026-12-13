@@ -1,6 +1,6 @@
 {
   "id": "passionfruit",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Passionfruit", "aliases": ["Passion fruit", "Purple granadilla"] },
     "latin": "Passiflora edulis",
@@ -78,8 +78,20 @@
     "mistakes": ["Burying the graft.", "Letting rootstock suckers grow.", "Planting near trees or in shade.", "Too much nitrogen, giving leaves and no flowers."],
     "firstYear": "Train one stem up the support and keep it watered; fruit usually comes about 18 months after planting, sooner in the tropics."
   },
+  "look": {
+    "form": "climbing",
+    "foliage": {"colour": ["#3F6E2E"], "texture": "bold", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6", "#7B4E9E"], "seasons": ["spring", "summer"], "showy": true},
+    "fruitDisplay": {"colour": "#4B2E3E", "seasons": ["summer", "autumn"]},
+    "yearsToMature": [1, 2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "200mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-13", "note": "Read for the vigorous evergreen climbing habit and fruit colours by variety. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-passionfruit/9428070", "checked": "2026-12-12" }],
       "life": [
         { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/planting-passionfruit/9431804", "checked": "2026-12-12" },
@@ -109,6 +121,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Passiflora is not listed on the dog, cat or horse lists, so pet risk is unknown." }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
       "care": "high", "harvest": "low", "permaculture": "low", "neighbours": "medium", "kitchen": "medium", "value": "low",
       "safety": "low", "beginner": "medium"

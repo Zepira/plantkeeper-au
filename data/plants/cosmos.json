@@ -1,6 +1,6 @@
 {
   "id": "cosmos",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Cosmos", "aliases": ["Mexican aster"] },
     "latin": "Cosmos bipinnatus",
@@ -65,8 +65,19 @@
     "mistakes": ["Overfeeding, which makes top-heavy plants.", "Letting it seed freely; it's an emerging weed in some states.", "Forgetting to stake tall kinds."],
     "firstYear": "Sow a patch in spring in a sunny spot and keep cutting the flowers."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#5C8A45"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#D98CA9", "#F2EEE6", "#B8456A"], "seasons": ["summer", "autumn"], "showy": true},
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-13", "note": "Read for fine, ferny leaves, upright habit and showy flowers in summer and autumn. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12" }],
       "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/cosmos/9441312", "checked": "2026-12-12", "note": "Annual; flowers into early winter where frost-free." }],
       "start": [
@@ -86,6 +97,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Cosmos isn't listed." }]
     },
     "confidence": {
+      "look": "medium",
       "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

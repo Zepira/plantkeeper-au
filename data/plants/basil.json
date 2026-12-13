@@ -1,6 +1,6 @@
 {
   "id": "basil",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Basil",
@@ -258,8 +258,19 @@
     ],
     "firstYear": "Buy two or three seedlings once nights are warm, and pick the tips often."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#4F8048"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6"], "seasons": ["summer"], "showy": false},
+    "yearsToMature": [0.07, 0.1],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766", "checked": "2026-12-13", "note": "Read for green or purple leaves, small bushy habit and flower spikes in the warm months. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Basil: 4,000, 6,000 and 8,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
@@ -372,6 +383,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "high",
       "start": "medium",

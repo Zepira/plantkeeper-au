@@ -1,6 +1,6 @@
 {
   "id": "perennial-basil",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Perennial basil",
@@ -242,8 +242,19 @@
     ],
     "firstYear": "Plant one in a sunny, sheltered spot and pick it often."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#4F7048", "#6B5B8A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#B9A1D0"], "seasons": ["spring", "summer", "autumn"], "showy": true},
+    "yearsToMature": [1, 1],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "140mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "daleys-fruit", "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm", "checked": "2026-12-13", "note": "Read for vigorous, bushy habit up to 1 m and fast growth. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "daleys-fruit",
@@ -346,6 +357,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "low",
       "life": "medium",
       "start": "medium",

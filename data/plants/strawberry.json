@@ -1,6 +1,6 @@
 {
   "id": "strawberry",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Strawberry", "aliases": [] },
     "latin": "Fragaria × ananassa",
@@ -76,8 +76,20 @@
     "mistakes": ["Burying the crown, which rots it.", "Watering over the leaves and fruit.", "Planting where tomatoes or capsicums grew recently.", "Keeping the same plants for many years."],
     "firstYear": "Start with a few certified runners in a pot or raised bed, mulch with straw and net them before the fruit ripens."
   },
+  "look": {
+    "form": "mat",
+    "foliage": {"colour": ["#3F6E2E"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F7F5EE"], "seasons": ["spring"], "showy": false},
+    "fruitDisplay": {"colour": "#C23B45", "seasons": ["spring", "summer"]},
+    "yearsToMature": [1, 1],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-13", "note": "Read for the shallow-rooted runner plants. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12" },
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206", "checked": "2026-12-12" }
@@ -116,6 +128,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "medium", "climate": "low",
       "care": "high", "harvest": "low", "yield": "low", "permaculture": "low", "neighbours": "medium",
       "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"

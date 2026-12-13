@@ -1,6 +1,6 @@
 {
   "id": "coriander",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Coriander",
@@ -223,8 +223,19 @@
     ],
     "firstYear": "Sow a short row in autumn, then another every few weeks."
   },
+  "look": {
+    "form": "clump",
+    "foliage": {"colour": ["#5C8A3A"], "texture": "fine", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.09, 0.13],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358", "checked": "2026-12-13", "note": "Read; it gives nothing on the look. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -335,6 +346,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "high",
       "start": "medium",

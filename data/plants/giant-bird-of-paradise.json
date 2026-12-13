@@ -1,0 +1,307 @@
+{
+  "id": "giant-bird-of-paradise",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Giant bird of paradise",
+      "aliases": [
+        "Giant white bird of paradise",
+        "Wild banana",
+        "Strelitzia nicolai"
+      ]
+    },
+    "latin": "Strelitzia nicolai",
+    "family": "Strelitziaceae",
+    "kind": "perennial",
+    "colour": "#E8EEF2"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      60
+    ],
+    "firstPickYear": 4,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Separate suckers; heavy work on big clumps."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 300,
+      "betweenRows": 300
+    },
+    "squares": 100.0,
+    "heightCm": [
+      800,
+      800
+    ],
+    "spreadCm": [
+      400,
+      500
+    ],
+    "rootDepthCm": 80,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring"
+      },
+      "howTo": "Cut off dead and torn leaves and spent flower heads at the base, and remove unwanted suckers.",
+      "why": "Keeps the clump tidy and in bounds.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 2
+      },
+      "howTo": "Remove seed heads before they ripen.",
+      "why": "It self-seeds and can become a weed.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [
+      "food for wildlife or poultry"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "seeds and fruit (to pets, from S. reginae)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Tough and fast, but becomes huge and almost impossible to move once planted in the ground.",
+    "mistakes": [
+      "Planting it in a small bed or near a house or pipes.",
+      "Letting it seed near bushland."
+    ],
+    "firstYear": "Give it room (about 5 m), or grow it in a big pot to contain it."
+  },
+  "look": {
+    "form": "palm-like",
+    "foliage": {
+      "colour": [
+        "#6F8A7C",
+        "#8FA39A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2EEE6",
+        "#4B5DAA"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      8,
+      15
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "300mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/monster-growers/104991532",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/82161/i-strelitzia-nicolai-i/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Only S. reginae (bird of paradise) is in the toxic list for dogs; S. nicolai isn't listed, so pets are unknown."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. ABC says up to about 8 m by 5 m in the ground, tough in frost, fire and drought, self-seeding and becoming an environmental weed: check your council's weed list. The RHS (UK) gives 8 to 12 m and grey-green leaves. Flowering season is from the RHS, a northern source, converted to spring."
+  }
+}

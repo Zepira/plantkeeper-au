@@ -1,6 +1,6 @@
 {
   "id": "sunflower",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Sunflower", "aliases": [] },
     "latin": "Helianthus annuus",
@@ -74,8 +74,19 @@
     "mistakes": ["Sowing before the soil warms.", "Leaving seed unprotected from birds.", "Planting tall kinds where they shade the vegie bed."],
     "firstYear": "Sow a few seeds direct in spring along the southern edge of the garden, where their shade won't fall on other plants."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "bold", "variegated": false},
+    "flowers": {"colours": ["#E0AE2E", "#9A4A2A"], "seasons": ["summer"], "showy": true},
+    "yearsToMature": [0.18, 0.26],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-13", "note": "Read for tall annuals with dwarf to tall varieties. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-12" }],
       "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-12", "note": "Some varieties may become weedy." }],
       "start": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210", "checked": "2026-12-12", "note": "Sow direct, about twice the seed's width deep, spring or early summer." }],
@@ -92,6 +103,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/sunflower", "checked": "2026-12-12", "note": "The ASPCA entry is Helianthus angustifolius (non-toxic); H. annuus isn't listed." }]
     },
     "confidence": {
+      "look": "low",
       "identity": "medium", "life": "medium", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

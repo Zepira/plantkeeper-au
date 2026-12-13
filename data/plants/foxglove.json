@@ -1,0 +1,273 @@
+{
+  "id": "foxglove",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Foxglove",
+      "aliases": [
+        "Digitalis purpurea"
+      ]
+    },
+    "latin": "Digitalis purpurea",
+    "family": "Plantaginaceae",
+    "kind": "perennial",
+    "colour": "#B7609A"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      2,
+      2
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Fine seed; press onto the surface."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2.0,
+    "heightCm": [
+      90,
+      150
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep well watered, especially in spring.",
+      "why": "Flower spikes need moisture.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Cut the main spike to the ground once it fades.",
+      "why": "Side spikes may follow.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "season": "spring"
+      },
+      "howTo": "Stake tall spikes in windy spots.",
+      "why": "Stops them snapping.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Very poisonous if eaten; the leaves can irritate skin."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy cottage spires for part shade, but it is a biennial and very poisonous.",
+    "mistakes": [
+      "Expecting flowers in the first year from seed.",
+      "Planting where children or pets may chew it."
+    ],
+    "firstYear": "Plant seedlings in autumn in part shade for spring spires."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#55703F"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B7609A",
+        "#F2EEE6"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/digitalis/9441336",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Listed as toxic to dogs (Foxglove, Digitalis purpurea); cats and horses from the same ASPCA entry where shown, otherwise taken as the same."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "high",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Sizes are Claude's estimates; the page read covers the genus (DATA-GAPS)."
+  }
+}

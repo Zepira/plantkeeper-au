@@ -1,0 +1,325 @@
+{
+  "id": "prostrate-rosemary",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Prostrate rosemary",
+      "aliases": [
+        "Creeping rosemary",
+        "Rosemary 'Huntingdon Carpet'",
+        "Trailing rosemary"
+      ]
+    },
+    "latin": "Salvia rosmarinus (prostrate varieties)",
+    "family": "Lamiaceae",
+    "kind": "groundcover",
+    "colour": "#5A78B8"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Cuttings root easily."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      20,
+      30
+    ],
+    "spreadCm": [
+      60,
+      120
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 35,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water while it settles, then rarely.",
+      "why": "Drought-hardy and hates wet feet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Trim lightly just before summer to open it up.",
+      "why": "Less disease in humid weather.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "autumn"
+      },
+      "howTo": "Scatter a little dolomite lime.",
+      "why": "Likes slightly alkaline soil.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Safe to touch and taste."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough, edible groundcover that spills over walls; dislikes wet, humid soil.",
+    "mistakes": [
+      "Heavy, wet soil.",
+      "Overwatering."
+    ],
+    "firstYear": "Plant at the top of a wall or edge in full sun and leave it dry."
+  },
+  "look": {
+    "form": "mat",
+    "foliage": {
+      "colour": [
+        "#4F6A55",
+        "#7E9580"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#5A78B8"
+      ],
+      "seasons": [
+        "winter",
+        "spring",
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosemary",
+          "checked": "2026-12-12"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-12",
+          "note": "US (South Carolina) conditions"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-12"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low",
+      "harvest": "low",
+      "kitchen": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Same species as Rosemary: site, climate rules, safety, harvest and kitchen are copied from that record and its sources. ABC says rosemary flowers in summer; winter and spring flowering in Sydney is Claude's general knowledge (DATA-GAPS)."
+  },
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 60,
+    "pickWeeks": 52,
+    "signs": "Plenty of soft new tips once the plant is well settled.",
+    "how": "Snip sprigs from the tips, never more than a third of the plant at once.",
+    "storage": "Fridge in a damp paper towel, or hang bunches to dry.",
+    "keepsDays": [
+      5,
+      14
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Roast meats and vegetables, bread, and oils.",
+    "mealTags": [
+      "roast",
+      "herb",
+      "baking"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 2.5,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 20,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  }
+}

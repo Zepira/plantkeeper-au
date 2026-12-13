@@ -1,6 +1,6 @@
 {
   "id": "sweet-potato",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Sweet potato",
@@ -241,8 +241,19 @@
     ],
     "firstYear": "Give it its own bed or a big tub, and plant once nights stay warm."
   },
+  "look": {
+    "form": "spreading",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "bold", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.26, 0.39],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/sweet-potato/", "checked": "2026-12-13", "note": "Read for the sprawling, vigorous vine habit. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "nt-dital",
@@ -364,6 +375,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "high",

@@ -17,6 +17,8 @@ Three jobs, in order:
 
 **Not (for now):** ornamentals and lawn care; commercial growing; meal planning (future, §8).
 
+_Shared catalogue (ADR 0008, 13 Dec 2026): PlantKeeper still doesn't plan ornamentals, but its plant catalogue now also holds them, with an optional `look` group, for Alana's sister app, a 3D garden bed planner that reads the built catalogue._
+
 ## 2. Decisions so far
 
 | Topic | Decision |

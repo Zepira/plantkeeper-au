@@ -1,6 +1,6 @@
 {
   "id": "rosemary",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Rosemary",
@@ -258,8 +258,19 @@
     ],
     "firstYear": "Buy a potted plant, give it the sunniest, best-drained spot, and pick lightly while it settles."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#4F6A55", "#7E9580"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#7E9BD0"], "seasons": ["winter", "spring"], "showy": true},
+    "yearsToMature": [2, 4],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "140mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/rosmarinus/9442222", "checked": "2026-12-13", "note": "Read for dark to bronze-green linear leaves, upright or prostrate habit and pale blue to purple flowers in winter and spring. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -369,6 +380,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high",
       "life": "medium",
       "start": "medium",

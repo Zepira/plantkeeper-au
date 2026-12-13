@@ -1,6 +1,6 @@
 {
   "id": "garlic-chives",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Garlic chives",
@@ -250,8 +250,19 @@
     ],
     "firstYear": "Plant a clump at a bed edge or in a wide pot and cut it often."
   },
+  "look": {
+    "form": "clump",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6"], "seasons": ["summer", "autumn"], "showy": true},
+    "yearsToMature": [1, 2],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/all-the-alliums/103948118", "checked": "2026-12-13", "note": "Read for the flat leaves. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -363,6 +374,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "medium",

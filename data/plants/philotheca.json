@@ -1,0 +1,266 @@
+{
+  "id": "philotheca",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Long-leaf wax flower",
+      "aliases": [
+        "Philotheca",
+        "Philotheca myoporoides",
+        "Eriostemon"
+      ]
+    },
+    "latin": "Philotheca myoporoides",
+    "family": "Rutaceae",
+    "kind": "shrub",
+    "colour": "#F4F1EA"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      8,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Cuttings of this season's growth; seed is difficult."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 120,
+      "betweenRows": 120
+    },
+    "squares": 16.0,
+    "heightCm": [
+      150,
+      200
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "after": "flowering",
+        "weeks": 2
+      },
+      "howTo": "Prune lightly all over.",
+      "why": "Keeps it compact.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "In deep shade look for scale and black sooty mould.",
+      "why": "Usually pest-free in sun.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in sandy, free-draining soil; dies in poor drainage.",
+    "mistakes": [
+      "Poor drainage.",
+      "Deep shade."
+    ],
+    "firstYear": "Plant on a slope or raised spot in sun and prune lightly after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#5C7550"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4F1EA",
+        "#E7B7C4"
+      ],
+      "seasons": [
+        "autumn",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      5
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/philotheca-myoporoides/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Pink buds are Claude's general knowledge."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "marigold",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Marigold", "aliases": ["French marigold", "African marigold", "Tagetes"] },
     "latin": "Tagetes patula",
@@ -72,8 +72,19 @@
     "mistakes": ["Planting out before the last frost.", "Forgetting to deadhead.", "Overwatering in heavy soil."],
     "firstYear": "Buy a punnet of French marigolds and tuck them among the vegies."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#2F5A2A"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#DE8E2A", "#E8C23A", "#9A3A2A"], "seasons": ["spring", "summer", "autumn"], "showy": true},
+    "yearsToMature": [0.12, 0.18],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-13", "note": "Read for dark green, ferny leaves and flower colours and seasons. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12" }],
       "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "Flowers spring to autumn. Self-seeding is our addition." }],
       "start": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-12", "note": "From seed, usually started indoors in early spring." }],
@@ -85,6 +96,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Tagetes isn't listed (only Calendula, a different 'marigold')." }]
     },
     "confidence": {
+      "look": "medium",
       "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "low", "value": "low", "safety": "low", "beginner": "medium"

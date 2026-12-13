@@ -1,6 +1,6 @@
 {
   "id": "beans",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Bush beans", "aliases": ["dwarf beans", "green beans", "French beans", "snap beans"] },
     "latin": "Phaseolus vulgaris",
@@ -81,8 +81,19 @@
     "mistakes": ["Sowing into cold, wet soil, so the seed rots.", "Overwatering.", "Letting pods get old and stringy."],
     "firstYear": "Sow a short row every three weeks through the warm months for a steady supply."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#5F8A45"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6", "#B9A1D0"], "seasons": ["summer"], "showy": false},
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-13", "note": "Read for climbing and dwarf forms. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-12" },
         { "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" }
@@ -111,6 +122,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Phaseolus vulgaris is not on the ASPCA list." }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "high", "start": "medium", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "medium", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
     },

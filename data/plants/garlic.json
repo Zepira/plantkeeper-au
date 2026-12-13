@@ -1,6 +1,6 @@
 {
   "id": "garlic",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Garlic",
@@ -235,8 +235,19 @@
     ],
     "firstYear": "Buy local planting garlic suited to your area and plant it as the weather cools."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#7E9A6A"], "texture": "fine", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.46, 0.69],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/glorious-garlic/", "checked": "2026-12-13", "note": "Read: hard-necked types send up a flower stalk; leaves brown off at harvest. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/084d017b-9938-42a6-b174-6d5482645326/download/qmdb-crop-summarygarlic.pdf", "checked": "2026-12-13", "note": "QMDB crop summary, garlic: average yields 4–8 t/ha (no average given; typical here is the midpoint), converted to kg/m²." }, { "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Garlic (cross-check): 2,000, 4,000 and 6,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
@@ -335,6 +346,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "high",

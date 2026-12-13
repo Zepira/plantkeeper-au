@@ -1,6 +1,6 @@
 {
   "id": "cabbage",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Cabbage",
@@ -229,8 +229,19 @@
     ],
     "firstYear": "Plant a few seedlings as the weather cools, net them, water evenly and cut the heads when they're firm."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#7FA88A", "#A8C29A"], "texture": "bold", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.18, 0.26],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "cornell-home-gardening", "url": "http://www.gardening.cornell.edu/homegardening/scene5fdd.html", "checked": "2026-12-13", "note": "Read for leaf colours (green to red or purple, some bluish), coarse texture and cushion-to-mound habit. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "usda-plants",
@@ -385,6 +396,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high",
       "life": "medium",
       "start": "medium",
