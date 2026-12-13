@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: red-flowered dark canna (catalogue)
+
+- Catalogue: a red-flowered, black-leaved canna (like 'Black Knight') for the garden bed planner, with its 3D model id.
+
 ## Unreleased: hedge plants and bird of paradise size (catalogue)
 
 - Catalogue: `look.clippable` marks plants that take formal clipping (both box, murraya, westringia, sasanqua camellia, lemon myrtle, star jasmine), and `look.model.shapes` lists a model's clipped shapes, for the garden bed planner.

@@ -1,0 +1,342 @@
+{
+  "id": "canna-red-dark",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Canna lily (dark-leaved, red)",
+      "aliases": [
+        "Canna 'Black Knight'",
+        "Red canna",
+        "Black-leaved canna"
+      ]
+    },
+    "latin": "Canna × generalis (dark-leaved, red-flowered varieties, e.g. 'Black Knight')",
+    "family": "Cannaceae",
+    "kind": "perennial",
+    "colour": "#A81E2A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      20
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant rhizomes or potted plants in spring."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Divide clumps every couple of years in early spring."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 3.0,
+    "heightCm": [
+      150,
+      250
+    ],
+    "spreadCm": [
+      100,
+      150
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 14,
+    "growMax": 40,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist through summer.",
+      "why": "Big leaves need plenty of water.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "Cut each spent flower stem back to the next bud or to the base.",
+      "why": "More flowers through the season.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "early"
+      },
+      "howTo": "Cut tired, frosted or dead stems to the ground and mulch over the roots.",
+      "why": "It dies back and regrows in spring.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Lift and divide crowded clumps.",
+      "why": "Keeps it vigorous.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Fast, bold summer colour and foliage that comes back every year.",
+    "mistakes": [
+      "Too much shade.",
+      "Letting it dry out in summer."
+    ],
+    "firstYear": "Plant in spring in full sun and rich soil, water well, cut down in winter."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#3E2430",
+        "#4A2E40"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#A81E2A",
+        "#C8302C"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      1
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    },
+    "model": {
+      "id": "canna-red-dark",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/85668/canna-black-knight/details",
+          "checked": "2026-12-13",
+          "note": "Read for 'Black Knight': 1.5 to 2.5 m tall, 1 to 1.5 m wide, bronze to bluish-purple leaves, very dark red flowers from midsummer to autumn. UK conditions; never used for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/85668/canna-black-knight/details",
+          "checked": "2026-12-13",
+          "note": "Read for 'Black Knight': 1.5 to 2.5 m tall, 1 to 1.5 m wide, bronze to bluish-purple leaves, very dark red flowers from midsummer to autumn. UK conditions; never used for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/85668/canna-black-knight/details",
+          "checked": "2026-12-13",
+          "note": "Read for 'Black Knight': 1.5 to 2.5 m tall, 1 to 1.5 m wide, bronze to bluish-purple leaves, very dark red flowers from midsummer to autumn. UK conditions; never used for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile:-cannas/12976500",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/canna/9441292",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/canna-lily",
+          "checked": "2026-12-13"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "high",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. A record for the type Alana asked for: peach to apricot flowers over dark bronze-purple leaves. ABC gives purple leaves and coral and orange flowers; the exact peach shade depends on the variety (DATA-GAPS). Cut-back timing is general knowledge."
+  }
+}
