@@ -260,7 +260,8 @@
     "flowers": {"colours": ["#6C5CA3"], "seasons": ["spring", "summer"], "showy": true},
     "yearsToMature": [2, 3],
     "growthRate": "medium",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {"pot": "140mm"},
+    "model": {"id": "lavender", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {

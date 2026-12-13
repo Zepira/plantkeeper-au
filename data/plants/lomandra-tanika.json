@@ -177,7 +177,8 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
-    }
+    },
+    "model": {"id": "lomandra-tanika", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {
