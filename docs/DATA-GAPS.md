@@ -637,3 +637,5 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - Feijoa, varieties: Mammoth (late), White Goose (early), Nazemetz (long shelf life), Apollo (late), Duffy (Australian) named by ABC; need self-fertility and partners per variety.
 - Feijoa, rootstocks: not found.
 - Agave attenuata · look: flowers once (an arching spike after many years) and the rosette then dies; `look.flowers` lists spring/summer every year, so the planner would show it flowering yearly. Needs a 'flowers once, after N years' field.
+- Canna (bronze, red dark) and elephant ears · life: `deciduous` is false, but these die down to the ground in cool or frosty winters (Melbourne) and reshoot in spring; evergreen only in warm climates. Needs a climate-dependent winter dormancy field (e.g. `life.diesDown: 'cold winters'`). The garden bed planner shows them leafy all winter until then.
+- All perennials · life: no field says whether a deciduous plant dies down to the ground (chives, asparagus, rhubarb) or stands bare (fig, apple). The planner infers it from `look.form` and kind; a `life.herbaceous` flag would make it a fact with a source.
