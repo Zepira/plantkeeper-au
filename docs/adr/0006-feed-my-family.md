@@ -20,5 +20,6 @@ M6 compares what the family eats with what the garden should give, week by week 
 ## Consequences
 
 - The app can't go live until Hort Innovation agrees in writing or its figures are replaced by ABS group figures only. That includes "Your family's year" on Start here, which already used them.
+- **Update, 13 Dec 2026:** the baselines were rebuilt from ABS group figures only, split by stated assumptions, so release:check passes and the app can go live. The Hort-based version stays in git history in case permission is granted.
 - Coverage depends on yield figures (13 of 48 plants). Foods without one are named, never suggested.
 - Development, CI and the emulator are unaffected by the gate.

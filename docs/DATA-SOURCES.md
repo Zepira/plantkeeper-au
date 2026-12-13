@@ -28,7 +28,7 @@ The planner is impressive because of its interface and a small, tight model. The
 | Plants | `data/plants/` (100 drafted records, schema v3: 56 food plants (48 in D1, then sweet corn, broccoli, cabbage, cauliflower, fennel, eggplant, rockmelon and onion) and 44 ornamentals), built into `src/data/catalogue.json` | Ours; each value cites its sources | Unverified; see PLANT-DATA.md. |
 | Chill hours | Median hours ≤ 7.2 °C, May–August, per postcode, from SILO daily min/max by Linvill's hourly model (`scripts/chill.mjs`) | SILO CC BY 4.0 | Weinberger count; overstates useful chill in mild climates (so chill portions are built too). |
 | Chill portions | Median Dynamic-model chill portions, May–August, per postcode, from the same hourly estimate (Fishman, Erez and Couvillon 1987; constants as in chillR) | SILO CC BY 4.0 | Shown alongside hours; variety ratings are still in hours. |
-| Consumption | `data/consumption/`: ABS Apparent Consumption 2024–25 (groups), dietary-guideline serves, preserve yields | ABS CC BY 4.0; others per source | Per-food splits use Hort Innovation figures: **not to ship without its written consent** (DATA-GAPS). |
+| Consumption | `data/consumption/`: ABS Apparent Consumption 2024–25 (groups), dietary-guideline serves, preserve yields | ABS CC BY 4.0; others per source | Per-food splits are PlantKeeper assumptions on ABS groups (rebuilt 13 Dec 2026). Hort Innovation figures aren't used until it gives written consent (DATA-GAPS). |
 | Reference calendar | `data/reference-calendar.json`, `docs/REFERENCE-CALENDAR.md`: published sowing months for 11 cities | Per source; mostly facts-only | Used in tests only. |
 
 ### Not used, on purpose

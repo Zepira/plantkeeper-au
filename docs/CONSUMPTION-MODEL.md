@@ -48,4 +48,4 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 
 ## Data to source (logged in the repo's `DATA-GAPS.md`)
 
-Per-food baselines (ABS, then Hort Innovation if permitted), herb use assumptions, preserve conversions, seasonal curves, and which foods count as "storage". The serves table follows the 2013 guidelines until the revised guidelines are final (2027).
+Per-food baselines (ABS groups split by assumed shares since 13 Dec 2026; Hort Innovation's per-food figures if it permits), herb use assumptions, preserve conversions, seasonal curves, and which foods count as "storage". The serves table follows the 2013 guidelines until the revised guidelines are final (2027).

@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: family amounts from ABS figures only
+
+- Feed my family and Your family's year now estimate what a household eats from Australian Bureau of Statistics figures alone, with rough shares for each food. The numbers are a little different and less precise than before.
+
 ## Unreleased: sun checks by season
 
 - When a bed's sun comes from the garden map, the plan's sun check now uses the season each crop grows in. A winter crop behind the house is flagged even if the bed gets plenty of sun in summer. Sun hours you type yourself still win.
