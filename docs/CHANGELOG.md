@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: three new plants
+
+- **Sweet corn, broccoli and cabbage** are in the catalogue, with planting times for your postcode, care jobs, harvest signs and neighbours. They're drafts, labelled "Unverified data" until checked.
+
 ## Unreleased: more yield figures
 
 - Forecasts and Feed my family now cover cucumber, zucchini, lettuce, silverbeet, kale, garlic, spring onion, basil and parsley too. Bean and snow pea figures were revised: snow peas had been too low.

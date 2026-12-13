@@ -1,0 +1,457 @@
+{
+  "id": "broccoli",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Broccoli",
+      "aliases": [
+        "Calabrese",
+        "Sprouting broccoli"
+      ]
+    },
+    "latin": "Brassica oleracea (Italica Group)",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#3D6B3A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "A leggy seedling can go in deeper, up to its first leaves."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 5,
+        "sowDepthMm": 5,
+        "germDays": [
+          4,
+          7
+        ],
+        "notes": "Fine seed: sow shallow and plant out at 4–6 weeks with 4–5 true leaves."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Possible, but the fine seed is easier raised in punnets."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 60
+    },
+    "squares": 2,
+    "heightCm": [
+      50,
+      80
+    ],
+    "spreadCm": [
+      40,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 7,
+    "growMax": 25,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply at the base in the morning, keeping the soil evenly moist.",
+      "why": "Even moisture gives steady growth; wet leaves overnight invite white blister.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Mulch around the plants, clear of the stems; don't dig near them.",
+      "why": "Brassica roots are shallow; mulch keeps them cool and moist.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "transplant",
+        "weeks": 0
+      },
+      "howTo": "Cover with fine insect netting from planting, on hoops so it doesn't touch the leaves.",
+      "why": "Stops cabbage white butterflies laying the eggs that become green caterpillars.",
+      "skill": "easy"
+    },
+    {
+      "kind": "side dress",
+      "when": {
+        "after": "transplant",
+        "weeks": 3
+      },
+      "howTo": "Scatter compost or a little balanced fertiliser around each plant and water it in.",
+      "why": "Feeds the plant as the head starts to form; too much nitrogen gives hollow stems.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in a liquid feed such as seaweed or fish emulsion.",
+      "why": "Steady feeding gives a good head.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check under leaves for green caterpillars and aphids; pick off caterpillars or use Bt.",
+      "why": "Caterpillars can strip a plant quickly.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "After cutting the main head, keep cutting the side shoots while their buds are tight.",
+      "why": "Side shoots keep coming for several more cuts.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 60,
+    "pickWeeks": 6,
+    "signs": "Head firm and 8–15 cm across with the buds still tight and green, before any yellow flowers open.",
+    "how": "Cut the stem with a sharp knife about 15 cm below the head.",
+    "storage": "In a perforated bag in the fridge.",
+    "keepsDays": [
+      7,
+      14
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "sage",
+        "why": "Strong-smelling herbs are said to put cabbage white butterflies off laying.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "mint",
+        "why": "Said to deter cabbage white butterflies; grow it in a pot nearby.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "beetroot",
+        "why": "A traditional pairing that shares the bed without competing much.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "strawberry",
+        "why": "Traditionally kept apart from brassicas.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "head",
+      "stems",
+      "leaves"
+    ],
+    "uses": "Steamed, stir-fried, roasted or in soups; the stems and leaves are good too. Cool lightly cooked florets in cold water to keep them green.",
+    "mealTags": [
+      "stir-fry",
+      "soup",
+      "roast"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": null
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy from seedlings in cool weather, but heat ruins the heads and caterpillars need watching.",
+    "mistakes": [
+      "Planting late, so the head forms in hot weather and bolts.",
+      "Leaving plants unnetted for the cabbage white butterfly.",
+      "Planting old, overgrown seedlings.",
+      "Pulling the plant after the first head instead of cutting side shoots."
+    ],
+    "firstYear": "Plant seedlings as the weather cools, net them straight away, and keep cutting side shoots after the main head."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=BROL",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/broccoli/9628290",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/e9136869-1af3-42c7-8c57-da56f6b5d045/download/qmdb-crop-summarybroccoli.pdf",
+          "checked": "2026-12-13",
+          "note": "Italica Group (ABC's brassica page says Botrytis; to check)."
+        }
+      ],
+      "life": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Main head then 2–3 more cuts of side shoots."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/broccoli/9628290",
+          "checked": "2026-12-13",
+          "note": "Raise in punnets, plant out at 4–6 weeks."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "3–6 mm deep."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html",
+          "checked": "2026-12-13",
+          "note": "Up in 4–7 days; transplant at 4–6 weeks with 4–5 true leaves."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/bountiful-brassicas/9437310",
+          "checked": "2026-12-13",
+          "note": "Leggy seedlings can go deeper."
+        }
+      ],
+      "space": [
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html",
+          "checked": "2026-12-13",
+          "note": "30–50 cm; roots shallow."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/broccoli",
+          "checked": "2026-12-13",
+          "note": "About 40 cm."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/bountiful-brassicas/9437310",
+          "checked": "2026-12-13",
+          "note": "Roots about 30 cm deep."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/profiles/rbogren/articles/page1538142608375",
+          "checked": "2026-12-13",
+          "note": "About 7.5 L container for one plant; diameter and depth are our estimate."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/broccoli",
+          "checked": "2026-12-13",
+          "note": "Sunny, sheltered, deep steady water, pH 6.5–7.0."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/broccoli/",
+          "checked": "2026-12-13",
+          "note": "At least 4–6 h sun."
+        }
+      ],
+      "climate": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/e9136869-1af3-42c7-8c57-da56f6b5d045/download/qmdb-crop-summarybroccoli.pdf",
+          "checked": "2026-12-13",
+          "note": "About 30 °C stops head development; frost at floral initiation cuts yield; field plants survive about −7 °C."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Above about 25 °C heads may not form; slow below about 5 °C."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html",
+          "checked": "2026-12-13",
+          "note": "Germinates from about 7 °C."
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/broccoli",
+          "checked": "2026-12-13",
+          "note": "Liquid feed, steady water."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/cabbage",
+          "checked": "2026-12-13",
+          "note": "Fine netting against cabbage white; Bt or hand-picking."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/broccoli/",
+          "checked": "2026-12-13",
+          "note": "Side-dress 3–4 weeks after transplanting."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html",
+          "checked": "2026-12-13",
+          "note": "Too much nitrogen gives hollow stems; mulch rather than dig."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-plant-heat-pseudobulbs-lumps-on-broccoli/105437050",
+          "checked": "2026-12-13",
+          "note": "Water at the base in the morning."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+          "checked": "2026-12-13",
+          "note": "Head 7.5–15 cm, buds tight; cut about 15 cm below; up to a week in the fridge."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/e/7/5/3/e7533093b8e178e510c498d76bba47d4/p3761i_sustgardbroccauli_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "50–70 days from transplant; keeps 10–14 days cold."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Brassica oleracea is not listed for dogs, cats or horses, so pets are unknown."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/broccoli",
+          "checked": "2026-12-13",
+          "note": "Its good and poor companion lists (garden lore). A UF study found nectar flowers beside broccoli raised pest numbers, so companions are lore, not proven."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "medium",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted 13 Dec 2026 from a research pass. Height is our estimate (no allowed source gave one). The group name (Italica vs Botrytis) conflicts between sources. No yield figure yet. Not in the consumption baselines."
+  }
+}
