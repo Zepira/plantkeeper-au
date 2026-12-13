@@ -173,6 +173,7 @@
         "autumn"
       ]
     },
+    "clippable": true,
     "yearsToMature": [
       4,
       6

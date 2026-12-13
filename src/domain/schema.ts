@@ -369,13 +369,20 @@ export const Look = z.object({
     showy: z.boolean(),
   }).nullable(),
   fruitDisplay: z.object({ colour: hex, seasons: z.array(Season).min(1) }).optional(),
+  /** Takes regular clipping into a formal hedge or topiary shape (the planner offers round or square). Sourced. */
+  clippable: z.boolean().optional(),
   /** Years from planting at `plantingSize` to the mature height and spread in `space`. Annuals use fractions of a year. */
   yearsToMature: range,
   growthRate: z.enum(['slow', 'medium', 'fast']),
   /** The usual nursery size people plant. */
   plantingSize: z.object({ pot: NurserySize }),
   /** The planner's 3D asset. Not a fact about the plant, so it needs no source. */
-  model: z.object({ id, stages: z.array(z.enum(['young', 'half', 'mature'])).optional() }).optional(),
+  model: z.object({
+    id,
+    stages: z.array(z.enum(['young', 'half', 'mature'])).optional(),
+    /** Clipped shapes that have their own model files; any other shape draws the default model. */
+    shapes: z.array(z.enum(['round', 'square'])).optional(),
+  }).optional(),
 });
 export type Look = z.infer<typeof Look>;
 

@@ -168,6 +168,7 @@
       "part": "early",
       "showy": true
     },
+    "clippable": true,
     "yearsToMature": [
       2,
       4

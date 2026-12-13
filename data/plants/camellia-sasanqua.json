@@ -165,6 +165,7 @@
       ],
       "showy": true
     },
+    "clippable": true,
     "yearsToMature": [
       10,
       20

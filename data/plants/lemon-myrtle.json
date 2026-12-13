@@ -257,6 +257,7 @@
       ],
       "showy": true
     },
+    "clippable": true,
     "yearsToMature": [
       6,
       10
@@ -297,6 +298,12 @@
           "url": "https://anpsa.org.au/?p=6578",
           "checked": "2026-12-13",
           "note": "Read for size in gardens (about 5 m or less), white flower clusters in summer and autumn, and slow growth. Other look values are Claude's general knowledge."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/edible-aussies/9557470",
+          "checked": "2026-12-12",
+          "note": "Small tree or clipped hedge."
         }
       ],
       "identity": [

@@ -27,6 +27,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **Ornamentals, care and start:** mostly general knowledge plus the pruning notes on Plant Selector+; low confidence.
 - **Ornamentals, safety:** ASPCA's dogs list was read for toxic entries only (the non-toxic part didn't load fully), so many ornamentals are `unknown`. Read the cats and horses lists, and the ASPCA pages for agave and agapanthus (they didn't load). Society garlic isn't an Allium; find a toxicity source. ASPCA lists Lavandula angustifolia, not L. dentata, and Salvia coccinea, not S. leucantha or S. microphylla.
 - Camellia sasanqua · space: Plant Selector+ gives 5 to 6 m for the species; most garden varieties and hedges are 2 to 4 m.
+- Abelia · look.clippable: often grown as a hedge, but no care page read says it takes formal clipping; left unset. Feijoa is kept as an informal hedge (ABC); left unset until a page says it takes formal clipping. Other hedge plants (lilly pilly, photinia, viburnum) aren't in the catalogue yet.
 - Bird of paradise · space: Plant Selector+ calls the entry dwarf (0.3 to 0.9 m); typical clumps are 1 to 1.5 m. Flowers much of the year in Sydney, not only spring.
 - Hardenbergia · look.flowers: Plant Selector+ says pink; the species is usually purple. Both colours given.
 - Cut-leaf daisy (Brachyscome multifida) · look.flowers: Plant Selector+ says pink; usually described as mauve.
