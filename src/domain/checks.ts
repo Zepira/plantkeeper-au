@@ -124,7 +124,7 @@ export function checkPlanting(plan: PlannedPlanting, climate: Climate, household
       add('chill-unknown', 'tip', `${name} needs winter chill (about ${low}+ hours below 7 °C), and we don't have a chill figure for your postcode.`, `Ask a local nursery which varieties fruit well near you.`);
     } else if (climate.chillHours < low) {
       add('not-enough-chill', climate.chillHours < low * 0.5 ? 'error' : 'warning',
-        `Your area gets about ${Math.round(climate.chillHours)} chill hours a winter; ${lower(r)} varieties need ${r.climate.chillHours[0]}–${r.climate.chillHours[1]}. Without enough chill it flowers poorly and crops little.`,
+        `Your area gets about ${Math.round(climate.chillHours)} chill hours a winter${climate.chillPortions != null ? ` (${Math.round(climate.chillPortions)} chill portions)` : ''}; ${lower(r)} varieties need ${r.climate.chillHours[0]}–${r.climate.chillHours[1]}. Without enough chill it flowers poorly and crops little.`,
         `Choose a low-chill variety rated for ${Math.round(climate.chillHours)} hours or fewer, or grow something else.`);
     }
   }

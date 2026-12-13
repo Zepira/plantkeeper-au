@@ -60,7 +60,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - Chill hours: Weinberger count (hours ≤ 7.2 °C, May–August) from Linvill hourly estimates; it overstates useful chill in mild coastal and subtropical places. Add the Dynamic model (chill portions) later.
 - Chill hours, CBD points: Brisbane 4000 (91 h) comes out above Sydney 2000 (74 h); both are low-chill. The gridded CBD points have similar winter nights and Brisbane's are clearer. Suburbs order as expected (Parramatta 360, Ipswich 309). Not tuned to force an order.
-- 3921 (French Island): SILO returned no temperatures for its point (a water cell); the app now uses the Victorian stand-in. Move its point onto land in scripts/build-climate.mjs.
+- 3921 (French Island): its point is now set on land (145.40° E, 38.35° S, `POINT_ON_LAND` in scripts/build-climate.mjs), so it has its own climate instead of the Victorian stand-in.
+- Chill portions (Dynamic model) are now built alongside chill hours, but fruit records still give chill needs in hours (`climate.chillHours`). Portion ratings per variety (common for stone fruit in research) would let the chill check use portions in mild climates.
 - Islands (2898 Lord Howe, 2899 Norfolk, 6798 Christmas, 6799 Cocos): outside SILO's grid; stand-in stations as before.
 
 ## Reference calendar
