@@ -1558,6 +1558,171 @@
       "confidence": "low",
       "storage": false,
       "season": "summer"
+    },
+    {
+      "id": "cauliflower",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 1.25,
+        "typical": 2.5,
+        "high": 3.75
+      },
+      "basis": "The ABS 2024-25 brassica group (12.5 g a day) is the only national figure; ABS doesn't split the group by food, and Hort Innovation's split isn't used until its permission is recorded. Assumed cauliflower is 20% of the group (2.5 g, about one 1 kg head per person every 13 months), next to broccoli 40% and cabbage 30%. Low = half, high = 1.5 x typical. Low confidence.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Table 1.1, 2024-25: Cabbage, cauliflower, broccoli and similar brassica vegetables (AUSNUT 242), 12.5 g"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "fennel",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 0.1,
+        "typical": 0.3,
+        "high": 0.8
+      },
+      "basis": "No national figure; ABS doesn't report fennel separately. Assumed 0.3 g a day (one 400 g bulb per person a little more than once every four years on average: most households rarely buy it). Counted inside the cooking veg category total as before. Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Release page, 2024-25 vegetable groups: no separate fennel figure"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "winter"
+    },
+    {
+      "id": "eggplant",
+      "category": "cooking veg",
+      "gPerPersonDay": {
+        "low": 1.0,
+        "typical": 2.0,
+        "high": 4.0
+      },
+      "basis": "Part of the ABS 2024-25 'Other fruiting vegetables' group (38.8 g a day, mainly avocado and pumpkin); ABS doesn't split the group by food, and Hort Innovation's split isn't used until its permission is recorded. Assumed 2 g a day (one 300 g eggplant per person about every five months). Counted inside the cooking veg category total as before. Low = half, high = twice typical. Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Table 1.1, 2024-25: Other fruiting vegetables (AUSNUT 247), 38.8 g"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
+    },
+    {
+      "id": "onion",
+      "category": "roots and storage",
+      "gPerPersonDay": {
+        "low": 6.0,
+        "typical": 12.0,
+        "high": 18.0
+      },
+      "basis": "Part of the ABS 2024-25 'Other vegetables and vegetable combinations' group (22.2 g a day, which includes onion, leek and garlic); ABS doesn't split the group by food, and Hort Innovation's split isn't used until its permission is recorded. Assumed 12 g a day (one 150 g onion per person about every 12 days), leaving room in the group for garlic, spring onion, leek and mixed vegetables. Counted inside the roots and storage category total as before. Low = half, high = 1.5 x typical. Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Table 1.1, 2024-25: Other vegetables and vegetable combinations (AUSNUT 248), 22.2 g"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": true,
+      "season": "flat"
+    },
+    {
+      "id": "rockmelon",
+      "category": "fruit",
+      "gPerPersonDay": {
+        "low": 3.0,
+        "typical": 6.0,
+        "high": 12.0
+      },
+      "basis": "Part of the ABS 2024-25 'Fruit products' total (138.1 g a day); ABS doesn't report melons separately, and Hort Innovation's melon figure isn't used until its permission is recorded. Assumed 6 g a day (one melon, about 1 kg of flesh, per person every five to six months). Counted inside the fruit category total as before. Low = half, high = twice typical. Assumption.",
+      "sources": [
+        {
+          "id": "abs-apparent-consumption",
+          "url": "https://www.abs.gov.au/statistics/health/food-and-nutrition/apparent-consumption-selected-foodstuffs-australia/2024-25",
+          "checked": "2026-12-13",
+          "note": "Fruit products total, 2024-25, 138.1 g; no separate melon figure"
+        },
+        {
+          "id": "fsanz-ausnut-2023",
+          "url": "https://www.foodstandards.gov.au/science-data/food-and-nutrient-databases/ausnut/data-files",
+          "checked": "2026-12-13",
+          "note": "AUSNUT 2023 food classification and food details: which sub-major group a food sits in."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "url": "docs/CONSUMPTION-MODEL.md",
+          "checked": "2026-12-13",
+          "note": "PlantKeeper assumption, not a published figure."
+        }
+      ],
+      "confidence": "low",
+      "storage": false,
+      "season": "summer"
     }
   ]
 }
