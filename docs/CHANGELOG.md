@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: which onions to grow
+
+- Onion's page now says which kind to buy for where you live: short-day varieties in the north, intermediate in the south.
+
 ## Unreleased: the five new plants in Feed my family
 
 - Feed my family and Your family's year now count cauliflower, fennel, eggplant, onion and rockmelon. Their amounts are rough estimates for now.
