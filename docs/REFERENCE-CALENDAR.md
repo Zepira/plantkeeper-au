@@ -282,7 +282,7 @@ Gardenate, Yates and The Seed Collection were not used. Several sources limit re
 
 ## How the engine compares
 
-_Written by `npm run reference` on 2026-12-12 from `data/climate.json` (1995–2024, built 2026-12-12). Don't edit by hand._
+_Written by `npm run reference` on 2026-12-13 from `data/climate.json` (1995–2024, built 2026-12-12). Don't edit by hand._
 
 A pair agrees when the engine suggests no start more than 2 weeks outside the sources' months, and misses no source month by more than 2 weeks. **21 of 162 pairs agree.** The others are `test.todo` in `src/domain/__tests__/reference-calendar.test.ts`; the engine has not been loosened to pass them (`docs/DATA-GAPS.md`, "Reference calendar").
 
@@ -299,6 +299,28 @@ A pair agrees when the engine suggests no start more than 2 weeks outside the so
 | Adelaide (5000) | 3 of 16 |
 | Perth (6000) | 2 of 16 |
 | Alice Springs (0870) | 0 of 13 |
+
+By plant, worst first. **Extra** weeks mean the plant's rules allow starts the sources don't (too loose: often `growMax` or `nightMax` too high for crops that bolt in heat). **Missing** weeks mean they forbid starts the sources give (too strict: often `sowMin` too high, `humidTender`, or a crop too long for the season). These are plant data to check against sources, not engine settings: engine-wide changes moved agreement by only 3 pairs (docs/DATA-GAPS.md).
+
+| Plant | Agree | Weeks extra | Weeks missing | Worst city (weeks off) |
+|---|---|---|---|---|
+| Coriander | 0 of 11 | 175 | 44 | Alice Springs (38) |
+| Capsicum | 0 of 11 | 60 | 118 | Alice Springs (52) |
+| Tomato | 0 of 11 | 72 | 100 | Alice Springs (52) |
+| Chives | 1 of 11 | 90 | 67 | Darwin (39) |
+| Bush beans | 0 of 11 | 24 | 132 | Alice Springs (49) |
+| Carrot | 0 of 11 | 81 | 70 | Sydney (25) |
+| Parsley | 0 of 11 | 111 | 34 | Brisbane (31) |
+| Zucchini | 0 of 11 | 51 | 93 | Alice Springs (35) |
+| Basil | 1 of 11 | 73 | 71 | Alice Springs (25) |
+| Cucumber | 0 of 11 | 45 | 92 | Alice Springs (35) |
+| Mint | 1 of 6 | 129 | 0 | Perth (43) |
+| Nasturtium | 0 of 6 | 77 | 29 | Perth (36) |
+| Radish | 7 of 11 | 48 | 30 | Hobart (31) |
+| Sunflower | 4 of 11 | 34 | 39 | Sydney (21) |
+| Marigold | 0 of 6 | 19 | 43 | Sydney (26) |
+| Lettuce | 7 of 11 | 0 | 48 | Alice Springs (27) |
+| Lavender | 0 of 1 | 34 | 0 | Sydney (34) |
 
 | City | Plant | Sources say | Engine says | Weeks extra | Weeks missing |
 |---|---|---|---|---|---|
