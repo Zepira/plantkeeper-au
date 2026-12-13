@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: hedge plants and bird of paradise size (catalogue)
+
+- Catalogue: `look.clippable` marks plants that take formal clipping (both box, murraya, westringia, sasanqua camellia, lemon myrtle, star jasmine), and `look.model.shapes` lists a model's clipped shapes, for the garden bed planner.
+- Catalogue: bird of paradise's height and spread are now the full-size plant's (1.5 to 2 m), not a dwarf form's.
+
 ## Unreleased: better onion and coriander timing
 
 - Onions are now suggested only from late summer through winter, while the days are getting shorter, instead of all year. Northern gardens keep their earlier season.

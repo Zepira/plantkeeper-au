@@ -171,6 +171,7 @@
       "autumnColour": "#8A6A3A"
     },
     "flowers": null,
+    "clippable": true,
     "yearsToMature": [
       5,
       10
@@ -179,7 +180,17 @@
     "plantingSize": {
       "pot": "140mm"
     },
-    "model": {"id": "japanese-box", "stages": ["young", "half", "mature"]}
+    "model": {
+      "id": "japanese-box",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ],
+      "shapes": [
+        "square"
+      ]
+    }
   },
   "provenance": {
     "sources": {

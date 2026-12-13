@@ -27,6 +27,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **Ornamentals, care and start:** mostly general knowledge plus the pruning notes on Plant Selector+; low confidence.
 - **Ornamentals, safety:** ASPCA's dogs list was read for toxic entries only (the non-toxic part didn't load fully), so many ornamentals are `unknown`. Read the cats and horses lists, and the ASPCA pages for agave and agapanthus (they didn't load). Society garlic isn't an Allium; find a toxicity source. ASPCA lists Lavandula angustifolia, not L. dentata, and Salvia coccinea, not S. leucantha or S. microphylla.
 - Camellia sasanqua · space: Plant Selector+ gives 5 to 6 m for the species; most garden varieties and hedges are 2 to 4 m.
+- Abelia · look.clippable: often grown as a hedge, but no care page read says it takes formal clipping; left unset. Feijoa is kept as an informal hedge (ABC); left unset until a page says it takes formal clipping. Other hedge plants (lilly pilly, photinia, viburnum) aren't in the catalogue yet.
 - Bird of paradise · space: Plant Selector+ calls the entry dwarf (0.3 to 0.9 m); typical clumps are 1 to 1.5 m. Flowers much of the year in Sydney, not only spring.
 - Hardenbergia · look.flowers: Plant Selector+ says pink; the species is usually purple. Both colours given.
 - Cut-leaf daisy (Brachyscome multifida) · look.flowers: Plant Selector+ says pink; usually described as mauve.
@@ -39,6 +40,9 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Murraya, dwarf nandina, agapanthus, echeveria, Agave attenuata · weed risk: check NSW and council weed lists (Plant Selector+ warns about vegetative spread for echeveria and agave; agapanthus seed spreads into bushland).
 - Prostrate rosemary · look.flowers: ABC says rosemary flowers in summer, its plant finder says winter and spring; check for Sydney.
 - English box, Camellia sasanqua · space: sizes are for unclipped plants; the schema has no clipped hedge height. English box may struggle in Sydney's humid summers (ABC: unreliable in subtropical warmth).
+- Bird of paradise · space: height and spread came from the Plant Selector's dwarf entry (0.3–0.9 m); now from its Strelitzia reginae entry (1.5–2 m tall and wide). SANBI gives up to 1.5 m tall and 2 m across; a dwarf form could be its own record.
+- Cordyline · identity: the record is the broad-leaved Ti plant (C. fruticosa, on canes), but the strappy, clumping cordylines with pink-edged sword leaves (e.g. 'Electric Pink') are common in Australian gardens and look quite different; consider a separate record.
+- Canna lily (bronze-leaved) · look.flowers: peach to apricot only; many dark-leaved cannas sold here have red or orange flowers. A per-variety flower colour (or a red dark-leaved record) is missing.
 - Giant bird of paradise · look.flowers: flowering season comes from the RHS (UK), converted; pets unknown (ASPCA lists only S. reginae). It is becoming an environmental weed: check council lists.
 - Canna (bronze-leaved) · identity, look: one record for peach-flowered, dark-leaved varieties; ABC gives purple leaves and coral and orange flowers. Name a variety and its exact colours.
 - Mexican orange blossom · safety: not found in ASPCA's toxic list; pets unknown.

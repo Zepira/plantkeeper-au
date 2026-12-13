@@ -170,6 +170,7 @@
       "variegated": false
     },
     "flowers": null,
+    "clippable": true,
     "yearsToMature": [
       10,
       20
