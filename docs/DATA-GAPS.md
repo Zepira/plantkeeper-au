@@ -65,12 +65,18 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - Chill hours: Weinberger count (hours ≤ 7.2 °C, May–August) from Linvill hourly estimates; it overstates useful chill in mild coastal and subtropical places. Add the Dynamic model (chill portions) later.
 - Chill hours, CBD points: Brisbane 4000 (91 h) comes out above Sydney 2000 (74 h); both are low-chill. The gridded CBD points have similar winter nights and Brisbane's are clearer. Suburbs order as expected (Parramatta 360, Ipswich 309). Not tuned to force an order.
-- 3921 (French Island): SILO returned no temperatures for its point (a water cell); the app now uses the Victorian stand-in. Move its point onto land in scripts/build-climate.mjs.
+- 3921 (French Island): its point is now set on land (145.40° E, 38.35° S, `POINT_ON_LAND` in scripts/build-climate.mjs), so it has its own climate instead of the Victorian stand-in.
+- Chill portions (Dynamic model) are now built alongside chill hours, but fruit records still give chill needs in hours (`climate.chillHours`). Portion ratings per variety (common for stone fruit in research) would let the chill check use portions in mild climates.
 - Islands (2898 Lord Howe, 2899 Norfolk, 6798 Christmas, 6799 Cocos): outside SILO's grid; stand-in stations as before.
 
 ## Reference calendar
 
 - Engine vs calendar: 141 of 162 city/plant pairs don't agree within ±2 weeks (they are test.todo in src/domain/__tests__/reference-calendar.test.ts; summary in docs/REFERENCE-CALENDAR.md). Tropics: the engine is too strict (it needs ~16 growing weeks after a start, so Darwin's short dry season mostly fails; HQ task "Loosen dry-climate rules"). Subtropics: too generous (it allows starts the sources leave out). Not loosened in D1, on purpose.
+- Engine-wide changes don't fix it (13 Dec 2026). A search over the muggy dew point (20–22 °C), growing slack, heat slack, a warm-night start rule for tender crops, and how much of the picking season must fit moved agreement from 21 to at most 24 of 162. The misses come from individual plants' climate rules, now tabled by plant in docs/REFERENCE-CALENDAR.md (`npm run reference`). Check these against sources rather than fitting them to the calendar:
+  - **Coriander, `climate.growMax` / `nightMax`:** 175 extra weeks. The rules allow summer starts where it bolts. Parsley (111 extra), mint (129) and nasturtium (77) are the same pattern.
+  - **Capsicum, tomato, beans, zucchini, cucumber:** 92–132 missing weeks each, mostly in Darwin, Cairns and Alice Springs. Check `sowMin`, `humidTender` and `growMax` for tropical dry seasons and arid winters.
+  - **Alice Springs:** 389 of its 409 weeks off are missing weeks. The rules rule out most crops in both seasons, so check `growMax` (summer maxima about 36 °C) and frost tolerance together.
+  - **Lettuce:** 48 missing weeks and no extra ones, so its rules are a little too strict everywhere.
 - Sources: Darwin read by eye from NT IS4 (blocked downloads); Alice Springs from ABC's arid zone only (NT IS6 unread); Canberra vegetables from the Canberra Organic Growers Society, a community group; Sydney's Ryde PDF was fetched after the server refused curl. Decide whether to keep these.
 - Licences: most calendar sources reserve rights or allow only personal or non-commercial use (Ryde, Darebin, Yarra Ranges, SGA, City of Hobart, COGS, NT). Only Queensland (CC BY 4.0) and Green Adelaide are permissive. We use months as facts, cited, in tests only; confirm that's fine for a paid app.
 - Darwin / French marigold: no allowed published source gives sowing or planting months.

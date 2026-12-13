@@ -102,6 +102,8 @@ export interface Climate {
    * model (scripts/chill.mjs). Undefined where not built (stand-in stations); null where it couldn't be worked out.
    */
   chillHours?: number | null;
+  /** Median winter chill portions (Dynamic model, May–August) from the same hourly estimate; better in mild climates. */
+  chillPortions?: number | null;
   /** Years of data the normals come from, e.g. "1995–2024". */
   period: string;
   /** Where the numbers came from, shown in the app. */

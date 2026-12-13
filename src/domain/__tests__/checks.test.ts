@@ -89,6 +89,10 @@ describe('chill', () => {
     expect(i.severity).toBe('error');
     expect(i.fix).toMatch(/low-chill variety/);
   });
+  it('shows chill portions alongside hours when the postcode has them', () => {
+    const i = checkPlanting({ plant: APPLEISH, method: 'grafted tree', plantedOn: '2026-07-01' }, { ...TROPIC, chillHours: 120, chillPortions: 8.4 }, beginner).find(x => x.code === 'not-enough-chill')!;
+    expect(i.reason).toMatch(/about 120 chill hours a winter \(8 chill portions\)/);
+  });
   it('warns when it is a little short, passes when there is enough, and tips when we don\'t know', () => {
     const at = (chillHours: number | null | undefined) => codes(checkPlanting({ plant: APPLEISH, method: 'grafted tree', plantedOn: '2026-07-01' }, { ...COOL, chillHours }, beginner));
     expect(at(300)).toContain('not-enough-chill');

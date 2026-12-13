@@ -13,8 +13,11 @@
  * when only daily data exist (Linvill 1990, HortScience 25:14–16; used in Luedeling's chillR as "daily to hourly").
  *
  * LIMITS: the Weinberger count ignores warm hours that undo chill, so it overstates useful chill in mild coastal and
- * subtropical places. The Dynamic model (chill portions) is better there (logged in docs/DATA-GAPS.md). The figure is
- * an estimate from 0.05° gridded data, not a station record.
+ * subtropical places. So we also work out CHILL PORTIONS by the Dynamic model (Fishman, Erez and Couvillon 1987,
+ * J. Theor. Biol. 124:473–483; Erez et al. 1990), from the same hourly temperatures: chill builds in a reversible
+ * first step that warm hours undo, and is banked as a portion once enough has built up. Constants as in Luedeling's
+ * chillR (Dynamic_Model). Fruit ratings are still published mostly in hours, so the app keeps hours as its measure and
+ * shows portions alongside. Both are estimates from 0.05° gridded data, not station records.
  */
 
 export const CHILL_THRESHOLD_C = 7.2;
@@ -72,4 +75,47 @@ export function chillHours(lat, days) {
   const totals = [...byYear.values()].sort((a, b) => a - b);
   if (!totals.length) return null;
   return totals[Math.floor(totals.length / 2)];
+}
+
+/* ---------- The Dynamic model (chill portions) ---------- */
+
+const E0 = 4153.5, E1 = 12888.8, A0 = 139500, A1 = 2.567e18, SLP = 1.6, TETMLT = 277;
+
+/** Chill portions banked over a run of hourly temperatures (°C), in order. */
+export function chillPortions(hours) {
+  let interE = 0, total = 0;
+  let prev = null; // { xs, ak1, xi } of the previous hour
+  for (const T of hours) {
+    const TK = T + 273;
+    const ftmprt = (SLP * TETMLT * (TK - TETMLT)) / TK;
+    const sr = Math.exp(ftmprt);
+    const xi = sr / (1 + sr);
+    const xs = (A0 / A1) * Math.exp((E1 - E0) / TK);
+    const ak1 = A1 * Math.exp(-E1 / TK);
+    if (prev) {
+      // The intermediate product carries on, or restarts from what's left after a portion was banked.
+      const S = interE < 1 ? interE : interE - interE * prev.xi;
+      interE = prev.xs - (prev.xs - S) * Math.exp(-prev.ak1);
+    }
+    if (interE >= 1) total += interE * xi;
+    prev = { xs, ak1, xi };
+  }
+  return total;
+}
+
+/**
+ * Median chill portions a year over the same May–August season as chillHours, from the same Linvill hourly
+ * temperatures (each year's season is one continuous run of hours).
+ */
+export function chillPortionsByYear(lat, days) {
+  const runs = new Map();
+  for (let i = 0; i < days.length; i += 1) {
+    const day = days[i];
+    if (!inChillSeason(day.m) || !Number.isFinite(day.tmin) || !Number.isFinite(day.tmax)) continue;
+    const prev = i > 0 ? days[i - 1] : day, next = i < days.length - 1 ? days[i + 1] : day;
+    (runs.get(day.y) ?? runs.set(day.y, []).get(day.y)).push(...hourly(lat, prev, day, next));
+  }
+  const totals = [...runs.values()].map(chillPortions).sort((a, b) => a - b);
+  if (!totals.length) return null;
+  return Math.round(totals[Math.floor(totals.length / 2)] * 10) / 10;
 }
