@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: climate
+
+- The chill check now also shows your area's **chill portions** (the Dynamic model), which judges mild coastal winters better than chill hours.
+- French Island (3921) now has its own climate instead of Melbourne's stand-in.
+
 ## Unreleased: delete my account
 
 - **Delete my account** (About us › Your account): removes your plan, gardens, plants, jobs, journal and harvests, then your sign-in. It says first that the older PlantKeeper app's sign-in ends too. You confirm by typing DELETE, and if you signed in a while ago you're asked to sign in again first.
