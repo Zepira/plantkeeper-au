@@ -169,6 +169,14 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "french-lavender",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
