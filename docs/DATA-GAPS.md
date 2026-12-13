@@ -39,6 +39,9 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Murraya, dwarf nandina, agapanthus, echeveria, Agave attenuata · weed risk: check NSW and council weed lists (Plant Selector+ warns about vegetative spread for echeveria and agave; agapanthus seed spreads into bushland).
 - Prostrate rosemary · look.flowers: ABC says rosemary flowers in summer, its plant finder says winter and spring; check for Sydney.
 - English box, Camellia sasanqua · space: sizes are for unclipped plants; the schema has no clipped hedge height. English box may struggle in Sydney's humid summers (ABC: unreliable in subtropical warmth).
+- Bird of paradise · space: height and spread came from the Plant Selector's dwarf entry (0.3–0.9 m); now from its Strelitzia reginae entry (1.5–2 m tall and wide). SANBI gives up to 1.5 m tall and 2 m across; a dwarf form could be its own record.
+- Cordyline · identity: the record is the broad-leaved Ti plant (C. fruticosa, on canes), but the strappy, clumping cordylines with pink-edged sword leaves (e.g. 'Electric Pink') are common in Australian gardens and look quite different; consider a separate record.
+- Canna lily (bronze-leaved) · look.flowers: peach to apricot only; many dark-leaved cannas sold here have red or orange flowers. A per-variety flower colour (or a red dark-leaved record) is missing.
 - Giant bird of paradise · look.flowers: flowering season comes from the RHS (UK), converted; pets unknown (ASPCA lists only S. reginae). It is becoming an environmental weed: check council lists.
 - Canna (bronze-leaved) · identity, look: one record for peach-flowered, dark-leaved varieties; ABC gives purple leaves and coral and orange flowers. Name a variety and its exact colours.
 - Mexican orange blossom · safety: not found in ASPCA's toxic list; pets unknown.

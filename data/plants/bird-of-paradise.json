@@ -49,12 +49,12 @@
     },
     "squares": 11.0,
     "heightCm": [
-      30,
-      90
+      150,
+      200
     ],
     "spreadCm": [
-      40,
-      50
+      150,
+      200
     ],
     "rootDepthCm": 50,
     "pot": {
@@ -178,6 +178,14 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "bird-of-paradise",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
@@ -199,7 +207,7 @@
       "space": [
         {
           "id": "plant-selector-sa",
-          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/122",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2777",
           "checked": "2026-12-13"
         }
       ],
@@ -220,7 +228,7 @@
       "look": [
         {
           "id": "plant-selector-sa",
-          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/122",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2777",
           "checked": "2026-12-13"
         }
       ],
