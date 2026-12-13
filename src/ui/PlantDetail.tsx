@@ -3,6 +3,7 @@ import { Linking, Pressable, Text, View } from 'react-native';
 import { BookOpen, Check, Prohibit, Warning } from 'phosphor-react-native';
 
 import { allSourceIds, toEnginePlant } from '../domain/catalogue';
+import { dayLengthAdvice } from '../domain/dayLength';
 import type { Issue } from '../domain/checks';
 import type { CareKind, Evidence, PlantRecord, When } from '../domain/schema';
 import type { Climate } from '../domain/types';
@@ -62,6 +63,9 @@ export function PlantDetail(props: { record: PlantRecord; climate: Climate | nul
           </View>
         </View>
         <Text style={text.body}><Text style={text.strong}>Plant here: </Text>{props.climate ? (runs.length ? windowWords(runs) : 'not suited to your climate by our rules') : 'add your postcode to see'}.</Text>
+        {props.climate && dayLengthAdvice(r, props.climate.lat) && (
+          <Text style={text.body}><Text style={text.strong}>Which variety: </Text>{dayLengthAdvice(r, props.climate.lat)}</Text>
+        )}
         <Text style={text.body}><Text style={text.strong}>Life: </Text>{r.life.cycle}{r.life.cycle === 'perennial' ? `, ${r.life.lifespanYears[0]}–${r.life.lifespanYears[1]} years` : ''}{r.life.firstPickYear > 1 ? `; first harvest in year ${r.life.firstPickYear}` : ''}.</Text>
         <Text style={text.body}><Text style={text.strong}>For beginners: </Text>{r.beginner.score}/5. {r.beginner.reason}</Text>
         <Text style={text.body}><Text style={text.strong}>First year: </Text>{r.beginner.firstYear}</Text>
