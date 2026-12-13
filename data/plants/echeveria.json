@@ -169,6 +169,14 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "echeveria",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
