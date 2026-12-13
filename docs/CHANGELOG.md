@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: shade on the garden map
+
+- **Sun from your map:** select a bed or pot to see about how many hours of direct sun it gets in midsummer, spring and autumn, and midwinter. It's worked out from your postcode and the house, fences, sheds and trees you've drawn, and it names what shades it. "Use 6 h" fills in the bed's sun hours, which the plan checks use.
+- **Heights:** houses, fences, sheds and trees now have a height for the shade they cast. A typical one is assumed until you change it.
+
 ## Unreleased: climate
 
 - The chill check now also shows your area's **chill portions** (the Dynamic model), which judges mild coastal winters better than chill hours.
