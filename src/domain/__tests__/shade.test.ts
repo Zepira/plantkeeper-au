@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Area, Garden } from '../gardenMap';
-import { DEFAULT_HEIGHT_CM, SEASON_DAYS, areaSun, bearingOnMap, obstaclesOf, sunHoursAt, sunPosition } from '../shade';
+import { CASTS_FROM_CM, DEFAULT_HEIGHT_CM, SEASON_DAYS, areaSun, bearingOnMap, isBare, obstaclesOf, plantedCasters, sunHoursAt, sunPosition } from '../shade';
 
 const MELB = -37.8;
 const bed = (x: number, y: number): Area => ({ id: 'bed-1', kind: 'bed', name: '', shape: 'rect', widthCm: 240, lengthCm: 120, x, y, rotation: 0 });
@@ -65,5 +65,37 @@ describe('shade', () => {
   it('gives no estimate for the house itself', () => {
     const g = garden([house(0, 0)]);
     expect(areaSun(g.areas['house-1'], g, MELB)).toBeNull();
+  });
+});
+
+describe('trees and tall plants', () => {
+  const tree = (deciduous?: boolean): Area => ({ id: 'tree-1', kind: 'existing tree', name: '', shape: 'circle', diameterCm: 500, x: 0, y: -450, rotation: 0, ...(deciduous != null ? { deciduous } : {}) });
+  it('a deciduous tree lets the winter sun through but shades in summer like an evergreen', () => {
+    const ever = garden([bed(0, 0), tree(false)]), bare = garden([bed(0, 0), tree(true)]);
+    const e = areaSun(ever.areas['bed-1'], ever, MELB)!, d = areaSun(bare.areas['bed-1'], bare, MELB)!;
+    expect(e.winter).toBeLessThan(e.open.winter);
+    expect(d.winter).toBe(d.open.winter);
+    expect(d.summer).toBe(e.summer);
+    expect(isBare(SEASON_DAYS.winter)).toBe(true);
+    expect(isBare(SEASON_DAYS.summer)).toBe(false);
+  });
+  it('a planted fruit tree shades the bed behind it; short crops don\'t', () => {
+    const fruit: Area = { id: 'tree-2', kind: 'tree', name: '', shape: 'circle', diameterCm: 300, x: 0, y: -350, rotation: 0 };
+    const g = garden([bed(0, 0), fruit]);
+    expect(areaSun(g.areas['bed-1'], g, MELB)!.shadedBy).toEqual([]);
+    const casters = plantedCasters([
+      { areaId: 'tree-2', plantId: 'lettuce', heightCm: 25, deciduous: false },
+      { areaId: 'tree-2', plantId: 'lemon', heightCm: 350, deciduous: false },
+    ]);
+    expect(casters['tree-2'].plantId).toBe('lemon');
+    const s = areaSun(g.areas['bed-1'], g, MELB, casters)!;
+    expect(s.shadedBy).toEqual(['tree-2']);
+    expect(s.winter).toBeLessThan(s.open.winter);
+    expect(plantedCasters([{ areaId: 'bed-1', plantId: 'basil', heightCm: CASTS_FROM_CM - 1, deciduous: false }])).toEqual({});
+  });
+  it('an area\'s own plants don\'t shade it', () => {
+    const g = garden([bed(0, 0)]);
+    const s = areaSun(g.areas['bed-1'], g, MELB, { 'bed-1': { heightCm: 250, deciduous: false, plantId: 'sweet-corn' } })!;
+    expect(s.winter).toBe(s.open.winter);
   });
 });

@@ -10,7 +10,12 @@ import { type Area, type Garden, type Pt, bounds, contains, halfSize, isPlanting
  *
  * Heights: each context shape can have its own `heightCm`; without one we use a typical height for its kind (stated in
  * the app, editable). Trees are counted as solid, which overstates their shade a little: canopies let some light
- * through. Planting areas don't shade each other (yet). This is an estimate to compare with what the person sees.
+ * through. A deciduous tree (an existing tree marked deciduous, or a planted fruit tree whose record says so) casts no
+ * shade while bare, taken as LEAFLESS below; bare branches still cast a little, which this leaves out.
+ *
+ * Planting areas shade others when something tall grows in them (a fruit tree, a row of corn, beans on a trellis):
+ * the caller passes their heights from the plants in the ground (plantedCasters), and the whole area counts at the
+ * tallest plant's mid height. This is an estimate to compare with what the person sees.
  */
 
 /** Typical heights, cm, when a shape has none of its own: a single-storey house to around its ridge, a standard
@@ -44,15 +49,40 @@ export function bearingOnMap(azimuth: number, northDeg: number): Pt {
   return { x: north.x * c - north.y * s, y: north.x * s + north.y * c };
 }
 
-export interface Obstacle { area: Area; heightCm: number }
+/** Days of the year a deciduous tree is taken to be bare: about day 152 to day 250 (winter in the south). Midwinter
+ * counts as bare; the equinox figure ("spring and autumn") counts the tree in leaf, because it is in autumn and may be
+ * by the spring equinox. An assumption: leaf fall and bud burst vary by tree and climate. */
+export const LEAFLESS = { from: 152, to: 250 } as const;
+export const isBare = (doy: number) => doy >= LEAFLESS.from && doy <= LEAFLESS.to;
+/** Plants at least this tall (mid height, cm) make their planting area cast shade. */
+export const CASTS_FROM_CM = 150;
 
-/** The shapes that cast shade, with their heights. */
-export function obstaclesOf(g: Garden): Obstacle[] {
+export interface Obstacle { area: Area; heightCm: number; deciduous?: boolean }
+/** What grows tallest in each planting area, by area id: from the plants in the ground (plantedCasters). */
+export type Casters = Record<string, { heightCm: number; deciduous: boolean; plantId: string }>;
+
+/** The tallest plant in each planting area, when it's tall enough to shade its neighbours. */
+export function plantedCasters(plants: { areaId: string; heightCm: number; deciduous: boolean; plantId: string }[]): Casters {
+  const out: Casters = {};
+  for (const p of plants) {
+    if (p.heightCm < CASTS_FROM_CM) continue;
+    const had = out[p.areaId];
+    if (!had || p.heightCm > had.heightCm) out[p.areaId] = { heightCm: p.heightCm, deciduous: p.deciduous, plantId: p.plantId };
+  }
+  return out;
+}
+
+/** The shapes that cast shade, with their heights: houses, fences, sheds and trees, and planting areas with tall plants. */
+export function obstaclesOf(g: Garden, casters: Casters = {}): Obstacle[] {
   return Object.values(g.areas)
-    .filter(a => !isPlanting(a))
-    .map(a => ({ area: a, heightCm: a.heightCm ?? DEFAULT_HEIGHT_CM[a.kind] ?? 0 }))
+    .map((a): Obstacle => (isPlanting(a)
+      ? { area: a, heightCm: casters[a.id]?.heightCm ?? 0, deciduous: casters[a.id]?.deciduous }
+      : { area: a, heightCm: a.heightCm ?? DEFAULT_HEIGHT_CM[a.kind] ?? 0, deciduous: a.kind === 'existing tree' ? a.deciduous : undefined }))
     .filter(o => o.heightCm > 0);
 }
+
+/** The obstacles casting shade on a day: bare deciduous trees drop out. */
+export const inLeaf = (obstacles: Obstacle[], doy: number) => (isBare(doy) ? obstacles.filter(o => !o.deciduous) : obstacles);
 
 /** Is a map point in shade at this sun position? */
 export function shaded(p: Pt, obstacles: Obstacle[], sun: { elevation: number; dir: Pt }): boolean {
@@ -72,7 +102,8 @@ export function shaded(p: Pt, obstacles: Obstacle[], sun: { elevation: number; d
 }
 
 /** Hours of direct sun at a map point on a day of the year. */
-export function sunHoursAt(p: Pt, obstacles: Obstacle[], lat: number, northDeg: number, doy: number): number {
+export function sunHoursAt(p: Pt, all: Obstacle[], lat: number, northDeg: number, doy: number): number {
+  const obstacles = inLeaf(all, doy);
   let n = 0;
   for (let h = STEP_H / 2; h < 24; h += STEP_H) {
     const s = sunPosition(lat, doy, h);
@@ -98,11 +129,11 @@ export interface SunEstimate { summer: number; spring: number; winter: number; o
 
 /**
  * An area's average sun hours in midsummer, at the spring equinox and in midwinter, with the open-sky hours for
- * comparison and which shapes shade it. Null for context shapes.
+ * comparison and which shapes shade it (its own plants don't count). Null for context shapes.
  */
-export function areaSun(a: Area, g: Garden, lat: number): SunEstimate | null {
+export function areaSun(a: Area, g: Garden, lat: number, casters: Casters = {}): SunEstimate | null {
   if (!isPlanting(a)) return null;
-  const obstacles = obstaclesOf(g);
+  const obstacles = obstaclesOf(g, casters).filter(o => o.area.id !== a.id);
   const pts = samplePoints(a);
   const avg = (doy: number, obs: Obstacle[]) => Math.round((pts.reduce((n, p) => n + sunHoursAt(p, obs, lat, g.northDeg, doy), 0) / pts.length) * 2) / 2;
   const est = (obs: Obstacle[]) => ({ summer: avg(SEASON_DAYS.summer, obs), spring: avg(SEASON_DAYS.spring, obs), winter: avg(SEASON_DAYS.winter, obs) });

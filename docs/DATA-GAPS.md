@@ -83,8 +83,9 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Beans and snow peas, space.perSquare (9 and 6): makes them patches in the area editor, which suits bush beans; climbing beans and peas would be better as a row along a trellis.
 - Shade from the house, fences and trees: now estimated on the map (`src/domain/shade.ts`), with these assumptions to check:
   - Default heights (house 4 m, fence 1.8 m, shed 2.3 m, tree 6 m) are typical guesses, not sourced. People can change them per shape.
-  - Trees count as solid shade, which overstates it, since canopies let light through. Deciduous trees should let winter sun through; `existing tree` has no deciduous flag yet.
-  - Fruit trees and trellises (planting areas) don't shade other beds yet.
+  - Trees count as solid shade when in leaf, which overstates it, since canopies let light through.
+  - Deciduous trees (an existing tree marked "Bare in winter", or a planted fruit tree whose record has `life.deciduous`) are taken as bare from about day 152 to day 250 of the year, so midwinter counts as bare but the equinox figure (shown as "spring and autumn") counts them in leaf. Leaf fall and bud burst vary by tree and climate, and bare branches still cast some shade (left out). Unsourced.
+  - Planting areas shade others when their tallest plant in the ground is at least 1.5 m (mid of `space.heightCm`); the whole area counts at that height. A fruit tree's canopy is narrower than a big tree circle, and young trees are shorter than mature ones (no height by age yet).
   - Solar time is used, not clock time, so hours are right but the times of day aren't.
   - "Use N h" takes the equinox figure as the growing-season sun hours. Summer and winter crops might want their own season's figure in checkPlan.
 - All plants, harvest.successionWeeks: not set on any record yet, so every crop uses the default interval (about 60% of its picking weeks, 2–6 weeks). Source a sowing interval for the quick crops (radish, lettuce, coriander, beans, spring onion).
