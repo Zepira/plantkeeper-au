@@ -202,6 +202,6 @@ The plant database makes or breaks the app, so D1 comes before the UI work. M1�
 ## 12. Next steps
 
 1. Alana: decide monetisation and the plant count; confirm the screen list in §3.
-2. Write the Claude Design prompt for the screens in §3 (onboarding, garden map, area editor, Today, Feed my family).
+2. Write the Claude Design prompt for the screens in §3 (onboarding, garden map, area editor, Today, Feed my family). Drafted 13 Dec 2026: `docs/prompts/DESIGN-SCREENS-PROMPT.md`; it needs Alana's references, three words and a typeface decision before it's sent.
 3. Claude Code: M1 brief from §3–§5 and §4, starting with the domain model and the migration.
 4. In parallel: compile the yield table for the current 19 plants from the sources in the research doc.

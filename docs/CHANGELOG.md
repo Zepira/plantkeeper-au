@@ -6,6 +6,11 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - Each plant's page now has **Pests and problems**: the common pests, diseases and growing problems for that plant in Australia, what they look like, what to do and how to prevent them. They're drafts, labelled "Unverified data" until checked.
 
+## Unreleased: tidier Plan tab
+
+- The Plan tab no longer shows the old single-bed summary ("36 of 32 squares") once you've drawn beds. Plant your beds takes its place.
+- The browser tab now says PlantKeeper.
+
 ## Unreleased: plant your beds from the garden map
 
 - **Plant your beds** on the garden map: your chosen plants sit in a tray showing how many are in a bed so far. Pick one up and every bed lights up green, amber or grey, with a short reason such as "8 h sun, room for 3" or "too shady in winter". Tap a bed, or drag the plant onto it, to put it in. Undo takes it back.

@@ -56,7 +56,17 @@ export function Plan(props: {
     <View style={{ gap: 16 }}>
       <View style={{ flexDirection: mainW >= 760 ? 'row' : 'column', gap: 16 }}>
         <View style={mainW >= 760 ? { flex: 1.25 } : undefined}><NextUp plants={selected} batches={batches} /></View>
-        <View style={mainW >= 760 ? { flex: 1 } : undefined}><GardenCard garden={garden} plants={selected} counts={counts} /></View>
+        <View style={mainW >= 760 ? { flex: 1 } : undefined}>
+          {props.onPlantBeds ? (
+            <View style={[card, { padding: 22, gap: 10 }]}>
+              <Text style={text.h2}>Plant your beds</Text>
+              <Text style={text.muted}>{props.bedsSummary} Pick a plant and every bed shows how well it suits it. Tap a bed to put it in, or fill them all at once.</Text>
+              <Pressable onPress={props.onPlantBeds} accessibilityRole="button" style={[go, { alignSelf: 'flex-start' }]}>
+                <PlantIcon size={18} color={T.white} /><Text style={goText}>Open the garden map</Text>
+              </Pressable>
+            </View>
+          ) : <GardenCard garden={garden} plants={selected} counts={counts} />}
+        </View>
       </View>
       {props.onFamily && (
         <Pressable onPress={props.onFamily} accessibilityRole="button" style={[card, { padding: 22, gap: 4 }]}>
@@ -67,15 +77,7 @@ export function Plan(props: {
       )}
       <Stagger on={props.stagger} set={props.setStagger} batches={batches} plants={selected} />
       <Year plants={selected} cycles={cycles} batches={batches} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
-      {props.onPlantBeds ? (
-        <View style={[card, { padding: 22, gap: 10 }]}>
-          <Text style={text.h2}>Plant your beds</Text>
-          <Text style={text.muted}>{props.bedsSummary} Pick a plant and every bed shows how well it suits it. Tap a bed to put it in, or fill them all at once.</Text>
-          <Pressable onPress={props.onPlantBeds} accessibilityRole="button" style={[go, { alignSelf: 'flex-start' }]}>
-            <PlantIcon size={18} color={T.white} /><Text style={goText}>Open the garden map</Text>
-          </Pressable>
-        </View>
-      ) : (
+      {!props.onPlantBeds && (
         <Bed plants={selected} counts={counts} cycles={cycles} garden={garden} week={week} width={cardInner} onFill={props.fillBed} />
       )}
       <Dates plants={selected} batches={batches} week={week} />
