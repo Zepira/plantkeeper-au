@@ -224,3 +224,20 @@ describe('the 2024 app\'s data', () => {
     await assertFails(setDoc(doc(as('ann'), p), { x: 1 }));
   });
 });
+
+describe('deleting an account (ADR 0007)', () => {
+  it('lets the owner delete everything this app keeps, and never the 2024 app\'s users/{uid} document', async () => {
+    await env.withSecurityRulesDisabled(async c => {
+      const db = c.firestore();
+      await setDoc(doc(db, 'users/ann'), { name: 'Ann (2024 app profile)' });
+      await setDoc(doc(db, 'users/ann/plans/main'), plan);
+      await setDoc(doc(db, 'users/ann/gardens/garden-1'), { id: 'garden-1', name: 'Home', postcode: '3175', northDeg: 0, areas: {} });
+      await setDoc(doc(db, 'users/ann/gardens/garden-1/harvests/h-2027-01-20-1'), { id: 'h-2027-01-20-1', date: '2027-01-20', plantingId: 'tomato-1', plantId: 'tomato', grams: 450 });
+    });
+    await assertSucceeds(deleteDoc(doc(as('ann'), 'users/ann/gardens/garden-1/harvests/h-2027-01-20-1')));
+    await assertSucceeds(deleteDoc(doc(as('ann'), 'users/ann/gardens/garden-1')));
+    await assertSucceeds(deleteDoc(doc(as('ann'), 'users/ann/plans/main')));
+    await assertFails(deleteDoc(doc(as('ann'), 'users/ann')));
+    await assertFails(deleteDoc(doc(as('bob'), 'users/ann/plans/main')));
+  });
+});

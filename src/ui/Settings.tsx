@@ -22,6 +22,8 @@ export function Settings(props: {
   prices: Prices; setPrices: (p: Prices) => void; today: string;
   family: FamilyYearProps | null; ownCount: number;
   onBack: () => void; onYourPlants: () => void; onWelcome: () => void;
+  /** Delete my account (ADR 0007); absent when signed out. */
+  onDeleteAccount?: () => void;
 }) {
   return (
     <Page title="About us" onBack={props.onBack} backLabel="Back to Start here">
@@ -47,6 +49,13 @@ export function Settings(props: {
         <Button kind="quiet" label={props.ownCount ? `Your plants (${props.ownCount})` : 'Add your own plant'} onPress={props.onYourPlants} />
       </Card>
       <Button kind="quiet" label="Go through the welcome questions again" onPress={props.onWelcome} />
+      {props.onDeleteAccount && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Your account</Text>
+          <Text style={text.small}>Delete your account and everything PlantKeeper keeps for you.</Text>
+          <Button kind="quiet" label="Delete my account" onPress={props.onDeleteAccount} />
+        </Card>
+      )}
     </Page>
   );
 }

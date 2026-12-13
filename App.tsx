@@ -6,7 +6,7 @@ import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
 
-import { SavedPlan, firebaseReady, repository, useUser } from './src/data/backend';
+import { SavedPlan, deleteLogin, firebaseReady, minutesSinceSignIn, repository, signOut, useUser } from './src/data/backend';
 import { RECORDS } from './src/data/catalogue';
 import { climateFor } from './src/data/climate';
 import { MODEL_DATA } from './src/data/consumption';
@@ -39,6 +39,7 @@ import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
 import { GardenMap, type MiniPlant, areaSummary, sizeWords } from './src/ui/GardenMap';
 import { Plan } from './src/ui/Plan';
+import { DeleteAccount, type DeleteState } from './src/ui/DeleteAccount';
 import { FeedFamily, coverageWords } from './src/ui/FeedFamily';
 import { Harvests } from './src/ui/Harvests';
 import { LearnDocView, LearnHome, docKey } from './src/ui/Learn';
@@ -55,7 +56,7 @@ import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen }
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
@@ -64,6 +65,12 @@ const PLANTINGS_KEY = 'plantkeeper-au-plantings';
 const TASKS_KEY = 'plantkeeper-au-tasks';
 const JOURNAL_KEY = 'plantkeeper-au-journal';
 const HARVESTS_KEY = 'plantkeeper-au-harvests';
+/** Account deletion waiting on a fresh sign-in: the uid it's for (ADR 0007). */
+const DELETE_PENDING_KEY = 'plantkeeper-au-delete-pending';
+/** Firebase deletes a login only soon after signing in; ask for a fresh sign-in after this many minutes. */
+const FRESH_SIGN_IN_MINUTES = 4;
+/** Opened at the web deletion link (?delete), read once at start, before an email-link sign-in tidies the address. */
+const ASKED_TO_DELETE = /[?&]delete\b/.test(globalThis.location?.search ?? '');
 const EMPTY: Local = { view: 'welcome', name: 'My garden', postcode: '', garden: DEFAULT_GARDEN, selected: [], counts: {} };
 const TIPS = tipsJson as Tip[];
 const LEARN = learnJson as LearnDoc[];
@@ -129,6 +136,10 @@ export default function App() {
   // Sign-in comes first (ADR 0002). On sign-in: take the saved plan and their own plants, then show the app; with
   // nothing saved yet, what's on screen (a fresh plan) is saved from the first answer on.
   const [loadedUid, setLoadedUid] = useState<string | null>(null);
+  // Account deletion (ADR 0007): while it runs nothing saves, and afterwards the sign-in screen says it's done.
+  const deleting = useRef(false);
+  const [deleteState, setDeleteState] = useState<DeleteState>('idle');
+  const [deletedNotice, setDeletedNotice] = useState<string | undefined>();
   useEffect(() => {
     if (!user || loadedFor.current === user.uid) return;
     loadedFor.current = user.uid;
@@ -148,7 +159,15 @@ export default function App() {
       } else setPlan(p => ({ ...p, gardenId }));
       setOwn(plants);
       setSaving('saved');
-    }).catch(() => setSaving('error')).finally(() => setLoadedUid(user.uid));
+    }).catch(() => setSaving('error')).finally(() => {
+      setLoadedUid(user.uid);
+      // Back from signing in again to delete, or opened at the web deletion link (?delete).
+      const pending = keep.get<string | null>(DELETE_PENDING_KEY, null) === user.uid;
+      if (pending || ASKED_TO_DELETE) {
+        globalThis.localStorage?.removeItem(DELETE_PENDING_KEY);
+        setPlan(p => ({ ...p, view: 'delete' }));
+      }
+    });
   }, [user]);
   // Signed out: forget this browser's copy, so the next person to sign in here starts clean.
   const uid = user?.uid ?? null;
@@ -161,7 +180,7 @@ export default function App() {
 
   // Save a second after the last change.
   useEffect(() => {
-    if (!user || loadedUid !== user.uid) return undefined;
+    if (!user || loadedUid !== user.uid || deleting.current) return undefined;
     const t = setTimeout(() => {
       setSaving('saving');
       repository.savePlan(user.uid, toSaved(plan)).then(() => setSaving('saved'), () => setSaving('error'));
@@ -211,7 +230,7 @@ export default function App() {
   const flushPlantings = useCallback(() => {
     const job = pendingPlantings.current;
     pendingPlantings.current = null;
-    if (!job) return;
+    if (!job || deleting.current) return;
     if (!firebaseReady || !user) {
       keep.set(PLANTINGS_KEY, { ...keep.get<Record<string, Planting[]>>(PLANTINGS_KEY, {}), [job.gardenId]: job.list });
       return;
@@ -399,8 +418,34 @@ export default function App() {
     if (user) repository.deleteUserPlant(user.uid, id).catch(() => setSaving('error'));
   }, [user]);
 
+  /* Delete my account (ADR 0007): this app's data, then the login. Nothing saves while it runs. */
+  const deleteAccount = async () => {
+    if (!user) return;
+    deleting.current = true;
+    setDeleteState('deleting');
+    if (plantingTimer.current) clearTimeout(plantingTimer.current);
+    pendingPlantings.current = null;
+    try {
+      await repository.deleteAllData(user.uid);
+      const result = await deleteLogin();
+      if (result === 'sign in again') {
+        // Rare: the sign-in went stale while deleting. The data is gone; finish once they sign in again.
+        keep.set(DELETE_PENDING_KEY, user.uid);
+        await signOut();
+      } else {
+        setDeletedNotice('Your account and everything PlantKeeper kept for you have been deleted.');
+      }
+      for (const k of Object.keys(globalThis.localStorage ?? {})) if (k.startsWith('plantkeeper-au') && k !== DELETE_PENDING_KEY) globalThis.localStorage.removeItem(k);
+      setDeleteState('idle');
+    } catch {
+      setDeleteState('error');
+    } finally {
+      deleting.current = false;
+    }
+  };
+
   if (fontsLoaded && ready && firebaseReady && !user) {
-    return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen /></View>;
+    return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></View>;
   }
   if (!fontsLoaded || !ready || (firebaseReady && user && loadedUid !== user.uid)) {
     return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper }}><ActivityIndicator color={T.green} /></View>;
@@ -429,7 +474,8 @@ export default function App() {
     case 'settings':
       screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         prices={plan.prices ?? {}} setPrices={(prices: Prices) => update({ prices })} today={today} family={family} ownCount={own.length}
-        onBack={() => go('start')} onYourPlants={() => go('plants')} onWelcome={() => go('welcome')} />;
+        onBack={() => go('start')} onYourPlants={() => go('plants')} onWelcome={() => go('welcome')}
+        onDeleteAccount={firebaseReady && user ? () => go('delete') : undefined} />;
       break;
     case 'plants':
       screen = <YourPlants own={own} catalogue={catalogueRecords} onSave={saveOwn} onDelete={deleteOwn} onBack={() => go('settings')} onOpen={open} />;
@@ -485,6 +531,13 @@ export default function App() {
         asks={feedbackAsks} onFeedback={recordFeedback} />;
       break;
     }
+    case 'delete':
+      screen = user ? (
+        <DeleteAccount email={user.email} freshSignIn={minutesSinceSignIn() <= FRESH_SIGN_IN_MINUTES} state={deleteState}
+          onDelete={() => { deleteAccount(); }} onBack={() => go('settings')}
+          onSignInAgain={() => { keep.set(DELETE_PENDING_KEY, user.uid); signOut(); }} />
+      ) : redirect('start');
+      break;
     case 'family':
       screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={Object.keys(answers.foods).length}
         household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}

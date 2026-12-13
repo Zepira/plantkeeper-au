@@ -75,4 +75,9 @@ export interface PlantKeeperRepository {
   listHarvests(uid: string, gardenId: string): Promise<HarvestEntry[]>;
   saveHarvest(uid: string, gardenId: string, entry: HarvestEntry): Promise<void>;
   deleteHarvest(uid: string, gardenId: string, id: string): Promise<void>;
+  /**
+   * Account deletion: removes everything this app keeps for the person (their plans, own plants, and every garden
+   * with its plantings, jobs, journal and harvests). Never touches the 2024 app's data or the users/{uid} document.
+   */
+  deleteAllData(uid: string): Promise<void>;
 }

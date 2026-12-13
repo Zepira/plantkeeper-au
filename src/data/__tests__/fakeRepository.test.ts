@@ -35,4 +35,23 @@ describe('FakePlantKeeperRepository', () => {
     await repo.deleteGarden('ann', 'garden-1');
     expect(await repo.listGardens('ann')).toEqual([]);
   });
+  it('deletes everything of one person\'s, and nobody else\'s', async () => {
+    const repo = new FakePlantKeeperRepository();
+    const g = { id: 'garden-1', name: 'Home', postcode: '3175', northDeg: 0, areas: {} };
+    for (const uid of ['ann', 'bob']) {
+      await repo.savePlan(uid, plan);
+      await repo.saveGarden(uid, g);
+      await repo.saveJournalEntry(uid, 'garden-1', { id: 'j-2026-12-01-1', date: '2026-12-01', text: 'Note', kind: 'note' });
+      await repo.saveHarvest(uid, 'garden-1', { id: 'h-2026-12-01-1', date: '2026-12-01', plantingId: 'tomato-1', plantId: 'tomato', grams: 100 });
+      await repo.saveUserPlant(uid, { ...PLANTS[0], id: 'own-x' });
+    }
+    await repo.deleteAllData('ann');
+    expect(await repo.loadPlan('ann')).toBeNull();
+    expect(await repo.listGardens('ann')).toEqual([]);
+    expect(await repo.listJournal('ann', 'garden-1')).toEqual([]);
+    expect(await repo.listHarvests('ann', 'garden-1')).toEqual([]);
+    expect(await repo.listUserPlants('ann')).toEqual([]);
+    expect(await repo.loadPlan('bob')).not.toBeNull();
+    expect(await repo.listHarvests('bob', 'garden-1')).toHaveLength(1);
+  });
 });

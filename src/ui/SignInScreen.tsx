@@ -9,7 +9,7 @@ import { T, card, text } from './theme';
  * The first screen (ADR 0002): sign in before any questions, so every answer, price and plant is saved to the
  * account from the start and is there on any device.
  */
-export function SignInScreen() {
+export function SignInScreen({ notice }: { notice?: string }) {
   const { width } = useWindowDimensions();
   const w = Math.min(READ_W, width - 24);
   return (
@@ -19,6 +19,7 @@ export function SignInScreen() {
           <Text style={text.title} accessibilityRole="header">PlantKeeper</Text>
           <Text style={[text.muted, { textAlign: 'center' }]}>Grow food your family eats, planned for your postcode.</Text>
         </View>
+        {notice ? <View style={[card, { gap: 6 }]}><Text style={text.body}>{notice}</Text></View> : null}
         <View style={[card, { gap: 16 }]}>
           <Text style={text.serif}>Sign in to start</Text>
           <SignIn intro="Your answers, plants and plan are saved to your account, so they're there on any device. We use your email only to sign you in." />
