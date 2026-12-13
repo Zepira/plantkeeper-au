@@ -163,6 +163,9 @@ export const ClimateRules = z.object({
   chillHours: range.optional(),
   /** Bulbing response to day length (onions, garlic). */
   dayLength: z.enum(['short-day', 'intermediate', 'long-day', 'neutral']).optional(),
+  /** Started only while the days are getting shorter (from the longest day until about 8 weeks after the shortest),
+   * worked out from the latitude: onions, which bulb as the days lengthen (ADR 0010). Starts only; growth isn't limited. */
+  sowWhile: z.enum(['days-shortening']).optional(),
 });
 
 /* ---------- Care ---------- */
