@@ -178,6 +178,14 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "society-garlic",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
