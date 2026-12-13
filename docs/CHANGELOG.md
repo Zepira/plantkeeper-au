@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for dianella, liriope and mondo grass (catalogue)
+
+- Catalogue: dianella, liriope and mondo grass now name their garden bed planner 3D models (`look.model`).
+
 ## Unreleased: elephant ears and golden cane palm (catalogue)
 
 - Catalogue: elephant ears (Alocasia brisbanensis, the native cunjevoi) and golden cane palm, for the garden bed planner, with their 3D model ids. New source: Royal Botanic Gardens Victoria's HortFlora (CC BY 4.0).
