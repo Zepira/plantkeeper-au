@@ -1,6 +1,6 @@
 {
   "id": "spring-onion",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Spring onion",
@@ -239,8 +239,19 @@
     ],
     "firstYear": "Plant a punnet of seedlings and sow more every four weeks for a steady supply."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#6E9A55"], "texture": "fine", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/onions/", "checked": "2026-12-13", "note": "Read; it notes bolting if sown at the wrong time. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Green bunching onions: 16,000, 18,000 and 20,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
@@ -324,6 +335,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "low",
       "life": "medium",
       "start": "medium",

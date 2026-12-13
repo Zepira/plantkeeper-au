@@ -1,0 +1,295 @@
+{
+  "id": "lomandra-tanika",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Lomandra 'Tanika'",
+      "aliases": [
+        "Tanika mat rush",
+        "Lomandra longifolia 'LM300'"
+      ]
+    },
+    "latin": "Lomandra longifolia 'LM300'",
+    "family": "Asparagaceae",
+    "kind": "grass",
+    "colour": "#4E6B3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      20
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Divide in autumn and trim the leaves to about 10 cm; named varieties only stay true by division."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      50,
+      60
+    ],
+    "spreadCm": [
+      50,
+      60
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep moist for the first few months, then water only in long hot spells.",
+      "why": "Established clumps need little water.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "If a clump gets too big or tired, cut the leaves back to about 15 cm; never in drought or the hottest weeks.",
+      "why": "It regrows fresh and tidy.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring"
+      },
+      "howTo": "A little slow-release native fertiliser if the leaves look pale.",
+      "why": "Helps it green up; often not needed.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Very tough: sun or shade, dry or windy, coastal or clay.",
+    "mistakes": [
+      "Cutting it back in drought or high summer."
+    ],
+    "firstYear": "Water it through the first summer, then leave it alone."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#3F5E33",
+        "#5A7A45"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E3C94A"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      1,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3155",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3155",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3155",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3155",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3155",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3155",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/lomandra-tanika/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. APS NSW notes garden plants often grow to about double the label size."
+  }
+}

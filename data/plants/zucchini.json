@@ -1,6 +1,6 @@
 {
   "id": "zucchini",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Zucchini", "aliases": ["courgette", "summer squash"] },
     "latin": "Cucurbita pepo",
@@ -77,8 +77,20 @@
     "mistakes": ["Planting too many.", "Missing a few days of picking and finding marrows.", "Crowding plants so mildew spreads.", "Waterlogged soil, which rots the roots."],
     "firstYear": "Plant one or two seedlings on a mound and check them every day once flowering starts."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "bold", "variegated": false},
+    "flowers": {"colours": ["#E8A93A"], "seasons": ["summer"], "showy": false},
+    "fruitDisplay": {"colour": "#3F5A2A", "seasons": ["summer"]},
+    "yearsToMature": [0.11, 0.16],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-13", "note": "Read for large leaves, bush or sprawling habit, fast growth and fruit colours. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Summer squash: 20,000, 30,000 and 40,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }, { "id": "lsu-agcenter-yields", "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields", "checked": "2026-12-13", "note": "Summer squash: 80 lb per 100 ft row (about 1.2 kg per metre of row), lower than UVM." }],
       "identity": [
         { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
@@ -112,6 +124,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
     },

@@ -1,6 +1,6 @@
 {
   "id": "potato",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Potato",
@@ -229,8 +229,19 @@
     ],
     "firstYear": "Grow them in a no-dig patch or stacked boxes and build up the layers as they grow."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "medium", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.2, 0.3],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/potatoes/", "checked": "2026-12-13", "note": "Read: tops die off from the bottom leaves up before digging. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "sga",
@@ -325,6 +336,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "medium",
       "life": "medium",
       "start": "medium",

@@ -1,0 +1,255 @@
+{
+  "id": "gaura",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Gaura",
+      "aliases": [
+        "White butterfly",
+        "Whirling butterflies",
+        "Oenothera lindheimeri",
+        "Gaura lindheimeri"
+      ]
+    },
+    "latin": "Oenothera lindheimeri",
+    "family": "Onagraceae",
+    "kind": "perennial",
+    "colour": "#F4EEF0"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      6
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      80,
+      100
+    ],
+    "spreadCm": [
+      60,
+      80
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Cut back hard once flowering finishes.",
+      "why": "Fuller plants and more flowers next year.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor",
+      "beneficial-insect habitat"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Flowers for months in hot, dry spots.",
+    "mistakes": [
+      "Rich soil and too much water, which make it flop."
+    ],
+    "firstYear": "Plant in sun, leave it lean, cut it back after flowering."
+  },
+  "look": {
+    "form": "vase",
+    "foliage": {
+      "colour": [
+        "#5C7A48"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4EEF0",
+        "#E5B5C9"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      1
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/9238",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Pink-tinged flowers and self-seeding are Claude's general knowledge."
+  }
+}

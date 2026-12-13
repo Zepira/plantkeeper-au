@@ -1,6 +1,6 @@
 {
   "id": "cucumber",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Cucumber", "aliases": ["Lebanese cucumber", "apple cucumber", "gherkin"] },
     "latin": "Cucumis sativus",
@@ -79,8 +79,19 @@
     "mistakes": ["Planting into cold soil.", "Letting plants dry out, which makes fruit bitter.", "Wetting the leaves late in the day, which invites mildew.", "Leaving fruit to grow too big."],
     "firstYear": "Grow two seedlings up a trellis and pick every couple of days."
   },
+  "look": {
+    "form": "climbing",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "bold", "variegated": false},
+    "flowers": {"colours": ["#E3C94A"], "seasons": ["summer"], "showy": false},
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-13", "note": "Read for the climbing habit and fruit shapes. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Cucumbers: 12,000, 20,000 and 26,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }, { "id": "lsu-agcenter-yields", "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields", "checked": "2026-12-13", "note": "Cucumber: 170 lb per 100 ft row (about 2.5 kg per metre of row at 0.9–1.1 m rows), a cross-check." }],
       "identity": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-12" },
@@ -113,6 +124,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cucumber", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "high", "start": "medium", "space": "high", "site": "high", "climate": "medium", "care": "high",
       "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
     },

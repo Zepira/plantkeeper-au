@@ -1,0 +1,252 @@
+{
+  "id": "clivia",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Clivia",
+      "aliases": [
+        "Bush lily",
+        "Kaffir lily",
+        "Clivia miniata"
+      ]
+    },
+    "latin": "Clivia miniata",
+    "family": "Amaryllidaceae",
+    "kind": "perennial",
+    "colour": "#E5732E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      15,
+      40
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Divide crowded clumps after flowering."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2.0,
+    "heightCm": [
+      50,
+      50
+    ],
+    "spreadCm": [
+      40,
+      40
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 0,
+    "water": "low",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 36,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once a week while it settles in, then only in long dry spells.",
+      "why": "Deep roots make it tough once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Look for lily caterpillars chewing the leaves and remove them.",
+      "why": "They can strip a clump.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (to pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Thrives on neglect in dry shade under trees.",
+    "mistakes": [
+      "Sun, which burns the leaves."
+    ],
+    "firstYear": "Plant in full shade; leave crowded clumps alone, they flower better."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#2C4A28"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E5732E"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      5
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/8535",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Listed as toxic to dogs (Clivia Lily, Kaffir Lily); cats and horses from the same ASPCA entry where shown, otherwise taken as the same."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Lily caterpillar is Claude's general knowledge. Plant Selector+ lists light frost tolerance but also says it won't take frost."
+  }
+}

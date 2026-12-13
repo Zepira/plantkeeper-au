@@ -1,6 +1,6 @@
 {
   "id": "chives",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Chives",
@@ -255,8 +255,19 @@
     ],
     "firstYear": "Plant a clump in a pot or at a bed edge and cut often once it has settled in."
   },
+  "look": {
+    "form": "clump",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#B48AC8"], "seasons": ["spring", "summer"], "showy": true},
+    "yearsToMature": [1, 2],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/chives/", "checked": "2026-12-13", "note": "Read for grass-like clumps up to 50 cm wide, edible flowers and winter die-back. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "sga",
@@ -372,6 +383,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "high",
       "start": "medium",

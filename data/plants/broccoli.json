@@ -1,6 +1,6 @@
 {
   "id": "broccoli",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Broccoli",
@@ -258,8 +258,19 @@
     ],
     "firstYear": "Plant seedlings as the weather cools, net them straight away, and keep cutting side shoots after the main head."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#5C7F78"], "texture": "bold", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "cornell-home-gardening", "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html", "checked": "2026-12-13", "note": "Read for medium-green, sometimes bluish leaves, upright habit and yellow flowers if it bolts. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "usda-plants",
@@ -436,6 +447,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "medium",
       "life": "medium",
       "start": "medium",

@@ -1,6 +1,6 @@
 {
   "id": "sweet-corn",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Sweet corn",
@@ -230,8 +230,19 @@
     ],
     "firstYear": "Sow a block of at least four short rows once the soil is warm, and pick when the silks go brown."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#6E9A55"], "texture": "medium", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.18, 0.26],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "cornell-home-gardening", "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html", "checked": "2026-12-13", "note": "Read for medium-green, medium-textured leaves and upright habit. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "usda-plants",
@@ -388,6 +399,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high",
       "life": "high",
       "start": "medium",

@@ -1,0 +1,258 @@
+{
+  "id": "hellebore",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Hellebore",
+      "aliases": [
+        "Winter rose",
+        "Lenten rose",
+        "Helleborus orientalis hybrids"
+      ]
+    },
+    "latin": "Helleborus × hybridus",
+    "family": "Ranunculaceae",
+    "kind": "perennial",
+    "colour": "#8E4A6B"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      20
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 45
+    },
+    "squares": 2.0,
+    "heightCm": [
+      30,
+      50
+    ],
+    "spreadCm": [
+      40,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 2,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 6,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "Cut off last year's old leaves at the base before flowers appear.",
+      "why": "Shows off the flowers and removes leaf spot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "whole life"
+      },
+      "howTo": "Water in dry spells, especially in summer.",
+      "why": "Likes moist, rich soil.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "All parts are poisonous if eaten."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Long-lived winter flowers for shade; happier in cooler areas than coastal Sydney.",
+    "mistakes": [
+      "Hot, sunny spots.",
+      "Leaving old leaves on."
+    ],
+    "firstYear": "Plant under deciduous trees in rich soil and keep moist in summer."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#2F4A2C"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8E4A6B",
+        "#F2EEE6",
+        "#B7C49A"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/helleborus/9441364",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Listed as toxic to dogs (Hellebore, Lenten Rose); cats and horses from the same ASPCA entry where shown, otherwise taken as the same."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "medium",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. Sizes are Claude's estimates; the page read covers the genus (DATA-GAPS)."
+  }
+}

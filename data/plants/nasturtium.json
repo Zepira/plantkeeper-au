@@ -1,6 +1,6 @@
 {
   "id": "nasturtium",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Nasturtium",
@@ -215,8 +215,19 @@
     ],
     "firstYear": "Sow a few seeds at the edge of a bed or in a pot and pick leaves and flowers for salads."
   },
+  "look": {
+    "form": "spreading",
+    "foliage": {"colour": ["#6E9A7A"], "texture": "bold", "variegated": false},
+    "flowers": {"colours": ["#D8642A", "#E8C23A", "#B3263A"], "seasons": ["summer", "autumn"], "showy": true},
+    "yearsToMature": [0.1, 0.15],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486", "checked": "2026-12-13", "note": "Read for blue-green tinted shield-shaped leaves, flower colours and seasons and fast growth. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -289,6 +300,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "medium",
       "life": "medium",
       "start": "medium",

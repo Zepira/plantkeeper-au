@@ -1,6 +1,6 @@
 {
   "id": "rhubarb",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Rhubarb", "aliases": ["pie plant"] },
     "latin": "Rheum × hybridum",
@@ -72,8 +72,19 @@
     "mistakes": ["Burying the crown, which rots it.", "Picking hard in the first year.", "Pulling every stalk at once.", "Eating or composting leaves where pets can reach them."],
     "firstYear": "Plant a crown and leave it to settle for a year; start picking in its second season."
   },
+  "look": {
+    "form": "clump",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "bold", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [2, 3],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "advanced"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-13", "note": "Read for its large size and a green-stemmed variety. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" },
         { "id": "sga", "url": "https://sgaonline.org.au/rhubarb", "checked": "2026-12-12" }
@@ -113,6 +124,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "medium", "value": "low", "safety": "high", "beginner": "medium"

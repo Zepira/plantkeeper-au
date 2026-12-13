@@ -1,6 +1,6 @@
 {
   "id": "silverbeet",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Silverbeet",
@@ -249,8 +249,19 @@
     ],
     "firstYear": "Plant four seedlings and pick outer leaves every week."
   },
+  "look": {
+    "form": "rosette",
+    "foliage": {"colour": ["#2F5A2A"], "texture": "bold", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.08, 0.12],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://www.sgaonline.org.au/silverbeet/", "checked": "2026-12-13", "note": "Read for coloured-stem mixes and repeated picking. Other look values are Claude's general knowledge."}
+      ],
       "yield": [{ "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-13", "note": "Swiss chard: 1.5 lb per plant (30 lb per 10 ft row of 20 plants); one figure only, no range." }],
       "identity": [
         {
@@ -339,6 +350,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "medium",

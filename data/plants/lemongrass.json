@@ -1,6 +1,6 @@
 {
   "id": "lemongrass",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Lemongrass",
@@ -247,8 +247,19 @@
     ],
     "firstYear": "Start a division or rooted shop stalk once it is warm, in a big pot if you get frost."
   },
+  "look": {
+    "form": "clump",
+    "foliage": {"colour": ["#9DB86A"], "texture": "fine", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [1, 1],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "140mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "uf-ifas", "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/", "checked": "2026-12-13", "note": "Read for size (about 1 to 2 m by 1 m) and slow growth until summer heat. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "aspca",
@@ -378,6 +389,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "medium",

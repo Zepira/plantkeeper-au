@@ -1,6 +1,6 @@
 {
   "id": "capsicum",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Capsicum", "aliases": ["sweet pepper", "bell pepper"] },
     "latin": "Capsicum annuum",
@@ -80,8 +80,20 @@
     "mistakes": ["Planting out into cold soil.", "Feeding with high-nitrogen fertiliser.", "Letting the soil dry out between waterings."],
     "firstYear": "Buy two or three seedlings once the weather is warm and stake them at planting."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#2F5A2A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F2EEE6"], "seasons": ["summer"], "showy": false},
+    "fruitDisplay": {"colour": "#C2412D", "seasons": ["summer", "autumn"]},
+    "yearsToMature": [0.15, 0.23],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-13", "note": "Read for dark green leaves, small bushy habit and white or cream flowers. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12" }],
       "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-12", "note": "Perennial in warm climates, usually grown as an annual." }],
       "start": [
@@ -113,6 +125,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Capsicum annuum is not on the ASPCA list." }]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "high", "site": "medium", "climate": "medium", "care": "high",
       "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"
     },

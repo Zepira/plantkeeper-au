@@ -109,3 +109,18 @@ describe('plants:check with look', () => {
     expect(row.cells.look).toEqual({ filled: 'yes', sourced: true, confidence: 'low' });
   });
 });
+
+describe('the shared catalogue', async () => {
+  const { ALL_RECORDS, RECORDS } = await import('../../data/catalogue');
+
+  it('keeps ornamentals out of what PlantKeeper uses', () => {
+    expect(RECORDS.every(isFoodRecord)).toBe(true);
+    expect(ALL_RECORDS.length).toBeGreaterThan(RECORDS.length);
+  });
+
+  it('gives every ornamental a look', () => {
+    const ornamentals = ALL_RECORDS.filter(r => !isFoodRecord(r));
+    expect(ornamentals.length).toBeGreaterThanOrEqual(40);
+    ornamentals.forEach(r => expect(r.look, r.id).toBeDefined());
+  });
+});

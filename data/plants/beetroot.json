@@ -1,6 +1,6 @@
 {
   "id": "beetroot",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Beetroot",
@@ -241,8 +241,19 @@
     ],
     "firstYear": "Soak the seed overnight and sow a short row every few weeks."
   },
+  "look": {
+    "form": "rosette",
+    "foliage": {"colour": ["#4F6E3A", "#8E2F4A"], "texture": "bold", "variegated": false},
+    "flowers": null,
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beetroot/9628218", "checked": "2026-12-13", "note": "Read; it gives harvest timing only. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -335,6 +346,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high",
       "life": "medium",
       "start": "high",

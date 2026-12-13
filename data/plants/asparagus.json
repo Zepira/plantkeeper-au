@@ -1,6 +1,6 @@
 {
   "id": "asparagus",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Asparagus", "aliases": [] },
     "latin": "Asparagus officinalis",
@@ -78,8 +78,20 @@
     "mistakes": ["Picking in the first year.", "Planting where tree roots compete.", "Letting weeds take over the bed.", "Digging around the crowns."],
     "firstYear": "Plant crowns, keep the bed weeded and watered, and let every spear grow into fern."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#6E9A55"], "texture": "fine", "variegated": false, "autumnColour": "#D9C25A"},
+    "flowers": null,
+    "fruitDisplay": {"colour": "#B5332E", "seasons": ["autumn"]},
+    "yearsToMature": [2, 3],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "advanced"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-13", "note": "Read for the ferny foliage that yellows before winter cut-back and red berries on female plants. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-12" },
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-12" }
@@ -115,6 +127,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

@@ -1,6 +1,6 @@
 {
   "id": "feijoa",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Feijoa", "aliases": ["Pineapple guava"] },
     "latin": "Acca sellowiana",
@@ -70,8 +70,20 @@
     "pollination": "partial",
     "dwarfOrPot": "Naturally compact; it can be pruned small, grown as a hedge (plants as close as 50 cm) or kept in a large pot."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#6E8C5A", "#A9B4A2"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#C8455A", "#E8B4C0"], "seasons": ["spring"], "showy": true},
+    "fruitDisplay": {"colour": "#5E7A3A", "seasons": ["autumn"]},
+    "yearsToMature": [4, 6],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "200mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-13", "note": "Read for evergreen shrub or small tree habit, 3 to 5 m, and pink spring flowers. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }],
       "life": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }],
       "start": [{ "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-12" }],
@@ -102,6 +114,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "low", "start": "medium", "space": "medium", "site": "low", "climate": "low",
       "care": "medium", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
       "safety": "low", "beginner": "low", "tree": "low"

@@ -632,6 +632,33 @@
       "use": "source",
       "licenceChecked": "2026-12-13",
       "note": "US (Louisiana) subtropical conditions."
+    },
+    {
+      "id": "plant-selector-sa",
+      "title": "Plant Selector+",
+      "publisher": "Botanic Gardens and State Herbarium (SA Department for Environment and Water) and Green Adelaide partners",
+      "url": "https://plantselector.botanicgardens.sa.gov.au/",
+      "licence": "No copyright or licence statement on the plant pages; SA Government (DEW) copyright allows reproduction with acknowledgement. Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13"
+    },
+    {
+      "id": "aps-nsw",
+      "title": "Australian Plants Society NSW plant profiles and stories",
+      "publisher": "Australian Plants Society NSW",
+      "url": "https://resources.austplants.com.au/",
+      "licence": "Copyright © 2020 The Australian Plants Society - NSW, all rights reserved (footer); facts cited in our own words",
+      "use": "source",
+      "licenceChecked": "2026-12-13"
+    },
+    {
+      "id": "rhs",
+      "title": "RHS plant finder",
+      "publisher": "Royal Horticultural Society (UK)",
+      "url": "https://www.rhs.org.uk/plants",
+      "licence": "© The Royal Horticultural Society 2026; no reuse terms shown on the page. Facts cited (UK conditions: never for timing).",
+      "use": "source",
+      "licenceChecked": "2026-12-13"
     }
   ]
 }

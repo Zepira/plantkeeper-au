@@ -1,6 +1,6 @@
 {
   "id": "thyme",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Thyme",
@@ -265,8 +265,19 @@
     ],
     "firstYear": "Start with a potted plant in a sunny pot or bed edge and trim after it flowers."
   },
+  "look": {
+    "form": "mat",
+    "foliage": {"colour": ["#7D8A5C"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#D9A3C8", "#B48AC8"], "seasons": ["spring", "summer"], "showy": true},
+    "yearsToMature": [1, 2],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "140mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230", "checked": "2026-12-13", "note": "Read for tiny downy leaves, low wiry mat habit and pink to purple flowers from late spring to mid-summer. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -378,6 +389,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high",
       "life": "low",
       "start": "medium",

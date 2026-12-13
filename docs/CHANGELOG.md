@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: shared plant catalogue
+
+- Nothing changes on PlantKeeper's screens. Behind them, the plant catalogue now also holds 40 ornamentals and how every plant looks through the year, for PlantKeeper's sister app, a 3D garden bed planner. All of it is draft data, labelled "Unverified data" until checked.
+
 ## Unreleased: three new plants
 
 - **Sweet corn, broccoli and cabbage** are in the catalogue, with planting times for your postcode, care jobs, harvest signs and neighbours. They're drafts, labelled "Unverified data" until checked.

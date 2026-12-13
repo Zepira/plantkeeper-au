@@ -1,6 +1,6 @@
 {
   "id": "lime",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Lime", "aliases": ["Tahitian lime", "Persian lime"] },
     "latin": "Citrus × latifolia",
@@ -79,8 +79,21 @@
     "pollination": "self-fertile",
     "dwarfOrPot": "Grafted on dwarfing rootstock, a Tahitian lime suits a large pot that can be moved to shelter in winter."
   },
+  "look": {
+    "form": "tree",
+    "foliage": {"colour": ["#2F5A2A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F7F5EE"], "seasons": ["spring"], "showy": false},
+    "fruitDisplay": {"colour": "#7E9C4B", "seasons": ["autumn", "winter"]},
+    "yearsToMature": [4, 7],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "300mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-13", "note": "Read for shiny leaves and scented spring flowers."},
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-13", "note": "Read for size and fruit in autumn and winter. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/growing-limes/9429202", "checked": "2026-12-12" },
         { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lime", "checked": "2026-12-12" }
@@ -115,6 +128,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "medium", "life": "low", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
       "safety": "medium", "beginner": "low", "tree": "low"

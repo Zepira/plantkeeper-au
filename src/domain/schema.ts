@@ -329,7 +329,8 @@ export const Tree = z.object({
  * from the bed's climate, as PlantKeeper does for timing. Sizes at maturity are `space.heightCm` and `space.spreadCm`.
  */
 export const Form = z.enum(['clump', 'mound', 'upright', 'spreading', 'rosette', 'mat', 'climbing', 'tree', 'palm-like', 'vase', 'columnar']);
-export const NurserySize = z.enum(['tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced']);
+/** 'seed' for crops sown where they grow (carrots, beans); the rest are nursery sizes. */
+export const NurserySize = z.enum(['seed', 'tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced']);
 export const Look = z.object({
   form: Form,
   foliage: z.object({
@@ -347,7 +348,7 @@ export const Look = z.object({
     showy: z.boolean(),
   }).nullable(),
   fruitDisplay: z.object({ colour: hex, seasons: z.array(Season).min(1) }).optional(),
-  /** Years from planting at `plantingSize` to the mature height and spread in `space`. */
+  /** Years from planting at `plantingSize` to the mature height and spread in `space`. Annuals use fractions of a year. */
   yearsToMature: range,
   growthRate: z.enum(['slow', 'medium', 'fast']),
   /** The usual nursery size people plant. */

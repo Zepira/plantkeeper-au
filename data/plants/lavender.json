@@ -1,6 +1,6 @@
 {
   "id": "lavender",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": {
       "au": "Lavender",
@@ -254,8 +254,19 @@
     ],
     "firstYear": "Plant a potted English lavender in the sunniest, best-drained spot, add grit to clay, and trim after flowering."
   },
+  "look": {
+    "form": "mound",
+    "foliage": {"colour": ["#8A9A7E", "#A7B39E"], "texture": "fine", "variegated": false},
+    "flowers": {"colours": ["#6C5CA3"], "seasons": ["spring", "summer"], "showy": true},
+    "yearsToMature": [2, 3],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "140mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050", "checked": "2026-12-13", "note": "Read for grey-green, narrow, aromatic leaves and flower colours. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -359,6 +370,7 @@
       ]
     },
     "confidence": {
+      "look": "medium",
       "identity": "high",
       "life": "low",
       "start": "medium",

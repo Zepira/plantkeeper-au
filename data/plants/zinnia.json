@@ -1,6 +1,6 @@
 {
   "id": "zinnia",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Zinnia", "aliases": [] },
     "latin": "Zinnia elegans",
@@ -65,8 +65,19 @@
     "mistakes": ["Sowing into cold soil.", "Planting too close, which brings mildew.", "Growing Zinnia peruviana in Queensland or northern NSW, where it's a weed."],
     "firstYear": "Sow a short row of Zinnia elegans in late spring and keep cutting for the house."
   },
+  "look": {
+    "form": "upright",
+    "foliage": {"colour": ["#7FA65A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#B8456A", "#E8A93A", "#D8642A", "#C23B45"], "seasons": ["spring", "summer", "autumn"], "showy": true},
+    "yearsToMature": [0.13, 0.2],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seed"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zinnia/9441502", "checked": "2026-12-13", "note": "Read for soft, downy, light green leaves and flower colours and seasons. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zinnia/9441502", "checked": "2026-12-12" },
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/news/2026-09-18/how-to-start-a-cut-flower-garden/106805206", "checked": "2026-12-12", "note": "ABC News cut-flower guide." }
@@ -84,6 +95,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/zinnia", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "look": "medium",
       "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",
       "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"

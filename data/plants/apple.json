@@ -1,6 +1,6 @@
 {
   "id": "apple",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Apple", "aliases": [] },
     "latin": "Malus domestica",
@@ -77,8 +77,20 @@
     "pollination": "partner needed",
     "dwarfOrPot": "Dwarf rootstocks keep trees small enough for a large pot or an espalier. In warm areas choose low-chill varieties such as Dorsett Golden (about 100 chill hours) or Anna (about 300 to 400); Anna is sold as self-pollinating, so one tree can crop."
   },
+  "look": {
+    "form": "tree",
+    "foliage": {"colour": ["#4E6E3A"], "texture": "medium", "variegated": false, "autumnColour": "#C9A23A"},
+    "flowers": {"colours": ["#F4E3E6", "#E8A9B8"], "seasons": ["spring"], "showy": true},
+    "fruitDisplay": {"colour": "#B04A3F", "seasons": ["summer", "autumn"]},
+    "yearsToMature": [5, 8],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "300mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/dwarf-apples/9432130", "checked": "2026-12-13", "note": "Read for habit (trained dwarf trees) and fruiting season. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12" }],
       "life": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12", "note": "Commercial productive life 10 to 20 years; 4 to 6 years to full yield." }],
       "start": [
@@ -110,6 +122,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "low", "start": "high", "space": "medium", "site": "medium", "climate": "medium",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "high", "value": "low",
       "safety": "medium", "beginner": "low", "tree": "medium"

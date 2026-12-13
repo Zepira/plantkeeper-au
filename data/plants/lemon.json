@@ -1,6 +1,6 @@
 {
   "id": "lemon",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Lemon", "aliases": [] },
     "latin": "Citrus limon",
@@ -80,8 +80,20 @@
     "pollination": "self-fertile",
     "dwarfOrPot": "Grafted on dwarfing rootstock (such as Flying Dragon), a lemon suits a large pot, which can be moved to shelter in cold areas."
   },
+  "look": {
+    "form": "tree",
+    "foliage": {"colour": ["#2F5A2A"], "texture": "medium", "variegated": false},
+    "flowers": {"colours": ["#F7F5EE"], "seasons": ["spring"], "showy": false},
+    "fruitDisplay": {"colour": "#E8CF3A", "seasons": ["autumn", "winter"]},
+    "yearsToMature": [4, 7],
+    "growthRate": "medium",
+    "plantingSize": {"pot": "300mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-13", "note": "Read for size (3.4 to 5 m by 3 m) and fruit in autumn and winter. Other look values are Claude's general knowledge."}
+      ],
       "identity": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lemon", "checked": "2026-12-12" }],
       "life": [
         { "id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/18b50b37-d0f8-454f-864e-092a6d262959/download/qmdb-crop-summarycitrus.pdf", "checked": "2026-12-12", "note": "Citrus as a group: first fruit by the third year, full production around year eight." }
@@ -119,6 +131,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "low", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
       "safety": "medium", "beginner": "low", "tree": "medium"

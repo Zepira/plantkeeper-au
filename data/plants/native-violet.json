@@ -1,0 +1,255 @@
+{
+  "id": "native-violet",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Native violet",
+      "aliases": [
+        "Ivy-leaf violet",
+        "Viola hederacea"
+      ]
+    },
+    "latin": "Viola hederacea",
+    "family": "Violaceae",
+    "kind": "groundcover",
+    "colour": "#8E7CC3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Dig up rooted runners and replant."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 30
+    },
+    "squares": 1.0,
+    "heightCm": [
+      5,
+      10
+    ],
+    "spreadCm": [
+      30,
+      100
+    ],
+    "rootDepthCm": 15,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 15
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 2,
+    "water": "high",
+    "ph": [
+      5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "whole life"
+      },
+      "howTo": "Water in hot, dry spells; it dies back when dry and returns after rain.",
+      "why": "It likes damp soil.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn"
+      },
+      "howTo": "Pull out runners growing where you don't want them and replant elsewhere.",
+      "why": "It spreads but is easy to control.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover",
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Spreads itself into a soft carpet in damp shade.",
+    "mistakes": [
+      "Hot, dry, full-sun spots."
+    ],
+    "firstYear": "Plant a few tubes in a moist, shaded spot and keep watered until they spread."
+  },
+  "look": {
+    "form": "mat",
+    "foliage": {
+      "colour": [
+        "#4F7A3E",
+        "#6E9A55"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8E7CC3",
+        "#F4F1EA"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "tube"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "site": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "climate": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/viola-hederacea/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Not in ASPCA's toxic list for dogs when read; the non-toxic list wasn't fully read, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 1, ADR 0008) from the sources cited; not yet checked by a person. Climate rules, root depth, pot size, spacing, beginner notes, foliage colours, growth rate, years to mature and nursery size are Claude's estimates where sources gave none. APS NSW says it flowers most of the year in good conditions; spring to autumn is used here."
+  }
+}

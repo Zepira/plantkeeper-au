@@ -1,6 +1,6 @@
 {
   "id": "mulberry",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Mulberry", "aliases": ["Black mulberry"] },
     "latin": "Morus nigra",
@@ -75,8 +75,20 @@
     "pollination": "self-fertile",
     "dwarfOrPot": "Dwarf black mulberry grows to about 3 m and can be trained on a trellis or kept small by hard pruning."
   },
+  "look": {
+    "form": "tree",
+    "foliage": {"colour": ["#4E7A3A"], "texture": "bold", "variegated": false, "autumnColour": "#D9C25A"},
+    "flowers": null,
+    "fruitDisplay": {"colour": "#3A1F2E", "seasons": ["spring", "summer"]},
+    "yearsToMature": [3, 5],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "300mm"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tip:-mulberries/12976890", "checked": "2026-12-13", "note": "Read for size (about 3 m untrained), deciduous habit, fast growth and dark purple to black fruit from spring into summer. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-news", "url": "https://www.abc.net.au/news/rural/2020-10-21/mulberry-farmers-harness-nostalgia-sell-popular-childhood-fruit/12789306", "checked": "2026-12-12" },
         { "id": "aspca", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mulberry-tree", "checked": "2026-12-12" }
@@ -106,6 +118,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "medium", "life": "medium", "start": "medium", "space": "medium", "site": "low", "climate": "low",
       "care": "medium", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
       "safety": "medium", "beginner": "low", "tree": "medium"

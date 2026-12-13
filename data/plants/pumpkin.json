@@ -1,6 +1,6 @@
 {
   "id": "pumpkin",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "identity": {
     "names": { "au": "Pumpkin", "aliases": ["winter squash", "butternut", "Jap pumpkin", "Queensland Blue"] },
     "latin": "Cucurbita maxima, C. moschata",
@@ -79,8 +79,20 @@
     "mistakes": ["Planting in too small a space.", "Picking before the skin hardens, so it won't store.", "Cutting fruit off without a stalk."],
     "firstYear": "Give one vine a spare corner, or grow a small variety such as Golden Nugget in a big tub."
   },
+  "look": {
+    "form": "spreading",
+    "foliage": {"colour": ["#4F7A3A"], "texture": "bold", "variegated": false},
+    "flowers": {"colours": ["#E8A93A"], "seasons": ["summer"], "showy": false},
+    "fruitDisplay": {"colour": "#C9802F", "seasons": ["autumn"]},
+    "yearsToMature": [0.22, 0.33],
+    "growthRate": "fast",
+    "plantingSize": {"pot": "seedling punnet"}
+  },
   "provenance": {
     "sources": {
+      "look": [
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-13", "note": "Read for the running vine habit. Other look values are Claude's general knowledge."}
+      ],
       "identity": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-12" },
         { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/buttercup-squash", "checked": "2026-12-12" }
@@ -124,6 +136,7 @@
       ]
     },
     "confidence": {
+      "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "high", "site": "medium", "climate": "low", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
     },
