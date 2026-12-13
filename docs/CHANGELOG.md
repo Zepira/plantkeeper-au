@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: better onion and coriander timing
+
+- Onions are now suggested only from late summer through winter, while the days are getting shorter, instead of all year. Northern gardens keep their earlier season.
+- Coriander is no longer suggested into the hottest weeks, when it bolts.
+
 ## Unreleased: pests and problems
 
 - Each plant's page now has **Pests and problems**: the common pests, diseases and growing problems for that plant in Australia, what they look like, what to do and how to prevent them. They're drafts, labelled "Unverified data" until checked.

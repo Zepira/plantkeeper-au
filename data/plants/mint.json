@@ -241,11 +241,30 @@
   },
   "look": {
     "form": "spreading",
-    "foliage": {"colour": ["#5B9673"], "texture": "medium", "variegated": false},
-    "flowers": {"colours": ["#B9A1D0"], "seasons": ["summer"], "showy": false},
-    "yearsToMature": [1, 1],
+    "foliage": {
+      "colour": [
+        "#5B9673"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B9A1D0"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      1,
+      1
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {
+      "pot": "140mm"
+    }
   },
   "problems": [
     {
@@ -298,7 +317,12 @@
         }
       ],
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202", "checked": "2026-12-13", "note": "Read for soft, veined leaves, spreading runners and summer flowers. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-13",
+          "note": "Read for soft, veined leaves, spreading runners and summer flowers. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -444,6 +468,16 @@
       "permaculture": "low"
     },
     "verified": false,
-    "notes": "Climate values kept from the prototype. Repot interval of two years not confirmed on a page read in this session."
+    "notes": "Climate values kept from the prototype. Repot interval of two years not confirmed on a page read in this session.",
+    "fieldSources": {
+      "climate.growMax": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/handy-herbs/10884238",
+          "checked": "2026-12-13",
+          "note": "Dies back only a little in extreme summer heat, so summer isn't excluded."
+        }
+      ]
+    }
   }
 }

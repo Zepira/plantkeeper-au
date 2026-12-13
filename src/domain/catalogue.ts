@@ -42,7 +42,7 @@ export function toEnginePlant(r: PlantRecord): Plant {
     sill: r.space.sill,
     temp: {
       sowMin: r.climate.sowMin, growMax: r.climate.growMax, frostTender: r.climate.frostTender,
-      nightMax: r.climate.nightMax, humidTender: r.climate.humidTender,
+      nightMax: r.climate.nightMax, humidTender: r.climate.humidTender, sowWhile: r.climate.sowWhile,
     },
     care: r.care.filter(c => !c.optional).map(c => c.howTo),
     companions: r.neighbours.companions.map(({ id, why, evidence }) => ({ id, why, evidence })),
