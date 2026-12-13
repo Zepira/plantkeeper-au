@@ -263,8 +263,63 @@
       "pot": "seed"
     }
   },
+  "problems": [
+    {
+      "name": "Bolting",
+      "kind": "disorder",
+      "signs": "The plant shoots up a flower stem instead of swelling a bulb, and the bulb turns woody.",
+      "fix": "Pick bolted plants early and use the leaves and stems; the bulb won't improve.",
+      "prevent": "Never let the soil dry out, avoid disturbing the roots when planting out, and earth up soil around the swelling bulb."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Seedlings and tender stems chewed, often after damp nights.",
+      "fix": "Go out at night with a torch and pick them off.",
+      "prevent": "Protect young plants and keep the bed free of weeds and clutter where they hide."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small soft insects on new growth, with sticky leaves or ants.",
+      "fix": "Squash them or hose them off with a strong jet of water; an organic soap spray if they keep coming back.",
+      "prevent": "Grow flowers such as alyssum and dill nearby to bring in ladybirds and hoverflies."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/florence-fennel/9636736",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs feed on tender stems; water stress is harmful."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch-autumn-vegies/9436142",
+          "checked": "2026-12-13",
+          "note": "Fennel goes to seed readily; plant in a furrow and earth up."
+        },
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=15760",
+          "checked": "2026-12-13",
+          "note": "Aphids, cutworms, slugs and snails attack Florence fennel; keep soil moist."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/vegetables/florence-fennel/grow-your-own",
+          "checked": "2026-12-13",
+          "note": "Bolting causes (dry soil, root disturbance, cold) and slugs. UK source, general facts only."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/how-to-control-aphids/",
+          "checked": "2026-12-13",
+          "note": "General aphid signs and gentle controls."
+        }
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -475,6 +530,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "identity": "high",
       "life": "medium",
       "start": "medium",

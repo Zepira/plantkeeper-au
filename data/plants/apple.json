@@ -86,8 +86,82 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "300mm"}
   },
+  "problems": [
+    {
+      "name": "Codling moth",
+      "kind": "pest",
+      "signs": "Small holes in the fruit plugged with brown droppings, and a grub inside; damaged apples often drop early.",
+      "fix": "Pick up fallen and holed fruit every few days and bag it in the sun or feed it to chooks; scrape loose bark off the trunk where grubs hide.",
+      "prevent": "Band the trunk with corrugated cardboard or hessian and bin it every few weeks, bag young fruit, and use a thick mulch under the tree."
+    },
+    {
+      "name": "Queensland fruit fly",
+      "kind": "pest",
+      "signs": "Dimpled or stung skin, fruit that softens and rots from inside, and small white maggots.",
+      "fix": "Collect every fallen and damaged fruit and kill the maggots (bag it and freeze it) before it goes in the bin; never compost it.",
+      "prevent": "Keep the tree small enough to net, and cover it with fine insect mesh after the fruit has set, kept clear of the fruit."
+    },
+    {
+      "name": "Woolly aphid",
+      "kind": "pest",
+      "signs": "White fluffy clumps like cotton wool on the trunk, the graft and the branches, sometimes with swellings on the wood.",
+      "fix": "Wipe or brush the colonies off, or dab them with methylated spirits on an old paintbrush; earwigs and ladybirds help clean them up.",
+      "prevent": "Buy a tree on a rootstock that resists woolly aphid, and grow flowers nearby to bring in predatory insects."
+    },
+    {
+      "name": "Apple scab (black spot)",
+      "kind": "disease",
+      "signs": "Dark, scabby patches on the apple skin, and dark spots on the leaves.",
+      "fix": "Remove the scabby fruit; it is still fine to eat once peeled.",
+      "prevent": "Prune out crowded inward-growing branches so air moves through the tree."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/codling-moth/",
+          "checked": "2026-12-13",
+          "note": "Codling moth signs and controls."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/controlling-codling-moth/11230948",
+          "checked": "2026-12-13",
+          "note": "Codling moth: suppression mulching and hessian bands."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/queensland-fruit-fly-prevention-and-control/",
+          "checked": "2026-12-13",
+          "note": "Fruit fly hosts (apples named), signs, hygiene, netting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-fly/104483362",
+          "checked": "2026-12-13",
+          "note": "Fruit fly hosts (apples named), dimpled skin, safe disposal."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/wp-content/uploads/2024/04/pests.pdf",
+          "checked": "2026-12-13",
+          "note": "Woolly aphid: signs, earwigs as predators, resistant rootstocks, methylated spirits."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/2007---ep-21/9427954",
+          "checked": "2026-12-13",
+          "note": "Woolly aphid at the graft, methylated spirits; codling moth under loose bark; pruning for airflow."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/a-garden-orchard/9427802",
+          "checked": "2026-12-13",
+          "note": "Apple scab on fruit; remove diseased apples. Leaf spots are general knowledge."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/dwarf-apples/9432130", "checked": "2026-12-13", "note": "Read for habit (trained dwarf trees) and fruiting season. Other look values are Claude's general knowledge."}
       ],
@@ -122,6 +196,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high", "life": "low", "start": "high", "space": "medium", "site": "medium", "climate": "medium",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "high", "value": "low",

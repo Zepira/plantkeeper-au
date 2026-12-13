@@ -232,16 +232,62 @@
   },
   "look": {
     "form": "rosette",
-    "foliage": {"colour": ["#5C8A3A"], "texture": "medium", "variegated": false},
+    "foliage": {
+      "colour": [
+        "#5C8A3A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
     "flowers": null,
-    "yearsToMature": [0.07, 0.1],
+    "yearsToMature": [
+      0.07,
+      0.1
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {
+      "pot": "seed"
+    }
   },
+  "problems": [
+    {
+      "name": "Cabbage white and cabbage moth caterpillars",
+      "kind": "pest",
+      "signs": "Small green caterpillars and holes chewed in the leaves.",
+      "fix": "Hose off or pick off caterpillars; if numbers are high, spray Bt, which only affects caterpillars.",
+      "prevent": "Cover rows with fine insect mesh."
+    },
+    {
+      "name": "Woody, hot roots",
+      "kind": "disorder",
+      "signs": "Roots are tough, stringy and very peppery.",
+      "fix": "Pull them young, about a month after sowing, while still small and crisp.",
+      "prevent": "Sow a short row every few weeks so you never have to leave them in the ground."
+    },
+    {
+      "name": "All leaves, small roots",
+      "kind": "disorder",
+      "signs": "Plenty of lush leaves but the roots stay thin and never swell.",
+      "fix": "Thin seedlings to about 5 cm apart and keep the soil moist; skip extra fertiliser.",
+      "prevent": "Sow in soil that has not been heavily fed, in full sun to part shade."
+    },
+    {
+      "name": "Split roots",
+      "kind": "disorder",
+      "signs": "Roots crack open lengthwise.",
+      "fix": "Pull and eat them; they are still fine to eat. Water steadily from now on.",
+      "prevent": "Keep the soil evenly moist and water through dry spells."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296", "checked": "2026-12-13", "note": "Read for the quick turnaround (about 6 weeks). Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-13",
+          "note": "Read for the quick turnaround (about 6 weeks). Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -327,6 +373,38 @@
           "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
           "checked": "2026-12-12"
         }
+      ],
+      "problems": [
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=15762",
+          "checked": "2026-12-13",
+          "note": "Radish: pests are cabbage moth and cabbage white butterfly caterpillars; too much fertiliser gives leaves at the expense of stunted roots."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/cabbage-white-butterfly/",
+          "checked": "2026-12-13",
+          "note": "Cabbage white butterfly controls (hose off, pick off, mesh, Bt); written for cabbages and related plants."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-patch/9435296",
+          "checked": "2026-12-13",
+          "note": "Radishes left in the ground too long go woody: harvest about six weeks after sowing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/visiting-petes-patch/9429252",
+          "checked": "2026-12-13",
+          "note": "Thin to one plant every 5 cm."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/vegetables/radishes/grow-your-own",
+          "checked": "2026-12-13",
+          "note": "UK: roots fail to swell from dryness, heat or crowding; old roots go woody and hot; split roots from uneven moisture, still edible. Used for disorders only."
+        }
       ]
     },
     "confidence": {
@@ -345,7 +423,8 @@
       "kitchen": "low",
       "value": "low",
       "safety": "low",
-      "beginner": "medium"
+      "beginner": "medium",
+      "problems": "medium"
     },
     "verified": false,
     "notes": "Climate values kept from the prototype. ASPCA has no radish entry, so pet risk is unknown. Yield converted from a US per-row figure; rough."

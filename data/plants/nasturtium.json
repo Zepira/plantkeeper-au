@@ -217,16 +217,65 @@
   },
   "look": {
     "form": "spreading",
-    "foliage": {"colour": ["#6E9A7A"], "texture": "bold", "variegated": false},
-    "flowers": {"colours": ["#D8642A", "#E8C23A", "#B3263A"], "seasons": ["summer", "autumn"], "showy": true},
-    "yearsToMature": [0.1, 0.15],
+    "foliage": {
+      "colour": [
+        "#6E9A7A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D8642A",
+        "#E8C23A",
+        "#B3263A"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      0.1,
+      0.15
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {
+      "pot": "seed"
+    }
   },
+  "problems": [
+    {
+      "name": "Frost blackening",
+      "kind": "disorder",
+      "signs": "After the first frost the leaves turn black and slimy and the plant collapses.",
+      "fix": "Pull out or chop and drop the dead growth; self-sown seed usually comes up again once frosts are over.",
+      "prevent": "Sow only after the last frost."
+    },
+    {
+      "name": "Spreading too far",
+      "kind": "disorder",
+      "signs": "Plants sprawl over paths and other plants and come up from dropped seed every year.",
+      "fix": "Cut back runaway stems and chop and drop them as mulch, and pull unwanted seedlings while small.",
+      "prevent": "Check with your council whether it is a weed in your area before planting."
+    },
+    {
+      "name": "Fading in hot weather",
+      "kind": "disorder",
+      "signs": "Stems get worn out and flowering stops late in a hot summer.",
+      "fix": "Trim back tired stems and water in dry spells; plants usually recover as it cools."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486", "checked": "2026-12-13", "note": "Read for blue-green tinted shield-shaped leaves, flower colours and seasons and fast growth. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-13",
+          "note": "Read for blue-green tinted shield-shaped leaves, flower colours and seasons and fast growth. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -297,6 +346,26 @@
           "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/nasturtium",
           "checked": "2026-12-12"
         }
+      ],
+      "problems": [
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=12408",
+          "checked": "2026-12-13",
+          "note": "A Nod to Nasturtiums: first frost blackens the foliage; plants self-seed and sprawl over paths and fences."
+        },
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/?p=12951",
+          "checked": "2026-12-13",
+          "note": "Flower snatchers: plants reseed and spread; faded late in a hot summer and recovered in autumn."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tropaeolum/9441486",
+          "checked": "2026-12-13",
+          "note": "Can become invasive (check weed potential locally); sow after the risk of late frost."
+        }
       ]
     },
     "confidence": {
@@ -314,7 +383,8 @@
       "kitchen": "low",
       "value": "low",
       "safety": "medium",
-      "beginner": "medium"
+      "beginner": "medium",
+      "problems": "medium"
     },
     "verified": false,
     "notes": "Drafted by Claude from the ABC Gardening Australia plant finder. Climate rules are the prototype's values, kept unchanged."

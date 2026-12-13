@@ -1,6 +1,6 @@
 import React from 'react';
 import { Linking, Pressable, Text, View } from 'react-native';
-import { BookOpen, Check, Prohibit, Warning } from 'phosphor-react-native';
+import { BookOpen, Bug, Check, Prohibit, Warning } from 'phosphor-react-native';
 
 import { allSourceIds, toEnginePlant } from '../domain/catalogue';
 import { dayLengthAdvice } from '../domain/dayLength';
@@ -80,6 +80,24 @@ export function PlantDetail(props: { record: PlantRecord; climate: Climate | nul
               <Text style={[text.body, { flex: 1 }]}>{m}</Text>
             </View>
           ))}
+        </Card>
+      )}
+
+      {!!r.problems?.length && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Pests and problems</Text>
+          {r.problems.map((p, k) => (
+            <View key={k} style={{ gap: 2 }}>
+              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                <Bug size={18} color={T.ink2} />
+                <Text style={[text.strong, { flex: 1 }]}>{p.name}<Text style={text.small}>  {p.kind}</Text></Text>
+              </View>
+              <Text style={text.body}><Text style={text.strong}>Signs: </Text>{p.signs}</Text>
+              <Text style={text.body}><Text style={text.strong}>What to do: </Text>{p.fix}</Text>
+              {!!p.prevent && <Text style={text.body}><Text style={text.strong}>Prevent it: </Text>{p.prevent}</Text>}
+            </View>
+          ))}
+          {!r.provenance.verified && <Unverified note="drafted from cited sources, not yet checked by a person" />}
         </Card>
       )}
 

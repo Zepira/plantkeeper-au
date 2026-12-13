@@ -254,16 +254,63 @@
   },
   "look": {
     "form": "mound",
-    "foliage": {"colour": ["#8A9A86", "#A9B4A2"], "texture": "medium", "variegated": false},
-    "flowers": {"colours": ["#8E7CC3"], "seasons": ["spring", "summer"], "showy": true},
-    "yearsToMature": [1, 2],
+    "foliage": {
+      "colour": [
+        "#8A9A86",
+        "#A9B4A2"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8E7CC3"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
     "growthRate": "medium",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {
+      "pot": "140mm"
+    }
   },
+  "problems": [
+    {
+      "name": "Rotting in wet soil",
+      "kind": "disorder",
+      "signs": "Lower leaves yellow and the plant wilts or collapses although the soil is damp.",
+      "fix": "Stop watering until the soil dries, and move the plant to a raised spot or a pot of free-draining mix.",
+      "prevent": "Plant in very well-drained soil in full sun, and water sparingly, less in cool weather."
+    },
+    {
+      "name": "Woody, straggly stems",
+      "kind": "disorder",
+      "signs": "Long bare stems with leaves only at the tips.",
+      "fix": "Cut back by about half after flowering, and trim straggly stems as growth starts in spring."
+    },
+    {
+      "name": "Frost damage",
+      "kind": "disorder",
+      "signs": "Blackened or dead stem tips after frost; in cold areas it may die back over winter.",
+      "fix": "Leave the damage on until frosts are over, then prune it off; plants usually reshoot."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470", "checked": "2026-12-13", "note": "Read for felted silver-grey leaves in some salvias and flower colours and seasons for the genus. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-13",
+          "note": "Read for felted silver-grey leaves in some salvias and flower colours and seasons for the genus. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -368,6 +415,38 @@
           "url": "https://abc.net.au/gardening/factsheets/bloomin-herbs/13290930",
           "checked": "2026-12-12"
         }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/salvia/9441470",
+          "checked": "2026-12-13",
+          "note": "Many salvias are frost tender; prune straggly, bare or frost-damaged stems in spring."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/bloomin-herbs/13290930",
+          "checked": "2026-12-13",
+          "note": "Cut sage back by half after flowering to keep it compact."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/mediterranean-mashup/12229698",
+          "checked": "2026-12-13",
+          "note": "Mediterranean herbs in pots: water less in cool weather, free-draining mix, pot feet to avoid waterlogging."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/culinary-herbs/",
+          "checked": "2026-12-13",
+          "note": "Sage may die back over winter in cooler climates and regrow in spring; very drought tolerant."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-13",
+          "note": "US: sage needs excellent drainage and dry soil; wet soil is the main risk."
+        }
       ]
     },
     "confidence": {
@@ -385,7 +464,8 @@
       "neighbours": "low",
       "value": "low",
       "beginner": "low",
-      "permaculture": "low"
+      "permaculture": "low",
+      "problems": "low"
     },
     "verified": false,
     "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md."

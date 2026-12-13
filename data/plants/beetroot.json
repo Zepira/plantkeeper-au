@@ -249,8 +249,45 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Damping off",
+      "kind": "disease",
+      "signs": "Seedlings collapse at soil level and die, often one after another.",
+      "fix": "Water less, and only in the morning, so the soil isn't cold and soggy; resow once the soil is warmer.",
+      "prevent": "Don't overwater young seedlings, and sow after the soil has started warming."
+    },
+    {
+      "name": "Leaf spot",
+      "kind": "disease",
+      "signs": "Leaves pucker and get spotty, as if they have measles.",
+      "fix": "Pick off the spotted leaves; if most are affected, pull the crop and leave the ground empty for a couple of weeks.",
+      "prevent": "Don't follow beetroot with silverbeet or more beetroot; plant something like carrots there next."
+    },
+    {
+      "name": "Woody roots",
+      "kind": "disorder",
+      "signs": "Roots are tough and stringy instead of tender.",
+      "fix": "Water deeply and keep the soil evenly damp, without flooding the bed.",
+      "prevent": "Keep the soil moist from germination on, and pick the roots while they are young."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/beetroot/",
+          "checked": "2026-12-13",
+          "note": "Damping off in cold wet soil; woody roots from uneven watering. Says beetroot is largely pest-free."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it-beetroot-leaves-mandarin/9431790",
+          "checked": "2026-12-13",
+          "note": "Fungal leaf spot on beetroot: remove leaves, fallow, rotate away from silverbeet."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beetroot/9628218", "checked": "2026-12-13", "note": "Read; it gives harvest timing only. Other look values are Claude's general knowledge."}
       ],
@@ -346,6 +383,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high",
       "life": "medium",

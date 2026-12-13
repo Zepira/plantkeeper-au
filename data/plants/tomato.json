@@ -92,8 +92,101 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    {
+      "name": "Queensland fruit fly",
+      "kind": "pest",
+      "signs": "Small pinprick marks on the fruit, which rots from the inside with maggots in it.",
+      "fix": "Pick fruit as it starts to colour and ripen it indoors; destroy stung or fallen fruit (freeze, or seal in a bag in the sun) and never compost it.",
+      "prevent": "Cover plants with fine insect mesh or bag the trusses once fruit sets."
+    },
+    {
+      "name": "Blossom end rot",
+      "kind": "disorder",
+      "signs": "A dark, sunken, leathery patch at the bottom of the fruit.",
+      "fix": "Remove affected fruit and water deeply and regularly, more on hot days; mulch to keep the soil evenly moist.",
+      "prevent": "Lime acid soil before planting and go easy on nitrogen fertiliser."
+    },
+    {
+      "name": "Caterpillars (tomato grubs)",
+      "kind": "pest",
+      "signs": "Holes in leaves and neat holes bored into green fruit, with droppings.",
+      "fix": "Pick them off and squash them; a Bt spray targets caterpillars if numbers build up.",
+      "prevent": "Fine mesh over plants stops moths laying eggs."
+    },
+    {
+      "name": "28-spotted ladybird",
+      "kind": "pest",
+      "signs": "Orange beetles with many black spots, and frizzy pale yellow larvae under the leaves, chewing the foliage.",
+      "fix": "Pick off adults and larvae (check leaf undersides) and squash them.",
+      "prevent": "Pull out nearby blackberry nightshade, where they often build up first."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Mottled yellow or curled, distorted leaves and blotchy fruit on a stunted plant.",
+      "fix": "Pull out affected plants straight away and control sap-sucking insects such as aphids, which spread it.",
+      "prevent": "Wash hands before handling plants and rotate where you grow tomatoes."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190",
+          "checked": "2026-12-13",
+          "note": "Fruit fly (pick as fruit colours), grubs, mites, bacterial wilt, blossom end rot."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-13",
+          "note": "Thrips, caterpillars, tobacco mosaic virus, powdery mildew, blossom end rot, animals eating fruit."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/tomato-pests-and-problems/9438578",
+          "checked": "2026-12-13",
+          "note": "Virus (remove plants; aphids spread it) and blossom end rot."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ladybirds/9427770",
+          "checked": "2026-12-13",
+          "note": "28-spotted ladybird: hosts include the potato family; handpick; remove blackberry nightshade."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/caterpillars/",
+          "checked": "2026-12-13",
+          "note": "Caterpillars: signs, hand-picking, Bt, fine mesh."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/queensland-fruit-fly-prevention-and-control/",
+          "checked": "2026-12-13",
+          "note": "Queensland fruit fly: signs, hosts (tomato, capsicum, citrus), hygiene, netting, traps and baits."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/fruit-fly/9431966",
+          "checked": "2026-12-13",
+          "note": "Fruit fly hosts include feijoa, citrus, tomato and capsicum; hygiene, fruit bags, traps."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/blossom-end-rot",
+          "checked": "2026-12-13",
+          "note": "Blossom end rot: signs, causes (uneven watering, acid soil, low calcium) and fixes."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/blossom-end-rot/13983004",
+          "checked": "2026-12-13",
+          "note": "Blossom end rot: crops affected, causes and fixes."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tomatoes/9672190", "checked": "2026-12-13", "note": "Read for staking at planting. Other look values are Claude's general knowledge."}
       ],
@@ -131,6 +224,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/tomato-plant", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"

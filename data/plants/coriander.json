@@ -231,8 +231,49 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Bolting (running to seed)",
+      "kind": "disorder",
+      "signs": "Plants send up a flower stalk early and the leaves turn fine and feathery.",
+      "fix": "Let the seed form and save it, and sow a fresh batch.",
+      "prevent": "Keep the soil evenly moist, give afternoon shade in hot areas, sow every couple of weeks and grow it mainly in the cooler months."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Seedlings eaten down to the ground overnight, with shiny trails nearby.",
+      "fix": "Collect them by torchlight after dark, and set beer traps among the seedlings."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/coriander-2/",
+          "checked": "2026-12-13",
+          "note": "Few pests or diseases; bolting from erratic watering and heat; shade, moisture, slow-bolt varieties."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-13",
+          "note": "Bolting: keep soil damp, sow every two weeks."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-13",
+          "note": "Runs to seed in warm weather; grow through the cooler months."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs: seedlings of vegetables and herbs eaten, hand-picking at night, traps, barriers."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358", "checked": "2026-12-13", "note": "Read; it gives nothing on the look. Other look values are Claude's general knowledge."}
       ],
@@ -346,6 +387,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high",
       "life": "high",

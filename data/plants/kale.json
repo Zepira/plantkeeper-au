@@ -248,8 +248,70 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    {
+      "name": "Cabbage white butterfly caterpillars",
+      "kind": "pest",
+      "signs": "Holes chewed in the leaves, green caterpillars along the veins and pale eggs under the leaves; seedlings can be stripped.",
+      "fix": "Pick off the caterpillars and eggs and squash them or feed them to chooks; Bt spray if numbers get out of hand.",
+      "prevent": "Net the plants with fine mesh at planting time, and keep them well fed and watered."
+    },
+    {
+      "name": "Cabbage aphids",
+      "kind": "pest",
+      "signs": "Grey, waxy clusters of small insects on leaves and new growth, which curls and distorts.",
+      "fix": "Hose them off with a strong jet or squash them; an organic soap spray under the leaves if they persist.",
+      "prevent": "Grow flowers such as alyssum, yarrow and dill nearby for ladybirds and hoverflies, and go easy on nitrogen fertiliser."
+    },
+    {
+      "name": "Harlequin bugs",
+      "kind": "pest",
+      "signs": "Groups of small orange-and-black bugs sucking on soft new growth.",
+      "fix": "Shake or knock them into a bucket of soapy water.",
+      "prevent": "Pull out mallow weeds nearby, where they breed."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Ragged holes in leaves and seedlings eaten down, with slime trails.",
+      "fix": "Pick them off at night with a torch, or set beer traps at soil level.",
+      "prevent": "Ring young plants with copper tape and clear hiding spots nearby."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/kale/",
+          "checked": "2026-12-13",
+          "note": "Names cabbage aphids, harlequin bugs and cabbage white; hand-picking, hosing, soapy water."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/wp-content/uploads/2024/04/pests.pdf",
+          "checked": "2026-12-13",
+          "note": "Cabbage white (kale named), aphids on brassicas, snails and slugs: signs and controls including Bt and netting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cabbage-white-butterfly/10972150",
+          "checked": "2026-12-13",
+          "note": "Netting at planting, well-fed plants, butterfly decoys."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/how-to-control-aphids/",
+          "checked": "2026-12-13",
+          "note": "Grey cabbage aphid on brassicas; signs and gentle controls."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/to-hell-with-harlequins/9437846",
+          "checked": "2026-12-13",
+          "note": "Harlequin bugs: soapy-water bucket, remove mallow. Page doesn't name brassicas; SGA does."
+        }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/kale/", "checked": "2026-12-13", "note": "Read for crinkled, blue-green with red veins, and long dark green-blue leaf types. Other look values are Claude's general knowledge."}
       ],
@@ -375,6 +437,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "medium",
       "identity": "high",
       "life": "medium",

@@ -84,8 +84,17 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "300mm"}
   },
+  "problems": [
+    { "name": "Birds", "kind": "pest", "signs": "Birds strip the ripening fruit, sometimes most of the crop.", "fix": "Bag fruiting branches or net the tree with wildlife-safe netting (holes too small to push a finger through), pulled taut.", "prevent": "Prune hard each year to keep the tree small enough to cover." },
+    { "name": "Queensland fruit fly", "kind": "pest", "signs": "Fruit softens and rots from the inside, with maggots in it.", "fix": "Pick ripe fruit promptly and eat, cook or freeze it; bag fallen or unwanted fruit and leave it in the sun for a week before binning, never compost it.", "prevent": "Net or bag fruit and keep the ground under the tree clear of fallen fruit." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "abc-news", "url": "https://www.abc.net.au/news/rural/2020-10-21/mulberry-farmers-harness-nostalgia-sell-popular-childhood-fruit/12789306", "checked": "2026-12-13", "note": "Figbirds ate most of a Queensland mulberry orchard’s crop; the grower netted it." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/pest-in-the-west/105319780", "checked": "2026-12-13", "note": "A Perth backyard mulberry handled as Queensland fruit fly host fruit: pick and cook or freeze, bag discarded fruit in the sun for a week, no compost. Mulberry is not named in its host list." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/wildlife-in-a-tangle/", "checked": "2026-12-13", "note": "Wildlife-safe netting: mesh 5 mm or less, held taut; fruit bags as a safer option." }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/top-tip:-mulberries/12976890", "checked": "2026-12-13", "note": "Read for size (about 3 m untrained), deciduous habit, fast growth and dark purple to black fruit from spring into summer. Other look values are Claude's general knowledge."}
       ],
@@ -118,6 +127,7 @@
       ]
     },
     "confidence": {
+      "problems": "low",
       "look": "low",
       "identity": "medium", "life": "medium", "start": "medium", "space": "medium", "site": "low", "climate": "low",
       "care": "medium", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",

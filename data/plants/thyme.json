@@ -267,16 +267,65 @@
   },
   "look": {
     "form": "mat",
-    "foliage": {"colour": ["#7D8A5C"], "texture": "fine", "variegated": false},
-    "flowers": {"colours": ["#D9A3C8", "#B48AC8"], "seasons": ["spring", "summer"], "showy": true},
-    "yearsToMature": [1, 2],
+    "foliage": {
+      "colour": [
+        "#7D8A5C"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D9A3C8",
+        "#B48AC8"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
     "growthRate": "medium",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {
+      "pot": "140mm"
+    }
   },
+  "problems": [
+    {
+      "name": "Rotting from too much water",
+      "kind": "disorder",
+      "signs": "Stems go grey or brown from the centre and the plant collapses in soggy soil.",
+      "fix": "Stop watering until the soil dries, cut out dead stems, and move it to a raised bed or a pot of free-draining mix.",
+      "prevent": "Plant in well-drained soil in full sun, away from thirsty plants, and water little, less in cool weather."
+    },
+    {
+      "name": "Woody, bare plants",
+      "kind": "disorder",
+      "signs": "Long woody stems with a bare centre and few leaves.",
+      "fix": "Trim back after flowering, keeping above the leafy growth, to make it bushy again.",
+      "prevent": "Pick and trim it often."
+    },
+    {
+      "name": "Struggling in humid weather",
+      "kind": "disorder",
+      "signs": "Low, woolly-leaved types brown and die back in hot, humid spells.",
+      "fix": "Cut out dead patches and improve air flow around the plant.",
+      "prevent": "In humid climates choose taller, smooth-leaved thymes and grow them in pots or raised beds."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230", "checked": "2026-12-13", "note": "Read for tiny downy leaves, low wiry mat habit and pink to purple flowers from late spring to mid-summer. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
+          "checked": "2026-12-13",
+          "note": "Read for tiny downy leaves, low wiry mat habit and pink to purple flowers from late spring to mid-summer. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -386,6 +435,26 @@
           "url": "https://www.abc.net.au/gardening/plant-finder/thymus/9442230",
           "checked": "2026-12-12"
         }
+      ],
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/thyme/",
+          "checked": "2026-12-13",
+          "note": "Thyme has more trouble with overwatering than underwatering; well-drained raised bed, little water, keep away from thirstier plants; cut back after flowering for bushy growth."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/mediterranean-mashup/12229698",
+          "checked": "2026-12-13",
+          "note": "Mediterranean herbs in pots: water less in cool weather, free-draining mix, pot feet to avoid waterlogging."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-13",
+          "note": "US: low-growing and woolly thymes tolerate heat and humidity less well than taller, smooth-leaved types; very well-drained, dry soil."
+        }
       ]
     },
     "confidence": {
@@ -403,7 +472,8 @@
       "neighbours": "low",
       "value": "low",
       "beginner": "low",
-      "permaculture": "low"
+      "permaculture": "low",
+      "problems": "medium"
     },
     "verified": false,
     "notes": "Drafted by Claude (batch d) from the sources cited; not yet checked by a person. Spacing, sizes, germination figures and climate rules are partly Claude's estimates where sources gave none: see docs/gaps-pending/d.md."

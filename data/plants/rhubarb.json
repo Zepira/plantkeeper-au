@@ -80,8 +80,55 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "advanced"}
   },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Holes chewed in leaves and young stalks, with shiny trails.",
+      "fix": "Collect them by torchlight after dark and set beer traps."
+    },
+    {
+      "name": "Crown rot",
+      "kind": "disease",
+      "signs": "Stalks wilt and collapse and the crown goes soft.",
+      "fix": "Dig out and bin badly rotted crowns; replant a healthy piece in a fresh, well-drained spot.",
+      "prevent": "Keep the crown at soil level, not buried, and plant in soil that drains well."
+    },
+    {
+      "name": "Frost damage",
+      "kind": "disorder",
+      "signs": "Leaves and stalks blacken and collapse after a hard frost.",
+      "fix": "Cut off the damaged growth; new stalks regrow from a healthy crown."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/rhubarb",
+          "checked": "2026-12-13",
+          "note": "Occasional snail damage; fungal problems in the subtropics; frost below about -3°C damages top growth, which regrows."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs: seedlings of vegetables and herbs eaten, hand-picking at night, traps, barriers."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/raspberries-and-rhubarb/9440534",
+          "checked": "2026-12-13",
+          "note": "Keep the growing point above soil level."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626",
+          "checked": "2026-12-13",
+          "note": "Needs soil that drains well."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-patch---perennial-vegies/9435626", "checked": "2026-12-13", "note": "Read for its large size and a green-stemmed variety. Other look values are Claude's general knowledge."}
       ],
@@ -124,6 +171,7 @@
       ]
     },
     "confidence": {
+      "problems": "low",
       "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low",

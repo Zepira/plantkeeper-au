@@ -266,8 +266,52 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Forked or misshapen roots",
+      "kind": "disorder",
+      "signs": "Carrots split into two or more legs, or come up twisted and stunted.",
+      "fix": "Thin seedlings so they aren't crowded; for the next sowing, dig the bed deeply and clear out stones and clods.",
+      "prevent": "Sow into loose, stone-free soil (a raised bed helps in heavy clay), and don't add fresh manure before sowing."
+    },
+    {
+      "name": "All tops, small roots",
+      "kind": "disorder",
+      "signs": "Lush, bushy leaves but thin, small carrots underneath.",
+      "fix": "Stop feeding; carrots don't need much fertiliser.",
+      "prevent": "Grow carrots in your least-fed bed, for example after brassicas or potatoes, and avoid high-nitrogen fertiliser."
+    },
+    {
+      "name": "Split roots",
+      "kind": "disorder",
+      "signs": "Roots crack open lengthways.",
+      "fix": "Water evenly so the soil stays slightly damp, rather than letting it dry out and then soaking it.",
+      "prevent": "Mulch lightly and water little and often in hot weather."
+    },
+    {
+      "name": "Bolting",
+      "kind": "disorder",
+      "signs": "The plant sends up a flower stem before the root has formed, and the root turns tough.",
+      "fix": "Pull bolted plants; they won't make a good root.",
+      "prevent": "Avoid sowing just before a cold snap, as an unseasonal cool spell can trigger it."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/carrots/",
+          "checked": "2026-12-13",
+          "note": "Misshapen roots from stones and heavy soil, bushy tops from high nitrogen, splitting from uneven watering, bolting after cool weather. SGA also names carrot fly; left out as doubtful for Australia."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-wonky-root-crops-storing-garlic-powdery-mildew/9437258",
+          "checked": "2026-12-13",
+          "note": "Wonky carrots from hard ground, crowding and too much nitrogen; plant in poorest soil after brassicas and potatoes."
+        }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/carrots/", "checked": "2026-12-13", "note": "Read for bushy tops and bolting in cool early spring. Other look values are Claude's general knowledge."}
       ],
@@ -355,6 +399,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "medium",
       "life": "medium",
