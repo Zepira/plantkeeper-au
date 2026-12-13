@@ -636,3 +636,4 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - Apple, low chill for warm areas: in the dwarfOrPot note; the planner should pick varieties by the postcode's chill once varieties are in the record.
 - Feijoa, varieties: Mammoth (late), White Goose (early), Nazemetz (long shelf life), Apollo (late), Duffy (Australian) named by ABC; need self-fertility and partners per variety.
 - Feijoa, rootstocks: not found.
+- Agave attenuata · look: flowers once (an arching spike after many years) and the rosette then dies; `look.flowers` lists spring/summer every year, so the planner would show it flowering yearly. Needs a 'flowers once, after N years' field.

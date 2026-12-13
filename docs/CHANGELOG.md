@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for clivia and agave (catalogue)
+
+- Catalogue: clivia and Agave attenuata now name their garden bed planner 3D models (`look.model`).
+
 ## Unreleased: 3D models for dianella, liriope and mondo grass (catalogue)
 
 - Catalogue: dianella, liriope and mondo grass now name their garden bed planner 3D models (`look.model`).
