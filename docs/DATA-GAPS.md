@@ -43,6 +43,10 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Canna (bronze-leaved) · identity, look: one record for peach-flowered, dark-leaved varieties; ABC gives purple leaves and coral and orange flowers. Name a variety and its exact colours.
 - Mexican orange blossom · safety: not found in ASPCA's toxic list; pets unknown.
 - Kangaroo paw · identity: the record is the species Anigozanthos flavidus; most nursery kangaroo paws are smaller hybrids (Bush Gems and others) that may suit beds better.
+- Salvia 'Hot Lips' · space.spreadCm: 150 to 200 cm (Plant Selector+) looks wide; nursery labels usually say about 1 m. Check, since it decides whether it fits a narrow bed. (Noticed by the garden bed planner, 13 Dec 2026.)
+- Schema, look: no flower shape (spike, raceme, cluster, single, umbel); the planner's stand-ins draw every flower as a small spike, which suits lavender and salvia but not daisies or agapanthus.
+- Schema, space: it isn't stated whether `heightCm` includes flower stems (lavender, lomandra); the planner assumes it does for plants with showy flowers. Say so in docs/PLANT-DATA.md either way.
+- Ornamentals, climate: the 40 ornamentals were picked for Sydney, but Alana's first planner bed is in Melbourne's outer east (colder, more frost). Check frost tolerance and flowering seasons for Melbourne (a Melbourne source such as Royal Botanic Gardens Victoria) before relying on them there.
 
 ## Feed my family (M6)
 
