@@ -261,8 +261,18 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    { "name": "Waterlogged soil", "kind": "disorder", "signs": "Plants sulk and may rot in soggy ground.", "fix": "Water less and lift the plant into a raised or free-draining spot.", "prevent": "Plant in well-drained soil." },
+    { "name": "Snails and slugs", "kind": "pest", "signs": "An occasional chewed leaf; they rarely do much damage.", "fix": "Pick them off at night if they become a nuisance." },
+    { "name": "Aphids", "kind": "pest", "signs": "Small soft insects cluster on the tips now and then.", "fix": "Hose them off or squash them." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/warrigal-greens/9672714", "checked": "2026-12-13", "note": "Flags wet feet as the thing to watch." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/warrigal-greens/", "checked": "2026-12-13", "note": "Fairly pest-resistant; occasional snails, slugs, caterpillars, aphids, two-spotted mite, root knot nematode; can get mosaic virus and fungal disease." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/aphids/13954840", "checked": "2026-12-13", "note": "Aphid signs, hosing off, soap or oil sprays out of hot weather; says most vegetable crops are hosts." }
+      ],
       "look": [
         {"id": "anpsa", "url": "https://anpsa.org.au/?p=8471", "checked": "2026-12-13", "note": "Read for soft oval to diamond leaves, a prostrate habit spreading about 2 m and small greenish-yellow flowers (not part of the look). Other look values are Claude's general knowledge."}
       ],
@@ -413,6 +423,7 @@
       ]
     },
     "confidence": {
+      "problems": "low",
       "look": "medium",
       "identity": "high",
       "life": "medium",

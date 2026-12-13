@@ -249,8 +249,17 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    { "name": "Sweet potato weevil", "kind": "pest", "signs": "Tubers are tunnelled and spoiled; worst in hot and tropical areas.", "fix": "Dig the crop, bin damaged tubers, and don’t replant from them.", "prevent": "Rotate beds, start from cuttings rather than old tubers, mulch and water so plants aren’t stressed." },
+    { "name": "Tuber rot", "kind": "disease", "signs": "Tubers go soft and rot in wet soil or in storage.", "fix": "Lift the crop and use sound tubers first; store them dry, unwashed and wrapped in paper.", "prevent": "Grow on mounds or raised beds in free-draining soil, and water without soaking." },
+    { "name": "Grasshoppers", "kind": "pest", "signs": "Leaves are nibbled.", "fix": "Usually nothing: the damage is cosmetic unless the whole vine is being stripped.", "prevent": "A healthy vine shrugs off most leaf damage." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/sweet-potato/", "checked": "2026-12-13", "note": "Sweet potato weevil (rotation, hygiene, no old tubers), grasshoppers, tuber rot in waterlogged soil, dry storage." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/sweet-potato/9426968", "checked": "2026-12-13", "note": "Weevil the most serious pest in tropical Australia (rotate, use cuttings); grasshopper damage cosmetic; tubers rot in wet ground, use mounds." }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/sweet-potato/", "checked": "2026-12-13", "note": "Read for the sprawling, vigorous vine habit. Other look values are Claude's general knowledge."}
       ],
@@ -375,6 +384,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high",
       "life": "medium",

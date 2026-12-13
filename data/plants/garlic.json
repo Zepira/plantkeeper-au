@@ -243,8 +243,63 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Garlic rust",
+      "kind": "disease",
+      "signs": "Yellow flecks on the leaves that turn into orange, powdery bumps.",
+      "fix": "Strip off affected leaves as soon as you see them and bin them (not the compost); keep caring for the plants, as bulbs usually still form.",
+      "prevent": "Plant fresh, clean seed garlic each year. In Western Australia, report any rust on garlic or onions."
+    },
+    {
+      "name": "Bulb rot",
+      "kind": "disorder",
+      "signs": "Cloves rot in the ground instead of sprouting.",
+      "fix": "Ease off watering and replant clean cloves in a better-drained spot.",
+      "prevent": "Plant in loose, free-draining soil (raised beds on clay) and keep it moist, not wet."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small sap-sucking insects on soft new leaves.",
+      "fix": "Squash them or hose them off; an insecticidal soap spray if they persist.",
+      "prevent": "Skip high-nitrogen fertiliser, which makes soft, sappy growth that aphids like."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-plant-leaves-citrus-leaf-miner-garlic-rust/105900174",
+          "checked": "2026-12-13",
+          "note": "Garlic rust: yellow then orange bumps; remove and bin leaves; fresh stock next season."
+        },
+        {
+          "id": "wa-dpird",
+          "url": "https://web-prd.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/plant/plant-diseases/onion-rust/",
+          "checked": "2026-12-13",
+          "note": "Onion rust: orange or brown bumps; garlic and chives worst hit; declared pest in WA, report it."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/glorious-garlic/",
+          "checked": "2026-12-13",
+          "note": "Few pests; occasional aphids; bulbs rot in waterlogged soil."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/guide-to-garlic/102079754",
+          "checked": "2026-12-13",
+          "note": "Rots in waterlogged soil; too much nitrogen draws sap-suckers."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/how-to-control-aphids/",
+          "checked": "2026-12-13",
+          "note": "Aphids: squash, hose off, soap sprays."
+        }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/glorious-garlic/", "checked": "2026-12-13", "note": "Read: hard-necked types send up a flower stalk; leaves brown off at harvest. Other look values are Claude's general knowledge."}
       ],
@@ -346,6 +401,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high",
       "life": "medium",

@@ -87,8 +87,18 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "advanced"}
   },
+  "problems": [
+    { "name": "Snails and slugs", "kind": "pest", "signs": "New spears are chewed or scarred, often with slime trails nearby.", "fix": "Pick them off at night or after rain, and set beer traps beside the bed.", "prevent": "Check the bed every few days while the spears are coming up in spring." },
+    { "name": "Thin, weak spears", "kind": "disorder", "signs": "Spears come up thinner and fewer than in earlier years.", "fix": "Stop picking and let the rest grow into fern so the crowns can rebuild; weed, feed and mulch the bed.", "prevent": "Pick nothing in the first year, only part of the crop in the second, and always leave spears thinner than about 1 cm." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/planting-asparagus/9426986", "checked": "2026-12-13", "note": "Says slugs and snails in spring are the main trouble and few other pests or diseases bother it." },
+        { "id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-13", "note": "Keep the bed weed-free and mulched; no harvest in year one, at most half in year two, leave spears under 1 cm." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/cheers-for-spears/105300196", "checked": "2026-12-13", "note": "Let the ferny tops grow after a few weeks of picking so the roots recover." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-13", "note": "Snail control (beer traps); read for lettuce, used here for the general method." }
+      ],
       "look": [
         {"id": "sga", "url": "https://sgaonline.org.au/asparagus", "checked": "2026-12-13", "note": "Read for the ferny foliage that yellows before winter cut-back and red berries on female plants. Other look values are Claude's general knowledge."}
       ],
@@ -127,6 +137,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low",

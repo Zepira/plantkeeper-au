@@ -89,8 +89,69 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    {
+      "name": "Queensland fruit fly",
+      "kind": "pest",
+      "signs": "Small pinprick marks on the fruit, which then rots from the inside with maggots in it.",
+      "fix": "Pick and destroy stung fruit (freeze, or seal in a bag in the sun) and collect any that falls; never compost it.",
+      "prevent": "Cover plants with fine insect mesh or bag the fruit once it sets, and pick fruit promptly."
+    },
+    {
+      "name": "Blossom end rot",
+      "kind": "disorder",
+      "signs": "A dark, sunken, leathery patch at the bottom of the fruit.",
+      "fix": "Remove affected fruit and water deeply and regularly, more on hot days; mulch to keep the soil evenly moist.",
+      "prevent": "Lime acid soil before planting and go easy on nitrogen fertiliser."
+    },
+    {
+      "name": "Sunscald",
+      "kind": "disorder",
+      "signs": "Pale, papery or soft patches on the side of the fruit facing the sun.",
+      "fix": "Give plants light shade cloth through heatwaves.",
+      "prevent": "Grow in a warm, sunny spot sheltered from wind."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/capsicum/",
+          "checked": "2026-12-13",
+          "note": "Lists blossom end rot, fruit fly and sunburn; shade cloth in very hot areas."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9633288",
+          "checked": "2026-12-13",
+          "note": "Protect from fruit fly; lime against blossom end rot."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/queensland-fruit-fly-prevention-and-control/",
+          "checked": "2026-12-13",
+          "note": "Queensland fruit fly: signs, hosts (tomato, capsicum, citrus), hygiene, netting, traps and baits."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/fruit-fly/9431966",
+          "checked": "2026-12-13",
+          "note": "Fruit fly hosts include feijoa, citrus, tomato and capsicum; hygiene, fruit bags, traps."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/blossom-end-rot",
+          "checked": "2026-12-13",
+          "note": "Blossom end rot: signs, causes (uneven watering, acid soil, low calcium) and fixes."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/blossom-end-rot/13983004",
+          "checked": "2026-12-13",
+          "note": "Blossom end rot: crops affected, causes and fixes."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/capsicum/9442178", "checked": "2026-12-13", "note": "Read for dark green leaves, small bushy habit and white or cream flowers. Other look values are Claude's general knowledge."}
       ],
@@ -125,6 +186,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Capsicum annuum is not on the ASPCA list." }]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "high", "site": "medium", "climate": "medium", "care": "high",
       "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

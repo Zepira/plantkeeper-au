@@ -89,8 +89,86 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "300mm"}
   },
+  "problems": [
+    {
+      "name": "Citrus leaf miner",
+      "kind": "pest",
+      "signs": "Silvery, wiggly trails in new leaves, which curl and twist.",
+      "fix": "Prune off and bin badly affected leaves. Older trees cope; on young trees spray new growth with a horticultural oil to stop egg-laying.",
+      "prevent": "Avoid heavy nitrogen feeding and watering that push soft new growth in the warm months."
+    },
+    {
+      "name": "Bronze orange bug",
+      "kind": "pest",
+      "signs": "Large, flat, bronze to orange bugs on new shoots and flower stems, giving off a strong smell.",
+      "fix": "Knock them into a bucket of hot soapy water, wearing gloves and eye protection; they squirt a stinging, smelly fluid."
+    },
+    {
+      "name": "Scale and sooty mould",
+      "kind": "pest",
+      "signs": "Small hard bumps along stems and leaf veins, sticky leaves and a black sooty coating; ants running up the trunk.",
+      "fix": "Scrape or hose off the scale and spray with a horticultural or soap-and-oil spray; the sooty mould goes once the insects are gone.",
+      "prevent": "Keep ants off the tree, since they protect the scale."
+    },
+    {
+      "name": "Citrus gall wasp",
+      "kind": "pest",
+      "signs": "Woody swellings on twigs and branches, later with tiny exit holes.",
+      "fix": "Cut off the galls as soon as you see them, before the adults emerge in spring, and bin them (not the compost or green waste)."
+    },
+    {
+      "name": "Yellow leaves with green veins",
+      "kind": "disorder",
+      "signs": "Leaves go pale yellow between dark green veins.",
+      "fix": "Water in a trace element mix around the tree and keep up regular feeding."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/citrus-care/9428848",
+          "checked": "2026-12-13",
+          "note": "Leaf miner, sap-suckers and sooty mould, fruit fly, gall wasp, iron deficiency."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/ggp-garden-pest-citrus-leaf-miner/",
+          "checked": "2026-12-13",
+          "note": "Citrus leaf miner: signs, cultural control, oil on new growth."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-plant-leaves-citrus-leaf-miner-garlic-rust/105900174",
+          "checked": "2026-12-13",
+          "note": "Citrus leaf miner: prune and bin, pest oil on the rest."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/i-spy-true-bugs/13572770",
+          "checked": "2026-12-13",
+          "note": "Bronze orange bug: caustic, smelly secretion; shake into hot soapy water."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/citrus-gall-wasp/9428230",
+          "checked": "2026-12-13",
+          "note": "Gall wasp: lemons most affected; cut galls off, bag and bin."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/scale/",
+          "checked": "2026-12-13",
+          "note": "Scale: citrus a favourite; hose off, oil-based soap sprays, deter ants."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/sooty-mould/",
+          "checked": "2026-12-13",
+          "note": "Sooty mould grows on honeydew of sap-suckers; control the insects."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-guide/102652284", "checked": "2026-12-13", "note": "Read for size (3.4 to 5 m by 3 m) and fruit in autumn and winter. Other look values are Claude's general knowledge."}
       ],
@@ -131,6 +209,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high", "life": "low", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",

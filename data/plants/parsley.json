@@ -267,8 +267,18 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    { "name": "Snails and slugs", "kind": "pest", "signs": "Leaves and young plants are chewed, with slime trails nearby.", "fix": "Pick them off at night and set beer traps.", "prevent": "Check plants often after rain." },
+    { "name": "Bolting", "kind": "disorder", "signs": "A tall flower stalk shoots up and new leaves get fewer.", "fix": "Cut off the flower stalk, or let it seed if you want self-sown plants, and start a new plant.", "prevent": "Keep the soil damp, watering about every second morning when it isn’t already wet." },
+    { "name": "Caterpillars and other chewing insects", "kind": "pest", "signs": "Leaves are chewed, sometimes back to the stems.", "fix": "Check under the leaves and pick the insects off.", "prevent": "Look over the plants every few days." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/parsley/", "checked": "2026-12-13", "note": "Watch for snails and slugs; dry soil makes it bolt; water about every second morning." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/parsley/9671246", "checked": "2026-12-13", "note": "Lists chewing insects to watch out for; weedy if left to seed." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-13", "note": "Beer traps for snails; read for lettuce, used here for the general method." }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/parsley/9671246", "checked": "2026-12-13", "note": "Read for flat-leaved types. Other look values are Claude's general knowledge."}
       ],
@@ -398,6 +408,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high",
       "life": "high",

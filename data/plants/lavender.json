@@ -263,8 +263,18 @@
     "plantingSize": {"pot": "140mm"},
     "model": {"id": "lavender", "stages": ["young", "half", "mature"]}
   },
+  "problems": [
+    { "name": "Root rot from wet soil", "kind": "disease", "signs": "The plant yellows, wilts and dies back even though the soil is wet; roots are dark and soggy.", "fix": "Stop watering, improve drainage or move it to a raised, free-draining spot; remove plants that have collapsed.", "prevent": "Plant in full sun in free-draining soil and water sparingly once established." },
+    { "name": "Mildew and pests in humid weather", "kind": "disease", "signs": "Plants struggle and get mildew or pests in humid, wet weather.", "fix": "Trim to open up the bush so air moves through it.", "prevent": "In humid areas, grow it in a raised, sunny, airy spot; it stays healthy in dry conditions." },
+    { "name": "Woody, leggy bushes", "kind": "disorder", "signs": "Stems stretch, sprawl and go bare and woody at the base.", "fix": "Trim after flowering, leaving some green leaves on every stem; don’t cut back into bare old wood.", "prevent": "Grow in full sun and trim lightly every year." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/lavender/9428544", "checked": "2026-12-13", "note": "Dislikes wet feet; leggy in shade; keep green foliage when pruning, avoid old wood." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/scent-sational/13333906", "checked": "2026-12-13", "note": "Dislikes humidity; not prone to pests or mildew in dry conditions; leave green leaves when pruning; fern-leaf types get leggy." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/root-rot/9428760", "checked": "2026-12-13", "note": "General root rot signs, binning infected plants and improving drainage; does not name lavender." }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lavandula/9442050", "checked": "2026-12-13", "note": "Read for grey-green, narrow, aromatic leaves and flower colours. Other look values are Claude's general knowledge."}
       ],
@@ -371,6 +381,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "medium",
       "identity": "high",
       "life": "low",

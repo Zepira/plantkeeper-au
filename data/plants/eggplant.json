@@ -311,6 +311,49 @@
       "pot": "seedling punnet"
     }
   },
+  "problems": [
+    {
+      "name": "Flowers falling without fruit",
+      "kind": "disorder",
+      "signs": "Flowers drop off before any fruit forms.",
+      "fix": "Water deeply and regularly, hold back on fertiliser, and check inside the flowers for thrips.",
+      "prevent": "Give it full sun, steady water and mulch kept clear of the stem."
+    },
+    {
+      "name": "28-spotted ladybird",
+      "kind": "pest",
+      "signs": "Orange beetles with many black spots and spiky yellow larvae; leaves grazed to a lacy skeleton.",
+      "fix": "Check plants often in the warm months and squash adults, larvae and the soft yellow pupae by hand."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small soft insects on new shoots and under leaves, with sticky leaves and ants.",
+      "fix": "Squash them or blast them off with a jet of water; for heavy numbers use a soap spray on the undersides of leaves.",
+      "prevent": "Grow flowers nearby to bring in ladybirds, lacewings and hoverflies."
+    },
+    {
+      "name": "Queensland fruit fly",
+      "kind": "pest",
+      "signs": "Small marks on the skin and maggots inside the fruit; worse in warm climates.",
+      "fix": "Pick up and bag infested and fallen fruit and put it in the bin, not the compost.",
+      "prevent": "Pick fruit as soon as it is ready and keep the ground under plants clear."
+    },
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on the upper side of the leaves.",
+      "fix": "Remove the worst leaves and bin them, and water the soil, not the leaves.",
+      "prevent": "Water early in the day at the roots."
+    },
+    {
+      "name": "Blossom end rot",
+      "kind": "disorder",
+      "signs": "A dark, sunken, wet-looking patch at the bottom end of the fruit.",
+      "fix": "Remove affected fruit and water deeply and evenly from now on.",
+      "prevent": "Mulch and never let the soil dry right out."
+    }
+  ],
   "provenance": {
     "sources": {
       "identity": [
@@ -491,6 +534,38 @@
           "checked": "2026-12-13",
           "note": "Large plants with glossy fruit. Colours, form and timing are Claude's general knowledge."
         }
+      ],
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/eggplant/",
+          "checked": "2026-12-13",
+          "note": "Flower drop (irregular water, low light, too much fertiliser, possums, thrips), powdery mildew, caterpillars, blossom end rot, collar rot, misshapen fruit from drying out, fruit fly (worse in warm climates; bag and bin fallen fruit)."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/eggplant/9636516",
+          "checked": "2026-12-13",
+          "note": "Names aphids as about the only pest of eggplant; no control given."
+        },
+        {
+          "id": "abc-organic-gardener",
+          "url": "https://www.organicgardener.com.au/blogs/how-control-28-spotted-leaf-eating-ladybird-organically",
+          "checked": "2026-12-13",
+          "note": "28-spotted ladybird strips leaves of eggplant, tomato, potato and cucurbits, active in summer; squash adults and pupae by hand."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/how-to-control-aphids/",
+          "checked": "2026-12-13",
+          "note": "Aphid signs and gentle controls (squash, water jet, soap spray, predator-attracting plants)."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/powdery-mildew/",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew: water early at the roots, remove and bin affected leaves."
+        }
       ]
     },
     "confidence": {
@@ -509,7 +584,8 @@
       "value": "low",
       "beginner": "low",
       "permaculture": "low",
-      "look": "low"
+      "look": "low",
+      "problems": "medium"
     },
     "verified": false,
     "notes": "Drafted 13 Dec 2026. Sowing depth and germination days not found in an allowed source. Height, spread, root depth and pot depth are estimates. sowMin 18 °C is Claude's setting (warmer than capsicum's 16, per SGA's 'warmer than tomatoes'). Yield is US commercial."

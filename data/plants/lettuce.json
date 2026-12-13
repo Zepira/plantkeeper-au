@@ -87,8 +87,21 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    { "name": "Snails and slugs", "kind": "pest", "signs": "Leaves and seedlings are chewed overnight, with slime trails nearby.", "fix": "Pick them off at dusk, set beer traps, or spread used coffee grounds around the plants.", "prevent": "Feed with compost and manure rather than strong liquid fertiliser, whose soft growth draws them in." },
+    { "name": "Bolting and bitterness", "kind": "disorder", "signs": "A flower stalk shoots up and the leaves turn bitter.", "fix": "Pinch out flower stalks as they appear and pick the plant soon.", "prevent": "Water often, especially in hot or windy weather, and keep it mulched; the roots are shallow." },
+    { "name": "Aphids", "kind": "pest", "signs": "Clusters of small soft green insects on new leaves, with sticky honeydew.", "fix": "Hose them off or squash them; for repeat outbreaks spray soapy water out of hot weather.", "prevent": "Grow alyssum, dill or yarrow nearby for ladybirds and hoverflies." },
+    { "name": "Downy mildew", "kind": "disease", "signs": "Yellow patches on the upper leaf with grey fuzz underneath, worst in cool, wet weather.", "fix": "Remove and bin affected leaves; a milk spray (3 parts milk to 10 of water) can slow it.", "prevent": "Water in the morning, at the soil, and space plants for airflow." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-13", "note": "Snails the biggest pest (coffee grounds, beer traps, soft growth from liquid feeds); bolting and bitterness when soil dries." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-13", "note": "Pinch out flowers; keep soil moist." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/aphids/13954840", "checked": "2026-12-13", "note": "Aphid signs, hosing off, soap or oil sprays out of hot weather; says most vegetable crops are hosts." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/aphids/", "checked": "2026-12-13", "note": "Aphid signs, squashing, hosing, soap sprays and predator-attracting plants; grey cabbage aphid on brassicas." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/downy-mildew/", "checked": "2026-12-13", "note": "Signs (yellow patches above, grey fuzz below), milk spray, binning leaves, morning watering; names lettuce and onions." }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/lettuce/9637202", "checked": "2026-12-13", "note": "Read for loose-leaf and hearting types and fast picking. Other look values are Claude's general knowledge."}
       ],
@@ -123,6 +136,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Lactuca sativa is not on the ASPCA list." }]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high", "life": "medium", "start": "medium", "space": "low", "site": "high", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

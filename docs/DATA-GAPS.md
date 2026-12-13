@@ -75,7 +75,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - All 12 lessons and 19 how-tos are drafted from general gardening knowledge, so `sources: []` and `confidence: low`. Check each against Sustainable Gardening Australia, Gardening Australia fact sheets or a state agriculture department, cite what you read in `sources`, and raise the confidence. Facts worth checking first: mulch depth ("a few centimetres"), the six-hour sun figure for fruiting crops, sowing depth "about twice the seed's width", the stake tie spacing (20–30 cm), the potting mix health warning wording, and the rotation order (leafy, fruiting, roots, legumes).
 - How-to diagrams: pinching out, tying in, hand pollinating and thinning now have simple drawings (`src/ui/Diagrams.tsx`, `diagram:` in front matter). Pruning cuts, planting depth for tomatoes and netting would be the next ones worth drawing.
-- Crop guides: no `problems` field (pests and diseases per plant, with signs and fixes). PLAN §7 lists "problems" for each crop guide; the plant page shows `beginner.mistakes` for now. Adding it is a schema change plus sourced data for every plant.
+- Crop guides: the `problems` field was added 13 Dec 2026 (ADR 0009); see "Problems" below for what's thin.
 - Tomato, "pinch out": the care rule means removing side shoots (laterals), but the general how-to was about pinching tips. The how-to now covers both; a separate "remove side shoots" care kind would be clearer.
 
 ## App and model
@@ -227,6 +227,54 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **AUSNUT licence:** the FSANZ copyright page says CC BY 4.0 for site material but doesn't name AUSNUT; confirm. Note it differs from the Food Composition Database user licence (CC BY-SA 3.0 AU).
 
 ## By plant
+
+### Problems: pests, diseases and disorders (added 13 Dec 2026)
+
+- 53 of 56 food plants have a `problems` group (ADR 0009); cosmos, Vietnamese mint and perennial basil have none (no Australian source named any), and confidence is mostly medium or low because NSW DPI, Agriculture Victoria, WA DPIRD, NT and Qld DAF pages refused automated reading. Signs marked as general knowledge in the source notes need a person to check.
+- Cosmos, problems: no Australian source read names its pests or diseases (ABC plant finder and cut-flower article list none); left without problems. Aphids and powdery mildew are likely candidates to source.
+- Vietnamese mint, problems: ABC pages read mention only rampant spread, no pests or diseases; left without problems. Needs an Australian source (e.g. on rust, snails, frost or drying out).
+- Carrot, problems: SGA names carrot fly, but carrot rust fly (Psila rosae) is not thought to be established in Australia; left out. Carrot pests (aphids, carrot weevil, cutworm) need an Australian source.
+- Apple, problems: apple scab leaf spots and leaf-litter clean-up are general knowledge (Agriculture Victoria apple scab page refused automated reading); ABC's builder's-lime spray for scab left out as untested. Apple scab is not established in WA, where it should be reported, not treated.
+- Potato, problems: potato moth controls (hill to keep tubers covered, move dug tubers out of the sun) are general knowledge; the NSW DPI potato moth Agfact refused automated reading. Tomato-potato psyllid not covered.
+- Rockmelon, problems: no Australian source read names fruit fly, pumpkin beetle or downy mildew on rockmelon; ABC plant finder names only "rats and beetles". Rot on wet soil leans on ABC watermelon advice and a US page.
+- Mint, problems: rust signs come from USU (US) and RHS (UK); the only Australian source (ABC plant finder) names rust without signs.
+- Oregano, problems: wet-soil advice is from an ABC piece on potted mint-family herbs that doesn't name oregano; no Australian source names oregano pests or diseases.
+- Lemongrass, problems: rot and spider mites come from a US (UF/IFAS) page; only winter dieback has an Australian source.
+- Sweet corn, problems: SGA suggests derris dust for earworm; left out (it is a chemical dust; the brief keeps to gentler methods). Possums and cockatoos on corn not sourced.
+- Asparagus, problems: only snails and slugs and thin spears are sourced (Australian sources say few pests); NSW DPI's organic asparagus guide (thrips, Rutherglen bug, crown rots, fern spot, rust in Qld) wasn't readable automatically and should be checked by hand.
+- Broccoli, problems: clubroot signs (stunting, failed crop) are from ABC; swollen, club-shaped roots aren't described in a source we read. Water-stress signs (wilting, small heads) are inferred.
+- Broccoli, problems: cabbage moth and diamondback moth caterpillars (which bore into hearts) are likely as common as cabbage white but no readable Australian source was found; state pages (agvic, WA DPIRD) refused automated reading.
+- Cauliflower, problems: same gaps as broccoli (clubroot signs, cabbage moth); bolting entry leans on one ABC remark plus SGA's water-stress note.
+- Cucumber, problems: Queensland fruit fly (and melon fly in Qld) attack cucurbits, but no page we could read named cucumber as a host; add if a state source confirms.
+- Pumpkin, problems: downy mildew is named by SGA without detail, so it isn't listed; fruit fly and melon fly host status unconfirmed (as for cucumber).
+- Fig, problems: SGA treats fig rust and anthracnose with copper sprays, left out under the no-product rule; fig blister mite, dried fruit beetle and root knot nematode named by SGA but not listed.
+- Mulberry, problems: Queensland fruit fly host status is inferred from an ABC Perth segment that handled a mulberry as host fruit; mulberry isn't in any host list we read. Birds entry rests on one ABC News rural story plus general netting advice. Confidence low.
+- Rosemary, problems: "Dieback in humid weather" signs aren't described in the ABC source (it only says disease is worse in humid summers); root rot signs come from general Phytophthora pages that don't name rosemary.
+- Lavender, problems: root rot signs come from ABC's general root rot page, which doesn't name lavender; no Australian source lists lavender pests.
+- Spring onion, problems: thrips, downy mildew and bolting are from SGA's bulb onion page and general thrips advice; nothing specific to spring onions was found. SGA also names white rot (soil-borne, alliums), left out because no source we read described its signs.
+- Warrigal greens, problems: sources call it pest-resistant; waterlogging signs are inferred from ABC's "wet feet" flag. Confidence low.
+- Parsley, problems: ABC lists "chewing insects" without naming them; the caterpillar entry is generic.
+- Passionfruit, problems: Queensland fruit fly, passionvine hopper, woodiness virus and fusarium wilt are not drafted; the NT and Qld DAF pages that cover them refused automated reading (a person should read nt.gov.au passionfruit and the 2011 Qld Passionfruit Growing Guide).
+- Lime, problems: bronze orange bug (spined citrus bug) and fruit fly are not drafted; no Australian page read in this session covered them for home limes. Citrus problems are sourced from general citrus pages, not lime-specific ones.
+- Lemon myrtle, problems: no home-garden page read names lemon myrtle as a myrtle rust host (SGA covers the myrtle family generally; the host evidence is a research abstract on commercial clones). Agriculture Victoria, NSW DPI and DCCEEW myrtle rust pages refused automated reading or timed out. Psyllids and scale are not covered.
+- Strawberry, problems: birds (the commonest loss for beginners) are not drafted; SGA's netting page is members-only and no other page read covered them.
+- Nasturtium, problems: only disorders drafted; aphids and cabbage white caterpillars on nasturtium (often grown as a trap crop) have no Australian source yet.
+- Garlic chives, problems: onion rust is applied because garlic chives are an allium (the PHA sheet names chives, not garlic chives); self-seeding and weediness are unsourced.
+- Chives, problems: the onion rust fix (cut off and bin leaves) is general practice, not from the PHA sheet; thrips are not covered.
+- Sage, problems: no Australian source names any pest or disease for sage; entries are growing disorders from ABC and SGA, rotting in wet soil is backed only by a US page. Powdery mildew and root rot are unsourced.
+- Thyme, problems: humidity damage to woolly thymes comes only from a US page (Clemson).
+- Eggplant, problems: 28-spotted ladybird is sourced from ABC Organic Gardener without a region; it's mainly a pest in warm eastern areas, which needs a state source.
+- Radish, problems: the caterpillar fix comes from SGA's cabbage page; split roots and roots that don't swell come only from the RHS (UK).
+- Zinnia, problems: the powdery mildew fix comes from SGA's general mildew page (zinnia not named).
+- Basil, problems: no Australian page read named a basil disease (downy mildew, fusarium wilt); only snails, slugs, caterpillars and growing disorders are drafted.
+- Perennial basil, problems: no Australian source found that names its pests or diseases (ABC and Daley's only note frost tenderness); left without `problems`.
+- Rhubarb, problems: crown rot signs ("stalks collapse, crown goes soft") are general knowledge; the WA DPIRD rhubarb page (crown rot from Rhizoctonia or Phytophthora) now returns 404, so only "keep the crown at soil level, good drainage" is sourced.
+- Onion, problems: downy mildew and white rot signs are general knowledge (SGA names both but gives no symptoms); NSW DPI onion thrips page refused automated reading (403).
+- Marigold, problems: only a US extension page (Clemson) names marigold pests; Australian pages (SGA snails, mites, aphids) are general, not marigold-specific.
+- Beans, problems: SGA calls halo blight fungal, but it is a bacterial disease; checked only that it is a "disease". Bean fly has one Australian source (ABC); a state department page would firm it up. 28-spotted ladybird on beans not added (ABC says bean family is a host; unconfirmed for Phaseolus).
+- Lemon, problems: bronze orange bug signs (colour, smell) rest on ABC "I Spy True Bugs", which gives few signs; fruit fly not listed for lemon although ABC citrus care mentions it.
+- Feijoa, problems: only ABC sources; SGA's fruit fly page doesn't name feijoa as a host.
+- Zucchini, problems: no source names fruit fly or 28-spotted ladybird on zucchini; left out.
 
 ### Cauliflower, fennel, eggplant, rockmelon, onion (added 13 Dec 2026)
 

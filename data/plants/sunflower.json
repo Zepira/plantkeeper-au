@@ -82,8 +82,49 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Birds",
+      "kind": "pest",
+      "signs": "Sown seed dug up, or ripening seed heads stripped.",
+      "fix": "Cover sown seed with netting or mesh until it sprouts, and bag or net heads as the seed ripens."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Seedlings chewed off soon after they come up.",
+      "fix": "Collect them by torchlight after dark and set traps to lure them away."
+    },
+    {
+      "name": "Caterpillars",
+      "kind": "pest",
+      "signs": "Chewed leaves and flower heads, with droppings.",
+      "fix": "Pick them off wearing gloves, as some cause skin irritation."
+    },
+    {
+      "name": "Powdery mildew and rust",
+      "kind": "disease",
+      "signs": "White dusty patches or rusty spots on the leaves, mostly in humid weather with cool nights.",
+      "fix": "Thin crowded plants to let air through and remove badly affected leaves.",
+      "prevent": "Space plants so air moves freely around them."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/sunny-side-up/105049210",
+          "checked": "2026-12-13",
+          "note": "Birds on seed and ripening heads; slugs and snails on seedlings; caterpillars (gloves); mildew and rust in humid weather, airflow."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs: seedlings of vegetables and herbs eaten, hand-picking at night, traps, barriers."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/sunflower/9672134", "checked": "2026-12-13", "note": "Read for tall annuals with dwarf to tall varieties. Other look values are Claude's general knowledge."}
       ],
@@ -103,6 +144,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/sunflower", "checked": "2026-12-12", "note": "The ASPCA entry is Helianthus angustifolius (non-toxic); H. annuus isn't listed." }]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "medium", "life": "medium", "start": "medium", "space": "medium", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",

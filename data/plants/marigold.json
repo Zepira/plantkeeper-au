@@ -80,8 +80,54 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Seedlings chewed to the ground or leaves full of ragged holes, with shiny trails.",
+      "fix": "Collect them by torchlight after dark and set beer traps."
+    },
+    {
+      "name": "Two-spotted mite",
+      "kind": "pest",
+      "signs": "Leaves speckled pale and dull, sometimes with fine webbing, in hot dry weather.",
+      "fix": "Cut off and bin the worst-hit growth early, and keep weeds down nearby."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small sap-sucking insects on buds and new growth, which may be sticky.",
+      "fix": "Squash them or hose them off; an insecticidal soap spray if they keep coming back."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/?p=2117",
+          "checked": "2026-12-13",
+          "note": "US extension (low confidence for Australia): spider mites in hot dry weather, slugs, aphids, occasional grey mould."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs: seedlings of vegetables and herbs eaten, hand-picking at night, traps, barriers."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/mites/",
+          "checked": "2026-12-13",
+          "note": "Two-spotted mite: speckling, webbing, remove affected parts early, control weeds."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/how-to-control-aphids/",
+          "checked": "2026-12-13",
+          "note": "Aphids: squash, hose off, soap sprays."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/tagetes/9441482", "checked": "2026-12-13", "note": "Read for dark green, ferny leaves and flower colours and seasons. Other look values are Claude's general knowledge."}
       ],
@@ -96,6 +142,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Tagetes isn't listed (only Calendula, a different 'marigold')." }]
     },
     "confidence": {
+      "problems": "low",
       "look": "medium",
       "identity": "medium", "life": "medium", "start": "medium", "space": "low", "site": "medium", "climate": "low",
       "care": "medium", "harvest": "low", "permaculture": "low", "neighbours": "low",

@@ -23,7 +23,7 @@ const text = z.string().min(1);
 /** The groups that sources, confidence and coverage are tracked by. */
 export const GROUPS = [
   'identity', 'life', 'start', 'space', 'site', 'climate', 'care', 'harvest',
-  'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree', 'look',
+  'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree', 'look', 'problems',
 ] as const;
 export type Group = (typeof GROUPS)[number];
 /** Groups every record must source before plants:check passes (ADR 0001). */
@@ -322,6 +322,24 @@ export const Tree = z.object({
   varieties: z.array(Variety).optional(),
 });
 
+/* ---------- Problems: pests, diseases and disorders (ADR 0009) ---------- */
+
+/**
+ * The few problems a beginner is most likely to meet with this plant in Australia, most common first. Optional;
+ * sourced like any group. Fixes put the gentlest step first (pick off, net, water better) before any spray.
+ */
+export const Problem = z.object({
+  name: text,
+  kind: z.enum(['pest', 'disease', 'disorder']),
+  /** What you see. */
+  signs: text,
+  /** What to do about it now. */
+  fix: text,
+  /** How to stop it happening (optional). */
+  prevent: z.string().min(1).optional(),
+});
+export type Problem = z.infer<typeof Problem>;
+
 /* ---------- Look (schema v3, for the garden bed planner) ---------- */
 
 /**
@@ -376,6 +394,7 @@ const recordShape = {
   beginner: Beginner,
   tree: Tree.optional(),
   look: Look.optional(),
+  problems: z.array(Problem).max(8).optional(),
   provenance: Provenance,
 };
 

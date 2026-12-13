@@ -23,14 +23,15 @@ function strings(v: unknown, at: string, out: [string, string][] = []): [string,
 }
 
 /** The parts of a record that are about growing (timing and advice), where months and orientation must not appear. */
-const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look'] as const;
+const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look', 'problems'] as const;
 
-/** Groups a record must source: the required ones, without harvest for an ornamental that has none, plus look when present. */
+/** Groups a record must source: the required ones, without harvest for an ornamental that has none, plus look and problems when present. */
 export function requiredGroupsOf(r: CatalogueRecord): Group[] {
   const ornamental = isOrnamentalKind(r.identity.kind);
   return [
     ...REQUIRED_GROUPS.filter(g => !(g === 'harvest' && ornamental && !r.harvest)),
     ...(r.look ? ['look' as const] : []),
+    ...(r.problems?.length ? ['problems' as const] : []),
   ];
 }
 
@@ -78,6 +79,7 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
     }
     requiredGroupsOf(r).forEach(g => { if (!r.provenance.sources[g]?.length) problems.push(`${where}: no source for ${g}`); });
     if (r.look && !r.provenance.confidence.look) problems.push(`${where}: look needs a confidence`);
+    if (r.problems?.length && !r.provenance.confidence.problems) problems.push(`${where}: problems need a confidence`);
     if (r.yield && !r.provenance.sources.yield?.length) problems.push(`${where}: a yield needs a source`);
 
     // No month names or northern-hemisphere orientation in growing advice.
@@ -105,6 +107,7 @@ function filledOf(r: CatalogueRecord, g: Group): Filled {
   switch (g) {
     case 'yield': return r.yield ? 'yes' : 'no';
     case 'look': return r.look ? 'yes' : 'no';
+    case 'problems': return r.problems?.length ? 'yes' : 'no';
     case 'harvest': return r.harvest ? 'yes' : 'no';
     case 'kitchen': return r.kitchen ? 'yes' : 'no';
     case 'tree': return r.identity.kind !== 'fruit tree' ? 'n/a' : r.tree?.varieties?.length ? 'yes' : 'part';

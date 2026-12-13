@@ -180,7 +180,13 @@
       5
     ]
   },
-  "yield": { "basis": "per m2 per crop", "low": 0.45, "typical": 0.67, "high": 0.9, "rampYears": 1 },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.45,
+    "typical": 0.67,
+    "high": 0.9,
+    "rampYears": 1
+  },
   "permaculture": {
     "layer": "herb",
     "functions": [
@@ -260,18 +266,78 @@
   },
   "look": {
     "form": "mound",
-    "foliage": {"colour": ["#4F8048"], "texture": "medium", "variegated": false},
-    "flowers": {"colours": ["#F2EEE6"], "seasons": ["summer"], "showy": false},
-    "yearsToMature": [0.07, 0.1],
+    "foliage": {
+      "colour": [
+        "#4F8048"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2EEE6"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      0.07,
+      0.1
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
   },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Ragged holes in leaves and shiny slime trails; young plants eaten to the ground overnight.",
+      "fix": "Go out with a torch a couple of hours after dark, especially after rain, and pick them off; set beer traps or ring plants with a rough barrier.",
+      "prevent": "Check new seedlings every evening for the first few weeks."
+    },
+    {
+      "name": "Caterpillars",
+      "kind": "pest",
+      "signs": "Holes chewed in the leaves, often with small dark green droppings nearby.",
+      "fix": "Pick them off or hose them off; if there are many, spray Bt, which only affects caterpillars.",
+      "prevent": "Encourage ladybirds, lacewings and assassin bugs by growing flowers nearby."
+    },
+    {
+      "name": "Cold damage",
+      "kind": "disorder",
+      "signs": "Leaves darken and the plant sulks or collapses after cold nights.",
+      "fix": "Pick what is left, cut back damaged growth, and cover the plant or move the pot somewhere warm on cold nights.",
+      "prevent": "Plant out only once nights are warm, in full sun."
+    },
+    {
+      "name": "Flowering and going leggy",
+      "kind": "disorder",
+      "signs": "Tall, sparse stems topped with white or purple flower spikes, and fewer new leaves.",
+      "fix": "Snip off flower spikes as they appear, pick the tips often, and feed after a big harvest."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766", "checked": "2026-12-13", "note": "Read for green or purple leaves, small bushy habit and flower spikes in the warm months. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-13",
+          "note": "Read for green or purple leaves, small bushy habit and flower spikes in the warm months. Other look values are Claude's general knowledge."
+        }
       ],
-      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Basil: 4,000, 6,000 and 8,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-13",
+          "note": "Basil: 4,000, 6,000 and 8,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²."
+        }
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -380,6 +446,32 @@
           "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/basil",
           "checked": "2026-12-12"
         }
+      ],
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/basil/",
+          "checked": "2026-12-13",
+          "note": "Names snails, slugs and caterpillars as basil pests, and legginess and early seeding (pick often, remove flowers, feed after harvest)."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Signs and gentle controls for snails and slugs (night collection, beer traps, barriers)."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/caterpillars/",
+          "checked": "2026-12-13",
+          "note": "Signs of caterpillar damage; hand removal, hosing, predators and Bt."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-basil/12951766",
+          "checked": "2026-12-13",
+          "note": "Lists sensitivity to cold and frost as its potential problem; no pests or diseases named."
+        }
       ]
     },
     "confidence": {
@@ -391,13 +483,15 @@
       "site": "medium",
       "climate": "low",
       "care": "high",
-      "harvest": "medium", "yield": "low",
+      "harvest": "medium",
+      "yield": "low",
       "safety": "medium",
       "neighbours": "low",
       "kitchen": "low",
       "value": "low",
       "beginner": "low",
-      "permaculture": "low"
+      "permaculture": "low",
+      "problems": "medium"
     },
     "verified": false,
     "notes": "Climate values kept from the prototype. Germination temperature, sowing depth and days not sourced yet."

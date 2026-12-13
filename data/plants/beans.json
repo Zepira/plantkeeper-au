@@ -89,8 +89,51 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Bean fly",
+      "kind": "pest",
+      "signs": "Young plants wilt and collapse because a tiny maggot has tunnelled into the stem at soil level.",
+      "fix": "Pull out and bin plants that have collapsed; they will not recover. Resow in a different bed.",
+      "prevent": "Sow in the cooler part of the warm season, when the fly is less active."
+    },
+    {
+      "name": "Seed rot",
+      "kind": "disorder",
+      "signs": "Seeds fail to come up, or seedlings yellow and die in cold or soggy soil.",
+      "fix": "Resow once the soil has warmed, into damp (not wet) soil, and hold back on watering until shoots appear.",
+      "prevent": "Do not soak bean seed before sowing, and make sure the bed drains well."
+    },
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White, dusty patches spread over the leaves.",
+      "fix": "Pick off the worst leaves and bin them, and water the soil rather than the leaves.",
+      "prevent": "Space plants so air can move between them."
+    },
+    {
+      "name": "Halo blight",
+      "kind": "disease",
+      "signs": "Leaf spots turn into holes and leaves go pale with dark green veins; plants can die.",
+      "fix": "Pull out and bin infected plants (not the compost) and grow the next beans somewhere else."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it-persiancarpet-bougainvillea-beans/9431152",
+          "checked": "2026-12-13",
+          "note": "Bean fly: plants collapse from damage at the stem base; pull out, replant elsewhere when it is cooler."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/growing-beans/",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew, halo blight, overwatering and no pre-soaking of seed."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-13", "note": "Read for climbing and dwarf forms. Other look values are Claude's general knowledge."}
       ],
@@ -122,6 +165,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Phaseolus vulgaris is not on the ASPCA list." }]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high", "life": "high", "start": "medium", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "medium", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

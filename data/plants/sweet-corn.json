@@ -238,8 +238,57 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Corn earworm",
+      "kind": "pest",
+      "signs": "Caterpillars and their droppings inside the tip of the cob, with kernels eaten.",
+      "fix": "Peel back the tip and pick the caterpillars out (chooks love them); a Bt spray for bad outbreaks.",
+      "prevent": "Watch for moths laying on young cobs, keep the soil healthy and watering even, and plant flowers nearby for predators."
+    },
+    {
+      "name": "Gappy cobs (poor pollination)",
+      "kind": "disorder",
+      "signs": "Cobs with missing or patchy kernels.",
+      "fix": "Eat the filled parts; these cobs can't be fixed, so change the layout next time.",
+      "prevent": "Plant in a block of several short rows, not one long row, as corn is pollinated by wind."
+    },
+    {
+      "name": "Rats",
+      "kind": "pest",
+      "signs": "Ripening cobs chewed open on the plant.",
+      "fix": "Pick cobs as soon as they are ripe.",
+      "prevent": "Cover the patch with netting as cobs ripen."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/sweet-corn",
+          "checked": "2026-12-13",
+          "note": "Corn earworm nests in cobs; diverse patch, healthy soil, even watering; hand removal or Bt; bush rats and netting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/sweet-corn/9672150",
+          "checked": "2026-12-13",
+          "note": "Caterpillars a menace; watch for moths laying on young ears."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/corn-in-the-cube/101722172",
+          "checked": "2026-12-13",
+          "note": "Wind pollination; plant in blocks for full cobs."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tips-for-summer/9434300",
+          "checked": "2026-12-13",
+          "note": "Blocks, not rows, for kernels through every cob."
+        }
+      ],
       "look": [
         {"id": "cornell-home-gardening", "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html", "checked": "2026-12-13", "note": "Read for medium-green, medium-textured leaves and upright habit. Other look values are Claude's general knowledge."}
       ],
@@ -399,6 +448,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "medium",
       "identity": "high",
       "life": "high",

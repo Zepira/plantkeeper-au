@@ -291,8 +291,75 @@
       "pot": "seedling punnet"
     }
   },
+  "problems": [
+    {
+      "name": "Onion thrips",
+      "kind": "pest",
+      "signs": "Silvery or whitish streaks and mottling on the leaves; bad attacks make the tops wither early.",
+      "fix": "Hose the leaves hard on a few mornings in a row; an insecticidal soap spray if they keep building up.",
+      "prevent": "Keep the bed weed-free and well watered."
+    },
+    {
+      "name": "Bolting (running to seed)",
+      "kind": "disorder",
+      "signs": "Plants send up a flower stalk and the bulb stays small.",
+      "fix": "Pull and use bolted onions straight away; they will not store.",
+      "prevent": "Grow a variety suited to your area, sow at the right time for it, and plant young seedlings rather than big ones."
+    },
+    {
+      "name": "Onion rust",
+      "kind": "disease",
+      "signs": "Orange or brown bumps along the leaves.",
+      "fix": "Pick off and bin affected leaves (not the compost). In Western Australia, report it."
+    },
+    {
+      "name": "Downy mildew",
+      "kind": "disease",
+      "signs": "Pale patches on the leaves in damp weather, later with a fuzzy grey-purple coating.",
+      "fix": "Remove affected leaves and avoid wetting the foliage; it is hard to control once established."
+    },
+    {
+      "name": "White rot",
+      "kind": "disease",
+      "signs": "Plants yellow and die back, with white fluffy rot on the bulb base.",
+      "fix": "Pull and bin affected plants and do not grow onions, garlic or leeks in that bed for many years.",
+      "prevent": "Rotate onion-family crops."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/onions/",
+          "checked": "2026-12-13",
+          "note": "Downy mildew, white rot (rest the bed for many years), onion thrips, bolting, choose a suited variety."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/thrip/",
+          "checked": "2026-12-13",
+          "note": "Thrips: pale mottled leaves; water jet three mornings, soap sprays."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-onions/13881170",
+          "checked": "2026-12-13",
+          "note": "Over-developed seedlings flower early; too much nitrogen makes soft leaves."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-plant-leaves-citrus-leaf-miner-garlic-rust/105900174",
+          "checked": "2026-12-13",
+          "note": "Rust also affects onions; remove and bin leaves."
+        },
+        {
+          "id": "wa-dpird",
+          "url": "https://web-prd.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/plant/plant-diseases/onion-rust/",
+          "checked": "2026-12-13",
+          "note": "Onion rust: signs, hosts, report in WA."
+        }
+      ],
       "identity": [
         {
           "id": "qld-daf",
@@ -525,6 +592,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "identity": "high",
       "life": "medium",
       "start": "medium",

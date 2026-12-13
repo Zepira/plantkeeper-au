@@ -2,40 +2,156 @@
   "id": "strawberry",
   "schemaVersion": 3,
   "identity": {
-    "names": { "au": "Strawberry", "aliases": [] },
+    "names": {
+      "au": "Strawberry",
+      "aliases": []
+    },
     "latin": "Fragaria × ananassa",
     "family": "Rosaceae",
     "kind": "fruit",
     "colour": "#C23B45"
   },
-  "life": { "cycle": "perennial", "lifespanYears": [2, 3], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      3
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
   "start": {
     "methods": [
-      { "method": "runner", "ok": true, "beginnerFriendly": true, "notes": "Buy certified virus-free runners. Set the crown on a small mound with the roots spread over it, at soil level, never buried." },
-      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Potted plants go in at the same depth they were growing." },
-      { "method": "punnet seed", "ok": true, "beginnerFriendly": false, "sowDepthMm": 0, "needs": ["light to germinate"], "notes": "Sow on the surface of fresh seed-raising mix and keep it moist under a cover." }
+      {
+        "method": "runner",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy certified virus-free runners. Set the crown on a small mound with the roots spread over it, at soil level, never buried."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Potted plants go in at the same depth they were growing."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "sowDepthMm": 0,
+        "needs": [
+          "light to germinate"
+        ],
+        "notes": "Sow on the surface of fresh seed-raising mix and keep it moist under a cover."
+      }
     ],
     "beginnerMethod": "runner"
   },
   "space": {
-    "spacingCm": { "inRow": 30, "betweenRows": 30 },
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 30
+    },
     "squares": 1,
-    "heightCm": [15, 25],
-    "spreadCm": [30, 45],
+    "heightCm": [
+      15,
+      25
+    ],
+    "spreadCm": [
+      30,
+      45
+    ],
     "rootDepthCm": 20,
-    "pot": { "minDiameterCm": 25, "minDepthCm": 20 },
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
     "climbs": false,
     "sill": false
   },
-  "site": { "sun": "full", "sunHoursMin": 5, "water": "high", "ph": [6, 6.5], "frost": "hardy", "heat": "low", "wind": "low", "salt": "low" },
-  "climate": { "sowMin": 8, "growMax": 30, "frostTender": false, "humidTender": true },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "high",
+    "ph": [
+      6,
+      6.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": true
+  },
   "care": [
-    { "kind": "water", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Water the soil, not the leaves or fruit; drip is ideal. Ease off a little once fruit forms.", "why": "Shallow roots dry out fast, and wet leaves invite mould.", "skill": "easy" },
-    { "kind": "mulch", "when": { "after": "planting", "weeks": 2 }, "howTo": "Lay straw or pine needles between plants, clear of the crowns.", "why": "Keeps fruit off the soil, holds moisture and cuts fungal disease.", "skill": "easy" },
-    { "kind": "feed", "when": { "after": "flowering", "weeks": 0 }, "howTo": "Water on seaweed solution when flowers open; in pots, feed at half strength more often.", "why": "Helps fruiting and keeps plants healthy.", "skill": "easy" },
-    { "kind": "net", "when": { "after": "flowering", "weeks": 2 }, "howTo": "Cover plants with fine netting before the fruit colours.", "why": "Birds and other animals find ripe berries quickly.", "skill": "easy" },
-    { "kind": "check for pests", "when": { "every": 1, "unit": "weeks", "during": "growing" }, "howTo": "Hose off or spray aphids with soapy water; pull out plants with yellow-striped leaves; remove dead leaves.", "why": "Aphids spread viruses, and dead leaves harbour fungus.", "skill": "easy" },
-    { "kind": "renew", "when": { "everyYears": 3, "season": "winter" }, "howTo": "Replace old plants with new virus-free runners in a fresh bed or fresh mix.", "why": "Older plants pick up viruses and crop less.", "skill": "moderate" }
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water the soil, not the leaves or fruit; drip is ideal. Ease off a little once fruit forms.",
+      "why": "Shallow roots dry out fast, and wet leaves invite mould.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "planting",
+        "weeks": 2
+      },
+      "howTo": "Lay straw or pine needles between plants, clear of the crowns.",
+      "why": "Keeps fruit off the soil, holds moisture and cuts fungal disease.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "after": "flowering",
+        "weeks": 0
+      },
+      "howTo": "Water on seaweed solution when flowers open; in pots, feed at half strength more often.",
+      "why": "Helps fruiting and keeps plants healthy.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "flowering",
+        "weeks": 2
+      },
+      "howTo": "Cover plants with fine netting before the fruit colours.",
+      "why": "Birds and other animals find ripe berries quickly.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Hose off or spray aphids with soapy water; pull out plants with yellow-striped leaves; remove dead leaves.",
+      "why": "Aphids spread viruses, and dead leaves harbour fungus.",
+      "skill": "easy"
+    },
+    {
+      "kind": "renew",
+      "when": {
+        "everyYears": 3,
+        "season": "winter"
+      },
+      "howTo": "Replace old plants with new virus-free runners in a fresh bed or fresh mix.",
+      "why": "Older plants pick up viruses and crop less.",
+      "skill": "moderate"
+    }
   ],
   "harvest": {
     "pick": "continuous",
@@ -44,94 +160,314 @@
     "signs": "Berries are red all over, glossy and come away easily.",
     "how": "Pinch the stalk just above the berry, picking every day or two at peak.",
     "storage": "Unwashed in the fridge; wash just before eating.",
-    "keepsDays": [2, 5]
+    "keepsDays": [
+      2,
+      5
+    ]
   },
-  "yield": { "basis": "per m2 per crop", "low": 0.67, "typical": 1.1, "high": 1.8, "rampYears": 1 },
-  "permaculture": { "layer": "groundcover", "functions": ["ground cover"], "zone": 1, "guild": [], "chopAndDrop": false },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.67,
+    "typical": 1.1,
+    "high": 1.8,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
   "neighbours": {
     "companions": [],
     "apart": [
-      { "id": "tomato", "why": "Tomatoes can carry viruses that infect strawberries; don't plant strawberries where they grew in the last three years.", "evidence": "practical" },
-      { "id": "capsicum", "why": "Capsicums and chillies can pass viruses to strawberries; keep them out of the same bed for three years.", "evidence": "practical" }
+      {
+        "id": "tomato",
+        "why": "Tomatoes can carry viruses that infect strawberries; don't plant strawberries where they grew in the last three years.",
+        "evidence": "practical"
+      },
+      {
+        "id": "capsicum",
+        "why": "Capsicums and chillies can pass viruses to strawberries; keep them out of the same bed for three years.",
+        "evidence": "practical"
+      }
     ]
   },
   "kitchen": {
-    "eatParts": ["fruit"],
+    "eatParts": [
+      "fruit"
+    ],
     "uses": "Eaten fresh, in desserts, or made into jam.",
-    "mealTags": ["snack", "lunchbox", "baking", "preserve"],
-    "kids": { "snackable": true, "sweet": true },
+    "mealTags": [
+      "snack",
+      "lunchbox",
+      "baking",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
     "foodGroup": "fruit"
   },
   "value": {
     "band": "high",
-    "retailAud": { "low": 3, "high": 6, "per": "punnet", "gramsPerUnit": 250, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+    "retailAud": {
+      "low": 3,
+      "high": 6,
+      "per": "punnet",
+      "gramsPerUnit": 250,
+      "estimatedOn": "2026-12-12",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
   },
   "safety": {
     "toxicParts": [],
-    "pets": { "dogs": "safe", "cats": "safe", "horses": "safe", "chickens": "unknown" }
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
   },
   "beginner": {
     "score": 4,
     "reason": "Cheap runners, quick fruit and happy in pots, but birds, mould and viruses need watching.",
-    "mistakes": ["Burying the crown, which rots it.", "Watering over the leaves and fruit.", "Planting where tomatoes or capsicums grew recently.", "Keeping the same plants for many years."],
+    "mistakes": [
+      "Burying the crown, which rots it.",
+      "Watering over the leaves and fruit.",
+      "Planting where tomatoes or capsicums grew recently.",
+      "Keeping the same plants for many years."
+    ],
     "firstYear": "Start with a few certified runners in a pot or raised bed, mulch with straw and net them before the fruit ripens."
   },
   "look": {
     "form": "mat",
-    "foliage": {"colour": ["#3F6E2E"], "texture": "medium", "variegated": false},
-    "flowers": {"colours": ["#F7F5EE"], "seasons": ["spring"], "showy": false},
-    "fruitDisplay": {"colour": "#C23B45", "seasons": ["spring", "summer"]},
-    "yearsToMature": [1, 1],
+    "foliage": {
+      "colour": [
+        "#3F6E2E"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F7F5EE"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "showy": false
+    },
+    "fruitDisplay": {
+      "colour": "#C23B45",
+      "seasons": [
+        "spring",
+        "summer"
+      ]
+    },
+    "yearsToMature": [
+      1,
+      1
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
   },
+  "problems": [
+    {
+      "name": "Fruit rot and grey mould",
+      "kind": "disease",
+      "signs": "Soft, rotting berries, often with grey fuzzy mould, especially where fruit sits on wet soil.",
+      "fix": "Pick off and bin rotting fruit and dead leaves straight away, and stop watering over the leaves.",
+      "prevent": "Mulch with straw or pine needles so fruit sits dry, keep the crown above the soil, and water at the base."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Holes eaten into ripening berries and leaves, with slime trails.",
+      "fix": "Collect them by torchlight after dark, especially on wet nights; use beer traps or halved citrus rinds as traps."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Small soft insects clustered on new leaves and stems; they also spread virus.",
+      "fix": "Squash them or hose them off; use a soap spray if numbers stay high."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Yellow streaks or stripes through the leaves and plants that weaken and crop poorly over the years.",
+      "fix": "Pull out affected plants and put them in the bin.",
+      "prevent": "Buy certified virus-free plants, control aphids, and start a fresh bed every few years away from where tomatoes, capsicum, chilli or eggplant grew."
+    },
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on leaves, which may curl, yellow and die.",
+      "fix": "Remove the worst leaves and bin them; a weak milk spray in the early morning can slow it.",
+      "prevent": "Water early in the day at the roots, and space plants for air flow."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-13", "note": "Read for the shallow-rooted runner plants. Other look values are Claude's general knowledge."}
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-13",
+          "note": "Read for the shallow-rooted runner plants. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12" },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206", "checked": "2026-12-12" }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206",
+          "checked": "2026-12-12"
+        }
       ],
       "life": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12", "note": "Renew the bed every three years." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12",
+          "note": "Renew the bed every three years."
+        }
       ],
       "start": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12" },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206", "checked": "2026-12-12", "note": "Seed needs light; runners; certified disease-free plants." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206",
+          "checked": "2026-12-12",
+          "note": "Seed needs light; runners; certified disease-free plants."
+        }
       ],
       "space": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12", "note": "20–30 cm apart; pots and raised beds suit." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12",
+          "note": "20–30 cm apart; pots and raised beds suit."
+        }
       ],
       "site": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12", "note": "pH 6–6.5, morning sun, shelter from afternoon sun and wind." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12",
+          "note": "pH 6–6.5, morning sun, shelter from afternoon sun and wind."
+        }
       ],
       "climate": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12", "note": "A cool-climate plant; shade cloth in warm areas; fungus in cold, wet conditions. sowMin and growMax are our estimates." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12",
+          "note": "A cool-climate plant; shade cloth in warm areas; fungus in cold, wet conditions. sowMin and growMax are our estimates."
+        }
       ],
       "care": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12" },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206", "checked": "2026-12-12" }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206",
+          "checked": "2026-12-12"
+        }
       ],
       "harvest": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12", "note": "Harvest timing and keeping time are our estimates." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12",
+          "note": "Harvest timing and keeping time are our estimates."
+        }
       ],
       "yield": [
-        { "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-12", "note": "US farm figures per acre, converted to kg/m²." }
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-12",
+          "note": "US farm figures per acre, converted to kg/m²."
+        }
       ],
       "neighbours": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/strawberries/", "checked": "2026-12-12" }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-12"
+        }
       ],
       "safety": [
-        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Strawberry (Fragaria) listed as non-toxic to dogs, cats and horses." }
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-12",
+          "note": "Strawberry (Fragaria) listed as non-toxic to dogs, cats and horses."
+        }
+      ],
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/strawberries/",
+          "checked": "2026-12-13",
+          "note": "Viruses (yellow stripes; pull out; fresh bed every three years; avoid tomato-family ground), mould and fungus (avoid overhead watering, straw mulch, crown above soil), slugs, sunburn and drying out."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/growing-strawberries/102657206",
+          "checked": "2026-12-13",
+          "note": "Fungi and viruses are the main enemies: remove dead leaves, mulch with she-oak or pine needles; aphids spread viruses (soapy water); buy certified disease-free plants; rot less likely when fruit hangs clear of the soil."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/powdery-mildew/",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew names strawberries; water early at the roots, remove leaves, milk spray about 1 to 10."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Snail and slug controls (night collection, beer traps, citrus rind traps)."
+        }
       ]
     },
     "confidence": {
       "look": "low",
-      "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "medium", "climate": "low",
-      "care": "high", "harvest": "low", "yield": "low", "permaculture": "low", "neighbours": "medium",
-      "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+      "identity": "high",
+      "life": "high",
+      "start": "high",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "medium",
+      "kitchen": "medium",
+      "value": "low",
+      "safety": "medium",
+      "beginner": "medium",
+      "problems": "high"
     },
     "verified": false,
     "notes": "Drafted by Claude from SGA and ABC Gardening Australia pages; numbers not marked as sourced are estimates."

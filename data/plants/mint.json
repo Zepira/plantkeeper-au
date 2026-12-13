@@ -247,8 +247,56 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "140mm"}
   },
+  "problems": [
+    {
+      "name": "Mint rust",
+      "kind": "disease",
+      "signs": "Orange to brown powdery spots, mostly under the leaves, with pale twisted shoots; leaves die and drop.",
+      "fix": "Cut off affected stems straight away and put them in the bin; if the patch is badly hit, replant clean runners in fresh mix.",
+      "prevent": "Water the soil not the leaves, in the morning, go easy on fertiliser, and choose a rust-resistant mint."
+    },
+    {
+      "name": "Drying out and heat dieback",
+      "kind": "disorder",
+      "signs": "Leaves wilt, crisp and brown in very hot weather, especially in pots.",
+      "fix": "Water deeply, move pots into light shade, and cut back the crisp growth; it usually regrows.",
+      "prevent": "Grow mint in moist soil in light shade, with a saucer under pots."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Small green or black insects on new shoots; leaves curl and yellow.",
+      "fix": "Blast them off with a strong jet of water; an insecticidal soap if they come back."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202",
+          "checked": "2026-12-13",
+          "note": "Mint is prone to rust; rust-resistant kinds exist; moist soil, light shade."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/herbs-in-pots/102593754",
+          "checked": "2026-12-13",
+          "note": "Mint dies back in extreme summer heat; moisture-loving herbs in pots need a saucer."
+        },
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/mint-in-the-garden",
+          "checked": "2026-12-13",
+          "note": "Rust signs, overwatering and overfeeding promote rust; aphids. US source, general facts only."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/disease/mint-rust",
+          "checked": "2026-12-13",
+          "note": "Rust signs and removal of infected plants and runners. UK source, general facts only."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/mentha/9442202", "checked": "2026-12-13", "note": "Read for soft, veined leaves, spreading runners and summer flowers. Other look values are Claude's general knowledge."}
       ],
@@ -378,6 +426,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high",
       "life": "high",
