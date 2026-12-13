@@ -193,6 +193,14 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "mexican-sage",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
