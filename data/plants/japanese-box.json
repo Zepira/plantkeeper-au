@@ -178,7 +178,8 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "140mm"
-    }
+    },
+    "model": {"id": "japanese-box", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {

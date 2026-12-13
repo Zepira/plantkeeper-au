@@ -189,7 +189,8 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
-    }
+    },
+    "model": {"id": "gardenia", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {
