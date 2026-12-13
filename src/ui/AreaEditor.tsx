@@ -21,6 +21,7 @@ import {
 import type { PlantRecord } from '../domain/schema';
 import type { Climate } from '../domain/types';
 import { PlantGlyph } from './icons';
+import { Tray } from './Tray';
 import { Header } from './kit';
 import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
 import { F, T, card, chip, round, text } from './theme';
@@ -259,12 +260,12 @@ export function AreaEditor(props: {
       : 'Arranged: tall plants on the south side, thirsty plants together.');
   };
 
-  // The tray: the plan's plants, with how many are in this area now.
+  // The tray: the plan's plants, with how many are in the whole garden now (the same count as Plant your beds).
   const placedCount = useMemo(() => {
     const m: Record<string, number> = {};
-    here.forEach(p => { if (toDay(inGround(p, records[p.plantId], climate).to) > toDay(today)) m[p.plantId] = (m[p.plantId] ?? 0) + (p.patch ? 1 : p.count); });
+    all.forEach(p => { if (records[p.plantId] && toDay(inGround(p, records[p.plantId], climate).to) > toDay(today)) m[p.plantId] = (m[p.plantId] ?? 0) + (p.patch ? 1 : p.count); });
     return m;
-  }, [here, records, climate, today]);
+  }, [all, records, climate, today]);
 
   // Dragging in from the tray: the canvas's place on the screen, to turn the finger's position into the bed's.
   const [ghost, setGhost] = useState<{ id: string; x: number; y: number } | null>(null);
@@ -354,7 +355,7 @@ export function AreaEditor(props: {
             </Pressable>
           )}
           <Scrubber day={day} today={today} setDay={setDay} />
-          <Tray wants={props.wants} records={records} placed={placedCount} placing={placing}
+          <Tray items={props.wants.filter(w => records[w.plantId]).map(w => ({ r: records[w.plantId], placed: placedCount[w.plantId] ?? 0, wanted: w.count }))} placing={placing}
             onTap={id => { setSelected(null); setPlacing(placing === id ? null : id); }} onChoose={props.onChoosePlants}
             onDragStart={measure} onDragMove={(id, x, y) => setGhost({ id, x, y })} onDrop={(id, x, y) => { setGhost(null); dropAt(id, x, y); }} />
         </View>
@@ -428,57 +429,6 @@ function Scrubber({ day, today, setDay }: { day: ISODate; today: ISODate; setDay
         <Pressable onPress={() => setDay(today)} accessibilityRole="button" style={[chip, { height: 40 }]}><Text style={{ fontFamily: F.medium, fontSize: 14, lineHeight: 18, color: T.ink }}>Today</Text></Pressable>
       )}
     </View>
-  );
-}
-
-/* ---------- The tray: tap a plant then tap the bed, or drag it in ---------- */
-function Tray(props: {
-  wants: Want[]; records: Record<string, PlantRecord>; placed: Record<string, number>; placing: string | null;
-  onTap: (id: string) => void; onChoose: () => void;
-  onDragStart: () => void; onDragMove: (id: string, x: number, y: number) => void; onDrop: (id: string, x: number, y: number) => void;
-}) {
-  return (
-    <ScrollView horizontal style={{ flexGrow: 0, marginTop: 8 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 12, paddingBottom: 8 }}
-      accessibilityLabel="Plants to put in">
-      {props.wants.filter(w => props.records[w.plantId]).map(w => (
-        <TrayItem key={w.plantId} want={w} r={props.records[w.plantId]} placed={props.placed[w.plantId] ?? 0} on={props.placing === w.plantId}
-          onTap={props.onTap} onDragStart={props.onDragStart} onDragMove={props.onDragMove} onDrop={props.onDrop} />
-      ))}
-      <Pressable onPress={props.onChoose} accessibilityRole="button" style={[chip, { height: 48, paddingHorizontal: 14, backgroundColor: T.card }]}>
-        <Text style={{ fontFamily: F.medium, fontSize: 14, lineHeight: 18, color: T.green }}>{props.wants.length ? 'Choose plants' : 'Choose plants to grow'}</Text>
-      </Pressable>
-    </ScrollView>
-  );
-}
-
-function TrayItem({ want, r, placed, on, onTap, onDragStart, onDragMove, onDrop }: {
-  want: Want; r: PlantRecord; placed: number; on: boolean; onTap: (id: string) => void;
-  onDragStart: () => void; onDragMove: (id: string, x: number, y: number) => void; onDrop: (id: string, x: number, y: number) => void;
-}) {
-  const colour = colourOf(r);
-  const drag = usePanGesture({
-    runOnJS: true,
-    disableReanimated: true,
-    minDistance: 8,
-    onActivate: onDragStart,
-    onUpdate: e => onDragMove(r.id, e.absoluteX, e.absoluteY),
-    onDeactivate: e => onDrop(r.id, e.absoluteX, e.absoluteY),
-  });
-  const unit = growsAsPatch(r) ? ' patches' : '';
-  return (
-    // A plain View for the gesture: gesture-handler on the web doesn't capture the pointer on role="button" elements,
-    // and a drag out of the tray needs the capture.
-    <GestureDetector gesture={drag}>
-      <View collapsable={false}>
-      <Pressable onPress={() => onTap(r.id)} accessibilityRole="button" accessibilityState={{ selected: on }}
-        accessibilityLabel={`${r.identity.names.au}: ${placed} of ${want.count}${unit} in. Tap, then tap the bed to put one in.`}
-        style={[chip, { height: 48, paddingHorizontal: 12, backgroundColor: on ? T.green : T.card, borderWidth: 1, borderColor: on ? T.green : T.hair }]}>
-        <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: `${colour}22`, alignItems: 'center', justifyContent: 'center' }}><PlantGlyph id={r.id} variantOf={r.identity.variantOf} size={16} color={colour} /></View>
-        <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: on ? T.white : T.ink }}>{r.identity.names.au}</Text>
-        <Text style={{ fontFamily: F.sans, fontSize: 13, lineHeight: 18, color: on ? T.white : T.ink2 }}>{placed}/{want.count}</Text>
-      </Pressable>
-      </View>
-    </GestureDetector>
   );
 }
 

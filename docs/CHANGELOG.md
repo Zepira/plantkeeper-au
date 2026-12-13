@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: plant your beds from the garden map
+
+- **Plant your beds** on the garden map: your chosen plants sit in a tray showing how many are in a bed so far. Pick one up and every bed lights up green, amber or grey, with a short reason such as "8 h sun, room for 3" or "too shady in winter". Tap a bed, or drag the plant onto it, to put it in. Undo takes it back.
+- **Fill my beds** puts everything left into the best beds at once.
+- Step the planting date on to see which beds are free later in the year, after their summer crops finish.
+- The Plan tab's "Plant in" bed picker is gone: its card now opens the garden map. Tapping a bed with nothing picked up still opens the bed to place plants exactly, and its tray now counts plants across the whole garden.
+
 ## Unreleased: family amounts from ABS figures only
 
 - Feed my family and Your family's year now estimate what a household eats from Australian Bureau of Statistics figures alone, with rough shares for each food. The numbers are a little different and less precise than before.

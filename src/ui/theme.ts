@@ -16,6 +16,8 @@ export const T = {
   houseFill: '#CFCFCB', pathFill: '#E8E0CF', timber: '#8B7355', mapGrid: 'rgba(29,29,31,0.07)', mapGridStrong: 'rgba(29,29,31,0.14)',
   // Feed my family (M6): harvest that feeds you, and harvest beyond what you eat. Checked with the dataviz validator.
   chartFed: '#23804F', chartSpare: '#86C06B',
+  // Plant your beds: how well a bed suits the crop picked up (good uses green and goSoft).
+  amber: '#9A5B0C', amberSoft: 'rgba(154,91,12,0.16)', noSoft: 'rgba(29,29,31,0.18)',
   glass75: 'rgba(255,255,255,0.75)', glass60: 'rgba(255,255,255,0.6)', glass45: 'rgba(255,255,255,0.45)',
 };
 
