@@ -181,6 +181,11 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "murraya",
+      "stages": ["young", "half", "mature"],
+      "shapes": ["round", "square"]
     }
   },
   "provenance": {

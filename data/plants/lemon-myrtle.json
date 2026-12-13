@@ -265,6 +265,11 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "lemon-myrtle",
+      "stages": ["young", "half", "mature"],
+      "shapes": ["round", "square"]
     }
   },
   "problems": [
