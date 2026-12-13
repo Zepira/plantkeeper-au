@@ -257,16 +257,70 @@
   },
   "look": {
     "form": "clump",
-    "foliage": {"colour": ["#4F7A3A"], "texture": "fine", "variegated": false},
-    "flowers": {"colours": ["#B48AC8"], "seasons": ["spring", "summer"], "showy": true},
-    "yearsToMature": [1, 2],
+    "foliage": {
+      "colour": [
+        "#4F7A3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B48AC8"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
     "growthRate": "medium",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {
+      "pot": "seedling punnet"
+    }
   },
+  "problems": [
+    {
+      "name": "Tired, crowded clumps",
+      "kind": "disorder",
+      "signs": "The clump gets dense and woody at the centre, with fewer, thinner leaves.",
+      "fix": "Lift the clump with a fork, split it into small bunches of about ten bulbs, trim the leaves and replant; or cut it back hard and feed it.",
+      "prevent": "Divide every few years."
+    },
+    {
+      "name": "Weeds crowding the clump",
+      "kind": "disorder",
+      "signs": "Grass and weeds growing through the clump, and chives that stay small.",
+      "fix": "Weed carefully around the bulbs by hand.",
+      "prevent": "Keep the bed weeded and mulched; alliums do not cope with competition."
+    },
+    {
+      "name": "Onion rust",
+      "kind": "disease",
+      "signs": "Bright orange to brown raised spots along the leaves, later turning dark; badly hit leaves die.",
+      "fix": "Cut off and bin affected leaves (not in the compost) and let fresh leaves regrow.",
+      "prevent": "Give clumps space for air to move, and plant only healthy divisions."
+    },
+    {
+      "name": "Dying back in the cold",
+      "kind": "disorder",
+      "signs": "Leaves yellow and the clump dies down to the bulbs in the cold months, especially in pots.",
+      "fix": "Nothing is wrong: leave the bulbs in place, water sparingly and skip feeding until it shoots again."
+    }
+  ],
   "provenance": {
     "sources": {
       "look": [
-        {"id": "sga", "url": "https://www.sgaonline.org.au/chives/", "checked": "2026-12-13", "note": "Read for grass-like clumps up to 50 cm wide, edible flowers and winter die-back. Other look values are Claude's general knowledge."}
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-13",
+          "note": "Read for grass-like clumps up to 50 cm wide, edible flowers and winter die-back. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -380,6 +434,32 @@
           "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chives",
           "checked": "2026-12-12"
         }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-chives/9436126",
+          "checked": "2026-12-13",
+          "note": "Divide clumps every few years into bunches of 10 to 12 bulbs; chives die down to the bulbs after autumn and reshoot."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/all-the-alliums/103948118",
+          "checked": "2026-12-13",
+          "note": "Alliums do not tolerate competition: keep weeds out; tired chives can be cut back hard and fed."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/chives/",
+          "checked": "2026-12-13",
+          "note": "Potted chives slow down and die back somewhat in winter and recover with more light; do not fertilise then."
+        },
+        {
+          "id": "plant-health-australia",
+          "url": "https://www.planthealthaustralia.com.au/wp-content/uploads/2024/01/Onion-rust-FS.pdf",
+          "checked": "2026-12-13",
+          "note": "Onion rust (Puccinia allii) affects alliums including chives; orange to brown bumps on leaves, leaves may die; in all states except WA. The fix (remove leaves) is general practice, not from this sheet."
+        }
       ]
     },
     "confidence": {
@@ -397,7 +477,8 @@
       "kitchen": "medium",
       "value": "low",
       "beginner": "medium",
-      "permaculture": "low"
+      "permaculture": "low",
+      "problems": "medium"
     },
     "verified": false,
     "notes": "Climate values kept from the prototype. Companions from SGA chives page (garden lore)."

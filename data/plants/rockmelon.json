@@ -305,8 +305,75 @@
       "pot": "seedling punnet"
     }
   },
+  "problems": [
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on the leaves, starting on older ones, that spread into a grey coating.",
+      "fix": "Remove the worst leaves and water the soil, not the leaves, in the morning; a milk spray (1 part milk to 10 parts water) slows it.",
+      "prevent": "Give vines room or a frame for airflow, and water at the base."
+    },
+    {
+      "name": "Poor fruit set",
+      "kind": "disorder",
+      "signs": "Plenty of flowers but few melons, or small fruit that withers.",
+      "fix": "Encourage bees: plant flowers nearby and don't spray insecticide while the vines are flowering.",
+      "prevent": "Don't over-feed with nitrogen or crowd the vines, which gives lots of leaf and little fruit."
+    },
+    {
+      "name": "Rats and other animals",
+      "kind": "pest",
+      "signs": "Ripening melons gnawed or hollowed out.",
+      "fix": "Pick melons as soon as they are ripe, and lift fruit off the ground or cover it."
+    },
+    {
+      "name": "Rot in wet soil",
+      "kind": "disorder",
+      "signs": "Vines collapse or fruit rots where it sits on soggy ground.",
+      "fix": "Water less, and put a board or mulch under the fruit to keep it off wet soil.",
+      "prevent": "Plant on a raised mound of compost so roots drain in wet weather."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/powdery-mildew/13544994",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew signs on cucurbits, morning watering at the soil, milk and bicarb sprays."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rockmelon/9672008",
+          "checked": "2026-12-13",
+          "note": "Rats and beetles eat rockmelons."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tips-for-summer/9434300",
+          "checked": "2026-12-13",
+          "note": "Melons need good drainage; plant on a compost mound."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/mini-melons/103198132",
+          "checked": "2026-12-13",
+          "note": "Watermelon: avoid wetting leaves, trellis for airflow, mounds in clay."
+        },
+        {
+          "id": "beeaware",
+          "url": "https://beeaware.org.au/pollination/pollinator-reliant-crops/melons/",
+          "checked": "2026-12-13",
+          "note": "Rockmelon needs insect pollination; without it little or no crop."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cantaloupe-honeydew/",
+          "checked": "2026-12-13",
+          "note": "Poor fruit set from lack of bees; excess nitrogen or crowding gives vine and little fruit; mulch reduces fruit rot. US source, general facts only."
+        }
+      ],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -489,6 +556,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "identity": "high",
       "life": "low",
       "start": "medium",

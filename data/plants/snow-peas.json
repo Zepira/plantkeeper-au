@@ -92,8 +92,63 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on the leaves and pods, starting low on the plant, until the vines look grey.",
+      "fix": "Pick off the worst leaves and water the soil, not the leaves, in the morning; a milk spray (1 part milk to 10 parts water) slows it. Pull vines that are near the end of their run.",
+      "prevent": "Give the vines plenty of room on a trellis for airflow, and choose mildew-resistant varieties."
+    },
+    {
+      "name": "Birds",
+      "kind": "pest",
+      "signs": "Seedlings pecked off or pulled out soon after they come up.",
+      "fix": "Cover the rows with bird netting until the plants are established.",
+      "prevent": "Net at sowing, or hang shiny bird scarers."
+    },
+    {
+      "name": "Seeds and seedlings rotting",
+      "kind": "disorder",
+      "signs": "Seeds don't come up, or young plants yellow and collapse in soggy soil.",
+      "fix": "Sow into moist soil and hold off watering until they sprout; then water only when the soil feels dry.",
+      "prevent": "Water in the morning and keep water off the leaves."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Seedlings eaten down overnight, with slime trails.",
+      "fix": "Pick them off at night with a torch, or set beer traps at soil level."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew common; room and airflow, resistant varieties; sow in wet soil and don't water until germination."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-13",
+          "note": "Overwatering, mildews, birds on seedlings (netting, scarers), morning watering."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/powdery-mildew/13544994",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew signs; peas named; morning watering and milk spray."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/wp-content/uploads/2024/04/pests.pdf",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs on vegetable seedlings: hand removal, beer traps."
+        }
+      ],
       "look": [
         {"id": "wa-dpird", "url": "https://ausveg.com.au/app/data/technical-insights/docs/f05099.pdf", "checked": "2026-12-13", "note": "Read for the vigorous climbing habit (about 2 m, dwarf types 1 to 1.8 m) and flat pods. Other look values are Claude's general knowledge."}
       ],
@@ -131,6 +186,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Pisum sativum is not on the ASPCA list." }]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "high", "climate": "low", "care": "high",
       "harvest": "medium", "yield": "low", "permaculture": "medium", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low", "beginner": "medium"

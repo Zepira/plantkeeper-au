@@ -257,8 +257,55 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Young plants and leaves chewed full of holes, with shiny trails.",
+      "fix": "Collect them by torchlight after dark and set beer traps."
+    },
+    {
+      "name": "Leaf spot",
+      "kind": "disease",
+      "signs": "Round brown spots on the leaves that spread outwards.",
+      "fix": "Pick off and bin spotted leaves; if most plants are hit, pull the crop and leave the bed bare in the sun for a couple of weeks.",
+      "prevent": "Do not follow silverbeet with beetroot (or the reverse) in the same bed."
+    },
+    {
+      "name": "Bolting (running to seed)",
+      "kind": "disorder",
+      "signs": "A tall flower stalk shoots up from the centre and new leaves get smaller.",
+      "fix": "Pinch out flower stalks as they appear and keep the soil moist."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/silverbeet/",
+          "checked": "2026-12-13",
+          "note": "Few problems; snails and slugs on young plants."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/silverbeet/9672070",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs: beer traps; pinch out flower buds and keep moist."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it-beetroot-leaves-mandarin/9431790",
+          "checked": "2026-12-13",
+          "note": "Fungal leaf spot on beetroot: remove leaves or crop, fallow in sun, avoid silverbeet next (same family)."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/snails-slugs/",
+          "checked": "2026-12-13",
+          "note": "Snails and slugs: seedlings of vegetables and herbs eaten, hand-picking at night, traps, barriers."
+        }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/silverbeet/", "checked": "2026-12-13", "note": "Read for coloured-stem mixes and repeated picking. Other look values are Claude's general knowledge."}
       ],
@@ -350,6 +397,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high",
       "life": "medium",

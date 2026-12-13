@@ -86,8 +86,63 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White, dusty patches on the leaves, starting on older lower ones, that join up into a grey film.",
+      "fix": "Remove the worst leaves and bin them, water the soil in the morning, and spray with 1 part full-cream milk to 10 parts water.",
+      "prevent": "Keep water off the leaves and give plants room for air to move."
+    },
+    {
+      "name": "Fruit that shrivels or rots young",
+      "kind": "disorder",
+      "signs": "Flowers open and fade but no fruit forms, or tiny fruit wither.",
+      "fix": "Hand-pollinate in the morning: dab pollen from a male flower onto the centre of a female flower with a small brush.",
+      "prevent": "Plant flowers nearby to bring in bees."
+    },
+    {
+      "name": "Blossom end rot",
+      "kind": "disorder",
+      "signs": "A dark, sunken patch at the flower end of the fruit.",
+      "fix": "Remove affected fruit and water deeply and regularly; mulch to keep the soil evenly moist.",
+      "prevent": "Lime acid soil before planting and feed little and often."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/zucchini",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew (water the soil), blossom end rot, flowers fading without fruit from poor pollination, hand-pollinate."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/powdery-mildew/13544994",
+          "checked": "2026-12-13",
+          "note": "Powdery mildew: signs, cucurbits most prone, cultural control and a milk spray."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/zucchini/9672472",
+          "checked": "2026-12-13",
+          "note": "Watch out for mildew and poorly drained soil."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/blossom-end-rot",
+          "checked": "2026-12-13",
+          "note": "Blossom end rot: signs, causes (uneven watering, acid soil, low calcium) and fixes."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/blossom-end-rot/13983004",
+          "checked": "2026-12-13",
+          "note": "Blossom end rot: crops affected, causes and fixes."
+        }
+      ],
       "look": [
         {"id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-13", "note": "Read for large leaves, bush or sprawling habit, fast growth and fruit colours. Other look values are Claude's general knowledge."}
       ],
@@ -124,6 +179,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "problems": "high",
       "look": "medium",
       "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"

@@ -709,6 +709,26 @@
       "use": "source",
       "licenceChecked": "2026-12-13",
       "note": "Practising Canberra-region kitchen gardeners writing for a news site (e.g. Joyce Wilkie, 2020, on onion day length). Personal experience, not extension advice: use for local context, low confidence alone."
+    },
+    {
+      "id": "plant-health-australia",
+      "title": "Plant Health Australia pest fact sheets (Onion rust, PHA18-019)",
+      "publisher": "Plant Health Australia",
+      "url": "https://www.planthealthaustralia.com.au/wp-content/uploads/2024/01/Onion-rust-FS.pdf",
+      "licence": "Fact sheets: Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU), per https://www.planthealthaustralia.com.au/copyright-2/; other site content © Plant Health Australia. Photos on the sheet belong to their credited owners. Facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "National biosecurity body. Read the PDF text (the HTML pest page did not show the fact sheet text). Gives hosts, symptoms and distribution, not home-garden treatment."
+    },
+    {
+      "id": "usc-research",
+      "title": "University of the Sunshine Coast Research Bank (abstract: Lancaster et al. 2026, The resistance of lemon myrtle to myrtle rust, Australasian Plant Pathology 55(3))",
+      "publisher": "University of the Sunshine Coast (UniSC); article published in Australasian Plant Pathology",
+      "url": "https://research.usc.edu.au/esploro/outputs/journalArticle/The-resistance-of-lemon-myrtle-Backhousia/991225020602621",
+      "licence": "© the authors and publisher; UniSC states that, apart from use permitted under the Copyright Act 1968, all rights are reserved (UniSC copyright pages, seen in search results; the Research Bank terms page itself was not opened). Facts from the abstract cited in our own words.",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "Only the abstract was read. Peer-reviewed research on commercial clones, not home-garden advice."
     }
   ]
 }

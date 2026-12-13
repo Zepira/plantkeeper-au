@@ -237,8 +237,71 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seed"}
   },
+  "problems": [
+    {
+      "name": "Soil-borne disease and virus",
+      "kind": "disease",
+      "signs": "Weak, stunted or mottled plants and a poor crop.",
+      "fix": "Pull and bin badly affected plants, and plant somewhere else next time.",
+      "prevent": "Plant certified seed potatoes (not shop potatoes), and don't follow potatoes, tomatoes, capsicum, chilli or eggplant in the same bed."
+    },
+    {
+      "name": "Early blight",
+      "kind": "disease",
+      "signs": "Dark spots on the leaves that spread through the crop, usually starting on early varieties.",
+      "fix": "Remove affected plants and put them in the bin, not the compost.",
+      "prevent": "Rotate beds, and try later-maturing varieties."
+    },
+    {
+      "name": "Potato moth",
+      "kind": "pest",
+      "signs": "Brown, papery blisters in the leaves, wilting shoot tips, and tunnels in the tubers.",
+      "fix": "Pinch off mined leaves, and dig and use the crop promptly, moving dug tubers out of the sun.",
+      "prevent": "Keep tubers well covered by hilling up soil or mulch as they grow."
+    },
+    {
+      "name": "Common scab",
+      "kind": "disease",
+      "signs": "Rough, corky patches on the skin of the tubers.",
+      "fix": "Peel the scabby patches off; the potatoes are fine to eat.",
+      "prevent": "Keep the soil slightly acid (about pH 5.5 to 6) and don't lime the potato bed."
+    },
+    {
+      "name": "Green potatoes",
+      "kind": "disorder",
+      "signs": "Patches of the skin turn green after light reaches the tubers.",
+      "fix": "Don't eat green potatoes.",
+      "prevent": "Keep tubers covered with soil while growing, and store them in a cool, dark place."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/potatoes/",
+          "checked": "2026-12-13",
+          "note": "Scab and pH, rotation away from tomato family, certified seed, hilling in layers, greening, overwatering."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/autumn-work/9433676",
+          "checked": "2026-12-13",
+          "note": "Early blight on the tomato family including potatoes: rotate, later varieties, bin affected plants."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/hot-potato-tips/12630168",
+          "checked": "2026-12-13",
+          "note": "Certified seed potatoes; soil disease after potatoes or tomatoes."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/caterpillar-garden-pests-and-how-to-identify-them/",
+          "checked": "2026-12-13",
+          "note": "Potato moth signs (leaf blisters, shoot tips, tuber tunnels). Its controls (keep tubers covered, move dug tubers from the sun) are Claude's general knowledge."
+        }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/potatoes/", "checked": "2026-12-13", "note": "Read: tops die off from the bottom leaves up before digging. Other look values are Claude's general knowledge."}
       ],
@@ -336,6 +399,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "medium",
       "life": "medium",

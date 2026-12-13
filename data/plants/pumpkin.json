@@ -88,8 +88,20 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    { "name": "Powdery mildew", "kind": "disease", "signs": "White powdery spots on leaves and stems spread until the leaves wither, often in warm, humid weather.", "fix": "Remove the worst leaves and bin them; a spray of 1 part milk to 10 parts water, early in the morning, slows it down.", "prevent": "Grow in full sun, water in the morning at the soil, and wait two years before growing cucurbits in the same bed." },
+    { "name": "Poor pollination", "kind": "disorder", "signs": "Baby pumpkins turn yellow, rot or drop off.", "fix": "Hand-pollinate: pick a male flower, peel back its petals and dab the pollen onto a female flower open the same morning.", "prevent": "Grow flowers nearby for bees and keep plants well watered." },
+    { "name": "Snails and slugs", "kind": "pest", "signs": "Young plants are chewed or eaten down.", "fix": "Pick them off at night and set beer traps.", "prevent": "Protect seedlings until they’re growing strongly." },
+    { "name": "Aphids", "kind": "pest", "signs": "Small sap-sucking insects cluster on new growth; they rarely kill a healthy plant.", "fix": "Hose them off or squash them.", "prevent": "Leave ladybirds and hoverflies to do their work." },
+    { "name": "Fruit rot", "kind": "disorder", "signs": "Soft, rotting patches where a pumpkin sits on damp soil, or rot in stored fruit.", "fix": "Lift ripening fruit onto cardboard or straw and cut away rotten ones.", "prevent": "Harvest with at least 5 cm of stalk attached so stored fruit doesn’t rot." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-13", "note": "Poor pollination, hand-pollinating, slugs and snails, aphids, powdery mildew (full sun, morning watering), straw under fruit, 5 cm stalk." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/pumpkin/", "checked": "2026-12-13", "note": "Small fruit yellowing and falling from poor pollination; powdery and downy mildew; wait two years between cucurbits." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/powdery-mildew/", "checked": "2026-12-13", "note": "Signs, the 1:10 milk spray, removing and binning leaves, morning watering and spacing; names pumpkin and cucumber." }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-13", "note": "Read for the running vine habit. Other look values are Claude's general knowledge."}
       ],
@@ -136,6 +148,7 @@
       ]
     },
     "confidence": {
+      "problems": "high",
       "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "high", "site": "medium", "climate": "low", "care": "high",
       "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"

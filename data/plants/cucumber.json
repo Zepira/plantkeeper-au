@@ -87,8 +87,20 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    { "name": "Powdery mildew", "kind": "disease", "signs": "White powdery spots spread across the leaves until they yellow and die.", "fix": "Remove the worst leaves and bin them; a spray of 1 part milk to 10 parts water, early in the morning, slows it down.", "prevent": "Water the soil, not the leaves, early in the day, and grow vines up a trellis for airflow." },
+    { "name": "Poor fruit set", "kind": "disorder", "signs": "Flowers drop, or tiny cucumbers shrivel and fall without growing.", "fix": "Hand-pollinate in the morning: dab pollen from a male flower onto the centre of a female flower (the one with a tiny fruit behind it).", "prevent": "Grow flowering plants nearby for bees and avoid insect sprays." },
+    { "name": "Bitter or scarred fruit", "kind": "disorder", "signs": "Fruit tastes bitter or dry, or has scarred skin.", "fix": "Water deeply and regularly; give part shade in hot weather.", "prevent": "Mulch and water evenly so the soil never dries out." },
+    { "name": "Snails and slugs", "kind": "pest", "signs": "Seedlings are chewed off or leaves holed, with slime trails nearby.", "fix": "Pick them off at night and set beer traps.", "prevent": "Hold off mulching while the soil is still wet; it shelters them." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-13", "note": "Fungal problems from wet leaves, hand-pollinating, bitter fruit from drying out, scarring from harsh sun." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/powdery-mildew/", "checked": "2026-12-13", "note": "Signs, the 1:10 milk spray, removing and binning leaves, morning watering and spacing; names pumpkin and cucumber." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430608", "checked": "2026-12-13", "note": "Cucurbits: powdery mildew and the milk spray, snails and beer traps, delay mulch while soil is wet." },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/cucurbits/9432208", "checked": "2026-12-13", "note": "Hand-pollinating in the morning, few female flowers in very hot weather, morning watering and trellising against fungus." }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-13", "note": "Read for the climbing habit and fruit shapes. Other look values are Claude's general knowledge."}
       ],
@@ -124,6 +136,7 @@
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cucumber", "checked": "2026-12-12" }]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high", "life": "high", "start": "medium", "space": "high", "site": "high", "climate": "medium", "care": "high",
       "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"

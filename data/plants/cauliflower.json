@@ -310,8 +310,22 @@
       "pot": "seedling punnet"
     }
   },
+  "problems": [
+    { "name": "Cabbage white butterfly caterpillars", "kind": "pest", "signs": "Green caterpillars chew holes in the leaves and leave green droppings behind.", "fix": "Pick off caterpillars and eggs and bin them, or hose the eggs off; a Bt spray kills caterpillars without harming other insects.", "prevent": "Cover young plants with fine insect mesh so the butterflies can’t lay eggs." },
+    { "name": "Aphids", "kind": "pest", "signs": "Clusters of small grey or green insects on the leaves, with sticky honeydew.", "fix": "Squash small groups or hose them off; for bad outbreaks spray a mild soap solution, including under the leaves.", "prevent": "Grow alyssum, dill or yarrow nearby to bring in ladybirds, lacewings and hoverflies." },
+    { "name": "Clubroot", "kind": "disease", "signs": "Plants stay stunted and the crop fails, because the roots are infected.", "fix": "Pull out affected plants with their roots and bin them, and don’t grow brassicas in that bed for several years.", "prevent": "Lime acid soil before planting so it sits near neutral." },
+    { "name": "Bolting and small heads", "kind": "disorder", "signs": "The head stays small, loosens and runs to flower early.", "fix": "Cut the head straight away while it’s still worth eating.", "prevent": "Water deeply and steadily, don’t overdo nitrogen, and choose a variety that holds its head well." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/cabbage-white-butterfly/", "checked": "2026-12-13", "note": "Holes and green droppings, hand picking, hosing, fine mesh and Bt; names broccoli and cauliflower." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/", "checked": "2026-12-13", "note": "Names cabbage white caterpillars, aphids and water stress." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/aphids/", "checked": "2026-12-13", "note": "Aphid signs, squashing, hosing, soap sprays and predator-attracting plants; grey cabbage aphid on brassicas." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/bountiful-brassicas/9437310", "checked": "2026-12-13", "note": "Clubroot prevented with lime; cauliflowers tend to bolt." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/filling-the-gap/9436788", "checked": "2026-12-13", "note": "Clubroot infects brassica roots and stunts the crop; a handful of lime per square metre before planting." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430892", "checked": "2026-12-13", "note": "Clubroot can stay in the soil for up to eight years; lime to keep pH near 7." }
+      ],
       "identity": [
         {
           "id": "usda-plants",
@@ -493,6 +507,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "identity": "medium",
       "life": "medium",
       "start": "medium",

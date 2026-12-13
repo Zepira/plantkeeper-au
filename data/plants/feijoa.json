@@ -79,8 +79,44 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "200mm"}
   },
+  "problems": [
+    {
+      "name": "Queensland fruit fly",
+      "kind": "pest",
+      "signs": "Fruit drops early and has tiny pinprick marks; maggots inside.",
+      "fix": "Pick up fallen fruit every day or two and destroy it (freeze, or seal in a bag in the sun); never compost it.",
+      "prevent": "Net the tree or bag the fruit as it ripens, keeping the mesh off the fruit."
+    },
+    {
+      "name": "Poor fruit set",
+      "kind": "disorder",
+      "signs": "Plenty of flowers but few fruit.",
+      "fix": "Hand-pollinate the flowers with a small paintbrush, moving pollen between flowers.",
+      "prevent": "Feijoas need some winter chill to set fruit well, so expect lighter crops in warm areas."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/fruit-nerd-fruits-feijoa/106452450",
+          "checked": "2026-12-13",
+          "note": "Queensland fruit fly is the main pest (early drop, pinpricks); net or bag; hand-pollinate; about 100 chill hours."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/fruit-fly/9431966",
+          "checked": "2026-12-13",
+          "note": "Fruit fly hosts include feijoa, citrus, tomato and capsicum; hygiene, fruit bags, traps."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736",
+          "checked": "2026-12-13",
+          "note": "Collect fallen fruit before it rots and draws pests."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/sweet-treat---feijoas/12157736", "checked": "2026-12-13", "note": "Read for evergreen shrub or small tree habit, 3 to 5 m, and pink spring flowers. Other look values are Claude's general knowledge."}
       ],
@@ -114,6 +150,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high", "life": "low", "start": "medium", "space": "medium", "site": "low", "climate": "low",
       "care": "medium", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",

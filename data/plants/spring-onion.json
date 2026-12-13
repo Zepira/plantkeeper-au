@@ -247,8 +247,18 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "seedling punnet"}
   },
+  "problems": [
+    { "name": "Onion thrips", "kind": "pest", "signs": "Leaves are speckled and streaked silvery brown.", "fix": "Hose the leaves well; for heavy outbreaks spray an insecticidal soap weekly for several weeks.", "prevent": "Leave ladybirds and lacewings, which eat thrips, by not spraying broadly." },
+    { "name": "Downy mildew", "kind": "disease", "signs": "Pale yellow patches on the leaves with grey-brown fuzz, in damp weather.", "fix": "Remove and bin affected leaves; a milk spray can slow it.", "prevent": "Water in the morning at the soil, and space plants for airflow." },
+    { "name": "Bolting", "kind": "disorder", "signs": "Plants send up a hard flower stalk early.", "fix": "Pull and use them before the stems toughen.", "prevent": "Sow at the right time for your area and choose a variety suited to your climate." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/onions/", "checked": "2026-12-13", "note": "Bulb onions: downy mildew in damp weather, white rot, onion thrips, bolting from planting at the wrong time. Not specific to spring onions." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/downy-mildew/", "checked": "2026-12-13", "note": "Signs (yellow patches above, grey fuzz below), milk spray, binning leaves, morning watering; names lettuce and onions." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/tips-for-thrips/104665066", "checked": "2026-12-13", "note": "Thrips signs (silvery-brown speckles and streaks), rinsing leaves, soap sprays weekly for four to six weeks, ladybirds and lacewings; general, not onion-specific." }
+      ],
       "look": [
         {"id": "sga", "url": "https://www.sgaonline.org.au/onions/", "checked": "2026-12-13", "note": "Read; it notes bolting if sown at the wrong time. Other look values are Claude's general knowledge."}
       ],
@@ -335,6 +345,7 @@
       ]
     },
     "confidence": {
+      "problems": "low",
       "look": "low",
       "identity": "low",
       "life": "medium",

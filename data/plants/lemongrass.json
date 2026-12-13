@@ -255,8 +255,44 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "140mm"}
   },
+  "problems": [
+    {
+      "name": "Winter dieback",
+      "kind": "disorder",
+      "signs": "In cool areas the leaves brown off and die back in winter.",
+      "fix": "Leave the dead leaves on until it starts growing again in spring, then cut them off.",
+      "prevent": "Divide the clump every couple of years to keep it vigorous."
+    },
+    {
+      "name": "Rot in wet soil",
+      "kind": "disorder",
+      "signs": "The clump yellows and the base goes soft in soggy ground.",
+      "fix": "Water less and improve drainage, or lift the clump into a raised spot or pot.",
+      "prevent": "Plant in free-draining soil."
+    },
+    {
+      "name": "Spider mites",
+      "kind": "pest",
+      "signs": "Fine yellow or white speckling on the leaves, mostly on plants grown indoors or in dry spells.",
+      "fix": "Hose the leaves with a strong jet of water; an insecticidal soap if it carries on."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-holes-in-leaves-dead-seedlings-lemongrass/101534064",
+          "checked": "2026-12-13",
+          "note": "Foliage dies off in winter in cooler climates; prune in spring; divide every couple of years."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/",
+          "checked": "2026-12-13",
+          "note": "Avoid waterlogged soil; spider mites mostly indoors. US source, general facts only."
+        }
+      ],
       "look": [
         {"id": "uf-ifas", "url": "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-lemongrass/", "checked": "2026-12-13", "note": "Read for size (about 1 to 2 m by 1 m) and slow growth until summer heat. Other look values are Claude's general knowledge."}
       ],
@@ -389,6 +425,7 @@
       ]
     },
     "confidence": {
+      "problems": "low",
       "look": "low",
       "identity": "high",
       "life": "medium",

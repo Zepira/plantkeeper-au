@@ -267,8 +267,37 @@
     "growthRate": "medium",
     "plantingSize": {"pot": "140mm"}
   },
+  "problems": [
+    {
+      "name": "Woody, sparse plants",
+      "kind": "disorder",
+      "signs": "Stems turn hard and woody with fewer fresh leaves as the plant ages.",
+      "fix": "Pick often and trim it back to fresh growth to keep it bushy."
+    },
+    {
+      "name": "Root rot from wet soil",
+      "kind": "disorder",
+      "signs": "The plant wilts and yellows even though the soil is wet.",
+      "fix": "Let the soil dry between waterings, especially in cool weather, and lift pots onto feet so they drain.",
+      "prevent": "Grow it in a sunny spot in free-draining soil or a premium potting mix."
+    }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736",
+          "checked": "2026-12-13",
+          "note": "Plants go hard and woody over time; harvest regularly."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/mediterranean-mashup/12229698",
+          "checked": "2026-12-13",
+          "note": "Drainage, pot feet and not overwatering in cool weather for Mediterranean herbs of the mint family; oregano not named specifically."
+        }
+      ],
       "look": [
         {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/oregano/9668736", "checked": "2026-12-13", "note": "Read for the sprawling habit that goes woody with age. Other look values are Claude's general knowledge."}
       ],
@@ -369,6 +398,7 @@
       ]
     },
     "confidence": {
+      "problems": "low",
       "look": "low",
       "identity": "medium",
       "life": "low",

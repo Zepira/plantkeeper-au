@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: pests and problems
+
+- Each plant's page now has **Pests and problems**: the common pests, diseases and growing problems for that plant in Australia, what they look like, what to do and how to prevent them. They're drafts, labelled "Unverified data" until checked.
+
 ## Unreleased: tidier Plan tab
 
 - The Plan tab no longer shows the old single-bed summary ("36 of 32 squares") once you've drawn beds. Plant your beds takes its place.

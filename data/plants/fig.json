@@ -85,8 +85,21 @@
     "growthRate": "fast",
     "plantingSize": {"pot": "300mm"}
   },
+  "problems": [
+    { "name": "Birds and possums", "kind": "pest", "signs": "Ripe figs are pecked, hollowed out or gone before you pick them.", "fix": "Bag the fruit or net the tree with wildlife-safe netting (holes too small to push a finger through), pulled taut.", "prevent": "Keep the tree small enough to net, and cut branches that give possums a way in." },
+    { "name": "Queensland fruit fly", "kind": "pest", "signs": "Ripening figs have small dimples and soften or rot, with maggots inside.", "fix": "Pick up fallen and infested fruit, seal it in a bag and freeze it or leave it in the sun before binning; never compost it.", "prevent": "Net the tree or bag the fruit before it ripens, and use traps to see when flies are about." },
+    { "name": "Fig rust", "kind": "disease", "signs": "Powdery yellow spots on the leaves, which then yellow and drop.", "fix": "Rake up and bin fallen leaves, and prune out dead or diseased wood.", "prevent": "Most common in coastal areas; prune out dead and diseased wood each year." },
+    { "name": "Fruit splitting", "kind": "disorder", "signs": "Developing figs crack open.", "fix": "Water at the base of the tree rather than over the fruit.", "prevent": "Water deeply and regularly so the soil moisture stays even." }
+  ],
   "provenance": {
     "sources": {
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/figs/", "checked": "2026-12-13", "note": "Birds and possums (net, check nets), Queensland fruit fly (traps, destroy fallen fruit), fig rust and anthracnose (coastal; SGA names copper sprays, left out here), fig blister mite." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/fruit-fly/104483362", "checked": "2026-12-13", "note": "Dimpled skin and maggots; netting or bags, picking up fallen fruit, bagging and freezing infested fruit; names figs as a host." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/wildlife-in-a-tangle/", "checked": "2026-12-13", "note": "Wildlife-safe netting: mesh 5 mm or less, held taut; fruit bags as a safer option." },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/the-vegie-patch---crop-protection/9433380", "checked": "2026-12-13", "note": "Netting on a frame, bagging fruit, removing branches that give possums access. Its mesh sizes are older than current wildlife-safe advice, so not used." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/forever-figs/9437552", "checked": "2026-12-13", "note": "Water landing on developing fruit splits it; water at the base and consistently." }
+      ],
       "look": [
         {"id": "qld-daf", "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/74690f29-1b8d-42c4-9721-58fc8f6f3f68/download/qmdb-crop-summaryfig.pdf", "checked": "2026-12-13", "note": "Read for variety habits (open and spreading to low), vigour and fruit colours (purple, purplish brown, greenish yellow). Other look values are Claude's general knowledge."}
       ],
@@ -120,6 +133,7 @@
       ]
     },
     "confidence": {
+      "problems": "medium",
       "look": "low",
       "identity": "high", "life": "medium", "start": "high", "space": "medium", "site": "medium", "climate": "medium",
       "care": "high", "harvest": "medium", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low",
