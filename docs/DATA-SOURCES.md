@@ -25,7 +25,7 @@ The planner is impressive because of its interface and a small, tight model. The
 | Zone label | Worked out from the climate (coldest-month mean, frost days, rainfall) | — | A label only; dates come from the plant rules. |
 | Map outline | Natural Earth via `world-atlas` | Public domain | |
 | Daylight | SunCalc | BSD | |
-| Plants | `data/plants/` (48 drafted records, schema v2, D1), built into `src/data/catalogue.json` | Ours; each value cites its sources | Unverified; see PLANT-DATA.md. |
+| Plants | `data/plants/` (51 drafted records, schema v2: 48 in D1, then sweet corn, broccoli and cabbage), built into `src/data/catalogue.json` | Ours; each value cites its sources | Unverified; see PLANT-DATA.md. |
 | Chill hours | Median hours ≤ 7.2 °C, May–August, per postcode, from SILO daily min/max by Linvill's hourly model (`scripts/chill.mjs`) | SILO CC BY 4.0 | Weinberger count; overstates useful chill in mild climates (Dynamic model is a follow-up). |
 | Consumption | `data/consumption/`: ABS Apparent Consumption 2024–25 (groups), dietary-guideline serves, preserve yields | ABS CC BY 4.0; others per source | Per-food splits use Hort Innovation figures: **not to ship without its written consent** (DATA-GAPS). |
 | Reference calendar | `data/reference-calendar.json`, `docs/REFERENCE-CALENDAR.md`: published sowing months for 11 cities | Per source; mostly facts-only | Used in tests only. |

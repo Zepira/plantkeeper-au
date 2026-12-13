@@ -1,0 +1,409 @@
+{
+  "id": "sweet-corn",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Sweet corn",
+      "aliases": [
+        "Corn",
+        "Maize"
+      ]
+    },
+    "latin": "Zea mays",
+    "family": "Poaceae",
+    "kind": "vegetable",
+    "colour": "#D9A62E"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 25,
+        "germDays": [
+          4,
+          7
+        ],
+        "notes": "Sow in blocks of short rows, not one long row, once the soil is warm."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 2,
+        "sowDepthMm": 20,
+        "notes": "Plant out young, within about two weeks: older transplants struggle."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 75
+    },
+    "squares": 1,
+    "heightCm": [
+      140,
+      240
+    ],
+    "spreadCm": [
+      40,
+      60
+    ],
+    "rootDepthCm": 120,
+    "pot": null,
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      5.8,
+      6.8
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 16,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply at the base; never let it dry out, especially from tassels appearing until the cobs fill.",
+      "why": "Dry soil at silking leaves gaps in the cobs.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Mulch with pea straw once the seedlings are up.",
+      "why": "Keeps the soil moist and cool.",
+      "skill": "easy"
+    },
+    {
+      "kind": "side dress",
+      "when": {
+        "after": "sowing",
+        "weeks": 4
+      },
+      "howTo": "When plants are about knee height, scatter a nitrogen-rich feed or compost along the rows and mound soil or compost 15–20 cm up the stems.",
+      "why": "Corn is a heavy feeder, and mounding keeps the tall plants upright.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "after": "flowering",
+        "weeks": 0
+      },
+      "howTo": "Water in a liquid feed as the tassels appear.",
+      "why": "A second feed helps the cobs fill.",
+      "skill": "easy"
+    },
+    {
+      "kind": "hand pollinate",
+      "when": {
+        "after": "flowering",
+        "weeks": 1
+      },
+      "howTo": "On a still morning, give the stalks a gentle shake while the tassels shed pollen.",
+      "why": "Corn is wind-pollinated; shaking helps pollen land on the silks.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "picking"
+      },
+      "howTo": "Check the silks and cob tips for caterpillars (corn earworm) and remove them by hand.",
+      "why": "Earworm moths lay eggs on the silks.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 80,
+    "pickWeeks": 2,
+    "signs": "Silks dry and brown, husks still green, cob full and firm; a kernel pierced with a fingernail gives milky juice.",
+    "how": "Twist the cob and pull it down off the stalk, early in the morning.",
+    "storage": "Cool it quickly and keep it in the fridge in its husk; supersweet types keep longest.",
+    "keepsDays": [
+      2,
+      5
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 2,
+    "guild": [
+      "beans",
+      "cucumber"
+    ],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "beans",
+        "why": "Climbing beans sown at the base once the corn is about 40 cm tall use the stalks as a frame.",
+        "evidence": "practical"
+      },
+      {
+        "id": "cucumber",
+        "why": "A spreading crop under corn shades out weeds.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "kernels"
+    ],
+    "uses": "Boiled, steamed or barbecued on the cob soon after picking; kernels in salads, fritters and soups; blanch and freeze the surplus.",
+    "mealTags": [
+      "snack",
+      "roast",
+      "soup",
+      "lunchbox"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": null
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy to sow but needs warm soil, a block of plants for pollination and steady water.",
+    "mistakes": [
+      "Planting one long single row, which gives poorly filled cobs.",
+      "Sowing into cold, wet soil, where seed rots.",
+      "Letting plants dry out while the silks are out.",
+      "Picking late, when the kernels turn starchy."
+    ],
+    "firstYear": "Sow a block of at least four short rows once the soil is warm, and pick when the silks go brown."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=ZEMA",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/sweet-corn/9672150",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=ZEMA",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/b/a/7/e/ba7ec0ded520fe8d6af456ec3a02d373/p3761r_sustgardsweetcorn_rh522_jwesleypdf.pdf",
+          "checked": "2026-12-13"
+        }
+      ],
+      "start": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/b/a/7/e/ba7ec0ded520fe8d6af456ec3a02d373/p3761r_sustgardsweetcorn_rh522_jwesleypdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Direct sowing best; transplants from small cells 10–14 days old; 13–25 mm deep."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html",
+          "checked": "2026-12-13",
+          "note": "25 mm deep; up in 4–7 days."
+        }
+      ],
+      "space": [
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html",
+          "checked": "2026-12-13",
+          "note": "Thin to 20–30 cm, rows 75–90 cm, plant in blocks."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/sweet-corn/9672150",
+          "checked": "2026-12-13",
+          "note": "30–40 cm."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/6ec98de2-bcf8-46a0-9697-ee1004d5baaf/download/qmdb-crop-summarysweet-corn.pdf",
+          "checked": "2026-12-13",
+          "note": "Roots to 1.2 m."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/b/a/7/e/ba7ec0ded520fe8d6af456ec3a02d373/p3761r_sustgardsweetcorn_rh522_jwesleypdf.pdf",
+          "checked": "2026-12-13",
+          "note": "1.8–2.4 m tall."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/sweet-corn",
+          "checked": "2026-12-13",
+          "note": "Full sun, shelter from wind, steady water, rich soil."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/b/a/7/e/ba7ec0ded520fe8d6af456ec3a02d373/p3761r_sustgardsweetcorn_rh522_jwesleypdf.pdf",
+          "checked": "2026-12-13",
+          "note": "6–8 h sun, pH 5.8–6.8."
+        }
+      ],
+      "climate": [
+        {
+          "id": "qld-daf",
+          "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/6ec98de2-bcf8-46a0-9697-ee1004d5baaf/download/qmdb-crop-summarysweet-corn.pdf",
+          "checked": "2026-12-13",
+          "note": "Germinates above 12 °C soil (supersweet above 18 °C); no growth below 10 °C; above 35 °C harms cobs; frost damages it."
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/sweet-corn",
+          "checked": "2026-12-13",
+          "note": "Mulch, mound compost 15–20 cm, feed after establishment and at flowering."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/sweet-corn/9672150",
+          "checked": "2026-12-13",
+          "note": "Shake the plants while flowering."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/6ec98de2-bcf8-46a0-9697-ee1004d5baaf/download/qmdb-crop-summarysweet-corn.pdf",
+          "checked": "2026-12-13",
+          "note": "Water stress around silking cuts kernel numbers most."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/b/a/7/e/ba7ec0ded520fe8d6af456ec3a02d373/p3761r_sustgardsweetcorn_rh522_jwesleypdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Side-dress nitrogen; earworm is the main pest."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+          "checked": "2026-12-13",
+          "note": "Silks brown, milky juice."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html",
+          "checked": "2026-12-13",
+          "note": "55–85+ days from sowing by variety."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/b/a/7/e/ba7ec0ded520fe8d6af456ec3a02d373/p3761r_sustgardsweetcorn_rh522_jwesleypdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Keeps 1–10 days depending on sweetness type."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Zea mays is not listed. The toxic 'corn plant' on the list is Dracaena fragrans, a different plant."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/sweet-corn/9672150",
+          "checked": "2026-12-13",
+          "note": "Climbing beans on the stalks."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/sweet-corn",
+          "checked": "2026-12-13",
+          "note": "Beans or cucumbers to suppress weeds."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "high",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "medium",
+      "care": "medium",
+      "harvest": "medium",
+      "safety": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted 13 Dec 2026 from a research pass. sowMin 16 °C is our air-temperature estimate between the soil thresholds for normal (12 °C) and supersweet (18 °C) types. No yield figure from an allowed source yet. Not in the consumption baselines, so Feed my family doesn't count it."
+  }
+}

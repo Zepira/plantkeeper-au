@@ -612,6 +612,26 @@
       "licenceUrl": "https://www.wastesorted.wa.gov.au/disclaimer",
       "use": "source",
       "licenceChecked": "2026-12-12"
+    },
+    {
+      "id": "cornell-home-gardening",
+      "title": "Cornell Home Gardening vegetable growing guides",
+      "publisher": "Cornell University (Cornell Garden-Based Learning)",
+      "url": "https://www.gardening.cornell.edu/homegardening/",
+      "licence": "© Cornell University; facts cited, wording not copied",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "US (New York) conditions; re-check values for Australia."
+    },
+    {
+      "id": "lsu-agcenter-garden",
+      "title": "LSU AgCenter Louisiana Home Vegetable Gardening and Sustainable Gardening fact sheets",
+      "publisher": "LSU AgCenter",
+      "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening",
+      "licence": "Copyright © LSU AgCenter; facts cited",
+      "use": "source",
+      "licenceChecked": "2026-12-13",
+      "note": "US (Louisiana) subtropical conditions."
     }
   ]
 }

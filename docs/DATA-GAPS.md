@@ -34,7 +34,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - All 12 lessons and 19 how-tos are drafted from general gardening knowledge, so `sources: []` and `confidence: low`. Check each against Sustainable Gardening Australia, Gardening Australia fact sheets or a state agriculture department, cite what you read in `sources`, and raise the confidence. Facts worth checking first: mulch depth ("a few centimetres"), the six-hour sun figure for fruiting crops, sowing depth "about twice the seed's width", the stake tie spacing (20–30 cm), the potting mix health warning wording, and the rotation order (leafy, fruiting, roots, legumes).
 - How-tos have no diagrams yet (PLAN §7 asks for simple ones): pinching out, tying in a figure eight, hand pollinating and thinning would gain most.
-- Crop guides: no `problems` field (pests and diseases per plant, with signs and fixes). PLAN §7 lists "problems" for each crop guide; the plant page shows `beginner.mistakes` for now. Adding it is a schema change plus sourced data for 48 plants.
+- Crop guides: no `problems` field (pests and diseases per plant, with signs and fixes). PLAN §7 lists "problems" for each crop guide; the plant page shows `beginner.mistakes` for now. Adding it is a schema change plus sourced data for every plant.
 - Tomato, "pinch out": the care rule means removing side shoots (laterals), but the general how-to was about pinching tips. The how-to now covers both; a separate "remove side shoots" care kind would be clearer.
 
 ## App and model
@@ -171,6 +171,26 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **AUSNUT licence:** the FSANZ copyright page says CC BY 4.0 for site material but doesn't name AUSNUT; confirm. Note it differs from the Food Composition Database user licence (CC BY-SA 3.0 AU).
 
 ## By plant
+
+### Sweet corn, broccoli, cabbage (added 13 Dec 2026)
+
+- **All three:**
+  - Not in the consumption baselines (`data/consumption/baselines.json`), so Feed my family doesn't count them yet.
+  - No icons yet.
+  - Pets are `unknown`: ASPCA doesn't list *Zea mays* or *Brassica oleracea*.
+- **Sweet corn:**
+  - `climate.sowMin` of 16 °C is our air-temperature estimate between the soil thresholds for normal (12 °C) and supersweet (18 °C) types. It gives Hobart only January, which is probably too strict.
+  - No yield or ears-per-plant figure from an allowed source.
+  - Storage differs a lot by sweetness type (1–10 days).
+- **Broccoli:**
+  - The group name conflicts: Italica (Queensland DAF, common usage) or Botrytis (ABC's brassica page).
+  - No height, spread or yield figure from an allowed source. The height and pot size in the record are estimates.
+  - The engine says "not suited" in Darwin. Check whether a dry-season crop is possible there.
+- **Cabbage:**
+  - The bolting trigger differs between sources: below 4 °C for about 5 weeks (Queensland DAF) or 10+ days at 2–10 °C (Clemson).
+  - Height and spread are estimates.
+  - Its brassica sowing depth comes from LSU only. Cornell's depths were garbled when the text was extracted.
+- **Pages that refused automated reading:** the NSW DPI cabbage and sweet corn pages, the NT DAF sweet corn, broccoli and cabbage PDFs, the WA DPIRD cabbage PDF, and the Queensland DAF growers' handbooks. Reading them would lift confidence.
 
 ### Tomato, capsicum, cucumber, zucchini, pumpkin, beans, snow peas, lettuce
 

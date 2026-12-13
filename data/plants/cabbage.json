@@ -1,0 +1,407 @@
+{
+  "id": "cabbage",
+  "schemaVersion": 2,
+  "identity": {
+    "names": {
+      "au": "Cabbage",
+      "aliases": [
+        "Savoy cabbage",
+        "Red cabbage"
+      ]
+    },
+    "latin": "Brassica oleracea (Capitata Group)",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#7FA86B"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "weeksToTransplant": 5,
+        "sowDepthMm": 10,
+        "germDays": [
+          4,
+          7
+        ],
+        "notes": "Plant out at 4–6 weeks with 3–4 true leaves."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "notes": "Usually raised as transplants."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 60
+    },
+    "squares": 2,
+    "heightCm": [
+      30,
+      50
+    ],
+    "spreadCm": [
+      40,
+      70
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply at the base in the morning, keeping the soil evenly moist.",
+      "why": "Even moisture gives steady growth; wet leaves overnight invite white blister.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "transplant",
+        "weeks": 1
+      },
+      "howTo": "Mulch around the plants, clear of the stems; don't dig near them.",
+      "why": "Brassica roots are shallow; mulch keeps them cool and moist.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "transplant",
+        "weeks": 0
+      },
+      "howTo": "Cover with fine insect netting from planting, on hoops so it doesn't touch the leaves.",
+      "why": "Stops cabbage white butterflies laying the eggs that become green caterpillars.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in a liquid feed from planting until the heads are firm.",
+      "why": "Cabbage is a heavy feeder.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Check under leaves for green caterpillars and aphids; pick off caterpillars or use Bt.",
+      "why": "Caterpillars can strip a plant quickly.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 80,
+    "pickWeeks": 3,
+    "signs": "Head solid and firm when pressed, at about the size the variety usually reaches.",
+    "how": "Cut the head off at its base and get it out of the sun quickly; a deep cut may give a smaller second head.",
+    "storage": "In the fridge; late types keep longest.",
+    "keepsDays": [
+      30,
+      60
+    ]
+  },
+  "yield": {
+    "basis": "per plant",
+    "low": 1.4,
+    "typical": 1.8,
+    "high": 2.3,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "sage",
+        "why": "Said to deter cabbage white butterflies.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "coriander",
+        "why": "Said to deter cabbage white butterflies.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves"
+    ],
+    "uses": "Raw in coleslaw, steamed, stir-fried, in soups, or pickled as sauerkraut.",
+    "mealTags": [
+      "salad",
+      "stir-fry",
+      "soup",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": null
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Fine to eat."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tougher than broccoli and fairly forgiving, as long as it's netted and watered evenly.",
+    "mistakes": [
+      "Uneven watering, which splits the heads after rain.",
+      "Leaving plants unnetted for the cabbage white butterfly.",
+      "Planting into heat, which gives loose heads."
+    ],
+    "firstYear": "Plant a few seedlings as the weather cools, net them, water evenly and cut the heads when they're firm."
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "usda-plants",
+          "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=BROL",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cabbage-tight-headed-types/9633252",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/brassica/9442174",
+          "checked": "2026-12-13",
+          "note": "Capitata Group."
+        }
+      ],
+      "life": [
+        {
+          "id": "qld-daf",
+          "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__2%20Cabbage%20CTT%20Final.pdf",
+          "checked": "2026-12-13",
+          "note": "A biennial grown as an annual for its head."
+        }
+      ],
+      "start": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/f/e/4/0/fe40e881260a8890d25416ff6234d1f3/p3761j_sustgardcabbage_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Start about 6 weeks ahead; 6–13 mm deep; plant out at 3–4 true leaves."
+        },
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene5fdd.html",
+          "checked": "2026-12-13",
+          "note": "Up in 4–7 days; transplant at 4–6 weeks."
+        },
+        {
+          "id": "qld-daf",
+          "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__2%20Cabbage%20CTT%20Final.pdf",
+          "checked": "2026-12-13",
+          "note": "Usually transplanted."
+        }
+      ],
+      "space": [
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene5fdd.html",
+          "checked": "2026-12-13",
+          "note": "30–60 cm in rows 45–85 cm; shallow roots."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/profiles/rbogren/articles/page1538142608375",
+          "checked": "2026-12-13",
+          "note": "About 7.5 L container for one plant; diameter and depth are our estimate."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/brassica/9442174",
+          "checked": "2026-12-13",
+          "note": "Sunny."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cabbage-chinese-cabbage/",
+          "checked": "2026-12-13",
+          "note": "pH 5.8–6.5."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/f/e/4/0/fe40e881260a8890d25416ff6234d1f3/p3761j_sustgardcabbage_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Fairly drought tolerant."
+        }
+      ],
+      "climate": [
+        {
+          "id": "qld-daf",
+          "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__2%20Cabbage%20CTT%20Final.pdf",
+          "checked": "2026-12-13",
+          "note": "Germinates about 12–32 °C (best 18–25); leafy growth stops below about 6.5 °C average and above about 32 °C; yield falls with days over 30 °C; above about 24 °C heads go loose; short spells of −3 °C are fine."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cabbage-tight-headed-types/9633252",
+          "checked": "2026-12-13",
+          "note": "Liquid feed at planting and weekly; mulch."
+        },
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/cabbage",
+          "checked": "2026-12-13",
+          "note": "Fine netting against cabbage white."
+        },
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/f/e/4/0/fe40e881260a8890d25416ff6234d1f3/p3761j_sustgardcabbage_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Steady water stops splitting."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+          "checked": "2026-12-13",
+          "note": "Firm head; keeps a month or more in the fridge."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cabbage-chinese-cabbage/",
+          "checked": "2026-12-13",
+          "note": "60–80 days from transplant; out of the sun after cutting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cabbage-tight-headed-types/9633252",
+          "checked": "2026-12-13",
+          "note": "A deep cut may give a second head."
+        }
+      ],
+      "yield": [
+        {
+          "id": "lsu-agcenter-garden",
+          "url": "https://www.lsuagcenter.com/~/media/system/f/e/4/0/fe40e881260a8890d25416ff6234d1f3/p3761j_sustgardcabbage_rh0721pdf.pdf",
+          "checked": "2026-12-13",
+          "note": "Round heads typically 3–5 lb (1.4–2.3 kg); typical here is the midpoint."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Brassica oleracea is not listed for dogs, cats or horses (skunk cabbage on the list is a different plant), so pets are unknown."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://sgaonline.org.au/cabbage",
+          "checked": "2026-12-13",
+          "note": "Sage, dill and coriander said to deter cabbage white (lore); land cress as a trap crop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "medium",
+      "care": "medium",
+      "harvest": "medium",
+      "yield": "low",
+      "safety": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted 13 Dec 2026 from a research pass. Height and spread are our estimates (no allowed source gave them). The bolting trigger differs between sources (Qld: below 4 °C for about 5 weeks; Clemson: 10+ days at 2–10 °C). Not in the consumption baselines."
+  }
+}
