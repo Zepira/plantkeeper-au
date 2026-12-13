@@ -276,6 +276,14 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "model": {
+      "id": "garlic-chives",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "problems": [

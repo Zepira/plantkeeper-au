@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for society garlic, chives, garlic chives and lemongrass (catalogue)
+
+- Catalogue: society garlic, chives, garlic chives and lemongrass now name their garden bed planner 3D models (`look.model`).
+
 ## Unreleased: 3D models for echeveria, bromeliad and French lavender (catalogue)
 
 - Catalogue: echeveria, bromeliad and French lavender now name their garden bed planner 3D models (`look.model`).
