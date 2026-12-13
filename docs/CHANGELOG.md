@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for English box, westringia, murraya and lemon myrtle (catalogue)
+
+- Catalogue: English box, westringia, murraya and lemon myrtle now name their garden bed planner 3D models (`look.model`), with clipped shapes (`look.model.shapes`: square for English box; round and square for the other three).
+
 ## Unreleased: 3D models for Mexican sage and foxglove (catalogue)
 
 - Catalogue: Mexican sage and foxglove now name their garden bed planner 3D models (`look.model`).

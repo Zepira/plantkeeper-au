@@ -167,6 +167,11 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "westringia",
+      "stages": ["young", "half", "mature"],
+      "shapes": ["round", "square"]
     }
   },
   "provenance": {

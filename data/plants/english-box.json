@@ -178,6 +178,11 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "english-box",
+      "stages": ["young", "half", "mature"],
+      "shapes": ["square"]
     }
   },
   "provenance": {
