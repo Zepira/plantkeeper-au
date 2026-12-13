@@ -41,6 +41,8 @@ export const Area = z.object({
   sunHours: z.number().min(0).max(14).optional(),
   /** Height of a house, fence, shed or tree, for the shade it casts (shade.ts); a typical height when absent. */
   heightCm: z.number().min(0).max(3000).optional(),
+  /** An existing tree that drops its leaves in winter, so it lets the winter sun through (shade.ts). */
+  deciduous: z.boolean().optional(),
   notes: z.string().max(500).optional(),
 }).refine(a => (a.shape === 'circle' ? a.diameterCm != null : a.widthCm != null && a.lengthCm != null), 'a rectangle needs width and length; a circle needs a diameter');
 export type Area = z.infer<typeof Area>;

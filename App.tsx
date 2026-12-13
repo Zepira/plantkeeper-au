@@ -22,7 +22,8 @@ import { feedMyFamily, feedbackDue } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
-import { type Planting, footprints, inGroundOn } from './src/domain/plantings';
+import { type Planting, footprints, heightOf, inGroundOn } from './src/domain/plantings';
+import { plantedCasters } from './src/domain/shade';
 import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleStates, tick, todayList, untick } from './src/domain/today';
 import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
@@ -393,6 +394,13 @@ export default function App() {
     }
     return out;
   }, [gardenPlantings, recordsById, climate]);
+  // The tallest plant in each planting area, for the shade it casts on other beds (shade.ts).
+  const casters = useMemo(() => (climate
+    ? plantedCasters(inGroundOn(gardenPlantings, recordsById, climate, todayISO()).map(p => {
+      const r = recordsById[p.plantId];
+      return { areaId: p.areaId, plantId: p.plantId, heightCm: heightOf(r), deciduous: r.life.deciduous };
+    }))
+    : {}), [gardenPlantings, recordsById, climate]);
 
   const selected = useMemo(() => plan.selected.map(id => catalogue.find(p => p.id === id)).filter(Boolean) as Plant[], [plan.selected, catalogue]);
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
@@ -577,7 +585,7 @@ export default function App() {
       break;
     case 'map':
       screen = current ? (
-        <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} lat={climate?.lat}
+        <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
           onPlan={areaId => setPlan(p => ({ ...p, areaId, view: climate ? 'area' : 'setup' }))} />
       ) : redirect('gardens');
       break;

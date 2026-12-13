@@ -6,6 +6,11 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - **Cauliflower, fennel, eggplant, rockmelon and onion** are in the catalogue, with planting times for your postcode, care jobs, harvest signs and neighbours. They're drafts, labelled "Unverified data" until checked. Fennel's page notes that common fennel is a declared weed in Tasmania and a weed elsewhere: cut off its flower stems so it never seeds.
 
+## Unreleased: better shade estimates
+
+- On the garden map, a tree can be marked **Bare in winter**, so it lets the winter sun through to your beds.
+- Fruit trees, corn and other plants taller than 1.5 m now shade the beds behind them in the sun estimate. Deciduous fruit trees let the winter sun through.
+
 ## Unreleased: corn, broccoli and cabbage in Feed my family
 
 - Feed my family and Your family's year now count sweet corn, broccoli and cabbage. Their amounts are rough estimates for now.
