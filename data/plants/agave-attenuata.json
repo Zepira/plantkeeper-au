@@ -163,6 +163,14 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "agave-attenuata",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {

@@ -164,6 +164,14 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "clivia",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     }
   },
   "provenance": {
