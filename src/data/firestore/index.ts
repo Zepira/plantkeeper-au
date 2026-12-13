@@ -129,7 +129,8 @@ export const firestoreRepository: PlantKeeperRepository = {
     if (!db) return null;
     try {
       const snap = await getDocs(collection(db, 'plantCatalogue'));
-      // Only schema v2 records that validate; anything else (older docs) is ignored and the bundled copy is used.
+      // Only food-garden records (schema v2 or v3) that validate; ornamentals (for the garden bed planner) and older
+      // docs are ignored, and the bundled copy is used if nothing is left.
       const list = snap.docs.map(d => PlantRecord.safeParse(d.data())).filter(r => r.success).map(r => r.data);
       return list.length ? list : null;
     } catch { return null; }

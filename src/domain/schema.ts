@@ -1,7 +1,12 @@
 import { z } from 'zod';
 
 /*
- * Plant record, schema v2 (docs/adr/0001-plant-data-model.md). One record per plant, in data/plants/<id>.json.
+ * Plant record, schema v3 (docs/adr/0001-plant-data-model.md, docs/adr/0008-look-group-and-ornamentals.md). One record
+ * per plant, in data/plants/<id>.json. v3 adds the optional `look` group and ornamental kinds; v2 records still validate.
+ *
+ * The catalogue is shared with the garden bed planner. `PlantRecord` is a food-garden record (what PlantKeeper's
+ * engine and screens use, with harvest, kitchen and value always present); `OrnamentalRecord` is a plant grown for its
+ * look, where those food-only groups are optional. `CatalogueRecord` is either; `parseCatalogueRecord` picks by kind.
  * Pure: zod only. The engine's older, smaller `Plant` view is derived from this by toEnginePlant() (./catalogue.ts).
  *
  * Units are in the field names (cm, mm, °C, kg, days, weeks). Timing never names a month: months are worked out from
@@ -18,7 +23,7 @@ const text = z.string().min(1);
 /** The groups that sources, confidence and coverage are tracked by. */
 export const GROUPS = [
   'identity', 'life', 'start', 'space', 'site', 'climate', 'care', 'harvest',
-  'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree',
+  'yield', 'permaculture', 'neighbours', 'kitchen', 'value', 'safety', 'beginner', 'tree', 'look',
 ] as const;
 export type Group = (typeof GROUPS)[number];
 /** Groups every record must source before plants:check passes (ADR 0001). */
@@ -52,19 +57,28 @@ export const Provenance = z.object({
 
 /* ---------- Identity and life ---------- */
 
+/** Food-garden kinds: the plants PlantKeeper plans and its engine handles. */
 export const Kind = z.enum(['vegetable', 'herb', 'fruit', 'fruit tree', 'flower', 'bush food', 'green manure']);
 export type Kind = z.infer<typeof Kind>;
+/** Kinds grown for their look (schema v3), for the garden bed planner. PlantKeeper's screens don't show them. */
+export const OrnamentalKind = z.enum(['shrub', 'groundcover', 'grass', 'climber', 'succulent', 'tree', 'fern', 'bulb', 'perennial']);
+export type OrnamentalKind = z.infer<typeof OrnamentalKind>;
+export const ORNAMENTAL_KINDS: readonly string[] = OrnamentalKind.options;
+export type AnyKind = Kind | OrnamentalKind;
 
-export const Identity = z.object({
+const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'colours are #RRGGBB');
+
+const identityShape = {
   names: z.object({ au: text, aliases: z.array(text).default([]) }),
   latin: text,
   family: text,
-  kind: Kind,
   /** The plant's tile colour in the app (data, not theme). */
-  colour: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  colour: hex,
   /** A person's own variety of a catalogue plant: the plant it's a variety of. */
   variantOf: id.optional(),
-});
+};
+export const Identity = z.object({ ...identityShape, kind: Kind });
+export const OrnamentalIdentity = z.object({ ...identityShape, kind: OrnamentalKind });
 
 export const Life = z.object({
   cycle: z.enum(['annual', 'biennial', 'perennial']),
@@ -308,31 +322,106 @@ export const Tree = z.object({
   varieties: z.array(Variety).optional(),
 });
 
+/* ---------- Look (schema v3, for the garden bed planner) ---------- */
+
+/**
+ * How the plant looks through the year. Optional for every kind. Seasons, never months: the planner works months out
+ * from the bed's climate, as PlantKeeper does for timing. Sizes at maturity are `space.heightCm` and `space.spreadCm`.
+ */
+export const Form = z.enum(['clump', 'mound', 'upright', 'spreading', 'rosette', 'mat', 'climbing', 'tree', 'palm-like', 'vase', 'columnar']);
+export const NurserySize = z.enum(['tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced']);
+export const Look = z.object({
+  form: Form,
+  foliage: z.object({
+    /** Main leaf colours, most visible first. */
+    colour: z.array(hex).min(1).max(3),
+    texture: z.enum(['fine', 'medium', 'bold']),
+    variegated: z.boolean(),
+    autumnColour: hex.optional(),
+  }),
+  /** null when the flowers aren't part of the look (or it doesn't flower in gardens). */
+  flowers: z.object({
+    colours: z.array(hex).min(1),
+    seasons: z.array(Season).min(1),
+    part: z.enum(['early', 'mid', 'late']).optional(),
+    showy: z.boolean(),
+  }).nullable(),
+  fruitDisplay: z.object({ colour: hex, seasons: z.array(Season).min(1) }).optional(),
+  /** Years from planting at `plantingSize` to the mature height and spread in `space`. */
+  yearsToMature: range,
+  growthRate: z.enum(['slow', 'medium', 'fast']),
+  /** The usual nursery size people plant. */
+  plantingSize: z.object({ pot: NurserySize }),
+  /** The planner's 3D asset. Not a fact about the plant, so it needs no source. */
+  model: z.object({ id, stages: z.array(z.enum(['young', 'half', 'mature'])).optional() }).optional(),
+});
+export type Look = z.infer<typeof Look>;
+
 /* ---------- The record ---------- */
 
-export const PlantRecord = z.object({
+const recordShape = {
   id,
-  schemaVersion: z.literal(2),
-  identity: Identity,
+  schemaVersion: z.union([z.literal(2), z.literal(3)]),
   life: Life,
   start: Start,
   space: Space,
   site: Site,
   climate: ClimateRules,
   care: z.array(CareRule),
-  harvest: Harvest,
   yield: Yield.nullable(),
   permaculture: Permaculture,
   neighbours: z.object({ companions: z.array(Neighbour).default([]), apart: z.array(Neighbour).default([]) }),
-  kitchen: Kitchen,
-  value: Value,
   safety: Safety,
   beginner: Beginner,
   tree: Tree.optional(),
+  look: Look.optional(),
   provenance: Provenance,
-}).superRefine((p, ctx) => {
+};
+
+type Checked = { schemaVersion: 2 | 3; identity: { kind: string }; life: { cycle: string; firstPickYear: number }; tree?: unknown; look?: unknown };
+const commonChecks = (p: Checked, ctx: z.RefinementCtx) => {
   if (p.identity.kind === 'fruit tree' && !p.tree) ctx.addIssue({ code: 'custom', path: ['tree'], message: 'fruit trees need a tree block' });
   if (p.life.cycle === 'annual' && p.life.firstPickYear !== 1) ctx.addIssue({ code: 'custom', path: ['life', 'firstPickYear'], message: 'annuals are picked in year 1' });
-});
+  if (p.look && p.schemaVersion < 3) ctx.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'a record with look is schema v3' });
+};
+
+/** A food-garden record: what PlantKeeper's engine and screens use. */
+export const PlantRecord = z.object({
+  ...recordShape,
+  identity: Identity,
+  harvest: Harvest,
+  kitchen: Kitchen,
+  value: Value,
+}).superRefine(commonChecks);
 export type PlantRecord = z.infer<typeof PlantRecord>;
 export type PlantRecordInput = z.input<typeof PlantRecord>;
+
+/**
+ * A plant grown for its look (schema v3). Harvest, yield, kitchen and value only suit food plants, so they are
+ * optional here rather than invented (ADR 0008); fill them when the plant is also eaten (prostrate rosemary).
+ * `life.firstPickYear` is kept for the shared shape: for an ornamental it is the first year it flowers.
+ */
+export const OrnamentalRecord = z.object({
+  ...recordShape,
+  schemaVersion: z.literal(3),
+  identity: OrnamentalIdentity,
+  harvest: Harvest.optional(),
+  yield: Yield.nullable().optional(),
+  kitchen: Kitchen.optional(),
+  value: Value.optional(),
+}).superRefine(commonChecks);
+export type OrnamentalRecord = z.infer<typeof OrnamentalRecord>;
+export type OrnamentalRecordInput = z.input<typeof OrnamentalRecord>;
+
+/** Any record in the shared catalogue (src/data/catalogue.json holds both). */
+export type CatalogueRecord = PlantRecord | OrnamentalRecord;
+
+export const isOrnamentalKind = (kind: string): kind is OrnamentalKind => ORNAMENTAL_KINDS.includes(kind);
+/** The schema a raw record is checked against, by its kind: ornamental kinds use OrnamentalRecord. */
+export function schemaFor(json: unknown): typeof PlantRecord | typeof OrnamentalRecord {
+  const kind = (json as { identity?: { kind?: unknown } } | null)?.identity?.kind;
+  return typeof kind === 'string' && isOrnamentalKind(kind) ? OrnamentalRecord : PlantRecord;
+}
+export const parseCatalogueRecord = (json: unknown) => schemaFor(json).safeParse(json) as z.ZodSafeParseResult<CatalogueRecord>;
+/** A food-garden record PlantKeeper can plan with. Ornamentals are for the garden bed planner. */
+export const isFoodRecord = (r: CatalogueRecord): r is PlantRecord => !isOrnamentalKind(r.identity.kind);

@@ -1,4 +1,4 @@
-import { GROUPS, type Group, PlantRecord, REQUIRED_GROUPS } from './schema';
+import { type CatalogueRecord, GROUPS, type Group, isOrnamentalKind, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
 
 /*
  * The checks behind `npm run plants:check` and the table behind `npm run plants:report` (docs/DATA-COVERAGE.md).
@@ -7,7 +7,7 @@ import { GROUPS, type Group, PlantRecord, REQUIRED_GROUPS } from './schema';
 
 export interface RegistrySource { id: string; use: 'source' | 'starting point' | 'cross-check only' | 'dont-use'; title?: string }
 export interface PlantFile { file: string; json: unknown }
-export interface CheckResult { records: PlantRecord[]; problems: string[] }
+export interface CheckResult { records: CatalogueRecord[]; problems: string[] }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const MONTH_RE = new RegExp(`\\b(${[...MONTHS, 'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Sept', 'Oct', 'Nov', 'Dec'].join('|')})\\b`);
@@ -23,15 +23,24 @@ function strings(v: unknown, at: string, out: [string, string][] = []): [string,
 }
 
 /** The parts of a record that are about growing (timing and advice), where months and orientation must not appear. */
-const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree'] as const;
+const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look'] as const;
+
+/** Groups a record must source: the required ones, without harvest for an ornamental that has none, plus look when present. */
+export function requiredGroupsOf(r: CatalogueRecord): Group[] {
+  const ornamental = isOrnamentalKind(r.identity.kind);
+  return [
+    ...REQUIRED_GROUPS.filter(g => !(g === 'harvest' && ornamental && !r.harvest)),
+    ...(r.look ? ['look' as const] : []),
+  ];
+}
 
 export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], extraIds: string[] = []): CheckResult {
   const problems: string[] = [];
-  const records: PlantRecord[] = [];
+  const records: CatalogueRecord[] = [];
   const seen = new Map<string, string>();
 
   for (const { file, json } of files) {
-    const parsed = PlantRecord.safeParse(json);
+    const parsed = parseCatalogueRecord(json);
     if (!parsed.success) {
       parsed.error.issues.forEach(i => problems.push(`${file}: ${i.path.join('.') || '(record)'}: ${i.message}`));
       continue;
@@ -67,7 +76,8 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
         }
       }
     }
-    REQUIRED_GROUPS.forEach(g => { if (!r.provenance.sources[g]?.length) problems.push(`${where}: no source for ${g}`); });
+    requiredGroupsOf(r).forEach(g => { if (!r.provenance.sources[g]?.length) problems.push(`${where}: no source for ${g}`); });
+    if (r.look && !r.provenance.confidence.look) problems.push(`${where}: look needs a confidence`);
     if (r.yield && !r.provenance.sources.yield?.length) problems.push(`${where}: a yield needs a source`);
 
     // No month names or northern-hemisphere orientation in growing advice.
@@ -88,11 +98,17 @@ export type Filled = 'yes' | 'part' | 'no' | 'n/a';
 export interface CoverageCell { filled: Filled; sourced: boolean; confidence: 'low' | 'medium' | 'high' | null }
 export interface CoverageRow { id: string; name: string; verified: boolean; cells: Record<Group, CoverageCell> }
 
-function filledOf(r: PlantRecord, g: Group): Filled {
+const FOOD_ONLY: Group[] = ['harvest', 'yield', 'kitchen', 'value'];
+
+function filledOf(r: CatalogueRecord, g: Group): Filled {
+  if (isOrnamentalKind(r.identity.kind) && FOOD_ONLY.includes(g) && !r[g as 'harvest']) return 'n/a';
   switch (g) {
     case 'yield': return r.yield ? 'yes' : 'no';
+    case 'look': return r.look ? 'yes' : 'no';
+    case 'harvest': return r.harvest ? 'yes' : 'no';
+    case 'kitchen': return r.kitchen ? 'yes' : 'no';
     case 'tree': return r.identity.kind !== 'fruit tree' ? 'n/a' : r.tree?.varieties?.length ? 'yes' : 'part';
-    case 'value': return r.value.retailAud ? 'yes' : 'part';
+    case 'value': return !r.value ? 'no' : r.value.retailAud ? 'yes' : 'part';
     case 'neighbours': return r.neighbours.companions.length + r.neighbours.apart.length ? 'yes' : 'part';
     case 'permaculture': return r.permaculture.functions.length ? 'yes' : 'part';
     case 'care': return r.care.length ? 'yes' : 'no';
@@ -104,7 +120,7 @@ function filledOf(r: PlantRecord, g: Group): Filled {
   }
 }
 
-export function coverage(records: PlantRecord[]): CoverageRow[] {
+export function coverage(records: CatalogueRecord[]): CoverageRow[] {
   return records.slice().sort((a, b) => a.identity.names.au.localeCompare(b.identity.names.au)).map(r => ({
     id: r.id,
     name: r.identity.names.au,
