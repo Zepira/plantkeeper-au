@@ -1,0 +1,297 @@
+{
+  "id": "golden-cane-palm",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Golden cane palm",
+      "aliases": [
+        "Areca palm",
+        "Butterfly palm",
+        "Dypsis lutescens"
+      ]
+    },
+    "latin": "Dypsis lutescens",
+    "family": "Arecaceae",
+    "kind": "shrub",
+    "colour": "#7FA040"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Clumps can be split, but palms resent root disturbance; buy a potted plant instead."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25.0,
+    "heightCm": [
+      400,
+      800
+    ],
+    "spreadCm": [
+      250,
+      400
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "high",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 16,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells; it likes plenty of water in free-draining soil.",
+      "why": "Dry roots brown the frond tips.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Slow-release palm fertiliser.",
+      "why": "Keeps fronds green rather than yellow.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer"
+      },
+      "howTo": "Cut off fully brown old fronds and spent canes at the base.",
+      "why": "Keeps the clump tidy.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "windbreak"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "A lush clumping screen for warm, sheltered spots; slow and frost-tender in cold areas.",
+    "mistakes": [
+      "Frosty or windy spots.",
+      "Letting it dry out."
+    ],
+    "firstYear": "Plant in spring in a sheltered spot with morning sun, water well through summer."
+  },
+  "look": {
+    "form": "palm-like",
+    "foliage": {
+      "colour": [
+        "#7FA040",
+        "#5E8A34"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      8,
+      15
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    },
+    "model": {
+      "id": "golden-cane-palm",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/128311/dypsis-lutescens/details",
+          "checked": "2026-12-13",
+          "note": "4 to 8 m tall, 2.5 to 4 m wide."
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13",
+          "note": "Clustering, trunks to about 6 m."
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/128311/dypsis-lutescens/details",
+          "checked": "2026-12-13",
+          "note": "Part shade, sheltered; H1A (UK, under glass)."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/fr309",
+          "checked": "2026-12-13",
+          "note": "Full sun to part shade; well-drained soil with plenty of water."
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13",
+          "note": "Grown from tropical to temperate regions, including at the Melbourne Gardens."
+        }
+      ],
+      "climate": [
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/fr309",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13",
+          "note": "Dense clumps of slender ringed canes; arching feathery fronds with a yellowish midrib; leaflets narrow, bright to yellowish green, at a steep angle. Flowers among the lower leaves are not showy (null)."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/fr309",
+          "checked": "2026-12-13",
+          "note": "Fronds 6 to 8 ft (about 2 to 2.4 m) long, yellowish green to dark green."
+        }
+      ],
+      "start": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adad3c14-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-13"
+        }
+      ],
+      "care": [
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/fr309",
+          "checked": "2026-12-13",
+          "note": "Plenty of water, well-drained soil."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Areca (golden) palm listed as non-toxic to dogs, cats and horses."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude for the garden bed planner (Alana's bed, 13 Dec 2026) from the sources cited; not yet checked by a person. Lifespan, spacing, root depth, pot size, pH, climate rules, care timing, beginner notes, growth rate, years to mature and nursery size are Claude's estimates. Heights are for the species in warm climates; in Melbourne it grows slower and smaller (DATA-GAPS)."
+  }
+}

@@ -53,7 +53,9 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Schema, space: it isn't stated whether `heightCm` includes flower stems (lavender, lomandra); the planner assumes it does for plants with showy flowers. Say so in docs/PLANT-DATA.md either way.
 - Ornamentals, climate: the 40 ornamentals were picked for Sydney, but Alana's first planner bed is in Melbourne's outer east (colder, more frost). Check frost tolerance and flowering seasons for Melbourne (a Melbourne source such as Royal Botanic Gardens Victoria) before relying on them there.
 - Schema, look/origin: no field says whether a plant is Australian native (or local to a region), so the planner can't offer a "native" filter. Needs a field and a source per record (e.g. APNI/APC for native status). (Noticed by the garden bed planner, 13 Dec 2026.)
-- Ornamentals, missing: plants in Alana's reference renders that aren't in the catalogue: palms (e.g. bangalow or golden cane palm), elephant ears (Alocasia/Colocasia). The cordyline record is Cordyline fruticosa, which is frost-tender; for Melbourne, Cordyline australis may be the one people mean. Check each for Melbourne frost before adding.
+- Ornamentals, missing: bangalow palm and Colocasia (taro-type elephant ears) are still missing. The cordyline record is Cordyline fruticosa, which is frost-tender; for Melbourne, Cordyline australis may be the one people mean.
+- Elephant ears · site/climate: Alocasia brisbanensis frost tolerance comes from the RHS (UK H2, about 1 to 5 °C); no Australian page read says how it does in Melbourne frosts. Many alocasias sold as elephant ears are tropical hybrids and less hardy.
+- Golden cane palm · space: 4 to 8 m is the species in warm climates (RHS, UF/IFAS); in Melbourne it is slower and usually smaller. Frost tolerance for Melbourne not sourced; it is grown at the Melbourne Gardens (HortFlora).
 
 ## Feed my family (M6)
 

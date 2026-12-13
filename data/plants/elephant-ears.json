@@ -1,0 +1,288 @@
+{
+  "id": "elephant-ears",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Elephant ears",
+      "aliases": [
+        "Cunjevoi",
+        "Alocasia",
+        "Alocasia brisbanensis"
+      ]
+    },
+    "latin": "Alocasia brisbanensis",
+    "family": "Araceae",
+    "kind": "perennial",
+    "colour": "#2F5A2E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Separate offsets, or cut the fleshy rhizome into pieces, in late spring; keep them warm."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 11.0,
+    "heightCm": [
+      100,
+      150
+    ],
+    "spreadCm": [
+      100,
+      150
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "high",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water once the top few centimetres of soil are dry; much less in winter.",
+      "why": "Big leaves need steady water, but soggy cold soil rots the rhizome.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Liquid fertiliser every few weeks through the warm months.",
+      "why": "Fuels the big new leaves.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "early"
+      },
+      "howTo": "Remove yellowed or frost-damaged leaves at the base, wearing gloves.",
+      "why": "Old leaves yellow and fall; the sap irritates skin.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (eaten)",
+      "sap (skin and eyes)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Huge tropical leaves in warm, sheltered shade; cold wind and frost mark them.",
+    "mistakes": [
+      "Cold, windy spots.",
+      "Soggy soil in winter."
+    ],
+    "firstYear": "Plant in spring in sheltered part shade, water through summer and keep it drier in winter."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#2F5A2E",
+        "#3E6B38"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      2,
+      5
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    },
+    "model": {
+      "id": "elephant-ears",
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13",
+          "note": "1 to 1.5 m tall and wide."
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13",
+          "note": "Full sun or part shade; H2 (tolerates about 1 to 5 °C, not frozen). UK conditions."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+          "checked": "2026-12-13",
+          "note": "Strong sun scorches leaves; keep above 10 °C."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+          "checked": "2026-12-13"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13",
+          "note": "Large, glossy, dark green, rippled spade-shaped leaves; arum-like green-cream flowers and red berries (not showy, so flowers are null). 2 to 5 years to mature. Other look values are Claude's general knowledge."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+          "checked": "2026-12-13",
+          "note": "Offsets in spring or rhizome pieces in late spring."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alocasia/growing-guide",
+          "checked": "2026-12-13",
+          "note": "Water when the top 5 cm is dry, much less in winter; feed in the growing season; wear gloves."
+        }
+      ],
+      "safety": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/176893/alocasia-brisbanensis/details",
+          "checked": "2026-12-13",
+          "note": "Toxic if eaten, skin and eye irritant, toxic to pets."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-13",
+          "note": "Elephant ear (Alocasia) listed as toxic to dogs, cats and horses."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude for the garden bed planner (Alana's bed, 13 Dec 2026) from the sources cited; not yet checked by a person. Lifespan, spacing, root depth, pot size, pH, climate rules, beginner notes, leaf colours, growth rate and nursery size are Claude's estimates. Chosen as the elephant ear for southern gardens: the local native, hardier than tropical alocasias; Melbourne frost not checked against an Australian source (DATA-GAPS)."
+  }
+}
