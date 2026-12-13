@@ -60,8 +60,8 @@ describe('forecasts', () => {
     expect(f.year).toBe(1);
   });
   it('has no forecast for a plant without a yield figure', () => {
-    expect(get('basil').yield).toBeFalsy();
-    expect(forecastPlanting(at('basil', '2026-10-25', 'b'), get('basil'), MELB, '2026-12-12')).toBeNull();
+    expect(get('mint').yield).toBeFalsy();
+    expect(forecastPlanting(at('mint', '2026-10-25', 'b'), get('mint'), MELB, '2026-12-12')).toBeNull();
   });
   it('scales by count, by ground for per-m² crops, and by the person\'s multiplier', () => {
     const one = at('tomato', '2026-10-25', 't');
@@ -105,14 +105,14 @@ describe('calibration and the summary', () => {
   });
   it('sums what was picked and expected by crop', () => {
     const now = at('tomato', '2026-10-25', 'tomato-new');
-    const basil = at('basil', '2026-10-25', 'basil-1');
-    const entries = [entry('h-2026-12-01-1', 300, 'tomato-new', '2026-12-01'), { ...entry('h-2026-12-02-1', 80, 'basil-1', '2026-12-02'), plantId: 'basil' }];
-    const s = harvestSummary(entries, [now, basil], records, MELB, '2026-12-12');
+    const mint = at('mint', '2026-10-25', 'mint-1');
+    const entries = [entry('h-2026-12-01-1', 300, 'tomato-new', '2026-12-01'), { ...entry('h-2026-12-02-1', 80, 'mint-1', '2026-12-02'), plantId: 'mint' }];
+    const s = harvestSummary(entries, [now, mint], records, MELB, '2026-12-12');
     expect(s.total).toBe(380);
     const t = s.crops.find(c => c.plantId === 'tomato')!;
     expect(t.logged).toBe(300);
     expect(t.forecast!.typical).toBeGreaterThan(0);
-    expect(s.crops.find(c => c.plantId === 'basil')!.forecast).toBeNull();
+    expect(s.crops.find(c => c.plantId === 'mint')!.forecast).toBeNull();
     expect(s.recent.map(e => e.id)).toEqual(['h-2026-12-02-1', 'h-2026-12-01-1']);
     expect(loggedFor(entries, 'tomato-new')).toBe(300);
   });

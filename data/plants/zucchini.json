@@ -46,7 +46,7 @@
     "storage": "In the fridge crisper.",
     "keepsDays": [4, 7]
   },
-  "yield": null,
+  "yield": { "basis": "per m2 per crop", "low": 2.24, "typical": 3.36, "high": 4.48, "rampYears": 1 },
   "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "ground cover"], "zone": 1, "guild": ["nasturtium", "beans"], "chopAndDrop": false },
   "neighbours": {
     "companions": [
@@ -79,6 +79,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Summer squash: 20,000, 30,000 and 40,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }, { "id": "lsu-agcenter-yields", "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields", "checked": "2026-12-13", "note": "Summer squash: 80 lb per 100 ft row (about 1.2 kg per metre of row), lower than UVM." }],
       "identity": [
         { "id": "sga", "url": "https://sgaonline.org.au/zucchini", "checked": "2026-12-12" },
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/zucchini/9672472", "checked": "2026-12-12" }
@@ -112,9 +113,9 @@
     },
     "confidence": {
       "identity": "high", "life": "high", "start": "high", "space": "medium", "site": "medium", "climate": "medium", "care": "high",
-      "harvest": "high", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
+      "harvest": "high", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "medium", "beginner": "medium"
     },
     "verified": false,
-    "notes": "Climate rules kept from the prototype. Yield left empty: the US extension tables give fruit counts, not weights."
+    "notes": "Climate rules kept from the prototype. Yield from UVM per-acre (commercial field) figures, since the garden tables give fruit counts, not weights."
   }
 }

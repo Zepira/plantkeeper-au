@@ -95,10 +95,13 @@ export interface Forecast {
   year: number;
 }
 
-/** Ground a planting covers, m²: its patch, or a square of its spacing per plant. */
+/**
+ * Ground a planting covers, m²: its patch, or its in-row by between-row spacing per plant (the same ground per plant
+ * that per-m² yield figures assume, and that Feed my family's kg per m² uses).
+ */
 export function areaM2(p: Planting, r: PlantRecord): number {
   if (p.patch) return (p.patch.w * p.patch.h) / 10_000;
-  return p.count * (r.space.spacingCm.inRow / 100) ** 2;
+  return p.count * (r.space.spacingCm.inRow / 100) * (r.space.spacingCm.betweenRows / 100);
 }
 
 /**

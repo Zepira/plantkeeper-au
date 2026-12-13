@@ -163,7 +163,7 @@
       10
     ]
   },
-  "yield": null,
+  "yield": { "basis": "per m2 per crop", "low": 1.79, "typical": 2.02, "high": 2.24, "rampYears": 1 },
   "permaculture": {
     "layer": "herb",
     "functions": [
@@ -241,6 +241,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Green bunching onions: 16,000, 18,000 and 20,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
           "id": "sga",
@@ -330,7 +331,7 @@
       "site": "low",
       "climate": "low",
       "care": "low",
-      "harvest": "medium",
+      "harvest": "medium", "yield": "low",
       "permaculture": "low",
       "neighbours": "low",
       "kitchen": "low",

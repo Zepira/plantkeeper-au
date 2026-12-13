@@ -179,7 +179,7 @@
       10
     ]
   },
-  "yield": null,
+  "yield": { "basis": "per m2 per crop", "low": 0.67, "typical": 1.12, "high": 1.35, "rampYears": 1 },
   "permaculture": {
     "layer": "herb",
     "functions": [
@@ -261,6 +261,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Parsley: 6,000, 10,000 and 12,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -393,7 +394,7 @@
       "site": "medium",
       "climate": "low",
       "care": "medium",
-      "harvest": "medium",
+      "harvest": "medium", "yield": "low",
       "safety": "medium",
       "neighbours": "low",
       "kitchen": "medium",
