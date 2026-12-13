@@ -729,6 +729,15 @@
       "use": "source",
       "licenceChecked": "2026-12-13",
       "note": "Only the abstract was read. Peer-reviewed research on commercial clones, not home-garden advice."
+    },
+    {
+      "id": "rbgv-hortflora",
+      "title": "HortFlora (cultivated plants of south-eastern Australia)",
+      "publisher": "Royal Botanic Gardens Victoria",
+      "url": "https://hortflora.rbg.vic.gov.au/",
+      "licence": "CC BY 4.0 (branding excluded), per the HortFlora help page",
+      "use": "source",
+      "licenceChecked": "2026-12-13"
     }
   ]
 }

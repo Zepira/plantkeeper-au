@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: elephant ears and golden cane palm (catalogue)
+
+- Catalogue: elephant ears (Alocasia brisbanensis, the native cunjevoi) and golden cane palm, for the garden bed planner, with their 3D model ids. New source: Royal Botanic Gardens Victoria's HortFlora (CC BY 4.0).
+
 ## Unreleased: red-flowered dark canna (catalogue)
 
 - Catalogue: a red-flowered, black-leaved canna (like 'Black Knight') for the garden bed planner, with its 3D model id.
