@@ -175,7 +175,8 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
-    }
+    },
+    "model": {"id": "star-jasmine", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {

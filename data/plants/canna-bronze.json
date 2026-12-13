@@ -189,7 +189,8 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "200mm"
-    }
+    },
+    "model": {"id": "canna-bronze", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {

@@ -178,7 +178,8 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
-    }
+    },
+    "model": {"id": "cordyline", "stages": ["young", "half", "mature"]}
   },
   "provenance": {
     "sources": {
