@@ -12,6 +12,7 @@ import {
   undo,
 } from '../domain/gardenMap';
 import { AreaSheet, AddAreaSheet } from './AreaSheet';
+import type { Casters } from '../domain/shade';
 import { Header } from './kit';
 import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
 
@@ -44,6 +45,8 @@ export function GardenMap(props: {
   plantsIn?: Record<string, MiniPlant[]>;
   /** The garden's latitude, for the shade estimate on a selected bed; absent without a postcode. */
   lat?: number;
+  /** The tallest plant in each planting area (shade.ts plantedCasters), for the shade estimate. */
+  casters?: Casters;
 }) {
   const { width: winW } = useWindowDimensions();
   const wide = winW >= 900;
@@ -212,7 +215,7 @@ export function GardenMap(props: {
   const sheet = adding
     ? <AddAreaSheet onAdd={add} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
-      garden={drawn} lat={props.lat} /> : null;
+      garden={drawn} lat={props.lat} casters={props.casters} /> : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>

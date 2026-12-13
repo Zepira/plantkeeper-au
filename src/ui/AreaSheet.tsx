@@ -3,25 +3,28 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { ArrowClockwise, ArrowCounterClockwise, Plant as PlantIcon, Trash, X } from 'phosphor-react-native';
 
 import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, type Garden, KIND_WORD, ROTATE_STEP_DEG, areaM2, isPlanting, setSize } from '../domain/gardenMap';
-import { DEFAULT_HEIGHT_CM, areaSun } from '../domain/shade';
+import { type Casters, DEFAULT_HEIGHT_CM, areaSun } from '../domain/shade';
 import { Chip, Label } from './kit';
 import { F, T, card, chip, round, text } from './theme';
 
 /*
  * The selected area's details (M1): exact sizes in cm (drag for rough, type for exact), kind, depth, sun hours, a
  * name, turning in 15° steps, laying out plants in it, and deleting it. Shade: a house, fence, shed or tree has a
- * height; a bed shows the sun hours worked out from the map (shade.ts), which can fill in its own sun hours.
+ * height (and a tree can drop its leaves in winter); a bed shows the sun hours worked out from the map and the tall
+ * plants in other beds (shade.ts), which can fill in its own sun hours.
  */
-export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan, garden, lat }: {
+export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan, garden, lat, casters }: {
   area: Area; clash: boolean; isLayout: boolean; onChange: (a: Area) => void; onDelete: () => void; onClose: () => void; onPlan: () => void;
   /** For the shade estimate: the whole garden (with this area as it is now) and its latitude; absent without a postcode. */
   garden?: Garden; lat?: number;
+  /** The tallest plant in each other planting area, for the shade it casts. */
+  casters?: Casters;
 }) {
   const planting = isPlanting(area);
   const casts = DEFAULT_HEIGHT_CM[area.kind] != null;
   // Deferred, so dragging stays smooth: the estimate catches up when the area stops moving.
   const lateArea = useDeferredValue(area), lateGarden = useDeferredValue(garden);
-  const sun = useMemo(() => (planting && lateGarden && lat != null ? areaSun(lateArea, { ...lateGarden, areas: { ...lateGarden.areas, [lateArea.id]: lateArea } }, lat) : null), [planting, lateGarden, lat, lateArea]);
+  const sun = useMemo(() => (planting && lateGarden && lat != null ? areaSun(lateArea, { ...lateGarden, areas: { ...lateGarden.areas, [lateArea.id]: lateArea } }, lat, casters) : null), [planting, lateGarden, lat, lateArea, casters]);
   return (
     <View style={[card, { padding: 18, gap: 10, flexShrink: 1 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -55,7 +58,7 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
               about {sun.summer} h in midsummer, {sun.spring} h in spring and autumn, {sun.winter} h in midwinter
               {sun.shadedBy.length ? ` (shaded by ${sun.shadedBy.map(id => (garden!.areas[id]?.name || KIND_WORD[garden!.areas[id]?.kind ?? 'house']).toLowerCase()).join(', ')}).` : '. Nothing on your map shades it.'}
             </Text>
-            <Text style={text.small}>Worked out from your postcode and the house, fences, sheds and trees you've drawn. Check it against what you see.</Text>
+            <Text style={text.small}>Worked out from your postcode, the house, fences, sheds and trees you've drawn, and tall plants in your other beds. Check it against what you see.</Text>
             {area.sunHours !== sun.spring && (
               <Pressable onPress={() => onChange({ ...area, sunHours: sun.spring })} accessibilityRole="button" style={[chip, { height: 36, alignSelf: 'flex-start', backgroundColor: T.card }]}>
                 <Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.green }}>Use {sun.spring} h</Text>
@@ -66,7 +69,13 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
         {casts && (
           <>
             <Num key={`h-${area.id}-${area.heightCm}`} label="Height (cm)" value={area.heightCm ?? DEFAULT_HEIGHT_CM[area.kind]!} max={3000} onCommit={v => onChange({ ...area, heightCm: v || undefined })} />
-            <Text style={text.small}>For the shade it casts on your beds. {area.heightCm == null ? `We've assumed ${DEFAULT_HEIGHT_CM[area.kind]! / 100} m, typical for a ${KIND_WORD[area.kind].toLowerCase()}.` : ''}</Text>
+            <Text style={text.small}>For the shade it casts on your beds. {area.heightCm == null ? `We've assumed ${DEFAULT_HEIGHT_CM[area.kind]! / 100} m, typical for ${/^[aeiou]/i.test(KIND_WORD[area.kind]) ? 'an' : 'a'} ${KIND_WORD[area.kind].toLowerCase()}.` : ''}</Text>
+            {area.kind === 'existing tree' && (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                <Chip label="Keeps its leaves" on={!area.deciduous} onPress={() => onChange({ ...area, deciduous: undefined })} />
+                <Chip label="Bare in winter" on={!!area.deciduous} onPress={() => onChange({ ...area, deciduous: true })} />
+              </View>
+            )}
           </>
         )}
         {area.shape === 'rect' && (
