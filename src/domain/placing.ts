@@ -1,0 +1,147 @@
+import { type Want, autoArrange } from './arrange';
+import { type PlanIssue, type PlanIssueCode, type SeasonSun, checkPlan, sunFor } from './checkPlan';
+import type { Household } from './checks';
+import { type ISODate, toDay } from './dates';
+import { type Area, type Garden, isPlanting } from './gardenMap';
+import { type Planting, inGround } from './plantings';
+import type { PlantRecord } from './schema';
+import type { Climate } from './types';
+
+/*
+ * Plant your beds: putting the plan's plants into the garden's beds from the map, garden-wide. Pure.
+ *
+ * - toPlace: how many of each wanted plant are already in some bed (in the ground on or after a day), and how many are
+ *   left to place.
+ * - addToArea: put a crop into one bed without moving what's already there (auto-arrange with this bed's plants held
+ *   in place), as many as fit up to the count asked.
+ * - bedFits: for a crop picked up from the tray, how well each bed suits it: 'good', 'ok' (it fits, with a warning or
+ *   only partly) or 'no' (no room, wrong container, can't grow then), with a short reason for the map.
+ * - fillBeds: share everything left to place across the beds, best bed first.
+ *
+ * "Good" uses the same rules as the bed editor's plan health (checkPlan), with the map's sun estimate by season.
+ */
+
+export interface PlaceInput {
+  garden: Garden;
+  plantings: Planting[];
+  records: Record<string, PlantRecord>;
+  climate: Climate;
+  household: Household;
+  /** Plant from this day: each crop goes in on its next planting week from here. */
+  from: ISODate;
+  stagger: boolean;
+  /** The map's sun estimate per area (shade.ts areaSun), when the garden has a postcode. */
+  sun?: Record<string, SeasonSun>;
+}
+
+/** A planting's size in the plan's units: plants, or one per patch. */
+export const unitsOf = (p: Planting) => (p.patch ? 1 : p.count);
+
+/** Wanted, placed and left for each plant in the plan, counting plantings still in the ground on or after `from`. */
+export function toPlace(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate) {
+  const placed: Record<string, number> = {};
+  for (const p of plantings) {
+    const r = records[p.plantId];
+    if (!r || toDay(inGround(p, r, climate).to) <= toDay(from)) continue;
+    placed[p.plantId] = (placed[p.plantId] ?? 0) + unitsOf(p);
+  }
+  return wants.filter(w => records[w.plantId]).map(w => ({ plantId: w.plantId, wanted: w.count, placed: placed[w.plantId] ?? 0, left: Math.max(0, w.count - (placed[w.plantId] ?? 0)) }));
+}
+
+const pinAll = (p: Planting): Planting => (p.patch ? { ...p, patch: { ...p.patch, pinned: true } } : { ...p, spots: (p.spots ?? []).map(s => ({ ...s, pinned: true })) });
+
+export type NoFit = 'no room' | 'climate' | 'container' | 'unknown plant';
+
+/** Put up to `count` of a plant into one area, leaving everything already there where it is. */
+export function addToArea(input: PlaceInput, area: Area, plantId: string, count: number): { plantings: Planting[]; added: Planting[]; units: number; why?: NoFit } {
+  const before = new Map(input.plantings.map(p => [p.id, p]));
+  const current = (p: Planting) => p.areaId === area.id && input.records[p.plantId] && toDay(inGround(p, input.records[p.plantId], input.climate).to) > toDay(input.from);
+  const here = input.plantings.filter(p => p.plantId === plantId && current(p)).reduce((n, p) => n + unitsOf(p), 0);
+  const res = autoArrange({
+    area, northDeg: input.garden.northDeg, wants: [{ plantId, count: here + count }],
+    plantings: input.plantings.map(p => (p.areaId === area.id ? pinAll(p) : p)),
+    records: input.records, climate: input.climate, from: input.from, stagger: input.stagger,
+  });
+  const added = res.plantings.filter(p => !before.has(p.id));
+  const units = added.reduce((n, p) => n + unitsOf(p), 0);
+  const why = res.unplaced.find(u => u.plantId === plantId)?.why;
+  return { plantings: [...input.plantings, ...added], added, units, ...(units < count && why ? { why } : {}) };
+}
+
+/** `startsOn`: when the crop would go in, if that's more than three weeks after the day asked (its next planting time). */
+export type Fit = { level: 'good' | 'ok' | 'no'; reason: string; room: number; startsOn?: ISODate };
+const LATER_DAYS = 21;
+
+/** Issues about where a crop is, not about the crop itself (pets, children and beginner notes don't change the bed). */
+const FIT: Partial<Record<PlanIssueCode, (i: PlanIssue) => string>> = {
+  'too-little-sun': i => `Too shady${/ in (summer|winter|spring and autumn)/.exec(i.reason)?.[0] ?? ''}`,
+  shaded: () => 'Shaded by taller plants',
+  'mixed-water': () => 'Neighbours need different watering',
+  'keep-apart': () => 'Next to a plant it dislikes',
+  rotation: () => 'Same family grew here recently',
+  'outside-window': () => 'Not the time to plant it',
+  'not-suited': () => "Doesn't suit your climate",
+  'frost-at-transplant': () => 'Frost risk when it goes in',
+  'harvest-cut-short': () => 'Season too short here',
+  'not-enough-chill': () => 'Not enough winter chill',
+  'pot-too-small': () => 'Pot too small',
+  'no-pot': () => 'Needs a pot',
+  crowded: () => 'Too crowded',
+  close: () => 'A bit tight',
+};
+const NO_FIT: Record<NoFit, string> = { 'no room': 'Full', climate: "Can't grow here then", container: 'Pot too small', 'unknown plant': 'Unknown plant' };
+
+/** How well one area suits putting `count` more of a plant in. */
+export function fitOf(input: PlaceInput, area: Area, plantId: string, count: number): Fit {
+  if (!isPlanting(area)) return { level: 'no', reason: '', room: 0 };
+  const tried = addToArea(input, area, plantId, Math.max(1, count));
+  if (!tried.units) return { level: 'no', reason: NO_FIT[tried.why ?? 'no room'], room: 0 };
+  const ids = new Set(tried.added.map(p => p.id));
+  const issues = checkPlan({ garden: input.garden, plantings: tried.plantings, records: input.records, climate: input.climate, household: input.household, today: input.from, sun: input.sun })
+    .filter(i => ids.has(i.plantingId) && FIT[i.code]);
+  const worst = issues.find(i => i.severity === 'error') ?? issues.find(i => i.severity === 'warning') ?? issues[0];
+  const first = tried.added[0];
+  const later = first && toDay(first.plantedOn) - toDay(input.from) > LATER_DAYS ? { startsOn: first.plantedOn } : {};
+  if (worst?.severity === 'error') return { level: 'no', reason: FIT[worst.code]!(worst), room: tried.units, ...later };
+  const room = tried.units;
+  const roomWords = `room for ${room}`;
+  if (worst && worst.severity !== 'tip') return { level: 'ok', reason: FIT[worst.code]!(worst), room, ...later };
+  const sun = first ? sunFor(area, input.sun?.[area.id], first.plantedOn, inGround(first, input.records[plantId], input.climate).to) : null;
+  const sunWords = sun ? `${sun.hours} h sun, ` : '';
+  if (room < count) return { level: 'ok', reason: `${sunWords}${roomWords} of ${count}`.replace(/^./, c => c.toUpperCase()), room, ...later };
+  return { level: 'good', reason: `${sunWords}${roomWords}`.replace(/^./, c => c.toUpperCase()), room, ...later };
+}
+
+/** How well every planting area suits a crop, by area id. */
+export function bedFits(input: PlaceInput, plantId: string, count: number): Record<string, Fit> {
+  return Object.fromEntries(Object.values(input.garden.areas).filter(isPlanting).map(a => [a.id, fitOf(input, a, plantId, count)]));
+}
+
+const RANK = { good: 2, ok: 1, no: 0 } as const;
+
+/**
+ * Share everything left to place across the beds: for each plant in the plan's order, the best bed (good before ok,
+ * then most room) takes as many as fit, then the next best, until none are left or no bed takes it.
+ */
+export function fillBeds(input: PlaceInput, wants: Want[]): { plantings: Planting[]; placed: Record<string, number>; left: Record<string, number> } {
+  let state = input;
+  const placed: Record<string, number> = {}, left: Record<string, number> = {};
+  for (const w of toPlace(wants, input.plantings, input.records, input.climate, input.from)) {
+    let need = w.left;
+    const tried = new Set<string>();
+    while (need > 0) {
+      const fits = bedFits(state, w.plantId, need);
+      const best = Object.entries(fits).filter(([id, f]) => f.level !== 'no' && !tried.has(id))
+        .sort(([, f], [, g]) => RANK[g.level] - RANK[f.level] || g.room - f.room)[0];
+      if (!best) break;
+      tried.add(best[0]);
+      const res = addToArea(state, state.garden.areas[best[0]], w.plantId, need);
+      if (!res.units) continue;
+      state = { ...state, plantings: res.plantings };
+      need -= res.units;
+      placed[w.plantId] = (placed[w.plantId] ?? 0) + res.units;
+    }
+    if (need > 0) left[w.plantId] = need;
+  }
+  return { plantings: state.plantings, placed, left };
+}

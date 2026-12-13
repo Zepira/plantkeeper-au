@@ -22,10 +22,8 @@ export function Plan(props: {
   onOpen: (id: string) => void; onStart: () => void;
   /** Stagger plantings into batches so harvests spread out (succession.ts). */
   stagger: boolean; setStagger: (on: boolean) => void;
-  /** The garden's beds and pots the plants can be laid out in (M1), and the one in use. */
-  layoutAreas: { id: string; label: string }[]; layoutAreaId?: string; pickArea: (id: string) => void;
-  /** Open the chosen bed's own editor (M2), and a line on what's placed in it. */
-  onOpenArea?: () => void; areaSummary?: string;
+  /** Plant your beds on the garden map (when the garden has beds), and a line on how many are in so far. */
+  onPlantBeds?: () => void; bedsSummary?: string;
   /** Feed my family (M6): open it, and its one-line headline. */
   onFamily?: () => void; familyLine?: string;
 }) {
@@ -69,23 +67,12 @@ export function Plan(props: {
       )}
       <Stagger on={props.stagger} set={props.setStagger} batches={batches} plants={selected} />
       <Year plants={selected} cycles={cycles} batches={batches} climate={climate} week={week} setWeek={setWeek} width={cardInner} />
-      {props.layoutAreas.length > 1 && (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-          <Text style={text.label}>Plant in</Text>
-          {props.layoutAreas.map(a => (
-            <Pressable key={a.id} onPress={() => props.pickArea(a.id)} accessibilityRole="radio" accessibilityState={{ selected: a.id === props.layoutAreaId }}
-              style={[chip, { height: 40, paddingHorizontal: 14 }, a.id === props.layoutAreaId && { backgroundColor: T.green }]}>
-              <Text style={{ fontFamily: F.medium, fontSize: 14, lineHeight: 18, color: a.id === props.layoutAreaId ? T.white : T.ink }}>{a.label}</Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
-      {props.onOpenArea ? (
+      {props.onPlantBeds ? (
         <View style={[card, { padding: 22, gap: 10 }]}>
-          <Text style={text.h2}>{props.layoutAreas.find(a => a.id === props.layoutAreaId)?.label ?? 'Your bed'}</Text>
-          <Text style={text.muted}>{props.areaSummary} Put the plants in where you want them, or let Auto-arrange do it: tall plants on the south side, thirsty ones together.</Text>
-          <Pressable onPress={props.onOpenArea} accessibilityRole="button" style={[go, { alignSelf: 'flex-start' }]}>
-            <PlantIcon size={18} color={T.white} /><Text style={goText}>Open the bed</Text>
+          <Text style={text.h2}>Plant your beds</Text>
+          <Text style={text.muted}>{props.bedsSummary} Pick a plant and every bed shows how well it suits it. Tap a bed to put it in, or fill them all at once.</Text>
+          <Pressable onPress={props.onPlantBeds} accessibilityRole="button" style={[go, { alignSelf: 'flex-start' }]}>
+            <PlantIcon size={18} color={T.white} /><Text style={goText}>Open the garden map</Text>
           </Pressable>
         </View>
       ) : (

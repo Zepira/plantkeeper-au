@@ -57,6 +57,7 @@ The prototype is one garden, one bed, plants auto-packed in blocks, one planting
 1. Onboarding: postcode → "what do you have?" (quick add: bed, pots, balcony) → experience level → goals (learn / save money / feed family).
 2. Garden map: canvas with areas; add-area sheet (type, size in cm, sun); drag, resize, rotate; empty state.
 3. Area editor: drag plants from a tray; spacing circles; warnings; auto-arrange; date scrubber; pots shown as a row of circles with their own sizes.
+   - **Plant your beds** (added 13 Dec 2026, after a survey of other planners): on the garden map, the plan's plants sit in a tray with how many are in a bed so far, garden-wide. Picking one up colours every bed green, amber or grey with a short reason (sun by season, room, timing, rotation, neighbours); tap or drag it onto a bed to put it in without moving what's there; Fill my beds shares out the rest; a date stepper treats a bed as free once its last crop is finished. The bed editor stays for fine placement (`src/domain/placing.ts`, `src/ui/GardenMap.tsx`).
 4. Plant detail / crop guide (as in the original's expanded row, larger).
 5. Today: task list, task detail with steps, done and snooze.
 6. Plan → Year (as now) and Plan → Feed my family (household, target, forecast chart, suggestions).

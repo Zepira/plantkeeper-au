@@ -23,6 +23,7 @@ import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
 import { type Planting, footprints, heightOf, inGroundOn } from './src/domain/plantings';
+import { toPlace } from './src/domain/placing';
 import { plantedCasters } from './src/domain/shade';
 import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleStates, tick, todayList, untick } from './src/domain/today';
 import { recommendStarters } from './src/domain/recommend';
@@ -38,7 +39,7 @@ import { weekClimate } from './src/domain/windows';
 import { AreaEditor } from './src/ui/AreaEditor';
 import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
-import { GardenMap, type MiniPlant, areaSummary, sizeWords } from './src/ui/GardenMap';
+import { GardenMap, type MiniPlant, areaSummary } from './src/ui/GardenMap';
 import { Plan } from './src/ui/Plan';
 import { DeleteAccount, type DeleteState } from './src/ui/DeleteAccount';
 import { FeedFamily, coverageWords } from './src/ui/FeedFamily';
@@ -58,7 +59,7 @@ import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 
 type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete';
-interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen }
+interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
 const GARDENS_KEY = 'plantkeeper-au-gardens';
@@ -405,7 +406,7 @@ export default function App() {
   const selected = useMemo(() => plan.selected.map(id => catalogue.find(p => p.id === id)).filter(Boolean) as Plant[], [plan.selected, catalogue]);
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
-  const go = useCallback((view: Screen) => setPlan(p => ({ ...p, view })), []);
+  const go = useCallback((view: Screen) => setPlan(p => ({ ...p, view, mapPlant: false })), []);
   const open = useCallback((id: string) => setPlan(p => ({ ...p, view: 'detail', detail: id, back: p.view === 'detail' ? p.back : p.view })), []);
   // A lesson or how-to (M4), by its key (course/<id> or how/<id>). Back returns to where the first one was opened from.
   const openDoc = useCallback((key: string) => setPlan(p => ({ ...p, view: 'lesson', doc: key, docBack: p.view === 'lesson' ? p.docBack : p.view })), []);
@@ -458,11 +459,10 @@ export default function App() {
   if (!fontsLoaded || !ready || (firebaseReady && user && loadedUid !== user.uid)) {
     return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper }}><ActivityIndicator color={T.green} /></View>;
   }
-  const areaLine = (areaId: string) => {
-    const here = gardenPlantings.filter(p => p.areaId === areaId);
-    const plants = here.reduce((n, p) => n + p.count, 0);
-    return here.length ? `${plants} plant${plants === 1 ? '' : 's'} placed, in ${here.length} planting${here.length === 1 ? '' : 's'}.` : 'Nothing placed yet.';
-  };
+  // Plant your beds, for the Plan tab: how many of the plan's plants are in a bed so far.
+  const bedsRows = climate ? toPlace(wants, gardenPlantings, recordsById, climate, today) : [];
+  const bedsWanted = bedsRows.reduce((n, r) => n + r.wanted, 0), bedsPlaced = bedsRows.reduce((n, r) => n + Math.min(r.placed, r.wanted), 0);
+  const bedsLine = !bedsWanted ? 'Choose some plants first.' : bedsPlaced >= bedsWanted ? 'Everything on your list is in a bed.' : `${bedsPlaced} of ${bedsWanted} on your list ${bedsPlaced === 1 ? 'is' : 'are'} in a bed.`;
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
   const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
@@ -585,8 +585,12 @@ export default function App() {
       break;
     case 'map':
       screen = current ? (
-        <GardenMap key={current.id} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
-          onPlan={areaId => setPlan(p => ({ ...p, areaId, view: climate ? 'area' : 'setup' }))} />
+        <GardenMap key={`${current.id}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
+          onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))} startPlanting={plan.mapPlant}
+          place={climate && plantings?.gardenId === current.id ? {
+            input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
+            wants, today, setPlantings: list => changePlantings(current.id, list), onChoose: () => go('plan'),
+          } : undefined} />
       ) : redirect('gardens');
       break;
     case 'area': {
@@ -602,7 +606,7 @@ export default function App() {
           household={answers} today={today} wants={wants} stagger={plan.stagger !== false}
           notes={gardenExtras?.journal.filter(e => e.areaId === area.id) ?? []} addNote={(t, plantingId) => addNote({ text: t, areaId: area.id, plantingId })}
           harvestInfo={harvestInfo} onLog={addHarvest} beginner={answers.experience === 'none'}
-          onBack={() => go('map')} onChoosePlants={() => go('plan')} onOpen={open} />
+          onBack={() => setPlan(p => ({ ...p, view: 'map' }))} onChoosePlants={() => go('plan')} onOpen={open} />
       );
       break;
     }
@@ -614,9 +618,8 @@ export default function App() {
         <Plan catalogue={catalogue} climate={climate} garden={garden} selected={selected} counts={plan.counts} saving={user ? saving : null}
           toggle={toggle} setCount={setCount} choose={choose} fillBed={() => update({ counts: fill(garden, selected) })} onBack={() => go('map')}
           onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })}
-          layoutAreas={plantingAreas.map(a => ({ id: a.id, label: `${a.name || KIND_WORD[a.kind]} (${sizeWords(a)})` }))} layoutAreaId={layoutArea?.id}
-          pickArea={areaId => update({ areaId })} onOpenArea={layoutArea ? () => go('area') : undefined}
-          areaSummary={layoutArea ? areaLine(layoutArea.id) : undefined}
+          onPlantBeds={plantingAreas.length ? () => setPlan(p => ({ ...p, view: 'map', mapPlant: true })) : undefined}
+          bedsSummary={plantingAreas.length ? bedsLine : undefined}
           onFamily={() => go('family')} familyLine={familyPicture ? `Your garden covers ${coverageWords(familyPicture.coverage.veg, answers.experience === 'none')} of your vegetables.` : undefined} />
       );
   }

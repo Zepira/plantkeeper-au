@@ -3,7 +3,7 @@ import { Platform, Pressable, Text, View, useWindowDimensions } from 'react-nati
 import Svg, { G, Line, Path, Text as SvgText } from 'react-native-svg';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures } from 'react-native-gesture-handler';
 import {
-  ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
+  ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, MagicWand, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
 } from 'phosphor-react-native';
 
 import {
@@ -12,7 +12,13 @@ import {
   undo,
 } from '../domain/gardenMap';
 import { AreaSheet, AddAreaSheet } from './AreaSheet';
-import type { Casters } from '../domain/shade';
+import type { Want } from '../domain/arrange';
+import type { SeasonSun } from '../domain/checkPlan';
+import { type ISODate, addDays, toDay } from '../domain/dates';
+import { type Fit, type PlaceInput, addToArea, bedFits, fillBeds, toPlace } from '../domain/placing';
+import type { Planting } from '../domain/plantings';
+import { type Casters, areaSun } from '../domain/shade';
+import { Tray } from './Tray';
 import { Header } from './kit';
 import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
 
@@ -24,15 +30,21 @@ import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
  * ONE pan gesture on the canvas does all the dragging: on press it works out what's under the finger (a handle of the
  * selected area, an area, or bare ground) and the drag goes to that. Separate gestures per area and handle competed
  * with the ground's pan and lost (studio learning P-16). Geometry lives in src/domain/gardenMap.ts.
+ *
+ * Plant your beds (the second mode): the plan's plants sit in a tray with how many are in so far. Pick one up (tap it)
+ * and every bed shows how well it suits that crop, green, amber or grey with a short reason; tap a bed (or drag the
+ * plant onto it) to put it in without moving what's there. Tap a bed with nothing picked up to open its editor. Fill
+ * my beds shares out everything left; Undo takes back the last change. Areas can't be moved in this mode.
  */
 
 interface View2 { s: number; ox: number; oy: number } // pixels per cm, and the map point (cm) at the canvas's top-left
 const MIN_S = 0.05, MAX_S = 4;
 const clampS = (s: number) => Math.min(MAX_S, Math.max(MIN_S, s));
 /** The view that shows the whole garden in a canvas of this size. */
-function fitView(list: Area[], size: { w: number; h: number }): View2 {
+function fitView(list: Area[], size: { w: number; h: number }, pad = 0): View2 {
   const b = gardenBounds(list);
-  const s = clampS(Math.min(size.w / (b.maxX - b.minX), size.h / (b.maxY - b.minY)));
+  const w = Math.max(1, size.w - 2 * pad), h = Math.max(1, size.h - 2 * pad);
+  const s = clampS(Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)));
   return { s, ox: b.minX - (size.w / s - (b.maxX - b.minX)) / 2, oy: b.minY - (size.h / s - (b.maxY - b.minY)) / 2 };
 }
 
@@ -40,13 +52,20 @@ function fitView(list: Area[], size: { w: number; h: number }): View2 {
 export interface MiniPlant { x: number; y: number; w: number; h: number; round: boolean; colour?: string }
 
 export function GardenMap(props: {
-  garden: Garden; save: (g: Garden) => void; onBack: () => void; onPlan: (areaId: string) => void; layoutAreaId?: string;
+  garden: Garden; save: (g: Garden) => void; onBack: () => void; onPlan: (areaId: string, fromPlanting?: boolean) => void; layoutAreaId?: string;
   /** Today's plants in each area (M2). */
   plantsIn?: Record<string, MiniPlant[]>;
   /** The garden's latitude, for the shade estimate on a selected bed; absent without a postcode. */
   lat?: number;
   /** The tallest plant in each planting area (shade.ts plantedCasters), for the shade estimate. */
   casters?: Casters;
+  /** Plant your beds: absent until the climate and the garden's plantings are loaded. */
+  place?: {
+    input: Omit<PlaceInput, 'garden' | 'from' | 'sun'>; wants: Want[]; today: ISODate;
+    setPlantings: (list: Planting[]) => void; onChoose: () => void;
+  };
+  /** Open in Plant your beds. */
+  startPlanting?: boolean;
 }) {
   const { width: winW } = useWindowDimensions();
   const wide = winW >= 900;
@@ -57,11 +76,20 @@ export function GardenMap(props: {
   const drawn = useMemo(() => ({ ...props.garden, areas }), [props.garden, areas]);
   const [selected, setSelected] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [mode, setMode] = useState<'draw' | 'plant'>(props.startPlanting ? 'plant' : 'draw');
+  const [armed, setArmed] = useState<string | null>(null);
+  // The day plants go in from: today unless the person steps it on (the plantings may load after the map opens).
+  const [pickedFrom, setFrom] = useState<ISODate | null>(null);
+  const from = pickedFrom ?? props.place?.today ?? '';
+  const [toast, setToast] = useState<{ text: string; undo?: Planting[] } | null>(null);
+  const [ghost, setGhost] = useState<{ id: string; x: number; y: number } | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View2>({ s: 0.5, ox: -50, oy: -50 });
   // The gesture's callbacks read the latest values through refs (they may be built before the last render).
-  const viewRef = useRef(view), areasRef = useRef(areas), selectedRef = useRef(selected);
-  useEffect(() => { viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; });
+  const viewRef = useRef(view), areasRef = useRef(areas), selectedRef = useRef(selected), modeRef = useRef(mode);
+  const tapBedRef = useRef<(a: Area) => void>(() => undefined);
+  const tapArea = useRef<Area | null>(null);
+  useEffect(() => { viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode; });
   const canvas = useRef<React.ComponentRef<typeof View>>(null);
 
   // Save each change, a moment after the last one (not during a drag).
@@ -76,9 +104,10 @@ export function GardenMap(props: {
   const remove = useCallback((id: string) => { setHist(h => { const next = { ...h.present }; delete next[id]; return commit(h, next); }); setSelected(null); }, []);
 
   const fit = useCallback(() => { if (size.w && size.h) setView(fitView(list, size)); }, [list, size]);
-  // Fit once per garden, as soon as the canvas has a size.
+  // Fit once per garden, and again when planting starts or the planting panel changes the map's height a lot.
   const [fittedFor, setFittedFor] = useState<string | null>(null);
-  if (size.w && size.h && fittedFor !== props.garden.id) { setFittedFor(props.garden.id); setView(fitView(list, size)); }
+  const fitKey = mode === 'plant' ? `${props.garden.id}|plant|${Math.round(size.h / 120)}` : props.garden.id;
+  if (size.w && size.h && fittedFor !== fitKey) { setFittedFor(fitKey); setView(mode === 'plant' && list.some(isPlanting) ? fitView(list.filter(isPlanting), size, 48) : fitView(list, size)); }
 
   // Keep the selected area in view: the size sheet takes the bottom of the screen on a phone.
   const [shownFor, setShownFor] = useState('');
@@ -134,6 +163,13 @@ export function GardenMap(props: {
     disableReanimated: true, // plain JS callbacks with React state; no worklets on the map
     onBegin: e => {
       panned.current = 0;
+      if (modeRef.current === 'plant') {
+        // Planting: nothing moves; a tap on a bed puts the picked-up plant in (or opens the bed).
+        const v = viewRef.current;
+        tapArea.current = areaAt(Object.values(areasRef.current).filter(isPlanting), { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s });
+        target.current = { kind: 'ground' };
+        return;
+      }
       const t = targetAt(e.x, e.y);
       target.current = t;
       if (t.kind === 'area') setSelected(t.area.id);
@@ -152,6 +188,12 @@ export function GardenMap(props: {
       if (next && panned.current >= 4) putArea(next);
     },
     onFinalize: () => {
+      if (modeRef.current === 'plant') {
+        if (panned.current < 4 && tapArea.current) tapBedRef.current(tapArea.current);
+        tapArea.current = null;
+        target.current = { kind: 'ground' };
+        return;
+      }
       if (target.current.kind === 'ground' && panned.current < 4) setSelected(null);
       target.current = { kind: 'ground' };
       setDraft(null);
@@ -212,7 +254,107 @@ export function GardenMap(props: {
   };
 
   const planting = list.filter(isPlanting);
-  const sheet = adding
+
+  /* ---------- Plant your beds ---------- */
+  const place = props.place;
+  const plantMode = mode === 'plant' && !!place;
+  // The map's sun estimate for each bed, worked out once per drawing while planting (shade.ts).
+  const sun = useMemo(() => {
+    if (!plantMode || props.lat == null) return undefined;
+    const out: Record<string, SeasonSun> = {};
+    for (const a of Object.values(drawn.areas).filter(isPlanting)) { const e = areaSun(a, drawn, props.lat, props.casters); if (e) out[a.id] = e; }
+    return out;
+  }, [plantMode, drawn, props.lat, props.casters]);
+  const placeInput = useMemo<PlaceInput | null>(() => (place ? { ...place.input, garden: drawn, from, sun } : null), [place, drawn, from, sun]);
+  const rows = useMemo(() => (place ? toPlace(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, from]);
+  const leftOf = (id: string) => rows.find(r => r.plantId === id)?.left ?? 0;
+  const fits = useMemo<Record<string, Fit> | null>(() => (plantMode && armed && placeInput ? bedFits(placeInput, armed, Math.max(1, leftOf(armed))) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [plantMode, armed, placeInput, rows]);
+  const nameOf = (id: string) => place?.input.records[id]?.identity.names.au ?? id;
+  const howMany = (id: string, n: number) => {
+    const r = place?.input.records[id];
+    const unit = r && (r.space.perSquare ?? 1) >= 4 ? (n === 1 ? 'patch' : 'patches') : (n === 1 ? 'plant' : 'plants');
+    return `${n} ${nameOf(id).toLowerCase()} ${unit}`;
+  };
+  const putIn = (plantId: string, a: Area) => {
+    if (!place || !placeInput) return;
+    const want = leftOf(plantId);
+    const res = addToArea(placeInput, a, plantId, Math.max(1, want));
+    const bed = a.name || KIND_WORD[a.kind].toLowerCase();
+    if (!res.units) {
+      setToast({ text: `${nameOf(plantId)} won't go in the ${bed}: ${fits?.[a.id]?.reason.toLowerCase() || res.why || 'no room'}.` });
+      return;
+    }
+    place.setPlantings(res.plantings);
+    setToast({ text: `Put ${howMany(plantId, res.units)} in the ${bed}.`, undo: place.input.plantings });
+    if (res.units >= want) setArmed(null);
+  };
+  // The gesture calls the latest tap handler through a ref (it may be built before the last render).
+  useEffect(() => {
+    tapBedRef.current = (a: Area) => {
+      if (armed) putIn(armed, a);
+      else props.onPlan(a.id, true);
+    };
+  });
+  const fillAll = () => {
+    if (!place || !placeInput) return;
+    const res = fillBeds(placeInput, place.wants);
+    const n = Object.values(res.placed).reduce((x, y) => x + y, 0);
+    const left = Object.entries(res.left).map(([id, k]) => howMany(id, k));
+    if (!n) { setToast({ text: left.length ? `No room left for ${left.join(', ')}.` : 'Everything is already in.' }); return; }
+    place.setPlantings(res.plantings);
+    setArmed(null);
+    const put = Object.entries(res.placed).map(([id, k]) => howMany(id, k));
+    setToast({ text: `Put ${put.join(', ')} in your beds.${left.length ? ` No room for ${left.join(', ')}.` : ''}`, undo: place.input.plantings });
+  };
+  const origin = useRef<Pt>({ x: 0, y: 0 });
+  // A drag out of the tray ends with a press release on the chip: don't count that as a tap that picks it up.
+  const draggedAt = useRef(0);
+  const measure = useCallback(() => {
+    draggedAt.current = Date.now();
+    const el = canvas.current as unknown as { getBoundingClientRect?: () => DOMRect; measureInWindow?: (cb: (x: number, y: number) => void) => void } | null;
+    if (el?.getBoundingClientRect) { const r = el.getBoundingClientRect(); origin.current = { x: r.left, y: r.top }; } else el?.measureInWindow?.((x, y) => { origin.current = { x, y }; });
+  }, []);
+  const dropAt = (id: string, absX: number, absY: number) => {
+    const sx = absX - origin.current.x, sy = absY - origin.current.y;
+    if (sx < 0 || sy < 0 || sx > size.w || sy > size.h) return;
+    const a = areaAt(planting, { x: view.ox + sx / view.s, y: view.oy + sy / view.s });
+    if (a) putIn(id, a);
+  };
+  const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const planter = plantMode && place ? (
+    <View style={[{ backgroundColor: T.card, borderRadius: 24, paddingVertical: 12, gap: 6 }]}>
+      <Text style={[text.small, { paddingHorizontal: 16 }]}>
+        {armed ? `${nameOf(armed)} picked up. Tap a bed to put it in, or drag it there.` : 'Pick a plant, then tap a bed. Tap a bed with nothing picked up to lay it out.'}
+      </Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12 }}>
+        <Pressable onPress={() => setFrom(toDay(addDays(from, -14)) < toDay(place.today) ? null : addDays(from, -14))} accessibilityRole="button" accessibilityLabel="Two weeks earlier" style={round}><CaretLeft size={16} color={T.ink} /></Pressable>
+        <Text style={[text.strong, { minWidth: 120, textAlign: 'center' }]}>{from === place.today ? 'Planting from today' : `Planting from ${short(from)}`}</Text>
+        <Pressable onPress={() => setFrom(addDays(from, 14))} accessibilityRole="button" accessibilityLabel="Two weeks later" style={round}><CaretRight size={16} color={T.ink} /></Pressable>
+      </View>
+      {toast && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 12, backgroundColor: T.paper, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 }}>
+          <Text style={[text.small, { flex: 1, color: T.ink }]} accessibilityLiveRegion="polite">{toast.text}</Text>
+          {toast.undo && (
+            <Pressable onPress={() => { place.setPlantings(toast.undo!); setToast(null); }} accessibilityRole="button" style={[chip, { height: 36, paddingHorizontal: 12, backgroundColor: T.card }]}>
+              <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Undo</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
+      <Tray wrap={wide} items={rows.map(r => ({ r: place.input.records[r.plantId], placed: r.placed, wanted: r.wanted }))} placing={armed} target="a bed on the map"
+        onTap={id => { if (Date.now() - draggedAt.current > 600) setArmed(a => (a === id ? null : id)); }} onChoose={place.onChoose}
+        onDragStart={measure} onDragMove={(id, x, y) => setGhost({ id, x, y })} onDrop={(id, x, y) => { setGhost(null); draggedAt.current = Date.now(); dropAt(id, x, y); }}
+        lead={rows.some(r => r.left > 0) ? (
+          <Pressable onPress={fillAll} accessibilityRole="button" style={[chip, { height: 48, paddingHorizontal: 14, backgroundColor: T.goSoft }]}>
+            <MagicWand size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill my beds</Text>
+          </Pressable>
+        ) : undefined} />
+    </View>
+  ) : null;
+
+  const sheet = plantMode ? planter : adding
     ? <AddAreaSheet onAdd={add} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
       garden={drawn} lat={props.lat} casters={props.casters} /> : null;
@@ -220,9 +362,13 @@ export function GardenMap(props: {
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
       <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
-        right={planting.length > 0 ? (
-          <Pressable onPress={() => props.onPlan(props.layoutAreaId && areas[props.layoutAreaId] ? props.layoutAreaId : planting[0].id)} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.green }]}>
-            <PlantIcon size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>Plan plants</Text>
+        right={plantMode ? (
+          <Pressable onPress={() => { setMode('draw'); setArmed(null); setToast(null); }} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.card }]}>
+            <Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.green }}>Done</Text>
+          </Pressable>
+        ) : planting.length > 0 ? (
+          <Pressable onPress={() => (place ? (setSelected(null), setAdding(false), setMode('plant')) : props.onPlan(props.layoutAreaId && areas[props.layoutAreaId] ? props.layoutAreaId : planting[0].id))} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.green }]}>
+            <PlantIcon size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>Plant your beds</Text>
           </Pressable>
         ) : undefined} />
       <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
@@ -233,9 +379,10 @@ export function GardenMap(props: {
               accessibilityLabel={`Map of ${props.garden.name}: ${planting.length} planting areas`}>
               <Grid view={view} w={size.w} h={size.h} northDeg={props.garden.northDeg} />
               {ordered.map(a => (
-                <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={a.id === selected} clash={clashes.has(a.id)} plants={props.plantsIn?.[a.id]} />
+                <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={!plantMode && a.id === selected} clash={!plantMode && clashes.has(a.id)} plants={props.plantsIn?.[a.id]} fit={fits?.[a.id]} named={plantMode} />
               ))}
-              {sel && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
+              {fits && planting.map(a => fits[a.id] && <FitLabel key={`fit-${a.id}`} area={a} view={view} fit={fits[a.id]} />)}
+              {sel && !plantMode && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
               {!planting.length && (
                 <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: '35%', alignItems: 'center', padding: 24 }}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
@@ -250,14 +397,14 @@ export function GardenMap(props: {
             </View>
           </GestureDetector>
           <View pointerEvents="box-none" style={{ position: 'absolute', right: 12, top: 12, gap: 8 }}>
-            <Tool label="Add" onPress={() => { setSelected(null); setAdding(true); }}><Plus size={20} color={T.ink} /></Tool>
-            <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>
-            <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>
+            {!plantMode && <Tool label="Add" onPress={() => { setSelected(null); setAdding(true); }}><Plus size={20} color={T.ink} /></Tool>}
+            {!plantMode && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
+            {!plantMode && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
             <Tool label="Zoom in" onPress={() => zoom(1.25)}><MagnifyingGlassPlus size={20} color={T.ink} /></Tool>
             <Tool label="Zoom out" onPress={() => zoom(0.8)}><MagnifyingGlassMinus size={20} color={T.ink} /></Tool>
             <Tool label="Fit the garden" onPress={fit}><ArrowsOutSimple size={20} color={T.ink} /></Tool>
           </View>
-          {clashes.size > 0 && (
+          {clashes.size > 0 && !plantMode && (
             <View pointerEvents="none" style={{ position: 'absolute', left: 12, top: 12, backgroundColor: T.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
               <Text style={[text.small, { color: T.red }]}>Some areas overlap</Text>
             </View>
@@ -266,6 +413,29 @@ export function GardenMap(props: {
         {sheet && (
           <View style={wide ? { width: 360, marginRight: 12, marginBottom: 12 } : { maxHeight: '55%', marginHorizontal: 12, marginBottom: 12 }}>{sheet}</View>
         )}
+      </View>
+      {ghost && place?.input.records[ghost.id] && (
+        <View pointerEvents="none" style={{ position: 'absolute', left: ghost.x - 20, top: ghost.y - 20, width: 40, height: 40, borderRadius: 999, backgroundColor: T.goSoft, borderWidth: 2, borderColor: T.green }} />
+      )}
+    </View>
+  );
+}
+
+/* ---------- Plant your beds: how well a bed suits the plant picked up ---------- */
+const FIT_EDGE = { good: T.green, ok: T.amber, no: T.ink2 } as const;
+function FitLabel({ area, view, fit }: { area: Area; view: View2; fit: Fit }) {
+  const h = halfSize(area);
+  const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
+  if (!fit.reason) return null;
+  // As wide as the bed (at least 96 px, at most 160) so neighbouring labels don't run into each other.
+  const w = Math.min(160, Math.max(96, h.x * 2 * view.s + 16));
+  const colour = fit.level === 'ok' ? T.amber : fit.level === 'good' ? T.green : T.ink2;
+  const when = fit.startsOn ? `From ${new Date(`${fit.startsOn}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })}` : '';
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: cx - w / 2, top: cy + h.y * view.s + 4, width: w, alignItems: 'center' }}>
+      <View style={{ backgroundColor: T.card, borderRadius: 10, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: FIT_EDGE[fit.level], alignItems: 'center' }}>
+        <Text numberOfLines={2} style={{ fontFamily: F.medium, fontSize: 11, lineHeight: 14, color: colour, textAlign: 'center' }}>{fit.reason}</Text>
+        {!!when && <Text numberOfLines={1} style={{ fontFamily: F.sans, fontSize: 11, lineHeight: 14, color: T.ink2 }}>{when}</Text>}
       </View>
     </View>
   );
@@ -321,7 +491,7 @@ const FILL: Partial<Record<AreaKind, [string, string]>> = {
 export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} cm across` : `${fmt(a.widthCm!)} × ${fmt(a.lengthCm!)}`);
 const fmt = (cm: number) => (cm >= 100 ? `${Math.round(cm) / 100} m` : `${Math.round(cm)} cm`);
 
-function AreaView({ area, view, selected, clash, plants }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[] }) {
+function AreaView({ area, view, selected, clash, plants, fit, named }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean }) {
   const h = halfSize(area);
   const W = h.x * 2 * view.s, H = h.y * 2 * view.s;
   const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
@@ -333,9 +503,9 @@ function AreaView({ area, view, selected, clash, plants }: { area: Area; view: V
     <View pointerEvents="none" accessibilityRole="button" accessibilityLabel={`${label}, ${sizeWords(area)}${plants?.length ? `, ${plants.length} plants` : ''}`} accessibilityState={{ selected }}
       style={{
         position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H, transform: [{ rotate: `${area.rotation}deg` }],
-        backgroundColor: fill, opacity: isPlanting(area) ? 1 : 0.85,
+        backgroundColor: fill, opacity: fit?.level === 'no' ? 0.45 : isPlanting(area) ? 1 : 0.85,
         borderRadius: area.shape === 'circle' ? 9999 : Math.min(6, W / 4, H / 4),
-        borderWidth: selected || clash ? 2.5 : 1.5, borderColor: clash ? T.red : selected ? T.green : edge,
+        borderWidth: fit ? 3 : selected || clash ? 2.5 : 1.5, borderColor: fit ? FIT_EDGE[fit.level] : clash ? T.red : selected ? T.green : edge,
         borderStyle: area.kind === 'existing tree' || area.kind === 'tree' ? 'dashed' : 'solid',
         alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
@@ -345,6 +515,11 @@ function AreaView({ area, view, selected, clash, plants }: { area: Area; view: V
           width: p.w * view.s, height: p.h * view.s, borderRadius: p.round ? 9999 : 3, backgroundColor: p.colour ?? T.plantFallback, opacity: 0.75,
         }} />
       ))}
+      {showLabel && !!plants?.length && named && isPlanting(area) && (
+        <View style={{ position: 'absolute', top: 3, left: 4, backgroundColor: T.glass75, borderRadius: 6, paddingHorizontal: 5 }}>
+          <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 11, lineHeight: 15, color: T.ink }}>{label}</Text>
+        </View>
+      )}
       {showLabel && !plants?.length && (
         <View style={{ alignItems: 'center', paddingHorizontal: 4 }}>
           <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 16, color: dark ? T.ink : T.white }}>{label}</Text>
