@@ -38,6 +38,10 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Roses · site: sun hours, water and soil pH are estimates; the ABC page read covers pruning, feeding and disease only.
 - Murraya, dwarf nandina, agapanthus, echeveria, Agave attenuata · weed risk: check NSW and council weed lists (Plant Selector+ warns about vegetative spread for echeveria and agave; agapanthus seed spreads into bushland).
 - Prostrate rosemary · look.flowers: ABC says rosemary flowers in summer, its plant finder says winter and spring; check for Sydney.
+- English box, Camellia sasanqua · space: sizes are for unclipped plants; the schema has no clipped hedge height. English box may struggle in Sydney's humid summers (ABC: unreliable in subtropical warmth).
+- Giant bird of paradise · look.flowers: flowering season comes from the RHS (UK), converted; pets unknown (ASPCA lists only S. reginae). It is becoming an environmental weed: check council lists.
+- Canna (bronze-leaved) · identity, look: one record for peach-flowered, dark-leaved varieties; ABC gives purple leaves and coral and orange flowers. Name a variety and its exact colours.
+- Mexican orange blossom · safety: not found in ASPCA's toxic list; pets unknown.
 - Kangaroo paw · identity: the record is the species Anigozanthos flavidus; most nursery kangaroo paws are smaller hybrids (Bush Gems and others) that may suit beds better.
 
 ## Feed my family (M6)
