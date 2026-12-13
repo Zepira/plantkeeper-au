@@ -23,17 +23,22 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 ## Yields and forecasts (M5)
 
-- Only 13 of 48 plants have a `yield` block, all low confidence, most from US extension tables. Herbs, leafy greens (lettuce, silverbeet, kale), zucchini, cucumber, garlic, spring onion and every fruit tree have none, so they get no forecast. This is the "Compile the yield table" task.
-- Snow peas, `yield` 0.2–0.7 kg per m² per crop: gives 18–63 g for a 30 cm patch of 6 plants, which looks low for home-grown snow peas. Check against an Australian or per-plant figure.
+- 25 of 51 plants now have a `yield` block (11 added 13 Dec 2026, plus the new cabbage), all low confidence. The new ones come mostly from UVM's per-acre commercial figures, which understate intensive beds, plus Cornell, LSU and Queensland DAF (garlic).
+  - Still none: the fruit trees (lemon, lime, apple, fig, mulberry, feijoa, passionfruit) and most herbs and flowers.
+  - Citrus: Queensland DAF's citrus summary gives 150–180 kg per tree at maturity, but that's for commercial orchards of citrus in general, so it isn't used.
+  - Pages to read by hand, because they refused automated reading: the NSW DPI Eureka SL lemon primefact (per-tree kg tables), the NT passionfruit FG3 and the Queensland passionfruit growing guide (Rigden 2011).
+  - Silverbeet has one figure (Cornell 1.5 lb per plant), with no range. The Cornell PDF lost some characters when its text was extracted, so check it visually.
+  - Lettuce has no head weight. Kale, basil and parsley have only commercial per-acre figures.
+- Snow peas: now 0.67–1.57 kg per m² (UVM pod peas, LSU 0.97 kg per metre of row). The earlier 0.2–0.7 was a commercial Australian range and stays cited as a cross-check. UVM's "pod" and "snap" labels don't say which is snow pea.
 - Asparagus, 0.18–0.45 kg per m²: a single crown at 30 cm spacing forecasts 22–54 g in year 3. Plausible for one crown, but check whether the figure is per m² of bed or per m² of crowns.
-- Beans, `yield` low = typical = high = 0.11 kg per plant: one figure, no range. Find a low and high.
+- Beans: now per m² (0.45–1.95: UVM snap beans, with Cornell's 8 lb per 10 ft row at 24 in rows as the high). LSU's bean bushel weights are inconsistent between bush and pole beans.
 - Forecasts for "per plant" and "per m² per crop" crops scale down when the season cuts picking short (weeks picked ÷ `harvest.pickWeeks`). Plants that are picked once ignore it. Check this suits carrots and beetroot, which are "continuous" in the records (see their pick-type gap).
 - Fruit trees in their first years: `rampYears` is set only on asparagus and rhubarb. Trees need it with `per tree per year` figures.
 
 ## Learn (M4)
 
 - All 12 lessons and 19 how-tos are drafted from general gardening knowledge, so `sources: []` and `confidence: low`. Check each against Sustainable Gardening Australia, Gardening Australia fact sheets or a state agriculture department, cite what you read in `sources`, and raise the confidence. Facts worth checking first: mulch depth ("a few centimetres"), the six-hour sun figure for fruiting crops, sowing depth "about twice the seed's width", the stake tie spacing (20–30 cm), the potting mix health warning wording, and the rotation order (leafy, fruiting, roots, legumes).
-- How-tos have no diagrams yet (PLAN §7 asks for simple ones): pinching out, tying in a figure eight, hand pollinating and thinning would gain most.
+- How-to diagrams: pinching out, tying in, hand pollinating and thinning now have simple drawings (`src/ui/Diagrams.tsx`, `diagram:` in front matter). Pruning cuts, planting depth for tomatoes and netting would be the next ones worth drawing.
 - Crop guides: no `problems` field (pests and diseases per plant, with signs and fixes). PLAN §7 lists "problems" for each crop guide; the plant page shows `beginner.mistakes` for now. Adding it is a schema change plus sourced data for every plant.
 - Tomato, "pinch out": the care rule means removing side shoots (laterals), but the general how-to was about pinching tips. The how-to now covers both; a separate "remove side shoots" care kind would be clearer.
 
@@ -46,7 +51,12 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Shade (M2): uses the middle of `space.heightCm`, and the ranges are wide (tomato 60–200 cm). A staked tomato's height, or height by growth stage, would sharpen the shade check.
 - Carrot and beetroot, harvest.pick: "continuous" in the records, but home gardeners usually pull a sowing over a few weeks and then the ground is free. As "once", the gap check would suggest what to sow next. Check against sources.
 - Beans and snow peas, space.perSquare (9 and 6): makes them patches in the area editor, which suits bush beans; climbing beans and peas would be better as a row along a trellis.
-- Shade from the house, fences and trees on the map: still not worked out; sun hours are typed in per area. Planned as its own step after M2.
+- Shade from the house, fences and trees: now estimated on the map (`src/domain/shade.ts`), with these assumptions to check:
+  - Default heights (house 4 m, fence 1.8 m, shed 2.3 m, tree 6 m) are typical guesses, not sourced. People can change them per shape.
+  - Trees count as solid shade, which overstates it, since canopies let light through. Deciduous trees should let winter sun through; `existing tree` has no deciduous flag yet.
+  - Fruit trees and trellises (planting areas) don't shade other beds yet.
+  - Solar time is used, not clock time, so hours are right but the times of day aren't.
+  - "Use N h" takes the equinox figure as the growing-season sun hours. Summer and winter crops might want their own season's figure in checkPlan.
 - All plants, harvest.successionWeeks: not set on any record yet, so every crop uses the default interval (about 60% of its picking weeks, 2–6 weeks). Source a sowing interval for the quick crops (radish, lettuce, coriander, beans, spring onion).
 - Succession, family needs: batches are sized by how many plantings you choose, not yet by how much the family eats each week (M6 Feed my family).
 - Consumption, transfer: when the family ticks only one food in a category, it absorbs 60% of every unticked food's share (CONSUMPTION-MODEL step 4), so "loads of tomatoes, nothing else in salad" gives about 80–160 kg a year for two adults and two children. Proposal: cap the transfer at, say, +100% of a food's own baseline. Needs a decision before changing the model doc.
@@ -60,12 +70,18 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - Chill hours: Weinberger count (hours ≤ 7.2 °C, May–August) from Linvill hourly estimates; it overstates useful chill in mild coastal and subtropical places. Add the Dynamic model (chill portions) later.
 - Chill hours, CBD points: Brisbane 4000 (91 h) comes out above Sydney 2000 (74 h); both are low-chill. The gridded CBD points have similar winter nights and Brisbane's are clearer. Suburbs order as expected (Parramatta 360, Ipswich 309). Not tuned to force an order.
-- 3921 (French Island): SILO returned no temperatures for its point (a water cell); the app now uses the Victorian stand-in. Move its point onto land in scripts/build-climate.mjs.
+- 3921 (French Island): its point is now set on land (145.40° E, 38.35° S, `POINT_ON_LAND` in scripts/build-climate.mjs), so it has its own climate instead of the Victorian stand-in.
+- Chill portions (Dynamic model) are now built alongside chill hours, but fruit records still give chill needs in hours (`climate.chillHours`). Portion ratings per variety (common for stone fruit in research) would let the chill check use portions in mild climates.
 - Islands (2898 Lord Howe, 2899 Norfolk, 6798 Christmas, 6799 Cocos): outside SILO's grid; stand-in stations as before.
 
 ## Reference calendar
 
 - Engine vs calendar: 141 of 162 city/plant pairs don't agree within ±2 weeks (they are test.todo in src/domain/__tests__/reference-calendar.test.ts; summary in docs/REFERENCE-CALENDAR.md). Tropics: the engine is too strict (it needs ~16 growing weeks after a start, so Darwin's short dry season mostly fails; HQ task "Loosen dry-climate rules"). Subtropics: too generous (it allows starts the sources leave out). Not loosened in D1, on purpose.
+- Engine-wide changes don't fix it (13 Dec 2026). A search over the muggy dew point (20–22 °C), growing slack, heat slack, a warm-night start rule for tender crops, and how much of the picking season must fit moved agreement from 21 to at most 24 of 162. The misses come from individual plants' climate rules, now tabled by plant in docs/REFERENCE-CALENDAR.md (`npm run reference`). Check these against sources rather than fitting them to the calendar:
+  - **Coriander, `climate.growMax` / `nightMax`:** 175 extra weeks. The rules allow summer starts where it bolts. Parsley (111 extra), mint (129) and nasturtium (77) are the same pattern.
+  - **Capsicum, tomato, beans, zucchini, cucumber:** 92–132 missing weeks each, mostly in Darwin, Cairns and Alice Springs. Check `sowMin`, `humidTender` and `growMax` for tropical dry seasons and arid winters.
+  - **Alice Springs:** 389 of its 409 weeks off are missing weeks. The rules rule out most crops in both seasons, so check `growMax` (summer maxima about 36 °C) and frost tolerance together.
+  - **Lettuce:** 48 missing weeks and no extra ones, so its rules are a little too strict everywhere.
 - Sources: Darwin read by eye from NT IS4 (blocked downloads); Alice Springs from ABC's arid zone only (NT IS6 unread); Canberra vegetables from the Canberra Organic Growers Society, a community group; Sydney's Ryde PDF was fetched after the server refused curl. Decide whether to keep these.
 - Licences: most calendar sources reserve rights or allow only personal or non-commercial use (Ryde, Darebin, Yarra Ranges, SGA, City of Hobart, COGS, NT). Only Queensland (CC BY 4.0) and Green Adelaide are permissive. We use months as facts, cited, in tests only; confirm that's fine for a paid app.
 - Darwin / French marigold: no allowed published source gives sowing or planting months.

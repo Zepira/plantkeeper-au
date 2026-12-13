@@ -12,7 +12,7 @@ import { type GardenInput, POTS, SILLS } from './garden';
  */
 
 export const AREA_KINDS = ['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree'] as const;
-/** Things on the map that aren't for planting, drawn for context (shade and paths later). */
+/** Things on the map that aren't for planting: drawn for context, and the house, fences, sheds and trees cast shade (shade.ts). */
 export const CONTEXT_KINDS = ['house', 'fence', 'path', 'shed', 'existing tree'] as const;
 export type AreaKind = (typeof AREA_KINDS)[number] | (typeof CONTEXT_KINDS)[number];
 
@@ -39,6 +39,8 @@ export const Area = z.object({
   rotation: z.number().min(-360).max(360).default(0),
   /** Hours of direct sun on a typical day in the growing season, as the person sees it. */
   sunHours: z.number().min(0).max(14).optional(),
+  /** Height of a house, fence, shed or tree, for the shade it casts (shade.ts); a typical height when absent. */
+  heightCm: z.number().min(0).max(3000).optional(),
   notes: z.string().max(500).optional(),
 }).refine(a => (a.shape === 'circle' ? a.diameterCm != null : a.widthCm != null && a.lengthCm != null), 'a rectangle needs width and length; a circle needs a diameter');
 export type Area = z.infer<typeof Area>;

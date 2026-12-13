@@ -20,6 +20,7 @@ const climateOf = (pc: string): Climate => {
 
 let total = 0, agree = 0;
 const rows: string[] = [];
+const byPlant = new Map<string, { extra: number; missing: number; n: number; ok: number; worst: string }>();
 const detail: string[] = [];
 for (const city of ref.cities as { id: string; name: string; postcode: string }[]) {
   const c = climateOf(city.postcode);
@@ -28,9 +29,21 @@ for (const city of ref.cities as { id: string; name: string; postcode: string }[
   const ok = results.filter(x => x.r.agrees).length;
   total += results.length; agree += ok;
   rows.push(`| ${city.name} (${city.postcode}) | ${ok} of ${results.length} |`);
+  for (const { e, r } of results) {
+    const b = byPlant.get(e.plant) ?? { extra: 0, missing: 0, n: 0, ok: 0, worst: '' };
+    const prevWorst = b.worst ? Number(b.worst.split(' ')[1]) : -1;
+    if (r.extraWeeks + r.missingWeeks > prevWorst) b.worst = `${city.name} ${r.extraWeeks + r.missingWeeks}`;
+    b.extra += r.extraWeeks; b.missing += r.missingWeeks; b.n += 1; if (r.agrees) b.ok += 1;
+    byPlant.set(e.plant, b);
+  }
   results.filter(x => !x.r.agrees).forEach(({ e, r }) =>
     detail.push(`| ${city.name} | ${PLANTS.find(p => p.id === e.plant)!.name} | ${r.sourceWords} | ${r.engineWords} | ${r.extraWeeks} | ${r.missingWeeks} |`));
 }
+
+const plantTable = [...byPlant]
+  .sort((a, b) => (b[1].extra + b[1].missing) - (a[1].extra + a[1].missing))
+  .map(([id, b]) => `| ${PLANTS.find(p => p.id === id)!.name} | ${b.ok} of ${b.n} | ${b.extra} | ${b.missing} | ${b.worst.replace(/ (\d+)$/, ' ($1)')} |`)
+  .join('\n');
 
 const section = `## How the engine compares
 
@@ -41,6 +54,12 @@ A pair agrees when the engine suggests no start more than ${TOLERANCE_WEEKS} wee
 | City | Agree |
 |---|---|
 ${rows.join('\n')}
+
+By plant, worst first. **Extra** weeks mean the plant's rules allow starts the sources don't (too loose: often \`growMax\` or \`nightMax\` too high for crops that bolt in heat). **Missing** weeks mean they forbid starts the sources give (too strict: often \`sowMin\` too high, \`humidTender\`, or a crop too long for the season). These are plant data to check against sources, not engine settings: engine-wide changes moved agreement by only 3 pairs (docs/DATA-GAPS.md).
+
+| Plant | Agree | Weeks extra | Weeks missing | Worst city (weeks off) |
+|---|---|---|---|---|
+${plantTable}
 
 | City | Plant | Sources say | Engine says | Weeks extra | Weeks missing |
 |---|---|---|---|---|---|

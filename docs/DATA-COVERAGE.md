@@ -10,7 +10,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Apple | no | ●s H | ●s L | ●s H | ●s M | ●s M | ●s M | ●s M | ●s L | ○ | ● L | ● L | ● H | ● L | ●s M | ● L | ◐s M |
 | Asparagus | no | ●s H | ●s M | ◐s H | ●s M | ●s M | ●s L | ●s M | ●s M | ●s L | ◐ L | ● L | ● M | ● L | ●s L | ● M | · |
-| Basil | no | ●s H | ●s H | ◐s M | ●s L | ●s M | ●s L | ●s H | ●s M | ○ | ● L | ● L | ● L | ● L | ●s M | ● L | · |
+| Basil | no | ●s H | ●s H | ◐s M | ●s L | ●s M | ●s L | ●s H | ●s M | ●s L | ● L | ● L | ● L | ● L | ●s M | ● L | · |
 | Beetroot | no | ●s H | ●s M | ◐s H | ●s M | ●s L | ●s L | ●s M | ●s H | ●s L | ◐ L | ● L | ● L | ● L | ●s M | ● L | · |
 | Broccoli | no | ●s M | ●s M | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ○ | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · |
 | Bush beans | no | ●s H | ●s H | ◐s M | ●s M | ●s M | ●s M | ●s H | ●s H | ●s L | ● M | ●s L | ● M | ● L | ●s L | ● M | · |
@@ -20,24 +20,24 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Chives | no | ●s H | ●s H | ◐s M | ●s M | ●s H | ●s L | ●s H | ●s M | ○ | ● L | ● L | ● M | ● L | ●s M | ● M | · |
 | Coriander | no | ●s H | ●s H | ◐s M | ●s M | ●s M | ●s L | ●s H | ●s H | ○ | ● L | ◐ L | ● M | ● L | ●s M | ● L | · |
 | Cosmos | no | ●s M | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ◐ L | ● M | ◐ L | ●s L | ● M | · |
-| Cucumber | no | ●s H | ●s H | ◐s M | ●s H | ●s H | ●s M | ●s H | ●s M | ○ | ● L | ●s L | ● M | ● L | ●s M | ● M | · |
+| Cucumber | no | ●s H | ●s H | ◐s M | ●s H | ●s H | ●s M | ●s H | ●s M | ●s L | ● L | ●s L | ● M | ● L | ●s M | ● M | · |
 | Feijoa | no | ●s H | ●s L | ◐s M | ●s M | ●s L | ●s L | ●s M | ●s M | ○ | ● L | ◐ L | ● M | ● L | ●s L | ● L | ◐s L |
 | Fig | no | ●s H | ●s M | ●s H | ●s M | ●s M | ●s M | ●s H | ●s M | ○ | ● L | ● L | ● M | ● L | ●s M | ● M | ◐s H |
-| Garlic | no | ●s H | ●s M | ●s H | ●s M | ●s M | ●s L | ●s M | ●s M | ○ | ● L | ●s L | ● L | ● L | ●s H | ● L | · |
+| Garlic | no | ●s H | ●s M | ●s H | ●s M | ●s M | ●s L | ●s M | ●s M | ●s L | ● L | ●s L | ● L | ● L | ●s H | ● L | · |
 | Garlic chives | no | ●s H | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s M | ○ | ● L | ● L | ● L | ● L | ●s L | ● L | · |
-| Kale | no | ●s H | ●s M | ◐s H | ●s L | ●s M | ●s L | ●s H | ●s H | ○ | ● L | ● L | ● L | ● L | ●s L | ● L | · |
+| Kale | no | ●s H | ●s M | ◐s H | ●s L | ●s M | ●s L | ●s H | ●s H | ●s L | ● L | ● L | ● L | ● L | ●s L | ● L | · |
 | Lavender | no | ●s H | ●s L | ●s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ●s M | ◐ L | ●s M | ● L | · |
 | Lemon | no | ●s H | ●s L | ◐s M | ●s M | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ● M | ● L | ●s M | ● L | ◐s M |
 | Lemon myrtle | no | ●s H | ●s L | ◐s H | ●s H | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ◐ L | ●s H | ● L | ●s L | ● M | · |
 | Lemongrass | no | ●s H | ●s M | ●s M | ●s L | ●s L | ●s L | ●s M | ●s L | ○ | ● L | ● L | ●s L | ● L | ●s M | ● L | · |
-| Lettuce | no | ●s H | ●s M | ◐s M | ●s L | ●s H | ●s M | ●s H | ●s H | ○ | ◐ L | ●s L | ● M | ● L | ●s L | ● M | · |
+| Lettuce | no | ●s H | ●s M | ◐s M | ●s L | ●s H | ●s M | ●s H | ●s H | ●s L | ◐ L | ●s L | ● M | ● L | ●s L | ● M | · |
 | Lime | no | ●s M | ●s L | ●s M | ●s M | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ● M | ● L | ●s M | ● L | ◐s L |
 | Marigold | no | ●s M | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ● L | ◐ L | ●s L | ● M | · |
 | Mint | no | ●s H | ●s H | ◐s H | ●s M | ●s H | ●s L | ●s M | ●s M | ○ | ● L | ● L | ● M | ● L | ●s M | ● M | · |
 | Mulberry | no | ●s M | ●s M | ◐s M | ●s M | ●s L | ●s L | ●s M | ●s M | ○ | ● L | ● L | ● M | ● L | ●s M | ● L | ◐s M |
 | Nasturtium | no | ●s M | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ● L | ◐ L | ●s M | ● M | · |
 | Oregano | no | ●s M | ●s L | ●s M | ●s L | ●s L | ●s L | ●s M | ●s M | ○ | ● L | ● L | ●s L | ● L | ●s M | ● L | · |
-| Parsley | no | ●s H | ●s H | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s M | ○ | ● L | ● L | ● M | ● L | ●s M | ● L | · |
+| Parsley | no | ●s H | ●s H | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s M | ●s L | ● L | ● L | ● M | ● L | ●s M | ● L | · |
 | Passionfruit | no | ●s H | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s H | ●s L | ○ | ● L | ● M | ● M | ● L | ●s L | ● M | · |
 | Perennial basil | no | ●s L | ●s M | ●s M | ●s L | ●s L | ●s L | ●s L | ●s L | ○ | ● L | ● L | ● L | ● L | ●s L | ● L | · |
 | Potato | no | ●s M | ●s M | ●s M | ●s M | ●s M | ●s L | ●s M | ●s M | ●s L | ● L | ●s M | ● L | ● L | ●s L | ● L | · |
@@ -46,9 +46,9 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Rhubarb | no | ●s H | ●s M | ◐s H | ●s M | ●s M | ●s L | ●s M | ●s M | ●s L | ● L | ◐ L | ● M | ● L | ●s H | ● M | · |
 | Rosemary | no | ●s H | ●s M | ●s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ●s M | ● L | ●s M | ● L | · |
 | Sage | no | ●s H | ●s L | ●s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ●s L | ● L | ●s M | ● L | · |
-| Silverbeet | no | ●s H | ●s M | ◐s M | ●s M | ●s L | ●s L | ●s H | ●s M | ○ | ◐ L | ●s L | ● L | ● L | ●s M | ● L | · |
+| Silverbeet | no | ●s H | ●s M | ◐s M | ●s M | ●s L | ●s L | ●s H | ●s M | ●s L | ◐ L | ●s L | ● L | ● L | ●s M | ● L | · |
 | Snow peas | no | ●s H | ●s H | ◐s H | ●s M | ●s H | ●s L | ●s H | ●s M | ●s L | ● M | ●s L | ● M | ● L | ●s L | ● M | · |
-| Spring onion | no | ●s L | ●s M | ◐s M | ●s L | ●s L | ●s L | ●s L | ●s M | ○ | ● L | ●s L | ● L | ● L | ●s M | ● L | · |
+| Spring onion | no | ●s L | ●s M | ◐s M | ●s L | ●s L | ●s L | ●s L | ●s M | ●s L | ● L | ●s L | ● L | ● L | ●s M | ● L | · |
 | Strawberry | no | ●s H | ●s H | ◐s H | ●s M | ●s M | ●s L | ●s H | ●s L | ●s L | ● L | ●s M | ● M | ● L | ●s M | ● M | · |
 | Sunflower | no | ●s M | ●s M | ◐s M | ●s M | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ● M | ◐ L | ●s L | ● M | · |
 | Sweet corn | no | ●s H | ●s H | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ○ | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · |
@@ -58,12 +58,12 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Vietnamese mint | no | ●s H | ●s M | ●s M | ●s L | ●s L | ●s L | ●s M | ●s L | ○ | ● L | ● L | ●s M | ● L | ●s L | ● L | · |
 | Warrigal greens | no | ●s H | ●s M | ●s M | ●s L | ●s H | ●s L | ●s M | ●s M | ○ | ● L | ◐ L | ●s M | ● L | ●s H | ● L | · |
 | Zinnia | no | ●s M | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ◐ L | ● M | ◐ L | ●s M | ● M | · |
-| Zucchini | no | ●s H | ●s H | ◐s H | ●s M | ●s M | ●s M | ●s H | ●s H | ○ | ● L | ●s L | ● M | ● L | ●s M | ● M | · |
-| **Filled** | | 100% | 100% | 29% | 100% | 100% | 100% | 100% | 100% | 27% | 80% | 86% | 100% | 82% | 100% | 100% | 0% |
-| **Sourced** | | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 27% | 0% | 35% | 20% | 0% | 100% | 0% | 100% |
+| Zucchini | no | ●s H | ●s H | ◐s H | ●s M | ●s M | ●s M | ●s H | ●s H | ●s L | ● L | ●s L | ● M | ● L | ●s M | ● M | · |
+| **Filled** | | 100% | 100% | 29% | 100% | 100% | 100% | 100% | 100% | 45% | 80% | 86% | 100% | 82% | 100% | 100% | 0% |
+| **Sourced** | | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 45% | 0% | 35% | 20% | 0% | 100% | 0% | 100% |
 | **High confidence** | | 73% | 22% | 27% | 8% | 14% | 0% | 31% | 18% | 0% | 0% | 0% | 4% | 0% | 6% | 0% | 17% |
 
-## Low-confidence groups (337)
+## Low-confidence groups (346)
 
 - Apple · life
 - Apple · harvest
@@ -79,6 +79,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Asparagus · safety
 - Basil · space
 - Basil · climate
+- Basil · yield
 - Basil · permaculture
 - Basil · neighbours
 - Basil · kitchen
@@ -138,6 +139,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Cosmos · neighbours
 - Cosmos · value
 - Cosmos · safety
+- Cucumber · yield
 - Cucumber · permaculture
 - Cucumber · neighbours
 - Cucumber · value
@@ -154,6 +156,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Fig · neighbours
 - Fig · value
 - Garlic · climate
+- Garlic · yield
 - Garlic · permaculture
 - Garlic · neighbours
 - Garlic · kitchen
@@ -169,6 +172,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Garlic chives · beginner
 - Kale · space
 - Kale · climate
+- Kale · yield
 - Kale · permaculture
 - Kale · neighbours
 - Kale · kitchen
@@ -207,6 +211,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Lemongrass · value
 - Lemongrass · beginner
 - Lettuce · space
+- Lettuce · yield
 - Lettuce · permaculture
 - Lettuce · neighbours
 - Lettuce · value
@@ -255,6 +260,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Oregano · beginner
 - Parsley · space
 - Parsley · climate
+- Parsley · yield
 - Parsley · permaculture
 - Parsley · neighbours
 - Parsley · value
@@ -321,6 +327,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Sage · beginner
 - Silverbeet · site
 - Silverbeet · climate
+- Silverbeet · yield
 - Silverbeet · permaculture
 - Silverbeet · neighbours
 - Silverbeet · kitchen
@@ -336,6 +343,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Spring onion · site
 - Spring onion · climate
 - Spring onion · care
+- Spring onion · yield
 - Spring onion · permaculture
 - Spring onion · neighbours
 - Spring onion · kitchen
@@ -399,6 +407,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Zinnia · permaculture
 - Zinnia · neighbours
 - Zinnia · value
+- Zucchini · yield
 - Zucchini · permaculture
 - Zucchini · neighbours
 - Zucchini · value

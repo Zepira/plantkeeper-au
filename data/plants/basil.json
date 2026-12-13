@@ -180,7 +180,7 @@
       5
     ]
   },
-  "yield": null,
+  "yield": { "basis": "per m2 per crop", "low": 0.45, "typical": 0.67, "high": 0.9, "rampYears": 1 },
   "permaculture": {
     "layer": "herb",
     "functions": [
@@ -260,6 +260,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Basil: 4,000, 6,000 and 8,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }],
       "identity": [
         {
           "id": "abc-gardening-australia",
@@ -378,7 +379,7 @@
       "site": "medium",
       "climate": "low",
       "care": "high",
-      "harvest": "medium",
+      "harvest": "medium", "yield": "low",
       "safety": "medium",
       "neighbours": "low",
       "kitchen": "low",

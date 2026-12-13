@@ -174,7 +174,7 @@
       7
     ]
   },
-  "yield": null,
+  "yield": { "basis": "per plant", "low": 0.68, "typical": 0.68, "high": 0.68, "rampYears": 1 },
   "permaculture": {
     "layer": "herb",
     "functions": [],
@@ -251,6 +251,7 @@
   },
   "provenance": {
     "sources": {
+      "yield": [{ "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-13", "note": "Swiss chard: 1.5 lb per plant (30 lb per 10 ft row of 20 plants); one figure only, no range." }],
       "identity": [
         {
           "id": "sga",
@@ -345,7 +346,7 @@
       "site": "low",
       "climate": "low",
       "care": "high",
-      "harvest": "medium",
+      "harvest": "medium", "yield": "low",
       "permaculture": "low",
       "neighbours": "low",
       "kitchen": "low",

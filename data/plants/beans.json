@@ -46,7 +46,7 @@
     "storage": "In a bag in the fridge.",
     "keepsDays": [3, 7]
   },
-  "yield": { "basis": "per plant", "low": 0.11, "typical": 0.11, "high": 0.11, "rampYears": 1 },
+  "yield": { "basis": "per m2 per crop", "low": 0.45, "typical": 0.9, "high": 1.95, "rampYears": 1 },
   "permaculture": { "layer": "herb", "functions": ["nitrogen fixer", "mulch or biomass"], "zone": 1, "guild": ["cucumber", "zucchini"], "chopAndDrop": true },
   "neighbours": {
     "companions": [
@@ -106,7 +106,7 @@
         { "id": "sga", "url": "https://www.sgaonline.org.au/growing-beans/", "checked": "2026-12-12" },
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/beans/9628198", "checked": "2026-12-12" }
       ],
-      "yield": [{ "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-12", "note": "Bush beans, 4 oz per plant; one figure only, no range." }],
+      "yield": [{ "id": "uvm-yield-estimates", "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf", "checked": "2026-12-13", "note": "Snap beans (low and typical): 4,000, 8,000 and 10,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m²." }, { "id": "cornell-garden-yields", "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf", "checked": "2026-12-13", "note": "Bush beans: 8 lb per 10 ft row at 24 in rows (about 1.95 kg/m²; the high here), 4 oz per plant." }, { "id": "lsu-agcenter-yields", "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields", "checked": "2026-12-13", "note": "Bush snap beans: 30 lb per 100 ft row (about 0.45 kg per metre of row), a cross-check for the low." }],
       "neighbours": [{ "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-12", "note": "Beans as living shade for lettuce." }],
       "safety": [{ "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-12", "note": "Phaseolus vulgaris is not on the ASPCA list." }]
     },

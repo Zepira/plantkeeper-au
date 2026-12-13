@@ -6,6 +6,7 @@ kinds: [thin]
 sources: []
 confidence: low
 verified: false
+diagram: thin
 ---
 1. Water the row first so the soil is soft.
 2. Choose the strongest seedlings at the spacing the plant's guide gives.
