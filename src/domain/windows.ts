@@ -65,10 +65,25 @@ const canGrow = (p: Plant, w: WeekClimate) =>
   w.mean >= p.temp.sowMin - GROW_SLACK && w.max <= p.temp.growMax + 1 && (!p.temp.frostTender || w.frostPerWeek < FROST_OK) &&
   (p.temp.nightMax == null || w.min <= p.temp.nightMax) && !(p.temp.humidTender && w.muggy);
 
+/*
+ * Day length (ADR 0010). Some crops are started only while the days are getting shorter: from the longest day until
+ * SHORTENING_TAIL_DAYS after the shortest. In the south the longest day is about day 355 and the shortest about day 172;
+ * the hemispheres swap. Worked out from the latitude, so plant records never name months.
+ */
+export const SHORTENING_TAIL_DAYS = 56;
+const LONGEST_SOUTH = 355, SHORTEST_SOUTH = 172;
+export function daysShortening(lat: number, week: number): boolean {
+  const day = (((week * 7) % 365) + 365) % 365;
+  const [longest, shortest] = lat <= 0 ? [LONGEST_SOUTH, SHORTEST_SOUTH] : [SHORTEST_SOUTH, LONGEST_SOUTH];
+  const end = (shortest + SHORTENING_TAIL_DAYS) % 365;
+  return longest <= end ? day >= longest && day <= end : day >= longest || day <= end;
+}
+const dayOk = (p: Plant, c: Climate, week: number) => p.temp.sowWhile !== 'days-shortening' || daysShortening(c.lat, week);
+
 /** Can a planting keep growing in this week of the year (not too hot, cold, frosty or muggy)? */
 export const growsAt = (p: Plant, c: Climate, week: number) => canGrow(p, weekClimate(c, week));
 /** Can a planting start in this week of the year? */
-export const startsAt = (p: Plant, c: Climate, week: number) => canStart(p, weekClimate(c, week));
+export const startsAt = (p: Plant, c: Climate, week: number) => dayOk(p, c, week) && canStart(p, weekClimate(c, week));
 
 const WEEKS = Array.from({ length: 52 }, (_, i) => i);
 
@@ -91,7 +106,7 @@ export function startWeeks(p: Plant, c: Climate): boolean[] {
   if (!perennialSuits(p, c)) return WEEKS.map(() => false);
   const need = p.perennial ? ESTABLISH_WEEKS : Math.ceil(p.days / 7 + p.pickWeeks / 2);
   return WEEKS.map(start => {
-    if (!canStart(p, weekClimate(c, start))) return false;
+    if (!dayOk(p, c, start) || !canStart(p, weekClimate(c, start))) return false;
     for (let k = 1; k <= need; k += 1) if (!canGrow(p, weekClimate(c, start + k))) return false;
     return true;
   });

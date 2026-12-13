@@ -85,7 +85,7 @@
   },
   "climate": {
     "sowMin": 8,
-    "growMax": 31,
+    "growMax": 27,
     "frostTender": false,
     "humidTender": true
   },
@@ -225,11 +225,22 @@
   },
   "look": {
     "form": "clump",
-    "foliage": {"colour": ["#5C8A3A"], "texture": "fine", "variegated": false},
+    "foliage": {
+      "colour": [
+        "#5C8A3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
     "flowers": null,
-    "yearsToMature": [0.09, 0.13],
+    "yearsToMature": [
+      0.09,
+      0.13
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {
+      "pot": "seed"
+    }
   },
   "problems": [
     {
@@ -275,7 +286,12 @@
         }
       ],
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358", "checked": "2026-12-13", "note": "Read; it gives nothing on the look. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/coriander/9636358",
+          "checked": "2026-12-13",
+          "note": "Read; it gives nothing on the look. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -405,6 +421,28 @@
       "permaculture": "low"
     },
     "verified": false,
-    "notes": "Climate values kept from the prototype. ABC gives a soil temperature below 20 °C (ideally about 10 °C) for sowing, which suggests growMax 31 is generous."
+    "notes": "Climate values kept from the prototype. ABC gives a soil temperature below 20 °C (ideally about 10 °C) for sowing, which suggests growMax 31 is generous.",
+    "fieldSources": {
+      "climate.growMax": [
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/vegetableguide/leafy-greens/planting-spacing",
+          "checked": "2026-12-13",
+          "note": "Highs of about 27 °C (80 °F) or more make many leafy greens bolt (coriander not named); taken as the mean daily maximum."
+        },
+        {
+          "id": "usu-extension",
+          "url": "https://extension.usu.edu/yardandgarden/research/cilantro-coriander-in-the-garden.pdf",
+          "checked": "2026-12-13",
+          "note": "Cool-season herb; keep the soil below about 24 °C; sow while it's cool to delay bolting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/handy-herbs/10884238",
+          "checked": "2026-12-13",
+          "note": "Planted to grow through the cool months; bolts in warm summer weather."
+        }
+      ]
+    }
   }
 }

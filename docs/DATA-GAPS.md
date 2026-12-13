@@ -115,7 +115,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - Engine vs calendar: 141 of 162 city/plant pairs don't agree within ±2 weeks (they are test.todo in src/domain/__tests__/reference-calendar.test.ts; summary in docs/REFERENCE-CALENDAR.md). Tropics: the engine is too strict (it needs ~16 growing weeks after a start, so Darwin's short dry season mostly fails; HQ task "Loosen dry-climate rules"). Subtropics: too generous (it allows starts the sources leave out). Not loosened in D1, on purpose.
 - Engine-wide changes don't fix it (13 Dec 2026). A search over the muggy dew point (20–22 °C), growing slack, heat slack, a warm-night start rule for tender crops, and how much of the picking season must fit moved agreement from 21 to at most 24 of 162. The misses come from individual plants' climate rules, now tabled by plant in docs/REFERENCE-CALENDAR.md (`npm run reference`). Check these against sources rather than fitting them to the calendar:
-  - **Coriander, `climate.growMax` / `nightMax`:** 175 extra weeks. The rules allow summer starts where it bolts. Parsley (111 extra), mint (129) and nasturtium (77) are the same pattern.
+  - **Coriander, `climate.growMax` / `nightMax`:** 175 extra weeks, down to 109 after growMax 27 (13 Dec 2026; see "Climate rules checked against sources"). Parsley (111 extra), mint (129) and nasturtium (77) were checked and kept.
   - **Capsicum, tomato, beans, zucchini, cucumber:** 92–132 missing weeks each, mostly in Darwin, Cairns and Alice Springs. Check `sowMin`, `humidTender` and `growMax` for tropical dry seasons and arid winters.
   - **Alice Springs:** 389 of its 409 weeks off are missing weeks. The rules rule out most crops in both seasons, so check `growMax` (summer maxima about 36 °C) and frost tolerance together.
   - **Lettuce:** 48 missing weeks and no extra ones, so its rules are a little too strict everywhere.
@@ -228,6 +228,11 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 ## By plant
 
+### Climate rules checked against sources (13 Dec 2026)
+
+- Coriander, climate.growMax: 31 → 27 from a US figure for leafy greens in general (USU, about 27 °C highs start bolting) plus ABC and SGA saying it bolts in warm weather; confidence stays low. The reference calendar's Sep–Dec rows for Brisbane, Lismore and Alice Springs contradict every heat-bolting source; Darwin grows it at dry-season highs of about 31 °C, so day length or humidity probably matter too.
+- Parsley, mint, nasturtium: kept. Their extra weeks are mostly winter starts and northern cities, not hot months, and calendars disagree with each other. Mint: no figure for a higher sowMin to reflect cool-weather die-back. Nasturtium: SGA plants it right through summer in Perth and Adelaide, while UF/IFAS says it declines in heat.
+
 ### Problems: pests, diseases and disorders (added 13 Dec 2026)
 
 - 53 of 56 food plants have a `problems` group (ADR 0009); cosmos, Vietnamese mint and perennial basil have none (no Australian source named any), and confidence is mostly medium or low because NSW DPI, Agriculture Victoria, WA DPIRD, NT and Qld DAF pages refused automated reading. Signs marked as general knowledge in the source notes need a person to check.
@@ -316,7 +321,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Eggplant and rockmelon, yield: UVM per-acre commercial figures converted to kg/m²; the Cornell home-garden sheet's text extraction was scrambled, so its eggplant and muskmelon rows weren't used.
 - Onion, climate.dayLength: the plant page now recommends short-day varieties north of 35° S and intermediate south of it (Qld DAF; `src/domain/dayLength.ts`), and mentions later southern varieties south of 38° (the 38° line is our judgement). The planting window still comes from temperatures only, not from the variety type.
 - Onion, climate.dayLength: the "long-day in the far south (Tasmania, southern Victoria)" grouping isn't directly sourced. QLD DAF's QMDB summary says true long-day onions (45°+) aren't really grown in Australia and calls late South Australian varieties "early long day" (15 h+); it names Tasmanian crops as intermediate (e.g. Red Emperor). Southern Harvest's guide reportedly lists Tasmania as long-day only, but its page refused automated reading (HTTP 429). Needs a Tasmanian or Victorian source (Tas NRE, Agriculture Victoria).
-- **Onion, climate (seen in the app, 13 Dec 2026):** with sowMin 7 and growMax 30 the plant page says "Plant here: All year" for 3178 (Melbourne's south-east), but every source says to start onions as the weather cools; summer sowing bolts or gives small bulbs. growMax 30 is too loose (compare coriander and parsley in the reference table). Needs a sourced upper limit or a cool-season rule before release.
+- **Onion, climate:** fixed 13 Dec 2026 with a start-while-days-shorten rule (ADR 0010) instead of a lower growMax, which would have made the Queensland crop impossible. Correction to the earlier note: cold (about 9–13 °C on large plants), not heat, makes onions bolt; warm late sowings give small bulbs. Check: the 56-day tail after the shortest day is our reading of southern winter sowings, not a published figure.
 - Onion, climate.sowMin/growMax/humidTender: Claude's estimates (7 °C from the germination minimum; 30 °C because bulbs mature through warm weather; humid-tender from downy mildew and the "cool and dry" preference). No source gives these as engine numbers; check against Australian sowing calendars.
 - Onion, harvest.daysToFirstPick: 160 days from planting out seedlings is inferred from SGA's six to eight months from seed and Cornell's 8–10 weeks to transplant; check against a source that counts from transplanting.
 - Onion, yield: UVM commercial dry-bulb figures (3.4/4.5/5.6 kg/m²) with QLD DAF state averages as a cross-check; home-garden yields likely lower. Needs a home-garden figure (Csortan 2020 or Edmondson 2020).
@@ -447,7 +452,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - All batch c plants, start: germination temperature, sowing depth and days to germinate are mostly unsourced (only kale emergence in about 5 days and parsley in under three weeks, both from ABC). The usual sources (Yates, Seed Collection, Gardenate) are cross-check only.
 - All batch c plants, safety: chickens set to unknown; ASPCA doesn't cover poultry.
 - All batch c plants, climate: sowMin and growMax for the five prototype herbs are kept from plants.ts; none of the sources read give monthly-mean thresholds, so they're still unsourced numbers.
-- Coriander, climate: ABC (Planting Winter Herbs) says sow into soil below 20 °C, ideally about 10 °C, and SGA and ABC both say heat makes it bolt; growMax 31 (kept from the prototype) looks too high for leaf crops. Worth checking against sowing calendars.
+- Coriander, climate: ABC (Planting Winter Herbs) says sow into soil below 20 °C, ideally about 10 °C, and SGA and ABC both say heat makes it bolt; growMax was 31 (from the prototype); lowered to 27 on 13 Dec 2026. The "below 20 °C, ideally about 10 °C" figure was traced only to Gardenate (cross-check only) in the 13 Dec check, so it isn't used.
 - Coriander, neighbours: prototype's keep-apart "fennel" dropped (not in catalogue).
 - Coriander, space: "punnet seed ok: false" is our reading of ABC's advice to sow direct because transplanting causes bolting; nurseries do sell seedlings.
 - Basil, harvest: daysToFirstPick set to 30 (from planting out seedlings, the beginner method); the prototype's 40 looks like days from sowing.

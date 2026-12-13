@@ -112,7 +112,8 @@
     "growMax": 30,
     "frostTender": false,
     "humidTender": true,
-    "dayLength": "intermediate"
+    "dayLength": "intermediate",
+    "sowWhile": "days-shortening"
   },
   "care": [
     {
@@ -588,6 +589,22 @@
           "id": "aspca",
           "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/onion",
           "checked": "2026-12-13"
+        }
+      ],
+      "climate.sowWhile": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Queensland crops are sown from late summer into autumn and southern crops through autumn and winter; late, warm sowings bulb too soon and stay small, because warmth and lengthening days set bulbing off. Started only while the days shorten (ADR 0010); the 8-week tail after the shortest day is our reading of the southern winter sowings."
+        }
+      ],
+      "climate.growMax": [
+        {
+          "id": "qld-daf",
+          "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/a196fe15-4d85-45d2-8583-e336bde59441/download/qmdb-crop-summaryonion.pdf",
+          "checked": "2026-12-13",
+          "note": "Bolting comes from cold (about 9–13 °C) on large plants, not heat; crops mature into warm weather, so growMax stays high."
         }
       ]
     },

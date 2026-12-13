@@ -282,7 +282,7 @@ Gardenate, Yates and The Seed Collection were not used. Several sources limit re
 
 ## How the engine compares
 
-_Written by `npm run reference` on 2026-12-13 from `data/climate.json` (1995–2024, built 2026-12-12). Don't edit by hand._
+_Written by `npm run reference` on 2026-12-13 from `data/climate.json` (1995–2024, built 2026-12-13). Don't edit by hand._
 
 A pair agrees when the engine suggests no start more than 2 weeks outside the sources' months, and misses no source month by more than 2 weeks. **21 of 162 pairs agree.** The others are `test.todo` in `src/domain/__tests__/reference-calendar.test.ts`; the engine has not been loosened to pass them (`docs/DATA-GAPS.md`, "Reference calendar").
 
@@ -304,7 +304,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 
 | Plant | Agree | Weeks extra | Weeks missing | Worst city (weeks off) |
 |---|---|---|---|---|
-| Coriander | 0 of 11 | 175 | 44 | Alice Springs (38) |
+| Coriander | 0 of 11 | 109 | 83 | Alice Springs (35) |
 | Capsicum | 0 of 11 | 60 | 118 | Alice Springs (52) |
 | Tomato | 0 of 11 | 72 | 100 | Alice Springs (52) |
 | Chives | 1 of 11 | 90 | 67 | Darwin (39) |
@@ -344,7 +344,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Cairns | Bush beans | all year | Mar–Oct | 0 | 18 |
 | Cairns | Zucchini | Feb Mar Apr May Jun Jul Aug Sep | Mar–Oct | 0 | 5 |
 | Cairns | Basil | Jan Jun Jul Aug Sep Oct Nov Dec | All year | 12 | 0 |
-| Cairns | Coriander | Apr May Jun Jul Aug Sep | Mar–Oct | 3 | 0 |
+| Cairns | Coriander | Apr May Jun Jul Aug Sep | Mar–Aug | 0 | 2 |
 | Cairns | Parsley | Apr May | Mar–Aug | 8 | 0 |
 | Cairns | Chives | Jan Feb Mar Apr Aug Sep Oct Nov Dec | All year | 8 | 0 |
 | Cairns | Nasturtium | Feb Mar Apr May Jun Jul Aug Sep | All year | 13 | 0 |
@@ -355,7 +355,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Brisbane | Bush beans | Jan Feb Mar Apr Aug Sep Oct Nov Dec | Aug–Jun | 4 | 0 |
 | Brisbane | Zucchini | Jan Feb Mar Aug Sep Oct Nov Dec | Aug–Jun | 9 | 0 |
 | Brisbane | Basil | Jan Aug Sep Oct Nov Dec | Aug–Jun | 17 | 0 |
-| Brisbane | Coriander | Sep Oct Nov Dec | All year | 29 | 0 |
+| Brisbane | Coriander | Sep Oct Nov Dec | Apr–Sep | 17 | 14 |
 | Brisbane | Parsley | Mar Apr May | Most of the year | 31 | 0 |
 | Brisbane | Chives | Jan Feb Mar Apr Aug Sep Oct Nov Dec | All year | 8 | 0 |
 | Brisbane | Sunflower | Jan Feb Mar Apr Aug Sep Oct Nov Dec | Aug–Jun | 4 | 0 |
@@ -367,7 +367,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Lismore | Bush beans | Jan Feb Mar Apr Aug Sep Oct Nov Dec | Aug–May | 2 | 2 |
 | Lismore | Zucchini | Jan Feb Mar Aug Sep Oct Nov Dec | Aug–May | 7 | 2 |
 | Lismore | Basil | Jan Aug Sep Oct Nov Dec | Aug–May | 15 | 2 |
-| Lismore | Coriander | Sep Oct Nov Dec | All year | 29 | 0 |
+| Lismore | Coriander | Sep Oct Nov Dec | Apr–Sep | 19 | 14 |
 | Lismore | Parsley | Feb Mar Apr May | All year | 30 | 0 |
 | Lismore | Chives | Jan Feb Mar Apr Aug Sep Oct Nov Dec | All year | 8 | 0 |
 | Lismore | Sunflower | Jan Feb Mar Apr Aug Sep Oct Nov Dec | Aug–May | 2 | 2 |
@@ -394,7 +394,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Canberra | Zucchini | Sep Oct Nov | Nov–Dec | 2 | 9 |
 | Canberra | Radish | Jan Feb Sep Oct Nov Dec | Aug–Jun | 12 | 0 |
 | Canberra | Basil | Jan Sep Oct Nov Dec | Nov–Dec | 0 | 12 |
-| Canberra | Coriander | Mar Apr May Jul Sep | Aug–Jun | 17 | 6 |
+| Canberra | Coriander | Mar Apr May Jul Sep | Feb–Jun and Aug–Oct | 2 | 6 |
 | Canberra | Mint | Jan Mar Apr Oct Nov Dec | Sep–May | 1 | 0 |
 | Canberra | Parsley | Jan Feb Mar Sep Oct Nov Dec | Sep–May | 5 | 0 |
 | Canberra | Marigold | Oct Nov Dec | Nov–Dec | 0 | 5 |
@@ -405,7 +405,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Melbourne | Bush beans | Jan Feb Sep Oct Nov Dec | Oct–Mar | 0 | 7 |
 | Melbourne | Zucchini | Sep Oct Nov Dec | Oct–Feb | 6 | 7 |
 | Melbourne | Basil | Jan Sep Oct Nov Dec | Oct–Mar | 3 | 7 |
-| Melbourne | Coriander | Mar Sep Oct Nov | All year | 25 | 0 |
+| Melbourne | Coriander | Mar Sep Oct Nov | Most of the year | 23 | 0 |
 | Melbourne | Mint | Mar Sep | All year | 34 | 0 |
 | Melbourne | Parsley | Jan Feb Mar Apr May Sep Oct Nov Dec | All year | 8 | 0 |
 | Melbourne | Chives | Jan Feb Mar Apr May Sep Oct Nov Dec | All year | 8 | 0 |
@@ -432,7 +432,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Adelaide | Bush beans | all year | Oct–Mar | 0 | 25 |
 | Adelaide | Zucchini | Sep Oct Nov Dec | Oct–Mar | 8 | 5 |
 | Adelaide | Basil | Jan Feb Sep Oct Nov Dec | Oct–Mar | 1 | 5 |
-| Adelaide | Coriander | Mar Apr May Aug Sep Oct Nov | All year | 12 | 0 |
+| Adelaide | Coriander | Mar Apr May Aug Sep Oct Nov | Mar–Oct | 4 | 3 |
 | Adelaide | Mint | Jan Feb Mar Sep Oct Nov Dec | All year | 17 | 0 |
 | Adelaide | Parsley | Jul Aug Sep Oct Nov Dec | All year | 20 | 0 |
 | Adelaide | Chives | Jan Feb Mar Apr Sep Oct Nov Dec | All year | 12 | 0 |
@@ -445,7 +445,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Perth | Bush beans | Jan Feb Mar Aug Sep Oct Nov Dec | Oct–May | 6 | 7 |
 | Perth | Zucchini | Jan Feb Mar Aug Sep Oct Nov Dec | Oct–May | 6 | 7 |
 | Perth | Basil | Feb Mar Apr May Sep Oct | Oct–May | 8 | 3 |
-| Perth | Coriander | Apr May Jun Jul Aug Oct | Most of the year | 10 | 0 |
+| Perth | Coriander | Apr May Jun Jul Aug Oct | Apr–Sep | 0 | 3 |
 | Perth | Mint | Sep | All year | 43 | 0 |
 | Perth | Parsley | Mar Apr May Jun Jul Aug Sep Oct | Mar–Aug | 0 | 9 |
 | Perth | Chives | Feb Mar Apr May Jun Jul Aug Sep Oct | All year | 8 | 0 |
@@ -461,7 +461,7 @@ By plant, worst first. **Extra** weeks mean the plant's rules allow starts the s
 | Alice Springs | Zucchini | Jan Feb Mar Aug Sep Oct Nov Dec | Not suited | 0 | 35 |
 | Alice Springs | Radish | all year | Mar–Sep | 0 | 22 |
 | Alice Springs | Basil | Jan Mar Aug Sep Oct Nov Dec | Sep–Oct | 0 | 25 |
-| Alice Springs | Coriander | Mar Sep Oct Nov Dec | Apr–Aug | 17 | 21 |
+| Alice Springs | Coriander | Mar Sep Oct Nov Dec | Apr–Jul | 11 | 24 |
 | Alice Springs | Parsley | Feb Mar Apr May | Apr–May | 0 | 9 |
 | Alice Springs | Chives | Jan Feb Mar Apr Jul Aug Sep Oct Nov Dec | Mar–Sep | 3 | 24 |
 | Alice Springs | Sunflower | Jan Feb Mar Apr Sep Oct Nov Dec | Sep–Jan | 0 | 14 |

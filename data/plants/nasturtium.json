@@ -387,6 +387,16 @@
       "problems": "medium"
     },
     "verified": false,
-    "notes": "Drafted by Claude from the ABC Gardening Australia plant finder. Climate rules are the prototype's values, kept unchanged."
+    "notes": "Drafted by Claude from the ABC Gardening Australia plant finder. Climate rules are the prototype's values, kept unchanged.",
+    "fieldSources": {
+      "climate.growMax": [
+        {
+          "id": "uf-ifas",
+          "url": "https://blogs.ifas.ufl.edu/charlotteco/2024/12/20/nasturtiums-make-me-smile/",
+          "checked": "2026-12-13",
+          "note": "Best in the cooler part of the year and declines in strong heat; no figure, so growMax is unchanged."
+        }
+      ]
+    }
   }
 }
