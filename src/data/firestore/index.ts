@@ -1,7 +1,7 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
   Auth, GoogleAuthProvider, User, connectAuthEmulator, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
-  signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
+  deleteUser, signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
 } from 'firebase/auth';
 import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
@@ -80,7 +80,9 @@ const EMAIL_KEY = 'plantkeeper-email-for-link';
 /** Emails a one-tap sign-in link. No password to remember. */
 export async function sendEmailLink(email: string) {
   if (!auth) throw new Error('Sign-in is not set up yet.');
-  await sendSignInLinkToEmail(auth, email, { url: globalThis.location?.origin ?? 'https://plantkeeper-67879.web.app', handleCodeInApp: true });
+  // Keep the account-deletion link (?delete) through the round trip, so the person lands back on it.
+  const back = /[?&]delete\b/.test(globalThis.location?.search ?? '') ? '/?delete' : '';
+  await sendSignInLinkToEmail(auth, email, { url: `${globalThis.location?.origin ?? 'https://plantkeeper-67879.web.app'}${back}`, handleCodeInApp: true });
   try { globalThis.localStorage?.setItem(EMAIL_KEY, email); } catch { /* not kept */ }
 }
 async function finishEmailLink() {
@@ -96,6 +98,28 @@ async function finishEmailLink() {
 }
 
 export const signOut = () => (auth ? fbSignOut(auth) : Promise.resolve());
+
+/** Minutes since the person last signed in: Firebase only deletes a login after a recent sign-in (about 5 minutes). */
+export function minutesSinceSignIn(): number {
+  const t = auth?.currentUser?.metadata.lastSignInTime;
+  return t ? (Date.now() - Date.parse(t)) / 60_000 : Infinity;
+}
+
+/**
+ * Deletes the signed-in person's login (Firebase Auth). The login is shared with the 2024 app, so it ends that
+ * login too (ADR 0007). 'sign in again' when Firebase wants a fresher sign-in first.
+ */
+export async function deleteLogin(): Promise<'done' | 'sign in again'> {
+  const u = auth?.currentUser;
+  if (!u) return 'done';
+  try {
+    await deleteUser(u);
+    return 'done';
+  } catch (e) {
+    if ((e as { code?: string }).code === 'auth/requires-recent-login') return 'sign in again';
+    throw e;
+  }
+}
 
 /* ---------- The repository ---------- */
 const MAIN = 'main'; // one plan per person for now; the path allows more later
@@ -153,6 +177,20 @@ export const firestoreRepository: PlantKeeperRepository = {
       }
     }
     await deleteDoc(doc(db, 'users', uid, 'gardens', id));
+  },
+  async deleteAllData(uid) {
+    if (!db) return;
+    // Every garden (read raw, so a document this version can't parse still goes), then plans and own plants.
+    // Never users/{uid} itself: that document belongs to the 2024 app.
+    for (const g of (await getDocs(collection(db, 'users', uid, 'gardens'))).docs) await this.deleteGarden(uid, g.id);
+    for (const sub of ['plans', 'plants']) {
+      const docs = (await getDocs(collection(db, 'users', uid, sub))).docs;
+      for (let i = 0; i < docs.length; i += BATCH) {
+        const batch = writeBatch(db);
+        docs.slice(i, i + BATCH).forEach(d => batch.delete(d.ref));
+        await batch.commit();
+      }
+    }
   },
   async listPlantings(uid, gardenId) {
     if (!db) return [];

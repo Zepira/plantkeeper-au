@@ -93,6 +93,12 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   async deleteHarvest(uid: string, gardenId: string, id: string) {
     this.harvests.get(`${uid}/${gardenId}`)?.delete(id);
   }
+  async deleteAllData(uid: string) {
+    for (const g of [...(this.gardens.get(uid)?.keys() ?? [])]) await this.deleteGarden(uid, g);
+    this.gardens.delete(uid);
+    this.plans.delete(uid);
+    this.plants.delete(uid);
+  }
 }
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
