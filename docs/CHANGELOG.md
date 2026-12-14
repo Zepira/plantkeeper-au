@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: odd-shaped beds, and reshaping drawn shapes
+
+- **Odd-shaped beds:** draw a raised bed or garden plot with the pen (an L, a curve along a fence, a corner bed). Auto-arrange and Plant your beds fill the shape itself: no plants in the notch, nothing hanging over an inside corner. Sun and shade are sampled inside the outline.
+- **Reshape anything you drew:** tap it, then drag a corner to move it, tap or drag a + in the middle of a side to add a corner, or pick a corner and choose Remove corner (or press Delete).
+- Overlap warnings follow the real outline, so a pot in the notch of an L-shaped bed isn't flagged.
+
 ## Unreleased: find my plot on an aerial photo
 
 - **Find my plot** (the picture button on the map, or "Find my plot or trace a plan" on an empty map): type your address and the map jumps there with an aerial photo underneath (Esri World Imagery, Nearmap aerials in the cities). Tap your house to pin your garden there. The photo is true to size and north up, so beds drawn over it come out the right size without setting a scale.

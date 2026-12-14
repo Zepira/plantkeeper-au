@@ -1,4 +1,4 @@
-import { type Area, type Garden, type Pt, bounds, contains, halfSize, isPlanting, outline, segmentsCross, toMap } from './gardenMap';
+import { type Area, type Garden, type Pt, bounds, contains, halfSize, insidePolygon, isPlanting, outline, segmentsCross, toMap } from './gardenMap';
 
 /*
  * Shade from the house, fences, sheds and trees on the garden map (PLAN §3, M2 follow-up). Pure.
@@ -123,6 +123,13 @@ export function sunHoursAt(p: Pt, all: Obstacle[], lat: number, northDeg: number
 /** Sample points across an area: its centre and eight around it, inset from the edge. */
 export function samplePoints(a: Area): Pt[] {
   const h = halfSize(a);
+  if (a.shape === 'poly' && a.points) {
+    // An odd-shaped bed: a 5 × 5 grid over its box, kept to the points inside the outline (at least its middle).
+    const pts = a.points;
+    const inside = [-0.8, -0.4, 0, 0.4, 0.8].flatMap(fx => [-0.8, -0.4, 0, 0.4, 0.8].map(fy => ({ x: fx * h.x, y: fy * h.y }))).filter(p => insidePolygon(pts, p));
+    const mid = { x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length };
+    return (inside.length ? inside : [mid]).map(p => toMap(a, p));
+  }
   const local: Pt[] = a.shape === 'circle'
     ? [{ x: 0, y: 0 }, ...Array.from({ length: 6 }, (_, i) => ({ x: Math.cos((i * Math.PI) / 3) * h.x * 0.6, y: Math.sin((i * Math.PI) / 3) * h.x * 0.6 }))]
     : [-0.6, 0, 0.6].flatMap(fx => [-0.6, 0, 0.6].map(fy => ({ x: fx * h.x, y: fy * h.y })));

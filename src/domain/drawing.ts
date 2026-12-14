@@ -103,3 +103,55 @@ export function onCorner(p: Pt, targets: Pt[], tolCm: number): Pt {
   for (const t of targets) { const d = Math.hypot(t.x - p.x, t.y - p.y); if (d <= bestD) { best = t; bestD = d; } }
   return best ? { x: Math.round(best.x), y: Math.round(best.y) } : p;
 }
+
+/* ---------- Editing a drawn shape's corners ---------- */
+
+/**
+ * A drawn shape rebuilt from new points in its own (turned) frame: recentred on the box around them, so its centre,
+ * width and length stay true. The turn is kept.
+ */
+export function reshape(a: Area, local: Pt[]): Area {
+  const xs = local.map(p => p.x), ys = local.map(p => p.y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const c = Math.cos((a.rotation * Math.PI) / 180), s = Math.sin((a.rotation * Math.PI) / 180);
+  return {
+    ...a,
+    x: Math.round(a.x + cx * c - cy * s), y: Math.round(a.y + cx * s + cy * c),
+    widthCm: Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, Math.round(Math.max(...xs) - Math.min(...xs)))),
+    lengthCm: Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, Math.round(Math.max(...ys) - Math.min(...ys)))),
+    points: local.map(p => ({ x: Math.round(p.x - cx), y: Math.round(p.y - cy) })),
+  };
+}
+
+const toOwn = (a: Area, p: Pt): Pt => {
+  const c = Math.cos((a.rotation * Math.PI) / 180), s = Math.sin((a.rotation * Math.PI) / 180), dx = p.x - a.x, dy = p.y - a.y;
+  return { x: dx * c + dy * s, y: -dx * s + dy * c };
+};
+
+/** Move corner `i` of a drawn shape to a map point. */
+export function moveCorner(a: Area, i: number, to: Pt): Area {
+  if (!a.points?.[i]) return a;
+  return reshape(a, a.points.map((p, k) => (k === i ? toOwn(a, to) : p)));
+}
+
+/** Add a corner after corner `i` (on the side from i to the next), at a map point. */
+export function addCorner(a: Area, i: number, at: Pt): Area {
+  if (!a.points || a.points.length >= 100) return a;
+  const pts = [...a.points];
+  pts.splice(i + 1, 0, toOwn(a, at));
+  return reshape(a, pts);
+}
+
+/** Take corner `i` away, keeping at least three for an outline and two for a line. */
+export function removeCorner(a: Area, i: number): Area {
+  if (!a.points || a.points.length <= (a.shape === 'line' ? 2 : 3)) return a;
+  return reshape(a, a.points.filter((_, k) => k !== i));
+}
+
+/** The middle of each side, where a new corner can be added: [index of the side's first corner, map point]. */
+export function sideMiddles(a: Area): [number, Pt][] {
+  const o = outline(a);
+  if (!o) return [];
+  const n = a.shape === 'poly' ? o.length : o.length - 1;
+  return Array.from({ length: n }, (_, i) => [i, { x: (o[i].x + o[(i + 1) % o.length].x) / 2, y: (o[i].y + o[(i + 1) % o.length].y) / 2 }] as [number, Pt]);
+}

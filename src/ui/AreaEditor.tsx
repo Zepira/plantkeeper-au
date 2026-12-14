@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures } from 'react-native-gesture-handler';
+import Svg, { Path } from 'react-native-svg';
 import {
   ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, MagicWand, MagnifyingGlassMinus, MagnifyingGlassPlus,
   PushPin, Trash, X,
@@ -311,11 +312,18 @@ export function AreaEditor(props: {
             <GestureDetector gesture={gesture}>
               <View ref={canvas} style={{ flex: 1 }} onLayout={e => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
                 accessibilityLabel={`${name}: ${here.length} plantings`}>
-                <View pointerEvents="none" style={{
-                  position: 'absolute', left: tl.x, top: tl.y, width: h.x * 2 * view.s, height: h.y * 2 * view.s,
-                  backgroundColor: area.kind === 'pot' ? T.terracotta : T.soil, borderColor: T.soilEdge, borderWidth: 2,
-                  borderRadius: area.shape === 'circle' ? 9999 : 8,
-                }} />
+                {area.shape === 'poly' && area.points ? (
+                  // An odd-shaped bed, drawn with the pen: its outline in its own frame.
+                  <Svg pointerEvents="none" width={size.w} height={size.h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+                    <Path d={`M${area.points.map(toScreen).map(p => `${p.x},${p.y}`).join(' L')} Z`} fill={T.soil} stroke={T.soilEdge} strokeWidth={2} strokeLinejoin="round" />
+                  </Svg>
+                ) : (
+                  <View pointerEvents="none" style={{
+                    position: 'absolute', left: tl.x, top: tl.y, width: h.x * 2 * view.s, height: h.y * 2 * view.s,
+                    backgroundColor: area.kind === 'pot' ? T.terracotta : T.soil, borderColor: T.soilEdge, borderWidth: 2,
+                    borderRadius: area.shape === 'circle' ? 9999 : 8,
+                  }} />
+                )}
                 {shown.map(({ p, r, state, f }) => (draft?.id === p.id ? { p: draft, r, state, f: footprints(draft, r) } : { p, r, state, f })).map(({ p, r, state, f }) => f.map((fp, i) => (
                   <PlantMark key={`${p.id}-${i}`} fp={fp} r={r} view={view} state={state} count={p.patch ? p.count : undefined}
                     pinned={p.patch ? p.patch.pinned : !!p.spots?.[i]?.pinned}

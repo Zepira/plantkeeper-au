@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { lifeOf } from './care';
 import { type ISODate, addDays, isDate, toDay } from './dates';
-import { type Area, type Garden, type Pt, halfSize, isPlanting } from './gardenMap';
+import { type Area, type Garden, type Pt, halfSize, insidePolygon, isPlanting, toSegment } from './gardenMap';
 import { type PlantRecord, StartMethodId } from './schema';
 import type { Climate } from './types';
 
@@ -95,14 +95,25 @@ export const sizeOf = (f: Footprint) => (f.kind === 'circle' ? f.r : Math.min(f.
 /** Is a point (area frame) inside the area, kept `inset` cm from its edge? */
 export function insideArea(a: Area, p: Pt, inset = 0): boolean {
   const h = halfSize(a);
+  if (a.shape === 'poly' && a.points) {
+    // An odd-shaped bed: inside its outline, and at least `inset` from every side.
+    const pts = a.points;
+    return insidePolygon(pts, p) && (inset <= 0 || pts.every((q, i) => toSegment(p, q, pts[(i + 1) % pts.length]) >= inset));
+  }
   if (a.shape === 'circle') return Math.hypot(p.x, p.y) <= Math.max(0, h.x - inset);
   return Math.abs(p.x) <= Math.max(0, h.x - inset) && Math.abs(p.y) <= Math.max(0, h.y - inset);
 }
 
 /** Is the whole footprint inside the area (for patches: all four corners)? */
 export function footprintInside(a: Area, f: Footprint): boolean {
-  if (f.kind === 'circle') return insideArea(a, f, 0);
-  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([sx, sy]) => insideArea(a, { x: f.x + (sx * f.w) / 2, y: f.y + (sy * f.h) / 2 }, -0.01));
+  if (f.kind === 'circle') return insideArea(a, f, a.shape === 'poly' ? f.r : 0);
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => ({ x: f.x + (sx * f.w) / 2, y: f.y + (sy * f.h) / 2 }));
+  if (!corners.every(c => insideArea(a, c, -0.01))) return false;
+  // An odd-shaped bed's inner corner mustn't poke into the patch (the notch of an L).
+  if (a.shape === 'poly' && a.points) {
+    return !a.points.some(q => Math.abs(q.x - f.x) < f.w / 2 - 0.01 && Math.abs(q.y - f.y) < f.h / 2 - 0.01);
+  }
+  return true;
 }
 
 /* ---------- North, in an area's frame ---------- */

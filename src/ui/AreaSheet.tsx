@@ -13,8 +13,10 @@ import { F, T, card, chip, round, text } from './theme';
  * height (and a tree can drop its leaves in winter); a bed shows the sun hours worked out from the map and the tall
  * plants in other beds (shade.ts), which can fill in its own sun hours.
  */
-export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan, garden, lat, casters }: {
+export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan, garden, lat, casters, corner, onRemoveCorner }: {
   area: Area; clash: boolean; isLayout: boolean; onChange: (a: Area) => void; onDelete: () => void; onClose: () => void; onPlan: () => void;
+  /** A drawn shape's picked corner, and taking it away. */
+  corner?: number | null; onRemoveCorner?: () => void;
   /** For the shade estimate: the whole garden (with this area as it is now) and its latitude; absent without a postcode. */
   garden?: Garden; lat?: number;
   /** The tallest plant in each other planting area, for the shade it casts. */
@@ -35,6 +37,16 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
       </View>
       <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: 10 }}>
         {clash && <Text style={[text.small, { color: T.red }]}>This overlaps another bed or pot. Move it, or make it smaller.</Text>}
+        {isDrawn(area) && (
+          <View style={{ gap: 6, backgroundColor: T.tile, borderRadius: 14, padding: 12 }}>
+            <Text style={text.small}>Drag a corner to move it. Tap or drag a + to add a corner{area.points && area.points.length > (area.shape === 'line' ? 2 : 3) ? '; tap a corner, then Remove corner, to take it away' : ''}.</Text>
+            {corner != null && area.points && area.points.length > (area.shape === 'line' ? 2 : 3) && onRemoveCorner && (
+              <Pressable onPress={onRemoveCorner} accessibilityRole="button" style={[chip, { height: 36, alignSelf: 'flex-start', backgroundColor: T.card }]}>
+                <Trash size={16} color={T.red} /><Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.red }}>Remove corner {corner + 1}</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
         <Label>Name</Label>
         <Field key={`name-${area.id}`} value={area.name} label="Name" placeholder={KIND_WORD[area.kind]} onCommit={v => onChange({ ...area, name: v.slice(0, 40) })} />
         {area.shape === 'line' ? (
