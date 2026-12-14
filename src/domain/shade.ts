@@ -1,4 +1,4 @@
-import { type Area, type Garden, type Pt, bounds, contains, halfSize, isPlanting, toMap } from './gardenMap';
+import { type Area, type Garden, type Pt, bounds, contains, halfSize, isPlanting, outline, segmentsCross, toMap } from './gardenMap';
 
 /*
  * Shade from the house, fences, sheds and trees on the garden map (PLAN §3, M2 follow-up). Pure.
@@ -94,6 +94,13 @@ export function shaded(p: Pt, obstacles: Obstacle[], sun: { elevation: number; d
     // Skip obstacles too far away for their shadow to reach.
     const dx = Math.max(b.minX - p.x, 0, p.x - b.maxX), dy = Math.max(b.minY - p.y, 0, p.y - b.maxY);
     if (Math.hypot(dx, dy) > reach) continue;
+    // A fence drawn as a line is thinner than a ray step: test the ray against its segments instead.
+    const line = o.area.shape === 'line' ? outline(o.area) : null;
+    if (line) {
+      const end = { x: p.x + sun.dir.x * reach, y: p.y + sun.dir.y * reach };
+      if (line.slice(1).some((q, i) => segmentsCross(p, end, line[i], q))) return true;
+      continue;
+    }
     for (let t = RAY_STEP_CM; t <= reach; t += RAY_STEP_CM) {
       if (contains(o.area, { x: p.x + sun.dir.x * t, y: p.y + sun.dir.y * t })) return true;
     }

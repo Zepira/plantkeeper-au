@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: draw your garden by dragging, and with a pen
+
+- Garden map: pick what to add, then **drag it out on the map** from corner to corner (across, for pots, grow bags and trees). Hold Shift for a square, Alt to draw from the middle. "Add one at a typical size instead" still works.
+- **Pen** for the house, a shed or a path: tap each corner. Sides snap square and to 10 cm (hold Ctrl for a free corner), and tapping the first corner closes the outline, so an L-shaped house is easy. **Fences** are drawn as a line along the boundary.
+- **Side lengths** show while you draw and on whatever is selected.
+- **Keep its shape**: a lock in the size sheet, so a new width brings the length along.
+- Sun and shade count drawn houses and fences.
+
 ## Unreleased: trace over a plan of your garden
 
 - Garden map: **Trace a plan** (the picture button on the map, or "Trace over a plan" on an empty map). Add a site plan, a sketch or a satellite screenshot and it lies under the map. Drag it to move it, drag a corner to size it, and drag the round handle to turn it. Choose how see-through it is (25%, 50%, 75% or solid) and lock it in place, then draw your beds over it.

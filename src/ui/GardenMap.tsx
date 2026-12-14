@@ -7,7 +7,7 @@ import {
 } from 'phosphor-react-native';
 
 import {
-  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, type PlanImage, type Pt, areaAt, areaM2, bounds, commit, corners,
+  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, lineLength, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
   gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   undo,
 } from '../domain/gardenMap';
@@ -19,6 +19,8 @@ import { type Fit, type PlaceInput, addToArea, bedFits, fillBeds, toPlace } from
 import type { Planting } from '../domain/plantings';
 import { type Casters, areaSun } from '../domain/shade';
 import { type PlanCorner, insidePlan, movePlan, placePlan, planCorners, planHeight, planToMap, resizePlan, scalePlan, turnNorth, turnPlan } from '../domain/planImage';
+import { CLOSE_CM, boxFrom, canFinish, closes, penPoint, shapeFromPen, tooSmall } from '../domain/drawing';
+import { DrawBar, type DrawTool } from './DrawBar';
 import { PlanSheet } from './PlanSheet';
 import { canPickPlan } from './planFile';
 import { Tray } from './Tray';
@@ -38,6 +40,10 @@ import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
  * and every bed shows how well it suits that crop, green, amber or grey with a short reason; tap a bed (or drag the
  * plant onto it) to put it in without moving what's there. Tap a bed with nothing picked up to open its editor. Fill
  * my beds shares out everything left; Undo takes back the last change. Areas can't be moved in this mode.
+ *
+ * Drawing (step 2 of the overlay plan): pick what to add, then drag a box on the map (a circle for pots, bags and
+ * trees), or tap corners with the pen for the house, a shed, a path or a fence. Side lengths show while drawing and on
+ * the selected area. Geometry is in src/domain/drawing.ts.
  *
  * Trace a plan (ADR 0011): a picture of the plot lies under the map. While its sheet is open and it isn't locked, the
  * drag goes to the picture (move, size from a corner, turn) instead of the beds. Setting the scale: two taps mark a
@@ -104,17 +110,25 @@ export function GardenMap(props: {
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState<string | undefined>();
   const plan = props.garden.plan;
+  // Drawing a new area: what, how, and the pen's corners so far; the box being dragged out; the pointer, for the pen's
+  // next side (web); and the modifier keys (Shift square, Alt from the middle, Ctrl no snapping).
+  const [drawing, setDrawing] = useState<{ kind: AreaKind; tool: DrawTool; pts: Pt[] } | null>(null);
+  const [boxDraft, setBoxDraft] = useState<Area | null>(null);
+  const [cursor, setCursor] = useState<{ at: Pt; free: boolean } | null>(null);
+  const mods = useRef({ shift: false, alt: false, ctrl: false });
   const adjusting = planOpen && !!plan && !plan.locked && !marks && mode === 'draw';
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View2>({ s: 0.5, ox: -50, oy: -50 });
   // The gesture's callbacks read the latest values through refs (they may be built before the last render).
   const viewRef = useRef(view), areasRef = useRef(areas), selectedRef = useRef(selected), modeRef = useRef(mode);
-  const planRef = useRef(plan), adjustingRef = useRef(adjusting), marksRef = useRef(marks);
+  const planRef = useRef(plan), adjustingRef = useRef(adjusting), marksRef = useRef(marks), drawingRef = useRef(drawing);
+  const penTapRef = useRef<(p: Pt) => void>(() => undefined), boxDoneRef = useRef<(a: Area) => void>(() => undefined);
+  const finishPenRef = useRef<() => void>(() => undefined);
   const tapBedRef = useRef<(a: Area) => void>(() => undefined);
   const tapArea = useRef<Area | null>(null);
   useEffect(() => {
     viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode;
-    planRef.current = plan; adjustingRef.current = adjusting; marksRef.current = marks;
+    planRef.current = plan; adjustingRef.current = adjusting; marksRef.current = marks; drawingRef.current = drawing;
   });
   const canvas = useRef<React.ComponentRef<typeof View>>(null);
 
@@ -167,7 +181,7 @@ export function GardenMap(props: {
 
   /* ---------- One gesture for everything you drag ---------- */
   type Target = { kind: 'ground' } | { kind: 'area'; area: Area } | { kind: 'corner'; area: Area; handle: Handle } | { kind: 'turn'; area: Area; from: Pt }
-    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt };
+    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt } | { kind: 'box'; from: Pt };
   const target = useRef<Target>({ kind: 'ground' });
   const panStart = useRef(view);
   const panned = useRef(0);
@@ -194,7 +208,7 @@ export function GardenMap(props: {
         if (Math.hypot(q.x - sx, q.y - sy) <= HIT) return h === 'turn' ? { kind: 'turn', area: sel, from: p } : { kind: 'corner', area: sel, handle: h };
       }
     }
-    const a = areaAt(Object.values(areasRef.current), at, selectedRef.current);
+    const a = areaAt(Object.values(areasRef.current), at, selectedRef.current, HIT / v.s);
     return a ? { kind: 'area', area: a } : { kind: 'ground' };
   };
   const shapedPlan = (t: Target, tx: number, ty: number): PlanImage | null => {
@@ -224,11 +238,11 @@ export function GardenMap(props: {
         target.current = { kind: 'ground' };
         return;
       }
-      if (marksRef.current) {
-        // Setting the scale: a tap marks a point; a drag still pans.
+      if (marksRef.current || drawingRef.current) {
+        // Setting the scale or drawing with the pen: a tap marks a point; a drag still pans. Drawing a box: the drag is the box.
         const v = viewRef.current;
         tapAt.current = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
-        target.current = { kind: 'ground' };
+        target.current = drawingRef.current?.tool === 'box' ? { kind: 'box', from: tapAt.current } : { kind: 'ground' };
         return;
       }
       const t = targetAt(e.x, e.y);
@@ -242,10 +256,21 @@ export function GardenMap(props: {
       if (t.kind === 'ground') {
         const v = panStart.current;
         setView({ ...v, ox: v.ox - e.translationX / v.s, oy: v.oy - e.translationY / v.s });
+      } else if (t.kind === 'box') {
+        // Where the pointer is now (not the gesture's translation, which starts once the drag is recognised).
+        const d = drawingRef.current, v = viewRef.current;
+        if (d) setBoxDraft(boxFrom(d.kind, 'draft', t.from, { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, { square: mods.current.shift, fromMiddle: mods.current.alt }));
       } else if (t.kind === 'plan') setPlanDraft(shapedPlan(t, e.translationX, e.translationY));
       else setDraft(shaped(t, e.translationX, e.translationY, false));
     },
     onDeactivate: e => {
+      const t = target.current;
+      if (t.kind === 'box') {
+        const d = drawingRef.current, v = viewRef.current;
+        const to = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
+        if (d && !tooSmall(t.from, to)) boxDoneRef.current(boxFrom(d.kind, 'draft', t.from, to, { square: mods.current.shift, fromMiddle: mods.current.alt }));
+        return;
+      }
       if (target.current.kind === 'plan') {
         const p = shapedPlan(target.current, e.translationX, e.translationY);
         if (p && panned.current >= 4) savePlanRef.current(p);
@@ -264,7 +289,15 @@ export function GardenMap(props: {
       if (marksRef.current && tapAt.current && panned.current < 4) {
         const at = tapAt.current;
         setMarks(m => (m && m.length < 2 ? [...m, at] : m));
+      } else if (drawingRef.current && tapAt.current) {
+        // Drawing: a pen tap adds a corner; the box was handled when the drag ended. Nothing gets unselected.
+        if (drawingRef.current.tool === 'pen' && panned.current < 4) penTapRef.current(tapAt.current);
+        tapAt.current = null;
+        target.current = { kind: 'ground' };
+        setBoxDraft(null);
+        return;
       }
+      setBoxDraft(null);
       tapAt.current = null;
       if (target.current.kind === 'ground' && panned.current < 4 && !planOpenRef.current) setSelected(null);
       target.current = { kind: 'ground' };
@@ -301,6 +334,11 @@ export function GardenMap(props: {
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); setHist(h => (ev.shiftKey ? redo(h) : undo(h))); return; }
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); setHist(redo); return; }
       if (ev.key === 'Escape' && marksRef.current) { setMarks(null); return; }
+      if (drawingRef.current) {
+        if (ev.key === 'Escape') { setDrawing(null); return; }
+        if (ev.key === 'Enter') { finishPenRef.current(); return; }
+        if (ev.key === 'Backspace' || ev.key === 'Delete') { ev.preventDefault(); setDrawing(d => (d ? { ...d, pts: d.pts.slice(0, -1) } : d)); return; }
+      }
       if (!selected) return;
       const step = ev.shiftKey ? 1 : 10;
       const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[ev.key];
@@ -308,8 +346,26 @@ export function GardenMap(props: {
       if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); remove(selected); }
       if (ev.key === 'Escape') setSelected(null);
     };
+    // Modifier keys for drawing: Shift (a square), Alt (from the middle), Ctrl (no snapping).
+    const modKeys = (ev: KeyboardEvent) => { mods.current = { shift: ev.shiftKey, alt: ev.altKey, ctrl: ev.ctrlKey || ev.metaKey }; };
+    // Where the pointer is, so the pen can show the side it would draw next.
+    const move = (ev: PointerEvent) => {
+      if (drawingRef.current?.tool !== 'pen' || !el) return;
+      const r = el.getBoundingClientRect(), v = viewRef.current;
+      mods.current = { shift: ev.shiftKey, alt: ev.altKey, ctrl: ev.ctrlKey || ev.metaKey };
+      setCursor({ at: { x: v.ox + (ev.clientX - r.left) / v.s, y: v.oy + (ev.clientY - r.top) / v.s }, free: ev.ctrlKey || ev.metaKey });
+    };
+    const leave = () => setCursor(null);
     globalThis.addEventListener?.('keydown', key);
-    return () => { el?.removeEventListener('wheel', wheel); globalThis.removeEventListener?.('keydown', key); };
+    globalThis.addEventListener?.('keydown', modKeys);
+    globalThis.addEventListener?.('keyup', modKeys);
+    el?.addEventListener('pointermove', move);
+    el?.addEventListener('pointerleave', leave);
+    return () => {
+      el?.removeEventListener('wheel', wheel); globalThis.removeEventListener?.('keydown', key);
+      globalThis.removeEventListener?.('keydown', modKeys); globalThis.removeEventListener?.('keyup', modKeys);
+      el?.removeEventListener('pointermove', move); el?.removeEventListener('pointerleave', leave);
+    };
   }, [zoom, selected, remove]);
 
   const toScreen = (p: Pt): Pt => ({ x: (p.x - view.ox) * view.s, y: (p.y - view.oy) * view.s });
@@ -325,7 +381,29 @@ export function GardenMap(props: {
     putArea(a);
     setSelected(a.id);
     setAdding(false);
+    setDrawing(null);
   };
+
+  /* ---------- Drawing a new area ---------- */
+  const startDraw = (kind: AreaKind) => { setAdding(false); setSelected(null); setPlanOpen(false); setMarks(null); setDrawing({ kind, tool: 'box', pts: [] }); };
+  const ids = list.map(a => a.id);
+  const placeDrawn = (a: Area) => { putArea(a); setSelected(a.id); setDrawing(null); setCursor(null); };
+  const finishPen = () => {
+    if (!drawing) return;
+    const a = shapeFromPen(drawing.kind, drawing.pts, ids);
+    if (a) placeDrawn(a);
+  };
+  useEffect(() => {
+    finishPenRef.current = finishPen;
+    boxDoneRef.current = (a: Area) => { if (drawing) placeDrawn({ ...a, id: newId(drawing.kind.replace(/\s+/g, '-'), ids) }); };
+    penTapRef.current = (p: Pt) => {
+      if (!drawing) return;
+      const slack = Math.max(CLOSE_CM, 16 / view.s);
+      if (PEN_KINDS[drawing.kind] === 'poly' && closes(drawing.pts, p, slack)) { finishPen(); return; }
+      setDrawing({ ...drawing, pts: [...drawing.pts, penPoint(drawing.pts, p, mods.current.ctrl)] });
+    };
+  });
+  const penNext = drawing?.tool === 'pen' && cursor ? penPoint(drawing.pts, cursor.at, cursor.free) : null;
 
   const planting = list.filter(isPlanting);
 
@@ -429,7 +507,7 @@ export function GardenMap(props: {
   ) : null;
 
   /* ---------- Trace a plan ---------- */
-  const openPlan = () => { setSelected(null); setAdding(false); setPlanError(undefined); setPlanOpen(o => !o); setMarks(null); };
+  const openPlan = () => { setSelected(null); setAdding(false); setDrawing(null); setPlanError(undefined); setPlanOpen(o => !o); setMarks(null); };
   const addPlan = async () => {
     if (!props.planImage || planBusy) return;
     setPlanBusy(true);
@@ -474,10 +552,15 @@ export function GardenMap(props: {
       onNorth={deg => saveNorth(turnNorth(deg, 0))} onClose={() => { setPlanOpen(false); setMarks(null); }} />
   );
 
-  const sheet = plantMode ? planter : planOpen ? planSheet : adding
-    ? <AddAreaSheet onAdd={add} onClose={() => setAdding(false)} />
+  const drawBar = drawing ? (
+    <DrawBar kind={drawing.kind} tool={drawing.tool} pts={drawing.pts} onTool={t => setDrawing({ ...drawing, tool: t, pts: [] })}
+      onFinish={finishPen} onUndo={() => setDrawing({ ...drawing, pts: drawing.pts.slice(0, -1) })} onTypical={() => add(drawing.kind)} onCancel={() => { setDrawing(null); setCursor(null); }} />
+  ) : null;
+
+  const sheet = plantMode ? planter : drawBar ?? (planOpen ? planSheet : adding
+    ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
-      garden={drawn} lat={props.lat} casters={props.casters} /> : null;
+      garden={drawn} lat={props.lat} casters={props.casters} /> : null);
 
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
@@ -503,11 +586,16 @@ export function GardenMap(props: {
                 <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={!plantMode && a.id === selected} clash={!plantMode && clashes.has(a.id)} plants={props.plantsIn?.[a.id]} fit={fits?.[a.id]} named={plantMode} />
               ))}
               {fits && planting.map(a => fits[a.id] && <FitLabel key={`fit-${a.id}`} area={a} view={view} fit={fits[a.id]} />)}
-              {sel && !plantMode && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
+              {sel && !plantMode && !drawing && <EdgeLengths area={draft?.id === sel.id ? draft : sel} toScreen={toScreen} />}
+              {sel && !plantMode && !drawing && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
+              {boxDraft && <AreaView area={boxDraft} view={view} selected clash={false} />}
+              {boxDraft && <EdgeLengths area={boxDraft} toScreen={toScreen} />}
+              {drawing?.tool === 'pen' && <PenLayer pts={drawing.pts} next={penNext} line={PEN_KINDS[drawing.kind] === 'line'} toScreen={toScreen} w={size.w} h={size.h}
+                closable={PEN_KINDS[drawing.kind] === 'poly' && canFinish(drawing.kind, drawing.pts)} />}
               {adjusting && plan && <PlanHandles plan={planDraft ?? plan} view={view} toScreen={toScreen} />}
               {marks && <ScaleMarks marks={marks} toScreen={toScreen} w={size.w} h={size.h} />}
-              {!planting.length && !planOpen && (
-                <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan ? { bottom: 24 } : { top: '35%' }]}>
+              {!planting.length && !planOpen && !drawing && !adding && (
+                <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || list.length ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>Draw your garden</Text>
                     <Text style={[text.muted, { textAlign: 'center' }]}>Add your first bed or pot, at its real size, where it is in your yard. Have a plan or a satellite screenshot? Trace over it.</Text>
@@ -525,7 +613,7 @@ export function GardenMap(props: {
             </View>
           </GestureDetector>
           <View pointerEvents="box-none" style={{ position: 'absolute', right: 12, top: 12, gap: 8 }}>
-            {!plantMode && <Tool label="Add" onPress={() => { setSelected(null); setPlanOpen(false); setMarks(null); setAdding(true); }}><Plus size={20} color={T.ink} /></Tool>}
+            {!plantMode && <Tool label="Add" on={adding || !!drawing} onPress={() => { setSelected(null); setPlanOpen(false); setMarks(null); setDrawing(null); setAdding(true); }}><Plus size={20} color={adding || drawing ? T.green : T.ink} /></Tool>}
             {!plantMode && <Tool label="Trace a plan and set north" onPress={openPlan} on={planOpen}><ImageSquare size={20} color={planOpen ? T.green : T.ink} /></Tool>}
             {!plantMode && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
             {!plantMode && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
@@ -617,7 +705,8 @@ const FILL: Partial<Record<AreaKind, [string, string]>> = {
   pot: [T.terracotta, T.soilEdge], vertical: [T.timber, T.ink], tree: [T.canopy, T.canopyEdge],
   house: [T.houseFill, T.ink2], shed: [T.houseFill, T.ink2], path: [T.pathFill, T.hair2], fence: [T.timber, T.timber], 'existing tree': [T.canopy, T.canopyEdge],
 };
-export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} cm across` : `${fmt(a.widthCm!)} × ${fmt(a.lengthCm!)}`);
+export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} cm across` : isDrawn(a) ? drawnWords(a) : `${fmt(a.widthCm!)} × ${fmt(a.lengthCm!)}`);
+const drawnWords = (a: Area) => (a.shape === 'line' && a.points ? `${fmt(lineLength(a.points))} long` : `about ${areaM2(a) < 10 ? areaM2(a).toFixed(1) : Math.round(areaM2(a))} m²`);
 const fmt = (cm: number) => (cm >= 100 ? `${Math.round(cm) / 100} m` : `${Math.round(cm)} cm`);
 
 function AreaView({ area, view, selected, clash, plants, fit, named }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean }) {
@@ -628,6 +717,27 @@ function AreaView({ area, view, selected, clash, plants, fit, named }: { area: A
   const label = area.name || KIND_WORD[area.kind];
   const showLabel = Math.min(W, H) > 22 && W > 50;
   const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed';
+  if (isDrawn(area) && area.points) {
+    // An outline or a line drawn with the pen: its points sit in the same rotated box as any other area.
+    const at = area.points.map(p => `${(p.x + h.x) * view.s},${(p.y + h.y) * view.s}`);
+    const line = area.shape === 'line';
+    const stroke = selected ? T.green : line ? T.timber : edge;
+    return (
+      <View pointerEvents="none" accessibilityRole="button" accessibilityLabel={`${label}, ${drawnWords(area)}`} accessibilityState={{ selected }}
+        style={{ position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H, transform: [{ rotate: `${area.rotation}deg` }], overflow: 'visible' }}>
+        <Svg width={W} height={H} style={{ overflow: 'visible' } as object}>
+          {line
+            ? <Path d={`M${at.join(' L')}`} fill="none" stroke={stroke} strokeWidth={Math.max(selected ? 4 : 3, LINE_CM * view.s)} strokeLinecap="round" strokeLinejoin="round" />
+            : <Path d={`M${at.join(' L')} Z`} fill={fill} fillOpacity={0.85} stroke={stroke} strokeWidth={selected ? 2.5 : 1.5} strokeLinejoin="round" />}
+        </Svg>
+        {showLabel && !line && (
+          <View style={{ position: 'absolute', left: 0, right: 0, top: H / 2 - 9, alignItems: 'center' }}>
+            <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 16, color: T.ink }}>{label}</Text>
+          </View>
+        )}
+      </View>
+    );
+  }
   return (
     <View pointerEvents="none" accessibilityRole="button" accessibilityLabel={`${label}, ${sizeWords(area)}${plants?.length ? `, ${plants.length} plants` : ''}`} accessibilityState={{ selected }}
       style={{
@@ -691,6 +801,49 @@ function Handles({ area, view, toScreen, dragging }: { area: Area; view: View2; 
           <Text style={text.small}>{sizeWords(area)}{area.rotation ? ` · ${Math.round(area.rotation)}°` : ''}</Text>
         </View>
       )}
+    </>
+  );
+}
+
+/* ---------- Side lengths: on the selected area, the box being drawn, and the pen's sides ---------- */
+function LengthTag({ at, cm }: { at: Pt; cm: number }) {
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: at.x - 40, top: at.y - 10, width: 80, alignItems: 'center' }}>
+      <View style={{ backgroundColor: T.card, borderRadius: 8, paddingHorizontal: 5, borderWidth: 1, borderColor: T.hair2 }}>
+        <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 11, lineHeight: 16, color: T.ink }}>{fmt(cm)}</Text>
+      </View>
+    </View>
+  );
+}
+/** A tag on each side long enough on screen to carry one (36 px). */
+function sideTags(pts: Pt[], closed: boolean, toScreen: (p: Pt) => Pt) {
+  const sides = pts.slice(1).map((p, i) => [pts[i], p] as const);
+  if (closed && pts.length >= 3) sides.push([pts[pts.length - 1], pts[0]]);
+  return sides.map(([a, b], i) => {
+    const sa = toScreen(a), sb = toScreen(b);
+    if (Math.hypot(sb.x - sa.x, sb.y - sa.y) < 36) return null;
+    return <LengthTag key={i} at={{ x: (sa.x + sb.x) / 2, y: (sa.y + sb.y) / 2 }} cm={Math.hypot(b.x - a.x, b.y - a.y)} />;
+  });
+}
+function EdgeLengths({ area, toScreen }: { area: Area; toScreen: (p: Pt) => Pt }) {
+  const o = outline(area);
+  if (o) return <>{sideTags(o, area.shape === 'poly', toScreen)}</>;
+  if (area.shape === 'circle') return <LengthTag at={toScreen({ x: area.x, y: area.y + area.diameterCm! / 2 })} cm={area.diameterCm!} />;
+  const cs = corners(area);
+  return <>{sideTags([cs[3], cs[0], cs[1]], false, toScreen)}</>;
+}
+
+/** The pen at work: corners so far, the side it would draw next, and the first corner ringed when tapping it closes the outline. */
+function PenLayer({ pts, next, line, closable, toScreen, w, h }: { pts: Pt[]; next: Pt | null; line: boolean; closable: boolean; toScreen: (p: Pt) => Pt; w: number; h: number }) {
+  const at = pts.map(toScreen), n = next && pts.length ? toScreen(next) : null;
+  return (
+    <>
+      <Svg pointerEvents="none" width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+        {at.length > 1 && <Path d={`M${at.map(p => `${p.x},${p.y}`).join(' L')}`} fill="none" stroke={T.green} strokeWidth={line ? 4 : 2.5} strokeLinejoin="round" strokeLinecap="round" />}
+        {n && <Line x1={at[at.length - 1].x} y1={at[at.length - 1].y} x2={n.x} y2={n.y} stroke={T.green} strokeWidth={2} strokeDasharray="6 4" />}
+        {at.map((p, i) => <Circle key={i} cx={p.x} cy={p.y} r={i === 0 && closable ? 10 : 5} fill={i === 0 && closable ? T.goSoft : T.white} stroke={T.green} strokeWidth={2.5} />)}
+      </Svg>
+      {sideTags(next && pts.length ? [...pts, next] : pts, false, toScreen)}
     </>
   );
 }
