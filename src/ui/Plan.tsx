@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Circle, G, Line, Rect } from 'react-native-svg';
 import { ArrowLeft, BookOpen, CalendarPlus, CaretRight, Copy, House, ListChecks, Plant as PlantIcon, CalendarBlank } from 'phosphor-react-native';
 import type { Climate, Cycle, Plant } from '../domain/types';
@@ -13,6 +13,7 @@ import { Bed } from './Bed';
 import { Account } from './Account';
 import { calendarLink, dateOfWeek, shortDate, todayWeek } from './util';
 import { F, T, card, chip, go, goText, quiet, quietText, round, text, tileIcon } from './theme';
+import { useScreenWidth } from './kit';
 
 type Pane = 'plants' | 'plan' | 'guides';
 
@@ -28,7 +29,8 @@ export function Plan(props: {
   onFamily?: () => void; familyLine?: string;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
-  const { width } = useWindowDimensions();
+  // The width beside the dashboard sidebar (the whole window on a phone).
+  const width = useScreenWidth();
   const wide = width >= 1000;
   const [pane, setPane] = useState<Pane>(selected.length ? 'plan' : 'plants');
   const [week, setWeek] = useState(todayWeek());

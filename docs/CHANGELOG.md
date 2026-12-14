@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Today, Plan and Learn on bigger screens
+
+- On a computer or tablet:
+  - **Today** has two columns: today's and this week's jobs and what's ready to pick on the left; coming up, your own jobs and the journal on the right.
+  - **Learn** has the beginner course and how-tos on the left, and crop guides (with search) and tips on the right.
+  - **Plan** now fits beside the sidebar, where it used to run off the right-hand edge.
+- Phones are unchanged.
+
 ## Unreleased: garlic in autumn, and chilli
 
 - **Garlic** is now only suggested for planting from the start of your postcode's autumn into winter, never in spring or summer. Before, it could be planted in any week in Melbourne. Sources say garlic needs a cool growing season, and late plantings give small bulbs.
