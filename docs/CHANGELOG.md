@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: measure and snap on the garden map
+
+- **Distance lines:** while you drag or size a bed, dashed lines show the gap to the nearest thing on each side, such as the path between two beds or how far a bed is from the fence. It snaps as you drag, so what you see is where it lands.
+- **Snapping menu** (the magnet on the map): switch snapping to the 10 cm grid, to other shapes' edges and corners, and the pen's right angles on or off. Hold Ctrl to place one thing freely. Drawn corners and box ends catch on other shapes' corners nearby.
+- **Ruler:** drag on the map to measure. Measurements stay until you clear them or put the ruler away.
+
 ## Unreleased: draw your garden by dragging, and with a pen
 
 - Garden map: pick what to add, then **drag it out on the map** from corner to corner (across, for pots, grow bags and trees). Hold Shift for a square, Alt to draw from the middle. "Add one at a typical size instead" still works.

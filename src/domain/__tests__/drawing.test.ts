@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { boxFrom, canFinish, closes, penPoint, shapeFromPen, sideLengths, tooSmall } from '../drawing';
-import { Area, type Garden, areaAt, areaM2, bounds, contains, resizeArea, setSize } from '../gardenMap';
+import { Area, type Garden, SNAP_NONE, areaAt, areaM2, bounds, contains, resizeArea, setSize } from '../gardenMap';
 import { shaded } from '../shade';
 
 describe('drag to draw', () => {
@@ -33,7 +33,7 @@ describe('the pen', () => {
     const c = penPoint([a, b], { x: 1030, y: 596 }); // nearly straight down
     expect(c).toEqual({ x: 1000, y: 600 });
     // Free (Ctrl): exactly where tapped.
-    expect(penPoint([a, b], { x: 1030.4, y: 596 }, true)).toEqual({ x: 1030, y: 596 });
+    expect(penPoint([a, b], { x: 1030.4, y: 596 }, SNAP_NONE)).toEqual({ x: 1030, y: 596 });
     // A real angle stays: 30° isn't near a right angle.
     const d = penPoint([a], { x: 866, y: 500 });
     expect(Math.round(Math.hypot(d.x, d.y))).toBe(1000);
