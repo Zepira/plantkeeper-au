@@ -31,6 +31,8 @@ import { canPickPlan } from './planFile';
 import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type FollowUp, type PanelRow, PlantsPanel } from './PlantsPanel';
 import { ToolRail } from './ToolRail';
+import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
+import { bedYear, familyBefore, gapCrops, shiftBar } from '../domain/yearPlan';
 import { Tray } from './Tray';
 import { followOn } from '../domain/arrange';
 import { nextCrops, startWithin } from '../domain/nextCrop';
@@ -138,6 +140,9 @@ export function GardenMap(props: {
   const [adding, setAdding] = useState(false);
   const [mode, setMode] = useState<'draw' | 'plant'>(props.startPlanting ? 'plant' : 'draw');
   const [armed, setArmed] = useState<string | null>(null);
+  // The garden's year (Y2): the map or the year timeline, and the bar or gap picked on it.
+  const [canvasMode, setCanvasMode] = useState<'map' | 'year'>('map');
+  const [yearPick, setYearPick] = useState<YearPick>(null);
   // The day plants go in from: today unless the person steps it on (the plantings may load after the map opens).
   const [pickedFrom, setFrom] = useState<ISODate | null>(null);
   const from = pickedFrom ?? props.place?.today ?? '';
@@ -880,6 +885,87 @@ export function GardenMap(props: {
     <View style={{ padding: 16 }}><Text style={text.small}>Add your postcode in Settings to plan what goes in each bed.</Text></View>
   );
 
+  /* ---------- The garden's year ---------- */
+  const yearFrom = place?.today ?? '', yearTo = place ? addDays(place.today, 365) : '';
+  const yearRows = useMemo<YearRow[]>(() => (place && canvasMode === 'year'
+    ? planting.map(a => ({ area: a, ...bedYear(a, place.input.plantings, place.input.records, place.input.climate, yearFrom, yearTo) }))
+    : []), [place, canvasMode, planting, yearFrom, yearTo]);
+  const yearDetail = (() => {
+    if (!place || !placeInput || !yearPick) return null;
+    const { plantings, records, climate } = place.input;
+    if (yearPick.kind === 'bar') {
+      const bar = yearRows.flatMap(row => row.bars).find(b => b.key === yearPick.key);
+      const a = bar && areas[bar.plantings[0].areaId];
+      if (!bar || !a) return null;
+      const r = bar.record, ids = new Set(bar.plantings.map(p => p.id));
+      const bed = a.name || KIND_WORD[a.kind].toLowerCase();
+      const earlier = shiftBar(bar.plantings, r, climate, -1), later = shiftBar(bar.plantings, r, climate, 1);
+      const move = (qs: Planting[] | null) => {
+        if (!qs) return;
+        const byId = new Map(qs.map(q => [q.id, q]));
+        place.setPlantings(plantings.map(x => byId.get(x.id) ?? x));
+        // The bar's key follows its new planting day.
+        setYearPick({ kind: 'bar', key: `${a.id}|${r.id}|${qs[0].plantedOn}` });
+      };
+      return (
+        <View style={[card, { padding: 16, gap: 10 }]}>
+          <Text style={text.h2}>{r.identity.names.au}{bar.count > 1 ? ` ×${bar.count}` : ''}</Text>
+          <Text style={text.body}>In the {bed} from {short(bar.start)} until about {short(bar.end)}.</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            <Pressable onPress={() => move(earlier)} disabled={!earlier} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, opacity: earlier ? 1 : 0.4 }]}>
+              <CaretLeft size={16} color={T.ink} /><Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.ink }}>A week earlier</Text>
+            </Pressable>
+            <Pressable onPress={() => move(later)} disabled={!later} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, opacity: later ? 1 : 0.4 }]}>
+              <Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.ink }}>A week later</Text><CaretRight size={16} color={T.ink} />
+            </Pressable>
+          </View>
+          {(!earlier || !later) && <Text style={text.small}>It can only move within its planting window for your postcode.</Text>}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            <Pressable onPress={() => props.onPlan(a.id)} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.goSoft }]}>
+              <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.green }}>Open the {bed}</Text>
+            </Pressable>
+            <Pressable onPress={() => { place.setPlantings(plantings.filter(x => !ids.has(x.id))); setYearPick(null); setToast({ text: `Took the ${r.identity.names.au.toLowerCase()} out of the ${bed}.`, undo: plantings }); }}
+              accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.redSoft }]}>
+              <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.red }}>Take it out</Text>
+            </Pressable>
+          </View>
+        </View>
+      );
+    }
+    const a = areas[yearPick.areaId];
+    if (!a) return null;
+    const gap = yearPick.gap, bed = a.name || KIND_WORD[a.kind].toLowerCase();
+    const fam = familyBefore(a, plantings, records, climate, gap.start);
+    const crops = gapCrops(catalogueList, a, climate, gap, { afterFamily: fam, planned: place.wants.map(w => w.plantId) });
+    const fillWith = (id: string, plantOn: ISODate) => {
+      // Fill the free ground with it (as many as fit), going in on its first good day in the gap.
+      const res = addToArea({ ...placeInput, from: plantOn }, a, id, 60);
+      const name = records[id].identity.names.au;
+      if (!res.units) { setToast({ text: `${name} won't go in the ${bed} then: ${res.why ?? 'no room'}.` }); return; }
+      place.setPlantings(res.plantings);
+      setYearPick(null);
+      setToast({ text: `${name} goes in the ${bed} from ${short(plantOn)}.`, undo: plantings });
+    };
+    return (
+      <View style={[card, { padding: 16, gap: 10 }]}>
+        <Text style={text.h2}>The {bed} is free</Text>
+        <Text style={text.body}>From {short(gap.start)} to {short(gap.end)}, about {Math.round(gap.days / 7)} weeks.</Text>
+        {crops.length ? (
+          <>
+            <Text style={text.small}>Crops that can go in then and give a first pick before it ends{fam ? `, not from the same family as the crop before` : ''}. Yours first.</Text>
+            {crops.map(c => (
+              <Pressable key={c.record.id} onPress={() => fillWith(c.record.id, c.plantOn)} accessibilityRole="button" accessibilityLabel={`Fill the ${bed} with ${c.record.identity.names.au} from ${short(c.plantOn)}`}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, paddingHorizontal: 10, borderRadius: 12, backgroundColor: T.tile }}>
+                <Text style={[text.strong, { flex: 1 }]}>{c.record.identity.names.au}</Text>
+                <Text style={text.small}>from {short(c.plantOn)}</Text>
+              </Pressable>
+            ))}
+          </>
+        ) : <Text style={text.small}>Nothing in the catalogue fits this stretch here: it may be too short, or the wrong season for this bed.</Text>}
+      </View>
+    );
+  })();
+
   const drawBar = drawing ? (
     <DrawBar kind={drawing.kind} tool={drawing.tool} pts={drawing.pts} onTool={t => setDrawing({ ...drawing, tool: t, pts: [] })}
       onFinish={finishPen} onUndo={() => setDrawing({ ...drawing, pts: drawing.pts.slice(0, -1) })} onTypical={() => add(drawing.kind)} onCancel={() => { setDrawing(null); setCursor(null); }} />
@@ -988,19 +1074,28 @@ export function GardenMap(props: {
 
   /* ---------- The workspace on wide screens: tools, the map with the months under it, plants (or what's selected) ---------- */
   if (desk) {
-    const detail = rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
-      : sel ? sheet : plantsPanel);
+    const detail = (canvasMode === 'year' ? yearDetail : null) ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
+      : sel && canvasMode === 'map' ? sheet : plantsPanel);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
-          right={<Text style={text.small}>{planting.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>} />
+          right={(
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Text style={text.small}>{planting.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
+              {place && <ModeSwitch mode={canvasMode} onMode={m => { setCanvasMode(m); setYearPick(null); }} />}
+            </View>
+          )} />
         <View style={{ flex: 1, flexDirection: 'row' }}>
           <ToolRail drawing={drawing?.kind ?? null} onDraw={k => (drawing?.kind === k ? setDrawing(null) : startDraw(k))}
             ruling={ruling} onRuler={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}
             under={planOpen} onUnder={openPlan} snaps={snaps} setSnaps={setSnaps} />
           <View style={{ flex: 1 }}>
-            <View style={{ flex: 1, paddingTop: 0 }}>{canvasEl}</View>
-            {place && <MonthBar today={place.today} value={from} onChange={d => { setFrom(d === place.today ? null : d); setArmed(null); }} />}
+            <View style={{ flex: 1, paddingTop: 0 }}>
+              {canvasMode === 'year' && place
+                ? <YearTimeline rows={yearRows} from={yearFrom} to={yearTo} pick={yearPick} onPick={setYearPick} onMonth={d => { setFrom(d === place.today ? null : d); setCanvasMode('map'); setYearPick(null); }} />
+                : canvasEl}
+            </View>
+            {place && canvasMode === 'map' && <MonthBar today={place.today} value={from} onChange={d => { setFrom(d === place.today ? null : d); setArmed(null); }} />}
           </View>
           <View style={{ width: 360, padding: 12, paddingLeft: 0, gap: 8 }}>
             {/* Moves and fills report here even when a bed is selected (the plants panel shows its own). */}
@@ -1038,6 +1133,17 @@ export function GardenMap(props: {
       )}
     </View>
   );
+}
+
+/* ---------- Map or year ---------- */
+function ModeSwitch({ mode, onMode }: { mode: 'map' | 'year'; onMode: (m: 'map' | 'year') => void }) {
+  const seg = (m: 'map' | 'year', label: string) => (
+    <Pressable key={m} onPress={() => onMode(m)} accessibilityRole="tab" accessibilityState={{ selected: mode === m }}
+      style={{ height: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', backgroundColor: mode === m ? T.green : 'transparent' }}>
+      <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: mode === m ? T.white : T.ink }}>{label}</Text>
+    </Pressable>
+  );
+  return <View accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: T.fill }}>{seg('map', 'Map')}{seg('year', 'Year')}</View>;
 }
 
 /* ---------- Plant your beds: how well a bed suits the plant picked up ---------- */
