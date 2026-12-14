@@ -32,6 +32,7 @@ import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type FollowUp, type PanelRow, PlantsPanel } from './PlantsPanel';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
+import { MonthLists, PictureView } from './PictureView';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
 import { planYear } from '../domain/planYear';
 import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
@@ -143,7 +144,7 @@ export function GardenMap(props: {
   const [mode, setMode] = useState<'draw' | 'plant'>(props.startPlanting ? 'plant' : 'draw');
   const [armed, setArmed] = useState<string | null>(null);
   // The garden's year (Y2): the map or the year timeline, and the bar or gap picked on it.
-  const [canvasMode, setCanvasMode] = useState<'map' | 'year'>('map');
+  const [canvasMode, setCanvasMode] = useState<CanvasMode>('map');
   const [yearPick, setYearPick] = useState<YearPick>(null);
   // The day plants go in from: today unless the person steps it on (the plantings may load after the map opens).
   const [pickedFrom, setFrom] = useState<ISODate | null>(null);
@@ -1124,7 +1125,10 @@ export function GardenMap(props: {
 
   /* ---------- The workspace on wide screens: tools, the map with the months under it, plants (or what's selected) ---------- */
   if (desk) {
-    const detail = (canvasMode === 'year' ? yearDetail : null) ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
+    const lists = canvasMode === 'picture' && place
+      ? <MonthLists garden={drawn} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} today={place.today} day={from} />
+      : null;
+    const detail = lists ?? (canvasMode === 'year' ? yearDetail : null) ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
       : sel && canvasMode === 'map' ? sheet : plantsPanel);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
@@ -1141,7 +1145,10 @@ export function GardenMap(props: {
             under={planOpen} onUnder={openPlan} snaps={snaps} setSnaps={setSnaps} />
           <View style={{ flex: 1 }}>
             <View style={{ flex: 1, paddingTop: 0 }}>
-              {canvasMode === 'year' && place
+              {canvasMode === 'picture' && place
+                ? <PictureView garden={drawn} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} lat={props.lat}
+                  casters={props.casters} sun={sun} today={place.today} day={from} setDay={d => setFrom(d === place.today ? null : d)} />
+                : canvasMode === 'year' && place
                 ? <YearTimeline rows={yearRows} from={yearFrom} to={yearTo} pick={yearPick} onPick={setYearPick} onMonth={d => { setFrom(d === place.today ? null : d); setCanvasMode('map'); setYearPick(null); }} />
                 : canvasEl}
             </View>
@@ -1185,15 +1192,16 @@ export function GardenMap(props: {
   );
 }
 
-/* ---------- Map or year ---------- */
-function ModeSwitch({ mode, onMode }: { mode: 'map' | 'year'; onMode: (m: 'map' | 'year') => void }) {
-  const seg = (m: 'map' | 'year', label: string) => (
+/* ---------- Map, picture or year ---------- */
+type CanvasMode = 'map' | 'picture' | 'year';
+function ModeSwitch({ mode, onMode }: { mode: CanvasMode; onMode: (m: CanvasMode) => void }) {
+  const seg = (m: CanvasMode, label: string) => (
     <Pressable key={m} onPress={() => onMode(m)} accessibilityRole="tab" accessibilityState={{ selected: mode === m }}
       style={{ height: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', backgroundColor: mode === m ? T.green : 'transparent' }}>
       <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: mode === m ? T.white : T.ink }}>{label}</Text>
     </Pressable>
   );
-  return <View accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: T.fill }}>{seg('map', 'Map')}{seg('year', 'Year')}</View>;
+  return <View accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: T.fill }}>{seg('map', 'Map')}{seg('picture', 'Picture')}{seg('year', 'Year')}</View>;
 }
 
 /* ---------- Plant your beds: how well a bed suits the plant picked up ---------- */

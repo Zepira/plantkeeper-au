@@ -70,6 +70,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Tell me what I need (U4b): foods with no yield figure get a set number to start (two of an annual, one of a perennial). Fruit trees (apple, lemon, lime), coriander, mint, oregano, rosemary, sage and thyme all fall back on it. A per-plant figure for each would let it size them properly.
 - Tell me what I need: rounds a year (`cropsAYear`) come from the climate's planting window and daysToFirstPick + pickWeeks. For crops picked over a long season (tomato, zucchini), a second round late in the window may be optimistic; check against a regional calendar.
 
+- Picture view (U5): plants are drawn growing from a quarter of their spacing at planting to full size at the first pick, with flowers 21 days before it. Both are assumptions; a per-plant "days to flower" and mature spread would make the picture truer.
+
 ## Yields and forecasts (M5)
 
 - 25 of 51 plants now have a `yield` block (11 added 13 Dec 2026, plus the new cabbage), all low confidence. The new ones come mostly from UVM's per-acre commercial figures, which understate intensive beds, plus Cornell, LSU and Queensland DAF (garlic).

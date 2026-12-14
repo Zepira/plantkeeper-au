@@ -18,6 +18,8 @@ export const T = {
   chartFed: '#23804F', chartSpare: '#86C06B',
   // Plant your beds: how well a bed suits the crop picked up (good uses green and goSoft).
   amber: '#9A5B0C', amberSoft: 'rgba(154,91,12,0.16)', noSoft: 'rgba(29,29,31,0.18)',
+  // The picture view (U5): flowers on a plant, and shadows on the ground.
+  bloom: '#F2CF5B', picShadow: 'rgba(39,50,44,0.28)',
   glass75: 'rgba(255,255,255,0.75)', glass60: 'rgba(255,255,255,0.6)', glass45: 'rgba(255,255,255,0.45)',
 };
 
