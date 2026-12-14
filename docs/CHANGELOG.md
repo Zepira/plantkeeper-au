@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: planning by season
+
+- The plants panel on the garden workspace now plans **by season**. Seasons are worked out from your postcode's own climate: summer and winter are the warmest and coldest 13 weeks, with spring and autumn between. Chips for the next four seasons sit at the top, and the month you pick under the map also chooses its season.
+- Counts are for that season: "1 of 1" means one is growing at some point in the season. A summer zucchini no longer counts towards next winter, and a crop that's still in the ground counts for each season it's growing in.
+- Crops that can't grow that season move to **Out of season**, with when they can next go in. "Later this season" shows those whose planting day comes later in the season. "Growing this season" shows what's covered.
+- **Fill my garden** fills for the season you're looking at, so filling in winter plants only what can go in during winter.
+
 ## Unreleased: the garden's year
 
 - **Map | Year** in the garden workspace (bigger screens). **Year** shows each bed and pot as a row across the next twelve months. Each crop is a bar from going in to coming out, with ×count, and crops that overlap in time sit one above the other.

@@ -21,7 +21,11 @@ export interface PanelRow {
   record: PlantRecord; wanted: number; placed: number; left: number;
   /** Can start within the month picked (its next planting day), or the next day it can start later in the year. */
   startsOn: ISODate | null; nextStart: ISODate | null;
+  /** Planning by season: it doesn't grow in this season (nothing to plant; shown with when it's next possible). */
+  outOfSeason?: boolean;
 }
+export interface SeasonTab { id: string; start: ISODate; end: ISODate }
+const SEASON_WORD: Record<string, string> = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', wet: 'The wet', dry: 'The dry' };
 export interface FollowUp { key: string; text: string; options: { record: PlantRecord; plantOn: ISODate }[]; pick: (i: number) => void }
 
 /** A plant's icon on a tint of its own colour. */
@@ -40,6 +44,8 @@ export function PlantsPanel(props: {
   monthLabel: string; rows: PanelRow[]; armed: string | null; onArm: (id: string | null) => void;
   onFill: () => void; onSetCount: (id: string, n: number) => void; onAdd: (id: string) => void;
   catalogue: PlantRecord[]; followUps: FollowUp[]; toast?: React.ReactNode;
+  /** Planning by season: the season of the month picked, the four seasons ahead, and picking one. */
+  season?: SeasonTab; seasons?: SeasonTab[]; onSeason?: (start: ISODate) => void;
   /** Dragging a plant out of the panel onto the map (window coordinates). */
   drag?: { onStart: () => void; onMove: (id: string, x: number, y: number) => void; onDrop: (id: string, x: number, y: number) => void };
   /** After Fill my garden: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
@@ -47,11 +53,27 @@ export function PlantsPanel(props: {
 }) {
   const now = props.rows.filter(r => r.left > 0 && r.startsOn);
   const later = props.rows.filter(r => r.left > 0 && !r.startsOn);
-  const done = props.rows.filter(r => r.left === 0);
+  const done = props.rows.filter(r => r.left === 0 && !r.outOfSeason);
+  const out = props.rows.filter(r => r.outOfSeason);
+  const seasonWord = props.season ? SEASON_WORD[props.season.id] ?? props.season.id : null;
   const toGo = now.reduce((n, r) => n + r.left, 0);
   return (
     <View style={[card, { padding: 16, gap: 10, flex: 1 }]}>
-      <Text style={text.h2}>Plants for {props.monthLabel}</Text>
+      {props.seasons && props.seasons.length > 0 && (
+        <View accessibilityRole="tablist" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {props.seasons.map(x => {
+            const on = props.season?.start === x.start;
+            return (
+              <Pressable key={x.start} onPress={() => props.onSeason?.(x.start)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+                accessibilityLabel={`${SEASON_WORD[x.id] ?? x.id}: ${short(x.start)} to ${short(x.end)}`}
+                style={[chip, { height: 34, paddingHorizontal: 12, backgroundColor: on ? T.green : T.tile }]}>
+                <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: on ? T.white : T.ink }}>{SEASON_WORD[x.id] ?? x.id}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+      <Text style={text.h2}>{seasonWord ? `${seasonWord}: ${short(props.season!.start)} – ${short(props.season!.end)}` : `Plants for ${props.monthLabel}`}</Text>
       <Text style={text.small}>
         {props.rows.length
           ? `${toGo ? `${toGo} to plant now. ` : 'Nothing more to plant this month. '}Drag one onto a bed or pot garden, or tap it then tap a bed: each bed says how well it suits it.`
@@ -101,10 +123,18 @@ export function PlantsPanel(props: {
             </View>
           </View>
         ))}
-        {later.length > 0 && <Label>Later in the year</Label>}
+        {later.length > 0 && <Label>{seasonWord ? 'Later this season' : 'Later in the year'}</Label>}
         {later.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} drag={props.drag} />)}
-        {done.length > 0 && <Label>All in</Label>}
+        {done.length > 0 && <Label>{seasonWord ? 'Growing this season' : 'All in'}</Label>}
         {done.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} drag={props.drag} />)}
+        {out.length > 0 && (
+          <View style={{ gap: 4, marginTop: 4 }}>
+            <Label>Out of season</Label>
+            <Text style={text.small}>
+              {out.map(r => `${r.record.identity.names.au}${r.nextStart ? ` (next from ${short(r.nextStart)})` : ''}`).join(', ')}
+            </Text>
+          </View>
+        )}
         <AddPlant catalogue={props.catalogue} have={new Set(props.rows.map(r => r.record.id))} onAdd={props.onAdd} />
       </ScrollView>
     </View>
@@ -124,7 +154,7 @@ function Row({ r, armed, onArm, onSetCount, drag }: {
     onUpdate: e => drag?.onMove(r.record.id, e.absoluteX, e.absoluteY),
     onDeactivate: e => drag?.onDrop(r.record.id, e.absoluteX, e.absoluteY),
   });
-  const when = r.left === 0 ? 'All in' : r.startsOn ? `Plant from ${short(r.startsOn)}` : r.nextStart ? `Next from ${short(r.nextStart)}` : 'Not in season here';
+  const when = r.left === 0 ? 'All in' : r.startsOn ? `Plant from ${short(r.startsOn)}` : r.nextStart ? `Plant from ${short(r.nextStart)}` : 'Not in season here';
   const pct = r.wanted ? Math.min(1, r.placed / r.wanted) : 0;
   return (
     // A plain View for the drag (gesture-handler on the web doesn't capture the pointer on role="button" elements).
