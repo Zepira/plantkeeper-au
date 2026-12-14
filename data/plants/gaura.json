@@ -168,6 +168,10 @@
     "plantingSize": {
       "pot": "140mm"
     },
+    "model": {
+      "id": "gaura",
+      "stages": ["young", "half", "mature"]
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Oenothera_lindheimeri_146641318.jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Oenothera_lindheimeri_146641318.jpg/500px-Oenothera_lindheimeri_146641318.jpg",

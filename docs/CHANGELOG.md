@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for agapanthus, gaura, hellebore, roses and camellia (catalogue)
+
+- Catalogue: dwarf agapanthus, gaura, hellebore, floribunda and hybrid tea roses and sasanqua camellia (with clipped round and square shapes) now name their garden bed planner 3D models (`look.model`).
+
 ## Unreleased: twelve more garden plants (catalogue)
 
 - Catalogue: hydrangea, catmint, seaside daisy, lamb's ears, Japanese windflower, daylily, Japanese maple, loropetalum, common tussock-grass, coneflower, lilly pilly and Magnolia 'Little Gem': popular Melbourne garden plants with look data for the garden bed planner. Drafted by Claude from RHS, Botanic Gardens SA Plant Selector+ and ASPCA; unverified, no reference photos yet.
