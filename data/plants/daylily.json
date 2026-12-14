@@ -180,6 +180,12 @@
     "model": {
       "id": "daylily",
       "stages": ["young", "half", "mature"]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Hemerocallis_'Endless_Heart'_6_2021_Dily-_(51267318327).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Hemerocallis_%27Endless_Heart%27_6_2021_Dily-_%2851267318327%29.jpg/500px-Hemerocallis_%27Endless_Heart%27_6_2021_Dily-_%2851267318327%29.jpg",
+      "author": "F. D. Richards",
+      "licence": "CC BY-SA 2.0"
     }
   },
   "provenance": {

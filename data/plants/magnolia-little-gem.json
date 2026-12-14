@@ -174,6 +174,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "300mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_001.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Magnolia_grandiflora_001.jpg/500px-Magnolia_grandiflora_001.jpg",
+      "author": "H. Zell",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

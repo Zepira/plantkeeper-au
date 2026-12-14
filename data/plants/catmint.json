@@ -189,6 +189,12 @@
     "model": {
       "id": "catmint",
       "stages": ["young", "half", "mature"]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Nepeta_%C3%97_faassenii_(Faassen's_catmint),_catmint_forming_a_mound_of_grey-green_leaves_and_many_lavender-blue_flower_spikes_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nepeta_%C3%97_faassenii_%28Faassen%27s_catmint%29%2C_catmint_forming_a_mound_of_grey-green_leaves_and_many_lavender-blue_flower_spikes_%28SaatPilot%29.jpg/500px-Nepeta_%C3%97_faassenii_%28Faassen%27s_catmint%29%2C_catmint_forming_a_mound_of_grey-green_leaves_and_many_lavender-blue_flower_spikes_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
     }
   },
   "provenance": {

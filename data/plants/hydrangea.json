@@ -181,6 +181,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla--ilouque--CC-BY.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Hydrangea_macrophylla--ilouque--CC-BY.jpg/500px-Hydrangea_macrophylla--ilouque--CC-BY.jpg",
+      "author": "Clarke S.",
+      "licence": "CC BY 4.0"
     }
   },
   "provenance": {

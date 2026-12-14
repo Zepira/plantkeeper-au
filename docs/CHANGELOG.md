@@ -6,6 +6,10 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - Catalogue: dwarf agapanthus, gaura, hellebore, floribunda and hybrid tea roses, sasanqua camellia and lilly pilly (both with clipped round and square shapes), tussock-grass, daylily, catmint and loropetalum now name their garden bed planner 3D models (`look.model`).
 
+## Unreleased: reference photos for the 12 Melbourne plants (catalogue)
+
+- Catalogue: the 12 Melbourne garden plants (hydrangea, catmint, seaside daisy and the rest) now carry a Wikimedia Commons reference photo (`look.photo`) with its credit, like the other plants.
+
 ## Unreleased: twelve more garden plants (catalogue)
 
 - Catalogue: hydrangea, catmint, seaside daisy, lamb's ears, Japanese windflower, daylily, Japanese maple, loropetalum, common tussock-grass, coneflower, lilly pilly and Magnolia 'Little Gem': popular Melbourne garden plants with look data for the garden bed planner. Drafted by Claude from RHS, Botanic Gardens SA Plant Selector+ and ASPCA; unverified, no reference photos yet.

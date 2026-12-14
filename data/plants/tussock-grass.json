@@ -169,6 +169,12 @@
     "model": {
       "id": "tussock-grass",
       "stages": ["young", "half", "mature"]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Poa_labillardierei_plant2_(8365576111).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Poa_labillardierei_plant2_%288365576111%29.jpg/500px-Poa_labillardierei_plant2_%288365576111%29.jpg",
+      "author": "Harry Rose",
+      "licence": "CC BY 2.0"
     }
   },
   "provenance": {

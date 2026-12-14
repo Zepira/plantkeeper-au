@@ -166,6 +166,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "300mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Acer-palmatum-Seigen-Madrid.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Acer-palmatum-Seigen-Madrid.jpg/500px-Acer-palmatum-Seigen-Madrid.jpg",
+      "author": "Acediscovery",
+      "licence": "CC BY 4.0"
     }
   },
   "provenance": {
