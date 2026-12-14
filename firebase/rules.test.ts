@@ -3,10 +3,11 @@ import path from 'node:path';
 
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
+import { deleteObject, getBytes, ref, uploadBytes } from 'firebase/storage';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 /*
- * The rules in firestore.rules (our NEW blocks only; merged into the shared project's rules by hand, docs/DEPLOY.md).
+ * The rules in firestore.rules and storage.rules (our NEW blocks only; merged into the shared project's rules by hand, docs/DEPLOY.md).
  * Runs on the emulator: npm run test:rules.
  */
 let env: RulesTestEnvironment;
@@ -14,10 +15,11 @@ beforeAll(async () => {
   env = await initializeTestEnvironment({
     projectId: 'demo-plantkeeper',
     firestore: { rules: fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8'), host: '127.0.0.1', port: 8085 },
+    storage: { rules: fs.readFileSync(path.join(__dirname, '..', 'storage.rules'), 'utf8'), host: '127.0.0.1', port: 9199 },
   });
 });
 afterAll(() => env.cleanup());
-beforeEach(() => env.clearFirestore());
+beforeEach(async () => { await env.clearFirestore(); await env.clearStorage(); });
 
 const plan = { name: 'My garden', postcode: '3175', garden: { kind: 'bed', size: 3, sill: 90, pot: 30, pots: 3 }, selected: ['tomato'], counts: { tomato: 1 } };
 const as = (uid: string | null) => (uid ? env.authenticatedContext(uid) : env.unauthenticatedContext()).firestore();
@@ -90,6 +92,13 @@ describe('users/{uid}/gardens', () => {
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, owner: 'bob' }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, name: '' }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, areas: [] }));
+  });
+  it('keeps where the plan image lies, pointing only into the owner’s own garden folder', async () => {
+    const planImage = { path: 'plantkeeper-au/users/ann/gardens/garden-1/plan-1734000000000.jpg', pxW: 2000, pxH: 1500, x: 0, y: 0, widthCm: 1800, rotation: 0, opacity: 0.6, locked: false };
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, plan: planImage }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, plan: { ...planImage, path: 'plantkeeper-au/users/bob/gardens/garden-1/plan-1.jpg' } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, plan: { ...planImage, path: 'plantkeeper-au/users/ann/gardens/garden-2/plan-1.jpg' } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, plan: 'a picture' }));
   });
   it('lets the plan remember the open garden and area', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, gardenId: 'garden-1', areaId: 'bed-1' }));
@@ -239,5 +248,29 @@ describe('deleting an account (ADR 0007)', () => {
     await assertSucceeds(deleteDoc(doc(as('ann'), 'users/ann/plans/main')));
     await assertFails(deleteDoc(doc(as('ann'), 'users/ann')));
     await assertFails(deleteDoc(doc(as('bob'), 'users/ann/plans/main')));
+  });
+});
+
+describe('Storage: plantkeeper-au/users/{uid}/gardens/{gardenId}/plan-*', () => {
+  const file = 'plantkeeper-au/users/ann/gardens/garden-1/plan-1734000000000.jpg';
+  const files = (uid: string | null) => (uid ? env.authenticatedContext(uid) : env.unauthenticatedContext()).storage();
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
+  it('the owner uploads, reads and deletes their garden’s plan image', async () => {
+    await assertSucceeds(uploadBytes(ref(files('ann'), file), jpeg, { contentType: 'image/jpeg' }));
+    await assertSucceeds(getBytes(ref(files('ann'), file)));
+    await assertSucceeds(deleteObject(ref(files('ann'), file)));
+  });
+  it('nobody else, and nobody signed out, can see or change it', async () => {
+    await assertSucceeds(uploadBytes(ref(files('ann'), file), jpeg, { contentType: 'image/jpeg' }));
+    await assertFails(getBytes(ref(files('bob'), file)));
+    await assertFails(getBytes(ref(files(null), file)));
+    await assertFails(uploadBytes(ref(files('bob'), file), jpeg, { contentType: 'image/jpeg' }));
+    await assertFails(deleteObject(ref(files('bob'), file)));
+  });
+  it('takes only pictures, named plan-<time>, of at most 3 MB', async () => {
+    await assertFails(uploadBytes(ref(files('ann'), file), jpeg, { contentType: 'application/pdf' }));
+    await assertFails(uploadBytes(ref(files('ann'), 'plantkeeper-au/users/ann/gardens/garden-1/notes.txt'), jpeg, { contentType: 'image/jpeg' }));
+    await assertFails(uploadBytes(ref(files('ann'), file), new Uint8Array(3 * 1024 * 1024 + 1), { contentType: 'image/jpeg' }));
+    await assertFails(uploadBytes(ref(files('ann'), 'other-app/users/ann/photo.jpg'), jpeg, { contentType: 'image/jpeg' }));
   });
 });

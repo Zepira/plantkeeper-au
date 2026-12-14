@@ -40,6 +40,7 @@ import { AreaEditor } from './src/ui/AreaEditor';
 import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
 import { GardenMap, type MiniPlant, areaSummary } from './src/ui/GardenMap';
+import { pickPlanImage } from './src/ui/planFile';
 import { Plan } from './src/ui/Plan';
 import { DeleteAccount, type DeleteState } from './src/ui/DeleteAccount';
 import { FeedFamily, coverageWords } from './src/ui/FeedFamily';
@@ -213,6 +214,15 @@ export default function App() {
   // The open garden, and the area the plan lays plants out in (the plan's own bed until there's a drawn one).
   const current = useMemo(() => gardens.find(g => g.id === plan.gardenId) ?? gardens[0] ?? null, [gardens, plan.gardenId]);
   const plantingAreas = useMemo(() => (current ? Object.values(current.areas).filter(isPlanting) : []), [current]);
+  // The open garden's plan image (ADR 0011): a URL to show it, fetched when its stored path changes.
+  const planPath = current?.plan?.path;
+  const [planUrl, setPlanUrl] = useState<{ path: string; url: string | null } | null>(null);
+  useEffect(() => {
+    if (!planPath) return undefined;
+    let live = true;
+    repository.planImageUrl(planPath).then(url => { if (live) setPlanUrl({ path: planPath, url }); }, () => undefined);
+    return () => { live = false; };
+  }, [planPath]);
   const layoutArea = plantingAreas.find(a => a.id === plan.areaId) ?? plantingAreas[0] ?? null;
   const garden = useMemo(() => gardenOf(layoutArea ? layoutInputFor(layoutArea) : plan.garden), [layoutArea, plan.garden]);
   const saveGarden = useCallback((g: Garden) => {
@@ -589,6 +599,16 @@ export default function App() {
       screen = current ? (
         <GardenMap key={`${current.id}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
           onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))} startPlanting={plan.mapPlant}
+          planImage={user ? {
+            url: planUrl && planUrl.path === planPath ? planUrl.url : null,
+            pick: async () => {
+              const picked = await pickPlanImage();
+              if (!picked) return null;
+              const path = await repository.savePlanImage(user.uid, current.id, picked.blob);
+              return { path, pxW: picked.pxW, pxH: picked.pxH };
+            },
+            remove: path => { repository.deletePlanImage(path).catch(() => undefined); },
+          } : undefined}
           place={climate && plantings?.gardenId === current.id ? {
             input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
             wants, today, setPlantings: list => changePlantings(current.id, list), onChoose: () => go('plan'),

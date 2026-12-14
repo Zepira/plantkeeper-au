@@ -1,0 +1,27 @@
+rules_version = '2';
+// Cloud Storage rules for the new PlantKeeper web app (ADR 0011).
+//
+// The project's Storage bucket may be shared with the 2024 PlantKeeper app. Publishing a rules file REPLACES all
+// existing rules, so do not publish this file as it is. Copy the ownUserTree function and the match block marked NEW
+// into the rules already in the console (Storage → Rules), next to what is there, and publish that. If the console
+// still shows the default "allow read, write: if false" (no other app uses the bucket), replacing it with this file
+// is fine.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // NEW: @zepira/config ownUserTree, as in firestore.rules. Each user reads and writes only their own folder.
+    function ownUserTree(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // NEW: a garden's plan image, traced over on the map: a JPEG, PNG or WebP of at most 3 MB, readable only by its owner.
+    match /plantkeeper-au/users/{uid}/gardens/{gardenId}/{file} {
+      allow read, delete: if ownUserTree(uid);
+      allow create, update: if ownUserTree(uid)
+        && gardenId.matches('[a-z0-9-]{1,40}')
+        && file.matches('plan-[0-9]{1,16}[.](jpg|png|webp)')
+        && request.resource.size <= 3 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+  }
+}

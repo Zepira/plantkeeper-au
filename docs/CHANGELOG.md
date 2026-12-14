@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: trace over a plan of your garden
+
+- Garden map: **Trace a plan** (the picture button on the map, or "Trace over a plan" on an empty map). Add a site plan, a sketch or a satellite screenshot and it lies under the map. Drag it to move it, drag a corner to size it, and drag the round handle to turn it. Choose how see-through it is (25%, 50%, 75% or solid) and lock it in place, then draw your beds over it.
+- **Set the scale:** tap both ends of a length you know, like a wall of the house, and type how long it really is. The picture is then true to size.
+- **North:** turn the map's north arrow to match your plan, in 5° steps. Sun and shade estimates follow it.
+- Pictures are shrunk before upload, kept in your account (Cloud Storage), and deleted with the garden or the account. Adding a picture works in the web app for now.
+
 ## Unreleased: 3D models for agapanthus, gaura, hellebore, roses, camellia and five new plants (catalogue)
 
 - Catalogue: dwarf agapanthus, gaura, hellebore, floribunda and hybrid tea roses, sasanqua camellia and lilly pilly (both with clipped round and square shapes), tussock-grass, daylily, catmint and loropetalum now name their garden bed planner 3D models (`look.model`).

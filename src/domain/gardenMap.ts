@@ -47,6 +47,24 @@ export const Area = z.object({
 }).refine(a => (a.shape === 'circle' ? a.diameterCm != null : a.widthCm != null && a.lengthCm != null), 'a rectangle needs width and length; a circle needs a diameter');
 export type Area = z.infer<typeof Area>;
 
+/**
+ * A picture of the plot (a site plan, a sketch, a satellite screenshot) lying under the map to trace over. The file is
+ * in Cloud Storage at `path`; this says where it lies: its centre in map cm, its width in cm (its height follows from
+ * the picture's own shape), how far it's turned, how see-through it is, and whether it's locked in place (planImage.ts).
+ */
+export const PlanImage = z.object({
+  path: z.string().min(1).max(300),
+  pxW: z.number().int().min(1).max(10_000),
+  pxH: z.number().int().min(1).max(10_000),
+  x: z.number(),
+  y: z.number(),
+  widthCm: z.number().min(10).max(1_000_00), // 1 km
+  rotation: z.number().min(-360).max(360).default(0),
+  opacity: z.number().min(0.1).max(1).default(0.5),
+  locked: z.boolean().default(false),
+});
+export type PlanImage = z.infer<typeof PlanImage>;
+
 export const Garden = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   name: z.string().min(1).max(60),
@@ -54,6 +72,8 @@ export const Garden = z.object({
   /** Degrees the map's "up" is turned from true north (0 = north up). */
   northDeg: z.number().min(-180).max(180).default(0),
   areas: z.record(z.string(), Area).default({}),
+  /** A plan or photo of the plot to trace over (optional). */
+  plan: PlanImage.optional(),
 });
 export type Garden = z.infer<typeof Garden>;
 

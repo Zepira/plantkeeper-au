@@ -54,6 +54,7 @@ public/climate/
 
 # Firebase emulator (and its copy of firestore.rules)
 firebase/firestore.rules
+firebase/storage.rules
 firebase-debug.log
 firestore-debug.log
 ui-debug.log

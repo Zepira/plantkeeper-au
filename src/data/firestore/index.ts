@@ -4,6 +4,7 @@ import {
   deleteUser, signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
 } from 'firebase/auth';
 import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
+import { FirebaseStorage, StorageReference, connectStorageEmulator, deleteObject, getDownloadURL, getStorage, listAll, ref, uploadBytes } from 'firebase/storage';
 import { useEffect, useState } from 'react';
 import { Garden } from '../../domain/gardenMap';
 import { HarvestEntry } from '../../domain/harvests';
@@ -11,7 +12,7 @@ import { JournalEntry } from '../../domain/journal';
 import { Planting } from '../../domain/plantings';
 import { TaskDoc } from '../../domain/today';
 import { PlantRecord } from '../../domain/schema';
-import type { PlantKeeperRepository, SavedPlan } from '../repository';
+import { type PlantKeeperRepository, type SavedPlan, PLAN_MAX_BYTES, PLAN_TYPES, planFolder } from '../repository';
 
 /*
  * The Firebase adapter: sign-in, and the Firestore PlantKeeperRepository, on the free Spark plan.
@@ -24,11 +25,14 @@ import type { PlantKeeperRepository, SavedPlan } from '../repository';
  *                              journal/{id} (M3)
  *                              harvests/{id} (M5)
  *
+ * Cloud Storage (Blaze plan, ADR 0011): plantkeeper-au/users/{uid}/gardens/{id}/plan-{time}.{jpg,png,webp}, a garden's
+ * plan image. Our own prefix keeps clear of any files the 2024 app has; storage.rules guards it.
+ *
  * The project (plantkeeper-67879) also holds the 2024 PlantKeeper app's collections: users (profile docs),
  * userGardens, userPlants and plants (older format). This app never reads or writes those, so both can coexist.
  *
  * The web config below is not a secret: it identifies the project to the browser. Access is controlled by
- * firestore.rules. measurementId is left out on purpose (no analytics).
+ * firestore.rules and storage.rules. measurementId is left out on purpose (no analytics).
  */
 /** Firestore allows 500 writes in a batch. */
 const BATCH = 400;
@@ -44,19 +48,28 @@ const config = {
 export const firebaseReady = !!(config.apiKey && config.appId);
 
 /*
- * Local testing: `npm run dev:emulator` sets EXPO_PUBLIC_FIREBASE_EMULATOR=1, and the app talks to the Auth and
- * Firestore emulators on the demo project demo-plantkeeper instead of the real one (nothing leaves the machine).
+ * Local testing: `npm run dev:emulator` sets EXPO_PUBLIC_FIREBASE_EMULATOR=1, and the app talks to the Auth,
+ * Firestore and Storage emulators on the demo project demo-plantkeeper instead of the real one (nothing leaves the machine).
  */
 const EMULATOR = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR === '1';
-let app: FirebaseApp | null = null, auth: Auth | null = null, db: Firestore | null = null;
+let app: FirebaseApp | null = null, auth: Auth | null = null, db: Firestore | null = null, files: FirebaseStorage | null = null;
 if (firebaseReady) {
   app = getApps()[0] ?? initializeApp(EMULATOR ? { ...config, projectId: 'demo-plantkeeper' } : config);
   auth = getAuth(app);
   db = getFirestore(app);
+  files = getStorage(app);
   if (EMULATOR) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8085);
+    connectStorageEmulator(files, '127.0.0.1', 9199);
   }
+}
+
+/** Deletes every file under a Storage folder, sub-folders too. */
+async function deleteFolder(folder: StorageReference): Promise<void> {
+  const list = await listAll(folder);
+  for (const f of list.items) await deleteObject(f);
+  for (const sub of list.prefixes) await deleteFolder(sub);
 }
 
 /* ---------- Signing in ---------- */
@@ -178,6 +191,24 @@ export const firestoreRepository: PlantKeeperRepository = {
       }
     }
     await deleteDoc(doc(db, 'users', uid, 'gardens', id));
+    // And its plan images.
+    if (files) await deleteFolder(ref(files, planFolder(uid, id)));
+  },
+  async savePlanImage(uid, gardenId, image) {
+    if (!files) throw new Error('Saving pictures is not set up yet.');
+    const ext = PLAN_TYPES[image.type];
+    if (!ext || image.size > PLAN_MAX_BYTES) throw new Error('A plan image must be a JPEG, PNG or WebP of at most 3 MB.');
+    const path = `${planFolder(uid, gardenId)}/plan-${Date.now()}.${ext}`;
+    await uploadBytes(ref(files, path), image, { contentType: image.type });
+    return path;
+  },
+  async planImageUrl(path) {
+    if (!files) return null;
+    try { return await getDownloadURL(ref(files, path)); } catch { return null; }
+  },
+  async deletePlanImage(path) {
+    if (!files) return;
+    try { await deleteObject(ref(files, path)); } catch { /* already gone */ }
   },
   async deleteAllData(uid) {
     if (!db) return;
@@ -192,6 +223,8 @@ export const firestoreRepository: PlantKeeperRepository = {
         await batch.commit();
       }
     }
+    // Any of their files left over (a plan image from a garden whose document had already gone).
+    if (files) await deleteFolder(ref(files, `plantkeeper-au/users/${uid}`));
   },
   async listPlantings(uid, gardenId) {
     if (!db) return [];
