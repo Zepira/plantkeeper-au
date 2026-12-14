@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: two ways to start
+
+- After the welcome questions (finished or skipped), a new screen offers two ways in: **Map my garden** (draw it, trace a plan or find it on an aerial photo) or **Tell me what I need** (start from the food you want). **Not yet** goes to Start here as before. The welcome's last button now says Done.
+
 ## Unreleased: Tell me what I need
 
 - **Tell me what I need** (a card on the Plan page, and a button on Your gardens) starts from the food you want instead of the space you have:

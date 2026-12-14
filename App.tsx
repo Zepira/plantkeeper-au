@@ -61,10 +61,11 @@ import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 import { Shed } from './src/ui/Shed';
 import { WhatYouNeed } from './src/ui/WhatYouNeed';
+import { Doors } from './src/ui/Doors';
 import { type Proposal, makeGarden } from './src/domain/whatYouNeed';
 import { shoppingList } from './src/domain/shed';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need' | 'doors';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
 // The browser tab's title (Expo's web build takes the project slug otherwise).
 if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'PlantKeeper';
@@ -540,7 +541,10 @@ export default function App() {
   switch (plan.view) {
     case 'welcome':
       screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
-        onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'start' }))} />;
+        onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'doors' }))} />;
+      break;
+    case 'doors':
+      screen = <Doors onMap={() => go(current ? 'map' : 'gardens')} onNeed={() => go('need')} onLater={() => go('start')} />;
       break;
     case 'shed':
       if (!current) { screen = redirect('gardens'); break; }
