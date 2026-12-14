@@ -58,7 +58,7 @@ export interface Plant {
     /** Fails in muggy weather (fungal disease, rot, bolting): kept out of the humid, wet part of the year. */
     humidTender?: boolean;
     /** Started only while the days are getting shorter (ADR 0010). */
-    sowWhile?: 'days-shortening';
+    sowWhile?: 'days-shortening' | 'cooling';
   };
   care: string[];
   companions: Neighbour[];

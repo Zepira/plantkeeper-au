@@ -12,8 +12,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - All plants, value: retail prices are Claude's rough estimates, never checked against a shop.
 - Schema, start: no start method for cloves or bulbs (garlic uses "division"); add "clove" or "bulb".
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
-- **Missing plant: chilli.** A very common Australian home crop, with no record yet (it could be a capsicum variety, `variantOf: capsicum`).
-- **garlic, climate:** the engine allows planting in every week of the year in Melbourne (3000), seen in the dashboard's plants panel (14 Dec 2026). Sources plant garlic in autumn into early winter. Needs a rule like onion's `sowWhile`, or a cool-start rule (a `growMax` doesn't stop a summer start).
+- **garlic, climate:** fixed 14 Dec 2026 with `sowWhile: "cooling"` (ADR 0010 update): starts from the postcode's autumn to 8 weeks after the shortest day. The 8-week tail is an assumption shared with onion; check it against a southern source with a late-winter cut-off. Perth's earlier start (late summer, per a WA DPIRD page that now returns 404) isn't allowed.
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
 ## Look and ornamentals (schema v3, 13 Dec 2026)
@@ -238,6 +237,21 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **AUSNUT licence:** the FSANZ copyright page says CC BY 4.0 for site material but doesn't name AUSNUT; confirm. Note it differs from the Food Composition Database user licence (CC BY-SA 3.0 AU).
 
 ## By plant
+
+### Chilli (drafted 14 Dec 2026)
+
+- Chilli, yield: no hot-chilli yield figure in a registered source (PSU and LSU list bell or cubanelle only; the UVM PDF couldn't be read; MSU blocked). Set to null.
+- Chilli, climate.sowMin / growMax: Claude's settings (17 and 36) from ABC (flower drop over 38 °C), ABC Organic Gardener (soil above 18 °C) and RHS (nights above 12–15 °C); no Australian source gives a mean-temperature threshold. Needs checking against a sowing calendar, especially for the tropics.
+- Chilli, climate.humidTender: set true because ABC Organic Gardener says chillies are harder in humid climates, but chillies are widely grown in the NT and north Queensland; this may wrongly block wet-season planting in the tropics. NT Government capsicum-and-chilli page (says chillies grow where it's 15–32 °C, all year around Darwin, per search snippets) refused automated reading.
+- Chilli, life.cycle: set perennial (short-lived, lifespan 1–3 years) per ABC and ABC Organic Gardener; capsicum is recorded as annual. Decide which the engine should use.
+- Chilli, identity.latin: Capsicum frutescens (bird's eye) not confirmed on an Australian page read; C. chinense (habanero) is grown too and not covered.
+- Chilli, start: sow depth not given by any source read (only "a thin layer of mix"); germTempC [18, 21] rests on ABC Organic Gardener (above 18 °C) and RHS (about 21 °C).
+- Chilli, site.ph and space.heightCm / spreadCm: not given by any source read; Claude's general knowledge.
+- Chilli, safety.pets: no Capsicum species on the ASPCA list (only Solanum pseudocapsicum, "ornamental pepper", a different plant that is toxic); left unknown.
+- Chilli, sources: NT Government (nt.gov.au, daf.nt.gov.au), WA DPIRD (agric.wa.gov.au chilli page 404) and Queensland DPI eResearch archive (capsicum/chilli kit, Anubis bot block) refused or failed; SGA has no chilli page of its own (covered on its capsicum page).
+- Chilli, problems: WA DPIRD Qfly host list names C. annuum and C. frutescens (seen in search snippets only); could be cited if the PDF can be read.
+- Chilli, climate (engine check, 14 Dec 2026): with these rules it can start in Darwin only in the early dry season (9 weeks); the NT reportedly grows chillies all year around Darwin. Revisit with humidTender once an NT page can be read.
+
 
 ### Climate rules checked against sources (13 Dec 2026)
 

@@ -78,7 +78,28 @@ export function daysShortening(lat: number, week: number): boolean {
   const end = (shortest + SHORTENING_TAIL_DAYS) % 365;
   return longest <= end ? day >= longest && day <= end : day >= longest || day <= end;
 }
-const dayOk = (p: Plant, c: Climate, week: number) => p.temp.sowWhile !== 'days-shortening' || daysShortening(c.lat, week);
+/*
+ * Cooling (ADR 0010, updated 14 Dec 2026): some crops are started only once the weather is on its way down, from the
+ * start of the postcode's own autumn (seasons.ts: the week after its 13 warmest weeks) until SHORTENING_TAIL_DAYS after
+ * the shortest day. Garlic needs a cool season before it bulbs; a summer start in a mild place passes every temperature
+ * test but makes small bulbs.
+ */
+const autumnStart = new WeakMap<Climate, number>();
+export function cooling(c: Climate, week: number): boolean {
+  let warm = autumnStart.get(c);
+  if (warm == null) {
+    const mean = Array.from({ length: 52 }, (_, w) => weekClimate(c, w + 0.5).mean);
+    // The warmest 13 weeks are summer (seasons.ts); autumn starts the week after.
+    warm = (mean.indexOf(Math.max(...mean)) + 7) % 52;
+    autumnStart.set(c, warm);
+  }
+  const shortest = c.lat <= 0 ? SHORTEST_SOUTH : LONGEST_SOUTH;
+  const end = Math.floor(((shortest + SHORTENING_TAIL_DAYS) % 365) / 7);
+  const w = ((Math.floor(week) % 52) + 52) % 52;
+  return warm <= end ? w >= warm && w <= end : w >= warm || w <= end;
+}
+const dayOk = (p: Plant, c: Climate, week: number) =>
+  p.temp.sowWhile === 'days-shortening' ? daysShortening(c.lat, week) : p.temp.sowWhile === 'cooling' ? cooling(c, week) : true;
 
 /** Can a planting keep growing in this week of the year (not too hot, cold, frosty or muggy)? */
 export const growsAt = (p: Plant, c: Climate, week: number) => canGrow(p, weekClimate(c, week));

@@ -74,7 +74,8 @@
     "sowMin": 5,
     "growMax": 28,
     "frostTender": false,
-    "dayLength": "intermediate"
+    "dayLength": "intermediate",
+    "sowWhile": "cooling"
   },
   "care": [
     {
@@ -404,6 +405,13 @@
           "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
           "checked": "2026-12-12"
         }
+      ]
+    },
+    "fieldSources": {
+      "climate.sowWhile": [
+        {"id": "qld-daf", "url": "https://www.publications.qld.gov.au/dataset/e4735717-754b-48d5-9348-01f87a5096a2/resource/084d017b-9938-42a6-b174-6d5482645326/download/qmdb-crop-summarygarlic.pdf", "checked": "2026-12-14", "note": "QMDB garlic crop summary (CC BY 3.0 AU): autumn is the main planting time in southern Queensland and inland NSW; needs a cool growing season; later plantings give smaller bulbs; bulbing starts in cool weather and bulbs fill as it warms and the days lengthen; optimum monthly mean 13 to 24 °C."},
+        {"id": "sga", "url": "https://www.sgaonline.org.au/glorious-garlic/", "checked": "2026-12-14", "note": "Planting times by climate: from early autumn in cool areas to early winter in warm areas."},
+        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/guide-to-garlic/102079754", "checked": "2026-12-14", "note": "Plant from early autumn into early winter; harvest in summer."}
       ]
     },
     "confidence": {
