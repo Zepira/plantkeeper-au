@@ -2,9 +2,9 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
-## Unreleased: 3D models for agapanthus, gaura, hellebore, roses and camellia (catalogue)
+## Unreleased: 3D models for agapanthus, gaura, hellebore, roses, camellia and five new plants (catalogue)
 
-- Catalogue: dwarf agapanthus, gaura, hellebore, floribunda and hybrid tea roses and sasanqua camellia (with clipped round and square shapes) now name their garden bed planner 3D models (`look.model`).
+- Catalogue: dwarf agapanthus, gaura, hellebore, floribunda and hybrid tea roses, sasanqua camellia and lilly pilly (both with clipped round and square shapes), tussock-grass, daylily, catmint and loropetalum now name their garden bed planner 3D models (`look.model`).
 
 ## Unreleased: twelve more garden plants (catalogue)
 

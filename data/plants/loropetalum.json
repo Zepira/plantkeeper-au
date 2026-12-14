@@ -167,6 +167,10 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "loropetalum",
+      "stages": ["young", "half", "mature"]
     }
   },
   "provenance": {

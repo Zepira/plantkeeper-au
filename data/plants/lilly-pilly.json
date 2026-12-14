@@ -175,6 +175,11 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "model": {
+      "id": "lilly-pilly",
+      "stages": ["young", "half", "mature"],
+      "shapes": ["round", "square"]
     }
   },
   "provenance": {

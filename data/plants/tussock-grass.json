@@ -165,6 +165,10 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "tube"
+    },
+    "model": {
+      "id": "tussock-grass",
+      "stages": ["young", "half", "mature"]
     }
   },
   "provenance": {

@@ -176,6 +176,10 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "daylily",
+      "stages": ["young", "half", "mature"]
     }
   },
   "provenance": {

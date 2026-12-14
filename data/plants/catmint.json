@@ -185,6 +185,10 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "model": {
+      "id": "catmint",
+      "stages": ["young", "half", "mature"]
     }
   },
   "provenance": {
