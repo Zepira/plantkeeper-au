@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: a dashboard on bigger screens
+
+- On a computer or tablet (1024 px and wider), a sidebar replaces the bottom tab bar. It holds Today, Garden, Plan and Learn, then Your gardens, Your family's year, Your own plants, Settings and Sign out, and shows the garden you're in with its postcode. Phones keep the tab bar.
+
 ## Unreleased: odd-shaped beds, and reshaping drawn shapes
 
 - **Odd-shaped beds:** draw a raised bed or garden plot with the pen (an L, a curve along a fence, a corner bed). Auto-arrange and Plant your beds fill the shape itself: no plants in the notch, nothing hanging over an inside corner. Sun and shade are sampled inside the outline.
