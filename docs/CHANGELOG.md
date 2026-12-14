@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the garden's year
+
+- **Map | Year** in the garden workspace (bigger screens). **Year** shows each bed and pot as a row across the next twelve months. Each crop is a bar from going in to coming out, with ×count, and crops that overlap in time sit one above the other.
+- **Free stretches** (four weeks or more with nothing in a bed) show as "+ Free" blocks. Tap one for crops that can go in early in the gap and give a first pick before it ends, from a different family to the crop before (rotation), with your plan's plants first. Pick one to fill the bed with it from its first good day.
+- **Tap a bar** to move it a week earlier or later (only within its planting window for your postcode), open the bed, or take it out, with Undo.
+- **Tap a month** at the top to see the map in that month.
+
 ## Unreleased: drag and drop plants
 
 - **Drag from the plants panel** onto a bed or pot, or onto a **pot garden**, where it gets a new pot of the right size near where you drop it. Tapping a plant, then a pot garden, does the same.
