@@ -184,6 +184,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Echinacea_purpurea_in_Jardin_botanique_de_la_Charme_01.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Echinacea_purpurea_in_Jardin_botanique_de_la_Charme_01.jpg/500px-Echinacea_purpurea_in_Jardin_botanique_de_la_Charme_01.jpg",
+      "author": "Krzysztof Golik",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {
