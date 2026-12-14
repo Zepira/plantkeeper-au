@@ -11,6 +11,8 @@ import { F, T, round, text } from './theme';
 export function GardenList(props: {
   gardens: Garden[]; currentId?: string; onOpen: (id: string) => void; onAdd: (name: string) => void;
   onRename: (id: string, name: string) => void; onDelete: (id: string) => void; onBack: () => void;
+  /** Tell me what I need: a garden worked out from the food you want. */
+  onNeed?: () => void;
 }) {
   const [naming, setNaming] = useState<string | null>(null); // a garden id, or 'new'
   const [name, setName] = useState('');
@@ -47,6 +49,7 @@ export function GardenList(props: {
       ) : (
         <Button kind="quiet" label="Add another garden" icon={<Plus size={18} color={T.ink} />} onPress={() => { setNaming('new'); setName(''); }} />
       )}
+      {props.onNeed && <Button kind="quiet" label="Tell me what I need" onPress={props.onNeed} />}
       <Text style={text.small}>A second garden could be the front yard, a balcony, or Mum's place. Each keeps its own map.</Text>
     </Page>
   );

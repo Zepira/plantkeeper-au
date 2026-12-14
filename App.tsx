@@ -60,9 +60,11 @@ import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 import { Shed } from './src/ui/Shed';
+import { WhatYouNeed } from './src/ui/WhatYouNeed';
+import { type Proposal, makeGarden } from './src/domain/whatYouNeed';
 import { shoppingList } from './src/domain/shed';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
 // The browser tab's title (Expo's web build takes the project slug otherwise).
 if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'PlantKeeper';
@@ -123,6 +125,8 @@ export default function App() {
   const [plantingsLoad, setPlantingsLoad] = useState(0);
   const [found, setFound] = useState<{ postcode: string; climate: Climate | null } | null>(null);
   const [saving, setSaving] = useState<'saved' | 'saving' | 'error' | null>(null);
+  // Tell me what I need: building the garden (saving its plantings before it opens).
+  const [making, setMaking] = useState(false);
   const loadedFor = useRef<string | null>(null);
 
   useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogueRecords(list)); }, []);
@@ -435,6 +439,31 @@ export default function App() {
   // The Shed (U4): what to get for the open garden as planned.
   const shedItems = useMemo(() => (climate && current ? shoppingList(Object.values(current.areas), gardenPlantings, recordsById, climate, todayISO()) : []),
     [climate, current, gardenPlantings, recordsById]);
+  /*
+   * Make my garden (Tell me what I need): a new garden with the proposal's beds and pots, planted. Its plantings are
+   * saved before it opens, so the loader finds them; the plan takes the proposal's plants and counts.
+   */
+  const makeMyGarden = async (p: Proposal) => {
+    if (!climate || making) return;
+    setMaking(true);
+    const base = { id: newId('garden', gardens.map(x => x.id)), name: gardens.length ? 'Food garden' : plan.name || 'My garden', postcode: plan.postcode };
+    const { garden: g, plantings: list } = makeGarden(p, base, { records: recordsById, climate, household: answers, from: todayISO(), stagger: plan.stagger !== false });
+    try {
+      saveGarden(g);
+      if (firebaseReady && user) await repository.savePlantings(user.uid, g.id, list, []);
+      else keep.set(PLANTINGS_KEY, { ...keep.get<Record<string, Planting[]>>(PLANTINGS_KEY, {}), [g.id]: list });
+      setPlan(pl => ({
+        ...pl, gardenId: g.id, areaId: undefined, view: 'map', mapPlant: true, placed: true,
+        // The ticked foods take the proposal's verdict (left out ones leave the plan); plants added by hand stay.
+        selected: [...new Set([...pl.selected.filter(id => !p.dropped.some(d => d.plantId === id)), ...p.lines.map(l => l.plantId)])],
+        counts: { ...pl.counts, ...Object.fromEntries(p.lines.map(l => [l.plantId, l.count])) },
+      }));
+    } catch {
+      setSaving('error');
+    } finally {
+      setMaking(false);
+    }
+  };
   const selected = useMemo(() => plan.selected.map(id => catalogue.find(p => p.id === id)).filter(Boolean) as Plant[], [plan.selected, catalogue]);
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
@@ -498,7 +527,7 @@ export default function App() {
   const bedsWanted = bedsRows.reduce((n, r) => n + r.wanted, 0), bedsPlaced = bedsRows.reduce((n, r) => n + Math.min(r.placed, r.wanted), 0);
   const bedsLine = !bedsWanted ? 'Choose some plants first.' : bedsPlaced >= bedsWanted ? 'Everything on your list is in a bed.' : `${bedsPlaced} of ${bedsWanted} on your list ${bedsPlaced === 1 ? 'is' : 'are'} in a bed.`;
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { need: 'plan', shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -517,6 +546,10 @@ export default function App() {
       if (!current) { screen = redirect('gardens'); break; }
       screen = <Shed gardenName={current.name} items={shedItems} got={plan.shed ?? []} onGarden={() => go('map')}
         onToggle={key => setPlan(p => { const had = new Set(p.shed ?? []); if (had.has(key)) had.delete(key); else had.add(key); return { ...p, shed: [...had].slice(-500) }; })} />;
+      break;
+    case 'need':
+      screen = <WhatYouNeed estimate={family?.estimate ?? null} records={recordsById} climate={climate} today={todayISO()} space={answers.space}
+        onFoods={() => go('settings')} onBack={() => go(current ? 'plan' : 'start')} making={making} onMake={makeMyGarden} />;
       break;
     case 'settings':
       screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
@@ -614,6 +647,7 @@ export default function App() {
     case 'gardens':
       screen = <GardenList gardens={gardens} currentId={current?.id} onBack={() => go('start')}
         onOpen={id => { const g = gardens.find(x => x.id === id); setPlan(p => ({ ...p, gardenId: id, areaId: undefined, postcode: g?.postcode || p.postcode, view: 'map' })); }}
+        onNeed={() => go('need')}
         onAdd={name => { const g: Garden = { id: newId('garden', gardens.map(x => x.id)), name, postcode: plan.postcode, northDeg: 0, areas: {} }; saveGarden(g); setPlan(p => ({ ...p, gardenId: g.id, areaId: undefined, view: 'map' })); }}
         onRename={(id, name) => { const g = gardens.find(x => x.id === id); if (g) saveGarden({ ...g, name }); }}
         onDelete={id => {
@@ -672,6 +706,7 @@ export default function App() {
           onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })}
           onPlantBeds={plantingAreas.length ? () => setPlan(p => ({ ...p, view: 'map', mapPlant: true })) : undefined}
           bedsSummary={plantingAreas.length ? bedsLine : undefined}
+          onNeed={() => go('need')}
           onShed={current ? () => go('shed') : undefined} shedLine={shedItems.length ? `${shedItems.filter(i => !(plan.shed ?? []).includes(i.key)).length} things to get: plants, pots, mix and stakes.` : undefined}
           onFamily={() => go('family')} familyLine={familyPicture ? `Your garden covers ${coverageWords(familyPicture.coverage.veg, answers.experience === 'none')} of your vegetables.` : undefined} />
       );

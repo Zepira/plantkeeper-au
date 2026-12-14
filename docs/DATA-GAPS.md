@@ -67,6 +67,9 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Suggestions convert yields to kg per m² using in-row × between-row spacing. For trees it's the in-row spacing squared. Check this against per-m² figures where sources give both.
 - Herbs: a herb's need is a few grams a week, so a single plant "covers" it with no forecast. Herbs have no yield figures, so they show as "no figure". A per-plant herb yield (bunches a week) would let the screen say "one pot is plenty".
 
+- Tell me what I need (U4b): foods with no yield figure get a set number to start (two of an annual, one of a perennial). Fruit trees (apple, lemon, lime), coriander, mint, oregano, rosemary, sage and thyme all fall back on it. A per-plant figure for each would let it size them properly.
+- Tell me what I need: rounds a year (`cropsAYear`) come from the climate's planting window and daysToFirstPick + pickWeeks. For crops picked over a long season (tomato, zucchini), a second round late in the window may be optimistic; check against a regional calendar.
+
 ## Yields and forecasts (M5)
 
 - 25 of 51 plants now have a `yield` block (11 added 13 Dec 2026, plus the new cabbage), all low confidence. The new ones come mostly from UVM's per-acre commercial figures, which understate intensive beds, plus Cornell, LSU and Queensland DAF (garlic).

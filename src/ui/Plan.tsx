@@ -29,6 +29,8 @@ export function Plan(props: {
   onFamily?: () => void; familyLine?: string;
   /** The Shed (U4): the shopping list, and its one-line count. */
   onShed?: () => void; shedLine?: string;
+  /** Tell me what I need (U4b): a garden worked out from the food you want. */
+  onNeed?: () => void;
 }) {
   const { climate, garden, selected, counts, onBack, saving } = props;
   // The width beside the dashboard sidebar (the whole window on a phone).
@@ -72,6 +74,13 @@ export function Plan(props: {
           ) : <GardenCard garden={garden} plants={selected} counts={counts} />}
         </View>
       </View>
+      {props.onNeed && (
+        <Pressable onPress={props.onNeed} accessibilityRole="button" style={[card, { padding: 22, gap: 4 }]}>
+          <Text style={text.h2}>Tell me what I need</Text>
+          <Text style={text.body}>Pick how much of your food to grow and where: we’ll work out the pots and beds, and build the garden.</Text>
+          <Text style={[text.strong, { color: T.green }]}>Start</Text>
+        </Pressable>
+      )}
       {props.onShed && (
         <Pressable onPress={props.onShed} accessibilityRole="button" style={[card, { padding: 22, gap: 4 }]}>
           <Text style={text.h2}>Shed</Text>
