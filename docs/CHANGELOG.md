@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Tell me what I need
+
+- **Tell me what I need** (a card on the Plan page, and a button on Your gardens) starts from the food you want instead of the space you have:
+  - Pick how much of what your family eats to grow (a taste, about half, as much as we can), where (pots, beds or a mix) and roughly how much space.
+  - It works out what you need: pots by size and 1.2 m raised beds, with each food's plants, how many rounds a year, and about how many kg they'd give.
+  - With a space set, it cuts the crops that give least for their room first (herbs last) and says what it cut.
+  - **Make my garden** builds it on the map: the beds in a row, a pot garden with the pots packed in it, everything planted. The Shed then lists what to buy.
+- Small crops sown as a patch (lettuce, coriander, radish) now fit in a round pot: the patch is the biggest square inside it. Before, they wouldn't go in a pot at all.
+
 ## Unreleased: the Shed
 
 - **Shed** (in the sidebar, and a card on the Plan page) lists what to get for your garden as planned:

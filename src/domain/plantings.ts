@@ -175,6 +175,11 @@ export function newPlantingId(plantId: string, taken: string[]): string {
 /** The default patch for a small crop: about as much ground as the record's squares, as square as the area allows. */
 export function defaultPatch(r: PlantRecord, a: Area): { w: number; h: number } {
   const side = snap(Math.max(30, Math.sqrt(r.space.squares * 900)));
+  // A round pot: the biggest square that fits inside it (a 30 cm patch doesn't fit a 40 cm pot).
+  if (a.shape === 'circle') {
+    const most = Math.max(5, Math.floor((a.diameterCm ?? 0) / Math.SQRT2) - 1);
+    return { w: Math.min(side, most), h: Math.min(side, most) };
+  }
   const h = halfSize(a);
   return { w: Math.min(side, snap(h.x * 2) || side), h: Math.min(side, snap(h.y * 2) || side) };
 }

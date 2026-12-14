@@ -42,6 +42,11 @@ describe('patches', () => {
     expect(p.patch).toBeDefined();
     expect(p.count).toBe(patchHolds(get('radish'), p.patch!.w, p.patch!.h));
   });
+  it('in a round pot, a patch is the biggest square inside it', () => {
+    const p = placeAt(get('radish'), pot, { x: 0, y: 0 }, '2026-10-20', []);
+    expect(p.patch!.w).toBe(Math.floor(40 / Math.SQRT2) - 1);
+    expect(footprintInside(pot, footprints(p, get('radish'))[0])).toBe(true);
+  });
   it('fits more plants as the patch grows, and keeps a smaller count the person chose', () => {
     const p = placeAt(get('radish'), bed, { x: 0, y: 0 }, '2026-10-20', []);
     const bigger = resizePatch(p, get('radish'), 60, 60);
