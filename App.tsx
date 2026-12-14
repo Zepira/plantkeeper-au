@@ -59,8 +59,10 @@ import { T } from './src/ui/theme';
 import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
+import { Shed } from './src/ui/Shed';
+import { shoppingList } from './src/domain/shed';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
 // The browser tab's title (Expo's web build takes the project slug otherwise).
 if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'PlantKeeper';
@@ -85,8 +87,8 @@ const STORAGE = new Set(MODEL_DATA.baselines.foods.filter(f => f.storage).map(f 
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback, shed }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback, shed }));
 
 /**
  * Moves on from a screen that can't be shown, such as a bed, plant or lesson that no longer exists, or a garden
@@ -430,6 +432,9 @@ export default function App() {
     }))
     : {}), [gardenPlantings, recordsById, climate]);
 
+  // The Shed (U4): what to get for the open garden as planned.
+  const shedItems = useMemo(() => (climate && current ? shoppingList(Object.values(current.areas), gardenPlantings, recordsById, climate, todayISO()) : []),
+    [climate, current, gardenPlantings, recordsById]);
   const selected = useMemo(() => plan.selected.map(id => catalogue.find(p => p.id === id)).filter(Boolean) as Plant[], [plan.selected, catalogue]);
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
@@ -493,7 +498,7 @@ export default function App() {
   const bedsWanted = bedsRows.reduce((n, r) => n + r.wanted, 0), bedsPlaced = bedsRows.reduce((n, r) => n + Math.min(r.placed, r.wanted), 0);
   const bedsLine = !bedsWanted ? 'Choose some plants first.' : bedsPlaced >= bedsWanted ? 'Everything on your list is in a bed.' : `${bedsPlaced} of ${bedsWanted} on your list ${bedsPlaced === 1 ? 'is' : 'are'} in a bed.`;
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -507,6 +512,11 @@ export default function App() {
     case 'welcome':
       screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'start' }))} />;
+      break;
+    case 'shed':
+      if (!current) { screen = redirect('gardens'); break; }
+      screen = <Shed gardenName={current.name} items={shedItems} got={plan.shed ?? []} onGarden={() => go('map')}
+        onToggle={key => setPlan(p => { const had = new Set(p.shed ?? []); if (had.has(key)) had.delete(key); else had.add(key); return { ...p, shed: [...had].slice(-500) }; })} />;
       break;
     case 'settings':
       screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
@@ -662,6 +672,7 @@ export default function App() {
           onOpen={open} onStart={() => go('start')} stagger={plan.stagger !== false} setStagger={on => update({ stagger: on })}
           onPlantBeds={plantingAreas.length ? () => setPlan(p => ({ ...p, view: 'map', mapPlant: true })) : undefined}
           bedsSummary={plantingAreas.length ? bedsLine : undefined}
+          onShed={current ? () => go('shed') : undefined} shedLine={shedItems.length ? `${shedItems.filter(i => !(plan.shed ?? []).includes(i.key)).length} things to get: plants, pots, mix and stakes.` : undefined}
           onFamily={() => go('family')} familyLine={familyPicture ? `Your garden covers ${coverageWords(familyPicture.coverage.veg, answers.experience === 'none')} of your vegetables.` : undefined} />
       );
   }
@@ -669,7 +680,7 @@ export default function App() {
   // The dashboard on wide screens: a sidebar instead of the tab bar, on every screen but the welcome and account deletion.
   if (desk && plan.view !== 'welcome' && plan.view !== 'delete') {
     const SIDE_TAB: Partial<Record<Screen, Tab>> = { ...(TAB_OF as Partial<Record<Screen, Tab>>), area: 'garden', lesson: 'learn' };
-    const LINK: Partial<Record<Screen, SideLink>> = { gardens: 'gardens', family: 'family', settings: 'settings', plants: 'plants' };
+    const LINK: Partial<Record<Screen, SideLink>> = { gardens: 'gardens', family: 'family', settings: 'settings', plants: 'plants', shed: 'shed' };
     return (
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: T.paper }}>
         <StatusBar style="dark" />

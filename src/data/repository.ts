@@ -54,6 +54,8 @@ export interface SavedPlan {
   learned?: string[];
   /** Season-end answers (M6): food id → planting id → too much / about right / not enough. */
   feedback?: FeedbackLog;
+  /** The Shed (U4): shopping-list items they already have, by key (src/domain/shed.ts). */
+  shed?: string[];
 }
 
 export interface PlantKeeperRepository {
