@@ -41,7 +41,7 @@ export function Welcome(props: {
       footer={(
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <View style={{ flex: 1 }}><Button kind="quiet" label="Skip" onPress={next} /></View>
-          <View style={{ flex: 2 }}><Button label={last ? 'Show me what to plant' : 'Next'} onPress={next} /></View>
+          <View style={{ flex: 2 }}><Button label={last ? 'Done' : 'Next'} onPress={next} /></View>
         </View>
       )}
     >
