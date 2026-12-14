@@ -170,6 +170,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Helleborus_%C3%97_hybridus_'Double_Ellen_Purple'_Ciemiernik_ogrodowy_2023-04-30_01.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Helleborus_%C3%97_hybridus_%27Double_Ellen_Purple%27_Ciemiernik_ogrodowy_2023-04-30_01.jpg/500px-Helleborus_%C3%97_hybridus_%27Double_Ellen_Purple%27_Ciemiernik_ogrodowy_2023-04-30_01.jpg",
+      "author": "Agnieszka Kwiecień, Nova",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

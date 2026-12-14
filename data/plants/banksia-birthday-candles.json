@@ -167,6 +167,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Banksia_Birthday_Candles.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Banksia_Birthday_Candles.jpg/500px-Banksia_Birthday_Candles.jpg",
+      "author": "Melburnian",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

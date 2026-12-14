@@ -247,6 +247,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seed"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Raphanus_sativus_Saxa_2_(radish)_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Raphanus_sativus_Saxa_2_%28radish%29_%28SaatPilot%29.jpg/500px-Raphanus_sativus_Saxa_2_%28radish%29_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

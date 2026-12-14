@@ -264,7 +264,13 @@
     "flowers": null,
     "yearsToMature": [0.13, 0.2],
     "growthRate": "medium",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._italica_Calabrese_(broccoli)_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Brassica_oleracea_var._italica_Calabrese_%28broccoli%29_%28SaatPilot%29.jpg/500px-Brassica_oleracea_var._italica_Calabrese_%28broccoli%29_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     { "name": "Cabbage white butterfly caterpillars", "kind": "pest", "signs": "Green caterpillars chew holes in the leaves and leave green droppings behind.", "fix": "Pick off caterpillars and eggs and bin them, or hose the eggs off; a Bt spray kills caterpillars without harming other insects.", "prevent": "Cover young plants with fine insect mesh so the butterflies can’t lay eggs." },

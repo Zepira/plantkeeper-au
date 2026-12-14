@@ -289,6 +289,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Basil-Basilico-Ocimum_basilicum-albahaca.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Basil-Basilico-Ocimum_basilicum-albahaca.jpg/500px-Basil-Basilico-Ocimum_basilicum-albahaca.jpg",
+      "author": "Castielli",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "problems": [

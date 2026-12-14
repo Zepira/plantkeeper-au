@@ -276,6 +276,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Fragaria_%C3%97_ananassa_cuneifolia.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Fragaria_%C3%97_ananassa_cuneifolia.jpg/500px-Fragaria_%C3%97_ananassa_cuneifolia.jpg",
+      "author": "Aaron Liston",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

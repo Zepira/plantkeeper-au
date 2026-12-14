@@ -391,7 +391,7 @@ export const Look = z.object({
   photo: z.object({
     /** The Commons file page, e.g. https://commons.wikimedia.org/wiki/File:Buxus_sempervirens.jpg */
     page: z.string().regex(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/),
-    /** The image itself (a thumbnail about 640 px wide on upload.wikimedia.org). */
+    /** The image itself: the 500 px thumbnail on upload.wikimedia.org (Commons serves only standard thumbnail widths, so 640 px fails). */
     image: z.string().regex(/^https:\/\/upload\.wikimedia\.org\//),
     author: z.string().min(1),
     licence: z.enum(['CC0', 'Public domain', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0']),

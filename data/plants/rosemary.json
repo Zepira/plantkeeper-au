@@ -264,7 +264,13 @@
     "flowers": {"colours": ["#7E9BD0"], "seasons": ["winter", "spring"], "showy": true},
     "yearsToMature": [2, 4],
     "growthRate": "medium",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {"pot": "140mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Olarizu_-_Cantera_-_Romero_01.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Vitoria_-_Olarizu_-_Cantera_-_Romero_01.jpg/500px-Vitoria_-_Olarizu_-_Cantera_-_Romero_01.jpg",
+      "author": "Basotxerri",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     { "name": "Root rot (Phytophthora)", "kind": "disease", "signs": "Leaves yellow and brown, branches die back and the plant can collapse, even with moist soil.", "fix": "Water less and improve drainage; remove badly affected plants with their roots and bin them.", "prevent": "Plant in well-drained soil and don’t overwater, especially in hot, humid summers." },

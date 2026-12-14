@@ -289,6 +289,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Allium_schoenoprasum_kz02.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Allium_schoenoprasum_kz02.jpg/500px-Allium_schoenoprasum_kz02.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "problems": [

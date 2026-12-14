@@ -164,6 +164,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Callistemon_'Little_John'_74_Sunbury_St_Geebung_P1100163.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Callistemon_%27Little_John%27_74_Sunbury_St_Geebung_P1100163.jpg/500px-Callistemon_%27Little_John%27_74_Sunbury_St_Geebung_P1100163.jpg",
+      "author": "John Robert McPherson",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

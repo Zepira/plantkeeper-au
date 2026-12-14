@@ -188,6 +188,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_RF.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Digitalis_purpurea_RF.jpg/500px-Digitalis_purpurea_RF.jpg",
+      "author": "Robert Flogaus-Faust",
+      "licence": "CC BY 4.0"
     }
   },
   "provenance": {

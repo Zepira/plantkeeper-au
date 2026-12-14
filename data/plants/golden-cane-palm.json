@@ -176,6 +176,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Dypsis_lutescens_2024-01-20_Malaga_03.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Dypsis_lutescens_2024-01-20_Malaga_03.jpg/500px-Dypsis_lutescens_2024-01-20_Malaga_03.jpg",
+      "author": "Agnieszka Kwiecień, Nova",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

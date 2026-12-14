@@ -247,6 +247,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cabbage_in_Hardwick_Hall_garden_2012_(11).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Cabbage_in_Hardwick_Hall_garden_2012_%2811%29.jpg/500px-Cabbage_in_Hardwick_Hall_garden_2012_%2811%29.jpg",
+      "author": "Victuallers",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "problems": [

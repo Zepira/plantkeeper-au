@@ -77,7 +77,13 @@
     "fruitDisplay": {"colour": "#5E7A3A", "seasons": ["autumn"]},
     "yearsToMature": [4, 6],
     "growthRate": "medium",
-    "plantingSize": {"pot": "200mm"}
+    "plantingSize": {"pot": "200mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Feijoa_sellowiana_in_Tresco_Abbey_Gardens.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Feijoa_sellowiana_in_Tresco_Abbey_Gardens.jpg/500px-Feijoa_sellowiana_in_Tresco_Abbey_Gardens.jpg",
+      "author": "Andrewrabbott",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     {

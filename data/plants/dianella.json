@@ -184,6 +184,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Dianella_caerulea_plant.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Dianella_caerulea_plant.jpg/500px-Dianella_caerulea_plant.jpg",
+      "author": "Ethel Aardvark",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

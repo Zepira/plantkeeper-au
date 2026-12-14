@@ -166,6 +166,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Abelia_grandiflora_A.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Abelia_grandiflora_A.jpg/500px-Abelia_grandiflora_A.jpg",
+      "author": "Wouter Hagens",
+      "licence": "Public domain"
     }
   },
   "provenance": {

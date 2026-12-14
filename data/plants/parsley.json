@@ -282,6 +282,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_(parsley),_curly_parsley_forming_a_dense_clump_of_bright_green,_crinkled_leaves_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Petroselinum_crispum_%28parsley%29%2C_curly_parsley_forming_a_dense_clump_of_bright_green%2C_crinkled_leaves_%28SaatPilot%29.jpg/500px-Petroselinum_crispum_%28parsley%29%2C_curly_parsley_forming_a_dense_clump_of_bright_green%2C_crinkled_leaves_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

@@ -164,6 +164,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:African_lilies_(Agapanthus_praecox),_Guerra_Junqueiro_Avenue,_Lisbon,_Portugal_julesvernex2.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/African_lilies_%28Agapanthus_praecox%29%2C_Guerra_Junqueiro_Avenue%2C_Lisbon%2C_Portugal_julesvernex2.jpg/500px-African_lilies_%28Agapanthus_praecox%29%2C_Guerra_Junqueiro_Avenue%2C_Lisbon%2C_Portugal_julesvernex2.jpg",
+      "author": "Jules Verne Times Two",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

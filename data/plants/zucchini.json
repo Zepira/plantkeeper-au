@@ -84,7 +84,13 @@
     "fruitDisplay": {"colour": "#3F5A2A", "seasons": ["summer"]},
     "yearsToMature": [0.11, 0.16],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Zucchini.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Zucchini.jpg/500px-Zucchini.jpg",
+      "author": "Magnus",
+      "licence": "CC BY-SA 3.0"
+    }
   },
   "problems": [
     {

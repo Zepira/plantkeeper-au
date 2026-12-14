@@ -87,7 +87,13 @@
     "fruitDisplay": {"colour": "#E8CF3A", "seasons": ["autumn", "winter"]},
     "yearsToMature": [4, 7],
     "growthRate": "medium",
-    "plantingSize": {"pot": "300mm"}
+    "plantingSize": {"pot": "300mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Lemon_Tree_1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Lemon_Tree_1.jpg/500px-Lemon_Tree_1.jpg",
+      "author": "Killarnee",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     {

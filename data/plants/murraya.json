@@ -186,6 +186,12 @@
       "id": "murraya",
       "stages": ["young", "half", "mature"],
       "shapes": ["round", "square"]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Murraya_paniculata_at_Madikai_Ambalathukara_05.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Murraya_paniculata_at_Madikai_Ambalathukara_05.jpg/500px-Murraya_paniculata_at_Madikai_Ambalathukara_05.jpg",
+      "author": "Vijayanrajapuram",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

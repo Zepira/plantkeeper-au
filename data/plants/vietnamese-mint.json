@@ -247,7 +247,13 @@
     "flowers": null,
     "yearsToMature": [1, 1],
     "growthRate": "fast",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {"pot": "140mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Vietnamese_mint.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Vietnamese_mint.jpg/500px-Vietnamese_mint.jpg",
+      "author": "Joditran",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "provenance": {
     "sources": {

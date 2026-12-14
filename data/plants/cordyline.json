@@ -179,7 +179,13 @@
     "plantingSize": {
       "pot": "200mm"
     },
-    "model": {"id": "cordyline", "stages": ["young", "half", "mature"]}
+    "model": {"id": "cordyline", "stages": ["young", "half", "mature"]},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cordyline_fruticosa_'Toucan'_kz1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Cordyline_fruticosa_%27Toucan%27_kz1.jpg/500px-Cordyline_fruticosa_%27Toucan%27_kz1.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "provenance": {
     "sources": {

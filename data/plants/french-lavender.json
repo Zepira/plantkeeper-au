@@ -177,6 +177,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Lavandula_dentata_kz02.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lavandula_dentata_kz02.jpg/500px-Lavandula_dentata_kz02.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

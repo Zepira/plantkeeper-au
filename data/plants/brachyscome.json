@@ -176,6 +176,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Brachyscome_multifida_plant1_(8406080467).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Brachyscome_multifida_plant1_%288406080467%29.jpg/500px-Brachyscome_multifida_plant1_%288406080467%29.jpg",
+      "author": "Harry Rose",
+      "licence": "CC BY 2.0"
     }
   },
   "provenance": {

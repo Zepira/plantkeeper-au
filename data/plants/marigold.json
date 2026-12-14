@@ -78,7 +78,13 @@
     "flowers": {"colours": ["#DE8E2A", "#E8C23A", "#9A3A2A"], "seasons": ["spring", "summer", "autumn"], "showy": true},
     "yearsToMature": [0.12, 0.18],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Marigold_garden_(Tagetes_patula).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Marigold_garden_%28Tagetes_patula%29.jpg/500px-Marigold_garden_%28Tagetes_patula%29.jpg",
+      "author": "Ввласенко",
+      "licence": "CC BY-SA 3.0"
+    }
   },
   "problems": [
     {

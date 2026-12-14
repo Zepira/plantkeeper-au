@@ -86,7 +86,13 @@
     "fruitDisplay": {"colour": "#C9802F", "seasons": ["autumn"]},
     "yearsToMature": [0.22, 0.33],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cucurbita_maxima_'Nagydobosi',_grey_pumpkins_in_the_field_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Cucurbita_maxima_%27Nagydobosi%27%2C_grey_pumpkins_in_the_field_%28SaatPilot%29.jpg/500px-Cucurbita_maxima_%27Nagydobosi%27%2C_grey_pumpkins_in_the_field_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     { "name": "Powdery mildew", "kind": "disease", "signs": "White powdery spots on leaves and stems spread until the leaves wither, often in warm, humid weather.", "fix": "Remove the worst leaves and bin them; a spray of 1 part milk to 10 parts water, early in the morning, slows it down.", "prevent": "Grow in full sun, water in the morning at the soil, and wait two years before growing cucurbits in the same bed." },

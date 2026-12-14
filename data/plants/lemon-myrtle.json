@@ -270,6 +270,12 @@
       "id": "lemon-myrtle",
       "stages": ["young", "half", "mature"],
       "shapes": ["round", "square"]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Backhousia_citriodora.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Backhousia_citriodora.jpg/500px-Backhousia_citriodora.jpg",
+      "author": "HelloMojo",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "problems": [

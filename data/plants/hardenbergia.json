@@ -180,6 +180,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Hardenbergia_violacea_kz06.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Hardenbergia_violacea_kz06.jpg/500px-Hardenbergia_violacea_kz06.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

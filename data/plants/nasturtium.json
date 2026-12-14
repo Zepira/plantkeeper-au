@@ -243,6 +243,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seed"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2._%D0%9D%D0%B0%D1%81%D1%82%D1%83%D1%80%D1%86%D0%B8%D1%8F_%D1%83_%D0%94%D0%9A_02.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2._%D0%9D%D0%B0%D1%81%D1%82%D1%83%D1%80%D1%86%D0%B8%D1%8F_%D1%83_%D0%94%D0%9A_02.jpg/500px-%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2._%D0%9D%D0%B0%D1%81%D1%82%D1%83%D1%80%D1%86%D0%B8%D1%8F_%D1%83_%D0%94%D0%9A_02.jpg",
+      "author": "Екатерина Борисова",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "problems": [

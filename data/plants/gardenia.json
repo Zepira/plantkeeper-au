@@ -190,7 +190,13 @@
     "plantingSize": {
       "pot": "200mm"
     },
-    "model": {"id": "gardenia", "stages": ["young", "half", "mature"]}
+    "model": {"id": "gardenia", "stages": ["young", "half", "mature"]},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_cv1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Gardenia_jasminoides_cv1.jpg/500px-Gardenia_jasminoides_cv1.jpg",
+      "author": "KENPEI",
+      "licence": "CC BY-SA 3.0"
+    }
   },
   "provenance": {
     "sources": {

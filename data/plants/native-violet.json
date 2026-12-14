@@ -167,6 +167,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "tube"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Viola_hederacea_Downfall_Creek_Bushland_Centre_McDowall_P1340746.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Viola_hederacea_Downfall_Creek_Bushland_Centre_McDowall_P1340746.jpg/500px-Viola_hederacea_Downfall_Creek_Bushland_Centre_McDowall_P1340746.jpg",
+      "author": "John Robert McPherson",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

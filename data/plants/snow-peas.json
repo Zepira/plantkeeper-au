@@ -90,7 +90,13 @@
     "flowers": {"colours": ["#F2EEE6"], "seasons": ["winter", "spring"], "showy": false},
     "yearsToMature": [0.15, 0.23],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Pisum_sativum_Grey_Sugar_(snow_pea,_mangetout),_view_2_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Pisum_sativum_Grey_Sugar_%28snow_pea%2C_mangetout%29%2C_view_2_%28SaatPilot%29.jpg/500px-Pisum_sativum_Grey_Sugar_%28snow_pea%2C_mangetout%29%2C_view_2_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     {

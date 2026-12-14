@@ -162,6 +162,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Ophiopogon_japonicus_Nanus_0zz.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Ophiopogon_japonicus_Nanus_0zz.jpg/500px-Ophiopogon_japonicus_Nanus_0zz.jpg",
+      "author": "David J. Stang",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

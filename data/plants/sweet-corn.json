@@ -236,7 +236,13 @@
     "flowers": null,
     "yearsToMature": [0.18, 0.26],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Maka_(Sweet_Corn).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Maka_%28Sweet_Corn%29.jpg/500px-Maka_%28Sweet_Corn%29.jpg",
+      "author": "ABHIJEET",
+      "licence": "CC BY-SA 3.0"
+    }
   },
   "problems": [
     {

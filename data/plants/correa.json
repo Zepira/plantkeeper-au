@@ -165,6 +165,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Correa_reflexa_nummulariifolia_(16640530887).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Correa_reflexa_nummulariifolia_%2816640530887%29.jpg/500px-Correa_reflexa_nummulariifolia_%2816640530887%29.jpg",
+      "author": "peganum",
+      "licence": "CC BY-SA 2.0"
     }
   },
   "provenance": {

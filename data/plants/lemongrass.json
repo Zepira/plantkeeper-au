@@ -254,7 +254,13 @@
     "yearsToMature": [1, 1],
     "growthRate": "fast",
     "plantingSize": {"pot": "140mm"},
-    "model": {"id": "lemongrass", "stages": ["young", "half", "mature"]}
+    "model": {"id": "lemongrass", "stages": ["young", "half", "mature"]},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cymbopogon_citratus.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Cymbopogon_citratus.jpg/500px-Cymbopogon_citratus.jpg",
+      "author": "Nativeplants garden",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     {

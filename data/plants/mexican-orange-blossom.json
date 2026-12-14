@@ -164,6 +164,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB0K2_choisya_ternata.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/London_MMB_%C2%BB0K2_choisya_ternata.jpg/500px-London_MMB_%C2%BB0K2_choisya_ternata.jpg",
+      "author": "mattbuck",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

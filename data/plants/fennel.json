@@ -261,6 +261,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "seed"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Knollenfenchel_(Foeniculum_vulgare_var._azoricum)_Pflanzen,_Josef_Schlaghecken.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Knollenfenchel_%28Foeniculum_vulgare_var._azoricum%29_Pflanzen%2C_Josef_Schlaghecken.jpg/500px-Knollenfenchel_%28Foeniculum_vulgare_var._azoricum%29_Pflanzen%2C_Josef_Schlaghecken.jpg",
+      "author": "Schlaghecken Josef",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "problems": [

@@ -197,6 +197,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Canna_lily_leaves.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Canna_lily_leaves.jpg/500px-Canna_lily_leaves.jpg",
+      "author": "Downtowngal",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

@@ -176,6 +176,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Anigozanthos_flavidus_kz07.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Anigozanthos_flavidus_kz07.jpg/500px-Anigozanthos_flavidus_kz07.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

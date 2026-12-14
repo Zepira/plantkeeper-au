@@ -247,7 +247,13 @@
     "flowers": null,
     "yearsToMature": [0.26, 0.39],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_Convolvulaceae.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ipomoea_batatas_Convolvulaceae.jpg/500px-Ipomoea_batatas_Convolvulaceae.jpg",
+      "author": "Kostka Martin",
+      "licence": "CC0"
+    }
   },
   "problems": [
     { "name": "Sweet potato weevil", "kind": "pest", "signs": "Tubers are tunnelled and spoiled; worst in hot and tropical areas.", "fix": "Dig the crop, bin damaged tubers, and don’t replant from them.", "prevent": "Rotate beds, start from cuttings rather than old tubers, mulch and water so plants aren’t stressed." },

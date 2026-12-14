@@ -78,7 +78,13 @@
     "flowers": null,
     "yearsToMature": [2, 3],
     "growthRate": "medium",
-    "plantingSize": {"pot": "advanced"}
+    "plantingSize": {"pot": "advanced"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Caryophyllales_-_Rheum_rhabarbarum_-_2.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Caryophyllales_-_Rheum_rhabarbarum_-_2.jpg/500px-Caryophyllales_-_Rheum_rhabarbarum_-_2.jpg",
+      "author": "DenesFeri",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     {

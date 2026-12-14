@@ -83,7 +83,13 @@
     "fruitDisplay": {"colour": "#5A3A4A", "seasons": ["summer", "autumn"]},
     "yearsToMature": [4, 7],
     "growthRate": "fast",
-    "plantingSize": {"pot": "300mm"}
+    "plantingSize": {"pot": "300mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Ficus_carica_habitus_2009December07_DehesaBoyaldePuertollano.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Ficus_carica_habitus_2009December07_DehesaBoyaldePuertollano.jpg/500px-Ficus_carica_habitus_2009December07_DehesaBoyaldePuertollano.jpg",
+      "author": "Javier martin",
+      "licence": "Public domain"
+    }
   },
   "problems": [
     { "name": "Birds and possums", "kind": "pest", "signs": "Ripe figs are pecked, hollowed out or gone before you pick them.", "fix": "Bag the fruit or net the tree with wildlife-safe netting (holes too small to push a finger through), pulled taut.", "prevent": "Keep the tree small enough to net, and cut branches that give possums a way in." },

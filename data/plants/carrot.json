@@ -264,7 +264,13 @@
     "flowers": null,
     "yearsToMature": [0.15, 0.23],
     "growthRate": "medium",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:The_garden_delivers_carrots.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/The_garden_delivers_carrots.jpg/500px-The_garden_delivers_carrots.jpg",
+      "author": "woodleywonderworks",
+      "licence": "CC BY 2.0"
+    }
   },
   "problems": [
     {

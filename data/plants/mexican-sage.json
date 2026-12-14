@@ -201,6 +201,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Salvia_leucantha_(Mexican_Bush_Sage).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Salvia_leucantha_%28Mexican_Bush_Sage%29.jpg/500px-Salvia_leucantha_%28Mexican_Bush_Sage%29.jpg",
+      "author": "Netherzone",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {
