@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the picture view
+
+- The garden page on a big screen has a third view, **Picture**, beside Map and Year. It shows the garden as it looks in the month picked:
+  - Plants at their size: small when they go in, full size by the first pick, with flowers and fruit marked. Beds are bare after harvest.
+  - Shadows from the house, fences, sheds, trees and tall crops for the morning, midday or afternoon. Each bed shows its sun hours for the season.
+  - A play button steps through the year a month at a time.
+  - Beside it, that month's **To do** (grouped by job), **To pick** and **In flower** (flowers bring pollinators).
+- It's for looking only: editing stays in Map.
+
 ## Unreleased: two ways to start
 
 - After the welcome questions (finished or skipped), a new screen offers two ways in: **Map my garden** (draw it, trace a plan or find it on an aerial photo) or **Tell me what I need** (start from the food you want). **Not yet** goes to Start here as before. The welcome's last button now says Done.
