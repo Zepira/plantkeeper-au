@@ -54,4 +54,14 @@ describe('FakePlantKeeperRepository', () => {
     expect(await repo.loadPlan('bob')).not.toBeNull();
     expect(await repo.listHarvests('bob', 'garden-1')).toHaveLength(1);
   });
+
+  it('stores a garden’s plan image in the owner’s folder, and deletes it with the garden', async () => {
+    const repo = new FakePlantKeeperRepository();
+    const path = await repo.savePlanImage('ann', 'garden-1', new Blob([new Uint8Array(10)], { type: 'image/jpeg' }));
+    expect(path).toMatch(/^plantkeeper-au\/users\/ann\/gardens\/garden-1\/plan-\d+\.jpg$/);
+    expect(await repo.planImageUrl(path)).not.toBeNull();
+    await expect(repo.savePlanImage('ann', 'garden-1', new Blob(['x'], { type: 'application/pdf' }))).rejects.toThrow(/JPEG, PNG or WebP/);
+    await repo.deleteGarden('ann', 'garden-1');
+    expect(await repo.planImageUrl(path)).toBeNull();
+  });
 });

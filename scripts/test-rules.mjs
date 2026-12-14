@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * npm run test:rules: the Firestore rules tests (firebase/*.test.ts) on the emulator, project demo-plantkeeper.
+ * npm run test:rules: the Firestore and Storage rules tests (firebase/*.test.ts) on the emulator, project demo-plantkeeper.
  *
  * The emulator gets its own config (firebase/emulator.json), not the root firebase.json: a `firestore` block there would
  * make a bare `firebase deploy` publish firestore.rules over the 2024 app's live rules (docs/DEPLOY.md).
@@ -10,11 +10,12 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
 
-// The emulator only reads rules inside its config's folder: use a copy of the real firestore.rules (gitignored).
+// The emulator only reads rules inside its config's folder: use copies of the real firestore.rules and storage.rules (gitignored).
 copyFileSync('firestore.rules', 'firebase/firestore.rules');
+copyFileSync('storage.rules', 'firebase/storage.rules');
 
 const result = spawnSync(
-  'npx firebase emulators:exec --config firebase/emulator.json --only firestore --project demo-plantkeeper "npx vitest run -c firebase/vitest.rules.config.ts"',
+  'npx firebase emulators:exec --config firebase/emulator.json --only firestore,storage --project demo-plantkeeper "npx vitest run -c firebase/vitest.rules.config.ts"',
   { stdio: 'inherit', shell: true },
 );
 

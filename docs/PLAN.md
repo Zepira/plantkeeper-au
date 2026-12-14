@@ -25,7 +25,7 @@ _Shared catalogue (ADR 0008, 13 Dec 2026): PlantKeeper still doesn't plan orname
 |---|---|
 | Market | Australia first. Climate per postcode (SILO normals, built), not zones. |
 | Platform | Expo + React Native, **web first** (as now), then iOS and Android from the same code. |
-| Backend | Firebase project `plantkeeper-67879` (Spark): Auth (Google, email link) and Firestore, shared with the 2024 app's collections but separate paths. Climate as static files on Hosting. |
+| Backend | Firebase project `plantkeeper-67879` (Blaze since 14 Dec 2026, ADR 0011): Auth (Google, email link), Firestore and Cloud Storage (plan images), shared with the 2024 app's collections but separate paths. Climate as static files on Hosting. |
 | Reference model | The Garden Planner artifact for look and planning logic; Planta for the care/teaching loop. |
 | Yield | Our own per-crop table compiled from extension and citizen-science sources, with a beginner multiplier, calibrated by users' harvest logs (research §2). |
 | Family target | **Serves of vegetables and fruit** (Australian Dietary Guidelines), not calories, as the headline (research §3). |
@@ -90,7 +90,7 @@ guides/{guideId}                  Learn content (markdown + images), public read
 
 - Positions in **centimetres** on the garden map; areas own their plants' coordinates (relative to the area), so moving a bed moves its plants.
 - Keep `src/domain` pure: layout maths, spacing and overlap checks, task generation, yield forecasting and the family target are all tested functions with no Firebase.
-- **Photos** need Firebase Storage, which needs the Blaze plan (+ A$5 budget alert, studio rule). Defer until M3; journal is text-only before then.
+- **Photos** need Firebase Storage, which needs the Blaze plan (+ A$5 budget alert, studio rule). The project moved to Blaze on 14 Dec 2026 for plan images on the garden map (ADR 0011); journal photos can use the same bucket.
 
 ## 5. Garden map and drag and drop: how to build it
 
@@ -193,7 +193,7 @@ The plant database makes or breaks the app, so D1 comes before the UI work. M1�
 
 1. Monetisation (§9.2).
 2. Name: "PlantKeeper" is also the 2024 app's name; store and trade mark checks per `docs/CLONE-CHECKLIST.md`.
-3. Photos at launch (Blaze + budget alert) or later?
+3. ~~Photos at launch (Blaze + budget alert) or later?~~ Blaze since 14 Dec 2026 (ADR 0011); plan images first, journal photos when wanted.
 4. How many plants at launch? Suggest 40 common Australian edibles (list in the repo's `docs/PLANT-DATA.md`).
 5. FSANZ food-composition licence: CC BY or CC BY-SA? (research §3).
 6. Household data: age and sex are personal information; keep it minimal (birth year or age band, optional sex), explain why, and keep it private to the account.

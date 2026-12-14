@@ -4,7 +4,7 @@ import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
 import type { TaskDoc } from '../domain/today';
 import type { PlantRecord } from '../domain/schema';
-import type { PlantKeeperRepository, SavedPlan } from './repository';
+import { type PlantKeeperRepository, type SavedPlan, PLAN_MAX_BYTES, PLAN_TYPES, planFolder } from './repository';
 
 /** In-memory repository for tests (studio LEARNINGS L-F3). Copies on the way in and out, as a real store would. */
 export class FakePlantKeeperRepository implements PlantKeeperRepository {
@@ -15,6 +15,8 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   private tasks = new Map<string, Map<string, TaskDoc>>();
   private journal = new Map<string, Map<string, JournalEntry>>();
   private harvests = new Map<string, Map<string, HarvestEntry>>();
+  private files = new Map<string, Blob>();
+  private stamp = 0;
   constructor(private catalogue: PlantRecord[] | null = null) {}
 
   async loadCatalogue() {
@@ -50,6 +52,20 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
     this.tasks.delete(`${uid}/${id}`);
     this.journal.delete(`${uid}/${id}`);
     this.harvests.delete(`${uid}/${id}`);
+    for (const path of [...this.files.keys()]) if (path.startsWith(`${planFolder(uid, id)}/`)) this.files.delete(path);
+  }
+  async savePlanImage(uid: string, gardenId: string, image: Blob) {
+    const ext = PLAN_TYPES[image.type];
+    if (!ext || image.size > PLAN_MAX_BYTES) throw new Error('A plan image must be a JPEG, PNG or WebP of at most 3 MB.');
+    const path = `${planFolder(uid, gardenId)}/plan-${(this.stamp += 1)}.${ext}`;
+    this.files.set(path, image);
+    return path;
+  }
+  async planImageUrl(path: string) {
+    return this.files.has(path) ? `fake://${path}` : null;
+  }
+  async deletePlanImage(path: string) {
+    this.files.delete(path);
   }
   async listPlantings(uid: string, gardenId: string) {
     return [...(this.plantings.get(`${uid}/${gardenId}`)?.values() ?? [])].map(clone);

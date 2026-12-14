@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
-import Svg, { G, Line, Path, Text as SvgText } from 'react-native-svg';
+import { Image, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures } from 'react-native-gesture-handler';
 import {
-  ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, MagicWand, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
+  ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, ImageSquare, MagicWand, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
 } from 'phosphor-react-native';
 
 import {
-  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, type Pt, areaAt, areaM2, bounds, commit, corners,
+  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, type PlanImage, type Pt, areaAt, areaM2, bounds, commit, corners,
   gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   undo,
 } from '../domain/gardenMap';
@@ -18,6 +18,9 @@ import { type ISODate, addDays, toDay } from '../domain/dates';
 import { type Fit, type PlaceInput, addToArea, bedFits, fillBeds, toPlace } from '../domain/placing';
 import type { Planting } from '../domain/plantings';
 import { type Casters, areaSun } from '../domain/shade';
+import { type PlanCorner, insidePlan, movePlan, placePlan, planCorners, planHeight, planToMap, resizePlan, scalePlan, turnNorth, turnPlan } from '../domain/planImage';
+import { PlanSheet } from './PlanSheet';
+import { canPickPlan } from './planFile';
 import { Tray } from './Tray';
 import { Header } from './kit';
 import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
@@ -35,14 +38,23 @@ import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
  * and every bed shows how well it suits that crop, green, amber or grey with a short reason; tap a bed (or drag the
  * plant onto it) to put it in without moving what's there. Tap a bed with nothing picked up to open its editor. Fill
  * my beds shares out everything left; Undo takes back the last change. Areas can't be moved in this mode.
+ *
+ * Trace a plan (ADR 0011): a picture of the plot lies under the map. While its sheet is open and it isn't locked, the
+ * drag goes to the picture (move, size from a corner, turn) instead of the beds. Setting the scale: two taps mark a
+ * length the person knows, and the picture stretches so that length is true (planImage.ts). The sheet also turns north.
  */
 
 interface View2 { s: number; ox: number; oy: number } // pixels per cm, and the map point (cm) at the canvas's top-left
 const MIN_S = 0.05, MAX_S = 4;
 const clampS = (s: number) => Math.min(MAX_S, Math.max(MIN_S, s));
-/** The view that shows the whole garden in a canvas of this size. */
-function fitView(list: Area[], size: { w: number; h: number }, pad = 0): View2 {
-  const b = gardenBounds(list);
+/** The view that shows the whole garden (and its plan image, if any) in a canvas of this size. */
+function fitView(list: Area[], size: { w: number; h: number }, pad = 0, plan?: PlanImage): View2 {
+  let b = gardenBounds(list);
+  if (plan) {
+    const cs = Object.values(planCorners(plan));
+    const pb = { minX: Math.min(...cs.map(c => c.x)), minY: Math.min(...cs.map(c => c.y)), maxX: Math.max(...cs.map(c => c.x)), maxY: Math.max(...cs.map(c => c.y)) };
+    b = list.length ? { minX: Math.min(b.minX, pb.minX), minY: Math.min(b.minY, pb.minY), maxX: Math.max(b.maxX, pb.maxX), maxY: Math.max(b.maxY, pb.maxY) } : pb;
+  }
   const w = Math.max(1, size.w - 2 * pad), h = Math.max(1, size.h - 2 * pad);
   const s = clampS(Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)));
   return { s, ox: b.minX - (size.w / s - (b.maxX - b.minX)) / 2, oy: b.minY - (size.h / s - (b.maxY - b.minY)) / 2 };
@@ -66,6 +78,8 @@ export function GardenMap(props: {
   };
   /** Open in Plant your beds. */
   startPlanting?: boolean;
+  /** The plan image to trace over (ADR 0011): its URL once loaded, and storing or removing a picture. */
+  planImage?: { url: string | null; pick: () => Promise<{ path: string; pxW: number; pxH: number } | null>; remove: (path: string) => void };
 }) {
   const { width: winW } = useWindowDimensions();
   const wide = winW >= 900;
@@ -83,13 +97,25 @@ export function GardenMap(props: {
   const from = pickedFrom ?? props.place?.today ?? '';
   const [toast, setToast] = useState<{ text: string; undo?: Planting[] } | null>(null);
   const [ghost, setGhost] = useState<{ id: string; x: number; y: number } | null>(null);
+  // Trace a plan: the sheet, a drag in progress, the scale marks (null when not setting the scale), and the upload.
+  const [planOpen, setPlanOpen] = useState(false);
+  const [planDraft, setPlanDraft] = useState<PlanImage | null>(null);
+  const [marks, setMarks] = useState<Pt[] | null>(null);
+  const [planBusy, setPlanBusy] = useState(false);
+  const [planError, setPlanError] = useState<string | undefined>();
+  const plan = props.garden.plan;
+  const adjusting = planOpen && !!plan && !plan.locked && !marks && mode === 'draw';
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View2>({ s: 0.5, ox: -50, oy: -50 });
   // The gesture's callbacks read the latest values through refs (they may be built before the last render).
   const viewRef = useRef(view), areasRef = useRef(areas), selectedRef = useRef(selected), modeRef = useRef(mode);
+  const planRef = useRef(plan), adjustingRef = useRef(adjusting), marksRef = useRef(marks);
   const tapBedRef = useRef<(a: Area) => void>(() => undefined);
   const tapArea = useRef<Area | null>(null);
-  useEffect(() => { viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode; });
+  useEffect(() => {
+    viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode;
+    planRef.current = plan; adjustingRef.current = adjusting; marksRef.current = marks;
+  });
   const canvas = useRef<React.ComponentRef<typeof View>>(null);
 
   // Save each change, a moment after the last one (not during a drag).
@@ -100,14 +126,24 @@ export function GardenMap(props: {
     return () => clearTimeout(t);
   }, [areas, garden, save]);
 
+  // The plan image and north are saved straight away, with the beds as drawn now.
+  const savePlan = useCallback((p: PlanImage | undefined) => {
+    const g: Garden = { ...garden, areas, plan: p };
+    if (!p) delete g.plan;
+    save(g);
+  }, [garden, areas, save]);
+  const saveNorth = useCallback((deg: number) => save({ ...garden, areas, northDeg: deg }), [garden, areas, save]);
+  const savePlanRef = useRef(savePlan), planOpenRef = useRef(planOpen);
+  useEffect(() => { savePlanRef.current = savePlan; planOpenRef.current = planOpen; });
+
   const putArea = useCallback((a: Area) => setHist(h => commit(h, { ...h.present, [a.id]: a })), []);
   const remove = useCallback((id: string) => { setHist(h => { const next = { ...h.present }; delete next[id]; return commit(h, next); }); setSelected(null); }, []);
 
-  const fit = useCallback(() => { if (size.w && size.h) setView(fitView(list, size)); }, [list, size]);
+  const fit = useCallback(() => { if (size.w && size.h) setView(fitView(list, size, 0, plan)); }, [list, size, plan]);
   // Fit once per garden, and again when planting starts or the planting panel changes the map's height a lot.
   const [fittedFor, setFittedFor] = useState<string | null>(null);
   const fitKey = mode === 'plant' ? `${props.garden.id}|plant|${Math.round(size.h / 120)}` : props.garden.id;
-  if (size.w && size.h && fittedFor !== fitKey) { setFittedFor(fitKey); setView(mode === 'plant' && list.some(isPlanting) ? fitView(list.filter(isPlanting), size, 48) : fitView(list, size)); }
+  if (size.w && size.h && fittedFor !== fitKey) { setFittedFor(fitKey); setView(mode === 'plant' && list.some(isPlanting) ? fitView(list.filter(isPlanting), size, 48) : fitView(list, size, 0, plan)); }
 
   // Keep the selected area in view: the size sheet takes the bottom of the screen on a phone.
   const [shownFor, setShownFor] = useState('');
@@ -130,16 +166,27 @@ export function GardenMap(props: {
   }), [size]);
 
   /* ---------- One gesture for everything you drag ---------- */
-  type Target = { kind: 'ground' } | { kind: 'area'; area: Area } | { kind: 'corner'; area: Area; handle: Handle } | { kind: 'turn'; area: Area; from: Pt };
+  type Target = { kind: 'ground' } | { kind: 'area'; area: Area } | { kind: 'corner'; area: Area; handle: Handle } | { kind: 'turn'; area: Area; from: Pt }
+    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt };
   const target = useRef<Target>({ kind: 'ground' });
   const panStart = useRef(view);
   const panned = useRef(0);
   const [draft, setDraft] = useState<Area | null>(null);
+  const tapAt = useRef<Pt | null>(null);
   const HIT = 22; // px around a handle that counts as pressing it
 
   const targetAt = (sx: number, sy: number): Target => {
     const v = viewRef.current;
     const at = { x: v.ox + sx / v.s, y: v.oy + sy / v.s };
+    const pl = planRef.current;
+    if (adjustingRef.current && pl) {
+      // Adjusting the plan image: its handles, then the picture itself; beds stay put.
+      for (const [how, p] of planHandlePoints(pl, v.s)) {
+        const q = { x: (p.x - v.ox) * v.s, y: (p.y - v.oy) * v.s };
+        if (Math.hypot(q.x - sx, q.y - sy) <= HIT) return { kind: 'plan', plan: pl, how, from: p };
+      }
+      return insidePlan(pl, at) ? { kind: 'plan', plan: pl, how: 'move', from: at } : { kind: 'ground' };
+    }
     const sel = selectedRef.current ? areasRef.current[selectedRef.current] : null;
     if (sel) {
       for (const [h, p] of handlePoints(sel, v.s)) {
@@ -149,6 +196,13 @@ export function GardenMap(props: {
     }
     const a = areaAt(Object.values(areasRef.current), at, selectedRef.current);
     return a ? { kind: 'area', area: a } : { kind: 'ground' };
+  };
+  const shapedPlan = (t: Target, tx: number, ty: number): PlanImage | null => {
+    if (t.kind !== 'plan') return null;
+    const s = viewRef.current.s;
+    if (t.how === 'move') return movePlan(t.plan, tx / s, ty / s);
+    if (t.how === 'turn') return turnPlan(t.plan, { x: t.from.x + tx / s, y: t.from.y + ty / s });
+    return resizePlan(t.plan, t.how, tx / s, ty / s);
   };
   const shaped = (t: Target, tx: number, ty: number, final: boolean): Area | null => {
     const s = viewRef.current.s;
@@ -170,6 +224,13 @@ export function GardenMap(props: {
         target.current = { kind: 'ground' };
         return;
       }
+      if (marksRef.current) {
+        // Setting the scale: a tap marks a point; a drag still pans.
+        const v = viewRef.current;
+        tapAt.current = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
+        target.current = { kind: 'ground' };
+        return;
+      }
       const t = targetAt(e.x, e.y);
       target.current = t;
       if (t.kind === 'area') setSelected(t.area.id);
@@ -181,9 +242,15 @@ export function GardenMap(props: {
       if (t.kind === 'ground') {
         const v = panStart.current;
         setView({ ...v, ox: v.ox - e.translationX / v.s, oy: v.oy - e.translationY / v.s });
-      } else setDraft(shaped(t, e.translationX, e.translationY, false));
+      } else if (t.kind === 'plan') setPlanDraft(shapedPlan(t, e.translationX, e.translationY));
+      else setDraft(shaped(t, e.translationX, e.translationY, false));
     },
     onDeactivate: e => {
+      if (target.current.kind === 'plan') {
+        const p = shapedPlan(target.current, e.translationX, e.translationY);
+        if (p && panned.current >= 4) savePlanRef.current(p);
+        return;
+      }
       const next = shaped(target.current, e.translationX, e.translationY, true);
       if (next && panned.current >= 4) putArea(next);
     },
@@ -194,9 +261,15 @@ export function GardenMap(props: {
         target.current = { kind: 'ground' };
         return;
       }
-      if (target.current.kind === 'ground' && panned.current < 4) setSelected(null);
+      if (marksRef.current && tapAt.current && panned.current < 4) {
+        const at = tapAt.current;
+        setMarks(m => (m && m.length < 2 ? [...m, at] : m));
+      }
+      tapAt.current = null;
+      if (target.current.kind === 'ground' && panned.current < 4 && !planOpenRef.current) setSelected(null);
       target.current = { kind: 'ground' };
       setDraft(null);
+      setPlanDraft(null);
     },
   });
   const pinchStart = useRef(view);
@@ -227,6 +300,7 @@ export function GardenMap(props: {
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); setHist(h => (ev.shiftKey ? redo(h) : undo(h))); return; }
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); setHist(redo); return; }
+      if (ev.key === 'Escape' && marksRef.current) { setMarks(null); return; }
       if (!selected) return;
       const step = ev.shiftKey ? 1 : 10;
       const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[ev.key];
@@ -354,7 +428,53 @@ export function GardenMap(props: {
     </View>
   ) : null;
 
-  const sheet = plantMode ? planter : adding
+  /* ---------- Trace a plan ---------- */
+  const openPlan = () => { setSelected(null); setAdding(false); setPlanError(undefined); setPlanOpen(o => !o); setMarks(null); };
+  const addPlan = async () => {
+    if (!props.planImage || planBusy) return;
+    setPlanBusy(true);
+    setPlanError(undefined);
+    try {
+      const file = await props.planImage.pick();
+      if (!file) return;
+      const centre = { x: view.ox + size.w / 2 / view.s, y: view.oy + size.h / 2 / view.s };
+      // A new picture replaces the old one where it lay; otherwise it lands in the middle of the view.
+      const next = plan
+        ? { ...plan, ...file, locked: false }
+        : placePlan(file, centre, size.w / view.s, size.h / view.s);
+      if (plan) props.planImage.remove(plan.path);
+      savePlan(next);
+    } catch (e) {
+      setPlanError(e instanceof Error ? e.message : 'The picture couldn’t be saved. Check your connection and try again.');
+    } finally {
+      setPlanBusy(false);
+    }
+  };
+  const removePlan = () => {
+    if (!plan) return;
+    props.planImage?.remove(plan.path);
+    savePlan(undefined);
+    setMarks(null);
+  };
+  const setScale = (realCm: number) => {
+    if (!plan || marks?.length !== 2) return;
+    const next = scalePlan(plan, marks[0], marks[1], realCm);
+    if (!next) { setPlanError('That length doesn’t fit the marks: check the two ends and the number of metres.'); return; }
+    setPlanError(undefined);
+    savePlan(next);
+    setMarks(null);
+    if (size.w && size.h) setView(fitView(list, size, 32, next));
+  };
+  const markedCm = marks?.length === 2 ? Math.hypot(marks[1].x - marks[0].x, marks[1].y - marks[0].y) : undefined;
+  const planSheet = (
+    <PlanSheet plan={plan} northDeg={props.garden.northDeg} canPick={canPickPlan && !!props.planImage} busy={planBusy} error={planError}
+      scale={marks ? { marks: marks.length, markedCm } : null}
+      onAdd={addPlan} onRemove={removePlan} onChange={p => savePlan(p)}
+      onStartScale={() => { setPlanError(undefined); setMarks([]); }} onCancelScale={() => setMarks(null)} onSetScale={setScale}
+      onNorth={deg => saveNorth(turnNorth(deg, 0))} onClose={() => { setPlanOpen(false); setMarks(null); }} />
+  );
+
+  const sheet = plantMode ? planter : planOpen ? planSheet : adding
     ? <AddAreaSheet onAdd={add} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
       garden={drawn} lat={props.lat} casters={props.casters} /> : null;
@@ -377,27 +497,36 @@ export function GardenMap(props: {
             <View ref={canvas} style={{ flex: 1 }}
               onLayout={e => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
               accessibilityLabel={`Map of ${props.garden.name}: ${planting.length} planting areas`}>
+              {plan && <PlanLayer plan={planDraft ?? plan} url={props.planImage?.url ?? null} view={view} />}
               <Grid view={view} w={size.w} h={size.h} northDeg={props.garden.northDeg} />
               {ordered.map(a => (
                 <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={!plantMode && a.id === selected} clash={!plantMode && clashes.has(a.id)} plants={props.plantsIn?.[a.id]} fit={fits?.[a.id]} named={plantMode} />
               ))}
               {fits && planting.map(a => fits[a.id] && <FitLabel key={`fit-${a.id}`} area={a} view={view} fit={fits[a.id]} />)}
               {sel && !plantMode && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
-              {!planting.length && (
-                <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: '35%', alignItems: 'center', padding: 24 }}>
+              {adjusting && plan && <PlanHandles plan={planDraft ?? plan} view={view} toScreen={toScreen} />}
+              {marks && <ScaleMarks marks={marks} toScreen={toScreen} w={size.w} h={size.h} />}
+              {!planting.length && !planOpen && (
+                <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>Draw your garden</Text>
-                    <Text style={[text.muted, { textAlign: 'center' }]}>Add your first bed or pot, at its real size, where it is in your yard.</Text>
+                    <Text style={[text.muted, { textAlign: 'center' }]}>Add your first bed or pot, at its real size, where it is in your yard. Have a plan or a satellite screenshot? Trace over it.</Text>
                     <Pressable onPress={() => setAdding(true)} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 18, backgroundColor: T.green }]}>
                       <Plus size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>Add a bed or pot</Text>
                     </Pressable>
+                    {!plan && (
+                      <Pressable onPress={openPlan} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 18, backgroundColor: T.card }]}>
+                        <ImageSquare size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.green }}>Trace over a plan</Text>
+                      </Pressable>
+                    )}
                   </View>
                 </View>
               )}
             </View>
           </GestureDetector>
           <View pointerEvents="box-none" style={{ position: 'absolute', right: 12, top: 12, gap: 8 }}>
-            {!plantMode && <Tool label="Add" onPress={() => { setSelected(null); setAdding(true); }}><Plus size={20} color={T.ink} /></Tool>}
+            {!plantMode && <Tool label="Add" onPress={() => { setSelected(null); setPlanOpen(false); setMarks(null); setAdding(true); }}><Plus size={20} color={T.ink} /></Tool>}
+            {!plantMode && <Tool label="Trace a plan and set north" onPress={openPlan} on={planOpen}><ImageSquare size={20} color={planOpen ? T.green : T.ink} /></Tool>}
             {!plantMode && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
             {!plantMode && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
             <Tool label="Zoom in" onPress={() => zoom(1.25)}><MagnifyingGlassPlus size={20} color={T.ink} /></Tool>
@@ -441,10 +570,10 @@ function FitLabel({ area, view, fit }: { area: Area; view: View2; fit: Fit }) {
   );
 }
 
-function Tool({ label, onPress, disabled, children }: { label: string; onPress: () => void; disabled?: boolean; children: React.ReactNode }) {
+function Tool({ label, onPress, disabled, on, children }: { label: string; onPress: () => void; disabled?: boolean; on?: boolean; children: React.ReactNode }) {
   return (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }}
-      style={[round, { backgroundColor: T.white, opacity: disabled ? 0.4 : 1 }]}>
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled, selected: !!on }}
+      style={[round, { backgroundColor: on ? T.goSoft : T.white, borderWidth: on ? 1.5 : 0, borderColor: T.green, opacity: disabled ? 0.4 : 1 }]}>
       {children}
     </Pressable>
   );
@@ -563,6 +692,64 @@ function Handles({ area, view, toScreen, dragging }: { area: Area; view: View2; 
         </View>
       )}
     </>
+  );
+}
+
+/* ---------- Trace a plan: the picture under the map, its handles, and the scale marks ---------- */
+function PlanLayer({ plan, url, view }: { plan: PlanImage; url: string | null; view: View2 }) {
+  const W = plan.widthCm * view.s, H = planHeight(plan) * view.s;
+  const cx = (plan.x - view.ox) * view.s, cy = (plan.y - view.oy) * view.s;
+  const box = { position: 'absolute' as const, left: cx - W / 2, top: cy - H / 2, width: W, height: H, transform: [{ rotate: `${plan.rotation}deg` }] };
+  return url
+    ? <Image source={{ uri: url }} resizeMode="stretch" style={[box, { opacity: plan.opacity }]} accessibilityLabel="Your plan, under the map" pointerEvents="none" />
+    : (
+      <View pointerEvents="none" style={[box, { backgroundColor: T.glass45, borderWidth: 1, borderColor: T.hair2, alignItems: 'center', justifyContent: 'center' }]}>
+        <Text style={text.small}>Loading your plan…</Text>
+      </View>
+    );
+}
+
+/** Where the plan image's handles are, in map cm: its four corners and the turn knob above it. */
+function planHandlePoints(p: PlanImage, s: number): ['turn' | PlanCorner, Pt][] {
+  const cs = planCorners(p);
+  return [['nw', cs.nw], ['ne', cs.ne], ['se', cs.se], ['sw', cs.sw], ['turn', planToMap(p, { x: 0, y: -planHeight(p) / 2 - 36 / s })]];
+}
+
+function PlanHandles({ plan, view, toScreen }: { plan: PlanImage; view: View2; toScreen: (p: Pt) => Pt }) {
+  const pts = planHandlePoints(plan, view.s);
+  const cs = planCorners(plan);
+  const outline = [cs.nw, cs.ne, cs.se, cs.sw].map(toScreen);
+  const top = toScreen(planToMap(plan, { x: 0, y: -planHeight(plan) / 2 })), knob = toScreen(pts[4][1]);
+  const S = 26;
+  return (
+    <>
+      <Svg pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} aria-hidden>
+        <Path d={`M${outline.map(p => `${p.x},${p.y}`).join(' L')} Z`} fill="none" stroke={T.green} strokeWidth={2} strokeDasharray="6 4" />
+        <Line x1={top.x} y1={top.y} x2={knob.x} y2={knob.y} stroke={T.green} strokeWidth={1.5} />
+      </Svg>
+      {pts.map(([h, p]) => {
+        const at = toScreen(p);
+        return (
+          <View key={h} pointerEvents="none" accessibilityLabel={h === 'turn' ? 'Turn the plan' : `Size the plan from the ${h} corner`}
+            style={{ position: 'absolute', left: at.x - S / 2, top: at.y - S / 2, width: S, height: S, borderRadius: h === 'turn' ? 999 : 6, backgroundColor: T.white, borderWidth: 2.5, borderColor: T.green }} />
+        );
+      })}
+    </>
+  );
+}
+
+function ScaleMarks({ marks, toScreen, w, h }: { marks: Pt[]; toScreen: (p: Pt) => Pt; w: number; h: number }) {
+  const at = marks.map(toScreen);
+  return (
+    <Svg pointerEvents="none" width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+      {at.length === 2 && <Line x1={at[0].x} y1={at[0].y} x2={at[1].x} y2={at[1].y} stroke={T.pick} strokeWidth={3} />}
+      {at.map((p, i) => (
+        <G key={i}>
+          <Circle cx={p.x} cy={p.y} r={9} fill={T.white} stroke={T.pick} strokeWidth={3} />
+          <Rect x={p.x - 1.5} y={p.y - 1.5} width={3} height={3} fill={T.pick} />
+        </G>
+      ))}
+    </Svg>
   );
 }
 

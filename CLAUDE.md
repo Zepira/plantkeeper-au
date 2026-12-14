@@ -31,9 +31,10 @@ An app that teaches beginners to grow food in Australia and plans the year from 
 ## Firebase (shared project: be careful)
 
 - Project `plantkeeper-67879` is **shared with the 2024 PlantKeeper app.** Never read or write its `users` profile docs (`users/{uid}` itself), `userGardens`, `userPlants` or `plants`. This app uses only `plantCatalogue/{id}`, `users/{uid}/plans/{planId}`, `users/{uid}/plants/{id}`, `users/{uid}/gardens/{id}`, and `plantings`, `tasks`, `journal` and `harvests` under each garden.
-- **Never publish `firestore.rules` as it is.** It holds only our new blocks, which Alana merges by hand in the console. Keep `firestore` out of the root `firebase.json` (a bare `firebase deploy` would publish it); the emulator uses `firebase/emulator.json`.
-- Rules tests run on the emulator (`demo-plantkeeper`, needs Java): `npm run test:rules`. Sign-in comes first (`docs/adr/0002-sign-in-first.md`); try it locally with `npm run dev:emulator` (sign in with an emailed link: the emulator records it, nothing is sent; read it from `http://127.0.0.1:9099/emulator/v1/projects/demo-plantkeeper/oobCodes`).
-- **Don't deploy, and don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. Firebase stays on the Spark plan; no new paid services.
+- **Never publish `firestore.rules` or `storage.rules` as they are.** They hold only our new blocks, which Alana merges by hand in the console. Keep `firestore` and `storage` out of the root `firebase.json` (a bare `firebase deploy` would publish them); the emulator uses `firebase/emulator.json`.
+- **Cloud Storage:** only under `plantkeeper-au/users/{uid}/…` (plan images: ADR 0011). Never other paths in the bucket.
+- Rules tests (Firestore and Storage) run on the emulator (`demo-plantkeeper`, needs Java): `npm run test:rules`. Sign-in comes first (`docs/adr/0002-sign-in-first.md`); try it locally with `npm run dev:emulator` (sign in with an emailed link: the emulator records it, nothing is sent; read it from `http://127.0.0.1:9099/emulator/v1/projects/demo-plantkeeper/oobCodes`).
+- **Don't deploy, and don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. The project is on the Blaze plan since 14 Dec 2026 (ADR 0011), with an A$5 budget alert; still no new paid services without an ADR and Alana's go-ahead.
 - The Google Cloud project limit is reached: don't create another project.
 
 ## Commands

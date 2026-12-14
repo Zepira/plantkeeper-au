@@ -52,10 +52,14 @@ service cloud.firestore {
       allow create, update: if ownUserTree(uid)
         && gardenId.matches('[a-z0-9-]{1,40}')
         && request.resource.data.id == gardenId
-        && request.resource.data.keys().hasOnly(['id', 'name', 'postcode', 'northDeg', 'areas', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['id', 'name', 'postcode', 'northDeg', 'areas', 'plan', 'updatedAt'])
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
-        && request.resource.data.areas is map && request.resource.data.areas.size() <= 300;
+        && request.resource.data.areas is map && request.resource.data.areas.size() <= 300
+        // The plan image's place on the map (ADR 0011); the picture itself is in Cloud Storage, in the owner's folder.
+        && (!('plan' in request.resource.data) || (request.resource.data.plan is map
+          && request.resource.data.plan.path is string
+          && request.resource.data.plan.path.matches('plantkeeper-au/users/' + uid + '/gardens/' + gardenId + '/plan-[0-9]{1,16}[.](jpg|png|webp)')));
     }
 
     // NEW: the plants in a garden's areas (M2). Only the owner can see them.

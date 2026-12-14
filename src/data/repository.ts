@@ -20,7 +20,17 @@ import type { Prices } from '../domain/value';
  *   users/{uid}/plants/{id}     their own plants, ids "own-…" (owner only)
  *   users/{uid}/gardens/{id}    their gardens, each with its areas as a map (owner only; M1, ADR 0003)
  * Never the 2024 app's `users` profile docs, `userGardens`, `userPlants` or `plants`.
+ *
+ * Files in Cloud Storage (same project, Blaze plan; ADR 0011), all under our own prefix so they never mix with the
+ * 2024 app's files:
+ *   plantkeeper-au/users/{uid}/gardens/{gardenId}/plan-{time}.jpg   a garden's plan image (owner only)
  */
+
+/** Where a garden's files live in Cloud Storage (ADR 0011). */
+export const planFolder = (uid: string, gardenId: string) => `plantkeeper-au/users/${uid}/gardens/${gardenId}`;
+/** The picture types a plan image may be, and their file endings. */
+export const PLAN_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+export const PLAN_MAX_BYTES = 3 * 1024 * 1024;
 
 /** A person's saved plan. One per person for now (`plans/main`); the path allows more later. */
 export interface SavedPlan {
@@ -58,8 +68,16 @@ export interface PlantKeeperRepository {
   /** Their gardens, each with its areas. */
   listGardens(uid: string): Promise<Garden[]>;
   saveGarden(uid: string, garden: Garden): Promise<void>;
-  /** Deletes the garden and its plantings. */
+  /** Deletes the garden, its plantings, jobs, journal and harvests, and its plan image. */
   deleteGarden(uid: string, id: string): Promise<void>;
+  /**
+   * A garden's plan image (ADR 0011): stores a JPEG, PNG or WebP (at most 3 MB) and returns its storage path, which
+   * goes in the garden's `plan`. Uploading a new one doesn't remove the old: call deletePlanImage for that.
+   */
+  savePlanImage(uid: string, gardenId: string, image: Blob): Promise<string>;
+  /** A URL to show a stored plan image (null if it's gone). */
+  planImageUrl(path: string): Promise<string | null>;
+  deletePlanImage(path: string): Promise<void>;
   /** The plants in a garden's areas (M2). */
   listPlantings(uid: string, gardenId: string): Promise<Planting[]>;
   /** Writes the changed plantings and deletes the removed ones, together. */
