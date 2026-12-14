@@ -145,3 +145,25 @@ export function fillBeds(input: PlaceInput, wants: Want[]): { plantings: Plantin
   }
   return { plantings: state.plantings, placed, left };
 }
+
+/* ---------- Moving plants between beds, and taking them out (drag and drop on the map) ---------- */
+
+/**
+ * Take one plant (one spot of a planting) or a whole patch out of a bed: the planting loses that spot, or goes when it
+ * was the last. Null when there's no such planting.
+ */
+export function takeOut(plantings: Planting[], id: string, spot: number): { plantings: Planting[]; plantId: string; units: number } | null {
+  const p = plantings.find(x => x.id === id);
+  if (!p) return null;
+  if (p.patch || (p.spots ?? []).length <= 1) return { plantings: plantings.filter(x => x.id !== id), plantId: p.plantId, units: unitsOf(p) };
+  const spots = p.spots!.filter((_, i) => i !== spot);
+  return { plantings: plantings.map(x => (x.id === id ? { ...x, spots, count: spots.length } : x)), plantId: p.plantId, units: 1 };
+}
+
+/** Move one plant (or a patch) into another bed, placed by the same rules as putting it in. Unchanged with a reason when it won't go. */
+export function moveTo(input: PlaceInput, id: string, spot: number, to: Area): { plantings: Planting[]; units: number; why?: NoFit } {
+  const out = takeOut(input.plantings, id, spot);
+  if (!out) return { plantings: input.plantings, units: 0, why: 'unknown plant' };
+  const res = addToArea({ ...input, plantings: out.plantings }, to, out.plantId, out.units);
+  return res.units ? { plantings: res.plantings, units: res.units } : { plantings: input.plantings, units: 0, why: res.why ?? 'no room' };
+}

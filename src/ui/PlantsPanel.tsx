@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { ArrowRight, MagicWand, MagnifyingGlass, Minus, Plus } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
@@ -39,6 +40,8 @@ export function PlantsPanel(props: {
   monthLabel: string; rows: PanelRow[]; armed: string | null; onArm: (id: string | null) => void;
   onFill: () => void; onSetCount: (id: string, n: number) => void; onAdd: (id: string) => void;
   catalogue: PlantRecord[]; followUps: FollowUp[]; toast?: React.ReactNode;
+  /** Dragging a plant out of the panel onto the map (window coordinates). */
+  drag?: { onStart: () => void; onMove: (id: string, x: number, y: number) => void; onDrop: (id: string, x: number, y: number) => void };
   /** After Fill my garden: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
   shortfall?: { words: string[]; bed: { widthCm: number; lengthCm: number } | null; onAddBed: () => void; onPotGarden: () => void; onDismiss: () => void };
 }) {
@@ -51,7 +54,7 @@ export function PlantsPanel(props: {
       <Text style={text.h2}>Plants for {props.monthLabel}</Text>
       <Text style={text.small}>
         {props.rows.length
-          ? `${toGo ? `${toGo} to plant now. ` : 'Nothing more to plant this month. '}Pick one up, then tap a bed: each bed says how well it suits it.`
+          ? `${toGo ? `${toGo} to plant now. ` : 'Nothing more to plant this month. '}Drag one onto a bed or pot garden, or tap it then tap a bed: each bed says how well it suits it.`
           : 'Choose what to grow, or add plants below.'}
       </Text>
       {props.toast}
@@ -81,7 +84,7 @@ export function PlantsPanel(props: {
           </Pressable>
         )}
         {now.length > 0 && <Label>Plant now</Label>}
-        {now.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} />)}
+        {now.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} drag={props.drag} />)}
         {props.followUps.length > 0 && <Label>Follow on in the same ground</Label>}
         {props.followUps.map(f => (
           <View key={f.key} style={{ gap: 6, backgroundColor: T.tile, borderRadius: 14, padding: 10 }}>
@@ -99,21 +102,34 @@ export function PlantsPanel(props: {
           </View>
         ))}
         {later.length > 0 && <Label>Later in the year</Label>}
-        {later.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} />)}
+        {later.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} drag={props.drag} />)}
         {done.length > 0 && <Label>All in</Label>}
-        {done.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} />)}
+        {done.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} drag={props.drag} />)}
         <AddPlant catalogue={props.catalogue} have={new Set(props.rows.map(r => r.record.id))} onAdd={props.onAdd} />
       </ScrollView>
     </View>
   );
 }
 
-function Row({ r, armed, onArm, onSetCount }: { r: PanelRow; armed: boolean; onArm: (id: string | null) => void; onSetCount: (id: string, n: number) => void }) {
+function Row({ r, armed, onArm, onSetCount, drag }: {
+  r: PanelRow; armed: boolean; onArm: (id: string | null) => void; onSetCount: (id: string, n: number) => void; drag?: PanelDrag;
+}) {
   const name = r.record.identity.names.au;
+  const pan = usePanGesture({
+    runOnJS: true,
+    disableReanimated: true,
+    minDistance: 8,
+    enabled: !!drag,
+    onActivate: () => drag?.onStart(),
+    onUpdate: e => drag?.onMove(r.record.id, e.absoluteX, e.absoluteY),
+    onDeactivate: e => drag?.onDrop(r.record.id, e.absoluteX, e.absoluteY),
+  });
   const when = r.left === 0 ? 'All in' : r.startsOn ? `Plant from ${short(r.startsOn)}` : r.nextStart ? `Next from ${short(r.nextStart)}` : 'Not in season here';
   const pct = r.wanted ? Math.min(1, r.placed / r.wanted) : 0;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, padding: 8, backgroundColor: armed ? T.goSoft : T.tile, borderWidth: armed ? 1.5 : 0, borderColor: T.green }}>
+    // A plain View for the drag (gesture-handler on the web doesn't capture the pointer on role="button" elements).
+    <GestureDetector gesture={pan}>
+    <View collapsable={false} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, padding: 8, backgroundColor: armed ? T.goSoft : T.tile, borderWidth: armed ? 1.5 : 0, borderColor: T.green }}>
       <Pressable onPress={() => onArm(armed ? null : r.record.id)} disabled={r.left === 0} accessibilityRole="button" accessibilityState={{ selected: armed, disabled: r.left === 0 }}
         accessibilityLabel={`${name}: ${r.placed} of ${r.wanted} in. ${when}. ${armed ? 'Picked up: tap a bed.' : 'Pick it up.'}`}
         style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 }}>
@@ -136,8 +152,10 @@ function Row({ r, armed, onArm, onSetCount }: { r: PanelRow; armed: boolean; onA
           style={[round, { width: 32, height: 32, backgroundColor: T.card }]}><Plus size={14} color={T.ink} /></Pressable>
       </View>
     </View>
+    </GestureDetector>
   );
 }
+type PanelDrag = NonNullable<Parameters<typeof PlantsPanel>[0]['drag']>;
 
 /** Add any plant from the catalogue, beyond the plan worked out from your family's needs. */
 function AddPlant({ catalogue, have, onAdd }: { catalogue: PlantRecord[]; have: Set<string>; onAdd: (id: string) => void }) {
