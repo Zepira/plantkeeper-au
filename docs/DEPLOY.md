@@ -23,7 +23,13 @@ The app uses Firebase Authentication and the project's existing Firestore databa
 1. **Sign-in methods.** Authentication → Sign-in method: enable **Google**, and **Email/Password** with **Email link (passwordless sign-in)** switched on. `plantkeeper-67879.web.app` and `.firebaseapp.com` are authorised domains by default. Add any custom domain under Authentication → Settings → Authorised domains.
 2. **Security rules. Merge, don't replace.** Firestore → Rules: copy the `ownUserTree` function and the blocks marked NEW from `firestore.rules` into the rules already there, next to the existing `match` blocks, then Publish. Publishing the file as it is would replace the old app's rules.
 3. **Storage for plan images (ADR 0011).** Storage → Get started, if the project has no bucket yet: keep the default bucket name (`plantkeeper-67879.firebasestorage.app`, as in the app's config) and pick location `australia-southeast1` (Sydney). Then Storage → Rules: if they're still the default `allow read, write: if false`, replace them with `storage.rules`. If the 2024 app has rules there, merge the `ownUserTree` function and the block marked NEW into them instead. Do this **before** deploying a version with plan images: without a bucket, deleting a garden fails.
-4. **Plant table.** Actions → Seed plants → Run workflow. It builds the catalogue from `data/plants/` and writes it to `plantCatalogue` (100 draft records). Run it again whenever `data/plants/` changes. Until then the app uses the copy bundled in the code.
+4. **Find my plot (ADR 0012).**
+   - **Account:** create a free ArcGIS Location Platform account at location.arcgis.com and leave pay-as-you-go off.
+   - **Key:** under Developer credentials → API key, make a key with the **Basemaps** and **Geocoding** privileges. Under Referrers, add `https://plantkeeper-67879.web.app`, `https://plantkeeper-67879.firebaseapp.com`, your custom domain, and `http://localhost:8082` for local testing.
+   - **GitHub:** add the key as the repository secret `ARCGIS_KEY` (Settings → Secrets and variables → Actions).
+   - **Rules:** merge the updated gardens block from `firestore.rules`, which now allows `site`.
+   - **Local testing:** put the key in `.env.local` (see `.env.example`).
+5. **Plant table.** Actions → Seed plants → Run workflow. It builds the catalogue from `data/plants/` and writes it to `plantCatalogue` (100 draft records). Run it again whenever `data/plants/` changes. Until then the app uses the copy bundled in the code.
 
 Climate data is not in Firestore: `npm run build:web` splits `data/climate.json` into small files under `/climate/` that Hosting serves (no database reads, no cost).
 

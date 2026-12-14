@@ -7,7 +7,7 @@ import {
 } from 'phosphor-react-native';
 
 import {
-  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Snaps, lineLength, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
+  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Site, type Snaps, lineLength, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
   gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   undo,
 } from '../domain/gardenMap';
@@ -21,6 +21,9 @@ import { type Casters, areaSun } from '../domain/shade';
 import { type PlanCorner, insidePlan, movePlan, placePlan, planCorners, planHeight, planToMap, resizePlan, scalePlan, turnNorth, turnPlan } from '../domain/planImage';
 import { CLOSE_CM, boxFrom, canFinish, closes, cornersOf, onCorner, penPoint, shapeFromPen, tooSmall } from '../domain/drawing';
 import { distance, gaps } from '../domain/measure';
+import { latLonAt, tilesFor } from '../domain/site';
+import { IMAGERY_CREDIT, esriReady, imageryTile } from '../data/esri';
+import { FindPlot } from './FindPlot';
 import { DrawBar, type DrawTool } from './DrawBar';
 import { PlanSheet } from './PlanSheet';
 import { canPickPlan } from './planFile';
@@ -50,6 +53,10 @@ import { F, SANS, SANS_SEMI, T, card, chip, round, text } from './theme';
  * right angles on and off (Ctrl gives one free move on the web). While an area is dragged, dashed distance lines show
  * the gap to its nearest neighbours. The ruler measures by dragging; measurements stay until cleared.
  *
+ * Find my plot (ADR 0012): search an address and the map jumps there over Esri's aerial photo; tapping the house pins
+ * the garden to that spot (the point is kept, never the address). The photo lies under everything, true to size, and
+ * can be moved to line up with what's already drawn.
+ *
  * Trace a plan (ADR 0011): a picture of the plot lies under the map. While its sheet is open and it isn't locked, the
  * drag goes to the picture (move, size from a corner, turn) instead of the beds. Setting the scale: two taps mark a
  * length the person knows, and the picture stretches so that length is true (planImage.ts). The sheet also turns north.
@@ -59,8 +66,10 @@ interface View2 { s: number; ox: number; oy: number } // pixels per cm, and the 
 const MIN_S = 0.05, MAX_S = 4;
 const clampS = (s: number) => Math.min(MAX_S, Math.max(MIN_S, s));
 /** The view that shows the whole garden (and its plan image, if any) in a canvas of this size. */
-function fitView(list: Area[], size: { w: number; h: number }, pad = 0, plan?: PlanImage): View2 {
+function fitView(list: Area[], size: { w: number; h: number }, pad = 0, plan?: PlanImage, site?: Site): View2 {
   let b = gardenBounds(list);
+  // A garden found on the aerial photo but with nothing drawn yet: show 60 m around its spot.
+  if (site && !list.length && !plan) b = { minX: site.x - 3000, minY: site.y - 3000, maxX: site.x + 3000, maxY: site.y + 3000 };
   if (plan) {
     const cs = Object.values(planCorners(plan));
     const pb = { minX: Math.min(...cs.map(c => c.x)), minY: Math.min(...cs.map(c => c.y)), maxX: Math.max(...cs.map(c => c.x)), maxY: Math.max(...cs.map(c => c.y)) };
@@ -118,6 +127,12 @@ export function GardenMap(props: {
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState<string | undefined>();
   const plan = props.garden.plan;
+  // Find my plot: the place found by a search while waiting for the tap that pins it, the photo being moved, and its drag.
+  const site = props.garden.site;
+  const [found, setFound] = useState<Site | null>(null);
+  const [movingPhoto, setMovingPhoto] = useState(false);
+  const [siteDraft, setSiteDraft] = useState<Site | null>(null);
+  const shownSite = esriReady ? (found ?? (site?.shown ? site : null)) : null;
   // Drawing a new area: what, how, and the pen's corners so far; the box being dragged out; the pointer, for the pen's
   // next side (web); and the modifier keys (Shift square, Alt from the middle, Ctrl no snapping).
   const [drawing, setDrawing] = useState<{ kind: AreaKind; tool: DrawTool; pts: Pt[] } | null>(null);
@@ -134,13 +149,15 @@ export function GardenMap(props: {
   const snapsRef = useRef(snaps), rulingRef = useRef(ruling);
   /** The snapping in force now: none while Ctrl is held. */
   const snapNow = () => (mods.current.ctrl ? SNAP_NONE : snapsRef.current);
-  const adjusting = planOpen && !!plan && !plan.locked && !marks && mode === 'draw';
+  const adjusting = planOpen && !!plan && !plan.locked && !marks && mode === 'draw' && !movingPhoto && !found;
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View2>({ s: 0.5, ox: -50, oy: -50 });
   // The gesture's callbacks read the latest values through refs (they may be built before the last render).
   const viewRef = useRef(view), areasRef = useRef(areas), selectedRef = useRef(selected), modeRef = useRef(mode);
   const planRef = useRef(plan), adjustingRef = useRef(adjusting), marksRef = useRef(marks), drawingRef = useRef(drawing);
   const penTapRef = useRef<(p: Pt) => void>(() => undefined), boxDoneRef = useRef<(a: Area) => void>(() => undefined);
+  const foundRef = useRef(found), movingPhotoRef = useRef(movingPhoto), siteRef = useRef(site);
+  const pinTapRef = useRef<(p: Pt) => void>(() => undefined), saveSiteRef = useRef<(s: Site | undefined) => void>(() => undefined);
   const finishPenRef = useRef<() => void>(() => undefined);
   const tapBedRef = useRef<(a: Area) => void>(() => undefined);
   const tapArea = useRef<Area | null>(null);
@@ -148,6 +165,7 @@ export function GardenMap(props: {
     viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode;
     planRef.current = plan; adjustingRef.current = adjusting; marksRef.current = marks; drawingRef.current = drawing;
     snapsRef.current = snaps; rulingRef.current = ruling;
+    foundRef.current = found; movingPhotoRef.current = movingPhoto; siteRef.current = site;
   });
   const canvas = useRef<React.ComponentRef<typeof View>>(null);
 
@@ -166,17 +184,23 @@ export function GardenMap(props: {
     save(g);
   }, [garden, areas, save]);
   const saveNorth = useCallback((deg: number) => save({ ...garden, areas, northDeg: deg }), [garden, areas, save]);
+  const saveSite = useCallback((st: Site | undefined) => {
+    const g: Garden = { ...garden, areas, site: st };
+    if (!st) delete g.site;
+    save(g);
+  }, [garden, areas, save]);
+  useEffect(() => { saveSiteRef.current = saveSite; });
   const savePlanRef = useRef(savePlan), planOpenRef = useRef(planOpen);
   useEffect(() => { savePlanRef.current = savePlan; planOpenRef.current = planOpen; });
 
   const putArea = useCallback((a: Area) => setHist(h => commit(h, { ...h.present, [a.id]: a })), []);
   const remove = useCallback((id: string) => { setHist(h => { const next = { ...h.present }; delete next[id]; return commit(h, next); }); setSelected(null); }, []);
 
-  const fit = useCallback(() => { if (size.w && size.h) setView(fitView(list, size, 0, plan)); }, [list, size, plan]);
+  const fit = useCallback(() => { if (size.w && size.h) setView(fitView(list, size, 0, plan, site)); }, [list, size, plan, site]);
   // Fit once per garden, and again when planting starts or the planting panel changes the map's height a lot.
   const [fittedFor, setFittedFor] = useState<string | null>(null);
   const fitKey = mode === 'plant' ? `${props.garden.id}|plant|${Math.round(size.h / 120)}` : props.garden.id;
-  if (size.w && size.h && fittedFor !== fitKey) { setFittedFor(fitKey); setView(mode === 'plant' && list.some(isPlanting) ? fitView(list.filter(isPlanting), size, 48) : fitView(list, size, 0, plan)); }
+  if (size.w && size.h && fittedFor !== fitKey) { setFittedFor(fitKey); setView(mode === 'plant' && list.some(isPlanting) ? fitView(list.filter(isPlanting), size, 48) : fitView(list, size, 0, plan, site)); }
 
   // Keep the selected area in view: the size sheet takes the bottom of the screen on a phone.
   const [shownFor, setShownFor] = useState('');
@@ -200,7 +224,8 @@ export function GardenMap(props: {
 
   /* ---------- One gesture for everything you drag ---------- */
   type Target = { kind: 'ground' } | { kind: 'area'; area: Area } | { kind: 'corner'; area: Area; handle: Handle } | { kind: 'turn'; area: Area; from: Pt }
-    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt } | { kind: 'box'; from: Pt } | { kind: 'ruler'; from: Pt };
+    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt } | { kind: 'box'; from: Pt } | { kind: 'ruler'; from: Pt }
+    | { kind: 'site'; site: Site };
   const target = useRef<Target>({ kind: 'ground' });
   const panStart = useRef(view);
   const panned = useRef(0);
@@ -260,13 +285,18 @@ export function GardenMap(props: {
         target.current = { kind: 'ground' };
         return;
       }
+      if (movingPhotoRef.current && siteRef.current) {
+        // Moving the aerial photo: any drag on the map moves it.
+        target.current = { kind: 'site', site: siteRef.current };
+        return;
+      }
       if (rulingRef.current) {
         // The ruler: the drag is the measurement.
         const v = viewRef.current;
         target.current = { kind: 'ruler', from: toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, snapNow()) };
         return;
       }
-      if (marksRef.current || drawingRef.current) {
+      if (marksRef.current || drawingRef.current || foundRef.current) {
         // Setting the scale or drawing with the pen: a tap marks a point; a drag still pans. Drawing a box: the drag is the box.
         const v = viewRef.current;
         tapAt.current = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
@@ -284,6 +314,9 @@ export function GardenMap(props: {
       if (t.kind === 'ground') {
         const v = panStart.current;
         setView({ ...v, ox: v.ox - e.translationX / v.s, oy: v.oy - e.translationY / v.s });
+      } else if (t.kind === 'site') {
+        const s = viewRef.current.s;
+        setSiteDraft({ ...t.site, x: t.site.x + e.translationX / s, y: t.site.y + e.translationY / s });
       } else if (t.kind === 'ruler') {
         const v = viewRef.current;
         setMeasuring({ a: t.from, b: toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, snapNow()) });
@@ -296,6 +329,11 @@ export function GardenMap(props: {
     },
     onDeactivate: e => {
       const t = target.current;
+      if (t.kind === 'site') {
+        const s = viewRef.current.s;
+        if (panned.current >= 4) saveSiteRef.current({ ...t.site, x: Math.round(t.site.x + e.translationX / s), y: Math.round(t.site.y + e.translationY / s) });
+        return;
+      }
       if (t.kind === 'ruler') {
         const v = viewRef.current;
         const b = toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, snapNow());
@@ -319,6 +357,14 @@ export function GardenMap(props: {
     },
     onFinalize: () => {
       if (rulingRef.current) { target.current = { kind: 'ground' }; setMeasuring(null); return; }
+      if (target.current.kind === 'site') { target.current = { kind: 'ground' }; setSiteDraft(null); return; }
+      if (foundRef.current && tapAt.current) {
+        // Pinning the garden: a tap on the photo is the house.
+        if (panned.current < 4) pinTapRef.current(tapAt.current);
+        tapAt.current = null;
+        target.current = { kind: 'ground' };
+        return;
+      }
       if (modeRef.current === 'plant') {
         if (panned.current < 4 && tapArea.current) tapBedRef.current(tapArea.current);
         tapArea.current = null;
@@ -549,6 +595,28 @@ export function GardenMap(props: {
   ) : null;
 
   /* ---------- Trace a plan ---------- */
+  /* ---------- Find my plot ---------- */
+  const onFound = (p: { lat: number; lon: number }) => {
+    const centre = { x: view.ox + size.w / 2 / view.s, y: view.oy + size.h / 2 / view.s };
+    setFound({ lat: p.lat, lon: p.lon, x: Math.round(centre.x), y: Math.round(centre.y), opacity: 1, shown: true });
+    setMovingPhoto(false);
+    // About 60 m across, centred on the place found (closer than that, the photo's own pixels show).
+    const s2 = clampS(size.w / 6000);
+    setView({ s: s2, ox: centre.x - size.w / 2 / s2, oy: centre.y - size.h / 2 / s2 });
+  };
+  useEffect(() => {
+    pinTapRef.current = (p: Pt) => {
+      if (!found) return;
+      const at = latLonAt(found, props.garden.northDeg, p);
+      saveSite({ lat: at.lat, lon: at.lon, x: Math.round(p.x), y: Math.round(p.y), opacity: site?.opacity ?? 1, shown: true });
+      setFound(null);
+    };
+  });
+  const findPlot = (
+    <FindPlot site={site} pinning={!!found} moving={movingPhoto} onFound={onFound} onCancelPin={() => setFound(null)}
+      onChange={saveSite} onMove={setMovingPhoto} onRemove={() => { saveSite(undefined); setMovingPhoto(false); }} />
+  );
+
   const openPlan = () => { setSelected(null); setAdding(false); setDrawing(null); setRuling(false); setPlanError(undefined); setPlanOpen(o => !o); setMarks(null); };
   const addPlan = async () => {
     if (!props.planImage || planBusy) return;
@@ -591,7 +659,7 @@ export function GardenMap(props: {
       scale={marks ? { marks: marks.length, markedCm } : null}
       onAdd={addPlan} onRemove={removePlan} onChange={p => savePlan(p)}
       onStartScale={() => { setPlanError(undefined); setMarks([]); }} onCancelScale={() => setMarks(null)} onSetScale={setScale}
-      onNorth={deg => saveNorth(turnNorth(deg, 0))} onClose={() => { setPlanOpen(false); setMarks(null); }} />
+      onNorth={deg => saveNorth(turnNorth(deg, 0))} onClose={() => { setPlanOpen(false); setMarks(null); setFound(null); setMovingPhoto(false); }} top={findPlot} />
   );
 
   const drawBar = drawing ? (
@@ -634,6 +702,7 @@ export function GardenMap(props: {
             <View ref={canvas} style={{ flex: 1 }}
               onLayout={e => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
               accessibilityLabel={`Map of ${props.garden.name}: ${planting.length} planting areas`}>
+              {shownSite && <SiteLayer site={siteDraft ?? shownSite} northDeg={props.garden.northDeg} view={view} w={size.w} h={size.h} />}
               {plan && <PlanLayer plan={planDraft ?? plan} url={props.planImage?.url ?? null} view={view} />}
               <Grid view={view} w={size.w} h={size.h} northDeg={props.garden.northDeg} />
               {ordered.map(a => (
@@ -651,16 +720,16 @@ export function GardenMap(props: {
               {(draft ?? boxDraft) && <GapLines gaps={gaps(draft ?? boxDraft!, list)} toScreen={toScreen} w={size.w} h={size.h} />}
               {(measures.length > 0 || measuring) && <Measures list={measuring ? [...measures, measuring] : measures} toScreen={toScreen} w={size.w} h={size.h} />}
               {!planting.length && !planOpen && !drawing && !adding && (
-                <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || list.length ? { bottom: 24 } : { top: '35%' }]}>
+                <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || site || list.length ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>Draw your garden</Text>
                     <Text style={[text.muted, { textAlign: 'center' }]}>Add your first bed or pot, at its real size, where it is in your yard. Have a plan or a satellite screenshot? Trace over it.</Text>
                     <Pressable onPress={() => setAdding(true)} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 18, backgroundColor: T.green }]}>
                       <Plus size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>Add a bed or pot</Text>
                     </Pressable>
-                    {!plan && (
+                    {!plan && !site && (
                       <Pressable onPress={openPlan} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 18, backgroundColor: T.card }]}>
-                        <ImageSquare size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.green }}>Trace over a plan</Text>
+                        <ImageSquare size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.green }}>{esriReady ? 'Find my plot or trace a plan' : 'Trace over a plan'}</Text>
                       </Pressable>
                     )}
                   </View>
@@ -670,7 +739,7 @@ export function GardenMap(props: {
           </GestureDetector>
           <View pointerEvents="box-none" style={{ position: 'absolute', right: 12, top: 12, gap: 8 }}>
             {!plantMode && <Tool label="Add" on={adding || !!drawing} onPress={() => { setSelected(null); setPlanOpen(false); setMarks(null); setDrawing(null); setAdding(true); }}><Plus size={20} color={adding || drawing ? T.green : T.ink} /></Tool>}
-            {!plantMode && <Tool label="Trace a plan and set north" onPress={openPlan} on={planOpen}><ImageSquare size={20} color={planOpen ? T.green : T.ink} /></Tool>}
+            {!plantMode && <Tool label="Find my plot, trace a plan, set north" onPress={openPlan} on={planOpen}><ImageSquare size={20} color={planOpen ? T.green : T.ink} /></Tool>}
             {!plantMode && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
             {!plantMode && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
             {!plantMode && <Tool label="Ruler" on={ruling} onPress={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}><Ruler size={20} color={ruling ? T.green : T.ink} /></Tool>}
@@ -679,6 +748,11 @@ export function GardenMap(props: {
             <Tool label="Zoom out" onPress={() => zoom(0.8)}><MagnifyingGlassMinus size={20} color={T.ink} /></Tool>
             <Tool label="Fit the garden" onPress={fit}><ArrowsOutSimple size={20} color={T.ink} /></Tool>
           </View>
+          {shownSite && (
+            <View pointerEvents="none" style={{ position: 'absolute', left: 12, bottom: 44, backgroundColor: T.glass75, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '70%' }}>
+              <Text style={{ fontFamily: F.sans, fontSize: 10, lineHeight: 14, color: T.ink }} numberOfLines={2}>{IMAGERY_CREDIT}</Text>
+            </View>
+          )}
           {snapMenu && !plantMode && (
             <View style={{ position: 'absolute', right: 68, top: 12, width: 240, backgroundColor: T.card, borderRadius: 16, padding: 14, gap: 6, borderWidth: 1, borderColor: T.hair }}>
               <Text style={text.strong}>Snapping</Text>
@@ -955,6 +1029,22 @@ function PenLayer({ pts, next, line, closable, toScreen, w, h }: { pts: Pt[]; ne
       </Svg>
       {sideTags(next && pts.length ? [...pts, next] : pts, false, toScreen)}
     </>
+  );
+}
+
+/* ---------- Find my plot: the aerial photo, in tiles, true north up about the garden's spot ---------- */
+function SiteLayer({ site, northDeg, view, w, h }: { site: Site; northDeg: number; view: View2; w: number; h: number }) {
+  const tiles = tilesFor(site, northDeg, view, w, h);
+  const at = { x: (site.x - view.ox) * view.s, y: (site.y - view.oy) * view.s };
+  return (
+    // A zero-size box at the garden's spot, turned by -northDeg, so the photo turns about that spot.
+    <View pointerEvents="none" style={{ position: 'absolute', left: at.x, top: at.y, width: 0, height: 0, overflow: 'visible', opacity: site.opacity, transform: [{ rotate: `${-northDeg}deg` }] }}
+      accessibilityLabel="Aerial photo of your plot">
+      {tiles.map(t => (
+        // The +0.5 px hides hairline seams between tiles.
+        <Image key={`${t.z}/${t.x}/${t.y}`} source={{ uri: imageryTile(t.z, t.x, t.y) }} style={{ position: 'absolute', left: t.left, top: t.top, width: t.size + 0.5, height: t.size + 0.5 }} />
+      ))}
+    </View>
   );
 }
 

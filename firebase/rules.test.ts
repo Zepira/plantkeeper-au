@@ -100,6 +100,13 @@ describe('users/{uid}/gardens', () => {
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, plan: { ...planImage, path: 'plantkeeper-au/users/ann/gardens/garden-2/plan-1.jpg' } }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, plan: 'a picture' }));
   });
+  it('keeps where the garden is as a latitude and longitude, and nothing else in it', async () => {
+    const site = { lat: -37.8136, lon: 144.9631, x: 500, y: 300, opacity: 1, shown: true };
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, site }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, site: { ...site, address: '12 Example St' } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, site: { ...site, lat: 'Melbourne' } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, site: { ...site, lat: -120 } }));
+  });
   it('lets the plan remember the open garden and area', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, gardenId: 'garden-1', areaId: 'bed-1' }));
   });
