@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: twelve more garden plants (catalogue)
+
+- Catalogue: hydrangea, catmint, seaside daisy, lamb's ears, Japanese windflower, daylily, Japanese maple, loropetalum, common tussock-grass, coneflower, lilly pilly and Magnolia 'Little Gem': popular Melbourne garden plants with look data for the garden bed planner. Drafted by Claude from RHS, Botanic Gardens SA Plant Selector+ and ASPCA; unverified, no reference photos yet.
+
 ## Unreleased: reference photos for 102 plants (catalogue)
 
 - Catalogue: 102 of 103 plants now carry a reference photo from Wikimedia Commons (`look.photo`), each under CC0, public domain, CC BY or CC BY-SA, with its author and licence for the credit. Images are Commons' 500 px thumbnails (Commons only serves standard thumbnail widths). Perennial basil has no photo yet.

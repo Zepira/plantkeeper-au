@@ -1,0 +1,269 @@
+{
+  "id": "hydrangea",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Hydrangea",
+      "aliases": [
+        "Bigleaf hydrangea",
+        "Hortensia",
+        "Mophead hydrangea"
+      ]
+    },
+    "latin": "Hydrangea macrophylla",
+    "family": "Hydrangeaceae",
+    "kind": "shrub",
+    "colour": "#8FA8D8"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Softwood cuttings in early summer or hardwood cuttings in winter."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 120,
+      "betweenRows": 120
+    },
+    "squares": 16.0,
+    "heightCm": [
+      150,
+      250
+    ],
+    "spreadCm": [
+      150,
+      250
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "high",
+    "ph": [
+      5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply once or twice a week in summer; it wilts fast in hot sun.",
+      "why": "Big soft leaves lose water quickly.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Cut flowered stems back to a pair of fat buds; take a few old stems out at the base.",
+      "why": "It flowers on buds formed the year before.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root area thickly.",
+      "why": "Keeps the roots cool and moist.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (eaten)",
+      "sap (skin)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Big, reliable summer flower heads in part shade if it gets enough water.",
+    "mistakes": [
+      "Planting in hot afternoon sun.",
+      "Pruning off next year's flower buds."
+    ],
+    "firstYear": "Plant in morning sun and afternoon shade, water through summer and mulch well."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#3F6233",
+        "#4A6E3A"
+      ],
+      "texture": "bold",
+      "variegated": false,
+      "autumnColour": "#9A8A4A"
+    },
+    "flowers": {
+      "colours": [
+        "#8FA8D8",
+        "#D99BB8"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      6
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
+          "checked": "2026-12-14",
+          "note": "Harmful to dogs and cats if eaten; can irritate skin."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS gives 1.5-2.5 m, 5-10 years to maturity, H5, part shade; flower colour shifts blue in acid soil and pink in alkaline soil (general knowledge, not from the cited page). Lifespan, spacing, root depth, pot size, climate rules, watering and beginner notes are Claude's estimates."
+  }
+}

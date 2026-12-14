@@ -1,0 +1,255 @@
+{
+  "id": "loropetalum",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Loropetalum",
+      "aliases": [
+        "Chinese fringe flower",
+        "Fringe flower"
+      ]
+    },
+    "latin": "Loropetalum chinense var. rubrum",
+    "family": "Hamamelidaceae",
+    "kind": "shrub",
+    "colour": "#C2477A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      40
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-ripe cuttings with bottom heat in summer."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25.0,
+    "heightCm": [
+      250,
+      400
+    ],
+    "spreadCm": [
+      250,
+      400
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 45,
+      "minDepthCm": 45
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water weekly while it settles and in long dry spells.",
+      "why": "Keeps leaves glossy and flowers coming.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Trim lightly after the main flowering if you want it smaller.",
+      "why": "It needs little pruning otherwise.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Dark purple leaves all year and pink tassel flowers in late winter and spring.",
+    "mistakes": [
+      "Alkaline soil, which yellows the leaves."
+    ],
+    "firstYear": "Plant in sun or part shade in acid to neutral soil and water through summer."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#5A2E3A",
+        "#3E4A30"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C2477A",
+        "#D9708F"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      5,
+      10
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/318360/loropetalum-chinense-var-rubrum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-14",
+          "note": "Not checked against ASPCA's non-toxic lists, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS: evergreen, 2.5-4 m (description 2-3 m), 5-10 years, dark leaves flushed red-purple, scented tassel-like pink-red flowers in late winter and early spring, acid to neutral, H4, minimal pruning. Many smaller cultivars are sold in Australia (DATA-GAPS). Clipping as a hedge is common but not sourced here, so clippable is left out. Climate rules and beginner notes are Claude's estimates."
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "id": "daylily",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Daylily",
+      "aliases": [
+        "Hemerocallis"
+      ]
+    },
+    "latin": "Hemerocallis",
+    "family": "Asphodelaceae",
+    "kind": "perennial",
+    "colour": "#E3A43A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lift and divide clumps every three or four years in spring or autumn."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 2.8,
+    "heightCm": [
+      50,
+      100
+    ],
+    "spreadCm": [
+      40,
+      80
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 35,
+      "minDepthCm": 35
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply each week in summer.",
+      "why": "It survives drought but flowers better with water.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Pick off faded flowers and cut each stem to the base when it finishes.",
+      "why": "Keeps the display tidy.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "Every three or four years, lift and divide crowded clumps.",
+      "why": "Crowded clumps flower less.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (cats)"
+    ],
+    "pets": {
+      "dogs": "safe",
+      "cats": "toxic",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Nearly indestructible clumps with weeks of summer flowers.",
+    "mistakes": [
+      "Heavy shade, which means few flowers.",
+      "Planting it where cats roam: all parts are toxic to cats."
+    ],
+    "firstYear": "Plant in sun with the crown at soil level and water through summer."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#4C7038",
+        "#5A7E42"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E3A43A",
+        "#C8502E"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis",
+          "checked": "2026-12-14",
+          "note": "Most cultivars 0.5-1 m tall."
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hemerocallis/growing-guide",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/day-lilies-many-varieties",
+          "checked": "2026-12-14",
+          "note": "Toxic to cats (kidney failure); listed as non-toxic to dogs."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. Genus-level record (cultivars vary). RHS: mostly deciduous, some evergreen; full sun best; one-day flowers over many weeks in summer; divide every three or four years; fully hardy. Flower colours are a common orange and red; pets from ASPCA. Lifespan, spacing, climate rules and beginner notes are Claude's estimates. Note the \"safe\" for dogs is ASPCA's non-toxic listing."
+  }
+}

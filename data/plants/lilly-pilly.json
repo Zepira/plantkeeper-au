@@ -1,0 +1,263 @@
+{
+  "id": "lilly-pilly",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Lilly pilly",
+      "aliases": [
+        "Brush cherry",
+        "Bush cherry",
+        "Syzygium australe"
+      ]
+    },
+    "latin": "Syzygium australe",
+    "family": "Myrtaceae",
+    "kind": "tree",
+    "colour": "#C2384A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      100
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 11.1,
+    "heightCm": [
+      300,
+      800
+    ],
+    "spreadCm": [
+      300,
+      500
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 60
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water weekly while it settles and in hot dry spells.",
+      "why": "Keeps new growth lush.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Clip hedges two or three times a year in the growing season.",
+      "why": "It responds well to pruning and thickens up.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [
+      "food for wildlife or poultry",
+      "windbreak"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Glossy native screen with bronze-red new growth that takes clipping well.",
+    "mistakes": [
+      "Planting near sewer pipes.",
+      "Ignoring psyllid pimples on new leaves (choose resistant forms)."
+    ],
+    "firstYear": "Plant in sun or part shade, water through summer and tip-prune to thicken it."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#2F4F2A",
+        "#B5503A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4F0E2"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": false
+    },
+    "fruitDisplay": {
+      "colour": "#C2384A",
+      "seasons": [
+        "autumn",
+        "winter"
+      ]
+    },
+    "clippable": true,
+    "yearsToMature": [
+      5,
+      10
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17950",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-14",
+          "note": "Not checked against ASPCA's non-toxic lists, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. Plant Selector+: 3-8 m by 3-5 m, dense glossy dark green leaves with bronze-red new growth, white flower clusters in spring-summer, red to mauve berries, moderate frost, used as screen, hedge and windbreak, responds well to pruning, keep 2 m from sewers; birds. Psyllid problems, fruit season, growth rate, climate rules and beginner notes are Claude's estimates."
+  }
+}
