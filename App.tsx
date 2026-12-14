@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, Platform, View } from 'react-native';
+import { ActivityIndicator, Platform, View, useWindowDimensions } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
@@ -53,6 +53,7 @@ import { SignInScreen } from './src/ui/SignInScreen';
 import { Setup } from './src/ui/Setup';
 import { StartHere } from './src/ui/StartHere';
 import { type Tab, Tabs } from './src/ui/Tabs';
+import { DESK_MIN_W, type SideLink, Sidebar } from './src/ui/Sidebar';
 import { Today } from './src/ui/Today';
 import { T } from './src/ui/theme';
 import { keep } from './src/ui/util';
@@ -419,6 +420,8 @@ export default function App() {
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
   const go = useCallback((view: Screen) => setPlan(p => ({ ...p, view, mapPlant: false })), []);
+  const { width: winWidth } = useWindowDimensions();
+  const desk = winWidth >= DESK_MIN_W;
   const open = useCallback((id: string) => setPlan(p => ({ ...p, view: 'detail', detail: id, back: p.view === 'detail' ? p.back : p.view })), []);
   // A lesson or how-to (M4), by its key (course/<id> or how/<id>). Back returns to where the first one was opened from.
   const openDoc = useCallback((key: string) => setPlan(p => ({ ...p, view: 'lesson', doc: key, docBack: p.view === 'lesson' ? p.docBack : p.view })), []);
@@ -645,13 +648,29 @@ export default function App() {
           onFamily={() => go('family')} familyLine={familyPicture ? `Your garden covers ${coverageWords(familyPicture.coverage.veg, answers.experience === 'none')} of your vegetables.` : undefined} />
       );
   }
+  const goTab = (t: Tab) => go(t === 'today' ? 'today' : t === 'learn' ? 'learn' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup');
+  // The dashboard on wide screens: a sidebar instead of the tab bar, on every screen but the welcome and account deletion.
+  if (desk && plan.view !== 'welcome' && plan.view !== 'delete') {
+    const SIDE_TAB: Partial<Record<Screen, Tab>> = { ...(TAB_OF as Partial<Record<Screen, Tab>>), area: 'garden', lesson: 'learn' };
+    const LINK: Partial<Record<Screen, SideLink>> = { gardens: 'gardens', family: 'family', settings: 'settings', plants: 'plants' };
+    return (
+      <GestureHandlerRootView style={{ flex: 1, backgroundColor: T.paper }}>
+        <StatusBar style="dark" />
+        <View style={{ flex: 1, flexDirection: 'row' }}>
+          <Sidebar on={SIDE_TAB[plan.view] ?? null} link={LINK[plan.view] ?? null} onTab={goTab} onLink={l => go(l)}
+            gardenName={current?.name} place={plan.postcode || undefined} badge={jobs ? jobs.overdue.length + jobs.today.length : undefined}
+            onSignOut={firebaseReady && user ? () => { signOut(); } : undefined} />
+          <View style={{ flex: 1 }}>{screen}</View>
+        </View>
+      </GestureHandlerRootView>
+    );
+  }
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: T.paper }}>
       <StatusBar style="dark" />
       <View style={{ flex: 1 }}>{screen}</View>
       {tab !== undefined && (
-        <Tabs on={tab} badge={jobs ? jobs.overdue.length + jobs.today.length : undefined}
-          go={(t: Tab) => go(t === 'today' ? 'today' : t === 'learn' ? 'learn' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup')} />
+        <Tabs on={tab} badge={jobs ? jobs.overdue.length + jobs.today.length : undefined} go={goTab} />
       )}
     </GestureHandlerRootView>
   );
