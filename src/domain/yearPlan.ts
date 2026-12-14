@@ -1,7 +1,7 @@
 import { type ISODate, addDays, fromDay, toDay } from './dates';
 import type { Area } from './gardenMap';
 import { type NextCrop, nextCrops, startWithin } from './nextCrop';
-import { type Planting, inGround } from './plantings';
+import { type Planting, footprints, gapBetween, inGround, overlapsInTime } from './plantings';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
 
@@ -91,4 +91,44 @@ export function shiftPlanting(p: Planting, r: PlantRecord, c: Climate, weeks: nu
 export function shiftBar(ps: Planting[], r: PlantRecord, c: Climate, weeks: number): Planting[] | null {
   const out = ps.map(p => shiftPlanting(p, r, c, weeks));
   return out.every(Boolean) ? (out as Planting[]) : null;
+}
+
+/* ---------- Plan my year (Y4) ---------- */
+
+/**
+ * Move a bar's plantings by whole weeks and carry what comes after it in the same ground: any planting in the same bed
+ * that didn't overlap the moved ones before (in time and space) but would now is moved by the same weeks, and so on
+ * down the chain. All or nothing: null when any of them can't start in its new week.
+ */
+export function shiftWithFollowers(all: Planting[], ids: string[], records: Record<string, PlantRecord>, c: Climate, weeks: number): Planting[] | null {
+  const byId = new Map(all.map(p => [p.id, p]));
+  const moved = new Map<string, Planting>();
+  const queue = [...ids];
+  while (queue.length) {
+    const id = queue.shift()!;
+    if (moved.has(id)) continue;
+    const p = byId.get(id), r = p && records[p.plantId];
+    if (!p || !r) continue;
+    const q = shiftPlanting(p, r, c, weeks);
+    if (!q) return null;
+    moved.set(id, q);
+    if (weeks <= 0) continue; // moving earlier never runs into a later crop
+    const after = inGround(q, r, c);
+    const was = inGround(p, r, c);
+    for (const o of all) {
+      if (moved.has(o.id) || o.areaId !== p.areaId || ids.includes(o.id)) continue;
+      const or = records[o.plantId];
+      if (!or) continue;
+      const og = inGround(o, or, c);
+      const nowClash = overlapsInTime(after, og) && sharesGround(q, r, o, or);
+      const before = overlapsInTime(was, og) && sharesGround(p, r, o, or);
+      if (nowClash && !before && toDay(og.from) >= toDay(was.from)) queue.push(o.id);
+    }
+  }
+  return all.map(p => moved.get(p.id) ?? p);
+}
+
+/** Do two plantings in a bed use any of the same ground? */
+function sharesGround(a: Planting, ar: PlantRecord, b: Planting, br: PlantRecord): boolean {
+  return footprints(a, ar).some(fa => footprints(b, br).some(fb => gapBetween(fa, fb) < 0));
 }

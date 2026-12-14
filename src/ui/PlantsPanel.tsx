@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import { ArrowRight, MagicWand, MagnifyingGlass, Minus, Plus } from 'phosphor-react-native';
+import { ArrowRight, CalendarBlank, MagicWand, MagnifyingGlass, Minus, Plus } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
 import { lengthWords } from '../domain/planImage';
@@ -46,6 +46,8 @@ export function PlantsPanel(props: {
   catalogue: PlantRecord[]; followUps: FollowUp[]; toast?: React.ReactNode;
   /** Planning by season: the season of the month picked, the four seasons ahead, and picking one. */
   season?: SeasonTab; seasons?: SeasonTab[]; onSeason?: (start: ISODate) => void;
+  /** Plan my year: fill the next four seasons in turn. */
+  onPlanYear?: () => void;
   /** Dragging a plant out of the panel onto the map (window coordinates). */
   drag?: { onStart: () => void; onMove: (id: string, x: number, y: number) => void; onDrop: (id: string, x: number, y: number) => void };
   /** After Fill my garden: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
@@ -100,11 +102,19 @@ export function PlantsPanel(props: {
         </View>
       )}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 6, paddingBottom: 8 }}>
-        {now.length > 0 && (
-          <Pressable onPress={() => props.onFill()} accessibilityRole="button" style={[chip, { height: 44, alignSelf: 'flex-start', paddingHorizontal: 14, backgroundColor: T.goSoft, marginBottom: 4 }]}>
-            <MagicWand size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill my garden</Text>
-          </Pressable>
-        )}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 4 }}>
+          {now.length > 0 && (
+            <Pressable onPress={() => props.onFill()} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 14, backgroundColor: T.goSoft }]}>
+              <MagicWand size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill my garden</Text>
+            </Pressable>
+          )}
+          {props.onPlanYear && props.rows.length > 0 && (
+            <Pressable onPress={props.onPlanYear} accessibilityRole="button" accessibilityLabel="Plan my year: fill the next four seasons, one after another"
+              style={[chip, { height: 44, paddingHorizontal: 14, backgroundColor: T.green }]}>
+              <CalendarBlank size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan my year</Text>
+            </Pressable>
+          )}
+        </View>
         {now.length > 0 && <Label>Plant now</Label>}
         {now.map(r => <Row key={r.record.id} r={r} armed={props.armed === r.record.id} onArm={props.onArm} onSetCount={props.onSetCount} drag={props.drag} />)}
         {props.followUps.length > 0 && <Label>Follow on in the same ground</Label>}

@@ -1,0 +1,33 @@
+import type { Want } from './arrange';
+import { type ISODate, toDay } from './dates';
+import type { Area } from './gardenMap';
+import { type PlaceInput, toPlace } from './placing';
+import type { Planting } from './plantings';
+import { fillGarden } from './pots';
+import { type SeasonWindow, seasonRows, seasonWants } from './seasonPlan';
+
+/*
+ * Plan my year (Y4): fill the garden season by season for the next four seasons, each with what that season still
+ * needs (seasonPlan.ts), so crops chain through each bed as the ones before come out. Each season's fill uses the
+ * usual rules: beds first (tall plants to the south, keeping families apart in time), then pots in the pot gardens.
+ */
+export interface SeasonResult { season: SeasonWindow; placed: Record<string, number>; left: Record<string, number> }
+export interface YearResult { plantings: Planting[]; pots: Area[]; seasons: SeasonResult[] }
+
+export function planYear(input: PlaceInput, wants: Want[], seasons: SeasonWindow[], today: ISODate): YearResult {
+  let state = input;
+  const pots: Area[] = [];
+  const out: SeasonResult[] = [];
+  for (const season of seasons) {
+    const from = toDay(season.start) > toDay(today) ? season.start : today;
+    state = { ...state, from };
+    const rows = seasonRows(wants, state.plantings, state.records, state.climate, season, from);
+    const inGroundFrom = Object.fromEntries(toPlace(wants, state.plantings, state.records, state.climate, from).map(r => [r.plantId, r.placed]));
+    const res = fillGarden(state, seasonWants(rows, inGroundFrom));
+    const areas = { ...state.garden.areas, ...Object.fromEntries(res.pots.map(p => [p.id, p])) };
+    state = { ...state, plantings: res.plantings, garden: { ...state.garden, areas } };
+    pots.push(...res.pots);
+    out.push({ season, placed: res.placed, left: res.left });
+  }
+  return { plantings: state.plantings, pots, seasons: out };
+}
