@@ -126,6 +126,7 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
             <Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>{isLayout ? 'Plan plants here' : 'Lay out plants here'}</Text>
           </Pressable>
         )}
+        {planting && <Text style={text.small}>On the map, drag one of its plants to another bed or a pot garden, or off the beds to take it out.</Text>}
         <Pressable onPress={() => { if (globalThis.confirm?.(`Delete ${area.name || KIND_WORD[area.kind].toLowerCase()}?`) ?? true) onDelete(); }} accessibilityRole="button"
           style={[chip, { height: 44, justifyContent: 'center', backgroundColor: T.redSoft }]}>
           <Trash size={18} color={T.red} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.red }}>Delete</Text>

@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: drag and drop plants
+
+- **Drag from the plants panel** onto a bed or pot, or onto a **pot garden**, where it gets a new pot of the right size near where you drop it. Tapping a plant, then a pot garden, does the same.
+- **Move plants on the map:** tap a bed to select it, then drag one of its plants into another bed or a pot garden. Dropped off the beds, it's taken out. Each move says what happened, with Undo, even while a bed is selected.
+- A move that won't work (no room, pot too small, out of season) leaves everything where it was and says why.
+
 ## Unreleased: pot gardens, Fill my garden, and a new bed when there's no room
 
 - **Pot garden:** a new thing to draw (a balcony, a back step, some paving). Fill my garden adds pots to it for whatever doesn't fit in your beds, one plant to a pot. Each pot is the smallest standard size (25 to 70 cm) that meets the plant's minimum, packed in rows with a 10 cm gap to reach between them.

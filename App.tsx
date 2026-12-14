@@ -401,11 +401,11 @@ export default function App() {
     if (!climate) return out;
     for (const p of inGroundOn(gardenPlantings, recordsById, climate, day)) {
       const r = recordsById[p.plantId];
-      for (const f of footprints(p, r)) {
+      footprints(p, r).forEach((f, spot) => {
         (out[p.areaId] ??= []).push(f.kind === 'circle'
-          ? { x: f.x, y: f.y, w: f.r * 2, h: f.r * 2, round: true, colour: r.identity.colour }
-          : { x: f.x, y: f.y, w: f.w, h: f.h, round: false, colour: r.identity.colour });
-      }
+          ? { x: f.x, y: f.y, w: f.r * 2, h: f.r * 2, round: true, colour: r.identity.colour, id: p.id, spot, name: r.identity.names.au }
+          : { x: f.x, y: f.y, w: f.w, h: f.h, round: false, colour: r.identity.colour, id: p.id, spot, name: r.identity.names.au });
+      });
     }
     return out;
   }, [gardenPlantings, recordsById, climate]);

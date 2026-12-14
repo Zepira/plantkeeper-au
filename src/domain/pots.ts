@@ -28,21 +28,40 @@ export function potFor(r: PlantRecord): { diameterCm: number; depthCm: number } 
  * Where a pot of this size fits in a pot garden: the first free spot scanning rows from its north-west corner, inside
  * the zone (kept a radius from its edge) and clear of every bed, pot and tree on the map by POT_GAP_CM. Null when full.
  */
-export function freeSpot(zone: Area, diameterCm: number, others: Area[]): Pt | null {
+export function freeSpot(zone: Area, diameterCm: number, others: Area[], near?: Pt): Pt | null {
   const r = diameterCm / 2;
   const h = { x: (zone.widthCm ?? 0) / 2, y: (zone.lengthCm ?? 0) / 2 };
   const blockers = others.filter(isPlanting);
   const step = 5;
+  const spots: Pt[] = [];
   for (let y = -h.y + r; y <= h.y - r + 0.01; y += step) {
-    for (let x = -h.x + r; x <= h.x - r + 0.01; x += step) {
-      if (!insideArea(zone, { x, y }, r)) continue;
-      const at = toMap(zone, { x, y });
-      const pot: Area = { id: 'probe', kind: 'pot', name: '', shape: 'circle', diameterCm: diameterCm + POT_GAP_CM * 2, x: at.x, y: at.y, rotation: 0 };
-      if (blockers.some(b => overlaps(pot, b))) continue;
-      return { x: Math.round(at.x), y: Math.round(at.y) };
-    }
+    for (let x = -h.x + r; x <= h.x - r + 0.01; x += step) if (insideArea(zone, { x, y }, r)) spots.push(toMap(zone, { x, y }));
+  }
+  // Rows from the north-west corner, or (dropped on the map) the free spot nearest where it was dropped.
+  if (near) spots.sort((a, b) => Math.hypot(a.x - near.x, a.y - near.y) - Math.hypot(b.x - near.x, b.y - near.y));
+  for (const at of spots) {
+    const pot: Area = { id: 'probe', kind: 'pot', name: '', shape: 'circle', diameterCm: diameterCm + POT_GAP_CM * 2, x: at.x, y: at.y, rotation: 0 };
+    if (blockers.some(b => overlaps(pot, b))) continue;
+    return { x: Math.round(at.x), y: Math.round(at.y) };
   }
   return null;
+}
+
+/**
+ * A plant dropped on a pot garden: a new pot of the right size at the free spot nearest the drop, with the plant in
+ * it. Null with a reason when it's no pot plant, the zone is full, or it can't go in now.
+ */
+export function potInZone(input: PlaceInput, zone: Area, plantId: string, near: Pt): { pot: Area; plantings: Planting[] } | { why: string } {
+  const r = input.records[plantId];
+  const size = r ? potFor(r) : null;
+  if (!r || !size) return { why: 'it doesn’t grow in a pot' };
+  const all = Object.values(input.garden.areas);
+  const spot = freeSpot(zone, size.diameterCm, all, near);
+  if (!spot) return { why: `no room left for a ${size.diameterCm} cm pot` };
+  const pot: Area = { id: newId('pot', all.map(a => a.id)), kind: 'pot', name: '', shape: 'circle', diameterCm: size.diameterCm, depthCm: size.depthCm, x: spot.x, y: spot.y, rotation: 0 };
+  const res = addToArea({ ...input, garden: { ...input.garden, areas: { ...input.garden.areas, [pot.id]: pot } } }, pot, plantId, 1);
+  if (!res.units) return { why: res.why === 'climate' ? 'it can’t go in then' : 'it won’t grow in that pot' };
+  return { pot, plantings: res.plantings };
 }
 
 export interface FillResult {
