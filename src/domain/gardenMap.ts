@@ -16,7 +16,7 @@ import { type GardenInput, POTS, SILLS } from './garden';
 
 export const AREA_KINDS = ['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree'] as const;
 /** Things on the map that aren't for planting: drawn for context, and the house, fences, sheds and trees cast shade (shade.ts). */
-export const CONTEXT_KINDS = ['house', 'fence', 'path', 'shed', 'existing tree'] as const;
+export const CONTEXT_KINDS = ['house', 'fence', 'path', 'shed', 'existing tree', 'pot garden'] as const;
 export type AreaKind = (typeof AREA_KINDS)[number] | (typeof CONTEXT_KINDS)[number];
 
 export const GRID_CM = 10;
@@ -28,7 +28,7 @@ export const HISTORY_LIMIT = 50;
 /** A drawn fence line is this thick (for hit testing and drawing). */
 export const LINE_CM = 10;
 /** The kinds the pen can draw: outlines for beds, plots, buildings and paths, a line for fences. */
-export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { bed: 'poly', plot: 'poly', house: 'poly', shed: 'poly', path: 'poly', fence: 'line' };
+export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { bed: 'poly', plot: 'poly', house: 'poly', shed: 'poly', path: 'poly', fence: 'line', 'pot garden': 'poly' };
 
 const cm = z.number().min(MIN_SIDE_CM).max(MAX_SIDE_CM);
 export const Area = z.object({
@@ -328,10 +328,12 @@ export const PRESETS: Record<AreaKind, Pick<Area, 'shape' | 'widthCm' | 'lengthC
   path: { shape: 'rect', widthCm: 300, lengthCm: 90 },
   shed: { shape: 'rect', widthCm: 240, lengthCm: 180 },
   'existing tree': { shape: 'circle', diameterCm: 400 },
+  // A zone for pots (a balcony, a back step, paving): Fill my garden packs pots into it (pots.ts).
+  'pot garden': { shape: 'rect', widthCm: 300, lengthCm: 120 },
 };
 export const KIND_WORD: Record<AreaKind, string> = {
   bed: 'Raised bed', plot: 'Garden plot', pot: 'Pot', box: 'Window box', bag: 'Grow bag', vertical: 'Trellis or wall',
-  tree: 'Fruit tree', house: 'House', fence: 'Fence', path: 'Path', shed: 'Shed', 'existing tree': 'Existing tree',
+  tree: 'Fruit tree', house: 'House', fence: 'Fence', path: 'Path', shed: 'Shed', 'existing tree': 'Existing tree', 'pot garden': 'Pot garden',
 };
 
 /** A new id that isn't taken. */

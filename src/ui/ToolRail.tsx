@@ -36,10 +36,10 @@ export function ToolRail(props: {
     <View style={{ width: RAIL_W, borderRightWidth: 1, borderColor: T.hair, backgroundColor: T.paper }}>
       <ScrollView contentContainerStyle={{ padding: 12, gap: 8 }}>
         <Label>Somewhere to grow</Label>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{AREA_KINDS.map(kind)}</View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{[...AREA_KINDS, 'pot garden' as const].map(kind)}</View>
         <Label>Around the garden</Label>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{CONTEXT_KINDS.map(kind)}</View>
-        <Text style={text.small}>Pick one, then drag it out on the map. Beds, plots, the house, sheds, paths and fences can also be drawn corner by corner with the pen.</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{CONTEXT_KINDS.filter(k => k !== 'pot garden').map(kind)}</View>
+        <Text style={text.small}>A pot garden is a space for pots (a balcony, a step, paving): Fill my garden adds the pots. Pick one, then drag it out on the map. Beds, plots, the house, sheds, paths and fences can also be drawn corner by corner with the pen.</Text>
         <Label>Tools</Label>
         {toggle('Ruler', props.ruling, props.onRuler, <Ruler size={18} color={props.ruling ? T.green : T.ink} />)}
         {toggle('Under the map', props.under, props.onUnder, <ImageSquare size={18} color={props.under ? T.green : T.ink} />)}

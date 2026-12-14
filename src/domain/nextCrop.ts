@@ -24,6 +24,8 @@ export function fitsArea(r: PlantRecord, a: Area): boolean {
   const pot = potOf(a);
   if (pot && (!r.space.pot || pot.diameterCm < r.space.pot.minDiameterCm || pot.depthCm < r.space.pot.minDepthCm)) return false;
   if (a.sunHours != null && r.site.sun !== 'shade-tolerant' && a.sunHours < r.site.sunHoursMin) return false;
+  // A container is judged by the plant's own minimum pot (one plant to a pot): its row spacing is about neighbours.
+  if (pot) return true;
   const h = halfSize(a);
   return r.space.spacingCm.inRow <= Math.max(h.x, h.y) * 2 + 1;
 }
