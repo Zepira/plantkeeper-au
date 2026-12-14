@@ -2,6 +2,17 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the garden workspace on bigger screens
+
+- On a computer or tablet the garden opens as a workspace:
+  - **tools on the left:** everything you can add, as drawing tools; the ruler; what's under the map; the snapping switches;
+  - **the map in the middle**, with a **month picker** underneath;
+  - **on the right**, whatever you've selected or are drawing, or otherwise the **plants panel**.
+- **Month picker:** the next twelve months. The map shows what's in the ground in the month you pick, and plants picked up go in from then.
+- **Plants panel:** each plant in your plan, with how many to plant and how many are in, grouped into "Plant now", "Later in the year" (with when it can next start) and "All in". Pick one up and tap a bed: each bed shows how well it suits it. Fill my beds and Undo are there too.
+- **Follow on in the same ground:** crops coming out that month, with quick crops from a different family to plant after them in the same spot.
+- **Add another plant:** search the catalogue and add plants beyond what your family's needs worked out; − and + set how many you want.
+
 ## Unreleased: a dashboard on bigger screens
 
 - On a computer or tablet (1024 px and wider), a sidebar replaces the bottom tab bar. It holds Today, Garden, Plan and Learn, then Your gardens, Your family's year, Your own plants, Settings and Sign out, and shows the garden you're in with its postcode. Phones keep the tab bar.

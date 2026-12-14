@@ -12,6 +12,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - All plants, value: retail prices are Claude's rough estimates, never checked against a shop.
 - Schema, start: no start method for cloves or bulbs (garlic uses "division"); add "clove" or "bulb".
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).
+- **Missing plant: chilli.** A very common Australian home crop, with no record yet (it could be a capsicum variety, `variantOf: capsicum`).
+- **garlic, climate:** the engine allows planting in every week of the year in Melbourne (3000), seen in the dashboard's plants panel (14 Dec 2026). Sources plant garlic in autumn into early winter. Needs a rule like onion's `sowWhile`, or a cool-start rule (a `growMax` doesn't stop a summer start).
 - Schema, harvest: what daysToFirstPick counts from for trees and vines in their first cropping year isn't defined.
 
 ## Look and ornamentals (schema v3, 13 Dec 2026)
