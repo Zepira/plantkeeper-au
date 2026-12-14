@@ -206,10 +206,19 @@ export function overlapping(areas: Area[]): [string, string][] {
 export const snap = (v: number, step = GRID_CM) => Math.round(v / step) * step;
 
 /**
+ * What snaps (step 3 of the overlay plan): the 10 cm grid, other areas' edges and corners, and the pen's right angles.
+ * All on by default; the person can switch each off, or hold Ctrl for one free move.
+ */
+export interface Snaps { grid: boolean; edges: boolean; square: boolean }
+export const SNAP_ALL: Snaps = { grid: true, edges: true, square: true };
+export const SNAP_NONE: Snaps = { grid: false, edges: false, square: false };
+const gridOr = (v: number, on: boolean) => (on ? snap(v) : Math.round(v));
+
+/**
  * Move an area by (dx, dy) cm. Its box edges snap to other areas' edges within SNAP_EDGE_CM (so beds line up), and
  * otherwise its centre snaps to the 10 cm grid.
  */
-export function moveArea(a: Area, dx: number, dy: number, others: Area[]): Area {
+export function moveArea(a: Area, dx: number, dy: number, others: Area[], snaps: Snaps = SNAP_ALL): Area {
   const moved = { ...a, x: a.x + dx, y: a.y + dy };
   const b = bounds(moved);
   const best = (mine: number[], theirs: number[]) => {
@@ -217,10 +226,10 @@ export function moveArea(a: Area, dx: number, dy: number, others: Area[]): Area 
     for (const m of mine) for (const t of theirs) { const diff = t - m; if (Math.abs(diff) <= SNAP_EDGE_CM && (d == null || Math.abs(diff) < Math.abs(d))) d = diff; }
     return d;
   };
-  const ob = others.filter(o => o.id !== a.id).map(bounds);
+  const ob = snaps.edges ? others.filter(o => o.id !== a.id).map(bounds) : [];
   const sx = best([b.minX, b.maxX], ob.flatMap(o => [o.minX, o.maxX]));
   const sy = best([b.minY, b.maxY], ob.flatMap(o => [o.minY, o.maxY]));
-  return { ...moved, x: sx != null ? moved.x + sx : snap(moved.x), y: sy != null ? moved.y + sy : snap(moved.y) };
+  return { ...moved, x: sx != null ? moved.x + sx : gridOr(moved.x, snaps.grid), y: sy != null ? moved.y + sy : gridOr(moved.y, snaps.grid) };
 }
 
 export type Handle = 'nw' | 'ne' | 'se' | 'sw';
@@ -230,15 +239,15 @@ const SIGN: Record<Handle, Pt> = { nw: { x: -1, y: -1 }, ne: { x: 1, y: -1 }, se
  * Drag a corner handle by (dx, dy) cm on the map: the opposite corner stays where it is, sizes snap to 10 cm and never
  * go below MIN_SIDE_CM. Circles keep their centre and change diameter.
  */
-export function resizeArea(a: Area, handle: Handle, dx: number, dy: number): Area {
+export function resizeArea(a: Area, handle: Handle, dx: number, dy: number, grid = true): Area {
   const c = Math.cos(rad(a.rotation)), s = Math.sin(rad(a.rotation));
   const lx = dx * c + dy * s, ly = -dx * s + dy * c; // the drag in the area's own frame
   const sg = SIGN[handle];
   if (a.shape === 'circle') {
     const grow = (sg.x * lx + sg.y * ly) / Math.SQRT2;
-    return { ...a, diameterCm: clamp(snap(a.diameterCm! + grow * 2)) };
+    return { ...a, diameterCm: clamp(gridOr(a.diameterCm! + grow * 2, grid)) };
   }
-  const w = clamp(snap(a.widthCm! + sg.x * lx)), l = clamp(snap(a.lengthCm! + sg.y * ly));
+  const w = clamp(gridOr(a.widthCm! + sg.x * lx, grid)), l = clamp(gridOr(a.lengthCm! + sg.y * ly, grid));
   // Keep the opposite corner fixed: move the centre by half the growth, along the area's own axes.
   const gx = ((w - a.widthCm!) / 2) * sg.x, gy = ((l - a.lengthCm!) / 2) * sg.y;
   return scalePoints(a, { ...a, widthCm: w, lengthCm: l, x: a.x + gx * c - gy * s, y: a.y + gx * s + gy * c });

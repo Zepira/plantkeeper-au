@@ -1,5 +1,5 @@
 import {
-  type Area, type AreaKind, GRID_CM, MAX_SIDE_CM, MIN_SIDE_CM, PEN_KINDS, PRESETS, type Pt, newId, snap,
+  type Area, type AreaKind, GRID_CM, MAX_SIDE_CM, MIN_SIDE_CM, PEN_KINDS, PRESETS, type Pt, SNAP_ALL, type Snaps, corners, newId, outline, snap,
 } from './gardenMap';
 
 /*
@@ -20,16 +20,17 @@ export const CLOSE_CM = 30;
 const clampSide = (v: number) => Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, v));
 
 /** The area drawn by dragging from `a` to `b`. */
-export function boxFrom(kind: AreaKind, id: string, a: Pt, b: Pt, opts: { square?: boolean; fromMiddle?: boolean } = {}): Area {
+export function boxFrom(kind: AreaKind, id: string, a: Pt, b: Pt, opts: { square?: boolean; fromMiddle?: boolean; grid?: boolean } = {}): Area {
   const preset = PRESETS[kind];
-  let dx = snap(b.x) - snap(a.x), dy = snap(b.y) - snap(a.y);
+  const g = (v: number) => (opts.grid === false ? Math.round(v) : snap(v));
+  let dx = g(b.x) - g(a.x), dy = g(b.y) - g(a.y);
   if (opts.square || preset.shape === 'circle') {
     const m = Math.max(Math.abs(dx), Math.abs(dy));
     dx = Math.sign(dx || 1) * m;
     dy = Math.sign(dy || 1) * m;
   }
   const w = opts.fromMiddle ? Math.abs(dx) * 2 : Math.abs(dx), l = opts.fromMiddle ? Math.abs(dy) * 2 : Math.abs(dy);
-  const cx = opts.fromMiddle ? snap(a.x) : snap(a.x) + dx / 2, cy = opts.fromMiddle ? snap(a.y) : snap(a.y) + dy / 2;
+  const cx = opts.fromMiddle ? g(a.x) : g(a.x) + dx / 2, cy = opts.fromMiddle ? g(a.y) : g(a.y) + dy / 2;
   const base = { id, kind, name: '', rotation: 0, x: cx, y: cy, depthCm: preset.depthCm };
   if (preset.shape === 'circle') return { ...base, shape: 'circle', diameterCm: clampSide(w) };
   return { ...base, shape: 'rect', widthCm: clampSide(w), lengthCm: clampSide(l) };
@@ -43,12 +44,12 @@ const rad = (d: number) => (d * Math.PI) / 180;
 
 /**
  * Where a tap puts the next corner: square to the last side (or level or plumb for the first side) when within
- * ANGLE_SNAP_DEG, with the side's length rounded to 10 cm. `free` skips snapping (the person holds Ctrl).
+ * ANGLE_SNAP_DEG, with the side's length rounded to 10 cm. Each can be switched off (`snaps`; Ctrl gives SNAP_NONE).
  */
-export function penPoint(pts: Pt[], p: Pt, free = false): Pt {
-  if (free) return { x: Math.round(p.x), y: Math.round(p.y) };
+export function penPoint(pts: Pt[], p: Pt, snaps: Snaps = SNAP_ALL): Pt {
   const last = pts[pts.length - 1];
-  if (!last) return { x: snap(p.x), y: snap(p.y) };
+  if (!last) return snaps.grid ? { x: snap(p.x), y: snap(p.y) } : { x: Math.round(p.x), y: Math.round(p.y) };
+  if (!snaps.square && !snaps.grid) return { x: Math.round(p.x), y: Math.round(p.y) };
   const len = Math.hypot(p.x - last.x, p.y - last.y);
   if (len < 1) return last;
   const ang = deg(Math.atan2(p.y - last.y, p.x - last.x));
@@ -56,11 +57,11 @@ export function penPoint(pts: Pt[], p: Pt, free = false): Pt {
   const base = prev ? deg(Math.atan2(last.y - prev.y, last.x - prev.x)) : 0;
   const steps = [0, 90, 180, 270].map(k => base + k);
   let best = ang;
-  for (const t of steps) {
+  for (const t of snaps.square ? steps : []) {
     const d = ((((ang - t) % 360) + 540) % 360) - 180;
     if (Math.abs(d) <= ANGLE_SNAP_DEG) { best = t; break; }
   }
-  const L = Math.max(GRID_CM, snap(len));
+  const L = snaps.grid ? Math.max(GRID_CM, snap(len)) : len;
   return { x: Math.round(last.x + Math.cos(rad(best)) * L), y: Math.round(last.y + Math.sin(rad(best)) * L) };
 }
 
@@ -89,4 +90,16 @@ export function sideLengths(pts: Pt[], closed: boolean): number[] {
   const out = pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i].x, p.y - pts[i].y));
   if (closed && pts.length >= 3) out.push(Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y));
   return out;
+}
+
+/** Corners of everything on the map, for snapping a drawn point onto them (rectangles' corners, outlines' points). */
+export function cornersOf(areas: Area[]): Pt[] {
+  return areas.flatMap(a => (a.shape === 'circle' ? [] : outline(a) ?? corners(a)));
+}
+
+/** A point pulled onto the nearest corner within `tolCm` (snapping to other shapes), or left as it is. */
+export function onCorner(p: Pt, targets: Pt[], tolCm: number): Pt {
+  let best: Pt | null = null, bestD = tolCm;
+  for (const t of targets) { const d = Math.hypot(t.x - p.x, t.y - p.y); if (d <= bestD) { best = t; bestD = d; } }
+  return best ? { x: Math.round(best.x), y: Math.round(best.y) } : p;
 }

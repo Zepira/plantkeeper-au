@@ -3,11 +3,11 @@ import { Image, Platform, Pressable, Text, View, useWindowDimensions } from 'rea
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures } from 'react-native-gesture-handler';
 import {
-  ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, ImageSquare, MagicWand, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
+  ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, ImageSquare, MagicWand, MagnetStraight, Ruler, X, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
 } from 'phosphor-react-native';
 
 import {
-  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, lineLength, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
+  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Snaps, lineLength, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
   gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   undo,
 } from '../domain/gardenMap';
@@ -19,13 +19,14 @@ import { type Fit, type PlaceInput, addToArea, bedFits, fillBeds, toPlace } from
 import type { Planting } from '../domain/plantings';
 import { type Casters, areaSun } from '../domain/shade';
 import { type PlanCorner, insidePlan, movePlan, placePlan, planCorners, planHeight, planToMap, resizePlan, scalePlan, turnNorth, turnPlan } from '../domain/planImage';
-import { CLOSE_CM, boxFrom, canFinish, closes, penPoint, shapeFromPen, tooSmall } from '../domain/drawing';
+import { CLOSE_CM, boxFrom, canFinish, closes, cornersOf, onCorner, penPoint, shapeFromPen, tooSmall } from '../domain/drawing';
+import { distance, gaps } from '../domain/measure';
 import { DrawBar, type DrawTool } from './DrawBar';
 import { PlanSheet } from './PlanSheet';
 import { canPickPlan } from './planFile';
 import { Tray } from './Tray';
-import { Header } from './kit';
-import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
+import { Button, Header } from './kit';
+import { F, SANS, SANS_SEMI, T, card, chip, round, text } from './theme';
 
 /*
  * The garden map (M1): the whole garden to scale, north up. Drag an area to move it (it snaps to 10 cm and to other
@@ -44,6 +45,10 @@ import { F, SANS, SANS_SEMI, T, chip, round, text } from './theme';
  * Drawing (step 2 of the overlay plan): pick what to add, then drag a box on the map (a circle for pots, bags and
  * trees), or tap corners with the pen for the house, a shed, a path or a fence. Side lengths show while drawing and on
  * the selected area. Geometry is in src/domain/drawing.ts.
+ *
+ * Measuring and snapping (step 3): the snapping menu switches the grid, other shapes' edges and corners, and the pen's
+ * right angles on and off (Ctrl gives one free move on the web). While an area is dragged, dashed distance lines show
+ * the gap to its nearest neighbours. The ruler measures by dragging; measurements stay until cleared.
  *
  * Trace a plan (ADR 0011): a picture of the plot lies under the map. While its sheet is open and it isn't locked, the
  * drag goes to the picture (move, size from a corner, turn) instead of the beds. Setting the scale: two taps mark a
@@ -65,6 +70,9 @@ function fitView(list: Area[], size: { w: number; h: number }, pad = 0, plan?: P
   const s = clampS(Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)));
   return { s, ox: b.minX - (size.w / s - (b.maxX - b.minX)) / 2, oy: b.minY - (size.h / s - (b.maxY - b.minY)) / 2 };
 }
+
+/** The snapping switches last chosen, kept for the session (a new map opens with them). */
+let lastSnaps: Snaps = SNAP_ALL;
 
 /** A plant drawn small inside its bed on the map: cm in the area's own frame. */
 export interface MiniPlant { x: number; y: number; w: number; h: number; round: boolean; colour?: string }
@@ -116,6 +124,16 @@ export function GardenMap(props: {
   const [boxDraft, setBoxDraft] = useState<Area | null>(null);
   const [cursor, setCursor] = useState<{ at: Pt; free: boolean } | null>(null);
   const mods = useRef({ shift: false, alt: false, ctrl: false });
+  // Snapping switches, the menu that holds them, and the ruler with its measurements (for this visit to the map).
+  const [snaps, setSnapsState] = useState<Snaps>(lastSnaps);
+  const setSnaps = (n: Snaps) => { lastSnaps = n; setSnapsState(n); };
+  const [snapMenu, setSnapMenu] = useState(false);
+  const [ruling, setRuling] = useState(false);
+  const [measures, setMeasures] = useState<{ a: Pt; b: Pt }[]>([]);
+  const [measuring, setMeasuring] = useState<{ a: Pt; b: Pt } | null>(null);
+  const snapsRef = useRef(snaps), rulingRef = useRef(ruling);
+  /** The snapping in force now: none while Ctrl is held. */
+  const snapNow = () => (mods.current.ctrl ? SNAP_NONE : snapsRef.current);
   const adjusting = planOpen && !!plan && !plan.locked && !marks && mode === 'draw';
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View2>({ s: 0.5, ox: -50, oy: -50 });
@@ -129,6 +147,7 @@ export function GardenMap(props: {
   useEffect(() => {
     viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode;
     planRef.current = plan; adjustingRef.current = adjusting; marksRef.current = marks; drawingRef.current = drawing;
+    snapsRef.current = snaps; rulingRef.current = ruling;
   });
   const canvas = useRef<React.ComponentRef<typeof View>>(null);
 
@@ -181,7 +200,7 @@ export function GardenMap(props: {
 
   /* ---------- One gesture for everything you drag ---------- */
   type Target = { kind: 'ground' } | { kind: 'area'; area: Area } | { kind: 'corner'; area: Area; handle: Handle } | { kind: 'turn'; area: Area; from: Pt }
-    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt } | { kind: 'box'; from: Pt };
+    | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt } | { kind: 'box'; from: Pt } | { kind: 'ruler'; from: Pt };
   const target = useRef<Target>({ kind: 'ground' });
   const panStart = useRef(view);
   const panned = useRef(0);
@@ -218,10 +237,13 @@ export function GardenMap(props: {
     if (t.how === 'turn') return turnPlan(t.plan, { x: t.from.x + tx / s, y: t.from.y + ty / s });
     return resizePlan(t.plan, t.how, tx / s, ty / s);
   };
-  const shaped = (t: Target, tx: number, ty: number, final: boolean): Area | null => {
-    const s = viewRef.current.s;
-    if (t.kind === 'area') return final ? moveArea(t.area, tx / s, ty / s, Object.values(areasRef.current)) : { ...t.area, x: t.area.x + tx / s, y: t.area.y + ty / s };
-    if (t.kind === 'corner') return resizeArea(t.area, t.handle, tx / s, ty / s);
+  /** A drawn point pulled onto another shape's corner nearby (16 px), when edges snap. */
+  const toCorner = (p: Pt, sn: Snaps): Pt => (sn.edges ? onCorner(p, cornersOf(Object.values(areasRef.current)), 16 / viewRef.current.s) : p);
+  const shaped = (t: Target, tx: number, ty: number): Area | null => {
+    const s = viewRef.current.s, sn = snapNow();
+    // Snapped while dragging too, so the distance lines show where it will land.
+    if (t.kind === 'area') return moveArea(t.area, tx / s, ty / s, Object.values(areasRef.current), sn);
+    if (t.kind === 'corner') return resizeArea(t.area, t.handle, tx / s, ty / s, sn.grid);
     if (t.kind === 'turn') return rotateTowards(t.area, { x: t.from.x + tx / s, y: t.from.y + ty / s });
     return null;
   };
@@ -238,11 +260,17 @@ export function GardenMap(props: {
         target.current = { kind: 'ground' };
         return;
       }
+      if (rulingRef.current) {
+        // The ruler: the drag is the measurement.
+        const v = viewRef.current;
+        target.current = { kind: 'ruler', from: toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, snapNow()) };
+        return;
+      }
       if (marksRef.current || drawingRef.current) {
         // Setting the scale or drawing with the pen: a tap marks a point; a drag still pans. Drawing a box: the drag is the box.
         const v = viewRef.current;
         tapAt.current = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
-        target.current = drawingRef.current?.tool === 'box' ? { kind: 'box', from: tapAt.current } : { kind: 'ground' };
+        target.current = drawingRef.current?.tool === 'box' ? { kind: 'box', from: toCorner(tapAt.current, snapNow()) } : { kind: 'ground' };
         return;
       }
       const t = targetAt(e.x, e.y);
@@ -256,19 +284,29 @@ export function GardenMap(props: {
       if (t.kind === 'ground') {
         const v = panStart.current;
         setView({ ...v, ox: v.ox - e.translationX / v.s, oy: v.oy - e.translationY / v.s });
+      } else if (t.kind === 'ruler') {
+        const v = viewRef.current;
+        setMeasuring({ a: t.from, b: toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, snapNow()) });
       } else if (t.kind === 'box') {
         // Where the pointer is now (not the gesture's translation, which starts once the drag is recognised).
-        const d = drawingRef.current, v = viewRef.current;
-        if (d) setBoxDraft(boxFrom(d.kind, 'draft', t.from, { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, { square: mods.current.shift, fromMiddle: mods.current.alt }));
+        const d = drawingRef.current, v = viewRef.current, sn = snapNow();
+        if (d) setBoxDraft(boxFrom(d.kind, 'draft', t.from, toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, sn), { square: mods.current.shift, fromMiddle: mods.current.alt, grid: sn.grid }));
       } else if (t.kind === 'plan') setPlanDraft(shapedPlan(t, e.translationX, e.translationY));
-      else setDraft(shaped(t, e.translationX, e.translationY, false));
+      else setDraft(shaped(t, e.translationX, e.translationY));
     },
     onDeactivate: e => {
       const t = target.current;
+      if (t.kind === 'ruler') {
+        const v = viewRef.current;
+        const b = toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, snapNow());
+        if (distance(t.from, b) >= 1) setMeasures(m => [...m, { a: t.from, b }]);
+        setMeasuring(null);
+        return;
+      }
       if (t.kind === 'box') {
-        const d = drawingRef.current, v = viewRef.current;
-        const to = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
-        if (d && !tooSmall(t.from, to)) boxDoneRef.current(boxFrom(d.kind, 'draft', t.from, to, { square: mods.current.shift, fromMiddle: mods.current.alt }));
+        const d = drawingRef.current, v = viewRef.current, sn = snapNow();
+        const to = toCorner({ x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }, sn);
+        if (d && !tooSmall(t.from, to)) boxDoneRef.current(boxFrom(d.kind, 'draft', t.from, to, { square: mods.current.shift, fromMiddle: mods.current.alt, grid: sn.grid }));
         return;
       }
       if (target.current.kind === 'plan') {
@@ -276,10 +314,11 @@ export function GardenMap(props: {
         if (p && panned.current >= 4) savePlanRef.current(p);
         return;
       }
-      const next = shaped(target.current, e.translationX, e.translationY, true);
+      const next = shaped(target.current, e.translationX, e.translationY);
       if (next && panned.current >= 4) putArea(next);
     },
     onFinalize: () => {
+      if (rulingRef.current) { target.current = { kind: 'ground' }; setMeasuring(null); return; }
       if (modeRef.current === 'plant') {
         if (panned.current < 4 && tapArea.current) tapBedRef.current(tapArea.current);
         tapArea.current = null;
@@ -334,6 +373,7 @@ export function GardenMap(props: {
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); setHist(h => (ev.shiftKey ? redo(h) : undo(h))); return; }
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); setHist(redo); return; }
       if (ev.key === 'Escape' && marksRef.current) { setMarks(null); return; }
+      if (ev.key === 'Escape' && rulingRef.current) { setRuling(false); setMeasures([]); return; }
       if (drawingRef.current) {
         if (ev.key === 'Escape') { setDrawing(null); return; }
         if (ev.key === 'Enter') { finishPenRef.current(); return; }
@@ -385,7 +425,7 @@ export function GardenMap(props: {
   };
 
   /* ---------- Drawing a new area ---------- */
-  const startDraw = (kind: AreaKind) => { setAdding(false); setSelected(null); setPlanOpen(false); setMarks(null); setDrawing({ kind, tool: 'box', pts: [] }); };
+  const startDraw = (kind: AreaKind) => { setRuling(false); setAdding(false); setSelected(null); setPlanOpen(false); setMarks(null); setDrawing({ kind, tool: 'box', pts: [] }); };
   const ids = list.map(a => a.id);
   const placeDrawn = (a: Area) => { putArea(a); setSelected(a.id); setDrawing(null); setCursor(null); };
   const finishPen = () => {
@@ -400,10 +440,12 @@ export function GardenMap(props: {
       if (!drawing) return;
       const slack = Math.max(CLOSE_CM, 16 / view.s);
       if (PEN_KINDS[drawing.kind] === 'poly' && closes(drawing.pts, p, slack)) { finishPen(); return; }
-      setDrawing({ ...drawing, pts: [...drawing.pts, penPoint(drawing.pts, p, mods.current.ctrl)] });
+      const sn = snapNow();
+      const at = toCorner(p, sn);
+      setDrawing({ ...drawing, pts: [...drawing.pts, at !== p ? at : penPoint(drawing.pts, p, sn)] });
     };
   });
-  const penNext = drawing?.tool === 'pen' && cursor ? penPoint(drawing.pts, cursor.at, cursor.free) : null;
+  const penNext = drawing?.tool === 'pen' && cursor ? penPoint(drawing.pts, cursor.at, cursor.free ? SNAP_NONE : snaps) : null;
 
   const planting = list.filter(isPlanting);
 
@@ -507,7 +549,7 @@ export function GardenMap(props: {
   ) : null;
 
   /* ---------- Trace a plan ---------- */
-  const openPlan = () => { setSelected(null); setAdding(false); setDrawing(null); setPlanError(undefined); setPlanOpen(o => !o); setMarks(null); };
+  const openPlan = () => { setSelected(null); setAdding(false); setDrawing(null); setRuling(false); setPlanError(undefined); setPlanOpen(o => !o); setMarks(null); };
   const addPlan = async () => {
     if (!props.planImage || planBusy) return;
     setPlanBusy(true);
@@ -557,7 +599,19 @@ export function GardenMap(props: {
       onFinish={finishPen} onUndo={() => setDrawing({ ...drawing, pts: drawing.pts.slice(0, -1) })} onTypical={() => add(drawing.kind)} onCancel={() => { setDrawing(null); setCursor(null); }} />
   ) : null;
 
-  const sheet = plantMode ? planter : drawBar ?? (planOpen ? planSheet : adding
+  const rulerBar = ruling ? (
+    <View style={[card, { padding: 18, gap: 10 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={[text.h2, { flex: 1 }]}>Ruler</Text>
+        <Pressable onPress={() => { setRuling(false); setMeasures([]); }} accessibilityRole="button" accessibilityLabel="Put the ruler away" style={round}><X size={18} color={T.ink} /></Pressable>
+      </View>
+      <Text style={text.body}>Drag on the map from one point to another to measure it.{snaps.edges ? ' The ends catch on corners nearby.' : ''} Measurements stay until you clear them or put the ruler away.</Text>
+      {measures.length > 0 && <Text style={text.small}>{measures.map(m => fmt(distance(m.a, m.b))).join(', ')}</Text>}
+      {measures.length > 0 && <Button label="Clear" kind="quiet" onPress={() => setMeasures([])} />}
+    </View>
+  ) : null;
+
+  const sheet = plantMode ? planter : rulerBar ?? drawBar ?? (planOpen ? planSheet : adding
     ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
       garden={drawn} lat={props.lat} casters={props.casters} /> : null);
@@ -594,6 +648,8 @@ export function GardenMap(props: {
                 closable={PEN_KINDS[drawing.kind] === 'poly' && canFinish(drawing.kind, drawing.pts)} />}
               {adjusting && plan && <PlanHandles plan={planDraft ?? plan} view={view} toScreen={toScreen} />}
               {marks && <ScaleMarks marks={marks} toScreen={toScreen} w={size.w} h={size.h} />}
+              {(draft ?? boxDraft) && <GapLines gaps={gaps(draft ?? boxDraft!, list)} toScreen={toScreen} w={size.w} h={size.h} />}
+              {(measures.length > 0 || measuring) && <Measures list={measuring ? [...measures, measuring] : measures} toScreen={toScreen} w={size.w} h={size.h} />}
               {!planting.length && !planOpen && !drawing && !adding && (
                 <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || list.length ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
@@ -617,10 +673,21 @@ export function GardenMap(props: {
             {!plantMode && <Tool label="Trace a plan and set north" onPress={openPlan} on={planOpen}><ImageSquare size={20} color={planOpen ? T.green : T.ink} /></Tool>}
             {!plantMode && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
             {!plantMode && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
+            {!plantMode && <Tool label="Ruler" on={ruling} onPress={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}><Ruler size={20} color={ruling ? T.green : T.ink} /></Tool>}
+            {!plantMode && <Tool label="Snapping" on={snapMenu} onPress={() => setSnapMenu(m => !m)}><MagnetStraight size={20} color={snapMenu ? T.green : T.ink} /></Tool>}
             <Tool label="Zoom in" onPress={() => zoom(1.25)}><MagnifyingGlassPlus size={20} color={T.ink} /></Tool>
             <Tool label="Zoom out" onPress={() => zoom(0.8)}><MagnifyingGlassMinus size={20} color={T.ink} /></Tool>
             <Tool label="Fit the garden" onPress={fit}><ArrowsOutSimple size={20} color={T.ink} /></Tool>
           </View>
+          {snapMenu && !plantMode && (
+            <View style={{ position: 'absolute', right: 68, top: 12, width: 240, backgroundColor: T.card, borderRadius: 16, padding: 14, gap: 6, borderWidth: 1, borderColor: T.hair }}>
+              <Text style={text.strong}>Snapping</Text>
+              <SnapSwitch label="To the 10 cm grid" on={snaps.grid} onPress={() => setSnaps({ ...snaps, grid: !snaps.grid })} />
+              <SnapSwitch label="To other shapes’ edges and corners" on={snaps.edges} onPress={() => setSnaps({ ...snaps, edges: !snaps.edges })} />
+              <SnapSwitch label="Pen sides to right angles" on={snaps.square} onPress={() => setSnaps({ ...snaps, square: !snaps.square })} />
+              {Platform.OS === 'web' && <Text style={text.small}>Hold Ctrl to place one thing freely.</Text>}
+            </View>
+          )}
           {clashes.size > 0 && !plantMode && (
             <View pointerEvents="none" style={{ position: 'absolute', left: 12, top: 12, backgroundColor: T.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
               <Text style={[text.small, { color: T.red }]}>Some areas overlap</Text>
@@ -801,6 +868,49 @@ function Handles({ area, view, toScreen, dragging }: { area: Area; view: View2; 
           <Text style={text.small}>{sizeWords(area)}{area.rotation ? ` · ${Math.round(area.rotation)}°` : ''}</Text>
         </View>
       )}
+    </>
+  );
+}
+
+/* ---------- Snapping switches, distance lines and the ruler ---------- */
+function SnapSwitch({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="switch" accessibilityState={{ checked: on }} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 }}>
+      <View style={{ width: 40, height: 24, borderRadius: 999, backgroundColor: on ? T.green : T.hair2, justifyContent: 'center', paddingHorizontal: 3, alignItems: on ? 'flex-end' : 'flex-start' }}>
+        <View style={{ width: 18, height: 18, borderRadius: 999, backgroundColor: T.white }} />
+      </View>
+      <Text style={[text.small, { flex: 1, color: T.ink }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+function GapLines({ gaps: list, toScreen, w, h }: { gaps: { from: Pt; to: Pt; cm: number }[]; toScreen: (p: Pt) => Pt; w: number; h: number }) {
+  if (!list.length) return null;
+  const at = list.map(g => ({ a: toScreen(g.from), b: toScreen(g.to), cm: g.cm }));
+  return (
+    <>
+      <Svg pointerEvents="none" width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+        {at.map((g, i) => <Line key={i} x1={g.a.x} y1={g.a.y} x2={g.b.x} y2={g.b.y} stroke={T.pick} strokeWidth={1.5} strokeDasharray="4 3" />)}
+      </Svg>
+      {at.map((g, i) => Math.hypot(g.b.x - g.a.x, g.b.y - g.a.y) >= 24 && <LengthTag key={i} at={{ x: (g.a.x + g.b.x) / 2, y: (g.a.y + g.b.y) / 2 }} cm={g.cm} />)}
+    </>
+  );
+}
+
+function Measures({ list, toScreen, w, h }: { list: { a: Pt; b: Pt }[]; toScreen: (p: Pt) => Pt; w: number; h: number }) {
+  const at = list.map(m => ({ a: toScreen(m.a), b: toScreen(m.b), cm: distance(m.a, m.b) }));
+  return (
+    <>
+      <Svg pointerEvents="none" width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+        {at.map((m, i) => (
+          <G key={i}>
+            <Line x1={m.a.x} y1={m.a.y} x2={m.b.x} y2={m.b.y} stroke={T.ink} strokeWidth={2} />
+            <Circle cx={m.a.x} cy={m.a.y} r={4} fill={T.white} stroke={T.ink} strokeWidth={2} />
+            <Circle cx={m.b.x} cy={m.b.y} r={4} fill={T.white} stroke={T.ink} strokeWidth={2} />
+          </G>
+        ))}
+      </Svg>
+      {at.map((m, i) => <LengthTag key={i} at={{ x: (m.a.x + m.b.x) / 2, y: (m.a.y + m.b.y) / 2 }} cm={m.cm} />)}
     </>
   );
 }
