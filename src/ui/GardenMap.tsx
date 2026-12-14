@@ -7,7 +7,7 @@ import {
 } from 'phosphor-react-native';
 
 import {
-  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Site, type Snaps, lineLength, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
+  type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Site, type Snaps, lineLength, snap, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, areaM2, bounds, commit, corners,
   gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   undo,
 } from '../domain/gardenMap';
@@ -19,7 +19,7 @@ import { type Fit, type PlaceInput, addToArea, bedFits, fillBeds, toPlace } from
 import type { Planting } from '../domain/plantings';
 import { type Casters, areaSun } from '../domain/shade';
 import { type PlanCorner, insidePlan, movePlan, placePlan, planCorners, planHeight, planToMap, resizePlan, scalePlan, turnNorth, turnPlan } from '../domain/planImage';
-import { CLOSE_CM, boxFrom, canFinish, closes, cornersOf, onCorner, penPoint, shapeFromPen, tooSmall } from '../domain/drawing';
+import { CLOSE_CM, addCorner, boxFrom, canFinish, closes, cornersOf, moveCorner, onCorner, penPoint, removeCorner, shapeFromPen, sideMiddles, tooSmall } from '../domain/drawing';
 import { distance, gaps } from '../domain/measure';
 import { latLonAt, tilesFor } from '../domain/site';
 import { IMAGERY_CREDIT, esriReady, imageryTile } from '../data/esri';
@@ -111,7 +111,10 @@ export function GardenMap(props: {
   const list = useMemo(() => Object.values(areas), [areas]);
   // The garden as drawn now, for the selected bed's shade estimate (recomputed only when the drawing changes).
   const drawn = useMemo(() => ({ ...props.garden, areas }), [props.garden, areas]);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelectedId] = useState<string | null>(null);
+  // The corner picked on a drawn shape (its handle is filled; Delete or the sheet takes it away).
+  const [corner, setCorner] = useState<number | null>(null);
+  const setSelected = useCallback((id: string | null) => { setSelectedId(id); setCorner(null); }, []);
   const [adding, setAdding] = useState(false);
   const [mode, setMode] = useState<'draw' | 'plant'>(props.startPlanting ? 'plant' : 'draw');
   const [armed, setArmed] = useState<string | null>(null);
@@ -156,7 +159,7 @@ export function GardenMap(props: {
   const viewRef = useRef(view), areasRef = useRef(areas), selectedRef = useRef(selected), modeRef = useRef(mode);
   const planRef = useRef(plan), adjustingRef = useRef(adjusting), marksRef = useRef(marks), drawingRef = useRef(drawing);
   const penTapRef = useRef<(p: Pt) => void>(() => undefined), boxDoneRef = useRef<(a: Area) => void>(() => undefined);
-  const foundRef = useRef(found), movingPhotoRef = useRef(movingPhoto), siteRef = useRef(site);
+  const foundRef = useRef(found), movingPhotoRef = useRef(movingPhoto), siteRef = useRef(site), cornerRef = useRef(corner);
   const pinTapRef = useRef<(p: Pt) => void>(() => undefined), saveSiteRef = useRef<(s: Site | undefined) => void>(() => undefined);
   const finishPenRef = useRef<() => void>(() => undefined);
   const tapBedRef = useRef<(a: Area) => void>(() => undefined);
@@ -165,7 +168,7 @@ export function GardenMap(props: {
     viewRef.current = view; areasRef.current = areas; selectedRef.current = selected; modeRef.current = mode;
     planRef.current = plan; adjustingRef.current = adjusting; marksRef.current = marks; drawingRef.current = drawing;
     snapsRef.current = snaps; rulingRef.current = ruling;
-    foundRef.current = found; movingPhotoRef.current = movingPhoto; siteRef.current = site;
+    foundRef.current = found; movingPhotoRef.current = movingPhoto; siteRef.current = site; cornerRef.current = corner;
   });
   const canvas = useRef<React.ComponentRef<typeof View>>(null);
 
@@ -194,7 +197,7 @@ export function GardenMap(props: {
   useEffect(() => { savePlanRef.current = savePlan; planOpenRef.current = planOpen; });
 
   const putArea = useCallback((a: Area) => setHist(h => commit(h, { ...h.present, [a.id]: a })), []);
-  const remove = useCallback((id: string) => { setHist(h => { const next = { ...h.present }; delete next[id]; return commit(h, next); }); setSelected(null); }, []);
+  const remove = useCallback((id: string) => { setHist(h => { const next = { ...h.present }; delete next[id]; return commit(h, next); }); setSelected(null); }, [setSelected]);
 
   const fit = useCallback(() => { if (size.w && size.h) setView(fitView(list, size, 0, plan, site)); }, [list, size, plan, site]);
   // Fit once per garden, and again when planting starts or the planting panel changes the map's height a lot.
@@ -225,7 +228,8 @@ export function GardenMap(props: {
   /* ---------- One gesture for everything you drag ---------- */
   type Target = { kind: 'ground' } | { kind: 'area'; area: Area } | { kind: 'corner'; area: Area; handle: Handle } | { kind: 'turn'; area: Area; from: Pt }
     | { kind: 'plan'; plan: PlanImage; how: 'move' | 'turn' | PlanCorner; from: Pt } | { kind: 'box'; from: Pt } | { kind: 'ruler'; from: Pt }
-    | { kind: 'site'; site: Site };
+    | { kind: 'site'; site: Site }
+    | { kind: 'vertex'; area: Area; i: number } | { kind: 'mid'; area: Area; i: number; at: Pt };
   const target = useRef<Target>({ kind: 'ground' });
   const panStart = useRef(view);
   const panned = useRef(0);
@@ -246,6 +250,14 @@ export function GardenMap(props: {
       return insidePlan(pl, at) ? { kind: 'plan', plan: pl, how: 'move', from: at } : { kind: 'ground' };
     }
     const sel = selectedRef.current ? areasRef.current[selectedRef.current] : null;
+    if (sel && isDrawn(sel)) {
+      // A drawn shape: its corners, then the middles of its sides (a new corner).
+      const near = (p: Pt) => Math.hypot((p.x - v.ox) * v.s - sx, (p.y - v.oy) * v.s - sy) <= HIT;
+      const i = (outline(sel) ?? []).findIndex(near);
+      if (i >= 0) return { kind: 'vertex', area: sel, i };
+      const m = sideMiddles(sel).find(([, p]) => near(p));
+      if (m) return { kind: 'mid', area: sel, i: m[0], at: m[1] };
+    }
     if (sel) {
       for (const [h, p] of handlePoints(sel, v.s)) {
         const q = { x: (p.x - v.ox) * v.s, y: (p.y - v.oy) * v.s };
@@ -263,7 +275,18 @@ export function GardenMap(props: {
     return resizePlan(t.plan, t.how, tx / s, ty / s);
   };
   /** A drawn point pulled onto another shape's corner nearby (16 px), when edges snap. */
-  const toCorner = (p: Pt, sn: Snaps): Pt => (sn.edges ? onCorner(p, cornersOf(Object.values(areasRef.current)), 16 / viewRef.current.s) : p);
+  const toCorner = (p: Pt, sn: Snaps, skip?: string): Pt => (sn.edges ? onCorner(p, cornersOf(Object.values(areasRef.current).filter(a => a.id !== skip)), 16 / viewRef.current.s) : p);
+  /** Where a dragged corner goes: on the grid (or a nearby corner of another shape). */
+  const cornerAt = (sx: number, sy: number, skip: string): Pt => {
+    const v = viewRef.current, sn = snapNow(), p = { x: v.ox + sx / v.s, y: v.oy + sy / v.s };
+    const g = sn.grid ? { x: snap(p.x), y: snap(p.y) } : p;
+    return toCorner(g, sn, skip);
+  };
+  const reshaped = (t: Target, sx: number, sy: number): Area | null => {
+    if (t.kind === 'vertex') return moveCorner(t.area, t.i, cornerAt(sx, sy, t.area.id));
+    if (t.kind === 'mid') return moveCorner(addCorner(t.area, t.i, t.at), t.i + 1, cornerAt(sx, sy, t.area.id));
+    return null;
+  };
   const shaped = (t: Target, tx: number, ty: number): Area | null => {
     const s = viewRef.current.s, sn = snapNow();
     // Snapped while dragging too, so the distance lines show where it will land.
@@ -305,7 +328,8 @@ export function GardenMap(props: {
       }
       const t = targetAt(e.x, e.y);
       target.current = t;
-      if (t.kind === 'area') setSelected(t.area.id);
+      if (t.kind === 'area' && t.area.id !== selectedRef.current) setSelected(t.area.id);
+      if (t.kind === 'vertex') setCorner(t.i);
     },
     onActivate: () => { panStart.current = viewRef.current; },
     onUpdate: e => {
@@ -314,6 +338,8 @@ export function GardenMap(props: {
       if (t.kind === 'ground') {
         const v = panStart.current;
         setView({ ...v, ox: v.ox - e.translationX / v.s, oy: v.oy - e.translationY / v.s });
+      } else if (t.kind === 'vertex' || t.kind === 'mid') {
+        setDraft(reshaped(t, e.x, e.y));
       } else if (t.kind === 'site') {
         const s = viewRef.current.s;
         setSiteDraft({ ...t.site, x: t.site.x + e.translationX / s, y: t.site.y + e.translationY / s });
@@ -329,6 +355,11 @@ export function GardenMap(props: {
     },
     onDeactivate: e => {
       const t = target.current;
+      if (t.kind === 'vertex' || t.kind === 'mid') {
+        const next = reshaped(t, e.x, e.y);
+        if (next && panned.current >= 4) { putArea(next); setCorner(t.kind === 'mid' ? t.i + 1 : t.i); }
+        return;
+      }
       if (t.kind === 'site') {
         const s = viewRef.current.s;
         if (panned.current >= 4) saveSiteRef.current({ ...t.site, x: Math.round(t.site.x + e.translationX / s), y: Math.round(t.site.y + e.translationY / s) });
@@ -358,6 +389,9 @@ export function GardenMap(props: {
     onFinalize: () => {
       if (rulingRef.current) { target.current = { kind: 'ground' }; setMeasuring(null); return; }
       if (target.current.kind === 'site') { target.current = { kind: 'ground' }; setSiteDraft(null); return; }
+      const tc = target.current;
+      if (tc.kind === 'mid' && panned.current < 4) { putArea(addCorner(tc.area, tc.i, tc.at)); setCorner(tc.i + 1); }
+      if (tc.kind === 'vertex' || tc.kind === 'mid') { target.current = { kind: 'ground' }; setDraft(null); return; }
       if (foundRef.current && tapAt.current) {
         // Pinning the garden: a tap on the photo is the house.
         if (panned.current < 4) pinTapRef.current(tapAt.current);
@@ -429,7 +463,11 @@ export function GardenMap(props: {
       const step = ev.shiftKey ? 1 : 10;
       const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[ev.key];
       if (d) { ev.preventDefault(); setHist(h => { const a = h.present[selected]; return a ? commit(h, { ...h.present, [a.id]: { ...a, x: a.x + d[0], y: a.y + d[1] } }) : h; }); }
-      if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); remove(selected); }
+      if (ev.key === 'Delete' || ev.key === 'Backspace') {
+        ev.preventDefault();
+        const a = areasRef.current[selected];
+        if (cornerRef.current != null && a && isDrawn(a)) { putArea(removeCorner(a, cornerRef.current)); setCorner(null); } else remove(selected);
+      }
       if (ev.key === 'Escape') setSelected(null);
     };
     // Modifier keys for drawing: Shift (a square), Alt (from the middle), Ctrl (no snapping).
@@ -452,7 +490,7 @@ export function GardenMap(props: {
       globalThis.removeEventListener?.('keydown', modKeys); globalThis.removeEventListener?.('keyup', modKeys);
       el?.removeEventListener('pointermove', move); el?.removeEventListener('pointerleave', leave);
     };
-  }, [zoom, selected, remove]);
+  }, [zoom, selected, remove, putArea, setSelected]);
 
   const toScreen = (p: Pt): Pt => ({ x: (p.x - view.ox) * view.s, y: (p.y - view.oy) * view.s });
 
@@ -681,7 +719,8 @@ export function GardenMap(props: {
 
   const sheet = plantMode ? planter : rulerBar ?? drawBar ?? (planOpen ? planSheet : adding
     ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
-    : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
+    : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea}
+      corner={corner} onRemoveCorner={() => { if (corner != null) { putArea(removeCorner(sel, corner)); setCorner(null); } }} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
       garden={drawn} lat={props.lat} casters={props.casters} /> : null);
 
   return (
@@ -711,6 +750,7 @@ export function GardenMap(props: {
               {fits && planting.map(a => fits[a.id] && <FitLabel key={`fit-${a.id}`} area={a} view={view} fit={fits[a.id]} />)}
               {sel && !plantMode && !drawing && <EdgeLengths area={draft?.id === sel.id ? draft : sel} toScreen={toScreen} />}
               {sel && !plantMode && !drawing && <Handles area={draft?.id === sel.id ? draft : sel} view={view} toScreen={toScreen} dragging={!!draft} />}
+              {sel && !plantMode && !drawing && isDrawn(sel) && <CornerHandles area={draft?.id === sel.id ? draft : sel} corner={corner} toScreen={toScreen} />}
               {boxDraft && <AreaView area={boxDraft} view={view} selected clash={false} />}
               {boxDraft && <EdgeLengths area={boxDraft} toScreen={toScreen} />}
               {drawing?.tool === 'pen' && <PenLayer pts={drawing.pts} next={penNext} line={PEN_KINDS[drawing.kind] === 'line'} toScreen={toScreen} w={size.w} h={size.h}
@@ -912,6 +952,8 @@ function AreaView({ area, view, selected, clash, plants, fit, named }: { area: A
 
 /** Where the selected area's handles are, in map cm: its corners (or one on a circle's rim) and the turn knob above it. */
 function handlePoints(a: Area, s: number): [Handle | 'turn', Pt][] {
+  // A drawn shape is reshaped by its own corners (CornerHandles); only the turn knob here.
+  if (isDrawn(a)) return [['turn', toMap(a, { x: 0, y: -halfSize(a).y - 36 / s })]];
   if (a.shape === 'circle') return [['se', toMap(a, { x: a.diameterCm! / 2 / Math.SQRT2, y: a.diameterCm! / 2 / Math.SQRT2 })]];
   const cs = corners(a);
   return [['nw', cs[0]], ['ne', cs[1]], ['se', cs[2]], ['sw', cs[3]], ['turn', toMap(a, { x: 0, y: -halfSize(a).y - 36 / s })]];
@@ -942,6 +984,26 @@ function Handles({ area, view, toScreen, dragging }: { area: Area; view: View2; 
           <Text style={text.small}>{sizeWords(area)}{area.rotation ? ` · ${Math.round(area.rotation)}°` : ''}</Text>
         </View>
       )}
+    </>
+  );
+}
+
+/* ---------- A drawn shape's corners (drag to move, tap one to pick it) and side middles (tap or drag to add one) ---------- */
+function CornerHandles({ area, corner, toScreen }: { area: Area; corner: number | null; toScreen: (p: Pt) => Pt }) {
+  const pts = (outline(area) ?? []).map(toScreen);
+  const mids = sideMiddles(area).map(([, p]) => toScreen(p));
+  return (
+    <>
+      {mids.map((p, i) => (
+        <View key={`m${i}`} pointerEvents="none" accessibilityLabel="Add a corner here"
+          style={{ position: 'absolute', left: p.x - 8, top: p.y - 8, width: 16, height: 16, borderRadius: 999, backgroundColor: T.glass75, borderWidth: 1.5, borderColor: T.green, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 14, color: T.green }}>+</Text>
+        </View>
+      ))}
+      {pts.map((p, i) => (
+        <View key={`c${i}`} pointerEvents="none" accessibilityLabel={`Corner ${i + 1}${corner === i ? ', picked' : ''}`}
+          style={{ position: 'absolute', left: p.x - 10, top: p.y - 10, width: 20, height: 20, borderRadius: 999, backgroundColor: corner === i ? T.green : T.white, borderWidth: 2.5, borderColor: T.green }} />
+      ))}
     </>
   );
 }
@@ -999,19 +1061,21 @@ function LengthTag({ at, cm }: { at: Pt; cm: number }) {
     </View>
   );
 }
-/** A tag on each side long enough on screen to carry one (36 px). */
-function sideTags(pts: Pt[], closed: boolean, toScreen: (p: Pt) => Pt) {
+/** A tag on each side long enough on screen to carry one (36 px), moved `off` px to the side (clear of + handles). */
+function sideTags(pts: Pt[], closed: boolean, toScreen: (p: Pt) => Pt, off = 0) {
   const sides = pts.slice(1).map((p, i) => [pts[i], p] as const);
   if (closed && pts.length >= 3) sides.push([pts[pts.length - 1], pts[0]]);
   return sides.map(([a, b], i) => {
     const sa = toScreen(a), sb = toScreen(b);
-    if (Math.hypot(sb.x - sa.x, sb.y - sa.y) < 36) return null;
-    return <LengthTag key={i} at={{ x: (sa.x + sb.x) / 2, y: (sa.y + sb.y) / 2 }} cm={Math.hypot(b.x - a.x, b.y - a.y)} />;
+    const len = Math.hypot(sb.x - sa.x, sb.y - sa.y);
+    if (len < 36) return null;
+    const nx = off ? ((sb.y - sa.y) / len) * off : 0, ny = off ? (-(sb.x - sa.x) / len) * off : 0;
+    return <LengthTag key={i} at={{ x: (sa.x + sb.x) / 2 + nx, y: (sa.y + sb.y) / 2 + ny }} cm={Math.hypot(b.x - a.x, b.y - a.y)} />;
   });
 }
 function EdgeLengths({ area, toScreen }: { area: Area; toScreen: (p: Pt) => Pt }) {
   const o = outline(area);
-  if (o) return <>{sideTags(o, area.shape === 'poly', toScreen)}</>;
+  if (o) return <>{sideTags(o, area.shape === 'poly', toScreen, 18)}</>;
   if (area.shape === 'circle') return <LengthTag at={toScreen({ x: area.x, y: area.y + area.diameterCm! / 2 })} cm={area.diameterCm!} />;
   const cs = corners(area);
   return <>{sideTags([cs[3], cs[0], cs[1]], false, toScreen)}</>;

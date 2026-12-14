@@ -25,7 +25,8 @@ M1 adds gardens (a person can have several) and areas inside them: beds, plots, 
 ## Update, 14 Dec 2026: drawn shapes
 
 - Areas can also be drawn with the pen (step 2 of the garden overlay plan; Grenu's "draw an area" was the model). `shape` gains **`poly`** (a closed outline: a house, shed or path) and **`line`** (an open line: a fence, 10 cm thick). Both store `points` in the area's own frame (cm from its centre, before rotation). Their `widthCm` and `lengthCm` are the box around the points, so fitting, moving, turning and resizing work as for rectangles, and resizing stretches the points.
-- Only context kinds are drawn this way (`PEN_KINDS`). Beds, pots and trees stay rectangles and circles, because the bed layout engine (`arrange.ts`, `plantings.ts`) only fills those. Odd-shaped beds would need it to fill an outline first.
+- Beds and plots can be drawn as outlines too (since 14 Dec 2026). `insideArea` keeps plants inside the outline and clear of every side; `footprintInside` stops a patch spanning an inside corner. Overlaps between outlines test real sides (`edgeOf`; a circle as 24 points), and shade samples points inside the outline. Pots, grow bags, boxes and trees stay rectangles or circles.
+- A drawn shape is reshaped by its corners (`moveCorner`, `addCorner`, `removeCorner` in `drawing.ts`), which keep its centre and box in step and its turn unchanged.
 - Shade (`shade.ts`) counts outlines through `contains`. It tests a fence line's segments against the sun's ray instead of stepping along the ray, which is how a thin line casts a shadow.
 - New areas are drawn by dragging (corner to corner, or across for round things), snapped to 10 cm. The pen snaps each side square to the last (within 7°) and rounds its length to 10 cm (`src/domain/drawing.ts`). Placing one at a typical size is still offered.
 - No rules change: `areas` was already a map, and each area is checked by the app's schema on read.

@@ -64,8 +64,10 @@ describe('the pen', () => {
     expect(areaAt([f], { x: 30, y: 500 }, null, 40)?.id).toBe('fence-2');
     expect(bounds(f)).toEqual({ minX: -5, minY: -5, maxX: 805, maxY: 1205 });
   });
-  it('only draws outlines for buildings and paths, and lines for fences', () => {
-    expect(shapeFromPen('bed', [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], [])).toBeNull();
+  it('draws outlines for beds, plots, buildings and paths, lines for fences, and nothing for pots or trees', () => {
+    expect(shapeFromPen('bed', [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], [])?.shape).toBe('poly');
+    expect(shapeFromPen('pot', [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], [])).toBeNull();
+    expect(shapeFromPen('tree', [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], [])).toBeNull();
   });
   it('stretches its points when resized or given new sizes', () => {
     const h = shapeFromPen('shed', [{ x: 0, y: 0 }, { x: 200, y: 0 }, { x: 200, y: 100 }], [])!;

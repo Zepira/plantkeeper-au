@@ -27,8 +27,8 @@ export const MAX_SIDE_CM = 100_00; // 100 m
 export const HISTORY_LIMIT = 50;
 /** A drawn fence line is this thick (for hit testing and drawing). */
 export const LINE_CM = 10;
-/** The kinds the pen can draw: outlines for buildings and paths, a line for fences. */
-export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { house: 'poly', shed: 'poly', path: 'poly', fence: 'line' };
+/** The kinds the pen can draw: outlines for beds, plots, buildings and paths, a line for fences. */
+export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { bed: 'poly', plot: 'poly', house: 'poly', shed: 'poly', path: 'poly', fence: 'line' };
 
 const cm = z.number().min(MIN_SIDE_CM).max(MAX_SIDE_CM);
 export const Area = z.object({
@@ -190,7 +190,28 @@ export function segmentsCross(p1: Pt, p2: Pt, q1: Pt, q2: Pt): boolean {
 /* ---------- Overlap (separating axis theorem; circles against rectangles by nearest point) ---------- */
 
 const project = (pts: Pt[], axis: Pt) => { const d = pts.map(p => p.x * axis.x + p.y * axis.y); return [Math.min(...d), Math.max(...d)]; };
+/** Any area's edge as map points: a rectangle's corners, a circle as 24 points, a drawn shape's own points. */
+export function edgeOf(a: Area): Pt[] {
+  if (a.shape === 'circle') return Array.from({ length: 24 }, (_, i) => ({ x: a.x + Math.cos((i * Math.PI) / 12) * a.diameterCm! / 2, y: a.y + Math.sin((i * Math.PI) / 12) * a.diameterCm! / 2 }));
+  return outline(a) ?? corners(a);
+}
+/** Two outlines overlap when their sides cross or one holds a corner of the other (works for L-shapes too). */
+function outlinesOverlap(p: Pt[], q: Pt[]): boolean {
+  const sides = (r: Pt[]) => r.map((x, i) => [x, r[(i + 1) % r.length]] as const);
+  // Strict crossings only, so beds that just touch along an edge don't count.
+  const crosses = (a1: Pt, a2: Pt, b1: Pt, b2: Pt) => {
+    const o = (a: Pt, b: Pt, c: Pt) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    const d1 = o(b1, b2, a1), d2 = o(b1, b2, a2), d3 = o(a1, a2, b1), d4 = o(a1, a2, b2);
+    return d1 * d2 < -0.01 && d3 * d4 < -0.01;
+  };
+  if (sides(p).some(([a1, a2]) => sides(q).some(([b1, b2]) => crosses(a1, a2, b1, b2)))) return true;
+  const mid = (r: Pt[]) => ({ x: r.reduce((s, x) => s + x.x, 0) / r.length, y: r.reduce((s, x) => s + x.y, 0) / r.length });
+  const deepIn = (r: Pt[], hull: Pt[]) => r.some(x => insidePolygon(hull, x) && hull.every((h, i) => toSegment(x, h, hull[(i + 1) % hull.length]) > 0.01));
+  return deepIn(p, q) || deepIn(q, p) || (insidePolygon(q, mid(p)) && insidePolygon(p, mid(q)));
+}
+
 export function overlaps(a: Area, b: Area): boolean {
+  if (a.shape === 'poly' || b.shape === 'poly') return outlinesOverlap(edgeOf(a), edgeOf(b));
   if (a.shape === 'circle' && b.shape === 'circle') return Math.hypot(a.x - b.x, a.y - b.y) < (a.diameterCm! + b.diameterCm!) / 2 - 0.01;
   if (a.shape === 'circle' || b.shape === 'circle') {
     const [c, r] = a.shape === 'circle' ? [a, b] : [b, a];
