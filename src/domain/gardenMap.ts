@@ -8,6 +8,9 @@ import { type GardenInput, POTS, SILLS } from './garden';
  * Coordinates: x grows east, y grows south (the screen's down), with north at the top of the map (northDeg rotates
  * the drawing later if a garden isn't square to the compass). An area's (x, y) is its CENTRE; it rotates about it.
  * Rectangles have widthCm (along x before rotation) and lengthCm (along y); circles have diameterCm.
+ * Drawn shapes (the pen): a closed outline ('poly': a house, shed or path) or an open line ('line': a fence), with
+ * `points` in the area's own frame (cm from its centre, before rotation). Their widthCm and lengthCm are the size of
+ * the box around the points, so everything that works with boxes (fitting the view, resizing) works on them too.
  * Areas live in the garden document as a map keyed by id (studio LEARNINGS L-F2; docs/adr/0003-gardens-and-areas.md).
  */
 
@@ -22,13 +25,19 @@ export const ROTATE_STEP_DEG = 15;
 export const MIN_SIDE_CM = 10;
 export const MAX_SIDE_CM = 100_00; // 100 m
 export const HISTORY_LIMIT = 50;
+/** A drawn fence line is this thick (for hit testing and drawing). */
+export const LINE_CM = 10;
+/** The kinds the pen can draw: outlines for buildings and paths, a line for fences. */
+export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { house: 'poly', shed: 'poly', path: 'poly', fence: 'line' };
 
 const cm = z.number().min(MIN_SIDE_CM).max(MAX_SIDE_CM);
 export const Area = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   kind: z.enum([...AREA_KINDS, ...CONTEXT_KINDS]),
   name: z.string().max(40).default(''),
-  shape: z.enum(['rect', 'circle']),
+  shape: z.enum(['rect', 'circle', 'poly', 'line']),
+  /** The outline or line drawn with the pen ('poly' and 'line' only), in cm from the centre, before rotation. */
+  points: z.array(z.object({ x: z.number(), y: z.number() })).min(2).max(100).optional(),
   widthCm: cm.optional(),
   lengthCm: cm.optional(),
   diameterCm: cm.optional(),
@@ -44,7 +53,8 @@ export const Area = z.object({
   /** An existing tree that drops its leaves in winter, so it lets the winter sun through (shade.ts). */
   deciduous: z.boolean().optional(),
   notes: z.string().max(500).optional(),
-}).refine(a => (a.shape === 'circle' ? a.diameterCm != null : a.widthCm != null && a.lengthCm != null), 'a rectangle needs width and length; a circle needs a diameter');
+}).refine(a => (a.shape === 'circle' ? a.diameterCm != null : a.widthCm != null && a.lengthCm != null), 'a rectangle needs width and length; a circle needs a diameter')
+  .refine(a => (a.shape === 'poly' ? (a.points?.length ?? 0) >= 3 : a.shape === 'line' ? (a.points?.length ?? 0) >= 2 : true), 'an outline needs 3 points; a line needs 2');
 export type Area = z.infer<typeof Area>;
 
 /**
@@ -104,9 +114,15 @@ export function corners(a: Area): Pt[] {
   return [{ x: -h.x, y: -h.y }, { x: h.x, y: -h.y }, { x: h.x, y: h.y }, { x: -h.x, y: h.y }].map(p => toMap(a, p));
 }
 
+/** A drawn shape's points ('poly' or 'line') in map coordinates; null for rectangles and circles. */
+export const outline = (a: Area): Pt[] | null => (a.points && (a.shape === 'poly' || a.shape === 'line') ? a.points.map(p => toMap(a, p)) : null);
+export const isDrawn = (a: Area) => a.shape === 'poly' || a.shape === 'line';
+
 export function bounds(a: Area): Box {
   if (a.shape === 'circle') { const r = a.diameterCm! / 2; return { minX: a.x - r, minY: a.y - r, maxX: a.x + r, maxY: a.y + r }; }
-  const cs = corners(a);
+  const o = outline(a), pad = a.shape === 'line' ? LINE_CM / 2 : 0;
+  const cs = o ?? corners(a);
+  if (o) return { minX: Math.min(...cs.map(p => p.x)) - pad, minY: Math.min(...cs.map(p => p.y)) - pad, maxX: Math.max(...cs.map(p => p.x)) + pad, maxY: Math.max(...cs.map(p => p.y)) + pad };
   return { minX: Math.min(...cs.map(p => p.x)), minY: Math.min(...cs.map(p => p.y)), maxX: Math.max(...cs.map(p => p.x)), maxY: Math.max(...cs.map(p => p.y)) };
 }
 
@@ -120,8 +136,38 @@ export function gardenBounds(areas: Area[], marginCm = 100): Box {
   };
 }
 
-/** Area in square metres. */
-export const areaM2 = (a: Area) => (a.shape === 'circle' ? Math.PI * (a.diameterCm! / 200) ** 2 : (a.widthCm! / 100) * (a.lengthCm! / 100));
+/** Area in square metres (a line: its length times its thickness). */
+export const areaM2 = (a: Area) => {
+  if (a.shape === 'circle') return Math.PI * (a.diameterCm! / 200) ** 2;
+  if (a.shape === 'poly' && a.points) return Math.abs(a.points.reduce((s, p, i) => { const q = a.points![(i + 1) % a.points!.length]; return s + p.x * q.y - q.x * p.y; }, 0)) / 2 / 10_000;
+  if (a.shape === 'line' && a.points) return (lineLength(a.points) / 100) * (LINE_CM / 100);
+  return (a.widthCm! / 100) * (a.lengthCm! / 100);
+};
+/** The length of an open line through points (cm). */
+export const lineLength = (pts: Pt[]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
+
+/** Is a point inside a closed outline (even-odd rule)? */
+export function insidePolygon(pts: Pt[], p: Pt): boolean {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i, i += 1) {
+    const a = pts[i], b = pts[j];
+    if ((a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+/** The distance from a point to the segment a–b. */
+export function toSegment(p: Pt, a: Pt, b: Pt): number {
+  const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+  const t = len2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
+/** Do segments p1–p2 and q1–q2 cross (or touch)? */
+export function segmentsCross(p1: Pt, p2: Pt, q1: Pt, q2: Pt): boolean {
+  const o = (a: Pt, b: Pt, c: Pt) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+  const d1 = o(q1, q2, p1), d2 = o(q1, q2, p2), d3 = o(p1, p2, q1), d4 = o(p1, p2, q2);
+  if (d1 !== d2 && d3 !== d4) return true;
+  return toSegment(p1, q1, q2) < 0.01 || toSegment(p2, q1, q2) < 0.01 || toSegment(q1, p1, p2) < 0.01 || toSegment(q2, p1, p2) < 0.01;
+}
 
 /* ---------- Overlap (separating axis theorem; circles against rectangles by nearest point) ---------- */
 
@@ -195,7 +241,13 @@ export function resizeArea(a: Area, handle: Handle, dx: number, dy: number): Are
   const w = clamp(snap(a.widthCm! + sg.x * lx)), l = clamp(snap(a.lengthCm! + sg.y * ly));
   // Keep the opposite corner fixed: move the centre by half the growth, along the area's own axes.
   const gx = ((w - a.widthCm!) / 2) * sg.x, gy = ((l - a.lengthCm!) / 2) * sg.y;
-  return { ...a, widthCm: w, lengthCm: l, x: a.x + gx * c - gy * s, y: a.y + gx * s + gy * c };
+  return scalePoints(a, { ...a, widthCm: w, lengthCm: l, x: a.x + gx * c - gy * s, y: a.y + gx * s + gy * c });
+}
+/** A drawn shape stretched to its new box: its points scale with the width and length. */
+function scalePoints(before: Area, after: Area): Area {
+  if (!before.points) return after;
+  const kx = after.widthCm! / before.widthCm!, ky = after.lengthCm! / before.lengthCm!;
+  return { ...after, points: before.points.map(p => ({ x: Math.round(p.x * kx), y: Math.round(p.y * ky) })) };
 }
 const clamp = (v: number) => Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, v));
 
@@ -209,7 +261,7 @@ export function rotateTowards(a: Area, p: Pt, free = false): Area {
 /** Exact sizes typed into the size sheet (cm), rounded to whole centimetres and kept in range. */
 export function setSize(a: Area, size: { widthCm?: number; lengthCm?: number; diameterCm?: number }): Area {
   const fix = (v: number | undefined, keep: number | undefined) => (v != null && Number.isFinite(v) ? Math.min(MAX_SIDE_CM, Math.max(MIN_SIDE_CM, Math.round(v))) : keep);
-  return { ...a, widthCm: fix(size.widthCm, a.widthCm), lengthCm: fix(size.lengthCm, a.lengthCm), diameterCm: fix(size.diameterCm, a.diameterCm) };
+  return scalePoints(a, { ...a, widthCm: fix(size.widthCm, a.widthCm), lengthCm: fix(size.lengthCm, a.lengthCm), diameterCm: fix(size.diameterCm, a.diameterCm) });
 }
 
 /* ---------- New areas ---------- */
@@ -308,18 +360,21 @@ export const redo = <T,>(h: History<T>): History<T> => (h.future.length ? { past
 
 /* ---------- Hit testing ---------- */
 
-/** Is a map point inside the area (rotated rectangles and circles)? */
-export function contains(a: Area, p: Pt): boolean {
+/** Is a map point inside the area (rotated rectangles, circles, drawn outlines, and within reach of a drawn line)? */
+export function contains(a: Area, p: Pt, lineSlackCm = 0): boolean {
   const l = toLocal(a, p), h = halfSize(a);
+  if (a.shape === 'poly' && a.points) return insidePolygon(a.points, l);
+  if (a.shape === 'line' && a.points) return a.points.slice(1).some((q, i) => toSegment(l, a.points![i], q) <= Math.max(LINE_CM / 2, lineSlackCm));
   return a.shape === 'circle' ? Math.hypot(l.x, l.y) <= h.x : Math.abs(l.x) <= h.x && Math.abs(l.y) <= h.y;
 }
 
 /**
- * The area under a map point, as the person sees it: the selected one first, then planting areas over context shapes
+ * The area under a map point, as the person sees it (a thin fence line counts from `lineSlackCm` away, so a finger
+ * can find it): the selected one first, then planting areas over context shapes
  * (a bed on a path), then smaller over larger (a pot on a bed). Null for bare ground.
  */
-export function areaAt(areas: Area[], p: Pt, selectedId?: string | null): Area | null {
-  const hits = areas.filter(a => contains(a, p));
+export function areaAt(areas: Area[], p: Pt, selectedId?: string | null, lineSlackCm = 0): Area | null {
+  const hits = areas.filter(a => contains(a, p, lineSlackCm));
   if (!hits.length) return null;
   return hits.sort((a, b) =>
     Number(b.id === selectedId) - Number(a.id === selectedId) ||

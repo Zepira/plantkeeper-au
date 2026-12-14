@@ -1,8 +1,8 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { ArrowClockwise, ArrowCounterClockwise, Plant as PlantIcon, Trash, X } from 'phosphor-react-native';
+import { ArrowClockwise, ArrowCounterClockwise, Lock, LockOpen, Plant as PlantIcon, Trash, X } from 'phosphor-react-native';
 
-import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, type Garden, KIND_WORD, ROTATE_STEP_DEG, areaM2, isPlanting, setSize } from '../domain/gardenMap';
+import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, type Garden, KIND_WORD, PEN_KINDS, ROTATE_STEP_DEG, areaM2, isDrawn, isPlanting, lineLength, setSize } from '../domain/gardenMap';
 import { type Casters, DEFAULT_HEIGHT_CM, areaSun } from '../domain/shade';
 import { Chip, Label } from './kit';
 import { F, T, card, chip, round, text } from './theme';
@@ -21,6 +21,8 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
   casters?: Casters;
 }) {
   const planting = isPlanting(area);
+  // Keep its shape: a new width brings the length along in proportion, and the other way round.
+  const [keepShape, setKeepShape] = useState(false);
   const casts = DEFAULT_HEIGHT_CM[area.kind] != null;
   // Deferred, so dragging stays smooth: the estimate catches up when the area stops moving.
   const lateArea = useDeferredValue(area), lateGarden = useDeferredValue(garden);
@@ -35,16 +37,29 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
         {clash && <Text style={[text.small, { color: T.red }]}>This overlaps another bed or pot. Move it, or make it smaller.</Text>}
         <Label>Name</Label>
         <Field key={`name-${area.id}`} value={area.name} label="Name" placeholder={KIND_WORD[area.kind]} onCommit={v => onChange({ ...area, name: v.slice(0, 40) })} />
-        <Label>Size (cm)</Label>
-        {area.shape === 'circle' ? (
-          <Num key={`d-${area.id}-${area.diameterCm}`} label="Across" value={area.diameterCm!} onCommit={v => onChange(setSize(area, { diameterCm: v }))} />
+        {area.shape === 'line' ? (
+          <Text style={text.small}>About {Math.round(lineLength(area.points ?? []) / 10) / 10} m long. Drag its corner handles to stretch it.</Text>
         ) : (
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <View style={{ flex: 1 }}><Num key={`w-${area.id}-${area.widthCm}`} label="Width" value={area.widthCm!} onCommit={v => onChange(setSize(area, { widthCm: v }))} /></View>
-            <View style={{ flex: 1 }}><Num key={`l-${area.id}-${area.lengthCm}`} label="Length" value={area.lengthCm!} onCommit={v => onChange(setSize(area, { lengthCm: v }))} /></View>
-          </View>
+          <>
+            <Label>{area.shape === 'poly' ? 'Size of the box around it (cm)' : 'Size (cm)'}</Label>
+            {area.shape === 'circle' ? (
+              <Num key={`d-${area.id}-${area.diameterCm}`} label="Across" value={area.diameterCm!} onCommit={v => onChange(setSize(area, { diameterCm: v }))} />
+            ) : (
+              <>
+                <View style={{ flexDirection: 'row', gap: 10 }}>
+                  <View style={{ flex: 1 }}><Num key={`w-${area.id}-${area.widthCm}`} label="Width" value={area.widthCm!} onCommit={v => onChange(setSize(area, keepShape ? { widthCm: v, lengthCm: (area.lengthCm! * v) / area.widthCm! } : { widthCm: v }))} /></View>
+                  <View style={{ flex: 1 }}><Num key={`l-${area.id}-${area.lengthCm}`} label="Length" value={area.lengthCm!} onCommit={v => onChange(setSize(area, keepShape ? { lengthCm: v, widthCm: (area.widthCm! * v) / area.lengthCm! } : { lengthCm: v }))} /></View>
+                </View>
+                <Pressable onPress={() => setKeepShape(k => !k)} accessibilityRole="switch" accessibilityState={{ checked: keepShape }}
+                  style={[chip, { height: 36, alignSelf: 'flex-start', backgroundColor: keepShape ? T.goSoft : T.tile }]}>
+                  {keepShape ? <Lock size={16} color={T.green} /> : <LockOpen size={16} color={T.ink} />}
+                  <Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: keepShape ? T.green : T.ink }}>Keep its shape</Text>
+                </Pressable>
+              </>
+            )}
+            <Text style={text.small}>About {areaM2(area) < 10 ? areaM2(area).toFixed(2) : Math.round(areaM2(area))} m².</Text>
+          </>
         )}
-        <Text style={text.small}>About {areaM2(area) < 10 ? areaM2(area).toFixed(2) : Math.round(areaM2(area))} m².</Text>
         {planting && (
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <View style={{ flex: 1 }}><Num key={`dp-${area.id}-${area.depthCm}`} label="Soil depth" value={area.depthCm ?? 0} optional onCommit={v => onChange({ ...area, depthCm: v || undefined })} /></View>
@@ -87,7 +102,9 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
         )}
         <Label>What it is</Label>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-          {(planting ? AREA_KINDS : CONTEXT_KINDS).filter(k => (k === 'pot' || k === 'bag' || k === 'tree' || k === 'existing tree') === (area.shape === 'circle')).map(k => (
+          {(planting ? AREA_KINDS : CONTEXT_KINDS).filter(k => (isDrawn(area)
+            ? PEN_KINDS[k as AreaKind] === area.shape // a drawn outline stays a building or path; a line stays a fence
+            : (k === 'pot' || k === 'bag' || k === 'tree' || k === 'existing tree') === (area.shape === 'circle'))).map(k => (
             <Chip key={k} label={KIND_WORD[k as AreaKind]} on={area.kind === k} onPress={() => onChange({ ...area, kind: k as AreaKind })} />
           ))}
         </View>
@@ -121,7 +138,7 @@ export function AddAreaSheet({ onAdd, onClose }: { onAdd: (k: AreaKind) => void;
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
         {CONTEXT_KINDS.map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
       </View>
-      <Text style={text.small}>New things start at a typical size; drag the corners or type exact sizes.</Text>
+      <Text style={text.small}>Pick one, then draw it on the map: drag from corner to corner, or tap the corners of a house, shed, path or fence with the pen.</Text>
     </View>
   );
 }
