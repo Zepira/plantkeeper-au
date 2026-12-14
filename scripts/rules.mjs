@@ -42,8 +42,10 @@ screens.forEach(f => lines(f, /fontWeight/, 'font-weight', 'pick the weight with
 code.forEach(f => lines(f, /Dimensions\.get\(/, 'dimensions-get', 'use useWindowDimensions()'));
 
 // L-S2: EXPO_PUBLIC_ values ship inside the app; never put a secret in one.
+// One named exception (ADR 0012): EXPO_PUBLIC_ARCGIS_KEY is Esri's browser API key. It's public by design (every map
+// tile request carries it) and restricted to our domains in the ArcGIS dashboard, like the Firebase web config.
 [...code, path.join(root, 'app.json'), path.join(root, '.env.example')].filter(fs.existsSync)
-  .forEach(f => lines(f, /EXPO_PUBLIC_\w*(TOKEN|SECRET|PASSWORD|KEY)\w*/, 'expo-public-secret', 'secrets never go in EXPO_PUBLIC_*'));
+  .forEach(f => lines(f, /EXPO_PUBLIC_(?!ARCGIS_KEY\b)\w*(TOKEN|SECRET|PASSWORD|KEY)\w*/, 'expo-public-secret', 'secrets never go in EXPO_PUBLIC_*'));
 
 // L-B18: bundled assets have no spaces in their names (iOS re-encodes the URL and Metro answers 404).
 walk(path.join(root, 'assets'), () => true).filter(f => /\s/.test(rel(f)))

@@ -75,6 +75,22 @@ export const PlanImage = z.object({
 });
 export type PlanImage = z.infer<typeof PlanImage>;
 
+/**
+ * Where the garden is on Earth, for the aerial photo under the map (ADR 0012): the latitude and longitude that sit at
+ * map point (x, y) cm, and how see-through the photo is. Owner-only, like the rest of the garden; the address it was
+ * found from is never stored.
+ */
+export const Site = z.object({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+  x: z.number(),
+  y: z.number(),
+  opacity: z.number().min(0.1).max(1).default(1),
+  /** Show the photo under the map (it can be hidden without forgetting where the garden is). */
+  shown: z.boolean().default(true),
+});
+export type Site = z.infer<typeof Site>;
+
 export const Garden = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   name: z.string().min(1).max(60),
@@ -84,6 +100,8 @@ export const Garden = z.object({
   areas: z.record(z.string(), Area).default({}),
   /** A plan or photo of the plot to trace over (optional). */
   plan: PlanImage.optional(),
+  /** Where it is, for the aerial photo (optional). */
+  site: Site.optional(),
 });
 export type Garden = z.infer<typeof Garden>;
 

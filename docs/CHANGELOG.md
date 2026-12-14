@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: find my plot on an aerial photo
+
+- **Find my plot** (the picture button on the map, or "Find my plot or trace a plan" on an empty map): type your address and the map jumps there with an aerial photo underneath (Esri World Imagery, Nearmap aerials in the cities). Tap your house to pin your garden there. The photo is true to size and north up, so beds drawn over it come out the right size without setting a scale.
+- Choose how see-through the photo is, hide it, **move it** to line up with what you'd already drawn, find again, or remove it. It turns with the map when you turn north.
+- Your address goes to Esri only to find it. PlantKeeper keeps the spot you tapped, not the address.
+- Switched on once the Esri key is set up (docs/DEPLOY.md). Until then, the sheet says so and pictures of plans still work.
+
 ## Unreleased: measure and snap on the garden map
 
 - **Distance lines:** while you drag or size a bed, dashed lines show the gap to the nearest thing on each side, such as the path between two beds or how far a bed is from the fence. It snaps as you drag, so what you see is where it lands.

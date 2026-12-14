@@ -1,7 +1,8 @@
 # Deploys the web build to the live site (https://<project>.web.app). Manual only (12 Dec 2026): Actions -> Deploy ->
 # Run workflow, on main. Not on push, so merging doesn't publish before sign-in and the Firestore rules are set up in the
 # console (docs/DEPLOY.md). Pull requests don't deploy previews; CI (ci.yml) checks them.
-# Needs one repository secret, FIREBASE_SERVICE_ACCOUNT (see docs/DEPLOY.md).
+# Needs the repository secrets FIREBASE_SERVICE_ACCOUNT and ARCGIS_KEY (Find my plot, ADR 0012; see docs/DEPLOY.md).
+# Without ARCGIS_KEY the site builds and works, with the aerial photo switched off.
 name: Deploy
 on:
   workflow_dispatch:
@@ -20,7 +21,7 @@ jobs:
       # Stops the release while anything shipped cites a source still waiting on permission (e.g. Hort Innovation).
       - run: npm run release:check
       - run: npm run build:web
-        env: { EXPO_OFFLINE: '1', CI: '1' }
+        env: { EXPO_OFFLINE: '1', CI: '1', EXPO_PUBLIC_ARCGIS_KEY: '${{ secrets.ARCGIS_KEY }}' }
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

@@ -25,7 +25,7 @@ _Shared catalogue (ADR 0008, 13 Dec 2026): PlantKeeper still doesn't plan orname
 |---|---|
 | Market | Australia first. Climate per postcode (SILO normals, built), not zones. |
 | Platform | Expo + React Native, **web first** (as now), then iOS and Android from the same code. |
-| Backend | Firebase project `plantkeeper-67879` (Blaze since 14 Dec 2026, ADR 0011): Auth (Google, email link), Firestore and Cloud Storage (plan images), shared with the 2024 app's collections but separate paths. Climate as static files on Hosting. |
+| Backend | Firebase project `plantkeeper-67879` (Blaze since 14 Dec 2026, ADR 0011): Auth (Google, email link), Firestore and Cloud Storage (plan images), shared with the 2024 app's collections but separate paths. Climate as static files on Hosting. Esri ArcGIS free tier for the aerial photo and address search (ADR 0012). |
 | Reference model | The Garden Planner artifact for look and planning logic; Planta for the care/teaching loop. |
 | Yield | Our own per-crop table compiled from extension and citizen-science sources, with a beginner multiplier, calibrated by users' harvest logs (research §2). |
 | Family target | **Serves of vegetables and fruit** (Australian Dietary Guidelines), not calories, as the headline (research §3). |

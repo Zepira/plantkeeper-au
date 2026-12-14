@@ -8,7 +8,8 @@ import { Button, Chip, Label } from './kit';
 import { F, T, card, chip, round, text } from './theme';
 
 /*
- * Trace a plan (ADR 0011): a picture of the plot under the garden map. Add one, then line it up: drag it, size it from
+ * Under the map: find the plot on an aerial photo (FindPlot, ADR 0012), and trace a plan (ADR 0011): a picture of
+ * the plot under the garden map. Add one, then line it up: drag it, size it from
  * a corner, turn it, and set its true size by marking a length you know. Make it more or less see-through, lock it so
  * it can't be nudged while drawing beds over it, and turn the north arrow to match the plan.
  */
@@ -19,6 +20,8 @@ export function PlanSheet(props: {
   onAdd: () => void; onRemove: () => void; onChange: (p: PlanImage) => void;
   onStartScale: () => void; onCancelScale: () => void; onSetScale: (realCm: number) => void;
   onNorth: (deg: number) => void; onClose: () => void;
+  /** Find my plot (the aerial photo), shown first. */
+  top?: React.ReactNode;
 }) {
   const { plan, scale } = props;
   // The north arrow is drawn turned by -northDeg: turning it clockwise lowers northDeg.
@@ -26,10 +29,13 @@ export function PlanSheet(props: {
   return (
     <View style={[card, { padding: 18, gap: 10, flexShrink: 1 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text style={[text.h2, { flex: 1 }]} numberOfLines={1}>Trace a plan</Text>
+        <Text style={[text.h2, { flex: 1 }]} numberOfLines={1}>Under the map</Text>
         <Pressable onPress={props.onClose} accessibilityRole="button" accessibilityLabel="Close" style={round}><X size={18} color={T.ink} /></Pressable>
       </View>
       <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: 10 }}>
+        {props.top}
+        {!!props.top && <View style={{ height: 1, backgroundColor: T.hair, marginVertical: 4 }} />}
+        <Label>Picture of a plan</Label>
         {!plan && (
           <>
             <Text style={text.body}>
