@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: 3D models for agapanthus, gaura, hellebore, roses, camellia and five new plants (catalogue)
+
+- Catalogue: dwarf agapanthus, gaura, hellebore, floribunda and hybrid tea roses, sasanqua camellia and lilly pilly (both with clipped round and square shapes), tussock-grass, daylily, catmint and loropetalum now name their garden bed planner 3D models (`look.model`).
+
 ## Unreleased: reference photos for the 12 Melbourne plants (catalogue)
 
 - Catalogue: the 12 Melbourne garden plants (hydrangea, catmint, seaside daisy and the rest) now carry a Wikimedia Commons reference photo (`look.photo`) with its credit, like the other plants.

@@ -202,6 +202,10 @@
     "plantingSize": {
       "pot": "200mm"
     },
+    "model": {
+      "id": "rose-floribunda",
+      "stages": ["young", "half", "mature"]
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Rosa_floribunda_'F%C3%A9e_des_Neiges'_in_Jardin_des_5_sens_(2).jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Rosa_floribunda_%27F%C3%A9e_des_Neiges%27_in_Jardin_des_5_sens_%282%29.jpg/500px-Rosa_floribunda_%27F%C3%A9e_des_Neiges%27_in_Jardin_des_5_sens_%282%29.jpg",

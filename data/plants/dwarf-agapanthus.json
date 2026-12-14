@@ -165,6 +165,10 @@
     "plantingSize": {
       "pot": "140mm"
     },
+    "model": {
+      "id": "dwarf-agapanthus",
+      "stages": ["young", "half", "mature"]
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:African_lilies_(Agapanthus_praecox),_Guerra_Junqueiro_Avenue,_Lisbon,_Portugal_julesvernex2.jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/African_lilies_%28Agapanthus_praecox%29%2C_Guerra_Junqueiro_Avenue%2C_Lisbon%2C_Portugal_julesvernex2.jpg/500px-African_lilies_%28Agapanthus_praecox%29%2C_Guerra_Junqueiro_Avenue%2C_Lisbon%2C_Portugal_julesvernex2.jpg",

@@ -168,6 +168,10 @@
     "plantingSize": {
       "pot": "200mm"
     },
+    "model": {
+      "id": "loropetalum",
+      "stages": ["young", "half", "mature"]
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Loropetalum_chinense_f._rubrum_kz03.jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Loropetalum_chinense_f._rubrum_kz03.jpg/500px-Loropetalum_chinense_f._rubrum_kz03.jpg",
