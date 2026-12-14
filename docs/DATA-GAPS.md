@@ -640,3 +640,9 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - Agave attenuata · look: flowers once (an arching spike after many years) and the rosette then dies; `look.flowers` lists spring/summer every year, so the planner would show it flowering yearly. Needs a 'flowers once, after N years' field.
 - Canna (bronze, red dark) and elephant ears · life: `deciduous` is false, but these die down to the ground in cool or frosty winters (Melbourne) and reshoot in spring; evergreen only in warm climates. Needs a climate-dependent winter dormancy field (e.g. `life.diesDown: 'cold winters'`). The garden bed planner shows them leafy all winter until then.
 - All perennials · life: no field says whether a deciduous plant dies down to the ground (chives, asparagus, rhubarb) or stands bare (fig, apple). The planner infers it from `look.form` and kind; a `life.herbaceous` flag would make it a fact with a source.
+- seaside-daisy (safety/notes): Erigeron karvinskianus is a listed environmental weed in parts of Australia; check a state weed list (Victoria) and warn in the record if so.
+- japanese-maple, loropetalum (space): species-level sizes (4-8 m maple, 2.5-4 m loropetalum); most plants sold are smaller cultivars. Add cultivar records or a "kept at" size.
+- daylily (look.flowers): genus record; cultivar colours and heights vary widely (20 cm to 1.5 m).
+- lilly-pilly (look.fruitDisplay, problems): fruit season and psyllid resistance are Claude's estimates; Syzygium australe cultivars differ in psyllid resistance.
+- 14 Dec ornamentals batch 2 (hydrangea, catmint, seaside daisy, lamb's ears, Japanese windflower, daylily, Japanese maple, loropetalum, tussock-grass, coneflower, lilly pilly, Magnolia 'Little Gem') have no look.photo yet: Commons was unreachable from the session that drafted them.
+- Frost in Melbourne for batch 2 relies on UK RHS hardiness ratings (H4-H7) or Plant Selector+ (SA); not checked against a Victorian source.

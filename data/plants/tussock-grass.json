@@ -1,0 +1,253 @@
+{
+  "id": "tussock-grass",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Common tussock-grass",
+      "aliases": [
+        "Poa",
+        "Poa labillardierei"
+      ]
+    },
+    "latin": "Poa labillardierei",
+    "family": "Poaceae",
+    "kind": "grass",
+    "colour": "#B8B890"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      50,
+      130
+    ],
+    "spreadCm": [
+      30,
+      70
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water weekly while it settles in; then only in long dry spells.",
+      "why": "It is drought tolerant once established.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Every few years, shear the tussock to just above the ground.",
+      "why": "Renews old, straw-filled clumps.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "beneficial-insect habitat",
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough native tussock with fine blue-green leaves that moves in the wind.",
+    "mistakes": [
+      "Shearing it in autumn, when it is slow to regrow."
+    ],
+    "firstYear": "Plant in sun, water while it settles and leave it alone."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#8C9C80",
+        "#A7B095"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B8B890"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "tube"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3405",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-14",
+          "note": "Not checked against ASPCA's non-toxic lists, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. Native to south-eastern Australia including Victoria. Plant Selector+: 0.5-1.3 m by 0.3-0.7 m, evergreen clumping grass, green flower spikes spring-summer, moderate frost, drought tolerant, food and habitat for butterflies, birds and lizards, rejuvenate by shearing in late winter or early spring. Leaf colour, lifespan, spacing, climate rules and beginner notes are Claude's estimates."
+  }
+}

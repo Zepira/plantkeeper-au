@@ -1,0 +1,254 @@
+{
+  "id": "japanese-maple",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Japanese maple",
+      "aliases": [
+        "Acer palmatum"
+      ]
+    },
+    "latin": "Acer palmatum",
+    "family": "Sapindaceae",
+    "kind": "tree",
+    "colour": "#B8442E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      100
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Softwood cuttings or grafting; named cultivars are grafted."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 400,
+      "betweenRows": 400
+    },
+    "squares": 100,
+    "heightCm": [
+      400,
+      800
+    ],
+    "spreadCm": [
+      400,
+      800
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 60
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 5,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply each week in summer, more in heatwaves.",
+      "why": "Hot dry wind scorches the leaf edges.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root area.",
+      "why": "Keeps the shallow roots cool.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "mid"
+      },
+      "howTo": "Only remove dead, crossing or badly placed branches, while it is bare.",
+      "why": "It keeps its natural shape with little pruning.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Gorgeous autumn colour and layered shape, but leaves scorch in hot sun and dry wind.",
+    "mistakes": [
+      "Afternoon western sun and hot wind.",
+      "Letting it dry out in summer."
+    ],
+    "firstYear": "Plant in a sheltered spot with afternoon shade and water through summer."
+  },
+  "look": {
+    "form": "tree",
+    "foliage": {
+      "colour": [
+        "#4F7A35",
+        "#6A8F45"
+      ],
+      "texture": "fine",
+      "variegated": false,
+      "autumnColour": "#C2452A"
+    },
+    "flowers": null,
+    "yearsToMature": [
+      10,
+      20
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "300mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/225/acer-palmatum/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-14",
+          "note": "Not checked against ASPCA's non-toxic lists, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. Species record; most garden plants are smaller grafted cultivars (DATA-GAPS). RHS: 4-8 m, 10-20 years, deciduous, deeply lobed leaves colouring orange-red in autumn, small red flowers in spring (not showy), sheltered, acid to neutral, H6. Leaf scorch in Australian heat, lifespan, climate rules and beginner notes are Claude's estimates."
+  }
+}

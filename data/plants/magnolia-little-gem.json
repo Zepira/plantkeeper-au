@@ -1,0 +1,262 @@
+{
+  "id": "magnolia-little-gem",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Magnolia 'Little Gem'",
+      "aliases": [
+        "Little Gem magnolia",
+        "Dwarf bull bay"
+      ]
+    },
+    "latin": "Magnolia grandiflora 'Little Gem'",
+    "family": "Magnoliaceae",
+    "kind": "tree",
+    "colour": "#F4F0E6"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      100
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-ripe cuttings or grafting."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 200,
+      "betweenRows": 200
+    },
+    "squares": 44.4,
+    "heightCm": [
+      400,
+      800
+    ],
+    "spreadCm": [
+      250,
+      400
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 60
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply each week through the first two summers.",
+      "why": "Big leaves need steady water until roots spread.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root area.",
+      "why": "Keeps the shallow roots cool.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Trim lightly to shape if needed.",
+      "why": "It keeps a neat shape with little pruning.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Compact evergreen with glossy leaves and big scented white flowers in summer.",
+    "mistakes": [
+      "Digging over its shallow roots."
+    ],
+    "firstYear": "Plant in sun, mulch and water through summer."
+  },
+  "look": {
+    "form": "columnar",
+    "foliage": {
+      "colour": [
+        "#2E4A2A",
+        "#7A5A3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4F0E6"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      10,
+      20
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "300mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/65554/magnolia-grandiflora-little-gem/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-14",
+          "note": "Not checked against ASPCA's non-toxic lists, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS: compact, narrow columnar small tree 4-8 m by 2.5-4 m, 10-20 years, glossy oblong leaves with brown felt beneath, lightly scented white flowers about 10 cm across in summer and autumn, H4. Shallow roots, climate rules and beginner notes are Claude's estimates."
+  }
+}

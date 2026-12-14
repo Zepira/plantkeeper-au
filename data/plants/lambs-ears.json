@@ -1,0 +1,253 @@
+{
+  "id": "lambs-ears",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Lamb's ears",
+      "aliases": [
+        "Woolly hedge-nettle",
+        "Stachys"
+      ]
+    },
+    "latin": "Stachys byzantina",
+    "family": "Lamiaceae",
+    "kind": "groundcover",
+    "colour": "#C9CCC4"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      8
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lift and replant rooted pieces in spring."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 45
+    },
+    "squares": 2.2,
+    "heightCm": [
+      15,
+      50
+    ],
+    "spreadCm": [
+      50,
+      100
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 36,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water at the base weekly while it settles; then rarely.",
+      "why": "Woolly leaves rot if kept wet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Cut off the flower spikes as they fade (or before, for a neat carpet).",
+      "why": "Removing flowers keeps it living longer.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Soft silver carpet for hot, dry edges.",
+    "mistakes": [
+      "Overhead watering and humid shade, which rot the woolly leaves."
+    ],
+    "firstYear": "Plant in full sun and free-draining soil, and keep water off the leaves."
+  },
+  "look": {
+    "form": "mat",
+    "foliage": {
+      "colour": [
+        "#C9CCC4",
+        "#B5BBAF"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B784B8"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/17707/stachys-byzantina/details",
+          "checked": "2026-12-14"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-14",
+          "note": "Not checked against ASPCA's non-toxic lists, so pets are 'unknown'."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS: evergreen mat of thick, soft, white-woolly leaves; purplish-pink flowers on spikes to about 50 cm in summer; no pruning needed, removing flowers prolongs life; H7. Leaf rot in humid shade, spacing, climate rules and beginner notes are Claude's estimates."
+  }
+}
