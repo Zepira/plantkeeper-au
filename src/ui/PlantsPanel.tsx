@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { ArrowRight, MagicWand, MagnifyingGlass, Minus, Plus } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
+import { lengthWords } from '../domain/planImage';
 import type { PlantRecord } from '../domain/schema';
 import { PlantGlyph } from './icons';
 import { Label } from './kit';
@@ -38,6 +39,8 @@ export function PlantsPanel(props: {
   monthLabel: string; rows: PanelRow[]; armed: string | null; onArm: (id: string | null) => void;
   onFill: () => void; onSetCount: (id: string, n: number) => void; onAdd: (id: string) => void;
   catalogue: PlantRecord[]; followUps: FollowUp[]; toast?: React.ReactNode;
+  /** After Fill my garden: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
+  shortfall?: { words: string[]; bed: { widthCm: number; lengthCm: number } | null; onAddBed: () => void; onPotGarden: () => void; onDismiss: () => void };
 }) {
   const now = props.rows.filter(r => r.left > 0 && r.startsOn);
   const later = props.rows.filter(r => r.left > 0 && !r.startsOn);
@@ -52,10 +55,29 @@ export function PlantsPanel(props: {
           : 'Choose what to grow, or add plants below.'}
       </Text>
       {props.toast}
+      {props.shortfall && (
+        <View style={{ gap: 8, backgroundColor: T.amberSoft, borderRadius: 14, padding: 12 }} accessibilityLiveRegion="polite">
+          <Text style={text.strong}>Not enough room for {props.shortfall.words.join(', ')}.</Text>
+          <Text style={text.small}>Add a new bed for them, or draw a pot garden (a balcony, a step, some paving) and Fill my garden will put them in pots.</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            {props.shortfall.bed && (
+              <Pressable onPress={props.shortfall.onAddBed} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.green }]}>
+                <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.white }}>Add a {lengthWords(props.shortfall.bed.widthCm)} × {lengthWords(props.shortfall.bed.lengthCm)} bed</Text>
+              </Pressable>
+            )}
+            <Pressable onPress={props.shortfall.onPotGarden} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.card }]}>
+              <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.ink }}>Draw a pot garden</Text>
+            </Pressable>
+            <Pressable onPress={props.shortfall.onDismiss} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: 'transparent' }]}>
+              <Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.ink2 }}>Not now</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 6, paddingBottom: 8 }}>
         {now.length > 0 && (
-          <Pressable onPress={props.onFill} accessibilityRole="button" style={[chip, { height: 44, alignSelf: 'flex-start', paddingHorizontal: 14, backgroundColor: T.goSoft, marginBottom: 4 }]}>
-            <MagicWand size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill my beds</Text>
+          <Pressable onPress={() => props.onFill()} accessibilityRole="button" style={[chip, { height: 44, alignSelf: 'flex-start', paddingHorizontal: 14, backgroundColor: T.goSoft, marginBottom: 4 }]}>
+            <MagicWand size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill my garden</Text>
           </Pressable>
         )}
         {now.length > 0 && <Label>Plant now</Label>}

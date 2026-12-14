@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+
+import { RECORDS } from '../../data/catalogue';
+import { type Area, type Garden, overlaps } from '../gardenMap';
+import type { PlaceInput } from '../placing';
+import { POT_SIZES, bedForLeftovers, fillGarden, freeSpot, potFor } from '../pots';
+import { climateOf } from './climates';
+
+const MELB = climateOf('3000');
+const records = Object.fromEntries(RECORDS.map(r => [r.id, r]));
+const beginner = { experience: 'none' as const, pets: [], children: false };
+const zone = (w = 300, l = 120): Area => ({ id: 'pot-garden-1', kind: 'pot garden', name: 'Balcony', shape: 'rect', widthCm: w, lengthCm: l, x: 0, y: 500, rotation: 0 });
+const smallBed: Area = { id: 'bed-1', kind: 'bed', name: '', shape: 'rect', widthCm: 60, lengthCm: 60, x: 0, y: 0, rotation: 0 };
+const garden = (areas: Area[]): Garden => ({ id: 'g', name: 'G', postcode: '3000', northDeg: 0, areas: Object.fromEntries(areas.map(a => [a.id, a])) });
+const input = (areas: Area[]): PlaceInput => ({ garden: garden(areas), plantings: [], records, climate: MELB, household: beginner, from: '2026-10-20', stagger: false });
+
+describe('pot gardens', () => {
+  it('sizes a pot from the plant’s minimum, to the next standard size', () => {
+    const tomato = records.tomato;
+    const p = potFor(tomato)!;
+    expect(POT_SIZES).toContain(p.diameterCm as (typeof POT_SIZES)[number]);
+    expect(p.diameterCm).toBeGreaterThanOrEqual(tomato.space.pot!.minDiameterCm);
+    expect(p.depthCm).toBeGreaterThanOrEqual(tomato.space.pot!.minDepthCm);
+  });
+  it('finds room for pots in rows, clear of each other, until the zone is full', () => {
+    const z = zone(130, 60); // room for two 40 cm pots with a 10 cm gap (each needs 60 cm with its gaps)
+    const placed: Area[] = [];
+    for (let i = 0; i < 5; i += 1) {
+      const at = freeSpot(z, 40, placed);
+      if (!at) break;
+      placed.push({ id: `pot-${i}`, kind: 'pot', name: '', shape: 'circle', diameterCm: 40, x: at.x, y: at.y, rotation: 0 });
+    }
+    expect(placed.length).toBe(2);
+    expect(overlaps({ ...placed[0], diameterCm: 60 }, placed[1])).toBe(false);
+  });
+  it('fills the beds first, then adds pots to the pot garden for what’s left', () => {
+    const wants = [{ plantId: 'tomato', count: 4 }, { plantId: 'basil', count: 2 }];
+    const res = fillGarden(input([smallBed, zone()]), wants);
+    expect(res.pots.length).toBeGreaterThan(0);
+    expect(res.pots.every(p => p.kind === 'pot' && p.shape === 'circle')).toBe(true);
+    const inPots = res.plantings.filter(p => res.pots.some(pot => pot.id === p.areaId));
+    expect(inPots.length).toBe(res.pots.length);
+    expect((res.placed.tomato ?? 0) + (res.left.tomato ?? 0)).toBe(4);
+    // Each new pot sits inside the zone.
+    for (const p of res.pots) expect(Math.abs(p.y - 500)).toBeLessThanOrEqual(60);
+  });
+  it('puts a plant whose row spacing is wider than its minimum pot in its own pot (one plant to a pot)', () => {
+    const res = fillGarden(input([zone(330, 90)]), [{ plantId: 'mint', count: 2 }]);
+    expect(res.pots).toHaveLength(2);
+    expect(res.left).toEqual({});
+    expect(res.pots[0].diameterCm).toBe(potFor(records.mint)!.diameterCm);
+  });
+  it('leaves what doesn’t fit, and sizes a bed for it', () => {
+    const res = fillGarden(input([smallBed]), [{ plantId: 'tomato', count: 6 }]);
+    expect(res.pots).toEqual([]);
+    expect(res.left.tomato).toBeGreaterThan(0);
+    const bed = bedForLeftovers(res.left, records)!;
+    expect(bed.widthCm).toBe(120);
+    expect(bed.lengthCm).toBeGreaterThanOrEqual(120);
+    expect(bed.lengthCm % 30).toBe(0);
+    expect(bedForLeftovers({}, records)).toBeNull();
+  });
+});

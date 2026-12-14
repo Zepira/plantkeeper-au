@@ -1,0 +1,111 @@
+import { type Want } from './arrange';
+import { type Area, type Pt, isPlanting, newId, overlaps, snap, toMap } from './gardenMap';
+import { type PlaceInput, addToArea, fillBeds, toPlace } from './placing';
+import { insideArea } from './plantings';
+import type { Planting } from './plantings';
+import type { PlantRecord } from './schema';
+
+/*
+ * Pot gardens (R3 of the dashboard redesign; UX-PLAN §5c). A pot garden is a zone the person draws (a balcony, a back
+ * step, some paving). Fill my garden first fills the beds. Then, for whatever is still to plant, it adds pots to the
+ * pot gardens, one plant to a pot, each the smallest standard size that meets the plant's minimum, and packs them in
+ * rows with a gap to reach between them. Whatever still doesn't fit becomes the size of a new bed to offer.
+ */
+
+/** Standard nursery pot sizes (diameter, cm), and the gap left between pots to reach in and water. */
+export const POT_SIZES = [25, 30, 35, 40, 45, 50, 60, 70] as const;
+export const POT_GAP_CM = 10;
+
+/** The pot a plant needs: the smallest standard size at least its minimum, as deep as it needs. Null if it's no pot plant. */
+export function potFor(r: PlantRecord): { diameterCm: number; depthCm: number } | null {
+  const p = r.space.pot;
+  if (!p) return null;
+  const d = POT_SIZES.find(s => s >= p.minDiameterCm) ?? null;
+  return d == null ? null : { diameterCm: d, depthCm: Math.max(p.minDepthCm, Math.round(d * 0.8)) };
+}
+
+/**
+ * Where a pot of this size fits in a pot garden: the first free spot scanning rows from its north-west corner, inside
+ * the zone (kept a radius from its edge) and clear of every bed, pot and tree on the map by POT_GAP_CM. Null when full.
+ */
+export function freeSpot(zone: Area, diameterCm: number, others: Area[]): Pt | null {
+  const r = diameterCm / 2;
+  const h = { x: (zone.widthCm ?? 0) / 2, y: (zone.lengthCm ?? 0) / 2 };
+  const blockers = others.filter(isPlanting);
+  const step = 5;
+  for (let y = -h.y + r; y <= h.y - r + 0.01; y += step) {
+    for (let x = -h.x + r; x <= h.x - r + 0.01; x += step) {
+      if (!insideArea(zone, { x, y }, r)) continue;
+      const at = toMap(zone, { x, y });
+      const pot: Area = { id: 'probe', kind: 'pot', name: '', shape: 'circle', diameterCm: diameterCm + POT_GAP_CM * 2, x: at.x, y: at.y, rotation: 0 };
+      if (blockers.some(b => overlaps(pot, b))) continue;
+      return { x: Math.round(at.x), y: Math.round(at.y) };
+    }
+  }
+  return null;
+}
+
+export interface FillResult {
+  plantings: Planting[];
+  /** New pots added to pot gardens. */
+  pots: Area[];
+  placed: Record<string, number>;
+  /** Still to plant: no room in any bed or pot garden. */
+  left: Record<string, number>;
+}
+
+/** Fill my garden: beds first, then new pots in the pot gardens for what's left. */
+export function fillGarden(input: PlaceInput, wants: Want[]): FillResult {
+  const beds = fillBeds(input, wants);
+  let state: PlaceInput = { ...input, plantings: beds.plantings };
+  const placed = { ...beds.placed }, left: Record<string, number> = {};
+  const pots: Area[] = [];
+  const zones = Object.values(input.garden.areas).filter(a => a.kind === 'pot garden');
+  for (const [plantId, n] of Object.entries(beds.left)) {
+    const r = input.records[plantId], size = r ? potFor(r) : null;
+    let need = n;
+    while (need > 0 && size && zones.length) {
+      const all = [...Object.values(state.garden.areas)];
+      let spot: Pt | null = null, zone: Area | null = null;
+      for (const z of zones) { spot = freeSpot(z, size.diameterCm, all); if (spot) { zone = z; break; } }
+      if (!spot || !zone) break;
+      const pot: Area = { id: newId('pot', all.map(a => a.id)), kind: 'pot', name: '', shape: 'circle', diameterCm: size.diameterCm, depthCm: size.depthCm, x: spot.x, y: spot.y, rotation: 0 };
+      const garden = { ...state.garden, areas: { ...state.garden.areas, [pot.id]: pot } };
+      state = { ...state, garden };
+      const res = addToArea(state, pot, plantId, need);
+      if (!res.units) {
+        // It won't grow in this pot after all (out of season here, or too big): take the pot back.
+        const { [pot.id]: _gone, ...rest } = garden.areas;
+        state = { ...state, garden: { ...garden, areas: rest } };
+        break;
+      }
+      pots.push(pot);
+      state = { ...state, plantings: res.plantings };
+      placed[plantId] = (placed[plantId] ?? 0) + res.units;
+      need -= res.units;
+    }
+    if (need > 0) left[plantId] = need;
+  }
+  return { plantings: state.plantings, pots, placed, left };
+}
+
+/**
+ * A bed big enough for what's left: 1.2 m wide (reachable from both sides), long enough for the plants' squares
+ * (30 cm each), in 30 cm steps from 1.2 m to 6 m. Null when nothing is left.
+ */
+export function bedForLeftovers(left: Record<string, number>, records: Record<string, PlantRecord>): { widthCm: number; lengthCm: number } | null {
+  const squares = Object.entries(left).reduce((s, [id, n]) => {
+    const r = records[id];
+    if (!r) return s;
+    // Patches hold several per square; single plants take their own squares.
+    const per = r.space.perSquare && r.space.perSquare > 1 ? 1 / r.space.perSquare : r.space.squares;
+    return s + n * per;
+  }, 0);
+  if (squares <= 0) return null;
+  const areaCm2 = squares * 900 * 1.15; // a little room for paths between plants
+  const length = Math.min(600, Math.max(120, snap(Math.ceil(areaCm2 / 120 / 30) * 30, 30)));
+  return { widthCm: 120, lengthCm: length };
+}
+
+/** How many of the wants are still to plant from a day (for the prompt after filling). */
+export const stillLeft = (input: PlaceInput, wants: Want[]) => toPlace(wants, input.plantings, input.records, input.climate, input.from).filter(r => r.left > 0);

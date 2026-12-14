@@ -144,11 +144,11 @@ export function AddAreaSheet({ onAdd, onClose }: { onAdd: (k: AreaKind) => void;
       </View>
       <Label>Somewhere to grow</Label>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-        {AREA_KINDS.map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
+        {[...AREA_KINDS, 'pot garden' as const].map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
       </View>
       <Label>Around the garden (for shade and paths)</Label>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-        {CONTEXT_KINDS.map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
+        {CONTEXT_KINDS.filter(k => k !== 'pot garden').map(k => <Chip key={k} label={KIND_WORD[k]} on={false} onPress={() => onAdd(k)} />)}
       </View>
       <Text style={text.small}>Pick one, then draw it on the map: drag from corner to corner, or tap the corners of a house, shed, path or fence with the pen.</Text>
     </View>

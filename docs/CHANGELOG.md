@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: pot gardens, Fill my garden, and a new bed when there's no room
+
+- **Pot garden:** a new thing to draw (a balcony, a back step, some paving). Fill my garden adds pots to it for whatever doesn't fit in your beds, one plant to a pot. Each pot is the smallest standard size (25 to 70 cm) that meets the plant's minimum, packed in rows with a 10 cm gap to reach between them.
+- **Fill my garden** (was Fill my beds): fills the beds first, then the pot gardens. Undo takes back the plants and the pots it added.
+- **Not enough room?** It lists what's left and offers a new raised bed sized for it (1.2 m wide, as long as needed), which it then fills. Or draw a pot garden instead.
+- Fixed: a plant whose row spacing is wider than its minimum pot (mint, zucchini, capsicum) was refused by a pot big enough for it. A pot holds one plant, so only its minimum pot size counts.
+
 ## Unreleased: the garden workspace on bigger screens
 
 - On a computer or tablet the garden opens as a workspace:
