@@ -395,6 +395,20 @@ export default function App() {
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
     : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);
   // Today's plants, drawn small inside their beds on the garden map.
+  // The plants in each area on a day, drawn small on the map (today's, or the month picked on the dashboard).
+  const plantsAt = useCallback((day: string) => {
+    const out: Record<string, MiniPlant[]> = {};
+    if (!climate) return out;
+    for (const p of inGroundOn(gardenPlantings, recordsById, climate, day)) {
+      const r = recordsById[p.plantId];
+      for (const f of footprints(p, r)) {
+        (out[p.areaId] ??= []).push(f.kind === 'circle'
+          ? { x: f.x, y: f.y, w: f.r * 2, h: f.r * 2, round: true, colour: r.identity.colour }
+          : { x: f.x, y: f.y, w: f.w, h: f.h, round: false, colour: r.identity.colour });
+      }
+    }
+    return out;
+  }, [gardenPlantings, recordsById, climate]);
   const miniPlants = useMemo(() => {
     const out: Record<string, MiniPlant[]> = {};
     if (!climate) return out;
@@ -602,6 +616,9 @@ export default function App() {
       screen = current ? (
         <GardenMap key={`${current.id}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
           onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))} startPlanting={plan.mapPlant}
+          desk={desk} plantsAt={plantsAt} catalogue={records}
+          onAddPlant={id => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: p.counts[id] ?? 1 } }))}
+          onSetCount={setCount}
           planImage={user ? {
             url: planUrl && planUrl.path === planPath ? planUrl.url : null,
             pick: async () => {
