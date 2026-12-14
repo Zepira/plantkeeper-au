@@ -33,6 +33,7 @@ import { type FollowUp, type PanelRow, PlantsPanel } from './PlantsPanel';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftBar } from '../domain/yearPlan';
+import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { followOn } from '../domain/arrange';
 import { nextCrops, startWithin } from '../domain/nextCrop';
@@ -595,10 +596,14 @@ export function GardenMap(props: {
   }, [placing, drawn, props.lat, props.casters]);
   const placeInput = useMemo<PlaceInput | null>(() => (place ? { ...place.input, garden: drawn, from, sun } : null), [place, drawn, from, sun]);
   const rows = useMemo(() => (place ? toPlace(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, from]);
-  const leftOf = (id: string) => rows.find(r => r.plantId === id)?.left ?? 0;
+  // On the dashboard, counts are by season (Y3): what you want growing in the season of the month picked.
+  const season = useMemo(() => (place && desk ? seasonOf(place.input.climate, from || place.today) : null), [place, desk, from]);
+  const seasons = useMemo(() => (place && desk ? seasonsAhead(place.input.climate, place.today) : []), [place, desk]);
+  const sRows = useMemo(() => (place && season ? seasonRows(place.wants, place.input.plantings, place.input.records, place.input.climate, season, from) : []), [place, season, from]);
+  const leftOf = (id: string) => (season ? sRows.find(r => r.plantId === id)?.left : rows.find(r => r.plantId === id)?.left) ?? 0;
   const fits = useMemo<Record<string, Fit> | null>(() => (placing && armed && placeInput ? bedFits(placeInput, armed, Math.max(1, leftOf(armed))) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [placing, armed, placeInput, rows]);
+    [placing, armed, placeInput, rows, sRows]);
   const nameOf = (id: string) => place?.input.records[id]?.identity.names.au ?? id;
   const howMany = (id: string, n: number) => {
     const r = place?.input.records[id];
@@ -671,7 +676,9 @@ export function GardenMap(props: {
   /** Fill my garden: beds first, then new pots in the pot gardens; what still doesn't fit is offered a new bed. */
   const fillAll = (input: PlaceInput | null = placeInput) => {
     if (!place || !input) return;
-    const res = fillGarden(input, place.wants);
+    // By season on the dashboard: only what this season still needs (on top of what's in the ground from now).
+    const wants = season ? seasonWants(sRows, Object.fromEntries(rows.map(r => [r.plantId, r.placed]))) : place.wants;
+    const res = fillGarden(input, wants);
     const n = Object.values(res.placed).reduce((x, y) => x + y, 0);
     const left = Object.entries(res.left).map(([id, k]) => howMany(id, k));
     setShortfall(Object.keys(res.left).length ? { left: res.left, words: left } : null);
@@ -827,13 +834,27 @@ export function GardenMap(props: {
   const panelRows = useMemo<PanelRow[]>(() => {
     if (!place) return [];
     const c = place.input.climate;
+    if (season) {
+      const want = Object.fromEntries(place.wants.map(w => [w.plantId, w.count]));
+      return sRows.flatMap(r => {
+        const record = place.input.records[r.plantId];
+        if (!record) return [];
+        const out = r.wanted === 0;
+        // Plant now: its first day this season is within four weeks; later this season otherwise.
+        const soon = r.startsOn && toDay(r.startsOn) - toDay(from || place.today) <= 28 ? r.startsOn : null;
+        return [{
+          record, wanted: out ? want[r.plantId] ?? 1 : r.wanted, placed: r.placed, left: out ? 0 : r.left, startsOn: soon,
+          nextStart: soon ? null : r.startsOn ?? startWithin(record, c, season.end, 52), outOfSeason: out,
+        }];
+      });
+    }
     return rows.flatMap(r => {
       const record = place.input.records[r.plantId];
       if (!record) return [];
       const startsOn = startWithin(record, c, from, 4), nextStart = startsOn ? null : startWithin(record, c, from, 52);
       return [{ record, wanted: r.wanted, placed: r.placed, left: r.left, startsOn, nextStart }];
     });
-  }, [place, rows, from]);
+  }, [place, rows, sRows, season, from]);
   const followUps = useMemo<FollowUp[]>(() => {
     if (!place || !desk) return [];
     const { plantings, records, climate } = place.input;
@@ -874,7 +895,10 @@ export function GardenMap(props: {
     </View>
   ) : null;
   const plantsPanel = place ? (
-    <PlantsPanel monthLabel={monthLabel} rows={panelRows} armed={armed} onArm={setArmed} onFill={() => fillAll()}
+    <PlantsPanel monthLabel={monthLabel} rows={panelRows}
+      season={season ? { id: season.id, start: season.start, end: season.end } : undefined}
+      seasons={seasons.map(x => ({ id: x.id, start: x.start, end: x.end }))}
+      onSeason={d => { setFrom(place && toDay(d) <= toDay(place.today) ? null : d); setArmed(null); }} armed={armed} onArm={setArmed} onFill={() => fillAll()}
       shortfall={shortfall ? {
         words: shortfall.words, bed: newBedSize, onAddBed: addBedForLeftovers, onDismiss: () => setShortfall(null),
         onPotGarden: () => { setShortfall(null); startDraw('pot garden'); },
