@@ -166,6 +166,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Anemone_hupehensis_var_japonica1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Anemone_hupehensis_var_japonica1.jpg/500px-Anemone_hupehensis_var_japonica1.jpg",
+      "author": "KENPEI",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

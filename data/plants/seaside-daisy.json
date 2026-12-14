@@ -173,6 +173,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Erigeron_karvinskianus_RouteDuVolcan_1.JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Erigeron_karvinskianus_RouteDuVolcan_1.JPG/500px-Erigeron_karvinskianus_RouteDuVolcan_1.JPG",
+      "author": "B.navez",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

@@ -175,6 +175,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Syzygium-australe-SF24355-02.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Syzygium-australe-SF24355-02.jpg/500px-Syzygium-australe-SF24355-02.jpg",
+      "author": "Steve Fitzgerald",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {
