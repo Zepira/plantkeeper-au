@@ -284,6 +284,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Allium_tuberosum_kz01.jpg/500px-Allium_tuberosum_kz01.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "problems": [

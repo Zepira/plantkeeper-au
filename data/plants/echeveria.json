@@ -177,6 +177,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Echeveria_elegans,_Jard%C3%ADn_Bot%C3%A1nico_de_M%C3%BAnich,_Alemania,_2013-01-27,_DD_01.JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Echeveria_elegans%2C_Jard%C3%ADn_Bot%C3%A1nico_de_M%C3%BAnich%2C_Alemania%2C_2013-01-27%2C_DD_01.JPG/500px-Echeveria_elegans%2C_Jard%C3%ADn_Bot%C3%A1nico_de_M%C3%BAnich%2C_Alemania%2C_2013-01-27%2C_DD_01.JPG",
+      "author": "Diego Delso",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

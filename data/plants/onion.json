@@ -290,6 +290,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Allium_cepa_004.JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Allium_cepa_004.JPG/500px-Allium_cepa_004.JPG",
+      "author": "H. Zell",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "problems": [

@@ -172,6 +172,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Natal_lilies_(Clivia_miniata),_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Natal_lilies_%28Clivia_miniata%29%2C_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian%2C_Lisbon%2C_Portugal_julesvernex2.jpg/500px-Natal_lilies_%28Clivia_miniata%29%2C_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian%2C_Lisbon%2C_Portugal_julesvernex2.jpg",
+      "author": "Jules Verne Times Two",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

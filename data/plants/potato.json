@@ -235,7 +235,13 @@
     "flowers": null,
     "yearsToMature": [0.2, 0.3],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Starr_080914-9946_Solanum_tuberosum.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Starr_080914-9946_Solanum_tuberosum.jpg/500px-Starr_080914-9946_Solanum_tuberosum.jpg",
+      "author": "Forest & Kim Starr",
+      "licence": "CC BY 3.0"
+    }
   },
   "problems": [
     {

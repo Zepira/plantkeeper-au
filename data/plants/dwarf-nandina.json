@@ -157,6 +157,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Nandina_domestica_nana_Firehouse_0zz.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Nandina_domestica_nana_Firehouse_0zz.jpg/500px-Nandina_domestica_nana_Firehouse_0zz.jpg",
+      "author": "David J. Stang",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

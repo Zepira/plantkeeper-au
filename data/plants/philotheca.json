@@ -178,6 +178,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Philotheca_myoporoides_myoporoides_habit.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Philotheca_myoporoides_myoporoides_habit.jpg/500px-Philotheca_myoporoides_myoporoides_habit.jpg",
+      "author": "Cheryl Backhouse",
+      "licence": "CC BY 3.0"
     }
   },
   "provenance": {

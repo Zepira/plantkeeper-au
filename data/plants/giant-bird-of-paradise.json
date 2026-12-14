@@ -179,6 +179,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "300mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Strelitzia_nicolai_in_China.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Strelitzia_nicolai_in_China.jpg/500px-Strelitzia_nicolai_in_China.jpg",
+      "author": "Dinkun Chen",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

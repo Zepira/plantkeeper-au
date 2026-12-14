@@ -87,7 +87,13 @@
     "flowers": {"colours": ["#F2EEE6", "#B9A1D0"], "seasons": ["summer"], "showy": false},
     "yearsToMature": [0.13, 0.2],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Buschbohnen_Gelbe_Sorte-Josef_Schlaghecken.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Buschbohnen_Gelbe_Sorte-Josef_Schlaghecken.jpg/500px-Buschbohnen_Gelbe_Sorte-Josef_Schlaghecken.jpg",
+      "author": "Schlaghecken Josef",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     {

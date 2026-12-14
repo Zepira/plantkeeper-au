@@ -186,6 +186,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:20260411_Strelitzia_reginae.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/20260411_Strelitzia_reginae.jpg/500px-20260411_Strelitzia_reginae.jpg",
+      "author": "Flocci Nivis",
+      "licence": "CC BY 4.0"
     }
   },
   "provenance": {

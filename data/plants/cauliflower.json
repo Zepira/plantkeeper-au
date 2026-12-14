@@ -308,6 +308,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_02.JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Brassica_oleracea_var._botrytis_02.JPG/500px-Brassica_oleracea_var._botrytis_02.JPG",
+      "author": "Sanja565658",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "problems": [

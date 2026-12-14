@@ -340,6 +340,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Passiflora_edulis_(passion_fruit),_passion_fruit_vine_with_a_flower,_developing_fruits_and_lobed_leaves_on_a_support_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Passiflora_edulis_%28passion_fruit%29%2C_passion_fruit_vine_with_a_flower%2C_developing_fruits_and_lobed_leaves_on_a_support_%28SaatPilot%29.jpg/500px-Passiflora_edulis_%28passion_fruit%29%2C_passion_fruit_vine_with_a_flower%2C_developing_fruits_and_lobed_leaves_on_a_support_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

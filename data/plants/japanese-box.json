@@ -190,6 +190,12 @@
       "shapes": [
         "square"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Buxus_microphylla_HabitusLeaves_BotGardBln0906.JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Buxus_microphylla_HabitusLeaves_BotGardBln0906.JPG/500px-Buxus_microphylla_HabitusLeaves_BotGardBln0906.JPG",
+      "author": "BotBln",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

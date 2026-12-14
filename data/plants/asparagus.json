@@ -85,7 +85,13 @@
     "fruitDisplay": {"colour": "#B5332E", "seasons": ["autumn"]},
     "yearsToMature": [2, 3],
     "growthRate": "medium",
-    "plantingSize": {"pot": "advanced"}
+    "plantingSize": {"pot": "advanced"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Asparagus_officinalis_%E2%80%93_Transylvania_1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Asparagus_officinalis_%E2%80%93_Transylvania_1.jpg/500px-Asparagus_officinalis_%E2%80%93_Transylvania_1.jpg",
+      "author": "DenesFeri",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     { "name": "Snails and slugs", "kind": "pest", "signs": "New spears are chewed or scarred, often with slime trails nearby.", "fix": "Pick them off at night or after rain, and set beer traps beside the bed.", "prevent": "Check the bed every few days while the spears are coming up in spring." },

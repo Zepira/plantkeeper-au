@@ -183,6 +183,12 @@
       "id": "english-box",
       "stages": ["young", "half", "mature"],
       "shapes": ["square"]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Garden_path_box_Buxus_sempervirens_hedges_Easton_Lodge_Gardens_walled_garden,_Little_Easton_Essex,_England.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Garden_path_box_Buxus_sempervirens_hedges_Easton_Lodge_Gardens_walled_garden%2C_Little_Easton_Essex%2C_England.jpg/500px-Garden_path_box_Buxus_sempervirens_hedges_Easton_Lodge_Gardens_walled_garden%2C_Little_Easton_Essex%2C_England.jpg",
+      "author": "Acabashi",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

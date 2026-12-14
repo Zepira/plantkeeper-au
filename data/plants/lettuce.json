@@ -85,7 +85,13 @@
     "flowers": null,
     "yearsToMature": [0.1, 0.15],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Lactuca_sativa_'Ashbrook'.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lactuca_sativa_%27Ashbrook%27.jpg/500px-Lactuca_sativa_%27Ashbrook%27.jpg",
+      "author": "DeFacto",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     { "name": "Snails and slugs", "kind": "pest", "signs": "Leaves and seedlings are chewed overnight, with slime trails nearby.", "fix": "Pick them off at dusk, set beer traps, or spread used coffee grounds around the plants.", "prevent": "Feed with compost and manure rather than strong liquid fertiliser, whose soft growth draws them in." },

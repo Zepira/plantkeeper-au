@@ -165,6 +165,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Grevillea_'Poorinda_Royal_Mantle'_(8044768792).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Grevillea_%27Poorinda_Royal_Mantle%27_%288044768792%29.jpg/500px-Grevillea_%27Poorinda_Royal_Mantle%27_%288044768792%29.jpg",
+      "author": "Akos Kokai",
+      "licence": "CC BY 2.0"
     }
   },
   "provenance": {

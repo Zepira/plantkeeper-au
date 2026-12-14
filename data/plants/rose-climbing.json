@@ -216,6 +216,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Pink_climbing_rose_and_trellis_at_Boreham,_Essex,_England.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Pink_climbing_rose_and_trellis_at_Boreham%2C_Essex%2C_England.jpg/500px-Pink_climbing_rose_and_trellis_at_Boreham%2C_Essex%2C_England.jpg",
+      "author": "Acabashi",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

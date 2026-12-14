@@ -71,7 +71,13 @@
     "flowers": {"colours": ["#D98CA9", "#F2EEE6", "#B8456A"], "seasons": ["summer", "autumn"], "showy": true},
     "yearsToMature": [0.13, 0.2],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_Stirling_03.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Cosmos_bipinnatus_Stirling_03.jpg/500px-Cosmos_bipinnatus_Stirling_03.jpg",
+      "author": "Syrio",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "provenance": {
     "sources": {

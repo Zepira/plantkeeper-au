@@ -90,7 +90,13 @@
     "fruitDisplay": {"colour": "#C2452D", "seasons": ["summer", "autumn"]},
     "yearsToMature": [0.16, 0.25],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_'Marmande'_(tomato)_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Solanum_lycopersicum_%27Marmande%27_%28tomato%29_%28SaatPilot%29.jpg/500px-Solanum_lycopersicum_%27Marmande%27_%28tomato%29_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     {

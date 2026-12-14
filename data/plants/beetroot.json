@@ -247,7 +247,13 @@
     "flowers": null,
     "yearsToMature": [0.13, 0.2],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Beta_vulgaris_Bull's_Blood_(beetroot)_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Beta_vulgaris_Bull%27s_Blood_%28beetroot%29_%28SaatPilot%29.jpg/500px-Beta_vulgaris_Bull%27s_Blood_%28beetroot%29_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     {

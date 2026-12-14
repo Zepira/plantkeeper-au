@@ -303,6 +303,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seedling punnet"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cucumis_melo_34.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Cucumis_melo_34.jpg/500px-Cucumis_melo_34.jpg",
+      "author": "Wilfredo Rodríguez",
+      "licence": "CC0"
     }
   },
   "problems": [

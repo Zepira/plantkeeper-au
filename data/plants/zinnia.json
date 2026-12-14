@@ -221,6 +221,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seed"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Zinnia_elegan_Flower.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Zinnia_elegan_Flower.jpg/500px-Zinnia_elegan_Flower.jpg",
+      "author": "Dolon Prova",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "problems": [

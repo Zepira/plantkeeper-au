@@ -259,7 +259,13 @@
     "flowers": null,
     "yearsToMature": [0.12, 0.18],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tetragonia_tetragonioides_kz12.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Tetragonia_tetragonioides_kz12.jpg/500px-Tetragonia_tetragonioides_kz12.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     { "name": "Waterlogged soil", "kind": "disorder", "signs": "Plants sulk and may rot in soggy ground.", "fix": "Water less and lift the plant into a raised or free-draining spot.", "prevent": "Plant in well-drained soil." },

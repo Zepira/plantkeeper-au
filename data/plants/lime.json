@@ -304,6 +304,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "300mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Citrus_latifolia_in_Ludres.JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Citrus_latifolia_in_Ludres.JPG/500px-Citrus_latifolia_in_Ludres.JPG",
+      "author": "PierreSelim",
+      "licence": "CC BY 3.0"
     }
   },
   "problems": [

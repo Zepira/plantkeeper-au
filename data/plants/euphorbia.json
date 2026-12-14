@@ -167,6 +167,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Euphorbia_characias_subsp._wulfenii_2022-05-03_02.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Euphorbia_characias_subsp._wulfenii_2022-05-03_02.jpg/500px-Euphorbia_characias_subsp._wulfenii_2022-05-03_02.jpg",
+      "author": "Agnieszka Kwiecień, Nova",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

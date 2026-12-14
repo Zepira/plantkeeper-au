@@ -255,7 +255,13 @@
     "flowers": null,
     "yearsToMature": [0.08, 0.12],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Swiss_chard_in_the_vegetable_garden_-_geograph.org.uk_-_3611950.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Swiss_chard_in_the_vegetable_garden_-_geograph.org.uk_-_3611950.jpg/500px-Swiss_chard_in_the_vegetable_garden_-_geograph.org.uk_-_3611950.jpg",
+      "author": "Barbara Carr",
+      "licence": "CC BY-SA 2.0"
+    }
   },
   "problems": [
     {

@@ -56,6 +56,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - Ornamentals, missing: bangalow palm and Colocasia (taro-type elephant ears) are still missing. The cordyline record is Cordyline fruticosa, which is frost-tender; for Melbourne, Cordyline australis may be the one people mean.
 - Elephant ears · site/climate: Alocasia brisbanensis frost tolerance comes from the RHS (UK H2, about 1 to 5 °C); no Australian page read says how it does in Melbourne frosts. Many alocasias sold as elephant ears are tropical hybrids and less hardy.
 - Golden cane palm · space: 4 to 8 m is the species in warm climates (RHS, UF/IFAS); in Melbourne it is slower and usually smaller. Frost tolerance for Melbourne not sourced; it is grown at the Melbourne Gardens (HortFlora).
+- **Reference photos (look.photo), 14 Dec 2026:** 102 of 103 plants have a Commons photo picked by Claude from search thumbnails; a person should check each one shows the right plant. Perennial basil has none: Commons has no photo reliably named as the African blue type (Ocimum kilimandscharicum × basilicum). Weaker picks that a better photo would improve: rockmelon (a grey-skinned melon, not a netted rockmelon), strawberry (small fruit, may not be a garden strawberry), canna (dark-leaved, red) (leaves only, no flowers), gardenia, lime and eggplant (close-ups rather than the whole plant), cucumber, feijoa and sweet potato (plant hard to make out), radish, beetroot and carrot (just pulled, not growing). Bush beans is a yellow-podded bush bean.
 
 ## Feed my family (M6)
 

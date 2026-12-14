@@ -181,6 +181,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_prostratus.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Rosmarinus_officinalis_prostratus.jpg/500px-Rosmarinus_officinalis_prostratus.jpg",
+      "author": "Petar43",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

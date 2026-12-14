@@ -292,6 +292,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Thymian_(Thymus_vulgaris),_Nationalpark_Hohe_Tauern.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Thymian_%28Thymus_vulgaris%29%2C_Nationalpark_Hohe_Tauern.jpg/500px-Thymian_%28Thymus_vulgaris%29%2C_Nationalpark_Hohe_Tauern.jpg",
+      "author": "Naturpuur",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

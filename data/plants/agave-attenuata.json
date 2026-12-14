@@ -171,6 +171,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Agave_attenuata_-_Fox_Tail_Agave_01-1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Agave_attenuata_-_Fox_Tail_Agave_01-1.jpg/500px-Agave_attenuata_-_Fox_Tail_Agave_01-1.jpg",
+      "author": "Zeynel Cebeci",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

@@ -85,7 +85,13 @@
     "flowers": {"colours": ["#E3C94A"], "seasons": ["summer"], "showy": false},
     "yearsToMature": [0.13, 0.2],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Climbing_cucumber_plant.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Climbing_cucumber_plant.jpg/500px-Climbing_cucumber_plant.jpg",
+      "author": "daSupremo",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     { "name": "Powdery mildew", "kind": "disease", "signs": "White powdery spots spread across the leaves until they yellow and die.", "fix": "Remove the worst leaves and bin them; a spray of 1 part milk to 10 parts water, early in the morning, slows it down.", "prevent": "Water the soil, not the leaves, early in the day, and grow vines up a trellis for airflow." },

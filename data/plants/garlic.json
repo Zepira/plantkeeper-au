@@ -241,7 +241,13 @@
     "flowers": null,
     "yearsToMature": [0.46, 0.69],
     "growthRate": "medium",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Allium_sativum_(garlic),_garlic_plants_with_long_flat_leaves_and_developing_umbels_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Allium_sativum_%28garlic%29%2C_garlic_plants_with_long_flat_leaves_and_developing_umbels_%28SaatPilot%29.jpg/500px-Allium_sativum_%28garlic%29%2C_garlic_plants_with_long_flat_leaves_and_developing_umbels_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     {

@@ -264,6 +264,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "140mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Mentha_spicata_(spearmint),_spearmint_clump_with_bright_green_leaves_in_a_garden_bed_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Mentha_spicata_%28spearmint%29%2C_spearmint_clump_with_bright_green_leaves_in_a_garden_bed_%28SaatPilot%29.jpg/500px-Mentha_spicata_%28spearmint%29%2C_spearmint_clump_with_bright_green_leaves_in_a_garden_bed_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

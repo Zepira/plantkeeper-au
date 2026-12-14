@@ -245,7 +245,13 @@
     "flowers": null,
     "yearsToMature": [0.13, 0.2],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Starr-090519-8039-Allium_fistulosum-crop-Kula-Maui_(24328809033).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Starr-090519-8039-Allium_fistulosum-crop-Kula-Maui_%2824328809033%29.jpg/500px-Starr-090519-8039-Allium_fistulosum-crop-Kula-Maui_%2824328809033%29.jpg",
+      "author": "Forest and Kim Starr",
+      "licence": "CC BY 3.0"
+    }
   },
   "problems": [
     { "name": "Onion thrips", "kind": "pest", "signs": "Leaves are speckled and streaked silvery brown.", "fix": "Hose the leaves well; for heavy outbreaks spray an insecticidal soap weekly for several weeks.", "prevent": "Leave ladybirds and lacewings, which eat thrips, by not spraying broadly." },

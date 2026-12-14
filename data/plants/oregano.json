@@ -265,7 +265,13 @@
     "flowers": {"colours": ["#E8C9D8"], "seasons": ["summer"], "showy": false},
     "yearsToMature": [1, 2],
     "growthRate": "medium",
-    "plantingSize": {"pot": "140mm"}
+    "plantingSize": {"pot": "140mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_(oregano),_oregano_in_flower,_with_clusters_of_small_pink-purple_blooms_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Origanum_vulgare_%28oregano%29%2C_oregano_in_flower%2C_with_clusters_of_small_pink-purple_blooms_%28SaatPilot%29.jpg/500px-Origanum_vulgare_%28oregano%29%2C_oregano_in_flower%2C_with_clusters_of_small_pink-purple_blooms_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     {

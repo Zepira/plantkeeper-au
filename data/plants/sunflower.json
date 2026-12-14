@@ -80,7 +80,13 @@
     "flowers": {"colours": ["#E0AE2E", "#9A4A2A"], "seasons": ["summer"], "showy": true},
     "yearsToMature": [0.18, 0.26],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"}
+    "plantingSize": {"pot": "seed"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sunflower_l.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Sunflower_l.jpg/500px-Sunflower_l.jpg",
+      "author": "Roberta F.",
+      "licence": "CC BY-SA 3.0"
+    }
   },
   "problems": [
     {

@@ -87,7 +87,13 @@
     "fruitDisplay": {"colour": "#C2412D", "seasons": ["summer", "autumn"]},
     "yearsToMature": [0.15, 0.23],
     "growthRate": "medium",
-    "plantingSize": {"pot": "seedling punnet"}
+    "plantingSize": {"pot": "seedling punnet"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_'Hot_Jalape%C3%B1o_Red',_plant_with_red_and_green_fruits_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Capsicum_annuum_%27Hot_Jalape%C3%B1o_Red%27%2C_plant_with_red_and_green_fruits_%28SaatPilot%29.jpg/500px-Capsicum_annuum_%27Hot_Jalape%C3%B1o_Red%27%2C_plant_with_red_and_green_fruits_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
+    }
   },
   "problems": [
     {

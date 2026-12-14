@@ -186,6 +186,12 @@
         "half",
         "mature"
       ]
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Photographie_de_tulbaghia_violacea.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Photographie_de_tulbaghia_violacea.jpg/500px-Photographie_de_tulbaghia_violacea.jpg",
+      "author": "EmmanuelVln",
+      "licence": "CC BY-SA 4.0"
     }
   },
   "provenance": {

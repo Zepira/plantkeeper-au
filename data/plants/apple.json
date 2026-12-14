@@ -84,7 +84,13 @@
     "fruitDisplay": {"colour": "#B04A3F", "seasons": ["summer", "autumn"]},
     "yearsToMature": [5, 8],
     "growthRate": "medium",
-    "plantingSize": {"pot": "300mm"}
+    "plantingSize": {"pot": "300mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tree_with_red_apples_in_Barkedal_4.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Tree_with_red_apples_in_Barkedal_4.jpg/500px-Tree_with_red_apples_in_Barkedal_4.jpg",
+      "author": "W.carter",
+      "licence": "CC0"
+    }
   },
   "problems": [
     {

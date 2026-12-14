@@ -173,6 +173,12 @@
     "growthRate": "slow",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sasanqua_camellia_(Camellia_sasanqua)_(21812284983).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Sasanqua_camellia_%28Camellia_sasanqua%29_%2821812284983%29.jpg/500px-Sasanqua_camellia_%28Camellia_sasanqua%29_%2821812284983%29.jpg",
+      "author": "harum.koh",
+      "licence": "CC BY-SA 2.0"
     }
   },
   "provenance": {

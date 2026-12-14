@@ -240,6 +240,12 @@
     "growthRate": "fast",
     "plantingSize": {
       "pot": "seed"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_(coriander),_coriander_in_flower,_with_white_umbels_and_finely_cut_upper_leaves_(SaatPilot).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Coriandrum_sativum_%28coriander%29%2C_coriander_in_flower%2C_with_white_umbels_and_finely_cut_upper_leaves_%28SaatPilot%29.jpg/500px-Coriandrum_sativum_%28coriander%29%2C_coriander_in_flower%2C_with_white_umbels_and_finely_cut_upper_leaves_%28SaatPilot%29.jpg",
+      "author": "Steffen Bauer (SaatPilot)",
+      "licence": "CC BY 4.0"
     }
   },
   "problems": [

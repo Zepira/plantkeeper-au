@@ -202,6 +202,12 @@
     "growthRate": "medium",
     "plantingSize": {
       "pot": "200mm"
+    },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Hybrid_Tea_-_Mister_Lincoln_3_(cr).JPG",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Hybrid_Tea_-_Mister_Lincoln_3_%28cr%29.JPG/500px-Hybrid_Tea_-_Mister_Lincoln_3_%28cr%29.JPG",
+      "author": "HomeinSalem",
+      "licence": "CC BY-SA 3.0"
     }
   },
   "provenance": {

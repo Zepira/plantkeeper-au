@@ -82,7 +82,13 @@
     "fruitDisplay": {"colour": "#3A1F2E", "seasons": ["spring", "summer"]},
     "yearsToMature": [3, 5],
     "growthRate": "fast",
-    "plantingSize": {"pot": "300mm"}
+    "plantingSize": {"pot": "300mm"},
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Morus_nigra_in_Golden_Valley_Tree_Park,_May_2022_02.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Morus_nigra_in_Golden_Valley_Tree_Park%2C_May_2022_02.jpg/500px-Morus_nigra_in_Golden_Valley_Tree_Park%2C_May_2022_02.jpg",
+      "author": "Calistemon",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   "problems": [
     { "name": "Birds", "kind": "pest", "signs": "Birds strip the ripening fruit, sometimes most of the crop.", "fix": "Bag fruiting branches or net the tree with wildlife-safe netting (holes too small to push a finger through), pulled taut.", "prevent": "Prune hard each year to keep the tree small enough to cover." },
