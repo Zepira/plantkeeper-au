@@ -9,7 +9,7 @@ import type { PlantRecord } from '../domain/schema';
 import type { Job, ReadyToPick, SnoozeFor, Today as TodayList } from '../domain/today';
 import { Account } from './Account';
 import { PlantGlyph } from './icons';
-import { Card, Page, Unverified } from './kit';
+import { Card, Columns, Page, Unverified } from './kit';
 import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
 import { F, T, chip, round, text } from './theme';
 
@@ -43,7 +43,7 @@ export function Today(props: {
       how={props.howTo?.(j)} onHow={props.onHowTo} />
   );
   return (
-    <Page title="Today"
+    <Page title="Today" wide
       right={(
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Account compact={width < 480} />
@@ -69,6 +69,7 @@ export function Today(props: {
           </View>
         </Card>
       )}
+      <Columns main={<>
       {list.ready.length > 0 && <Ready ready={list.ready} nameOf={nameOf} records={props.records} areas={props.areas} info={props.harvestInfo} onLog={props.onLog} onHarvests={props.onHarvests} beginner={!!props.beginner} />}
       {list.overdue.length > 0 && <Section title="Still to do" note="From the last two weeks. Older jobs drop off on their own.">{list.overdue.map(row)}</Section>}
       <Section title="Today">
@@ -84,6 +85,7 @@ export function Today(props: {
         ))}
       </Section>
       {list.week.length > 0 && <Section title="This week">{list.week.map(row)}</Section>}
+      </>} side={<>
       {list.later.length > 0 && <Section title="Coming up" note="The next four weeks.">{list.later.slice(0, 12).map(j => <LaterRow key={j.key} job={j} />)}</Section>}
       {adding ? (
         <AddJob areas={props.areas} today={props.today} onAdd={j => { props.onAddJob(j); setAdding(false); }} onCancel={() => setAdding(false)} />
@@ -94,6 +96,7 @@ export function Today(props: {
       )}
       <JournalBox notes={props.notes} onAdd={props.onAddNote} onOpen={props.onJournal} />
       <Unverified note="jobs come from draft plant details" />
+      </>} />
     </Page>
   );
 }

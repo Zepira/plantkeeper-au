@@ -8,7 +8,7 @@ import type { PlantRecord } from '../domain/schema';
 import type { Tip } from '../domain/tips';
 import { HowToDiagram } from './Diagrams';
 import { PlantTile } from './icons';
-import { Button, Card, Page, Unverified } from './kit';
+import { Button, Card, Columns, Page, Unverified } from './kit';
 import type { SourceInfo } from './PlantDetail';
 import { F, T, text } from './theme';
 
@@ -37,7 +37,8 @@ export function LearnHome(props: {
       .sort((a, b) => a.identity.names.au.localeCompare(b.identity.names.au));
   }, [props.records, find]);
   return (
-    <Page title="Learn">
+    <Page title="Learn" wide>
+      <Columns main={<>
       <Card>
         <Text style={text.h2} accessibilityRole="header">Beginner course</Text>
         <Text style={text.muted}>{p.done === p.total ? `All ${p.total} lessons read. Come back to any of them.` : `${p.done} of ${p.total} lessons read. A few minutes each.`}</Text>
@@ -65,6 +66,7 @@ export function LearnHome(props: {
         </View>
       </Card>
 
+      </>} side={<>
       <Card>
         <Text style={text.h2} accessibilityRole="header">Crop guides</Text>
         <Text style={text.muted}>When to plant where you live, how to start it, care, harvest and what goes well with it.</Text>
@@ -90,6 +92,7 @@ export function LearnHome(props: {
           ))}
         </Card>
       )}
+      </>} />
     </Page>
   );
 }

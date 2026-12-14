@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { ArrowLeft, Check } from 'phosphor-react-native';
 
+import { DESK_MIN_W, SIDEBAR_W } from './Sidebar';
 import { F, T, card, go, goText, quiet, quietText, round, text } from './theme';
 
 /*
@@ -12,9 +13,22 @@ import { F, T, card, go, goText, quiet, quietText, round, text } from './theme';
 /** Readable width: content never stretches edge to edge on a desktop window. */
 export const READ_W = 680;
 
-export function Page(props: { title?: string; onBack?: () => void; backLabel?: string; right?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode }) {
+/** The width a screen has beside the dashboard sidebar (the whole window on a phone). */
+export const useScreenWidth = () => {
   const { width } = useWindowDimensions();
-  const w = Math.min(READ_W, width - 24);
+  return width >= DESK_MIN_W ? width - SIDEBAR_W : width;
+};
+/** How wide a dashboard page may grow (two columns). */
+export const WIDE_W = 1180;
+
+export function Page(props: {
+  title?: string; onBack?: () => void; backLabel?: string; right?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode;
+  /** On the dashboard, use the width for two columns (see Columns) instead of one readable column. */
+  wide?: boolean;
+}) {
+  const width = useScreenWidth();
+  const { width: win } = useWindowDimensions();
+  const w = props.wide && win >= DESK_MIN_W ? Math.min(WIDE_W, width - 48) : Math.min(READ_W, width - 24);
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
       <Header title={props.title} onBack={props.onBack} backLabel={props.backLabel} right={props.right} />
@@ -26,6 +40,20 @@ export function Page(props: { title?: string; onBack?: () => void; backLabel?: s
           <View style={{ width: w }}>{props.footer}</View>
         </View>
       )}
+    </View>
+  );
+}
+
+/**
+ * Two columns on the dashboard (the main one wider), one after the other on a phone. Each column is a stack of cards.
+ */
+export function Columns({ main, side }: { main: React.ReactNode; side: React.ReactNode }) {
+  const { width } = useWindowDimensions();
+  if (width < DESK_MIN_W) return <>{main}{side}</>;
+  return (
+    <View style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+      <View style={{ flex: 1.4, gap: 16, minWidth: 0 }}>{main}</View>
+      <View style={{ flex: 1, gap: 16, minWidth: 0 }}>{side}</View>
     </View>
   );
 }
