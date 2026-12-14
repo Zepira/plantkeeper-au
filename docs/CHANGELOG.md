@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the Shed
+
+- **Shed** (in the sidebar, and a card on the Plan page) lists what to get for your garden as planned:
+  - **Plants and seed**, by when they go in: seedlings, a packet of seed, seed potatoes, garlic cloves, crowns or trees. Seed for punnets is due by the day it's sown.
+  - **Pots and mix**: the pots, grow bags and window boxes on your map by size, potting mix in litres and 25 L bags, and garden mix for the raised beds if they're new.
+  - **Supports and netting**: stakes or a trellis for the crops that need them, and netting or fruit-fly bags.
+- Tick what you already have; ticks are kept with your plan. **Copy the list** puts what's left on the clipboard (or opens Share on a phone) to take shopping.
+
 ## Unreleased: Today, Plan and Learn on bigger screens
 
 - On a computer or tablet:
