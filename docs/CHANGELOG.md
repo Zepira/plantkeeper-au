@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Plan my year
+
+- **Plan my year** (in the plants panel) plans the next four seasons in one go. Each season gets what it still needs, so crops follow each other through each bed as the ones before come out (for example potato, then snow peas). The usual rules apply: tall plants to the south, keeping a family out of the same ground, pots in pot gardens for what's left.
+- One summary of what went in, season by season, with one Undo. If a season runs out of room, it says which and offers a new bed.
+- In the Year view, moving a crop later also moves the crops planted after it in the same ground. Each still has to start within its planting window, or nothing moves.
+
 ## Unreleased: planning by season
 
 - The plants panel on the garden workspace now plans **by season**. Seasons are worked out from your postcode's own climate: summer and winter are the warmest and coldest 13 weeks, with spring and autumn between. Chips for the next four seasons sit at the top, and the month you pick under the map also chooses its season.

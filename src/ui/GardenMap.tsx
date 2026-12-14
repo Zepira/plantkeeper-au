@@ -32,7 +32,8 @@ import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type FollowUp, type PanelRow, PlantsPanel } from './PlantsPanel';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
-import { bedYear, familyBefore, gapCrops, shiftBar } from '../domain/yearPlan';
+import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
+import { planYear } from '../domain/planYear';
 import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { followOn } from '../domain/arrange';
@@ -690,6 +691,28 @@ export function GardenMap(props: {
     const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'} to your pot garden.` : '';
     setToast({ text: `Put ${put.join(', ')} in your garden.${pots}`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
   };
+  /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
+  const planMyYear = () => {
+    if (!place || !placeInput || !seasons.length) return;
+    const res = planYear({ ...placeInput, from: place.today }, place.wants, seasons, place.today);
+    const added = res.plantings.length - place.input.plantings.length;
+    if (!added) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
+    if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
+    place.setPlantings(res.plantings);
+    setArmed(null);
+    // What didn't fit in any season (the most short in one season), offered a new bed like Fill my garden.
+    const left: Record<string, number> = {}, words: string[] = [];
+    for (const s of res.seasons) {
+      for (const [id, n] of Object.entries(s.left)) {
+        left[id] = Math.max(left[id] ?? 0, n);
+        words.push(`${howMany(id, n)} in ${s.season.id}`);
+      }
+    }
+    setShortfall(words.length ? { left, words } : null);
+    const bySeason = res.seasons.map(s => `${s.season.id} ${Object.values(s.placed).reduce((a, b) => a + b, 0)}`).join(', ');
+    const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'}.` : '';
+    setToast({ text: `Planned your year: ${added} new plantings (${bySeason}).${pots} See it in Year.`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
+  };
   const dropAreas = (ids: string[]) => setHist(h => { const next = { ...h.present }; ids.forEach(id => delete next[id]); return commit(h, next); });
   // Room ran out: what's left, offered a new bed (or a pot garden to draw).
   const [shortfall, setShortfall] = useState<{ left: Record<string, number>; words: string[] } | null>(null);
@@ -895,7 +918,7 @@ export function GardenMap(props: {
     </View>
   ) : null;
   const plantsPanel = place ? (
-    <PlantsPanel monthLabel={monthLabel} rows={panelRows}
+    <PlantsPanel monthLabel={monthLabel} rows={panelRows} onPlanYear={seasons.length ? planMyYear : undefined}
       season={season ? { id: season.id, start: season.start, end: season.end } : undefined}
       seasons={seasons.map(x => ({ id: x.id, start: x.start, end: x.end }))}
       onSeason={d => { setFrom(place && toDay(d) <= toDay(place.today) ? null : d); setArmed(null); }} armed={armed} onArm={setArmed} onFill={() => fillAll()}
@@ -923,13 +946,16 @@ export function GardenMap(props: {
       if (!bar || !a) return null;
       const r = bar.record, ids = new Set(bar.plantings.map(p => p.id));
       const bed = a.name || KIND_WORD[a.kind].toLowerCase();
-      const earlier = shiftBar(bar.plantings, r, climate, -1), later = shiftBar(bar.plantings, r, climate, 1);
-      const move = (qs: Planting[] | null) => {
-        if (!qs) return;
-        const byId = new Map(qs.map(q => [q.id, q]));
-        place.setPlantings(plantings.map(x => byId.get(x.id) ?? x));
+      // Moving later carries the crops after it in the same ground (all or nothing, each within its planting window).
+      const earlier = shiftWithFollowers(plantings, [...ids], records, climate, -1), later = shiftWithFollowers(plantings, [...ids], records, climate, 1);
+      const move = (next: Planting[] | null) => {
+        if (!next) return;
+        const carried = next.filter((q, i) => q !== plantings[i] && !ids.has(q.id)).length;
+        place.setPlantings(next);
+        const first = next.find(q => ids.has(q.id))!;
         // The bar's key follows its new planting day.
-        setYearPick({ kind: 'bar', key: `${a.id}|${r.id}|${qs[0].plantedOn}` });
+        setYearPick({ kind: 'bar', key: `${a.id}|${r.id}|${first.plantedOn}` });
+        if (carried) setToast({ text: `Moved the ${r.identity.names.au.toLowerCase()} and ${carried} ${carried === 1 ? 'planting' : 'plantings'} after it.`, undo: plantings });
       };
       return (
         <View style={[card, { padding: 16, gap: 10 }]}>
@@ -943,7 +969,7 @@ export function GardenMap(props: {
               <Text style={{ fontFamily: F.medium, fontSize: 13, lineHeight: 18, color: T.ink }}>A week later</Text><CaretRight size={16} color={T.ink} />
             </Pressable>
           </View>
-          {(!earlier || !later) && <Text style={text.small}>It can only move within its planting window for your postcode.</Text>}
+          <Text style={text.small}>{!earlier || !later ? 'It can only move within its planting window for your postcode. ' : ''}Moving it later moves the crops after it in the same ground too.</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             <Pressable onPress={() => props.onPlan(a.id)} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.goSoft }]}>
               <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.green }}>Open the {bed}</Text>
