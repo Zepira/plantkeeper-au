@@ -21,3 +21,12 @@ A lower `growMax` was tried: 24 °C gives Melbourne a good autumn-to-winter seas
 - Onion's window in Melbourne becomes autumn to late winter; Brisbane keeps its season.
 - `climate.dayLength` (short-day, intermediate) still only drives the variety advice on the plant page (`src/domain/dayLength.ts`).
 - Other day-length crops (some brassicas, spinach) could use the same rule later, each with a source.
+
+## Update, 14 Dec 2026: starting while it cools (garlic)
+
+Garlic's rules (`sowMin` 5, `growMax` 28) let it start in any week in Melbourne. A summer start in a mild place passes every temperature test, but sources say garlic needs a cool growing season and late plantings give smaller bulbs. The days-shortening rule alone doesn't help, because the days shorten from the longest day in early summer.
+
+- A second value for the same rule: **`sowWhile: "cooling"`**. The crop may only be started from the start of the postcode's own autumn (the week after its 13 warmest weeks, as in `seasons.ts`) until 56 days after the shortest day. Like the days-shortening rule, it limits starts, not growth.
+- Garlic uses it, citing the Queensland DAF garlic crop summary (CC BY 3.0 AU: autumn planting, a cool growing season, later plantings give smaller bulbs), Sustainable Gardening Australia and ABC Gardening Australia (early autumn in cool areas to early winter in warm ones).
+- Result: Melbourne and Hobart start garlic from early autumn into mid-winter; Brisbane in autumn (its warm weeks still rule out the rest). Never in spring or summer.
+- The 56-day tail is the same assumption as onion's, logged in DATA-GAPS.

@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: garlic in autumn, and chilli
+
+- **Garlic** is now only suggested for planting from the start of your postcode's autumn into winter, never in spring or summer. Before, it could be planted in any week in Melbourne. Sources say garlic needs a cool growing season, and late plantings give small bulbs.
+- **Chilli** is in the catalogue (draft, not yet checked): how to start, space, water and feed it, pests and problems (fruit fly, mites, aphids, blossom end rot, nematodes, heat), and harvest. It's treated as a short-lived perennial that can be cut back after cropping.
+
 ## Unreleased: Plan my year
 
 - **Plan my year** (in the plants panel) plans the next four seasons in one go. Each season gets what it still needs, so crops follow each other through each bed as the ones before come out (for example potato, then snow peas). The usual rules apply: tall plants to the south, keeping a family out of the same ground, pots in pot gardens for what's left.

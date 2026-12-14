@@ -1,0 +1,221 @@
+{
+  "id": "chilli",
+  "schemaVersion": 3,
+  "identity": {
+    "names": { "au": "Chilli", "aliases": ["chili", "chilli pepper", "hot pepper", "bird's eye chilli"] },
+    "latin": "Capsicum annuum (hot types); Capsicum frutescens",
+    "family": "Solanaceae",
+    "kind": "vegetable",
+    "colour": "#9E3A2E"
+  },
+  "life": { "cycle": "perennial", "lifespanYears": [1, 3], "firstPickYear": 1, "selfSeeds": false, "deciduous": false },
+  "start": {
+    "methods": [
+      { "method": "seedling", "ok": true, "beginnerFriendly": true, "notes": "Buy seedlings once the weather is warm and plant into warm soil." },
+      { "method": "punnet seed", "ok": true, "beginnerFriendly": true, "weeksToTransplant": 8, "germTempC": [18, 21], "germDays": [7, 14], "notes": "Cover the seed with a thin layer of seed-raising mix and keep it warm; a heat mat helps in cool areas. Slow to come up in cool soil." },
+      { "method": "direct seed", "ok": false, "beginnerFriendly": false, "notes": "Slow and patchy in the ground; raise in punnets instead, even in warm areas." },
+      { "method": "cutting", "ok": false, "beginnerFriendly": false, "notes": "Not a usual way to start chillies; keep an old plant going instead." }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": { "inRow": 40, "betweenRows": 50 },
+    "squares": 2,
+    "heightCm": [40, 100],
+    "spreadCm": [30, 60],
+    "rootDepthCm": 30,
+    "pot": { "minDiameterCm": 25, "minDepthCm": 25 },
+    "climbs": false,
+    "sill": false
+  },
+  "site": { "sun": "full", "sunHoursMin": 6, "water": "medium", "ph": [6, 7], "frost": "tender", "heat": "high", "wind": "low", "salt": "low" },
+  "climate": { "sowMin": 17, "growMax": 36, "frostTender": true, "humidTender": true },
+  "care": [
+    { "kind": "water", "when": { "every": 3, "unit": "days", "during": "growing" }, "howTo": "Water deeply when the top few centimetres are dry, more often in hot, dry weather; don't keep the soil soggy.", "why": "Even moisture helps prevent blossom end rot.", "skill": "easy" },
+    { "kind": "mulch", "when": { "after": "transplant", "weeks": 1 }, "howTo": "Spread mulch around the plants and water it in.", "why": "Keeps the soil warm and evenly moist.", "skill": "easy" },
+    { "kind": "feed", "when": { "after": "flowering", "weeks": 0 }, "howTo": "Once flowers appear, feed with pelletised manure or a fruit-and-flower fertiliser about monthly (liquid feed more often in pots).", "why": "Too much nitrogen gives lots of leaves and few chillies.", "skill": "easy" },
+    { "kind": "stake or trellis", "when": { "after": "transplant", "weeks": 2 }, "howTo": "Push a short stake in beside taller plants and tie the main stem loosely.", "why": "A heavy crop can bend or snap branches.", "skill": "easy", "optional": true },
+    { "kind": "net", "when": { "after": "flowering", "weeks": 2 }, "howTo": "Where Queensland fruit fly is about, cover plants with fine insect mesh once fruit sets.", "why": "Fruit fly maggots spoil the fruit from inside.", "skill": "moderate", "optional": true },
+    { "kind": "harvest regularly", "when": { "every": 1, "unit": "weeks", "during": "picking" }, "howTo": "Snip off chillies once they reach size, green or coloured.", "why": "The more you pick, the more the plant sets.", "skill": "easy" },
+    { "kind": "protect from frost", "when": { "climate": "before first frost" }, "howTo": "Move potted plants under eaves or a verandah, or cover plants in the ground; in frosty areas, pot them up to keep.", "why": "Frost kills chillies, but a sheltered plant can crop again next year.", "skill": "moderate", "optional": true },
+    { "kind": "prune", "when": { "season": "autumn", "part": "late" }, "howTo": "To keep a plant through the cool season, cut it back by about half.", "why": "A pruned plant uses less energy and fruits early the next season.", "skill": "easy", "optional": true }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 80,
+    "pickWeeks": 16,
+    "signs": "Full size for the variety. Green chillies are milder; left to colour, they get hotter and richer.",
+    "how": "Cut with scissors or secateurs rather than pulling; wear gloves for hot varieties.",
+    "storage": "In the fridge, or dry, pickle or freeze them for later.",
+    "keepsDays": [7, 21]
+  },
+  "yield": null,
+  "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": ["basil"], "chopAndDrop": false },
+  "neighbours": {
+    "companions": [
+      { "id": "tomato", "why": "Same sun, water and food needs, so they share a bed easily.", "evidence": "practical" },
+      { "id": "eggplant", "why": "Same sun, water and food needs, so they share a bed easily.", "evidence": "practical" },
+      { "id": "basil", "why": "Basil is said to keep aphids away.", "evidence": "traditional" }
+    ],
+    "apart": [
+      { "id": "potato", "why": "Same family; they share soil pests and diseases, so rotate them through different beds.", "evidence": "practical" }
+    ]
+  },
+  "kitchen": {
+    "eatParts": ["fruit"],
+    "uses": "Fresh in stir-fries, curries and salsas, or dried into flakes, pickled or made into hot sauce.",
+    "mealTags": ["stir-fry", "sauce", "preserve"],
+    "kids": { "snackable": false, "sweet": false },
+    "foodGroup": "cooking veg"
+  },
+  "value": {
+    "band": "high",
+    "retailAud": { "low": 20, "high": 40, "per": "kg", "estimatedOn": "2026-12-14", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": { "dogs": "unknown", "cats": "unknown", "horses": "unknown", "chickens": "unknown" },
+    "children": "Hot chillies burn the mouth, skin and eyes. Wear gloves to pick and cut them, wash hands well, and grow them out of reach of small children."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough, compact and productive once the weather is warm; one or two plants are plenty.",
+    "mistakes": ["Planting out into cold soil.", "Feeding with high-nitrogen fertiliser.", "Touching your eyes after handling chillies."],
+    "firstYear": "Buy one or two seedlings once it's warm, grow them in a sunny pot or bed, and pick often."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": { "colour": ["#3E6B35"], "texture": "medium", "variegated": false },
+    "flowers": { "colours": ["#F2EEE6"], "seasons": ["summer"], "showy": false },
+    "fruitDisplay": { "colour": "#B8261C", "seasons": ["summer", "autumn"] },
+    "yearsToMature": [0.2, 0.3],
+    "growthRate": "medium",
+    "plantingSize": { "pot": "seedling punnet" },
+    "photo": {
+      "page": "https://commons.wikimedia.org/wiki/File:Solanaceae_Capsicum_frutescens_1.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Solanaceae_Capsicum_frutescens_1.jpg/500px-Solanaceae_Capsicum_frutescens_1.jpg",
+      "author": "NasserHalaweh",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "problems": [
+    {
+      "name": "Queensland fruit fly",
+      "kind": "pest",
+      "signs": "Fruit rots from the inside with small cream maggots in it, and often drops early.",
+      "fix": "Pick and destroy stung fruit (freeze it or seal it in a bag) and collect fallen fruit; never compost it.",
+      "prevent": "Cover plants with fine insect mesh once fruit sets, and pick promptly."
+    },
+    {
+      "name": "Two-spotted mite",
+      "kind": "pest",
+      "signs": "Leaves turn pale and speckled, with fine webbing underneath, worst in hot, dry weather.",
+      "fix": "Hose the undersides of the leaves; if it persists, spray with horticultural oil or wettable sulphur, not in the heat of the day.",
+      "prevent": "Check under the leaves often in hot, dry spells."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small soft green or black insects on new shoots and under leaves; sticky leaves.",
+      "fix": "Squash them or hose them off; ladybirds and other predators often clear them.",
+      "prevent": "Check new growth weekly and go easy on nitrogen."
+    },
+    {
+      "name": "Blossom end rot",
+      "kind": "disorder",
+      "signs": "A dark, sunken patch at the tip of the fruit.",
+      "fix": "Remove affected fruit and water deeply and regularly; mulch to keep the soil evenly moist.",
+      "prevent": "Add dolomite lime to acid soil before planting and water evenly."
+    },
+    {
+      "name": "Root knot nematode",
+      "kind": "pest",
+      "signs": "Plants wilt in the day and stay stunted; the roots have knobbly swellings.",
+      "fix": "Pull out badly affected plants and grow something unrelated there next; use fresh potting mix in pots.",
+      "prevent": "Dig in plenty of compost and rotate the tomato family through different beds."
+    },
+    {
+      "name": "Heat stress",
+      "kind": "disorder",
+      "signs": "Flowers drop without setting, and fruit gets pale, papery scalded patches in heatwaves.",
+      "fix": "Rig 30 to 50% shadecloth over the plants in very hot spells and keep the water up.",
+      "prevent": "In very hot areas, plant where there's some afternoon shade."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Chillies are in the capsicum genus, family Solanaceae; heat varies by variety." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-14", "note": "Lists 'Cayenne' as Capsicum annuum. Capsicum frutescens (bird's eye) is from general knowledge; not confirmed on an Australian page read." }
+      ],
+      "life": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Short-lived perennial in subtropical and tropical areas; grown as an annual in colder regions." },
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Short-lived perennials that can be kept for years; overwintered plants fruit months earlier." }
+      ],
+      "start": [
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Soil above 18 °C to germinate; slow to come up; seedlings take about three months to fruit." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-14", "note": "One seed per cell, thin cover of mix; up in one to two weeks with warmth." },
+        { "id": "rhs", "url": "https://www.rhs.org.uk/vegetables/chilli-pepper/grow-your-own", "checked": "2026-12-14", "note": "Around 21 °C to germinate (UK; timing not used)." }
+      ],
+      "space": [
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "At least 30 cm apart in the ground; shallow roots; pots of about 25 cm for small types, 40 cm for big ones." },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/the-vegie-patch---capsicums-chillies-and-beans/9433332", "checked": "2026-12-14", "note": "Plants about 30 cm apart, rows 30 to 40 cm apart (capsicum and chilli segment). Height and spread are Claude's general knowledge." }
+      ],
+      "site": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Warm, sunny spot, well-drained soil; frost tender." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-14", "note": "Capsicum and chilli page: warm, sunny spot sheltered from wind. pH is not given by any source read." },
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Thrive in scorching weather; sunniest spot available." }
+      ],
+      "climate": [
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Soil above 18 °C to germinate; thrive in scorching weather but harder in humid climates (humidTender)." },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/the-vegie-patch---capsicums-chillies-and-beans/9433332", "checked": "2026-12-14", "note": "Over 38 °C flowers drop and fruit scalds. growMax 36 is Claude's setting from this, a little above capsicum's 34." },
+        { "id": "rhs", "url": "https://www.rhs.org.uk/vegetables/chilli-pepper/grow-your-own", "checked": "2026-12-14", "note": "Copes with nights of about 12 °C, better above 15 °C. sowMin 17 is Claude's setting from these, a little above capsicum's 16." }
+      ],
+      "care": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Water regularly in dry weather; over-feeding gives leaves, not fruit; move pots under cover before frost." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-14", "note": "Mulch, deep watering, pelletised manure monthly once fruit forms, avoid high nitrogen; the more you pick chillies the better." },
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Overwintering: shelter from frost, cut back by about half, avoid soggy soil." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-14", "note": "Sun, good mix, regular water, occasional feeding and staking." }
+      ],
+      "harvest": [
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Pick at any size, green or ripe; ripe is hotter; frequent picking gives more fruit; dry, pickle or ferment." },
+        { "id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/pepper/", "checked": "2026-12-14", "note": "Peppers 70 to 85 days from transplanting; cut, don't pull; keep two to three weeks in the fridge (US)." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Most fruit over about five warm months in a temperate garden (basis for pickWeeks 16)." }
+      ],
+      "neighbours": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/easy-solanaceae/104462956", "checked": "2026-12-14", "note": "Chillies, capsicums, eggplants and tomatoes have similar needs and can be grown together." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-14", "note": "Rotate tomatoes, eggplants, potatoes, capsicums and chillies; about three years before the same patch." }
+      ],
+      "safety": [
+        { "id": "aspca", "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list", "checked": "2026-12-14", "note": "No Capsicum species found on the list (only Solanum pseudocapsicum, 'ornamental pepper', which is a different plant)." },
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Wear gloves preparing chillies; the burn can last for days." }
+      ],
+      "beginner": [
+        { "id": "abc-organic-gardener", "url": "https://www.organicgardener.com.au/add-spice-with-chillies", "checked": "2026-12-14", "note": "Tough, compact and easy to grow." }
+      ],
+      "look": [
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Highly ornamental; fruit colours vary. Leaf, flower and fruit colours, form and timing are Claude's general knowledge." }
+      ],
+      "problems": [
+        { "id": "sga", "url": "https://www.sgaonline.org.au/queensland-fruit-fly-prevention-and-control/", "checked": "2026-12-14", "note": "Chillies named as a Queensland fruit fly host; hygiene and fine mesh." },
+        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/chillies/9426898", "checked": "2026-12-14", "note": "Root knot nematode, blossom end rot (calcium, irregular watering; dolomite) and two-spotted mite (wettable sulphur or horticultural oil)." },
+        { "id": "abc-gardening-australia", "url": "https://abc.net.au/gardening/factsheets/the-vegie-patch---capsicums-chillies-and-beans/9433332", "checked": "2026-12-14", "note": "Over 38 °C flowers drop and fruit scalds; shade protection." },
+        { "id": "sga", "url": "https://www.sgaonline.org.au/capsicum/", "checked": "2026-12-14", "note": "Chillies largely pest free; 30 to 50% shadecloth in very hot areas." },
+        { "id": "rhs", "url": "https://www.rhs.org.uk/vegetables/chilli-pepper/grow-your-own", "checked": "2026-12-14", "note": "Aphids, whitefly and red spider mite on chillies." },
+        { "id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/pepper/", "checked": "2026-12-14", "note": "Aphids on peppers; remove pests by hand in small gardens." }
+      ]
+    },
+    "fieldSources": {
+      "start.methods": [
+        { "id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/pepper/", "checked": "2026-12-14", "note": "Transplants 6 to 8 weeks old (weeksToTransplant 8)." }
+      ]
+    },
+    "confidence": {
+      "identity": "medium", "life": "high", "start": "medium", "space": "medium", "site": "medium", "climate": "low", "care": "high",
+      "harvest": "medium", "yield": "low", "permaculture": "low", "neighbours": "low", "kitchen": "medium", "value": "low", "safety": "low",
+      "beginner": "medium", "look": "low", "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted 2026-12-14. Modelled on capsicum but sourced separately. Cycle set to perennial (short-lived) because ABC and ABC Organic Gardener both say so; in frosty areas it behaves as an annual unless sheltered. NT Government, WA DPIRD and Queensland DPI (eResearch archive) pages refused automated reading. No hot-chilli yield figure found, so yield is null. variantOf not set: it is for a person's own variety, not a catalogue plant."
+  }
+}
