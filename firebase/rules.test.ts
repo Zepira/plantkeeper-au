@@ -45,6 +45,10 @@ describe('users/{uid}/plans', () => {
     await assertFails(getDoc(doc(as(null), 'users/ann/plans/main')));
     await assertFails(setDoc(doc(as('bob'), 'users/ann/plans/main'), plan));
   });
+  it('keeps what they spent as a list', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, costs: [{ id: 'c-1', label: 'Potting mix', aud: 39.95, date: '2026-12-17' }] }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, costs: { 'c-1': 39.95 } }));
+  });
   it('keeps the Shed’s ticked items as a list', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, shed: ['mix:pots', 'container:pot:40'] }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, shed: 'mix:pots' }));

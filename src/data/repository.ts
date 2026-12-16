@@ -1,4 +1,5 @@
 import type { FeedbackLog } from '../domain/consumption';
+import type { CostEntry } from '../domain/costs';
 import type { GardenInput } from '../domain/garden';
 import type { AnswersInput } from '../domain/answers';
 import type { Garden } from '../domain/gardenMap';
@@ -56,6 +57,8 @@ export interface SavedPlan {
   feedback?: FeedbackLog;
   /** The Shed (U4): shopping-list items they already have, by key (src/domain/shed.ts). */
   shed?: string[];
+  /** Savings and costs (U7): what they spent, on Shed items or on their own (src/domain/costs.ts). */
+  costs?: CostEntry[];
 }
 
 export interface PlantKeeperRepository {

@@ -29,7 +29,7 @@ The app uses Firebase Authentication and the project's existing Firestore databa
    - **GitHub:** add the key as the repository secret `ARCGIS_KEY` (Settings → Secrets and variables → Actions).
    - **Rules:** merge the updated gardens block from `firestore.rules`, which now allows `site`.
    - **Local testing:** put the key in `.env.local` (see `.env.example`).
-5. **The Shed (U4).** Merge the updated plans block from `firestore.rules` (it now allows `shed`, the ticked shopping-list items) **before** deploying a version with the Shed. Without it, saving the plan fails once someone ticks an item.
+5. **The Shed (U4) and costs (U7).** Merge the updated plans block from `firestore.rules` (it now allows `shed`, the ticked shopping-list items, and `costs`, what was spent) **before** deploying a version with the Shed. Without it, saving the plan fails once someone ticks an item.
 6. **Plant table.** Actions → Seed plants → Run workflow. It builds the catalogue from `data/plants/` and writes it to `plantCatalogue` (100 draft records). Run it again whenever `data/plants/` changes. Until then the app uses the copy bundled in the code.
 
 Climate data is not in Firestore: `npm run build:web` splits `data/climate.json` into small files under `/climate/` that Hosting serves (no database reads, no cost).
