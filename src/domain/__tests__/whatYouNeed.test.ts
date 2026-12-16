@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import type { Estimate } from '../consumption';
 import { insideArea } from '../plantings';
-import { BED_MAX_L, bedsFor, cropsAYear, kgPerUnit, makeGarden, whatYouNeed } from '../whatYouNeed';
+import { BED_MAX_L, bedsFor, cropsAYear, kgPerUnit, makeGarden, spareRoom, whatYouNeed } from '../whatYouNeed';
 import { climateOf } from './climates';
 
 const MELB = climateOf('3000');
@@ -83,5 +83,17 @@ describe('what you need', () => {
     expect(crops).toBeGreaterThan(1);
     const p = whatYouNeed({ estimate: FAMILY, records, climate: MELB, today, ambition: 'half', where: 'beds', spaceM2: null });
     expect(p.lines.find(l => l.plantId === 'lettuce')!.why).toMatch(new RegExp(`${crops} rounds a year`));
+  });
+  it('in reverse: counts the room left in the pot gardens and fills it from the biggest gaps', () => {
+    const p = whatYouNeed({ estimate: FAMILY, records, climate: MELB, today, ambition: 'taste', where: 'pots', spaceM2: null });
+    const { garden, plantings } = makeGarden(p, { id: 'g-4', name: 'Balcony', postcode: '3000' }, ctx);
+    // Make the pot garden bigger so there's room left.
+    const zone = Object.values(garden.areas).find(a => a.kind === 'pot garden')!;
+    const bigger = { ...garden, areas: { ...garden.areas, [zone.id]: { ...zone, lengthCm: zone.lengthCm! + 200, y: zone.y + 100 } } };
+    const spare = spareRoom(bigger, plantings, records, MELB, today, [{ plantId: 'tomato', gapKg: 30 }, { plantId: 'basil', gapKg: 0.5 }, { plantId: 'potato', gapKg: 50 }]);
+    expect(spare.room).toBeGreaterThan(0);
+    expect(spare.picks[0].plantId).toBe('potato');
+    expect(spare.picks.every(x => x.pots >= 1 && x.pots <= 4)).toBe(true);
+    expect(spareRoom(garden, plantings, records, MELB, today, []).picks).toEqual([]);
   });
 });

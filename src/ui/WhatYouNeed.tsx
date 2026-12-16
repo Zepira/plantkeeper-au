@@ -5,7 +5,7 @@ import type { Estimate } from '../domain/consumption';
 import type { ISODate } from '../domain/dates';
 import type { PlantRecord } from '../domain/schema';
 import type { Climate } from '../domain/types';
-import { type Ambition, type NeedLine, type Proposal, type Where, whatYouNeed } from '../domain/whatYouNeed';
+import { type Ambition, type NeedLine, type Proposal, type SpareRoom, type Where, whatYouNeed } from '../domain/whatYouNeed';
 import { Button, Card, Choice, Columns, Label, Page, Unverified } from './kit';
 import { T, text } from './theme';
 
@@ -50,11 +50,14 @@ export function WhatYouNeed(props: {
   space: 'pots' | 'beds' | 'backyard' | 'big yard';
   onFoods: () => void; onBack: () => void;
   onMake: (p: Proposal) => void; making: boolean;
+  /** In reverse: the room left in the open garden's pot gardens, what it would add, and adding it. */
+  spare?: { gardenName: string; room: SpareRoom; onAdd: () => string };
 }) {
   const { estimate, records, climate } = props;
   const [ambition, setAmbition] = useState<Ambition>('half');
   const [where, setWhere] = useState<Where>(props.space === 'pots' ? 'pots' : props.space === 'beds' ? 'beds' : 'mix');
   const [space, setSpace] = useState<number | null>(props.space === 'pots' ? 4 : null);
+  const [added, setAdded] = useState<string | null>(null);
   const proposal = useMemo(() => (estimate && climate ? whatYouNeed({ estimate, records, climate, today: props.today, ambition, where, spaceM2: space }) : null),
     [estimate, climate, records, props.today, ambition, where, space]);
   const nameOf = (id: string) => records[id]?.identity.names.au ?? id;
@@ -79,8 +82,26 @@ export function WhatYouNeed(props: {
     );
   }
 
+  const sp = props.spare;
+  const spareCard = sp && sp.room.room + sp.room.empty > 0 ? (
+    <Card>
+      <Text style={text.h2} accessibilityRole="header">Room in {sp.gardenName}</Text>
+      <Text style={text.body}>
+        {`Room for ${sp.room.room} more 30 cm ${sp.room.room === 1 ? 'pot' : 'pots'}`}{sp.room.empty ? `, and ${sp.room.empty} empty ${sp.room.empty === 1 ? 'pot' : 'pots'}` : ''}.
+        {sp.room.picks.length ? ' Here’s what they’d add, for the foods your garden covers least:' : ' Your garden already covers what fits in pots.'}
+      </Text>
+      {sp.room.picks.map(x => (
+        <Text key={x.plantId} style={text.body}>
+          {`${x.pots} ${x.pots === 1 ? 'pot' : 'pots'} of ${(records[x.plantId]?.identity.names.au ?? x.plantId).toLowerCase()}`}{x.kgYear != null ? `, about ${x.kgYear} kg a year` : ''}
+        </Text>
+      ))}
+      {sp.room.picks.length > 0 && <Button label={`Add them to ${sp.gardenName}`} onPress={() => setAdded(sp.onAdd())} />}
+      {added && <Text style={text.small}>{added}</Text>}
+    </Card>
+  ) : null;
   const choices = (
     <>
+      {spareCard}
       <Card>
         <Text style={text.h2} accessibilityRole="header">How much to grow</Text>
         <Text style={text.small}>Of the {estimate.foods.length} foods you ticked.</Text>

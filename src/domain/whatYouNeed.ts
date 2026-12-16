@@ -2,12 +2,12 @@ import type { Want } from './arrange';
 import { toEnginePlant } from './catalogue';
 import type { Household } from './checks';
 import type { Estimate } from './consumption';
-import type { ISODate } from './dates';
+import { type ISODate, toDay } from './dates';
 import { kgPerM2, nextStart } from './family';
 import type { Area, Garden } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds } from './placing';
-import type { Planting } from './plantings';
-import { POT_GAP_CM, POT_SIZES, freeSpot, potFor } from './pots';
+import { type Planting, inGround } from './plantings';
+import { POT_GAP_CM, POT_SIZES, freeSpot, potFor, potsIn, roomFor } from './pots';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
 import { startWeeks } from './windows';
@@ -280,4 +280,43 @@ export function makeGarden(p: Proposal, base: { id: string; name: string; postco
     }
   }
   return { garden: input.garden, plantings: input.plantings };
+}
+
+/* ---------- In reverse (UX-PLAN §5b): what the room left in a garden's pot gardens would add ---------- */
+
+export interface SparePick { plantId: string; pots: number; kgYear: number | null }
+export interface SpareRoom {
+  /** Room for this many more 30 cm pots across the pot gardens, plus empty pots already there. */
+  room: number;
+  empty: number;
+  picks: SparePick[];
+}
+
+/**
+ * The room left in a garden's pot gardens, and what it could grow: the foods with the biggest gaps (kg a year the
+ * family eats that the garden doesn't cover) that grow in pots here, a pot each, bigger pots taking more of the room.
+ */
+export function spareRoom(garden: Garden, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate,
+  gaps: { plantId: string; gapKg: number }[], most = 4): SpareRoom {
+  const areas = Object.values(garden.areas);
+  const zones = areas.filter(a => a.kind === 'pot garden');
+  const potsAll = zones.flatMap(z => potsIn(z, areas));
+  const growing = (id: string) => plantings.some(p => p.areaId === id && records[p.plantId] && toDay(inGround(p, records[p.plantId], climate).to) > toDay(day));
+  const empty = potsAll.filter(p => !growing(p.id)).length;
+  const room = zones.reduce((n, z) => n + roomFor(z, areas, 30), 0);
+  let left = room + empty;
+  const picks: SparePick[] = [];
+  for (const g of [...gaps].sort((a, b) => b.gapKg - a.gapKg)) {
+    const r = records[g.plantId];
+    const size = r ? potFor(r) : null;
+    if (!r || !size || !nextStart(r, climate, day) || left <= 0) continue;
+    const share = Math.max(1, Math.round((size.diameterCm / 30) ** 2));
+    const each = kgPerUnit(r), crops = cropsAYear(r, climate);
+    const want = each ? Math.ceil(g.gapKg / (each * crops)) : 1;
+    const pots = Math.min(most, want, Math.floor(left / share));
+    if (pots < 1) continue;
+    picks.push({ plantId: r.id, pots, kgYear: each ? Math.round(each * crops * pots * 10) / 10 : null });
+    left -= pots * share;
+  }
+  return { room, empty, picks };
 }

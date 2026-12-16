@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: room left in your garden
+
+- **Tell me what I need** now also works from the garden you have. When your open garden has a pot garden with room, a card says how many more pots fit, and which crops they'd add: the foods your garden covers least, up to 4 pots each, with about how many kg a year.
+- **Add them** puts the new pots in, planted (or ready for when each crop's season comes).
+
 ## Unreleased: costs and savings
 
 - The Shed has a **Costs and savings** card:
