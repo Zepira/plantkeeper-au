@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the sun map
+
+- **Sun map** in the garden tools (big screens) colours every part of the plot by its hours of direct sun, for midsummer, spring and autumn, or midwinter. It uses your postcode and the house, fences, sheds, trees and tall crops on the map.
+- It numbers the sunniest open ground, spread apart, as places for a new bed or pot garden. A key gives the hours, and what does well with them.
+
 ## Unreleased: room left in your garden
 
 - **Tell me what I need** now also works from the garden you have. When your open garden has a pot garden with room, a card says how many more pots fit, and which crops they'd add: the foods your garden covers least, up to 4 pots each, with about how many kg a year.

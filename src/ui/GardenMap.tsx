@@ -13,6 +13,8 @@ import {
 } from '../domain/gardenMap';
 import { AreaSheet, AddAreaSheet } from './AreaSheet';
 import { PotExtras, PotGardenPanel } from './PotPanels';
+import { SunLayer, SunPanel } from './SunMap';
+import { type SunSeason, bestSpots, sunGrid } from '../domain/sunMap';
 import type { Want } from '../domain/arrange';
 import type { SeasonSun } from '../domain/checkPlan';
 import { type ISODate, addDays, toDay } from '../domain/dates';
@@ -149,6 +151,8 @@ export function GardenMap(props: {
   const [armed, setArmed] = useState<string | null>(null);
   // The garden's year (Y2): the map or the year timeline, and the bar or gap picked on it.
   const [canvasMode, setCanvasMode] = useState<CanvasMode>('map');
+  // The sun map (where beds would do best): the season shown, or off.
+  const [sunSeason, setSunSeason] = useState<SunSeason | null>(null);
   // The bed open in place on the dashboard (one canvas), if any.
   const [openBed, setOpenBed] = useState<string | null>(null);
   const openArea = (id: string, fromPlanting?: boolean) => (props.desk && props.renderBed ? (setOpenBed(id), setSelected(null)) : props.onPlan(id, fromPlanting));
@@ -603,6 +607,9 @@ export function GardenMap(props: {
     for (const a of Object.values(drawn.areas).filter(isPlanting)) { const e = areaSun(a, drawn, props.lat, props.casters); if (e) out[a.id] = e; }
     return out;
   }, [placing, drawn, props.lat, props.casters]);
+  // The sun map's grid, worked out when it's on (the shade engine over the whole plot).
+  const sunGridNow = useMemo(() => (sunSeason && props.lat != null ? sunGrid(drawn, props.lat, props.casters ?? {}, sunSeason) : null), [sunSeason, drawn, props.lat, props.casters]);
+  const sunBest = useMemo(() => (sunGridNow ? bestSpots(sunGridNow.cells) : []), [sunGridNow]);
   const placeInput = useMemo<PlaceInput | null>(() => (place ? { ...place.input, garden: drawn, from, sun } : null), [place, drawn, from, sun]);
   const rows = useMemo(() => (place ? toPlace(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, from]);
   // On the dashboard, counts are by season (Y3): what you want growing in the season of the month picked.
@@ -1072,6 +1079,7 @@ export function GardenMap(props: {
               {shownSite && <SiteLayer site={siteDraft ?? shownSite} northDeg={props.garden.northDeg} view={view} w={size.w} h={size.h} />}
               {plan && <PlanLayer plan={planDraft ?? plan} url={props.planImage?.url ?? null} view={view} />}
               <Grid view={view} w={size.w} h={size.h} northDeg={props.garden.northDeg} />
+              {sunGridNow && <SunLayer cells={sunGridNow.cells} step={sunGridNow.step} best={sunBest} toScreen={toScreen} scale={view.s} />}
               {ordered.map(a => (
                 <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={!plantMode && a.id === selected} clash={!plantMode && clashes.has(a.id)} plants={shownPlants?.[a.id]} fit={fits?.[a.id]} named={plantMode || !!armed} />
               ))}
@@ -1151,7 +1159,10 @@ export function GardenMap(props: {
     const lists = canvasMode === 'picture' && place
       ? <MonthLists garden={drawn} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} today={place.today} day={from} />
       : null;
-    const detail = lists ?? (canvasMode === 'year' ? yearDetail : null) ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
+    const sunPanel = sunSeason && canvasMode === 'map'
+      ? <SunPanel season={sunSeason} setSeason={setSunSeason} best={sunBest} onClose={() => setSunSeason(null)} noPostcode={props.lat == null} />
+      : null;
+    const detail = sunPanel ?? lists ?? (canvasMode === 'year' ? yearDetail : null) ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
       : sel && canvasMode === 'map' ? sheet : plantsPanel);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
@@ -1168,7 +1179,8 @@ export function GardenMap(props: {
           ) : <>
           <ToolRail drawing={drawing?.kind ?? null} onDraw={k => (drawing?.kind === k ? setDrawing(null) : startDraw(k))}
             ruling={ruling} onRuler={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}
-            under={planOpen} onUnder={openPlan} snaps={snaps} setSnaps={setSnaps} />
+            under={planOpen} onUnder={openPlan} snaps={snaps} setSnaps={setSnaps}
+            sun={!!sunSeason} onSun={() => { setSunSeason(s => (s ? null : 'winter')); setSelected(null); setCanvasMode('map'); }} />
           <View style={{ flex: 1 }}>
             <View style={{ flex: 1, paddingTop: 0 }}>
               {canvasMode === 'picture' && place

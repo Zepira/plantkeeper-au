@@ -1,6 +1,6 @@
 import React from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
-import { ImageSquare, Ruler } from 'phosphor-react-native';
+import { ImageSquare, Ruler, Sun } from 'phosphor-react-native';
 
 import { AREA_KINDS, type AreaKind, CONTEXT_KINDS, KIND_WORD, type Snaps } from '../domain/gardenMap';
 import { Label } from './kit';
@@ -16,6 +16,8 @@ export function ToolRail(props: {
   drawing: AreaKind | null; onDraw: (k: AreaKind) => void;
   ruling: boolean; onRuler: () => void; under: boolean; onUnder: () => void;
   snaps: Snaps; setSnaps: (s: Snaps) => void;
+  /** Where beds would do best: the sun map over the plot. */
+  sun?: boolean; onSun?: () => void;
 }) {
   const kind = (k: AreaKind) => {
     const on = props.drawing === k;
@@ -44,6 +46,8 @@ export function ToolRail(props: {
         {toggle('Ruler', props.ruling, props.onRuler, <Ruler size={18} color={props.ruling ? T.green : T.ink} />)}
         {toggle('Under the map', props.under, props.onUnder, <ImageSquare size={18} color={props.under ? T.green : T.ink} />)}
         <Text style={text.small}>Aerial photo, a picture of a plan, and north.</Text>
+        {props.onSun && toggle('Sun map', !!props.sun, props.onSun, <Sun size={18} color={props.sun ? T.green : T.ink} />)}
+        {props.onSun && <Text style={text.small}>Where the sun falls, and where a new bed would do best.</Text>}
         <Label>Snapping</Label>
         <Switch label="To the 10 cm grid" on={props.snaps.grid} onPress={() => props.setSnaps({ ...props.snaps, grid: !props.snaps.grid })} />
         <Switch label="To other shapes" on={props.snaps.edges} onPress={() => props.setSnaps({ ...props.snaps, edges: !props.snaps.edges })} />
