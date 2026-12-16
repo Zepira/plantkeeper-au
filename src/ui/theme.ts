@@ -20,6 +20,8 @@ export const T = {
   amber: '#9A5B0C', amberSoft: 'rgba(154,91,12,0.16)', noSoft: 'rgba(29,29,31,0.18)',
   // The picture view (U5): flowers on a plant, and shadows on the ground.
   bloom: '#F2CF5B', picShadow: 'rgba(39,50,44,0.28)',
+  // The sun map: hours of direct sun, most to least (one warm hue fading to grey).
+  sun8: '#E8A23A', sun6: '#F0C46A', sun4: '#F4DCA4', sun2: '#C9CCC4', sun0: '#8E958C',
   glass75: 'rgba(255,255,255,0.75)', glass60: 'rgba(255,255,255,0.6)', glass45: 'rgba(255,255,255,0.45)',
 };
 
