@@ -64,7 +64,8 @@ import { YourPlants } from './src/ui/YourPlants';
 import { Shed } from './src/ui/Shed';
 import { WhatYouNeed } from './src/ui/WhatYouNeed';
 import { Doors } from './src/ui/Doors';
-import { type Proposal, makeGarden } from './src/domain/whatYouNeed';
+import { type Proposal, makeGarden, spareRoom } from './src/domain/whatYouNeed';
+import { fillGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
 import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
 
@@ -577,7 +578,21 @@ export default function App() {
     }
     case 'need':
       screen = <WhatYouNeed estimate={family?.estimate ?? null} records={recordsById} climate={climate} today={todayISO()} space={answers.space}
-        onFoods={() => go('settings')} onBack={() => go(current ? 'plan' : 'start')} making={making} onMake={makeMyGarden} />;
+        onFoods={() => go('settings')} onBack={() => go(current ? 'plan' : 'start')} making={making} onMake={makeMyGarden}
+        spare={current && climate && familyPicture && Object.values(current.areas).some(a => a.kind === 'pot garden') ? {
+          gardenName: current.name,
+          room: spareRoom(current, gardenPlantings, recordsById, climate, today, familyPicture.foods.map(f => ({ plantId: f.id, gapKg: Math.max(0, f.needKg - f.covered.typical) }))),
+          onAdd: () => {
+            const room = spareRoom(current, gardenPlantings, recordsById, climate, today, familyPicture.foods.map(f => ({ plantId: f.id, gapKg: Math.max(0, f.needKg - f.covered.typical) })));
+            const res = fillGarden({ garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers, from: today, stagger: plan.stagger !== false },
+              room.picks.map(x => ({ plantId: x.plantId, count: x.pots + (wants.find(w => w.plantId === x.plantId)?.count ?? 0) })));
+            if (res.pots.length) saveGarden({ ...current, areas: { ...current.areas, ...Object.fromEntries(res.pots.map(a => [a.id, a])) } });
+            changePlantings(current.id, res.plantings);
+            setPlan(p => ({ ...p, selected: [...new Set([...p.selected, ...room.picks.map(x => x.plantId)])], counts: { ...p.counts, ...Object.fromEntries(room.picks.map(x => [x.plantId, (p.counts[x.plantId] ?? 0) + x.pots])) } }));
+            const put = Object.entries(res.placed).filter(([id]) => room.picks.some(x => x.plantId === id)).map(([id, n]) => `${n} ${recordsById[id]?.identity.names.au.toLowerCase() ?? id}`);
+            return put.length ? `Added ${put.join(', ')}${res.pots.length ? ` in ${res.pots.length} new ${res.pots.length === 1 ? 'pot' : 'pots'}` : ''}. See them on the map.` : 'Nothing could go in yet: they’ll be in season later.';
+          },
+        } : undefined} />;
       break;
     case 'settings':
       screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
