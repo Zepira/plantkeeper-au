@@ -20,7 +20,7 @@ import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
 import { feedMyFamily, feedbackDue } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
-import { type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
+import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
 import { type Planting, footprints, heightOf, inGroundOn } from './src/domain/plantings';
 import { toPlace } from './src/domain/placing';
@@ -535,6 +535,15 @@ export default function App() {
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
 
+  // A bed's editor: its own screen on a phone, or opened in place on the dashboard's garden page (one canvas, U2).
+  const bedEditor = (area: Area, onBack: () => void, embedded = false) => (!current || !climate ? null : (
+    <AreaEditor key={`${current.id}-${area.id}-${plantingsLoad}`} garden={current} area={area} plantings={gardenPlantings} casters={casters} embedded={embedded}
+      setPlantings={list => changePlantings(current.id, list)} records={recordsById} catalogue={catalogueRecords} climate={climate}
+      household={answers} today={today} wants={wants} stagger={plan.stagger !== false}
+      notes={gardenExtras?.journal.filter(e => e.areaId === area.id) ?? []} addNote={(t, plantingId) => addNote({ text: t, areaId: area.id, plantingId })}
+      harvestInfo={harvestInfo} onLog={addHarvest} beginner={answers.experience === 'none'}
+      onBack={onBack} onChoosePlants={() => go('plan')} onOpen={open} />
+  ));
   let screen: React.ReactNode;
   const spinner = <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>;
   const redirect = (to: Screen) => <Redirect key={`to-${to}`} onGo={() => setPlan(p => ({ ...p, view: to }))} />;
@@ -682,7 +691,8 @@ export default function App() {
     case 'map':
       screen = current ? (
         <GardenMap key={`${current.id}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
-          onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))} startPlanting={plan.mapPlant}
+          onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))}
+          renderBed={climate && plantings?.gardenId === current.id ? (areaId, back) => (current.areas[areaId] ? bedEditor(current.areas[areaId], back, true) : null) : undefined} startPlanting={plan.mapPlant}
           desk={desk} plantsAt={plantsAt} catalogue={records}
           onAddPlant={id => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: p.counts[id] ?? 1 } }))}
           onSetCount={setCount}
@@ -710,12 +720,7 @@ export default function App() {
       screen = plantings?.gardenId !== current.id ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>
       ) : (
-        <AreaEditor key={`${current.id}-${area.id}-${plantingsLoad}`} garden={current} area={area} plantings={gardenPlantings} casters={casters}
-          setPlantings={list => changePlantings(current.id, list)} records={recordsById} catalogue={catalogueRecords} climate={climate}
-          household={answers} today={today} wants={wants} stagger={plan.stagger !== false}
-          notes={gardenExtras?.journal.filter(e => e.areaId === area.id) ?? []} addNote={(t, plantingId) => addNote({ text: t, areaId: area.id, plantingId })}
-          harvestInfo={harvestInfo} onLog={addHarvest} beginner={answers.experience === 'none'}
-          onBack={() => setPlan(p => ({ ...p, view: 'map' }))} onChoosePlants={() => go('plan')} onOpen={open} />
+        bedEditor(area, () => setPlan(p => ({ ...p, view: 'map' })))
       );
       break;
     }

@@ -119,6 +119,8 @@ export function GardenMap(props: {
   };
   /** Open in Plant your beds. */
   startPlanting?: boolean;
+  /** On the dashboard, a bed opens in place (one canvas): its editor, and going back to the whole garden. */
+  renderBed?: (areaId: string, onBack: () => void) => React.ReactNode;
   /** The dashboard layout (wide screens): tools on the left, months under the map, plants on the right (or what's selected). */
   desk?: boolean;
   /** The plants in each area on a day (the month picked under the map); plantsIn is today's. */
@@ -147,6 +149,9 @@ export function GardenMap(props: {
   const [armed, setArmed] = useState<string | null>(null);
   // The garden's year (Y2): the map or the year timeline, and the bar or gap picked on it.
   const [canvasMode, setCanvasMode] = useState<CanvasMode>('map');
+  // The bed open in place on the dashboard (one canvas), if any.
+  const [openBed, setOpenBed] = useState<string | null>(null);
+  const openArea = (id: string, fromPlanting?: boolean) => (props.desk && props.renderBed ? (setOpenBed(id), setSelected(null)) : props.onPlan(id, fromPlanting));
   const [yearPick, setYearPick] = useState<YearPick>(null);
   // The day plants go in from: today unless the person steps it on (the plantings may load after the map opens).
   const [pickedFrom, setFrom] = useState<ISODate | null>(null);
@@ -643,7 +648,7 @@ export function GardenMap(props: {
     tapBedRef.current = (a: Area) => {
       if (armed && a.kind === 'pot garden') putInPot(armed, a, tapAt.current ?? { x: a.x, y: a.y });
       else if (armed) putIn(armed, a);
-      else props.onPlan(a.id, true);
+      else openArea(a.id, true);
     };
     dropPlantRef.current = (id, spot, fromArea, at) => {
       if (!place || !placeInput) return;
@@ -974,7 +979,7 @@ export function GardenMap(props: {
           </View>
           <Text style={text.small}>{!earlier || !later ? 'It can only move within its planting window for your postcode. ' : ''}Moving it later moves the crops after it in the same ground too.</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-            <Pressable onPress={() => props.onPlan(a.id)} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.goSoft }]}>
+            <Pressable onPress={() => openArea(a.id)} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 12, backgroundColor: T.goSoft }]}>
               <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.green }}>Open the {bed}</Text>
             </Pressable>
             <Pressable onPress={() => { place.setPlantings(plantings.filter(x => !ids.has(x.id))); setYearPick(null); setToast({ text: `Took the ${r.identity.names.au.toLowerCase()} out of the ${bed}.`, undo: plantings }); }}
@@ -1055,7 +1060,7 @@ export function GardenMap(props: {
   const sheet = plantMode ? planter : rulerBar ?? drawBar ?? (planOpen ? planSheet : adding
     ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea}
-      corner={corner} onRemoveCorner={() => { if (corner != null) { putArea(removeCorner(sel, corner)); setCorner(null); } }} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
+      corner={corner} onRemoveCorner={() => { if (corner != null) { putArea(removeCorner(sel, corner)); setCorner(null); } }} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => openArea(sel.id)} isLayout={props.layoutAreaId === sel.id}
       garden={drawn} lat={props.lat} casters={props.casters} extra={potExtra} /> : null);
 
   const canvasEl = (
@@ -1154,10 +1159,13 @@ export function GardenMap(props: {
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Text style={text.small}>{planting.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
-              {place && <ModeSwitch mode={canvasMode} onMode={m => { setCanvasMode(m); setYearPick(null); }} />}
+              {place && <ModeSwitch mode={canvasMode} onMode={m => { setCanvasMode(m); setYearPick(null); setOpenBed(null); }} />}
             </View>
           )} />
         <View style={{ flex: 1, flexDirection: 'row' }}>
+          {openBed && props.renderBed ? (
+            <View style={{ flex: 1 }}>{props.renderBed(openBed, () => setOpenBed(null))}</View>
+          ) : <>
           <ToolRail drawing={drawing?.kind ?? null} onDraw={k => (drawing?.kind === k ? setDrawing(null) : startDraw(k))}
             ruling={ruling} onRuler={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}
             under={planOpen} onUnder={openPlan} snaps={snaps} setSnaps={setSnaps} />
@@ -1177,6 +1185,7 @@ export function GardenMap(props: {
             {toastEl && detail !== plantsPanel && <View style={[card, { padding: 8 }]}>{toastEl}</View>}
             {detail}
           </View>
+          </>}
         </View>
         {ghost && place?.input.records[ghost.id] && (
           <View pointerEvents="none" style={{ position: 'absolute', left: ghost.x - 20, top: ghost.y - 20, width: 40, height: 40, borderRadius: 999, backgroundColor: T.goSoft, borderWidth: 2, borderColor: T.green }} />

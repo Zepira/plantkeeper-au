@@ -16,9 +16,10 @@ import { type ISODate, addDays, toDay } from '../domain/dates';
 import { type Area, type Garden, type History, KIND_WORD, type Pt, commit, halfSize, historyOf, redo, undo } from '../domain/gardenMap';
 import { nextCrops, startWithin } from '../domain/nextCrop';
 import {
-  type Footprint, type Planting, addSpot, footprints, growsAsPatch, inGround, isPinned, movePlant, northIn, picksOf, placeAt,
+  type Footprint, type Planting, addSpot, defaultPatch, footprints, growsAsPatch, inGround, isPinned, movePlant, northIn, picksOf, placeAt,
   removeSpot, resizePatch, spacingOf, togglePin,
 } from '../domain/plantings';
+import { type Closeness, alignTo, closeness, fillPoints, plantAll, rowOf } from '../domain/plantingTools';
 import type { PlantRecord } from '../domain/schema';
 import type { Climate } from '../domain/types';
 import { PlantGlyph } from './icons';
@@ -65,6 +66,8 @@ export function AreaEditor(props: {
   /** Harvests (M5): what a planting has given and should give, and logging one. */
   harvestInfo?: (plantingId: string) => HarvestInfo; onLog?: (plantingId: string, grams: number) => string | null; beginner?: boolean;
   onBack: () => void; onChoosePlants: () => void; onOpen: (plantId: string) => void;
+  /** Opened in place on the dashboard's garden page (one canvas): back goes to the whole garden. */
+  embedded?: boolean;
 }) {
   const { area, records, climate, today } = props;
   const { width: winW } = useWindowDimensions();
@@ -73,6 +76,11 @@ export function AreaEditor(props: {
   const all = hist.present;
   const [selected, setSelected] = useState<{ id: string; spot: number } | null>(null);
   const [placing, setPlacing] = useState<string | null>(null);
+  // Planting tools (U2): one plant at a time, a row dragged out, or the whole bed filled.
+  const [tool, setTool] = useState<'one' | 'row'>('one');
+  const [rowDraft, setRowDraft] = useState<Pt[] | null>(null);
+  // While a plant is dragged: how close it sits (amber, red) and the lines it's aligned to.
+  const [dragInfo, setDragInfo] = useState<{ close: Closeness; guides: { x?: number; y?: number } } | null>(null);
   const [day, setDay] = useState<ISODate>(today);
   const [note, setNote] = useState<string | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -113,8 +121,8 @@ export function AreaEditor(props: {
   const worst = useMemo(() => worstByPlanting(issues), [issues]);
 
   // Refs for the gesture callbacks.
-  const viewRef = useRef(view), shownRef = useRef(shown), selectedRef = useRef(selected), placingRef = useRef(placing), allRef = useRef(all), dayRef = useRef(day);
-  useEffect(() => { viewRef.current = view; shownRef.current = shown; selectedRef.current = selected; placingRef.current = placing; allRef.current = all; dayRef.current = day; });
+  const viewRef = useRef(view), shownRef = useRef(shown), selectedRef = useRef(selected), placingRef = useRef(placing), allRef = useRef(all), dayRef = useRef(day), toolRef = useRef(tool);
+  useEffect(() => { viewRef.current = view; shownRef.current = shown; selectedRef.current = selected; placingRef.current = placing; allRef.current = all; dayRef.current = day; toolRef.current = tool; });
 
   const zoom = useCallback((factor: number, at?: Pt) => setView(v => {
     const s = clampS(v.s * factor), px = at?.x ?? size.w / 2, py = at?.y ?? size.h / 2;
@@ -141,8 +149,27 @@ export function AreaEditor(props: {
     if (on !== dayRef.current) setNote(`${r.identity.names.au} goes in from ${short(on)}, its next planting time.`);
   }, [records, climate, area, change]);
 
+  /** A row or a fill: plants at these points, on the crop's next planting day from the day shown. */
+  const plantPoints = useCallback((r: PlantRecord, pts: Pt[]) => {
+    const on = startWithin(r, climate, dayRef.current, 52) ?? dayRef.current;
+    const list = allRef.current;
+    const made = plantAll(r, area, pts, on, list.map(x => x.id));
+    if (!made.length) { setNote(`No room for ${r.identity.names.au.toLowerCase()} there.`); return; }
+    change([...list, ...made]);
+    const n = made.reduce((k, p) => k + (p.patch ? 1 : p.count), 0);
+    const unit = growsAsPatch(r) ? (n === 1 ? 'patch' : 'patches') : (n === 1 ? 'plant' : 'plants');
+    setNote(`Put in ${n} ${r.identity.names.au.toLowerCase()} ${unit}${on !== dayRef.current ? ` from ${short(on)}, its next planting time` : ''}.`);
+    setPlacing(null);
+  }, [climate, area, change]);
+  const fill = useCallback(() => {
+    const r = records[placingRef.current ?? ''];
+    if (!r) return;
+    const on = startWithin(r, climate, dayRef.current, 52) ?? dayRef.current;
+    plantPoints(r, fillPoints(r, area, allRef.current, records, climate, on));
+  }, [records, climate, area, plantPoints]);
+
   /* ---------- One gesture: a patch's resize corner, a plant, or the ground ---------- */
-  type Target = { kind: 'ground' } | { kind: 'plant'; p: Planting; spot: number } | { kind: 'resize'; p: Planting };
+  type Target = { kind: 'ground' } | { kind: 'plant'; p: Planting; spot: number } | { kind: 'resize'; p: Planting } | { kind: 'row'; from: Pt };
   const target = useRef<Target>({ kind: 'ground' });
   const panned = useRef(0), panStart = useRef(view), downAt = useRef<Pt>({ x: 0, y: 0 });
   const [draft, setDraft] = useState<Planting | null>(null);
@@ -166,7 +193,14 @@ export function AreaEditor(props: {
   };
   const shaped = (t: Target, tx: number, ty: number): Planting | null => {
     const s = viewRef.current.s;
-    if (t.kind === 'plant') return movePlant(t.p, tx / s, ty / s, t.spot);
+    if (t.kind === 'plant') {
+      // Lined up with other plants' centres within 6 px, when it's close.
+      const moved = movePlant(t.p, tx / s, ty / s, t.spot);
+      const f = footprints(moved, records[t.p.plantId])[t.p.patch ? 0 : t.spot];
+      const centres = shownRef.current.flatMap(x => x.f.filter((_, i) => !(x.p.id === t.p.id && (x.p.patch || i === t.spot))).map(g => ({ x: g.x, y: g.y })));
+      const { at } = alignTo({ x: f.x, y: f.y }, centres, 6 / s);
+      return at.x !== f.x || at.y !== f.y ? movePlant(moved, at.x - f.x, at.y - f.y, t.spot) : moved;
+    }
     if (t.kind === 'resize' && t.p.patch) return resizePatch(t.p, records[t.p.plantId], t.p.patch.w + (2 * tx) / s, t.p.patch.h + (2 * ty) / s);
     return null;
   };
@@ -176,7 +210,8 @@ export function AreaEditor(props: {
     onBegin: e => {
       panned.current = 0;
       downAt.current = { x: e.x, y: e.y };
-      const t = targetAt(e.x, e.y);
+      const v = viewRef.current;
+      const t: Target = placingRef.current && toolRef.current === 'row' ? { kind: 'row', from: { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s } } : targetAt(e.x, e.y);
       target.current = t;
       if (t.kind === 'plant') setSelected({ id: t.p.id, spot: t.spot });
     },
@@ -187,9 +222,27 @@ export function AreaEditor(props: {
       if (t.kind === 'ground') {
         const v = panStart.current;
         setView({ ...v, ox: v.ox - e.translationX / v.s, oy: v.oy - e.translationY / v.s });
-      } else setDraft(shaped(t, e.translationX, e.translationY));
+      } else if (t.kind === 'row') {
+        // The pointer's own position: translation counts from when the drag starts, not from the press (P-28).
+        const r = records[placingRef.current ?? ''], v = viewRef.current;
+        if (r) setRowDraft(rowOf(r, area, t.from, { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }));
+      } else {
+        const d = shaped(t, e.translationX, e.translationY);
+        setDraft(d);
+        if (d && t.kind === 'plant') {
+          const f = footprints(d, records[d.plantId])[d.patch ? 0 : t.spot];
+          const others = shownRef.current.flatMap(x => x.f.filter((_, i) => !(x.p.id === d.id && (x.p.patch || i === t.spot))));
+          setDragInfo({ close: closeness(f, others, area), guides: alignTo({ x: f.x, y: f.y }, others.map(g => ({ x: g.x, y: g.y })), 0.5).guides });
+        }
+      }
     },
     onDeactivate: e => {
+      const t = target.current;
+      if (t.kind === 'row') {
+        const r = records[placingRef.current ?? ''], v = viewRef.current;
+        if (r) plantPoints(r, rowOf(r, area, t.from, { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s }));
+        return;
+      }
       const next = shaped(target.current, e.translationX, e.translationY);
       if (next && panned.current >= 4) change(allRef.current.map(p => (p.id === next.id ? next : p)));
     },
@@ -200,6 +253,8 @@ export function AreaEditor(props: {
       }
       target.current = { kind: 'ground' };
       setDraft(null);
+      setRowDraft(null);
+      setDragInfo(null);
     },
   });
   const pinchStart = useRef(view);
@@ -300,7 +355,7 @@ export function AreaEditor(props: {
 
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
-      <Header title={name} onBack={props.onBack} backLabel="Back to the garden map"
+      <Header title={name} onBack={props.onBack} backLabel={props.embedded ? 'Back to the whole garden' : 'Back to the garden map'}
         right={(
           <Pressable onPress={arrange} accessibilityRole="button" accessibilityLabel="Auto-arrange" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.green }]}>
             <MagicWand size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>Auto-arrange</Text>
@@ -327,18 +382,26 @@ export function AreaEditor(props: {
                 {shown.map(({ p, r, state, f }) => (draft?.id === p.id ? { p: draft, r, state, f: footprints(draft, r) } : { p, r, state, f })).map(({ p, r, state, f }) => f.map((fp, i) => (
                   <PlantMark key={`${p.id}-${i}`} fp={fp} r={r} view={view} state={state} count={p.patch ? p.count : undefined}
                     pinned={p.patch ? p.patch.pinned : !!p.spots?.[i]?.pinned}
-                    selected={selected?.id === p.id && (!!p.patch || selected.spot === i)} severity={worst[p.id]} />
+                    selected={selected?.id === p.id && (!!p.patch || selected.spot === i)}
+                    severity={draft?.id === p.id && dragInfo && (p.patch || selected?.spot === i) ? (dragInfo.close === 'clash' ? 'error' : dragInfo.close === 'tight' ? 'warning' : undefined) : worst[p.id]} />
                 )))}
                 {selectedPlanting?.patch && shown.some(x => x.p.id === selectedPlanting.id) && (() => {
                   const pp = (draft?.id === selectedPlanting.id ? draft : selectedPlanting).patch!;
                   const c = toScreen({ x: pp.x + pp.w / 2, y: pp.y + pp.h / 2 });
                   return <View pointerEvents="none" accessibilityLabel="Resize the patch" style={{ position: 'absolute', left: c.x - 12, top: c.y - 12, width: 24, height: 24, borderRadius: 6, backgroundColor: T.white, borderWidth: 2.5, borderColor: T.green }} />;
                 })()}
+                {dragInfo?.guides.x != null && <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: toScreen({ x: dragInfo.guides.x, y: 0 }).x, width: 1, backgroundColor: T.green }} />}
+                {dragInfo?.guides.y != null && <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: toScreen({ x: 0, y: dragInfo.guides.y }).y, height: 1, backgroundColor: T.green }} />}
+                {rowDraft && placing && records[placing] && rowDraft.map((pt, i) => {
+                  const r = records[placing], patch = growsAsPatch(r);
+                  const q = toScreen(pt), d = (patch ? defaultPatch(r, area).w : spacingOf(r)) * view.s;
+                  return <View key={i} pointerEvents="none" style={{ position: 'absolute', left: q.x - d / 2, top: q.y - d / 2, width: d, height: d, borderRadius: patch ? 6 : 9999, borderWidth: 2, borderStyle: 'dashed', borderColor: T.green, backgroundColor: T.goSoft }} />;
+                })}
                 <NorthArrow north={north} w={size.w} h={size.h} />
                 {placing && (
                   <View pointerEvents="none" style={{ position: 'absolute', left: 12, right: 12, top: 12, alignItems: 'center' }}>
                     <View style={{ backgroundColor: T.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
-                      <Text style={text.small}>Tap where the {records[placing]?.identity.names.au.toLowerCase()} goes</Text>
+                      <Text style={text.small}>{tool === 'row' ? `Drag a line for a row of ${records[placing]?.identity.names.au.toLowerCase()}` : `Tap where the ${records[placing]?.identity.names.au.toLowerCase()} goes`}</Text>
                     </View>
                   </View>
                 )}
@@ -361,6 +424,21 @@ export function AreaEditor(props: {
             <Pressable onPress={() => setNote(null)} accessibilityRole="button" accessibilityLabel={`${note} Dismiss`} style={{ marginHorizontal: 12, marginTop: 8, backgroundColor: T.card, borderRadius: 12, padding: 10 }}>
               <Text style={text.small}>{note}</Text>
             </Pressable>
+          )}
+          {placing && records[placing] && (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 8 }}>
+              <Text style={text.small}>{records[placing].identity.names.au}:</Text>
+              {([['one', 'One at a time'], ['row', 'A row']] as const).map(([k, label]) => (
+                <Pressable key={k} onPress={() => setTool(k)} accessibilityRole="radio" accessibilityState={{ selected: tool === k }}
+                  style={[chip, { height: 36, backgroundColor: tool === k ? T.green : T.card }]}>
+                  <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: tool === k ? T.white : T.ink }}>{label}</Text>
+                </Pressable>
+              ))}
+              <Pressable onPress={fill} accessibilityRole="button" style={[chip, { height: 36, backgroundColor: T.card }]}>
+                <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill the bed</Text>
+              </Pressable>
+              <Text style={text.small}>{tool === 'row' ? 'Drag across the bed: plants space themselves along it.' : 'Tap where it goes.'}</Text>
+            </View>
           )}
           <Scrubber day={day} today={today} setDay={setDay} />
           <Tray items={props.wants.filter(w => records[w.plantId]).map(w => ({ r: records[w.plantId], placed: placedCount[w.plantId] ?? 0, wanted: w.count }))} placing={placing}

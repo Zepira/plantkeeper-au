@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: beds open in place, and new planting tools
+
+- On a big screen, opening a bed ("Lay out plants here", or dropping a plant on it while planting) now opens it inside the garden page, with **back to the whole garden**, instead of going to a separate screen.
+- **Planting tools** when you pick a plant from the tray in a bed:
+  - **One at a time:** tap where it goes.
+  - **A row:** drag a line across the bed, and the plants space themselves along it.
+  - **Fill the bed:** as many as fit, clear of what's already growing then.
+- **While you drag a plant,** its circle turns amber when it's crowding a neighbour and red when it overlaps badly or leaves the bed, before you let go. It also catches into line with nearby plants, with a guide line.
+
 ## Unreleased: pot gardens you can manage
 
 - Select a pot garden on the map to see how many pots it holds, how many are planted, and how many more 30 cm pots would fit.
