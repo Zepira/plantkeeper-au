@@ -1,9 +1,11 @@
 import { type Want } from './arrange';
-import { type Area, type Pt, isPlanting, newId, overlaps, snap, toMap } from './gardenMap';
+import { type ISODate, toDay } from './dates';
+import { type Area, type Pt, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds, toPlace } from './placing';
-import { insideArea } from './plantings';
+import { inGround, insideArea } from './plantings';
 import type { Planting } from './plantings';
 import type { PlantRecord } from './schema';
+import type { Climate } from './types';
 
 /*
  * Pot gardens (R3 of the dashboard redesign; UX-PLAN §5c). A pot garden is a zone the person draws (a balcony, a back
@@ -128,3 +130,62 @@ export function bedForLeftovers(left: Record<string, number>, records: Record<st
 
 /** How many of the wants are still to plant from a day (for the prompt after filling). */
 export const stillLeft = (input: PlaceInput, wants: Want[]) => toPlace(wants, input.plantings, input.records, input.climate, input.from).filter(r => r.left > 0);
+
+/* ---------- Pot gardens (U3): what's in one, adding pots, resizing and emptying ---------- */
+
+/** The pots (and grow bags) standing in a pot garden: those whose centre is inside it. */
+export function potsIn(zone: Area, areas: Area[]): Area[] {
+  return areas.filter(a => (a.kind === 'pot' || a.kind === 'bag') && a.id !== zone.id && insideArea(zone, toLocal(zone, { x: a.x, y: a.y })));
+}
+
+/** How many more pots of a size would fit, packed from the north-west corner (stops counting at `most`). */
+export function roomFor(zone: Area, areas: Area[], diameterCm: number, most = 50): number {
+  let all = [...areas], n = 0;
+  while (n < most) {
+    const at = freeSpot(zone, diameterCm, all);
+    if (!at) break;
+    all = [...all, { id: `probe-${n}`, kind: 'pot', name: '', shape: 'circle', diameterCm, x: at.x, y: at.y, rotation: 0 }];
+    n += 1;
+  }
+  return n;
+}
+
+export interface ZoneSummary { pots: number; planted: number; room: number; roomSize: number }
+
+/** "14 pots, 9 planted, room for 3 more": pots with something growing in them on or after `day` count as planted. */
+export function zoneSummary(zone: Area, areas: Area[], plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate, roomSize = 30): ZoneSummary {
+  const pots = potsIn(zone, areas);
+  const planted = pots.filter(p => plantings.some(q => q.areaId === p.id && records[q.plantId] && toDay(inGround(q, records[q.plantId], climate).to) > toDay(day))).length;
+  return { pots: pots.length, planted, room: roomFor(zone, areas, roomSize), roomSize };
+}
+
+/** Add `count` empty pots of a size to a pot garden, packed from its north-west corner; fewer when it fills up. */
+export function addPots(zone: Area, areas: Area[], count: number, diameterCm: number): Area[] {
+  const added: Area[] = [];
+  const depthCm = Math.round(diameterCm * 0.8);
+  for (let k = 0; k < count; k += 1) {
+    const all = [...areas, ...added];
+    const at = freeSpot(zone, diameterCm, all);
+    if (!at) break;
+    added.push({ id: newId('pot', all.map(a => a.id)), kind: 'pot', name: '', shape: 'circle', diameterCm, depthCm, x: at.x, y: at.y, rotation: 0 });
+  }
+  return added;
+}
+
+/** The next standard pot size up (+1) or down (-1), deeper or shallower in step; null at either end. */
+export function resizePot(pot: Area, step: 1 | -1): Area | null {
+  const d = pot.diameterCm ?? 0;
+  const next = step > 0 ? POT_SIZES.find(s => s > d) : [...POT_SIZES].reverse().find(s => s < d);
+  if (next == null) return null;
+  const depth = pot.depthCm ? Math.round(pot.depthCm * (next / Math.max(1, d))) : Math.round(next * 0.8);
+  return { ...pot, diameterCm: next, depthCm: depth };
+}
+
+/** Empty a pot from a day: plantings not yet in go; ones growing are pulled out that day (kept for the harvest log). */
+export function emptyPot(potId: string, plantings: Planting[], day: ISODate): Planting[] {
+  return plantings.flatMap(p => {
+    if (p.areaId !== potId) return [p];
+    if (toDay(p.plantedOn) >= toDay(day)) return [];
+    return [{ ...p, removedOn: p.removedOn && toDay(p.removedOn) < toDay(day) ? p.removedOn : day }];
+  });
+}

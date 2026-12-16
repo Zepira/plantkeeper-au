@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: pot gardens you can manage
+
+- Select a pot garden on the map to see how many pots it holds, how many are planted, and how many more 30 cm pots would fit.
+- **Add pots:** pick how many and what size; they're packed in rows with room to reach between them, as many as fit.
+- **Its pots:** listed by plant or by size. Tap one to select it on the map.
+- Select a pot to make it **a size smaller or bigger**, or **empty it**: what's growing is pulled out from today and anything still to go in is dropped. To swap a plant, empty the pot and drag the new one on.
+- Fixed: after Make my garden, the big-screen garden page opened in a planting mode with no way out, so tapping a pot opened its bed editor instead of selecting it.
+
 ## Unreleased: Home
 
 - **Today is now Home.** It opens with a greeting and the season ("Summer in postcode 3178"), then four tiles you can tap:
