@@ -12,11 +12,12 @@ import {
   undo,
 } from '../domain/gardenMap';
 import { AreaSheet, AddAreaSheet } from './AreaSheet';
+import { PotExtras, PotGardenPanel } from './PotPanels';
 import type { Want } from '../domain/arrange';
 import type { SeasonSun } from '../domain/checkPlan';
 import { type ISODate, addDays, toDay } from '../domain/dates';
 import { type Fit, type PlaceInput, addToArea, bedFits, moveTo, takeOut, toPlace } from '../domain/placing';
-import { bedForLeftovers, fillGarden, potInZone } from '../domain/pots';
+import { addPots, bedForLeftovers, emptyPot, fillGarden, potInZone, resizePot, zoneSummary } from '../domain/pots';
 import type { Planting } from '../domain/plantings';
 import { type Casters, areaSun } from '../domain/shade';
 import { type PlanCorner, insidePlan, movePlan, placePlan, planCorners, planHeight, planToMap, resizePlan, scalePlan, turnNorth, turnPlan } from '../domain/planImage';
@@ -141,7 +142,8 @@ export function GardenMap(props: {
   const [corner, setCorner] = useState<number | null>(null);
   const setSelected = useCallback((id: string | null) => { setSelectedId(id); setCorner(null); }, []);
   const [adding, setAdding] = useState(false);
-  const [mode, setMode] = useState<'draw' | 'plant'>(props.startPlanting ? 'plant' : 'draw');
+  // The dashboard plants from the panel at any time, so it never opens in Plant your beds (it has no Done button there).
+  const [mode, setMode] = useState<'draw' | 'plant'>(props.startPlanting && !props.desk ? 'plant' : 'draw');
   const [armed, setArmed] = useState<string | null>(null);
   // The garden's year (Y2): the map or the year timeline, and the bar or gap picked on it.
   const [canvasMode, setCanvasMode] = useState<CanvasMode>('map');
@@ -1034,11 +1036,27 @@ export function GardenMap(props: {
     </View>
   ) : null;
 
+  // Pot gardens (U3): a pot garden's pots and adding more; a pot's size and emptying it.
+  const potExtra = !sel || !place ? null : sel.kind === 'pot garden' ? (
+    <PotGardenPanel zone={sel} areas={list} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} day={from}
+      summary={zoneSummary(sel, list, place.input.plantings, place.input.records, place.input.climate, from)}
+      onSelect={id => setSelected(id)}
+      onAddPots={(n, d) => {
+        const added = addPots(sel, list, n, d);
+        if (added.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(added.map(a => [a.id, a])) }));
+        return added.length;
+      }} />
+  ) : sel.kind === 'pot' && sel.shape === 'circle' ? (
+    <PotExtras pot={sel} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} day={from}
+      canUp={!!resizePot(sel, 1)} canDown={!!resizePot(sel, -1)}
+      onResize={step => { const next = resizePot(sel, step); if (next) putArea(next); }}
+      onEmpty={() => place.setPlantings(emptyPot(sel.id, place.input.plantings, from))} />
+  ) : null;
   const sheet = plantMode ? planter : rulerBar ?? drawBar ?? (planOpen ? planSheet : adding
     ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
     : sel ? <AreaSheet area={sel} clash={clashes.has(sel.id)} onChange={putArea}
       corner={corner} onRemoveCorner={() => { if (corner != null) { putArea(removeCorner(sel, corner)); setCorner(null); } }} onDelete={() => remove(sel.id)} onClose={() => setSelected(null)} onPlan={() => props.onPlan(sel.id)} isLayout={props.layoutAreaId === sel.id}
-      garden={drawn} lat={props.lat} casters={props.casters} /> : null);
+      garden={drawn} lat={props.lat} casters={props.casters} extra={potExtra} /> : null);
 
   const canvasEl = (
         <View style={{ flex: 1, margin: 12, marginTop: 0, borderRadius: 24, overflow: 'hidden', backgroundColor: T.sage }}>

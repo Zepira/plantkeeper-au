@@ -13,7 +13,7 @@ import { F, T, card, chip, round, text } from './theme';
  * height (and a tree can drop its leaves in winter); a bed shows the sun hours worked out from the map and the tall
  * plants in other beds (shade.ts), which can fill in its own sun hours.
  */
-export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan, garden, lat, casters, corner, onRemoveCorner }: {
+export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, onPlan, garden, lat, casters, corner, onRemoveCorner, extra }: {
   area: Area; clash: boolean; isLayout: boolean; onChange: (a: Area) => void; onDelete: () => void; onClose: () => void; onPlan: () => void;
   /** A drawn shape's picked corner, and taking it away. */
   corner?: number | null; onRemoveCorner?: () => void;
@@ -21,6 +21,8 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
   garden?: Garden; lat?: number;
   /** The tallest plant in each other planting area, for the shade it casts. */
   casters?: Casters;
+  /** More for this kind of area, at the top (a pot garden's pots, a pot's size and contents). */
+  extra?: React.ReactNode;
 }) {
   const planting = isPlanting(area);
   // Keep its shape: a new width brings the length along in proportion, and the other way round.
@@ -36,6 +38,7 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" style={round}><X size={18} color={T.ink} /></Pressable>
       </View>
       <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: 10 }}>
+        {extra}
         {clash && <Text style={[text.small, { color: T.red }]}>This overlaps another bed or pot. Move it, or make it smaller.</Text>}
         {isDrawn(area) && (
           <View style={{ gap: 6, backgroundColor: T.tile, borderRadius: 14, padding: 12 }}>

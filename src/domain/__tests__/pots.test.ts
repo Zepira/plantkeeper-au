@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { type Area, type Garden, overlaps } from '../gardenMap';
 import type { PlaceInput } from '../placing';
-import { POT_SIZES, bedForLeftovers, fillGarden, freeSpot, potFor } from '../pots';
+import { POT_SIZES, addPots, bedForLeftovers, emptyPot, fillGarden, freeSpot, potFor, potsIn, resizePot, roomFor, zoneSummary } from '../pots';
+import { addToArea } from '../placing';
 import { climateOf } from './climates';
 
 const MELB = climateOf('3000');
@@ -59,5 +60,44 @@ describe('pot gardens', () => {
     expect(bed.lengthCm).toBeGreaterThanOrEqual(120);
     expect(bed.lengthCm % 30).toBe(0);
     expect(bedForLeftovers({}, records)).toBeNull();
+  });
+});
+
+describe('managing a pot garden', () => {
+  const z = zone(300, 120);
+  it('adds pots by count and size until it fills, and counts the room left', () => {
+    const before = roomFor(z, [z], 40);
+    const added = addPots(z, [z], 3, 40);
+    expect(added).toHaveLength(3);
+    expect(potsIn(z, [z, ...added])).toHaveLength(3);
+    expect(roomFor(z, [z, ...added], 40)).toBe(before - 3);
+    const many = addPots(z, [z], 100, 40);
+    expect(many.length).toBe(before);
+    for (const a of many) for (const b of many) if (a !== b) expect(overlaps(a, b)).toBe(false);
+  });
+  it('sums up pots, planted ones and room for more', () => {
+    const pots = addPots(z, [z], 2, 40);
+    const res = addToArea(input([z, ...pots]), pots[0], 'basil', 1);
+    const s = zoneSummary(z, [z, ...pots], res.plantings, records, MELB, '2026-10-20');
+    expect(s).toMatchObject({ pots: 2, planted: 1, roomSize: 30 });
+    expect(s.room).toBeGreaterThan(0);
+  });
+  it('resizes a pot one standard size at a time, and stops at the ends', () => {
+    const pot: Area = { id: 'pot-1', kind: 'pot', name: '', shape: 'circle', diameterCm: 40, depthCm: 32, x: 0, y: 0, rotation: 0 };
+    expect(resizePot(pot, 1)).toMatchObject({ diameterCm: 45, depthCm: 36 });
+    expect(resizePot(pot, -1)).toMatchObject({ diameterCm: 35 });
+    expect(resizePot({ ...pot, diameterCm: 70 }, 1)).toBeNull();
+    expect(resizePot({ ...pot, diameterCm: 25 }, -1)).toBeNull();
+  });
+  it('empties a pot: plants still to go in are dropped, growing ones pulled out that day', () => {
+    const list = [
+      { id: 'a', areaId: 'pot-1', plantId: 'basil', method: 'seedling' as const, plantedOn: '2026-10-01', count: 1, spots: [{ x: 0, y: 0, pinned: false }] },
+      { id: 'b', areaId: 'pot-1', plantId: 'basil', method: 'seedling' as const, plantedOn: '2027-01-01', count: 1, spots: [{ x: 0, y: 0, pinned: false }] },
+      { id: 'c', areaId: 'pot-2', plantId: 'basil', method: 'seedling' as const, plantedOn: '2026-10-01', count: 1, spots: [{ x: 0, y: 0, pinned: false }] },
+    ];
+    const out = emptyPot('pot-1', list, '2026-12-16');
+    expect(out.map(p => p.id)).toEqual(['a', 'c']);
+    expect(out[0].removedOn).toBe('2026-12-16');
+    expect(out[1].removedOn).toBeUndefined();
   });
 });
