@@ -66,6 +66,7 @@ import { WhatYouNeed } from './src/ui/WhatYouNeed';
 import { Doors } from './src/ui/Doors';
 import { type Proposal, makeGarden } from './src/domain/whatYouNeed';
 import { shoppingList } from './src/domain/shed';
+import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
 
 type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need' | 'doors';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
@@ -92,8 +93,8 @@ const STORAGE = new Set(MODEL_DATA.baselines.foods.filter(f => f.storage).map(f 
 const todayISO = () => new Date().toLocaleDateString('en-CA');
 
 /** Only what belongs in the saved plan document (the rules refuse anything else). */
-const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback, shed }: Local): SavedPlan =>
-  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback, shed }));
+const toSaved = ({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback, shed, costs }: Local): SavedPlan =>
+  JSON.parse(JSON.stringify({ name, postcode, garden, selected, counts, prices, answers, stagger, gardenId, areaId, placed, learned, feedback, shed, costs }));
 
 /**
  * Moves on from a screen that can't be shown, such as a bed, plant or lesson that no longer exists, or a garden
@@ -557,11 +558,23 @@ export default function App() {
     case 'doors':
       screen = <Doors onMap={() => go(current ? 'map' : 'gardens')} onNeed={() => go('need')} onLater={() => go('start')} />;
       break;
-    case 'shed':
+    case 'shed': {
       if (!current) { screen = redirect('gardens'); break; }
-      screen = <Shed gardenName={current.name} items={shedItems} got={plan.shed ?? []} onGarden={() => go('map')}
+      const costs = plan.costs ?? [];
+      const harvested = harvestSavings(gardenExtras?.harvests ?? [], recordsById, plan.prices ?? {}, '2000-01-01');
+      const toCome = climate ? valueToCome(gardenPlantings, recordsById, climate, plan.prices ?? {}, today) : [];
+      const spentAud = spent(costs);
+      const shedMoney = {
+        costs, spentAud, saved: harvested, toComeAud: toCome.reduce((n, c) => n + c.aud, 0), records: recordsById, today,
+        breakEven: breakEven(spentAud, (harvested.low + harvested.high) / 2, toCome, today), best: bestValue(toCome),
+        onItemCost: (key: string, label: string, aud: number | null) => setPlan(p => ({ ...p, costs: setItemCost(p.costs ?? [], key, label, aud, today) })),
+        onAdd: (label: string, aud: number) => setPlan(p => ({ ...p, costs: [...(p.costs ?? []), { id: newCostId((p.costs ?? []).map(c => c.id)), label, aud, date: today }].slice(-300) })),
+        onRemove: (id: string) => setPlan(p => ({ ...p, costs: (p.costs ?? []).filter(c => c.id !== id) })),
+      };
+      screen = <Shed gardenName={current.name} items={shedItems} got={plan.shed ?? []} onGarden={() => go('map')} money={shedMoney}
         onToggle={key => setPlan(p => { const had = new Set(p.shed ?? []); if (had.has(key)) had.delete(key); else had.add(key); return { ...p, shed: [...had].slice(-500) }; })} />;
       break;
+    }
     case 'need':
       screen = <WhatYouNeed estimate={family?.estimate ?? null} records={recordsById} climate={climate} today={todayISO()} space={answers.space}
         onFoods={() => go('settings')} onBack={() => go(current ? 'plan' : 'start')} making={making} onMake={makeMyGarden} />;

@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: costs and savings
+
+- The Shed has a **Costs and savings** card:
+  - What you've **spent**: type a cost beside any ticked item, or add your own ("Hose fittings").
+  - What you've **picked so far** at shop prices, and what this year's plantings should **still give**.
+  - **When it pays for itself**, from the value picked so far and to come.
+  - The **best value for the room**: crops by dollars per square metre.
+- Values use the prices you pay where you've set them, otherwise rough shop prices, and draft yield figures.
+
 ## Unreleased: beds open in place, and new planting tools
 
 - On a big screen, opening a bed ("Lay out plants here", or dropping a plant on it while planting) now opens it inside the garden page, with **back to the whole garden**, instead of going to a separate screen.
