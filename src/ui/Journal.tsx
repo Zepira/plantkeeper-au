@@ -36,7 +36,7 @@ export function Journal(props: {
     if (!err) setDraft('');
   };
   return (
-    <Page title={`Journal: ${props.gardenName}`} onBack={props.onBack} backLabel="Back to Today">
+    <Page title={`Journal: ${props.gardenName}`} onBack={props.onBack} backLabel="Back to Home">
       {props.areas.length > 0 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {opt('Whole garden', !areaId, () => setAreaId(undefined))}

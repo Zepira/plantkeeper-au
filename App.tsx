@@ -29,11 +29,13 @@ import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleSt
 import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
-import { type HarvestEntry, calibrate, forecastPlanting, harvestSummary, loggedFor, makeHarvest } from './src/domain/harvests';
+import { type HarvestEntry, calibrate, forecastPlanting, harvestSummary, loggedFor, makeHarvest, weightWords } from './src/domain/harvests';
+import { addDays, daysBetween } from './src/domain/dates';
+import { seasonOf } from './src/domain/seasonPlan';
 import { type LearnDoc, course, howToFor, setLearned } from './src/domain/learn';
 import { type Tip, tipsFor } from './src/domain/tips';
 import type { Climate, Plant } from './src/domain/types';
-import type { Prices } from './src/domain/value';
+import { type Prices, harvestSavings, roughly } from './src/domain/value';
 import { isOwn } from './src/domain/userPlants';
 import { weekClimate } from './src/domain/windows';
 import { AreaEditor } from './src/ui/AreaEditor';
@@ -587,6 +589,23 @@ export default function App() {
         break;
       }
       const docs = gardenExtras.tasks;
+      // Home (U1): the season, and tiles for what's been picked, what it saved, your veg and the Shed.
+      const sw = seasonOf(climate, today);
+      const daysLeft = daysBetween(today, sw.end);
+      const picked = harvestSummary(gardenExtras.harvests, gardenPlantings, recordsById, climate, today);
+      const saved = harvestSavings(gardenExtras.harvests, recordsById, plan.prices ?? {}, addDays(today, -365));
+      const toGet = shedItems.filter(i => !(plan.shed ?? []).includes(i.key)).length;
+      const beginner = answers.experience === 'none';
+      const home = {
+        season: `${sw.id[0].toUpperCase()}${sw.id.slice(1)} in ${placeShort}${daysLeft > 0 && daysLeft < 21 ? `, ${daysLeft} days to go` : ''}.`,
+        tip: tips[0] ? { title: tips[0].title, body: tips[0].body } : undefined,
+        tiles: [
+          { label: 'Picked', value: picked.total ? weightWords(picked.total) : 'Nothing yet', sub: 'In the last 12 months', onPress: () => go('harvests') },
+          { label: 'Saved', value: saved.high > 0 ? roughly(saved) : '$0', sub: saved.mine ? 'At the prices you pay' : 'At rough shop prices', onPress: () => go('harvests') },
+          ...(familyPicture ? [{ label: 'Your veg', value: ((w: string) => w[0].toUpperCase() + w.slice(1))(coverageWords(familyPicture.coverage.veg, beginner)), sub: 'Of what your family eats', onPress: () => go('family') }] : []),
+          { label: 'Shed', value: toGet ? `${toGet} to get` : 'All set', sub: 'Plants, pots and mix', onPress: () => go('shed') },
+        ],
+      };
       screen = (
         <Today gardenName={current.name} list={jobs} records={recordsById} areas={plantingAreas} today={today} empty={!gardenPlantings.length}
           notes={[...gardenExtras.journal].sort((a, b) => (a.id < b.id ? 1 : -1))}
@@ -598,7 +617,7 @@ export default function App() {
           onAddNote={t => { addNote({ text: t }); }} onJournal={() => go('journal')}
           onGarden={() => go('map')} onStart={() => go('start')} onSettings={() => go('settings')}
           howTo={(j: Job) => { const d = howToFor(LEARN, j.kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc}
-          harvestInfo={harvestInfo} onLog={addHarvest} onHarvests={() => go('harvests')} beginner={answers.experience === 'none'} />
+          harvestInfo={harvestInfo} onLog={addHarvest} onHarvests={() => go('harvests')} beginner={beginner} home={home} />
       );
       break;
     }

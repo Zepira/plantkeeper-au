@@ -2,6 +2,16 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Home
+
+- **Today is now Home.** It opens with a greeting and the season ("Summer in postcode 3178"), then four tiles you can tap:
+  - **Picked:** how much you've picked in the last 12 months.
+  - **Saved:** what that would have cost at the shop, at the prices you pay, or rough shop prices if you haven't set any.
+  - **Your veg:** how much of your family's vegetables the garden covers.
+  - **Shed:** how many things are still to get.
+- Jobs, ready to pick and the week ahead are as before, with a tip for the season beside them.
+- The sidebar and phone tabs now read **Home, Garden, Grow, Shed, Learn** (Plan is now Grow).
+
 ## Unreleased: the picture view
 
 - The garden page on a big screen has a third view, **Picture**, beside Map and Year. It shows the garden as it looks in the month picked:

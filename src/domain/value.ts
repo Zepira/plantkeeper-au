@@ -63,3 +63,22 @@ export function setPrice(prices: Prices, plantId: string, price: Omit<UserPrice,
   else next[plantId] = { ...price, aud: Math.round(price.aud * 100) / 100, updatedOn: today };
   return next;
 }
+
+/**
+ * What the harvests logged since `from` would have cost at the shop: each entry's weight at its plant's price (theirs,
+ * or our rough range). Entries for plants without a price are left out and counted.
+ */
+export function harvestSavings(entries: { date: string; plantId: string; grams: number }[], records: Record<string, PlantRecord>, prices: Prices, from: string):
+  { low: number; high: number; mine: boolean; unpriced: number } {
+  let low = 0, high = 0, unpriced = 0, mine = false;
+  for (const e of entries) {
+    if (e.date < from) continue;
+    const r = records[e.plantId];
+    const p = r ? pricePerKg(r, prices) : null;
+    if (!p) { unpriced += 1; continue; }
+    low += (e.grams / 1000) * p.low;
+    high += (e.grams / 1000) * p.high;
+    mine ||= p.mine;
+  }
+  return { low, high, mine, unpriced };
+}

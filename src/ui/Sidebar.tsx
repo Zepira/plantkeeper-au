@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { Basket, BookOpen, CheckSquare, Gear, House, MapTrifold, Plant as PlantIcon, SignOut, Users } from 'phosphor-react-native';
+import { Basket, BookOpen, Gear, House, HouseSimple, MapTrifold, Plant as PlantIcon, SignOut, Users } from 'phosphor-react-native';
 
 import type { Tab } from './Tabs';
 import { F, T, text } from './theme';
@@ -49,9 +49,9 @@ export function Sidebar(props: {
             {!!props.gardenName && <Text style={text.small} numberOfLines={1}>{props.gardenName}{props.place ? ` · ${props.place}` : ''}</Text>}
           </View>
         </View>
-        {item('today', 'Today', CheckSquare, props.on === 'today' && !props.link, () => props.onTab('today'), props.badge)}
+        {item('today', 'Home', HouseSimple, props.on === 'today' && !props.link, () => props.onTab('today'), props.badge)}
         {item('garden', 'Garden', MapTrifold, props.on === 'garden' && props.link !== 'gardens', () => props.onTab('garden'))}
-        {item('plan', 'Plan', PlantIcon, props.on === 'plan' && props.link !== 'family' && props.link !== 'shed', () => props.onTab('plan'))}
+        {item('plan', 'Grow', PlantIcon, props.on === 'plan' && props.link !== 'family' && props.link !== 'shed', () => props.onTab('plan'))}
         {item('shed', 'Shed', Basket, props.link === 'shed', () => props.onLink('shed'))}
         {item('learn', 'Learn', BookOpen, props.on === 'learn', () => props.onTab('learn'))}
         <View style={{ height: 1, backgroundColor: T.hair, marginVertical: 12 }} />

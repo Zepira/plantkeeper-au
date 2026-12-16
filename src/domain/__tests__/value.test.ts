@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { PlantRecord } from '../schema';
-import { pricePerKg, roughly, savingsAud, setPrice } from '../value';
+import { harvestSavings, pricePerKg, roughly, savingsAud, setPrice } from '../value';
 import { TOMATO, TOMATO_IN } from './fixtures';
 
 const withRetail = (retailAud: unknown) => PlantRecord.parse({ ...TOMATO_IN, value: { band: 'high', retailAud } });
@@ -44,5 +44,17 @@ describe('setPrice', () => {
     expect(setPrice(p, 'tomato', null, '2026-12-13')).toEqual({});
     expect(setPrice(p, 'tomato', { aud: 0, per: 'kg' }, '2026-12-13')).toEqual({});
     expect(setPrice(p, 'tomato', { aud: 5000, per: 'kg' }, '2026-12-13')).toEqual({});
+  });
+});
+
+describe('harvestSavings', () => {
+  it('prices each harvest since a day, and counts those it can\'t price', () => {
+    const entries = [
+      { date: '2026-12-01', plantId: 'tomato', grams: 2000 },
+      { date: '2026-12-05', plantId: 'tomato', grams: 500 },
+      { date: '2025-01-01', plantId: 'tomato', grams: 9000 },
+      { date: '2026-12-06', plantId: 'mystery', grams: 100 },
+    ];
+    expect(harvestSavings(entries, { tomato: PER_KG }, {}, '2026-01-01')).toEqual({ low: 15, high: 30, mine: false, unpriced: 1 });
   });
 });

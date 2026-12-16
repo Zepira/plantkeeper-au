@@ -35,7 +35,7 @@ export function Harvests(props: {
   const [pick, setPick] = useState<string | null>(null);
   const chosen = props.growing.find(g => g.planting.id === pick);
   return (
-    <Page title="Harvests" onBack={props.onBack} backLabel="Today">
+    <Page title="Harvests" onBack={props.onBack} backLabel="Home">
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Basket size={22} color={T.green} /><Text style={text.h2}>{props.gardenName}</Text></View>
         <Text style={text.serif}>{s.total ? `${weightWords(s.total)} picked` : 'Nothing picked yet'}</Text>
