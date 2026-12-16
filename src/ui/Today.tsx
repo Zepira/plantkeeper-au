@@ -31,6 +31,8 @@ export function Today(props: {
   howTo?: (j: Job) => { key: string; title: string } | undefined; onHowTo?: (key: string) => void;
   /** Harvests (M5): what's been picked and expected, logging one, and the harvests page. */
   harvestInfo?: (plantingId: string) => HarvestInfo; onLog?: (plantingId: string, grams: number) => string | null; onHarvests?: () => void; beginner?: boolean;
+  /** Home (U1): the season line, the tiles (picked, saved, your veg, the Shed) and one tip. */
+  home?: { season: string; tiles: HomeTile[]; tip?: { title: string; body: string } };
 }) {
   const { list } = props;
   const { width } = useWindowDimensions();
@@ -43,7 +45,7 @@ export function Today(props: {
       how={props.howTo?.(j)} onHow={props.onHowTo} />
   );
   return (
-    <Page title="Today" wide
+    <Page title="Home" wide
       right={(
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Account compact={width < 480} />
@@ -51,6 +53,17 @@ export function Today(props: {
           <Pressable onPress={props.onSettings} style={round} accessibilityRole="button" accessibilityLabel="Settings: about us"><GearSix size={20} color={T.ink} /></Pressable>
         </View>
       )}>
+      {props.home && (
+        <View style={{ gap: 4 }}>
+          <Text style={text.serif} accessibilityRole="header">{greeting()}</Text>
+          <Text style={text.muted}>{props.home.season}</Text>
+        </View>
+      )}
+      {props.home && props.home.tiles.length > 0 && (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+          {props.home.tiles.map(t => <Tile key={t.label} tile={t} wide={width >= 900} />)}
+        </View>
+      )}
       <Text style={text.muted}>
         {props.empty ? `${props.gardenName}: nothing planted yet.` : open ? `${open} job${open === 1 ? '' : 's'} this week in ${props.gardenName}.` : `Nothing due this week in ${props.gardenName}.`}
         {list.doneThisWeek > 0 ? ` ${list.doneThisWeek} done in the last 7 days.` : ''}
@@ -94,10 +107,35 @@ export function Today(props: {
           <Plus size={18} color={T.green} /><Text style={{ fontFamily: F.medium, fontSize: 15, lineHeight: 20, color: T.green }}>Add a job of your own</Text>
         </Pressable>
       )}
+      {props.home?.tip && (
+        <Card>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Lightbulb size={20} color={T.green} /><Text style={text.label}>A tip for now</Text></View>
+          <Text style={text.strong}>{props.home.tip.title}</Text>
+          <Text style={text.body}>{props.home.tip.body}</Text>
+        </Card>
+      )}
       <JournalBox notes={props.notes} onAdd={props.onAddNote} onOpen={props.onJournal} />
       <Unverified note="jobs come from draft plant details" />
       </>} />
     </Page>
+  );
+}
+
+/** A small tile on Home: a figure and a line, opening its page. */
+export interface HomeTile { label: string; value: string; sub?: string; onPress?: () => void }
+const greeting = () => {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+};
+function Tile({ tile, wide }: { tile: HomeTile; wide: boolean }) {
+  return (
+    <Pressable onPress={tile.onPress} disabled={!tile.onPress} accessibilityRole={tile.onPress ? 'button' : undefined}
+      accessibilityLabel={`${tile.label}: ${tile.value}${tile.sub ? `, ${tile.sub}` : ''}`}
+      style={{ flexBasis: wide ? 0 : '46%', flexGrow: 1, minWidth: 150, backgroundColor: T.card, borderRadius: 20, padding: 16, gap: 2 }}>
+      <Text style={text.label}>{tile.label}</Text>
+      <Text style={[text.h2, { color: T.green }]}>{tile.value}</Text>
+      {tile.sub ? <Text style={text.small}>{tile.sub}</Text> : null}
+    </Pressable>
   );
 }
 

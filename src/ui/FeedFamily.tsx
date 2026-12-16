@@ -41,7 +41,7 @@ export function FeedFamily(props: {
   const [how, setHow] = useState(false);
   const who = props.household.assumed ? 'Two adults, as you haven\'t said who\'s at home' : `${props.household.people} ${props.household.people === 1 ? 'person' : 'people'}`;
   return (
-    <Page title="Feed my family" onBack={props.onBack} backLabel="Plan">
+    <Page title="Feed my family" onBack={props.onBack} backLabel="Grow">
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <UsersThree size={20} color={T.green} />

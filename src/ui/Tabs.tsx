@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { BookOpen, CheckSquare, MapTrifold, Plant as PlantIcon } from 'phosphor-react-native';
+import { BookOpen, HouseSimple, MapTrifold, Plant as PlantIcon } from 'phosphor-react-native';
 
 import { F, T } from './theme';
 
@@ -28,9 +28,9 @@ export function Tabs({ on, go, badge }: { on: Tab | null; go: (t: Tab) => void; 
   };
   return (
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: T.hair, backgroundColor: T.card }}>
-      {item('today', 'Today', CheckSquare)}
+      {item('today', 'Home', HouseSimple)}
       {item('garden', 'Garden', MapTrifold)}
-      {item('plan', 'Plan', PlantIcon)}
+      {item('plan', 'Grow', PlantIcon)}
       {item('learn', 'Learn', BookOpen)}
     </View>
   );
