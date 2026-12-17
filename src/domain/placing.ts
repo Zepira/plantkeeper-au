@@ -91,10 +91,13 @@ const FIT: Partial<Record<PlanIssueCode, (i: PlanIssue) => string>> = {
 };
 const NO_FIT: Record<NoFit, string> = { 'no room': 'Full', climate: "Can't grow here then", container: 'Pot too small', 'unknown plant': 'Unknown plant' };
 
+/** How a plant is tried in an area: auto-arranged (addToArea), or on the bed's grid in the planner (fitsOnGrid). */
+export type TryIn = (input: PlaceInput, area: Area, plantId: string, count: number) => { plantings: Planting[]; added: Planting[]; units: number; why?: NoFit };
+
 /** How well one area suits putting `count` more of a plant in. */
-export function fitOf(input: PlaceInput, area: Area, plantId: string, count: number): Fit {
+export function fitOf(input: PlaceInput, area: Area, plantId: string, count: number, tryIn: TryIn = addToArea): Fit {
   if (!isPlanting(area)) return { level: 'no', reason: '', room: 0 };
-  const tried = addToArea(input, area, plantId, Math.max(1, count));
+  const tried = tryIn(input, area, plantId, Math.max(1, count));
   if (!tried.units) return { level: 'no', reason: NO_FIT[tried.why ?? 'no room'], room: 0 };
   const ids = new Set(tried.added.map(p => p.id));
   const issues = checkPlan({ garden: input.garden, plantings: tried.plantings, records: input.records, climate: input.climate, household: input.household, today: input.from, sun: input.sun })
@@ -113,8 +116,8 @@ export function fitOf(input: PlaceInput, area: Area, plantId: string, count: num
 }
 
 /** How well every planting area suits a crop, by area id. */
-export function bedFits(input: PlaceInput, plantId: string, count: number): Record<string, Fit> {
-  return Object.fromEntries(Object.values(input.garden.areas).filter(isPlanting).map(a => [a.id, fitOf(input, a, plantId, count)]));
+export function bedFits(input: PlaceInput, plantId: string, count: number, tryIn: TryIn = addToArea): Record<string, Fit> {
+  return Object.fromEntries(Object.values(input.garden.areas).filter(isPlanting).map(a => [a.id, fitOf(input, a, plantId, count, tryIn)]));
 }
 
 const RANK = { good: 2, ok: 1, no: 0 } as const;

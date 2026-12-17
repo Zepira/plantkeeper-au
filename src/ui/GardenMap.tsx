@@ -34,7 +34,7 @@ import { canPickPlan } from './planFile';
 import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type MonthPlanting, PlannerPanel, type PlannerRow, type SuggestedRow } from './PlannerPanel';
 import { PlantSprite } from './icons';
-import { dropInBed, dropInPots, planRows, setPlanted, startDay, stateOf } from '../domain/planner';
+import { dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, startDay, stateOf } from '../domain/planner';
 import { monthLists } from '../domain/picture';
 import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
@@ -678,9 +678,9 @@ export function GardenMap(props: {
     props.onSetCount?.(plantId, (row?.wanted ?? 0) + 1);
     return 1;
   };
-  const fits = useMemo<Record<string, Fit> | null>(() => (placing && armed && placeInput ? bedFits(placeInput, armed, Math.max(1, leftOf(armed))) : null),
+  const fits = useMemo<Record<string, Fit> | null>(() => (placing && armed && placeInput ? (isPlanner ? fitsOnGrid : bedFits)(placeInput, armed, Math.max(1, leftOf(armed))) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [placing, armed, placeInput, rows, sRows]);
+    [placing, armed, placeInput, rows, sRows, isPlanner]);
   const nameOf = (id: string) => place?.input.records[id]?.identity.names.au ?? id;
   const howMany = (id: string, n: number) => {
     const r = place?.input.records[id];
