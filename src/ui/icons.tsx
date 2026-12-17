@@ -42,3 +42,13 @@ export function PlantTile({ plant, size = 40 }: { plant: Plant; size?: number })
     </View>
   );
 }
+
+/**
+ * A plant drawn in its bed on the planner (ADR 0013): its illustration at its stage when it has one; otherwise a sprout
+ * while it's a seedling and its own icon once it's grown.
+ */
+export function PlantSprite({ id, variantOf, size, color, seedling }: { id: string; variantOf?: string; size: number; color: string; seedling: boolean }) {
+  if (artOf(id, variantOf, seedling ? 'seedling' : 'full')) return <PlantArt id={id} variantOf={variantOf} size={size} stage={seedling ? 'seedling' : 'full'} />;
+  if (seedling) return <PlantIcon size={size} color={color} weight="regular" />;
+  return <PlantGlyph id={id} variantOf={variantOf} size={size} color={color} weight="bold" />;
+}

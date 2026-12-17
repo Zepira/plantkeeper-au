@@ -2,6 +2,25 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Grow is the planner
+
+On a big screen, **Garden** is now for the layout and **Grow** is where you plan what to grow (ADR 0013).
+
+- **Garden** shows your beds, pots, pot gardens, house, sheds, paths, fences and trees, with the aerial photo or traced plan, the ruler and the sun map. Plants no longer show there. **Plan what to grow** takes you to Grow.
+- **Grow** opens on your beds a month at a time, without the photo underneath. Pick a month under the beds:
+  - Plants show at their stage: a small sprout while young, the plant once grown, with a dot when it's flowering or ready to pick. Each plant will show its illustration once it has one.
+  - Plants only planned are faded with a dashed edge; planted ones are solid.
+  - **Beds / Year** switches to the year timeline (it moved here from Garden).
+- The panel beside the beds lists:
+  - **Still to place** and **All placed**: how many of each plant you want, how many are planned and how many are planted.
+  - **Suggested for your family**: what to grow, with how many plants and about how many kg a year, from your household's answers. Choose a taste, about half or as much as you can.
+  - **Add another plant** from the plant library.
+  - **In the garden** that month: tick each planting once it's in the ground. One whose day has passed without a tick says "Due: is it in?".
+- **Drag a plant onto a bed** (or pick it up and tap the bed): what you still need goes in on the bed's 10 cm grid at the plant's spacing, nearest where you dropped it, as many as fit. If it can't go in during the month shown, it's planned for its next planting time, and the message says when.
+- **Drop a plant on a pot garden** and each plant gets its own new pot, sized for that plant.
+- The Picture view's shadows by time of day are gone; the sun map on Garden still shows sun hours. Its to-pick and in-flower lists are in the planner's panel.
+- On a phone, Grow is as before for now.
+
 ## Unreleased: ready for illustrations
 
 - Plants can now have illustrations. Where a plant has one, its tile shows it; everywhere else shows the icon as before. None are in yet: `docs/ILLUSTRATIONS.md` has the style, a prompt for each of the 57 food plants, and how to add them.

@@ -32,22 +32,27 @@ import { DrawBar, type DrawTool } from './DrawBar';
 import { PlanSheet } from './PlanSheet';
 import { canPickPlan } from './planFile';
 import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
-import { type FollowUp, type PanelRow, PlantsPanel } from './PlantsPanel';
+import { type MonthPlanting, PlannerPanel, type PlannerRow, type SuggestedRow } from './PlannerPanel';
+import { PlantSprite } from './icons';
+import { dropInBed, dropInPots, planRows, setPlanted, startDay, stateOf } from '../domain/planner';
+import { monthLists } from '../domain/picture';
+import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
-import { MonthLists, PictureView } from './PictureView';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
 import { planYear } from '../domain/planYear';
 import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
-import { followOn } from '../domain/arrange';
-import { nextCrops, startWithin } from '../domain/nextCrop';
-import { inGround } from '../domain/plantings';
+import { inGround, overlapsInTime } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
 import { Button, Header } from './kit';
 import { F, SANS, SANS_SEMI, T, card, chip, round, text } from './theme';
 
 /*
+ * On the dashboard this canvas is two pages (ADR 0013): the Garden page's layout (purpose 'layout': drawing, the photo,
+ * the sun map; no plants) and Grow's planner (purpose 'plan': the beds a month at a time with no photo, plants drawn at
+ * their stage, the planner's panel, and plants dragged onto beds on a 10 cm grid or into new pots in a pot garden).
+ *
  * The garden map (M1): the whole garden to scale, north up. Drag an area to move it (it snaps to 10 cm and to other
  * areas' edges), drag a corner to resize, drag the round handle to turn it, tap it for exact sizes. Pan with one
  * finger on empty ground (or the mouse), pinch or scroll to zoom. Undo and redo; arrow keys nudge on the web.
@@ -78,6 +83,8 @@ import { F, SANS, SANS_SEMI, T, card, chip, round, text } from './theme';
  * length the person knows, and the picture stretches so that length is true (planImage.ts). The sheet also turns north.
  */
 
+const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
 interface View2 { s: number; ox: number; oy: number } // pixels per cm, and the map point (cm) at the canvas's top-left
 const MIN_S = 0.05, MAX_S = 4;
 const clampS = (s: number) => Math.min(MAX_S, Math.max(MIN_S, s));
@@ -104,6 +111,8 @@ export interface MiniPlant {
   x: number; y: number; w: number; h: number; round: boolean; colour?: string;
   /** The planting it belongs to, which of its plants it is, and its name (to drag it to another bed, or out). */
   id?: string; spot?: number; name?: string;
+  /** The planner (ADR 0013): which plant, its stage in the month shown, and whether it's been ticked planted. */
+  plantId?: string; variantOf?: string; stage?: 'seedling' | 'grown' | 'flowering' | 'picking'; planted?: boolean;
 }
 
 export function GardenMap(props: {
@@ -131,6 +140,15 @@ export function GardenMap(props: {
   catalogue?: PlantRecord[];
   onAddPlant?: (id: string) => void;
   onSetCount?: (id: string, n: number) => void;
+  /**
+   * On the dashboard (ADR 0013): 'layout' is the Garden page (beds and structures only, no plants); 'plan' is Grow's
+   * planner (the beds a month at a time with no photo underneath, plants dragged in from the panel). Phones ignore it.
+   */
+  purpose?: 'layout' | 'plan';
+  /** Layout: go to the planner. Plan: go to the layout. */
+  onSwitch?: () => void;
+  /** The planner: what's suggested for the family, how much of it to aim for, and adding a suggestion to the plan. */
+  planner?: { suggested: SuggestedRow[] | null; ambition: Ambition; onAmbition: (a: Ambition) => void; onAccept: (id: string, count: number) => void };
   /** The plan image to trace over (ADR 0011): its URL once loaded, and storing or removing a picture. */
   planImage?: { url: string | null; pick: () => Promise<{ path: string; pxW: number; pxH: number } | null>; remove: (path: string) => void };
 }) {
@@ -202,6 +220,8 @@ export function GardenMap(props: {
   const pinTapRef = useRef<(p: Pt) => void>(() => undefined), saveSiteRef = useRef<(s: Site | undefined) => void>(() => undefined);
   const finishPenRef = useRef<() => void>(() => undefined);
   const tapBedRef = useRef<(a: Area) => void>(() => undefined);
+  // The planner (ADR 0013): taps and drags go to plants and beds; nothing on the map moves.
+  const plannerRef = useRef(false);
   const placeRef = useRef(props.place);
   const shownPlantsRef = useRef<Record<string, MiniPlant[]> | undefined>(undefined);
   useEffect(() => { placeRef.current = props.place; });
@@ -283,6 +303,11 @@ export function GardenMap(props: {
   const dropPlantRef = useRef<(id: string, spot: number, from: Area, at: Pt) => void>(() => undefined);
   const HIT = 22; // px around a handle that counts as pressing it
 
+  /** The plant drawn under a map point in an area, if any. */
+  const plantHit = (a: Area, at: Pt, s: number) => {
+    const l = toLocal(a, at);
+    return (shownPlantsRef.current?.[a.id] ?? []).find(m => m.id && (m.round ? Math.hypot(l.x - m.x, l.y - m.y) <= Math.max(m.w / 2, 10 / s) : Math.abs(l.x - m.x) <= m.w / 2 && Math.abs(l.y - m.y) <= m.h / 2));
+  };
   const targetAt = (sx: number, sy: number): Target => {
     const v = viewRef.current;
     const at = { x: v.ox + sx / v.s, y: v.oy + sy / v.s };
@@ -311,8 +336,7 @@ export function GardenMap(props: {
       }
       // A plant in the selected bed: drag it to another bed, a pot garden, or off the beds to take it out.
       if (placeRef.current && isPlanting(sel)) {
-        const l = toLocal(sel, at);
-        const hit = (shownPlantsRef.current?.[sel.id] ?? []).find(m => m.id && (m.round ? Math.hypot(l.x - m.x, l.y - m.y) <= Math.max(m.w / 2, 10 / v.s) : Math.abs(l.x - m.x) <= m.w / 2 && Math.abs(l.y - m.y) <= m.h / 2));
+        const hit = plantHit(sel, at, v.s);
         if (hit?.id) return { kind: 'plant', area: sel, id: hit.id, spot: hit.spot ?? 0, name: hit.name ?? 'Plant' };
       }
     }
@@ -353,6 +377,20 @@ export function GardenMap(props: {
     disableReanimated: true, // plain JS callbacks with React state; no worklets on the map
     onBegin: e => {
       panned.current = 0;
+      if (plannerRef.current) {
+        // The planner: a plant in any bed can be dragged to another bed, a pot garden, or off the beds to take it out;
+        // otherwise a tap on a bed puts the picked-up plant in (or opens the bed), and a drag pans.
+        const v = viewRef.current;
+        const at = { x: v.ox + e.x / v.s, y: v.oy + e.y / v.s };
+        tapAt.current = at;
+        for (const a of Object.values(areasRef.current).filter(isPlanting)) {
+          const hit = plantHit(a, at, v.s);
+          if (hit?.id) { target.current = { kind: 'plant', area: a, id: hit.id, spot: hit.spot ?? 0, name: hit.name ?? 'Plant' }; tapArea.current = a; return; }
+        }
+        tapArea.current = areaAt(Object.values(areasRef.current).filter(a => isPlanting(a) || (armedRef.current && a.kind === 'pot garden')), at);
+        target.current = { kind: 'ground' };
+        return;
+      }
       if (modeRef.current === 'plant' || armedRef.current) {
         // Planting: nothing moves; a tap on a bed puts the picked-up plant in (or opens the bed).
         const v = viewRef.current;
@@ -449,7 +487,11 @@ export function GardenMap(props: {
     onFinalize: () => {
       if (rulingRef.current) { target.current = { kind: 'ground' }; setMeasuring(null); return; }
       if (target.current.kind === 'site') { target.current = { kind: 'ground' }; setSiteDraft(null); return; }
-      if (target.current.kind === 'plant') { target.current = { kind: 'ground' }; setPlantDrag(null); return; }
+      if (target.current.kind === 'plant') {
+        // The planner: a tap on a plant (no drag) opens its bed.
+        if (plannerRef.current && panned.current < 4) tapBedRef.current(target.current.area);
+        target.current = { kind: 'ground' }; setPlantDrag(null); tapArea.current = null; return;
+      }
       const tc = target.current;
       if (tc.kind === 'mid' && panned.current < 4) { putArea(addCorner(tc.area, tc.i, tc.at)); setCorner(tc.i + 1); }
       if (tc.kind === 'vertex' || tc.kind === 'mid') { target.current = { kind: 'ground' }; setDraft(null); return; }
@@ -460,7 +502,7 @@ export function GardenMap(props: {
         target.current = { kind: 'ground' };
         return;
       }
-      if (modeRef.current === 'plant' || armedRef.current) {
+      if (modeRef.current === 'plant' || armedRef.current || plannerRef.current) {
         if (panned.current < 4 && tapArea.current) tapBedRef.current(tapArea.current);
         tapArea.current = null;
         target.current = { kind: 'ground' };
@@ -598,6 +640,10 @@ export function GardenMap(props: {
   const place = props.place;
   const plantMode = mode === 'plant' && !!place;
   const desk = !!props.desk;
+  // The dashboard's two pages (ADR 0013): Grow's planner, or the Garden page's layout (no plants on it).
+  const isPlanner = desk && props.purpose === 'plan' && !!place;
+  const isLayout = desk && !isPlanner;
+  useEffect(() => { plannerRef.current = isPlanner; });
   // On the dashboard, plants are put in from the plants panel at any time: a picked-up plant goes into the bed tapped.
   const placing = !!place && (plantMode || desk);
   // The map's sun estimate for each bed, worked out once per drawing while planting (shade.ts).
@@ -616,7 +662,22 @@ export function GardenMap(props: {
   const season = useMemo(() => (place && desk ? seasonOf(place.input.climate, from || place.today) : null), [place, desk, from]);
   const seasons = useMemo(() => (place && desk ? seasonsAhead(place.input.climate, place.today) : []), [place, desk]);
   const sRows = useMemo(() => (place && season ? seasonRows(place.wants, place.input.plantings, place.input.records, place.input.climate, season, from) : []), [place, season, from]);
-  const leftOf = (id: string) => (season ? sRows.find(r => r.plantId === id)?.left : rows.find(r => r.plantId === id)?.left) ?? 0;
+  // The planner: wanted, planned, planted and left for each plant, in the ground from the month shown.
+  const plannerRows = useMemo(() => (place && isPlanner ? planRows(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, isPlanner, from]);
+  const leftOf = (id: string) => (isPlanner ? plannerRows.find(r => r.plantId === id)?.left : season ? sRows.find(r => r.plantId === id)?.left : rows.find(r => r.plantId === id)?.left) ?? 0;
+  /**
+   * The planner: how many to put in for a plant dragged from the panel. What's still to place; a suggestion not yet in
+   * the plan joins it with its suggested count; a plant already all placed asks for one more.
+   */
+  const plannerCount = (plantId: string): number => {
+    if (!place) return 1;
+    const row = plannerRows.find(r => r.plantId === plantId);
+    const sug = props.planner?.suggested?.find(x => x.record.id === plantId);
+    if (!place.wants.some(w => w.plantId === plantId) && sug) { props.planner!.onAccept(plantId, sug.count); return sug.count; }
+    if (row && row.left > 0) return row.left;
+    props.onSetCount?.(plantId, (row?.wanted ?? 0) + 1);
+    return 1;
+  };
   const fits = useMemo<Record<string, Fit> | null>(() => (placing && armed && placeInput ? bedFits(placeInput, armed, Math.max(1, leftOf(armed))) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [placing, armed, placeInput, rows, sRows]);
@@ -626,8 +687,25 @@ export function GardenMap(props: {
     const unit = r && (r.space.perSquare ?? 1) >= 4 ? (n === 1 ? 'patch' : 'patches') : (n === 1 ? 'plant' : 'plants');
     return `${n} ${nameOf(id).toLowerCase()} ${unit}`;
   };
-  const putIn = (plantId: string, a: Area) => {
+  const putIn = (plantId: string, a: Area, at?: Pt) => {
     if (!place || !placeInput) return;
+    if (isPlanner) {
+      // On the bed's grid, nearest where it was dropped (ADR 0013).
+      const want = plannerCount(plantId);
+      const res = dropInBed(placeInput, a, plantId, want, toLocal(a, at ?? { x: a.x, y: a.y }));
+      const bed = a.name || KIND_WORD[a.kind].toLowerCase();
+      if (!res.units) {
+        const why = res.why === 'container' ? 'the pot is too small' : res.why === 'climate' ? 'it doesn’t grow in your climate' : 'no room left then';
+        setToast({ text: `${nameOf(plantId)} won't go in the ${bed}: ${why}.` });
+        return;
+      }
+      place.setPlantings(res.plantings);
+      const later = res.plantedOn && res.plantedOn !== from ? ` It goes in from ${short(res.plantedOn)}: it can’t go in sooner.` : '';
+      const short2 = res.units < want ? ` No room for ${want - res.units} more.` : '';
+      setToast({ text: `Put ${howMany(plantId, res.units)} in the ${bed}.${later}${short2}`, undo: place.input.plantings });
+      setArmed(null);
+      return;
+    }
     const want = leftOf(plantId);
     const res = addToArea(placeInput, a, plantId, Math.max(1, want));
     const bed = a.name || KIND_WORD[a.kind].toLowerCase();
@@ -642,6 +720,21 @@ export function GardenMap(props: {
   /** A plant dropped (or tapped) on a pot garden: a new pot of its size near that spot, with the plant in it. */
   const putInPot = (plantId: string, zone: Area, at: Pt) => {
     if (!place || !placeInput) return;
+    if (isPlanner) {
+      // One pot per plant, each at the plant's pot size (ADR 0013).
+      const want = plannerCount(plantId);
+      const res = dropInPots(placeInput, zone, plantId, want, at);
+      const name = zone.name || 'pot garden';
+      if (!res.units) { setToast({ text: `${nameOf(plantId)} won't go in the ${name}: ${res.why ?? 'no room'}.` }); return; }
+      setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
+      place.setPlantings(res.plantings);
+      const r = place.input.records[plantId], when = r ? startDay(r, place.input.climate, from) : null;
+      const later = when && when !== from ? ` They go in from ${short(when)}.` : '';
+      const sizes = [...new Set(res.pots.map(p => p.diameterCm))].join(', ');
+      setToast({ text: `Put ${howMany(plantId, res.units)} in ${res.units === 1 ? 'a new pot' : `${res.units} new pots`} (${sizes} cm) in the ${name}.${later}${res.units < want ? ` No room for ${want - res.units} more.` : ''}`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
+      setArmed(null);
+      return;
+    }
     const res = potInZone(placeInput, zone, plantId, at);
     const name = zone.name || 'pot garden';
     if ('why' in res) { setToast({ text: `${nameOf(plantId)} won't go in the ${name}: ${res.why}.` }); return; }
@@ -654,7 +747,7 @@ export function GardenMap(props: {
   useEffect(() => {
     tapBedRef.current = (a: Area) => {
       if (armed && a.kind === 'pot garden') putInPot(armed, a, tapAt.current ?? { x: a.x, y: a.y });
-      else if (armed) putIn(armed, a);
+      else if (armed) putIn(armed, a, tapAt.current ?? undefined);
       else openArea(a.id, true);
     };
     dropPlantRef.current = (id, spot, fromArea, at) => {
@@ -761,9 +854,8 @@ export function GardenMap(props: {
     const at = { x: view.ox + sx / view.s, y: view.oy + sy / view.s };
     const a = areaAt(list.filter(x => isPlanting(x) || x.kind === 'pot garden'), at);
     if (a?.kind === 'pot garden') putInPot(id, a, at);
-    else if (a) putIn(id, a);
+    else if (a) putIn(id, a, at);
   };
-  const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const planter = plantMode && place ? (
     <View style={[{ backgroundColor: T.card, borderRadius: 24, paddingVertical: 12, gap: 6 }]}>
       <Text style={[text.small, { paddingHorizontal: 16 }]}>
@@ -865,63 +957,11 @@ export function GardenMap(props: {
 
   /* ---------- The plants panel (wide screens): the plan for the month picked, follow-on crops, and more plants ---------- */
   const { plantsAt, plantsIn } = props;
-  const shownPlants = useMemo(() => (plantsAt && from ? plantsAt(from) : plantsIn), [plantsAt, plantsIn, from]);
+  // The Garden page is layout only (ADR 0013): no plants on it.
+  const shownPlants = useMemo(() => (isLayout ? undefined : plantsAt && from ? plantsAt(from) : plantsIn), [isLayout, plantsAt, plantsIn, from]);
   useEffect(() => { shownPlantsRef.current = shownPlants; });
   const catalogueList = useMemo(() => props.catalogue ?? Object.values(place?.input.records ?? {}), [props.catalogue, place]);
   const monthLabel = place ? (() => { const m = monthsFrom(place.today)[monthIndex(place.today, from)]; return monthIndex(place.today, from) === 0 ? 'this month' : m.label; })() : '';
-  const panelRows = useMemo<PanelRow[]>(() => {
-    if (!place) return [];
-    const c = place.input.climate;
-    if (season) {
-      const want = Object.fromEntries(place.wants.map(w => [w.plantId, w.count]));
-      return sRows.flatMap(r => {
-        const record = place.input.records[r.plantId];
-        if (!record) return [];
-        const out = r.wanted === 0;
-        // Plant now: its first day this season is within four weeks; later this season otherwise.
-        const soon = r.startsOn && toDay(r.startsOn) - toDay(from || place.today) <= 28 ? r.startsOn : null;
-        return [{
-          record, wanted: out ? want[r.plantId] ?? 1 : r.wanted, placed: r.placed, left: out ? 0 : r.left, startsOn: soon,
-          nextStart: soon ? null : r.startsOn ?? startWithin(record, c, season.end, 52), outOfSeason: out,
-        }];
-      });
-    }
-    return rows.flatMap(r => {
-      const record = place.input.records[r.plantId];
-      if (!record) return [];
-      const startsOn = startWithin(record, c, from, 4), nextStart = startsOn ? null : startWithin(record, c, from, 52);
-      return [{ record, wanted: r.wanted, placed: r.placed, left: r.left, startsOn, nextStart }];
-    });
-  }, [place, rows, sRows, season, from]);
-  const followUps = useMemo<FollowUp[]>(() => {
-    if (!place || !desk) return [];
-    const { plantings, records, climate } = place.input;
-    const out: FollowUp[] = [];
-    const start = toDay(from), end = start + 42;
-    for (const p of plantings) {
-      const r = records[p.plantId], a = areas[p.areaId];
-      if (!r || !a || !isPlanting(a) || r.life.cycle === 'perennial') continue;
-      const done = inGround(p, r, climate).to, d = toDay(done);
-      if (d < start || d > end) continue;
-      // Already followed: something else goes into this bed around then.
-      if (plantings.some(q => q.id !== p.id && q.areaId === p.areaId && Math.abs(toDay(q.plantedOn) - d) <= 28)) continue;
-      const options = nextCrops(catalogueList, a, climate, done, { afterFamily: r.identity.family, withinWeeks: 6, max: 3 });
-      if (!options.length) continue;
-      const bed = a.name || KIND_WORD[a.kind].toLowerCase();
-      out.push({
-        key: p.id, options,
-        text: `${r.identity.names.au} in the ${bed} comes out about ${short(done)}. Follow it with:`,
-        pick: i => {
-          const o = options[i];
-          const next = followOn(p, r, o.record, a, o.plantOn, plantings.map(x => x.id));
-          place.setPlantings([...plantings, next]);
-          setToast({ text: `${o.record.identity.names.au} goes in the ${bed} from ${short(o.plantOn)}, after the ${r.identity.names.au.toLowerCase()}.`, undo: plantings });
-        },
-      });
-      if (out.length >= 4) break;
-    }
-    return out;
-  }, [place, desk, from, areas, catalogueList]);
   const toastEl = toast ? (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: T.paper, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 }}>
       <Text style={[text.small, { flex: 1, color: T.ink }]} accessibilityLiveRegion="polite">{toast.text}</Text>
@@ -932,19 +972,43 @@ export function GardenMap(props: {
       )}
     </View>
   ) : null;
-  const plantsPanel = place ? (
-    <PlantsPanel monthLabel={monthLabel} rows={panelRows} onPlanYear={seasons.length ? planMyYear : undefined}
-      season={season ? { id: season.id, start: season.start, end: season.end } : undefined}
-      seasons={seasons.map(x => ({ id: x.id, start: x.start, end: x.end }))}
-      onSeason={d => { setFrom(place && toDay(d) <= toDay(place.today) ? null : d); setArmed(null); }} armed={armed} onArm={setArmed} onFill={() => fillAll()}
+  /* ---------- The planner's panel (ADR 0013) ---------- */
+  const plannerPanelRows = useMemo<PlannerRow[]>(() => (place ? plannerRows.flatMap(r => {
+    const record = place.input.records[r.plantId];
+    return record ? [{ record, ...r, startsOn: startDay(record, place.input.climate, from) }] : [];
+  }) : []), [place, plannerRows, from]);
+  const suggested = useMemo(() => (props.planner?.suggested
+    ? props.planner.suggested.filter(x => !place?.wants.some(w => w.plantId === x.record.id)) : null), [props.planner, place]);
+  // What's in the ground at some time in the month shown, planned or planted.
+  const inGarden = useMemo<MonthPlanting[]>(() => {
+    if (!place || !isPlanner) return [];
+    const { plantings, records, climate } = place.input;
+    const month = { from, to: addDays(from, 30) };
+    return plantings.flatMap(p => {
+      const r = records[p.plantId], a = areas[p.areaId];
+      if (!r || !a || !overlapsInTime(month, inGround(p, r, climate))) return [];
+      const where = a.kind === 'pot' ? `${a.diameterCm ?? ''} cm pot` : a.name || KIND_WORD[a.kind].toLowerCase();
+      return [{ id: p.id, record: r, count: p.count, where, plantedOn: p.plantedOn, state: stateOf(p, place.today) }];
+    }).sort((x, y) => toDay(x.plantedOn) - toDay(y.plantedOn));
+  }, [place, isPlanner, from, areas]);
+  const lists = useMemo(() => (place && isPlanner ? monthLists(drawn, place.input.plantings, place.input.records, place.input.climate, from, place.today) : null), [place, isPlanner, drawn, from]);
+  const plannerPanel = place ? (
+    <PlannerPanel monthLabel={monthLabel} month={from} rows={plannerPanelRows} armed={armed} onArm={setArmed}
+      onSetCount={(id, n) => props.onSetCount?.(id, n)}
+      suggested={suggested} ambition={props.planner?.ambition ?? 'half'} onAmbition={a => props.planner?.onAmbition(a)}
+      onAccept={(id, n) => props.planner?.onAccept(id, n)}
+      catalogue={catalogueList} onAdd={id => props.onAddPlant?.(id)}
+      inGarden={inGarden} onPlanted={(id, on) => place.setPlantings(setPlanted(place.input.plantings, id, on))}
+      toPick={(lists?.toPick ?? []).flatMap(id => (place.input.records[id] ? [place.input.records[id]] : []))}
+      inFlower={(lists?.inFlower ?? []).flatMap(id => (place.input.records[id] ? [place.input.records[id]] : []))}
+      onFill={() => fillAll()} onPlanYear={seasons.length ? planMyYear : undefined} toast={toastEl}
       shortfall={shortfall ? {
         words: shortfall.words, bed: newBedSize, onAddBed: addBedForLeftovers, onDismiss: () => setShortfall(null),
-        onPotGarden: () => { setShortfall(null); startDraw('pot garden'); },
+        onPotGarden: () => { setShortfall(null); props.onSwitch?.(); },
       } : undefined}
-      onSetCount={(id, n) => props.onSetCount?.(id, n)} onAdd={id => props.onAddPlant?.(id)} catalogue={catalogueList} followUps={followUps} toast={toastEl}
       drag={{ onStart: measure, onMove: ghostAt, onDrop: (id, x, y) => { setGhost(null); draggedAt.current = Date.now(); dropAt(id, x, y); } }} />
   ) : (
-    <View style={{ padding: 16 }}><Text style={text.small}>Add your postcode in Settings to plan what goes in each bed.</Text></View>
+    <View style={[card, { padding: 16 }]}><Text style={text.small}>Add your postcode in Settings to plan what goes in each bed.</Text></View>
   );
 
   /* ---------- The garden's year ---------- */
@@ -1076,12 +1140,12 @@ export function GardenMap(props: {
             <View ref={canvas} style={{ flex: 1 }}
               onLayout={e => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
               accessibilityLabel={`Map of ${props.garden.name}: ${planting.length} planting areas`}>
-              {shownSite && <SiteLayer site={siteDraft ?? shownSite} northDeg={props.garden.northDeg} view={view} w={size.w} h={size.h} />}
-              {plan && <PlanLayer plan={planDraft ?? plan} url={props.planImage?.url ?? null} view={view} />}
+              {shownSite && !isPlanner && <SiteLayer site={siteDraft ?? shownSite} northDeg={props.garden.northDeg} view={view} w={size.w} h={size.h} />}
+              {plan && !isPlanner && <PlanLayer plan={planDraft ?? plan} url={props.planImage?.url ?? null} view={view} />}
               <Grid view={view} w={size.w} h={size.h} northDeg={props.garden.northDeg} />
               {sunGridNow && <SunLayer cells={sunGridNow.cells} step={sunGridNow.step} best={sunBest} toScreen={toScreen} scale={view.s} />}
               {ordered.map(a => (
-                <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={!plantMode && a.id === selected} clash={!plantMode && clashes.has(a.id)} plants={shownPlants?.[a.id]} fit={fits?.[a.id]} named={plantMode || !!armed} />
+                <AreaView key={a.id} area={draft?.id === a.id ? draft : a} view={view} selected={!plantMode && !isPlanner && a.id === selected} clash={!plantMode && !isPlanner && clashes.has(a.id)} plants={shownPlants?.[a.id]} fit={fits?.[a.id]} named={plantMode || isPlanner || !!armed} illustrate={isPlanner} />
               ))}
               {fits && planting.map(a => fits[a.id] && <FitLabel key={`fit-${a.id}`} area={a} view={view} fit={fits[a.id]} />)}
               {sel && !plantMode && !drawing && <EdgeLengths area={draft?.id === sel.id ? draft : sel} toScreen={toScreen} />}
@@ -1103,7 +1167,16 @@ export function GardenMap(props: {
                 </View>
               )}
               {(measures.length > 0 || measuring) && <Measures list={measuring ? [...measures, measuring] : measures} toScreen={toScreen} w={size.w} h={size.h} />}
-              {!planting.length && !planOpen && !drawing && !adding && (
+              {isPlanner && !planting.length && (
+                <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: '35%', alignItems: 'center', padding: 24 }}>
+                  <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
+                    <Text style={[text.h2, { textAlign: 'center' }]}>No beds yet</Text>
+                    <Text style={[text.muted, { textAlign: 'center' }]}>Draw your beds, pots and pot gardens on the Garden page, then plan what goes in them here.</Text>
+                    {props.onSwitch && <Button label="Draw my garden" onPress={props.onSwitch} />}
+                  </View>
+                </View>
+              )}
+              {!isPlanner && !planting.length && !planOpen && !drawing && !adding && (
                 <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || site || list.length ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>Draw your garden</Text>
@@ -1124,15 +1197,15 @@ export function GardenMap(props: {
           <View pointerEvents="box-none" style={{ position: 'absolute', right: 12, top: 12, gap: 8 }}>
             {!plantMode && !desk && <Tool label="Add" on={adding || !!drawing} onPress={() => { setSelected(null); setPlanOpen(false); setMarks(null); setDrawing(null); setAdding(true); }}><Plus size={20} color={adding || drawing ? T.green : T.ink} /></Tool>}
             {!plantMode && !desk && <Tool label="Find my plot, trace a plan, set north" onPress={openPlan} on={planOpen}><ImageSquare size={20} color={planOpen ? T.green : T.ink} /></Tool>}
-            {!plantMode && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
-            {!plantMode && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
+            {!plantMode && !isPlanner && <Tool label="Undo" onPress={() => setHist(undo)} disabled={!hist.past.length}><ArrowArcLeft size={20} color={T.ink} /></Tool>}
+            {!plantMode && !isPlanner && <Tool label="Redo" onPress={() => setHist(redo)} disabled={!hist.future.length}><ArrowArcRight size={20} color={T.ink} /></Tool>}
             {!plantMode && !desk && <Tool label="Ruler" on={ruling} onPress={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}><Ruler size={20} color={ruling ? T.green : T.ink} /></Tool>}
             {!plantMode && !desk && <Tool label="Snapping" on={snapMenu} onPress={() => setSnapMenu(m => !m)}><MagnetStraight size={20} color={snapMenu ? T.green : T.ink} /></Tool>}
             <Tool label="Zoom in" onPress={() => zoom(1.25)}><MagnifyingGlassPlus size={20} color={T.ink} /></Tool>
             <Tool label="Zoom out" onPress={() => zoom(0.8)}><MagnifyingGlassMinus size={20} color={T.ink} /></Tool>
             <Tool label="Fit the garden" onPress={fit}><ArrowsOutSimple size={20} color={T.ink} /></Tool>
           </View>
-          {shownSite && (
+          {shownSite && !isPlanner && (
             <View pointerEvents="none" style={{ position: 'absolute', left: 12, bottom: 44, backgroundColor: T.glass75, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '70%' }}>
               <Text style={{ fontFamily: F.sans, fontSize: 10, lineHeight: 14, color: T.ink }} numberOfLines={2}>{IMAGERY_CREDIT}</Text>
             </View>
@@ -1146,7 +1219,7 @@ export function GardenMap(props: {
               {Platform.OS === 'web' && <Text style={text.small}>Hold Ctrl to place one thing freely.</Text>}
             </View>
           )}
-          {clashes.size > 0 && !plantMode && (
+          {clashes.size > 0 && !plantMode && !isPlanner && (
             <View pointerEvents="none" style={{ position: 'absolute', left: 12, top: 12, backgroundColor: T.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
               <Text style={[text.small, { color: T.red }]}>Some areas overlap</Text>
             </View>
@@ -1155,22 +1228,66 @@ export function GardenMap(props: {
   );
 
   /* ---------- The workspace on wide screens: tools, the map with the months under it, plants (or what's selected) ---------- */
+  if (isPlanner && place) {
+    // Grow's planner (ADR 0013): the beds a month at a time (or the year), and the planner's panel.
+    const detail = canvasMode === 'year' ? (yearDetail ?? plannerPanel) : plannerPanel;
+    return (
+      <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
+        <Header title={`Plan ${props.garden.name}`} onBack={props.onBack} backLabel="Back"
+          right={(
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <ModeSwitch mode={canvasMode} onMode={m => { setCanvasMode(m); setYearPick(null); setOpenBed(null); }} />
+              {props.onSwitch && (
+                <Pressable onPress={props.onSwitch} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 14, backgroundColor: T.card }]}>
+                  <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Edit the layout</Text>
+                </Pressable>
+              )}
+            </View>
+          )} />
+        <View style={{ flex: 1, flexDirection: 'row' }}>
+          {openBed && props.renderBed ? (
+            <View style={{ flex: 1 }}>{props.renderBed(openBed, () => setOpenBed(null))}</View>
+          ) : <>
+          <View style={{ flex: 1 }}>
+            <View style={{ flex: 1 }}>
+              {canvasMode === 'year'
+                ? <YearTimeline rows={yearRows} from={yearFrom} to={yearTo} pick={yearPick} onPick={setYearPick} onMonth={d => { setFrom(d === place.today ? null : d); setCanvasMode('map'); setYearPick(null); }} />
+                : canvasEl}
+            </View>
+            {canvasMode === 'map' && <MonthBar today={place.today} value={from} onChange={d => { setFrom(d === place.today ? null : d); setArmed(null); }} />}
+          </View>
+          <View style={{ width: 380, padding: 12, paddingLeft: 0, gap: 8 }}>
+            {toastEl && detail !== plannerPanel && <View style={[card, { padding: 8 }]}>{toastEl}</View>}
+            {detail}
+          </View>
+          </>}
+        </View>
+        {ghost && place.input.records[ghost.id] && (
+          <View pointerEvents="none" style={{ position: 'absolute', left: ghost.x - 22, top: ghost.y - 22, width: 44, height: 44, borderRadius: 999, backgroundColor: T.goSoft, borderWidth: 2, borderColor: T.green, alignItems: 'center', justifyContent: 'center' }}>
+            <PlantSprite id={ghost.id} variantOf={place.input.records[ghost.id].identity.variantOf} size={24} color={place.input.records[ghost.id].identity.colour ?? T.green} seedling={false} />
+          </View>
+        )}
+      </View>
+    );
+  }
   if (desk) {
-    const lists = canvasMode === 'picture' && place
-      ? <MonthLists garden={drawn} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} today={place.today} day={from} />
-      : null;
-    const sunPanel = sunSeason && canvasMode === 'map'
+    // The Garden page (ADR 0013): the layout only. Beds, pot gardens, structures, the photo or plan, the sun map.
+    const sunPanel = sunSeason
       ? <SunPanel season={sunSeason} setSeason={setSunSeason} best={sunBest} onClose={() => setSunSeason(null)} noPostcode={props.lat == null} />
       : null;
-    const detail = sunPanel ?? lists ?? (canvasMode === 'year' ? yearDetail : null) ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
-      : sel && canvasMode === 'map' ? sheet : plantsPanel);
+    const detail = sunPanel ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
+      : sel ? sheet : <LayoutHelp hasBeds={planting.length > 0} onPlan={props.onSwitch} />);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Text style={text.small}>{planting.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
-              {place && <ModeSwitch mode={canvasMode} onMode={m => { setCanvasMode(m); setYearPick(null); setOpenBed(null); }} />}
+              {props.onSwitch && planting.length > 0 && (
+                <Pressable onPress={props.onSwitch} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 14, backgroundColor: T.green }]}>
+                  <PlantIcon size={16} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan what to grow</Text>
+                </Pressable>
+              )}
             </View>
           )} />
         <View style={{ flex: 1, flexDirection: 'row' }}>
@@ -1180,28 +1297,14 @@ export function GardenMap(props: {
           <ToolRail drawing={drawing?.kind ?? null} onDraw={k => (drawing?.kind === k ? setDrawing(null) : startDraw(k))}
             ruling={ruling} onRuler={() => { setSelected(null); setAdding(false); setDrawing(null); setPlanOpen(false); setMarks(null); setRuling(r => !r); setMeasures([]); }}
             under={planOpen} onUnder={openPlan} snaps={snaps} setSnaps={setSnaps}
-            sun={!!sunSeason} onSun={() => { setSunSeason(s => (s ? null : 'winter')); setSelected(null); setCanvasMode('map'); }} />
-          <View style={{ flex: 1 }}>
-            <View style={{ flex: 1, paddingTop: 0 }}>
-              {canvasMode === 'picture' && place
-                ? <PictureView garden={drawn} plantings={place.input.plantings} records={place.input.records} climate={place.input.climate} lat={props.lat}
-                  casters={props.casters} sun={sun} today={place.today} day={from} setDay={d => setFrom(d === place.today ? null : d)} />
-                : canvasMode === 'year' && place
-                ? <YearTimeline rows={yearRows} from={yearFrom} to={yearTo} pick={yearPick} onPick={setYearPick} onMonth={d => { setFrom(d === place.today ? null : d); setCanvasMode('map'); setYearPick(null); }} />
-                : canvasEl}
-            </View>
-            {place && canvasMode === 'map' && <MonthBar today={place.today} value={from} onChange={d => { setFrom(d === place.today ? null : d); setArmed(null); }} />}
-          </View>
+            sun={!!sunSeason} onSun={() => { setSunSeason(s => (s ? null : 'winter')); setSelected(null); }} />
+          <View style={{ flex: 1 }}>{canvasEl}</View>
           <View style={{ width: 360, padding: 12, paddingLeft: 0, gap: 8 }}>
-            {/* Moves and fills report here even when a bed is selected (the plants panel shows its own). */}
-            {toastEl && detail !== plantsPanel && <View style={[card, { padding: 8 }]}>{toastEl}</View>}
+            {toastEl && <View style={[card, { padding: 8 }]}>{toastEl}</View>}
             {detail}
           </View>
           </>}
         </View>
-        {ghost && place?.input.records[ghost.id] && (
-          <View pointerEvents="none" style={{ position: 'absolute', left: ghost.x - 20, top: ghost.y - 20, width: 40, height: 40, borderRadius: 999, backgroundColor: T.goSoft, borderWidth: 2, borderColor: T.green }} />
-        )}
       </View>
     );
   }
@@ -1232,7 +1335,7 @@ export function GardenMap(props: {
 }
 
 /* ---------- Map, picture or year ---------- */
-type CanvasMode = 'map' | 'picture' | 'year';
+type CanvasMode = 'map' | 'year';
 function ModeSwitch({ mode, onMode }: { mode: CanvasMode; onMode: (m: CanvasMode) => void }) {
   const seg = (m: CanvasMode, label: string) => (
     <Pressable key={m} onPress={() => onMode(m)} accessibilityRole="tab" accessibilityState={{ selected: mode === m }}
@@ -1240,7 +1343,7 @@ function ModeSwitch({ mode, onMode }: { mode: CanvasMode; onMode: (m: CanvasMode
       <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: mode === m ? T.white : T.ink }}>{label}</Text>
     </Pressable>
   );
-  return <View accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: T.fill }}>{seg('map', 'Map')}{seg('picture', 'Picture')}{seg('year', 'Year')}</View>;
+  return <View accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: T.fill }}>{seg('map', 'Beds')}{seg('year', 'Year')}</View>;
 }
 
 /* ---------- Plant your beds: how well a bed suits the plant picked up ---------- */
@@ -1315,7 +1418,60 @@ export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} c
 const drawnWords = (a: Area) => (a.shape === 'line' && a.points ? `${fmt(lineLength(a.points))} long` : `about ${areaM2(a) < 10 ? areaM2(a).toFixed(1) : Math.round(areaM2(a))} m²`);
 const fmt = (cm: number) => (cm >= 100 ? `${Math.round(cm) / 100} m` : `${Math.round(cm)} cm`);
 
-function AreaView({ area, view, selected, clash, plants, fit, named }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean }) {
+/** The Garden page's panel when nothing is selected (ADR 0013): it's for the layout; plants are planned on Grow. */
+function LayoutHelp({ hasBeds, onPlan }: { hasBeds: boolean; onPlan?: () => void }) {
+  return (
+    <View style={[card, { padding: 18, gap: 10 }]}>
+      <Text style={text.h2}>Your garden’s layout</Text>
+      <Text style={text.body}>Draw beds, pots and pot gardens at their real size, and the house, sheds, paths, fences and trees around them. They shade your beds, so the sun hours are right.</Text>
+      <Text style={text.small}>Use the tools on the left: draw a shape, trace over a plan or aerial photo, measure, and see where the sun falls. Tap a shape to change its size, name or sun.</Text>
+      {hasBeds && onPlan && <Button label="Plan what to grow" onPress={onPlan} />}
+      {!hasBeds && <Text style={text.small}>Once you have a bed or pot garden, plan what goes in it on Grow.</Text>}
+    </View>
+  );
+}
+
+/** The bed's planting grid on the planner: 10 cm when zoomed in enough to see it, else 30 cm, from its corner. */
+function BedGrid({ w, h, s }: { w: number; h: number; s: number }) {
+  const step = 10 * s >= 8 ? 10 : 30;
+  const px = step * s;
+  if (px < 6) return null;
+  const xs = Array.from({ length: Math.floor(w / px) }, (_, i) => (i + 1) * px).filter(x => x < w - 0.5);
+  const ys = Array.from({ length: Math.floor(h / px) }, (_, i) => (i + 1) * px).filter(y => y < h - 0.5);
+  return (
+    <Svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }} pointerEvents="none">
+      {xs.map(x => <Line key={`x${x}`} x1={x} y1={0} x2={x} y2={h} stroke={T.glass75} strokeWidth={0.5} opacity={0.35} />)}
+      {ys.map(y => <Line key={`y${y}`} x1={0} y1={y} x2={w} y2={y} stroke={T.glass75} strokeWidth={0.5} opacity={0.35} />)}
+    </Svg>
+  );
+}
+
+/** One plant on the planner: its sprite on a soft disc, faded and dashed while it's only planned (ADR 0013). */
+function PlantOnBed({ p, h, s }: { p: MiniPlant; h: Pt; s: number }) {
+  const W = p.w * s, H = p.h * s;
+  const seedling = p.stage === 'seedling';
+  const icon = Math.max(8, Math.min(W, H) * (seedling ? 0.5 : 0.82));
+  const colour = p.colour ?? T.plantFallback;
+  const many = !p.round && W > icon * 2.2 && H > icon * 2.2;
+  const marks = p.stage === 'flowering' ? T.bloom : p.stage === 'picking' ? T.pick : null;
+  return (
+    <View style={{
+      position: 'absolute', left: (p.x + h.x) * s - W / 2, top: (p.y + h.y) * s - H / 2, width: W, height: H,
+      borderRadius: p.round ? 9999 : 4, backgroundColor: p.planted ? T.glass75 : 'transparent',
+      borderWidth: 1, borderColor: p.planted ? 'transparent' : T.glass75, borderStyle: 'dashed', opacity: p.planted ? 1 : 0.7,
+      alignItems: 'center', justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center',
+    }}>
+      {(many ? [0, 1, 2, 3] : [0]).map(k => (
+        <View key={k} style={many ? { width: '50%', alignItems: 'center' } : undefined}>
+          <PlantSprite id={p.plantId ?? ''} variantOf={p.variantOf} size={many ? icon * 0.8 : icon} color={colour} seedling={seedling} />
+        </View>
+      ))}
+      {marks && <View style={{ position: 'absolute', right: W * 0.12, top: H * 0.12, width: Math.max(4, W * 0.16), height: Math.max(4, W * 0.16), borderRadius: 999, backgroundColor: marks }} />}
+    </View>
+  );
+}
+
+function AreaView({ area, view, selected, clash, plants, fit, named, illustrate }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean; illustrate?: boolean }) {
   const h = halfSize(area);
   const W = h.x * 2 * view.s, H = h.y * 2 * view.s;
   const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
@@ -1354,7 +1510,9 @@ function AreaView({ area, view, selected, clash, plants, fit, named }: { area: A
         borderStyle: area.kind === 'existing tree' || area.kind === 'tree' || area.kind === 'pot garden' ? 'dashed' : 'solid',
         alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
-      {plants?.map((p, i) => (
+      {illustrate && isPlanting(area) && area.shape === 'rect' && <BedGrid w={W} h={H} s={view.s} />}
+      {illustrate && plants?.map((p, i) => <PlantOnBed key={i} p={p} h={h} s={view.s} />)}
+      {!illustrate && plants?.map((p, i) => (
         <View key={i} style={{
           position: 'absolute', left: (p.x + h.x) * view.s - (p.w * view.s) / 2, top: (p.y + h.y) * view.s - (p.h * view.s) / 2,
           width: p.w * view.s, height: p.h * view.s, borderRadius: p.round ? 9999 : 3, backgroundColor: p.colour ?? T.plantFallback, opacity: 0.75,

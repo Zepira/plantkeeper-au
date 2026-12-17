@@ -134,3 +134,16 @@ The plant data and its rules, climate per postcode, planting windows, care-task 
 5. **A mascot?** "A little whimsical" could mean small touches only, or a character. The prompt asks one direction to propose one.
 6. **Picture view: illustrated or 3D?** Decide from the design options and a phone performance test.
 7. Name and trade mark checks are still open (PLAN §11.2).
+
+## 10. Grow as the planner (17 Dec 2026)
+
+Alana's brief, with her answers; the decision is ADR 0013. It replaces §4's Garden and Grow rows and §5d–5e on big screens.
+
+- **Garden = layout.** Beds, pot gardens, structures, the aerial photo or traced plan, north, ruler, snapping, sun map. Nothing about plants.
+- **Grow = the planner.** Opens on the garden's beds (no photo underneath), one month at a time, with a Beds / Year switch.
+  - Plants drawn at their stage for the month: seedling sprout when young, the plant (illustration, else its icon) when grown, flowering and picking marked.
+  - Right panel, top to bottom: **Suggested for your family** (from the consumption model: plants and kg a year), **Your plants** (planned, planted, still to place; drag from here), **Add another plant**, and **In the garden this month** (planned vs planted, tick when it's in; to pick; in flower).
+  - **Drag onto a bed:** places what's still needed on the bed's 10 cm grid at the plant's spacing, nearest the drop. **Onto a pot garden:** one new pot per plant at its pot size. Date: the month shown, else the next planting time.
+- **Phone:** Grow stays as it is for now; the planner is for big screens.
+
+**Later:** underplanting (a low crop sharing ground under a tall one: lettuce under tomatoes, the Three Sisters). Needs a height layer per plant and a rule for which pairs share light and water.
