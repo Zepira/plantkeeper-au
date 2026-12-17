@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: watercolour illustrations
+
+- The plant illustrations will be hand-drawn watercolour stickers of the produce itself (the fruit, root, bunch or flower), with a white sticker border, so they sit well on any background. None are in the app yet: `docs/ILLUSTRATIONS.md` has the new style, a subject for each of the 57 food plants, and how to add them (ADR 0014).
+
 ## Unreleased: planner fixes
 
 - In Grow, raising how much to grow (a taste, about half, as much as we can) now suggests more of plants already on your list, such as "3 more plants (8 in all)". **Add**, or dragging the suggestion onto a bed, raises the count to that.
