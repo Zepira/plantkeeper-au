@@ -34,7 +34,7 @@ import { canPickPlan } from './planFile';
 import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type MonthPlanting, PlannerPanel, type PlannerRow, type SuggestedRow } from './PlannerPanel';
 import { PlantSprite } from './icons';
-import { dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, startDay, stateOf } from '../domain/planner';
+import { dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, startDay, stateOf, stillSuggested } from '../domain/planner';
 import { monthLists } from '../domain/picture';
 import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
@@ -665,15 +665,23 @@ export function GardenMap(props: {
   // The planner: wanted, planned, planted and left for each plant, in the ground from the month shown.
   const plannerRows = useMemo(() => (place && isPlanner ? planRows(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, isPlanner, from]);
   const leftOf = (id: string) => (isPlanner ? plannerRows.find(r => r.plantId === id)?.left : season ? sRows.find(r => r.plantId === id)?.left : rows.find(r => r.plantId === id)?.left) ?? 0;
+  // Suggestions beyond the plan: new plants, and more of one already in it when the amount goes up.
+  const suggested = useMemo<SuggestedRow[] | null>(() => {
+    const all = props.planner?.suggested;
+    if (!all) return null;
+    const still = stillSuggested(all.map(x => ({ plantId: x.record.id, count: x.count })), place?.wants ?? []);
+    return all.flatMap(x => { const g = still.find(t => t.plantId === x.record.id); return g ? [{ ...x, have: g.have }] : []; });
+  }, [props.planner, place]);
   /**
-   * The planner: how many to put in for a plant dragged from the panel. What's still to place; a suggestion not yet in
-   * the plan joins it with its suggested count; a plant already all placed asks for one more.
+   * The planner: how many to put in for a plant dragged from the panel. What's still to place; a suggestion joins the
+   * plan at its suggested count (or raises it to that); a plant already all placed asks for one more.
    */
   const plannerCount = (plantId: string): number => {
     if (!place) return 1;
     const row = plannerRows.find(r => r.plantId === plantId);
-    const sug = props.planner?.suggested?.find(x => x.record.id === plantId);
-    if (!place.wants.some(w => w.plantId === plantId) && sug) { props.planner!.onAccept(plantId, sug.count); return sug.count; }
+    const sug = suggested?.find(x => x.record.id === plantId);
+    // A suggestion dragged in joins the plan (or raises its count) to the suggested total, and what's left goes in.
+    if (sug) { props.planner!.onAccept(plantId, sug.count); return (row?.left ?? 0) + sug.count - (sug.have ?? 0); }
     if (row && row.left > 0) return row.left;
     props.onSetCount?.(plantId, (row?.wanted ?? 0) + 1);
     return 1;
@@ -977,8 +985,6 @@ export function GardenMap(props: {
     const record = place.input.records[r.plantId];
     return record ? [{ record, ...r, startsOn: startDay(record, place.input.climate, from) }] : [];
   }) : []), [place, plannerRows, from]);
-  const suggested = useMemo(() => (props.planner?.suggested
-    ? props.planner.suggested.filter(x => !place?.wants.some(w => w.plantId === x.record.id)) : null), [props.planner, place]);
   // What's in the ground at some time in the month shown, planned or planted.
   const inGarden = useMemo<MonthPlanting[]>(() => {
     if (!place || !isPlanner) return [];

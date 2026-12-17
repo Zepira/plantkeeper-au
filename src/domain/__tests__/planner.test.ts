@@ -5,7 +5,7 @@ import { checkPlan } from '../checkPlan';
 import { toDay } from '../dates';
 import { type Area, type Garden, GRID_CM, halfSize } from '../gardenMap';
 import type { PlaceInput } from '../placing';
-import { cellOf, dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, snapCell, startDay, stateOf } from '../planner';
+import { cellOf, dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, snapCell, startDay, stateOf, stillSuggested } from '../planner';
 import { type Planting, footprints, gapBetween } from '../plantings';
 import { climateOf } from './climates';
 
@@ -171,5 +171,20 @@ describe('planned and planted', () => {
     expect(rows.some(r => r.plantId === 'nope' || r.plantId === 'not-a-plant')).toBe(false);
     // Long gone from the ground: not counted.
     expect(planRows([{ plantId: 'tomato', count: 1 }], list, records, MELB, '2029-01-01')[0].planned).toBe(0);
+  });
+});
+
+describe('suggestions beyond the plan', () => {
+  const suggested = [{ plantId: 'tomato', count: 6 }, { plantId: 'lettuce', count: 9 }, { plantId: 'basil', count: 2 }];
+  it('suggests a plant not in the plan in full', () => {
+    expect(stillSuggested(suggested, [])).toEqual([
+      { plantId: 'tomato', total: 6, have: 0, more: 6 },
+      { plantId: 'lettuce', total: 9, have: 0, more: 9 },
+      { plantId: 'basil', total: 2, have: 0, more: 2 },
+    ]);
+  });
+  it('suggests the difference when the amount goes up, and nothing for plants wanted as much or more', () => {
+    const wants = [{ plantId: 'tomato', count: 4 }, { plantId: 'lettuce', count: 9 }, { plantId: 'basil', count: 5 }];
+    expect(stillSuggested(suggested, wants)).toEqual([{ plantId: 'tomato', total: 6, have: 4, more: 2 }]);
   });
 });
