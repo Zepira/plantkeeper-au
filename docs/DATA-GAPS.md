@@ -72,6 +72,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 
 - Picture view (U5): plants are drawn growing from a quarter of their spacing at planting to full size at the first pick, with flowers 21 days before it. Both are assumptions; a per-plant "days to flower" and mature spread would make the picture truer.
 
+- Mixed pots (UX-PLAN §5c, several herbs in one pot): blocked on data. With garden spacing (`spacingCm.inRow`), two basil need a 60 cm pot and three small herbs a 70 cm one, more mix and room than separate pots. Needs a sourced container spacing per herb (basil, chives, coriander, garlic chives, oregano, parsley, thyme, lettuce, strawberry), and which herbs shouldn't share (mint spreads by runners).
+
 ## Yields and forecasts (M5)
 
 - 25 of 51 plants now have a `yield` block (11 added 13 Dec 2026, plus the new cabbage), all low confidence. The new ones come mostly from UVM's per-acre commercial figures, which understate intensive beds, plus Cornell, LSU and Queensland DAF (garlic).
