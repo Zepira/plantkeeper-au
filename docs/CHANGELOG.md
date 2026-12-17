@@ -5,6 +5,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 ## Unreleased: app icon
 
 - The phone app's icon is now the watercolour eggplant, tomato and carrot on white, in place of the leaf. On Android 13 and later, themed icons use a one-colour version of the same drawing.
+- The phone app opens on the watercolour logo on white while it loads.
 
 ## Unreleased: watercolour illustrations
 

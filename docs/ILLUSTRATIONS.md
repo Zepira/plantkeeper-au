@@ -42,7 +42,8 @@ favicon (`assets/favicon.png`, 48 px) is the tomato sticker alone, which still r
 The native app icon (`assets/icon.png`, opaque, the drawing on white), the Android adaptive icon (foreground inside
 the safe circle on a white background, and a monochrome version from the ink and shading for themed icons) and the
 splash image (`assets/splash-icon.png`) come from the same original by `python scripts/brand.py` (it reads the
-1024 px original at `art/logo.webp`, kept locally like `art/raw/`).
+1024 px original at `art/logo.webp`, kept locally like `art/raw/`). The splash shows it 220 px wide on white, through the
+`expo-splash-screen` config plugin in `app.json`.
 
 ## The checks (src/domain/illustrations.ts)
 
