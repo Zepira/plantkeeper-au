@@ -1,20 +1,18 @@
 import React from 'react';
-import { View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import { Image, View } from 'react-native';
 import { Carrot, Flower, FlowerLotus, FlowerTulip, Leaf, Orange, Pepper, Plant as PlantIcon, Sparkle } from 'phosphor-react-native';
 import type { Plant } from '../domain/types';
 import { colourOf } from '../domain/plants';
-import { type ArtSet, type ArtStage, artFor } from '../domain/illustrations';
-import artJson from '../data/illustrations.json';
+import { type ArtStage, artFor } from '../domain/illustrations';
+import { ART } from '../data/illustrations';
 
-/** The plant illustrations (docs/ILLUSTRATIONS.md), by plant id; empty until they're made. */
-const ART = artJson as Record<string, ArtSet>;
+/* The plant illustrations (docs/ILLUSTRATIONS.md, ADR 0013): watercolour stickers by plant id, bundled images. */
 const artOf = (id: string, variantOf?: string, stage?: ArtStage) => artFor(ART[id] ?? (variantOf ? ART[variantOf] : undefined), stage);
 
 /** A plant's illustration at a stage (the grown plant if that stage has none); null when it has no illustration yet. */
 export function PlantArt({ id, variantOf, size, stage }: { id: string; variantOf?: string; size: number; stage?: ArtStage }) {
-  const xml = artOf(id, variantOf, stage);
-  return xml ? <SvgXml xml={xml} width={size} height={size} /> : null;
+  const art = artOf(id, variantOf, stage);
+  return art ? <Image source={art} style={{ width: size, height: size }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null;
 }
 
 /* Each plant gets a line icon in a soft tile of its own colour, as in the original's plant list. Phosphor icons (MIT). */

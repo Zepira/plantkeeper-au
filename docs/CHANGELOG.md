@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: watercolour illustrations
+
+- The plant illustrations will be hand-drawn watercolour stickers of the produce itself (the fruit, root, bunch or flower), with a white sticker border, so they sit well on any background. None are in the app yet: `docs/ILLUSTRATIONS.md` has the new style, a subject for each of the 57 food plants, and how to add them (ADR 0013).
+
 ## Unreleased: ready for illustrations
 
 - Plants can now have illustrations. Where a plant has one, its tile shows it; everywhere else shows the icon as before. None are in yet: `docs/ILLUSTRATIONS.md` has the style, a prompt for each of the 57 food plants, and how to add them.
