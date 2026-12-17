@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: app icon
+
+- The phone app's icon is now the watercolour eggplant, tomato and carrot on white, in place of the leaf. On Android 13 and later, themed icons use a one-colour version of the same drawing.
+
 ## Unreleased: watercolour illustrations
 
 - **A new logo:** a loose watercolour eggplant, tomato and carrot, in the sidebar and on the sign-in and setup screens. The browser tab's icon is the watercolour tomato.

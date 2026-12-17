@@ -37,8 +37,12 @@ drop their tint behind it. On the garden map it overflows the plant's spacing ci
 `assets/brand/logo.webp` (the `Logo` component in `src/ui/icons.tsx`) is a looser watercolour of a whole eggplant,
 tomato and carrot side by side, none hidden behind another: Alana wanted it a bit messy and nothing cut off. The web
 favicon (`assets/favicon.png`, 48 px) is the tomato sticker alone, which still reads at 16 px. Both were cut out by
-`scripts/sticker.py` (Recraft V4.1 raster, Basic plan, 17 Dec 2026). The native app icons (`assets/icon.png`, the
-Android adaptive icons, the splash) are still the old leaf; they need an opaque square version for the stores.
+`scripts/sticker.py` (Recraft V4.1 raster, Basic plan, 17 Dec 2026).
+
+The native app icon (`assets/icon.png`, opaque, the drawing on white), the Android adaptive icon (foreground inside
+the safe circle on a white background, and a monochrome version from the ink and shading for themed icons) and the
+splash image (`assets/splash-icon.png`) come from the same original by `python scripts/brand.py` (it reads the
+1024 px original at `art/logo.webp`, kept locally like `art/raw/`).
 
 ## The checks (src/domain/illustrations.ts)
 
