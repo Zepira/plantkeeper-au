@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ART_PX, MAX_BYTES, artFor, checkArt, parseArtName, webpInfo } from '../illustrations';
+import { ART_PX, MAX_BYTES, artFor, artPrompt, checkArt, parseArtName, webpInfo } from '../illustrations';
 
 /** A WebP header of the extended kind (VP8X), as Pillow writes one with transparency. */
 function vp8x(width: number, height: number, alpha: boolean, size = 64) {
@@ -37,6 +37,12 @@ describe('plant illustrations', () => {
     expect(checkArt(vp8x(1024, 1024, true))).toMatch(/512 × 512/);
     expect(checkArt(vp8x(ART_PX, ART_PX, false))).toMatch(/transparency/);
     expect(checkArt(vp8x(ART_PX, ART_PX, true, MAX_BYTES + 1))).toMatch(/KB/);
+  });
+  it('puts the subject into the style line', () => {
+    const p = artPrompt('a single ripe red tomato');
+    expect(p).toMatch(/^Neat watercolour illustration of a single ripe red tomato, close-up/);
+    expect(p).toMatch(/Plain pure white background/);
+    expect(p).not.toMatch(/\{subject\}/);
   });
   it('falls back to the grown plant', () => {
     expect(artFor({ full: 1, seedling: 2 }, 'seedling')).toBe(2);

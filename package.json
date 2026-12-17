@@ -64,6 +64,7 @@
     "plants:build": "tsx scripts/plants.ts build",
     "plants:report": "tsx scripts/plants.ts report",
     "illustrations:build": "tsx scripts/illustrations.ts",
+    "illustrations:prompts": "tsx scripts/illustrations.ts prompts",
     "reference": "tsx scripts/reference-report.ts",
     "dev:emulator": "node scripts/dev-emulator.mjs"
   },

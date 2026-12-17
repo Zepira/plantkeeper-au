@@ -16,6 +16,16 @@ export const ART_PX = 512;
 /** Largest file kept: about 60 plants (and later 3 stages each) ride in the app download. */
 export const MAX_BYTES = 60_000;
 
+/** The style line (docs/ILLUSTRATIONS.md, ADR 0014): every prompt is this with the plant's subject in it. */
+export const STYLE_LINE =
+  'Neat watercolour illustration of {subject}, close-up so it fills most of the frame. Confident, clean fine ink outline ' +
+  'drawn by hand, a few delicate interior detail lines. Watercolour fills the whole shape evenly with soft gradients from ' +
+  'light to shade, colour staying mostly inside the lines with only a slight soft edge, small white highlight. Three or ' +
+  'four tiny paint dots nearby at most. Plain pure white background, no text, no labels, no border, centred, square.';
+
+/** The full prompt for one plant's subject. */
+export const artPrompt = (subject: string) => STYLE_LINE.replace('{subject}', subject);
+
 /** "tomato.webp" → full; "tomato--seedling.webp" → seedling. Null for anything else. */
 export function parseArtName(file: string): { plantId: string; stage: ArtStage } | null {
   const m = /^([a-z0-9]+(?:-[a-z0-9]+)*)(?:--(seedling|growing))?\.webp$/.exec(file);

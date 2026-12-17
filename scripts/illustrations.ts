@@ -1,21 +1,25 @@
 /**
  * Plant illustrations (docs/ILLUSTRATIONS.md, ADR 0014):
- *   npm run illustrations:build   check assets/illustrations/*.webp and write src/data/illustrations.ts
+ *   npm run illustrations:build     check assets/illustrations/*.webp and write src/data/illustrations.ts
+ *   npm run illustrations:prompts   the prompt for each plant still to make, most popular first
+ *                                   (-- --all for every plant, -- --tier 1 for one tier)
  *
- * Each file must be named for a catalogue plant ({id}.webp, {id}--seedling.webp, {id}--growing.webp) and pass
- * checkArt (a 512 px square WebP sticker with transparency, under the size limit). Make them with scripts/sticker.py.
- * Problems stop the build; the report lists which food plants still have no illustration.
+ * Each file must be named for a plant in the catalogue or in data/illustration-list.json ({id}.webp,
+ * {id}--seedling.webp, {id}--growing.webp) and pass checkArt (a 512 px square WebP sticker with transparency, under
+ * the size limit). Make them with scripts/sticker.py. Only catalogue plants are bundled into the app; the rest wait in
+ * assets/illustrations/ until their record is added with the same id. Problems stop the build.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { type ArtStage, checkArt, parseArtName } from '../src/domain/illustrations';
+import { type ArtStage, artPrompt, checkArt, parseArtName } from '../src/domain/illustrations';
 
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'assets', 'illustrations');
-const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'catalogue.json'), 'utf8')) as { id: string; identity: { kind: string; names: { au: string } } }[];
-const ids = new Set(catalogue.map(r => r.id));
-const FOOD = new Set(['vegetable', 'herb', 'fruit', 'fruit tree', 'flower', 'bush food', 'green manure']);
+const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'catalogue.json'), 'utf8')) as { id: string }[];
+const list = (JSON.parse(fs.readFileSync(path.join(root, 'data', 'illustration-list.json'), 'utf8')) as { plants: { id: string; name: string; tier: number; subject: string }[] }).plants;
+const inCatalogue = new Set(catalogue.map(r => r.id));
+const listed = new Set(list.map(p => p.id));
 
 const found: Record<string, Partial<Record<ArtStage, string>>> = {};
 const problems: string[] = [];
@@ -24,12 +28,22 @@ for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
   if (file === 'README.md' || file.startsWith('.')) continue;
   const name = parseArtName(file);
   if (!name) { problems.push(`${file}: name it {plant id}.webp, {plant id}--seedling.webp or {plant id}--growing.webp`); continue; }
-  if (!ids.has(name.plantId)) { problems.push(`${file}: no plant with the id "${name.plantId}"`); continue; }
+  if (!inCatalogue.has(name.plantId) && !listed.has(name.plantId)) { problems.push(`${file}: "${name.plantId}" is neither in the catalogue nor in data/illustration-list.json`); continue; }
   const data = fs.readFileSync(path.join(dir, file));
   const why = checkArt(new Uint8Array(data));
   if (why) { problems.push(`${file}: ${why}`); continue; }
-  bytes += data.length;
+  if (inCatalogue.has(name.plantId)) bytes += data.length;
   (found[name.plantId] ??= {})[name.stage] = file;
+}
+
+if (process.argv[2] === 'prompts') {
+  const all = process.argv.includes('--all');
+  const t = process.argv.indexOf('--tier');
+  const tier = t > 0 ? Number(process.argv[t + 1]) : null;
+  const todo = list.filter(p => (all || !found[p.id]?.full) && (tier === null || p.tier === tier));
+  for (const p of todo) console.log(`${list.indexOf(p) + 1}. ${p.id} (${p.name}, tier ${p.tier})\n${artPrompt(p.subject)}\n`);
+  console.log(`${todo.length} to make. Save each original as art/raw/{id}.webp, then python scripts/sticker.py and npm run illustrations:build.`);
+  process.exit(0);
 }
 
 if (problems.length) {
@@ -37,8 +51,9 @@ if (problems.length) {
   process.exit(1);
 }
 
-// A module that requires each file, so Metro bundles them (a require needs a literal path).
-const lines = Object.keys(found).sort().map(id => {
+// A module that requires each catalogue plant's files, so Metro bundles them (a require needs a literal path).
+const bundled = Object.keys(found).filter(id => inCatalogue.has(id)).sort();
+const lines = bundled.map(id => {
   const stages = Object.entries(found[id]).map(([stage, file]) => `${stage}: require('../../assets/illustrations/${file}')`);
   return `  '${id}': { ${stages.join(', ')} },`;
 });
@@ -50,7 +65,7 @@ fs.writeFileSync(path.join(root, 'src', 'data', 'illustrations.ts'), [
   '',
 ].join('\n'));
 
-const food = catalogue.filter(r => FOOD.has(r.identity.kind));
-const missing = food.filter(r => !found[r.id]?.full);
-console.log(`illustrations: ${Object.keys(found).length} plants (${Math.round(bytes / 1024)} KB); food plants still without one: ${missing.length} of ${food.length}`);
-if (missing.length) console.log(`  ${missing.map(r => r.id).join(', ')}`);
+const waiting = Object.keys(found).filter(id => !inCatalogue.has(id));
+const toMake = list.filter(p => !found[p.id]?.full);
+console.log(`illustrations: ${bundled.length} plants in the app (${Math.round(bytes / 1024)} KB); ${waiting.length} made and waiting for a catalogue record; ${toMake.length} of ${list.length} on the list still to make.`);
+if (toMake.length) console.log(`  next: ${toMake.slice(0, 12).map(p => p.id).join(', ')}${toMake.length > 12 ? ', …' : ''}`);

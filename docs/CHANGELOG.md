@@ -4,6 +4,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: watercolour illustrations
 
+- The illustration list now covers 196 edible plants, most popular first, including ones the app doesn't have data for yet, so their pictures are ready when they arrive (`data/illustration-list.json`).
 - The plant illustrations will be hand-drawn watercolour stickers of the produce itself (the fruit, root, bunch or flower), with a white sticker border, so they sit well on any background. None are in the app yet: `docs/ILLUSTRATIONS.md` has the new style, a subject for each of the 57 food plants, and how to add them (ADR 0014).
 
 ## Unreleased: planner fixes
