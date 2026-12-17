@@ -2,8 +2,9 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
-## Unreleased: the planner's room count
+## Unreleased: planner fixes
 
+- In Grow, raising how much to grow (a taste, about half, as much as we can) now suggests more of plants already on your list, such as "3 more plants (8 in all)". **Add**, or dragging the suggestion onto a bed, raises the count to that.
 - Beds drawn corner by corner with the pen now show the faint 10 cm grid in Grow, kept inside their outline, as rectangular beds do.
 - Beds drawn corner by corner with the pen now show their plants, in Grow and on the phone's garden map, as rectangular beds and pots already did.
 - In Grow, the label under a bed ("room for 4") now matches what a drop puts in. Dropping a plant tries every way of lining it up on the bed's 10 cm grid and uses the one that fits the most, so the number no longer depends on where in the bed you let go.

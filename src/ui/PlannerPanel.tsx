@@ -26,7 +26,8 @@ export interface PlannerRow {
   /** When it can next go in, from the month shown. */
   startsOn: ISODate | null;
 }
-export interface SuggestedRow { record: PlantRecord; count: number; kgYear: number | null; why: string }
+/** A suggestion: `count` in all, of which `have` are already wanted (0 when it isn't in the plan yet). */
+export interface SuggestedRow { record: PlantRecord; count: number; have?: number; kgYear: number | null; why: string }
 export interface MonthPlanting {
   id: string; record: PlantRecord; count: number; where: string; plantedOn: ISODate; state: PlantingState;
 }
@@ -201,16 +202,18 @@ function PlantRow({ r, armed, onArm, onSetCount, drag }: { r: PlannerRow; armed:
 function SuggestRow({ s, onAccept, drag }: { s: SuggestedRow; onAccept: (id: string, count: number) => void; drag: PanelDrag }) {
   const name = s.record.identity.names.au;
   const pan = useDrag(s.record.id, drag);
-  const unit = (s.record.space.perSquare ?? 1) >= 4 ? (s.count === 1 ? 'patch' : 'patches') : (s.count === 1 ? 'plant' : 'plants');
+  const have = s.have ?? 0, more = s.count - have;
+  const unit = (s.record.space.perSquare ?? 1) >= 4 ? (more === 1 ? 'patch' : 'patches') : (more === 1 ? 'plant' : 'plants');
+  const amount = have > 0 ? `${more} more ${unit} (${s.count} in all)` : `${s.count} ${unit}`;
   return (
     <GestureDetector gesture={pan}>
       <View collapsable={false} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 8, borderWidth: 1, borderColor: T.hair, borderStyle: 'dashed' }}>
         <Glyph record={s.record} size={28} />
         <View style={{ flex: 1 }}>
           <Text style={text.strong} numberOfLines={1}>{name}</Text>
-          <Text style={text.small} numberOfLines={2}>{s.count} {unit}{s.kgYear != null ? ` · about ${Math.round(s.kgYear)} kg a year` : ''}</Text>
+          <Text style={text.small} numberOfLines={2}>{amount}{s.kgYear != null ? ` · about ${Math.round(s.kgYear)} kg a year` : ''}</Text>
         </View>
-        <Pressable onPress={() => onAccept(s.record.id, s.count)} accessibilityRole="button" accessibilityLabel={`Add ${s.count} ${name} to your plants`}
+        <Pressable onPress={() => onAccept(s.record.id, s.count)} accessibilityRole="button" accessibilityLabel={have > 0 ? `Add ${more} more ${name}, for ${s.count} in all` : `Add ${s.count} ${name} to your plants`}
           style={[chip, { height: 36, paddingHorizontal: 12, backgroundColor: T.goSoft }]}>
           <Plus size={14} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.green }}>Add</Text>
         </Pressable>

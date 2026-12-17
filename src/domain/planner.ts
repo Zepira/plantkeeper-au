@@ -174,6 +174,22 @@ export interface PlanRow {
   left: number;
 }
 
+/* ---------- Suggestions ---------- */
+
+/** A suggestion still worth showing: `more` to add to the `have` already wanted, for `total` in all. */
+export interface StillSuggested { plantId: string; total: number; have: number; more: number }
+
+/**
+ * What's suggested beyond what the plan already wants: a plant not in the plan in full, and one already in it for the
+ * difference when the suggestion is bigger (the amount was raised). Nothing for a plant wanted as much or more.
+ */
+export function stillSuggested(suggested: Want[], wants: Want[]): StillSuggested[] {
+  return suggested.flatMap(s => {
+    const have = wants.find(w => w.plantId === s.plantId)?.count ?? 0;
+    return s.count > have ? [{ plantId: s.plantId, total: s.count, have, more: s.count - have }] : [];
+  });
+}
+
 /** Wanted, planned, planted and left for each plant, counting plantings still in the ground on or after `from`. */
 export function planRows(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate): PlanRow[] {
   const planned: Record<string, number> = {}, planted: Record<string, number> = {};
