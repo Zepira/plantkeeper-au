@@ -5,7 +5,7 @@ import { checkPlan } from '../checkPlan';
 import { toDay } from '../dates';
 import { type Area, type Garden, GRID_CM, halfSize } from '../gardenMap';
 import type { PlaceInput } from '../placing';
-import { bestShift, cellOf, dropInBed, dropInPots, planRows, setPlanted, snapCell, startDay, stateOf } from '../planner';
+import { cellOf, dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, snapCell, startDay, stateOf } from '../planner';
 import { type Planting, footprints, gapBetween } from '../plantings';
 import { climateOf } from './climates';
 
@@ -40,11 +40,6 @@ describe('the grid', () => {
     const c = cellOf(records.carrot, bed());
     expect(c.w % GRID_CM).toBe(0);
     expect(c.w).toBeGreaterThanOrEqual(30);
-  });
-  it('slides a row of cells by whole 10 cm steps so the most fit, as little as possible', () => {
-    // A 120 cm bed, 50 cm cells kept 22.5 cm from each edge: through 5 only one fits; slid 10 cm, two do.
-    expect(bestShift(5, 60, 22.5, 50)).toBe(10);
-    expect(bestShift(-35, 60, 22.5, 50)).toBe(0);
   });
   it('snaps a cell to the bed’s grid from its corner', () => {
     const a = bed(125, 240);
@@ -105,6 +100,18 @@ describe('dropping a plant on a bed', () => {
     if (cold) {
       const res = dropInBed({ ...input([bed()]), climate: DARWIN }, bed(), cold.id, 1, { x: 0, y: 0 });
       expect(res.why).toBe('climate');
+    }
+  });
+  it('fits as many wherever it’s dropped, and the bed’s label says that number beforehand', () => {
+    // A bed already half full: the room left mustn't depend on the drop point, and the label (fitsOnGrid) must match.
+    const first = dropInBed(input([bed()]), bed(), 'capsicum', 3, { x: 0, y: 80 });
+    const state = input([bed()], first.plantings);
+    const label = fitsOnGrid(state, 'broccoli', 20)['bed-1'];
+    expect(label.room).toBeGreaterThan(0);
+    for (const at of [{ x: 0, y: -110 }, { x: -55, y: -40 }, { x: 37, y: 13 }, { x: 0, y: 0 }]) {
+      const res = dropInBed(state, bed(), 'broccoli', 20, at);
+      expect(res.units).toBe(label.room);
+      for (const s of res.added[0].spots!) expect(onGrid(s.x, 60, cellOf(records.broccoli, bed()).w) && onGrid(s.y, 120, cellOf(records.broccoli, bed()).h)).toBe(true);
     }
   });
   it('leaves room taken by what’s growing at the same time', () => {

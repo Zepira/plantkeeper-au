@@ -3,7 +3,7 @@ import { toEnginePlant } from './catalogue';
 import { type ISODate, dateOfWeek, toDay, weekOf, yearOf } from './dates';
 import { type Area, GRID_CM, type Pt, halfSize, isPlanting } from './gardenMap';
 import { fitsArea, potOf } from './nextCrop';
-import { type NoFit, type PlaceInput, unitsOf } from './placing';
+import { type Fit, type NoFit, type PlaceInput, bedFits, unitsOf } from './placing';
 import {
   type Footprint, type Planting, defaultPatch, footprintInside, footprints, gapBetween, growsAsPatch, inGround, insideArea,
   newPlantingId, overlapsInTime, patchHolds, spacingOf,
@@ -49,26 +49,6 @@ export function snapCell(a: Area, cell: { w: number; h: number }, p: Pt): Pt {
   return { x: sx(p.x, h.x, cell.w), y: sx(p.y, h.y, cell.h) };
 }
 
-/**
- * Along one side of a bed: how far (in 10 cm steps, less than half a cell) to slide a row of cells through `o` so the
- * most of them fit between the edges (kept `inset` in), sliding as little as possible.
- */
-export function bestShift(o: number, half: number, inset: number, cell: number): number {
-  const lo = -half + inset - 0.01, hi = half - inset + 0.01;
-  const fitting = (s: number) => {
-    let n = 0;
-    for (let p = o + s; p <= hi; p += cell) if (p >= lo) n += 1;
-    for (let p = o + s - cell; p >= lo; p -= cell) if (p <= hi) n += 1;
-    return n;
-  };
-  let best = 0, most = fitting(0);
-  const reach = Math.floor(cell / 2 / GRID_CM) * GRID_CM;
-  for (let d = GRID_CM; d <= reach; d += GRID_CM) {
-    for (const s of [-d, d]) { const n = fitting(s); if (n > most) { most = n; best = s; } }
-  }
-  return best;
-}
-
 export interface Dropped {
   plantings: Planting[];
   added: Planting[];
@@ -96,26 +76,41 @@ export function dropInBed(input: PlaceInput, area: Area, plantId: string, count:
     .filter(p => p.areaId === area.id && input.records[p.plantId] && overlapsInTime(when, inGround(p, input.records[p.plantId], input.climate)))
     .flatMap(p => footprints(p, input.records[p.plantId]));
 
-  // A small pot holds one plant, in its middle.
   const h = halfSize(area);
-  const inset = patch ? { x: patch.w / 2, y: patch.h / 2 } : { x: Math.min(spacingOf(r) / 2, h.x), y: Math.min(spacingOf(r) / 2, h.y) };
   const snapped = snapCell(area, cell, at);
-  const origin = potOf(area) ? { x: 0, y: 0 } : { x: snapped.x + bestShift(snapped.x, h.x, inset.x, cell.w), y: snapped.y + bestShift(snapped.y, h.y, inset.y, cell.h) };
   const footOf = (p: Pt): Footprint => (patch ? { kind: 'rect', x: p.x, y: p.y, w: patch.w, h: patch.h } : { kind: 'circle', x: p.x, y: p.y, r: spacingOf(r) / 2 });
   const fits = (f: Footprint) => (f.kind === 'rect' ? footprintInside(area, f) : insideArea(area, f, Math.min(f.r, h.x, h.y)));
-  // Cells on a lattice through the drop point, nearest first.
-  const lattice: Pt[] = [];
   const nx = Math.ceil((h.x * 2) / cell.w) + 1, ny = Math.ceil((h.y * 2) / cell.h) + 1;
-  for (let j = -ny; j <= ny; j += 1) for (let i = -nx; i <= nx; i += 1) lattice.push({ x: origin.x + i * cell.w, y: origin.y + j * cell.h });
-  lattice.sort((p, q) => Math.hypot(p.x - origin.x, p.y - origin.y) - Math.hypot(q.x - origin.x, q.y - origin.y) || p.y - q.y || p.x - q.x);
-  const chosen: Pt[] = [];
-  const taken: Footprint[] = [...busy];
-  for (const p of lattice) {
-    if (chosen.length >= Math.max(1, count)) break;
-    const f = footOf(p);
-    if (!fits(f) || taken.some(t => gapBetween(f, t) < -0.5)) continue;
-    chosen.push(p);
-    taken.push(f);
+  // Cells on a lattice through `origin`, nearest the drop first, skipping any that leave the bed or touch a plant.
+  const pick = (origin: Pt): Pt[] => {
+    const lattice: Pt[] = [];
+    for (let j = -ny; j <= ny; j += 1) for (let i = -nx; i <= nx; i += 1) lattice.push({ x: origin.x + i * cell.w, y: origin.y + j * cell.h });
+    lattice.sort((p, q) => Math.hypot(p.x - snapped.x, p.y - snapped.y) - Math.hypot(q.x - snapped.x, q.y - snapped.y) || p.y - q.y || p.x - q.x);
+    const chosen: Pt[] = [];
+    const taken: Footprint[] = [...busy];
+    for (const p of lattice) {
+      if (chosen.length >= Math.max(1, count)) break;
+      const f = footOf(p);
+      if (!fits(f) || taken.some(t => gapBetween(f, t) < -0.5)) continue;
+      chosen.push(p);
+      taken.push(f);
+    }
+    return chosen;
+  };
+  // A small pot holds one plant, in its middle. In a bed, every 10 cm alignment of the cells is tried and the one that
+  // takes the most wins (on a tie, the one keeping them closest to the drop point), so how many go in doesn't depend
+  // on where it was dropped, and the bed's label can say it beforehand (fitsOnGrid).
+  let chosen: Pt[] = [];
+  if (potOf(area)) chosen = pick({ x: 0, y: 0 });
+  else {
+    const steps = (size: number) => { const out: number[] = []; for (let d = 0; d < size; d += GRID_CM) out.push(d > size / 2 ? d - size : d); return out; };
+    const spread = (ps: Pt[]) => ps.reduce((n, p) => n + Math.hypot(p.x - snapped.x, p.y - snapped.y), 0);
+    let best = Infinity;
+    for (const dy of steps(cell.h)) for (const dx of steps(cell.w)) {
+      const got = pick({ x: snapped.x + dx, y: snapped.y + dy });
+      const d = spread(got) + Math.hypot(dx, dy) / 1000;
+      if (got.length > chosen.length || (got.length === chosen.length && d < best)) { chosen = got; best = d; }
+    }
   }
   if (!chosen.length) return none('no room');
 
@@ -125,6 +120,14 @@ export function dropInBed(input: PlaceInput, area: Area, plantId: string, count:
     ? chosen.map(p => { const id = newPlantingId(plantId, ids); ids.push(id); return { ...base, id, patch: { x: p.x, y: p.y, w: patch.w, h: patch.h, pinned: true }, count: patchHolds(r, patch.w, patch.h) }; })
     : [{ ...base, id: newPlantingId(plantId, ids), spots: chosen.map(p => ({ x: p.x, y: p.y, pinned: true })), count: chosen.length }];
   return { plantings: [...input.plantings, ...added], added, units: chosen.length, plantedOn };
+}
+
+/**
+ * How well each bed suits `count` more of a plant, counted the way a drop places them (on the bed's grid, nothing
+ * already there moved), so the label under a bed matches what dropping on it puts in.
+ */
+export function fitsOnGrid(input: PlaceInput, plantId: string, count: number): Record<string, Fit> {
+  return bedFits(input, plantId, count, (i, a, id, n) => dropInBed(i, a, id, n, { x: 0, y: 0 }));
 }
 
 export interface PotsDropped { plantings: Planting[]; pots: Area[]; units: number; why?: string }

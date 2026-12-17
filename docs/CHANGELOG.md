@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the planner's room count
+
+- In Grow, the label under a bed ("room for 4") now matches what a drop puts in. Dropping a plant tries every way of lining it up on the bed's 10 cm grid and uses the one that fits the most, so the number no longer depends on where in the bed you let go.
+
 ## Unreleased: Grow is the planner
 
 On a big screen, **Garden** is now for the layout and **Grow** is where you plan what to grow (ADR 0013).
