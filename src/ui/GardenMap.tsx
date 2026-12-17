@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
-import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures } from 'react-native-gesture-handler';
 import {
   ArrowArcLeft, ArrowArcRight, ArrowsOutSimple, CaretLeft, CaretRight, ImageSquare, MagicWand, MagnetStraight, Ruler, X, MagnifyingGlassMinus, MagnifyingGlassPlus, Plant as PlantIcon, Plus,
@@ -1432,16 +1432,24 @@ function LayoutHelp({ hasBeds, onPlan }: { hasBeds: boolean; onPlan?: () => void
 }
 
 /** The bed's planting grid on the planner: 10 cm when zoomed in enough to see it, else 30 cm, from its corner. */
-function BedGrid({ w, h, s }: { w: number; h: number; s: number }) {
+/**
+ * The bed's 10 cm grid (30 cm when zoomed far out), counted from the north-west corner of the box around it, as drops
+ * snap to it. A bed drawn with the pen passes its outline (`clip`, an SVG path in the same pixels) to keep the lines in.
+ */
+function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?: string; id?: string }) {
   const step = 10 * s >= 8 ? 10 : 30;
   const px = step * s;
   if (px < 6) return null;
   const xs = Array.from({ length: Math.floor(w / px) }, (_, i) => (i + 1) * px).filter(x => x < w - 0.5);
   const ys = Array.from({ length: Math.floor(h / px) }, (_, i) => (i + 1) * px).filter(y => y < h - 0.5);
+  const clipId = `bed-grid-${id ?? 'box'}`;
   return (
     <Svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }} pointerEvents="none">
-      {xs.map(x => <Line key={`x${x}`} x1={x} y1={0} x2={x} y2={h} stroke={T.glass75} strokeWidth={0.5} opacity={0.35} />)}
-      {ys.map(y => <Line key={`y${y}`} x1={0} y1={y} x2={w} y2={y} stroke={T.glass75} strokeWidth={0.5} opacity={0.35} />)}
+      {clip && <Defs><ClipPath id={clipId}><Path d={clip} /></ClipPath></Defs>}
+      <G clipPath={clip ? `url(#${clipId})` : undefined}>
+        {xs.map(x => <Line key={`x${x}`} x1={x} y1={0} x2={x} y2={h} stroke={T.glass75} strokeWidth={0.5} opacity={0.35} />)}
+        {ys.map(y => <Line key={`y${y}`} x1={0} y1={y} x2={w} y2={y} stroke={T.glass75} strokeWidth={0.5} opacity={0.35} />)}
+      </G>
     </Svg>
   );
 }
@@ -1501,6 +1509,7 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
             ? <Path d={`M${at.join(' L')}`} fill="none" stroke={stroke} strokeWidth={Math.max(selected ? 4 : 3, LINE_CM * view.s)} strokeLinecap="round" strokeLinejoin="round" />
             : <Path d={`M${at.join(' L')} Z`} fill={fill} fillOpacity={0.85} stroke={stroke} strokeWidth={selected ? 2.5 : 1.5} strokeLinejoin="round" />}
         </Svg>
+        {illustrate && !line && isPlanting(area) && <BedGrid w={W} h={H} s={view.s} clip={`M${at.join(' L')} Z`} id={area.id} />}
         {!line && plantDots}
         {showLabel && !line && (
           <View style={{ position: 'absolute', left: 0, right: 0, top: H / 2 - 9, alignItems: 'center' }}>
