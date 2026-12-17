@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: ready for illustrations
+
+- Plants can now have illustrations. Where a plant has one, its tile shows it; everywhere else shows the icon as before. None are in yet: `docs/ILLUSTRATIONS.md` has the style, a prompt for each of the 57 food plants, and how to add them.
+- Fixed: plants that don't grow in pots (asparagus, sweet corn) said "Needs a pot at least 999 cm across" when your garden was pots. They now say "Doesn't grow in a pot".
+
 ## Unreleased: the sun map
 
 - **Sun map** in the garden tools (big screens) colours every part of the plot by its hours of direct sun, for midsummer, spring and autumn, or midwinter. It uses your postcode and the house, fences, sheds, trees and tall crops on the map.

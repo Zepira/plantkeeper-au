@@ -124,6 +124,8 @@ describe('the bed', () => {
     const pots = gardenOf({ kind: 'pots', size: 0, sill: 90, pot: 25, pots: 2 });
     expect(pots.misfit(byId('tomato')!)).toMatch(/50 cm/);
     expect(pots.misfit(byId('basil')!)).toBe('');
+    // A plant with no pot size isn't a pot plant at all (not "999 cm").
+    expect(pots.misfit({ ...byId('basil')!, minPotCm: 999 })).toBe('Doesn’t grow in a pot');
   });
 });
 

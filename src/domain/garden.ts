@@ -1,5 +1,6 @@
 import { hierarchy, treemap, treemapDice, treemapSquarify } from 'd3-hierarchy';
 import type { GardenKind, Plant } from './types';
+import { NO_POT_CM } from './catalogue';
 
 /*
  * What it grows in: a windowsill box, pots, a raised bed or a plot. Metric throughout.
@@ -48,7 +49,7 @@ export function gardenOf(g: GardenInput): Garden {
     return {
       ...g, pot, pots, capacity: pots, unit: 'pots', rows: 1, cols: 1,
       label: `${pots} ${pots === 1 ? 'pot' : 'pots'}, ${pot} cm across`, costOf: () => 1,
-      misfit: p => (p.minPotCm > pot ? `Needs a pot at least ${p.minPotCm} cm across` : ''),
+      misfit: p => (p.minPotCm >= NO_POT_CM ? 'Doesn’t grow in a pot' : p.minPotCm > pot ? `Needs a pot at least ${p.minPotCm} cm across` : ''),
     };
   }
   const list = SIZES[g.kind], i = Math.max(0, Math.min(list.length - 1, g.size));
