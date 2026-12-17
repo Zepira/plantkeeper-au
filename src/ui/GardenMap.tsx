@@ -1479,6 +1479,15 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
   const label = area.name || KIND_WORD[area.kind];
   const showLabel = Math.min(W, H) > 22 && W > 50;
   const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden';
+  // The plants, in the area's own (rotated) frame: the same for a drawn outline as for a rectangle or circle.
+  const plantDots = illustrate
+    ? plants?.map((p, i) => <PlantOnBed key={i} p={p} h={h} s={view.s} />)
+    : plants?.map((p, i) => (
+      <View key={i} style={{
+        position: 'absolute', left: (p.x + h.x) * view.s - (p.w * view.s) / 2, top: (p.y + h.y) * view.s - (p.h * view.s) / 2,
+        width: p.w * view.s, height: p.h * view.s, borderRadius: p.round ? 9999 : 3, backgroundColor: p.colour ?? T.plantFallback, opacity: 0.75,
+      }} />
+    ));
   if (isDrawn(area) && area.points) {
     // An outline or a line drawn with the pen: its points sit in the same rotated box as any other area.
     const at = area.points.map(p => `${(p.x + h.x) * view.s},${(p.y + h.y) * view.s}`);
@@ -1492,9 +1501,10 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
             ? <Path d={`M${at.join(' L')}`} fill="none" stroke={stroke} strokeWidth={Math.max(selected ? 4 : 3, LINE_CM * view.s)} strokeLinecap="round" strokeLinejoin="round" />
             : <Path d={`M${at.join(' L')} Z`} fill={fill} fillOpacity={0.85} stroke={stroke} strokeWidth={selected ? 2.5 : 1.5} strokeLinejoin="round" />}
         </Svg>
+        {!line && plantDots}
         {showLabel && !line && (
           <View style={{ position: 'absolute', left: 0, right: 0, top: H / 2 - 9, alignItems: 'center' }}>
-            <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 16, color: T.ink }}>{label}</Text>
+            <Text numberOfLines={1} style={[{ fontFamily: F.semi, fontSize: 12, lineHeight: 16, color: T.ink }, plants?.length ? { backgroundColor: T.glass75, borderRadius: 6, paddingHorizontal: 5 } : null]}>{label}</Text>
           </View>
         )}
       </View>
@@ -1511,13 +1521,7 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
         alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
       {illustrate && isPlanting(area) && area.shape === 'rect' && <BedGrid w={W} h={H} s={view.s} />}
-      {illustrate && plants?.map((p, i) => <PlantOnBed key={i} p={p} h={h} s={view.s} />)}
-      {!illustrate && plants?.map((p, i) => (
-        <View key={i} style={{
-          position: 'absolute', left: (p.x + h.x) * view.s - (p.w * view.s) / 2, top: (p.y + h.y) * view.s - (p.h * view.s) / 2,
-          width: p.w * view.s, height: p.h * view.s, borderRadius: p.round ? 9999 : 3, backgroundColor: p.colour ?? T.plantFallback, opacity: 0.75,
-        }} />
-      ))}
+      {plantDots}
       {showLabel && !!plants?.length && named && isPlanting(area) && (
         <View style={{ position: 'absolute', top: 3, left: 4, backgroundColor: T.glass75, borderRadius: 6, paddingHorizontal: 5 }}>
           <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 11, lineHeight: 15, color: T.ink }}>{label}</Text>

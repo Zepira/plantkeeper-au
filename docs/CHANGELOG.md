@@ -4,6 +4,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: the planner's room count
 
+- Beds drawn corner by corner with the pen now show their plants, in Grow and on the phone's garden map, as rectangular beds and pots already did.
 - In Grow, the label under a bed ("room for 4") now matches what a drop puts in. Dropping a plant tries every way of lining it up on the bed's 10 cm grid and uses the one that fits the most, so the number no longer depends on where in the bed you let go.
 
 ## Unreleased: Grow is the planner
