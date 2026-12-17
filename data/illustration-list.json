@@ -59,7 +59,7 @@
    "id": "parsley",
    "name": "Parsley",
    "tier": 1,
-   "subject": "a sprig of curly parsley with bright green leaves"
+   "subject": "a sprig of curly-leaf parsley: tightly ruffled, frilly, moss-like bright green leaf clusters on thin stems"
   },
   {
    "id": "mint",
@@ -83,7 +83,7 @@
    "id": "beans",
    "name": "Bush beans",
    "tier": 1,
-   "subject": "a small bunch of slim green bean pods"
+   "subject": "a small bundle of long, slim, smooth, straight green beans (French beans), round in section with no bumps"
   },
   {
    "id": "snow-peas",
@@ -239,7 +239,7 @@
    "id": "rocket",
    "name": "Rocket",
    "tier": 1,
-   "subject": "a small bunch of deeply lobed rocket leaves"
+   "subject": "a small bunch of rocket leaves: long, narrow, dark green leaves with a few deep narrow side lobes and a rounded tip, on thin pale stems"
   },
   {
    "id": "avocado",
@@ -263,13 +263,13 @@
    "id": "sage",
    "name": "Sage",
    "tier": 1,
-   "subject": "a sprig of sage with soft grey-green oval leaves"
+   "subject": "a sprig of garden sage with soft, velvety, oval leaves in muted sage green with silvery highlights and a pebbled texture"
   },
   {
    "id": "sweet-potato",
    "name": "Sweet potato",
    "tier": 1,
-   "subject": "two orange-skinned sweet potatoes"
+   "subject": "two long, knobbly, tapered sweet potato tubers with rough copper-red skin, one cut open to show bright orange flesh"
   },
   {
    "id": "apple",
@@ -287,7 +287,7 @@
    "id": "lemongrass",
    "name": "Lemongrass",
    "tier": 1,
-   "subject": "a few lemongrass stalks with pale bases and long arching green blades"
+   "subject": "a bundle of three straight, firm lemongrass stalks lying diagonally: swollen pale cream-yellow bases with fine root ends, turning pale green and cut off flat at the top"
   },
   {
    "id": "raspberry",
