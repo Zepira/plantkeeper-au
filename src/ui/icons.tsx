@@ -24,6 +24,12 @@ export function PlantArt({ id, variantOf, size, stage }: { id: string; variantOf
   return art ? <Image source={art} style={{ width: size, height: size }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null;
 }
 
+/** PlantKeeper's logo: a watercolour tomato, eggplant and carrot (docs/ILLUSTRATIONS.md), cut out like the plants. */
+const LOGO = require('../../assets/brand/logo.webp');
+export function Logo({ size }: { size: number }) {
+  return <Image source={LOGO} style={{ width: size, height: size }} resizeMode="contain" accessibilityLabel="PlantKeeper" accessibilityIgnoresInvertColors />;
+}
+
 /* Each plant gets a line icon in a soft tile of its own colour, as in the original's plant list. Phosphor icons (MIT). */
 const ICON: Record<string, typeof PlantIcon> = {
   tomato: Orange, capsicum: Pepper, chilli: Pepper, carrot: Carrot, radish: Carrot, lettuce: Leaf, beans: PlantIcon, cucumber: PlantIcon,

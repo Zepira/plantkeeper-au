@@ -8,6 +8,7 @@ import { MapPoint, mapPoints } from '../data/climate';
 import { AusMap } from './AusMap';
 import { F, SANS, T, card, go, goText, ground, text } from './theme';
 import { Account } from './Account';
+import { Logo } from './icons';
 
 export function Setup(props: {
   climate: Climate | null; pickPostcode: (pc: string) => void; loading: boolean;
@@ -39,6 +40,7 @@ export function Setup(props: {
       <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 120, alignItems: 'center' }}>
         <View style={{ width: '100%', maxWidth: 1240, flexDirection: 'row', justifyContent: 'flex-end' }}><Account /></View>
         <View style={{ alignItems: 'center', marginTop: 4, marginBottom: 22 }}>
+          <Logo size={96} />
           <Text style={text.title}>PlantKeeper</Text>
           <Text style={[text.muted, { marginTop: 2 }]}>Plan a vegetable, herb and flower garden for where you live.</Text>
         </View>

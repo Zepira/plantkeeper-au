@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Basket, BookOpen, Gear, House, HouseSimple, MapTrifold, Plant as PlantIcon, SignOut, Users } from 'phosphor-react-native';
 
 import type { Tab } from './Tabs';
+import { Logo } from './icons';
 import { F, T, text } from './theme';
 
 /*
@@ -41,9 +42,7 @@ export function Sidebar(props: {
     <View accessibilityRole="navigation" style={{ width: SIDEBAR_W, borderRightWidth: 1, borderColor: T.hair, backgroundColor: T.card }}>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 4, flexGrow: 1 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 8, paddingBottom: 16 }}>
-          <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: T.green, alignItems: 'center', justifyContent: 'center' }}>
-            <PlantIcon size={22} color={T.white} weight="fill" />
-          </View>
+          <Logo size={44} />
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: F.semi, fontSize: 17, lineHeight: 22, color: T.ink }}>PlantKeeper</Text>
             {!!props.gardenName && <Text style={text.small} numberOfLines={1}>{props.gardenName}{props.place ? ` · ${props.place}` : ''}</Text>}

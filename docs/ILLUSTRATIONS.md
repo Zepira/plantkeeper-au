@@ -32,6 +32,13 @@ illustration when the plant (or the plant it's a variety of) has one, and the li
 about a third larger than the icon's box (`ART_SCALE`), since its white border makes it read smaller; tinted icon tiles
 drop their tint behind it. On the garden map it overflows the plant's spacing circle a little.
 
+## The logo
+
+`assets/brand/logo.webp` (the `Logo` component in `src/ui/icons.tsx`) and `assets/favicon.png` (48 px) are one
+watercolour of a tomato, eggplant and carrot in a tight cluster, made in the same style and cut out by
+`scripts/sticker.py` (Recraft V4.1 raster, Basic plan, 17 Dec 2026). The native app icons (`assets/icon.png`, the
+Android adaptive icons, the splash) are still the old leaf; they need an opaque square version for the stores.
+
 ## The checks (src/domain/illustrations.ts)
 
 - Named for a plant in the catalogue or in `data/illustration-list.json`, as above.
