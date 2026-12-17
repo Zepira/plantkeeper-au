@@ -4,7 +4,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 
 import { growsAsPatch } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
-import { PlantGlyph } from './icons';
+import { PlantGlyph, hasArt } from './icons';
 import { F, T, chip } from './theme';
 
 /*
@@ -71,7 +71,7 @@ function TrayItem({ entry, on, target, onTap, onDragStart, onDragMove, onDrop }:
       <Pressable onPress={() => onTap(r.id)} accessibilityRole="button" accessibilityState={{ selected: on }}
         accessibilityLabel={`${r.identity.names.au}: ${placed} of ${wanted}${unit} in. Tap, then tap ${target} to put it in.`}
         style={[chip, { height: 48, paddingHorizontal: 12, backgroundColor: on ? T.green : T.card, borderWidth: 1, borderColor: on ? T.green : T.hair, opacity: done && !on ? 0.6 : 1 }]}>
-        <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: `${colour}22`, alignItems: 'center', justifyContent: 'center' }}><PlantGlyph id={r.id} variantOf={r.identity.variantOf} size={16} color={colour} /></View>
+        <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: hasArt(r.id, r.identity.variantOf) ? 'transparent' : `${colour}22`, alignItems: 'center', justifyContent: 'center' }}><PlantGlyph id={r.id} variantOf={r.identity.variantOf} size={hasArt(r.id, r.identity.variantOf) ? 26 : 16} color={colour} /></View>
         <Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: on ? T.white : T.ink }}>{r.identity.names.au}</Text>
         <Text style={{ fontFamily: F.sans, fontSize: 13, lineHeight: 18, color: on ? T.white : T.ink2 }}>{placed}/{wanted}</Text>
       </Pressable>

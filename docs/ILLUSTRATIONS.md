@@ -25,6 +25,13 @@ Decided 17 Dec 2026 (ADR 0014): the look is **watercolour stickers** of the prod
 Seedling and growing stages (`tomato--seedling.webp`, `tomato--growing.webp`) are for the picture view later; do them
 once the grown set is done.
 
+## Where they show
+
+Everywhere a plant's picture appears: `PlantGlyph`, `PlantTile` and `PlantSprite` in `src/ui/icons.tsx` draw the
+illustration when the plant (or the plant it's a variety of) has one, and the line icon otherwise. A sticker is drawn
+about a third larger than the icon's box (`ART_SCALE`), since its white border makes it read smaller; tinted icon tiles
+drop their tint behind it. On the garden map it overflows the plant's spacing circle a little.
+
 ## The checks (src/domain/illustrations.ts)
 
 - Named for a plant in the catalogue or in `data/illustration-list.json`, as above.

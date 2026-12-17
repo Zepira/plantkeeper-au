@@ -9,7 +9,7 @@ import type { PlantingState } from '../domain/planner';
 import type { PlantRecord } from '../domain/schema';
 import type { Ambition } from '../domain/whatYouNeed';
 import { Label } from './kit';
-import { PlantGlyph } from './icons';
+import { ART_SCALE, PlantArt, PlantGlyph, hasArt } from './icons';
 import { F, T, card, chip, round, text } from './theme';
 
 /*
@@ -222,9 +222,10 @@ function SuggestRow({ s, onAccept, drag }: { s: SuggestedRow; onAccept: (id: str
   );
 }
 
-/** A plant's icon on a tint of its own colour. */
+/** A plant's illustration filling the tile, or its icon on a tint of its own colour. */
 function Glyph({ record, size }: { record: PlantRecord; size: number }) {
   const colour = record.identity.colour ?? T.plantFallback;
+  if (hasArt(record.id, record.identity.variantOf)) return <PlantArt id={record.id} variantOf={record.identity.variantOf} size={size * ART_SCALE * 0.9} />;
   return (
     <View style={{ width: size, height: size, borderRadius: size / 3.5, backgroundColor: `${colour}22`, alignItems: 'center', justifyContent: 'center' }}>
       <PlantGlyph id={record.id} variantOf={record.identity.variantOf} size={size * 0.6} color={colour} />
