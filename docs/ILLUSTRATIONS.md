@@ -2,7 +2,7 @@
 
 The app shows a plant's illustration wherever it has one, and its line icon everywhere else, so the set can arrive a
 few plants at a time. Decided 16 Dec 2026: keep the current design, and give the food plants an illustrated look.
-Decided 17 Dec 2026 (ADR 0013): the look is **watercolour stickers** of the produce itself, as WebP, not flat SVG.
+Decided 17 Dec 2026 (ADR 0014): the look is **watercolour stickers** of the produce itself, as WebP, not flat SVG.
 
 ## How to make them
 

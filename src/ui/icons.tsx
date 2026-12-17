@@ -6,7 +6,7 @@ import { colourOf } from '../domain/plants';
 import { type ArtStage, artFor } from '../domain/illustrations';
 import { ART } from '../data/illustrations';
 
-/* The plant illustrations (docs/ILLUSTRATIONS.md, ADR 0013): watercolour stickers by plant id, bundled images. */
+/* The plant illustrations (docs/ILLUSTRATIONS.md, ADR 0014): watercolour stickers by plant id, bundled images. */
 const artOf = (id: string, variantOf?: string, stage?: ArtStage) => artFor(ART[id] ?? (variantOf ? ART[variantOf] : undefined), stage);
 
 /** A plant's illustration at a stage (the grown plant if that stage has none); null when it has no illustration yet. */
@@ -39,4 +39,14 @@ export function PlantTile({ plant, size = 40 }: { plant: Plant; size?: number })
       <Icon size={size * 0.52} color={colour} weight="regular" />
     </View>
   );
+}
+
+/**
+ * A plant drawn in its bed on the planner (ADR 0014): its illustration at its stage when it has one; otherwise a sprout
+ * while it's a seedling and its own icon once it's grown.
+ */
+export function PlantSprite({ id, variantOf, size, color, seedling }: { id: string; variantOf?: string; size: number; color: string; seedling: boolean }) {
+  if (artOf(id, variantOf, seedling ? 'seedling' : 'full')) return <PlantArt id={id} variantOf={variantOf} size={size} stage={seedling ? 'seedling' : 'full'} />;
+  if (seedling) return <PlantIcon size={size} color={color} weight="regular" />;
+  return <PlantGlyph id={id} variantOf={variantOf} size={size} color={color} weight="bold" />;
 }

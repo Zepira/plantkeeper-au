@@ -22,7 +22,8 @@ import { feedMyFamily, feedbackDue } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
-import { type Planting, footprints, heightOf, inGroundOn } from './src/domain/plantings';
+import { type Planting, footprints, heightOf, inGround, inGroundOn, overlapsInTime } from './src/domain/plantings';
+import { stageOn } from './src/domain/picture';
 import { toPlace } from './src/domain/placing';
 import { plantedCasters } from './src/domain/shade';
 import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleStates, tick, todayList, untick } from './src/domain/today';
@@ -30,7 +31,7 @@ import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
 import { type HarvestEntry, calibrate, forecastPlanting, harvestSummary, loggedFor, makeHarvest, weightWords } from './src/domain/harvests';
-import { addDays, daysBetween } from './src/domain/dates';
+import { addDays, daysBetween, toDay } from './src/domain/dates';
 import { seasonOf } from './src/domain/seasonPlan';
 import { type LearnDoc, course, howToFor, setLearned } from './src/domain/learn';
 import { type Tip, tipsFor } from './src/domain/tips';
@@ -64,7 +65,7 @@ import { YourPlants } from './src/ui/YourPlants';
 import { Shed } from './src/ui/Shed';
 import { WhatYouNeed } from './src/ui/WhatYouNeed';
 import { Doors } from './src/ui/Doors';
-import { type Proposal, makeGarden, spareRoom } from './src/domain/whatYouNeed';
+import { type Ambition, type Proposal, makeGarden, spareRoom, whatYouNeed } from './src/domain/whatYouNeed';
 import { fillGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
 import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
@@ -402,20 +403,36 @@ export default function App() {
     return { logged: loggedFor(gardenExtras?.harvests ?? [], plantingId), forecast: f ? { low: f.low, typical: f.typical, high: f.high } : null };
   }, [gardenPlantings, recordsById, climate, harvestCalibration, gardenExtras]);
   const wants = useMemo(() => wantsFromPlan(plan.selected, plan.counts), [plan.selected, plan.counts]);
+  // The planner's suggestions (ADR 0013): what the family eats, as plants, for how much of it to grow.
+  const [ambition, setAmbition] = useState<Ambition>('half');
+  const suggested = useMemo(() => {
+    if (!family || !climate || !current) return null;
+    const kinds = Object.values(current.areas).map(a => a.kind);
+    const pots = kinds.some(k => k === 'pot garden' || k === 'pot' || k === 'bag' || k === 'box');
+    const beds = kinds.some(k => k === 'bed' || k === 'plot');
+    const where = pots && beds ? 'mix' : pots ? 'pots' : 'beds';
+    const prop = whatYouNeed({ estimate: family.estimate, records: recordsById, climate, today: todayISO(), ambition, where, spaceM2: null });
+    return prop.lines.flatMap(l => (recordsById[l.plantId] ? [{ record: recordsById[l.plantId], count: l.count, kgYear: l.kgYear, why: l.why }] : []));
+  }, [family, climate, current, recordsById, ambition]);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
     : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);
-  // Today's plants, drawn small inside their beds on the garden map.
-  // The plants in each area on a day, drawn small on the map (today's, or the month picked on the dashboard).
+  // The plants in each area in the month from a day, drawn on the map (the month picked on the dashboard): anything in
+  // the ground at some time in those 30 days, at its stage on the day (or the day it goes in), planned or planted.
   const plantsAt = useCallback((day: string) => {
     const out: Record<string, MiniPlant[]> = {};
     if (!climate) return out;
-    for (const p of inGroundOn(gardenPlantings, recordsById, climate, day)) {
+    const month = { from: day, to: addDays(day, 30) };
+    for (const p of gardenPlantings) {
       const r = recordsById[p.plantId];
+      if (!r || !overlapsInTime(month, inGround(p, r, climate))) continue;
+      const st = stageOn(p, r, climate, toDay(p.plantedOn) > toDay(day) ? p.plantedOn : day).stage;
+      const stage = st === 'flowering' || st === 'picking' ? st : st === 'growing' ? 'grown' : 'seedling';
+      const base = { colour: r.identity.colour, id: p.id, name: r.identity.names.au, plantId: r.id, variantOf: r.identity.variantOf, stage, planted: !!p.planted } as const;
       footprints(p, r).forEach((f, spot) => {
         (out[p.areaId] ??= []).push(f.kind === 'circle'
-          ? { x: f.x, y: f.y, w: f.r * 2, h: f.r * 2, round: true, colour: r.identity.colour, id: p.id, spot, name: r.identity.names.au }
-          : { x: f.x, y: f.y, w: f.w, h: f.h, round: false, colour: r.identity.colour, id: p.id, spot, name: r.identity.names.au });
+          ? { ...base, x: f.x, y: f.y, w: f.r * 2, h: f.r * 2, round: true, spot }
+          : { ...base, x: f.x, y: f.y, w: f.w, h: f.h, round: false, spot });
       });
     }
     return out;
@@ -546,6 +563,31 @@ export default function App() {
       harvestInfo={harvestInfo} onLog={addHarvest} beginner={answers.experience === 'none'}
       onBack={onBack} onChoosePlants={() => go('plan')} onOpen={open} />
   ));
+  // The garden canvas: the Garden page's layout, or (on a big screen) Grow's planner (ADR 0013).
+  const mapEl = (g: Garden, purpose: 'layout' | 'plan') => (
+        <GardenMap key={`${g.id}-${purpose}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={g} purpose={purpose}
+          onSwitch={() => go(purpose === 'plan' ? 'map' : climate ? 'plan' : 'setup')}
+          planner={purpose === 'plan' ? { suggested, ambition, onAmbition: setAmbition, onAccept: (id, n) => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: n } })) } : undefined} save={saveGarden} onBack={() => go(purpose === 'plan' ? 'today' : 'gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
+          onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))}
+          renderBed={climate && plantings?.gardenId === g.id ? (areaId, back) => (g.areas[areaId] ? bedEditor(g.areas[areaId], back, true) : null) : undefined} startPlanting={plan.mapPlant}
+          desk={desk} plantsAt={plantsAt} catalogue={records}
+          onAddPlant={id => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: p.counts[id] ?? 1 } }))}
+          onSetCount={setCount}
+          planImage={user ? {
+            url: planUrl && planUrl.path === planPath ? planUrl.url : null,
+            pick: async () => {
+              const picked = await pickPlanImage();
+              if (!picked) return null;
+              const path = await repository.savePlanImage(user.uid, g.id, picked.blob);
+              return { path, pxW: picked.pxW, pxH: picked.pxH };
+            },
+            remove: path => { repository.deletePlanImage(path).catch(() => undefined); },
+          } : undefined}
+          place={climate && plantings?.gardenId === g.id ? {
+            input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
+            wants, today, setPlantings: list => changePlantings(g.id, list), onChoose: () => go('plan'),
+          } : undefined} />
+  );
   let screen: React.ReactNode;
   const spinner = <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>;
   const redirect = (to: Screen) => <Redirect key={`to-${to}`} onGo={() => setPlan(p => ({ ...p, view: to }))} />;
@@ -717,28 +759,7 @@ export default function App() {
         }} />;
       break;
     case 'map':
-      screen = current ? (
-        <GardenMap key={`${current.id}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={current} save={saveGarden} onBack={() => go('gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
-          onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))}
-          renderBed={climate && plantings?.gardenId === current.id ? (areaId, back) => (current.areas[areaId] ? bedEditor(current.areas[areaId], back, true) : null) : undefined} startPlanting={plan.mapPlant}
-          desk={desk} plantsAt={plantsAt} catalogue={records}
-          onAddPlant={id => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: p.counts[id] ?? 1 } }))}
-          onSetCount={setCount}
-          planImage={user ? {
-            url: planUrl && planUrl.path === planPath ? planUrl.url : null,
-            pick: async () => {
-              const picked = await pickPlanImage();
-              if (!picked) return null;
-              const path = await repository.savePlanImage(user.uid, current.id, picked.blob);
-              return { path, pxW: picked.pxW, pxH: picked.pxH };
-            },
-            remove: path => { repository.deletePlanImage(path).catch(() => undefined); },
-          } : undefined}
-          place={climate && plantings?.gardenId === current.id ? {
-            input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
-            wants, today, setPlantings: list => changePlantings(current.id, list), onChoose: () => go('plan'),
-          } : undefined} />
-      ) : redirect('gardens');
+      screen = current ? mapEl(current, 'layout') : redirect('gardens');
       break;
     case 'area': {
       const area = current && layoutArea;
@@ -753,7 +774,7 @@ export default function App() {
       break;
     }
     default:
-      screen = plan.view === 'setup' || !climate ? (
+      screen = plan.view !== 'setup' && climate && desk && current && plantingAreas.length && plantings?.gardenId === current.id ? mapEl(current, 'plan') : plan.view === 'setup' || !climate ? (
         <Setup climate={climate} loading={looking} pickPostcode={setPostcode} gardenSummary={current ? `${current.name}: ${areaSummary(Object.values(current.areas))}` : 'Nothing drawn yet.'}
           onMap={() => go('map')} onContinue={() => go(plantingAreas.length ? 'plan' : 'map')} />
       ) : (

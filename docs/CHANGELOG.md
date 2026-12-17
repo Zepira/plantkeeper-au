@@ -4,7 +4,33 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: watercolour illustrations
 
-- The plant illustrations will be hand-drawn watercolour stickers of the produce itself (the fruit, root, bunch or flower), with a white sticker border, so they sit well on any background. None are in the app yet: `docs/ILLUSTRATIONS.md` has the new style, a subject for each of the 57 food plants, and how to add them (ADR 0013).
+- The plant illustrations will be hand-drawn watercolour stickers of the produce itself (the fruit, root, bunch or flower), with a white sticker border, so they sit well on any background. None are in the app yet: `docs/ILLUSTRATIONS.md` has the new style, a subject for each of the 57 food plants, and how to add them (ADR 0014).
+
+## Unreleased: planner fixes
+
+- In Grow, raising how much to grow (a taste, about half, as much as we can) now suggests more of plants already on your list, such as "3 more plants (8 in all)". **Add**, or dragging the suggestion onto a bed, raises the count to that.
+- Beds drawn corner by corner with the pen now show the faint 10 cm grid in Grow, kept inside their outline, as rectangular beds do.
+- Beds drawn corner by corner with the pen now show their plants, in Grow and on the phone's garden map, as rectangular beds and pots already did.
+- In Grow, the label under a bed ("room for 4") now matches what a drop puts in. Dropping a plant tries every way of lining it up on the bed's 10 cm grid and uses the one that fits the most, so the number no longer depends on where in the bed you let go.
+
+## Unreleased: Grow is the planner
+
+On a big screen, **Garden** is now for the layout and **Grow** is where you plan what to grow (ADR 0013).
+
+- **Garden** shows your beds, pots, pot gardens, house, sheds, paths, fences and trees, with the aerial photo or traced plan, the ruler and the sun map. Plants no longer show there. **Plan what to grow** takes you to Grow.
+- **Grow** opens on your beds a month at a time, without the photo underneath. Pick a month under the beds:
+  - Plants show at their stage: a small sprout while young, the plant once grown, with a dot when it's flowering or ready to pick. Each plant will show its illustration once it has one.
+  - Plants only planned are faded with a dashed edge; planted ones are solid.
+  - **Beds / Year** switches to the year timeline (it moved here from Garden).
+- The panel beside the beds lists:
+  - **Still to place** and **All placed**: how many of each plant you want, how many are planned and how many are planted.
+  - **Suggested for your family**: what to grow, with how many plants and about how many kg a year, from your household's answers. Choose a taste, about half or as much as you can.
+  - **Add another plant** from the plant library.
+  - **In the garden** that month: tick each planting once it's in the ground. One whose day has passed without a tick says "Due: is it in?".
+- **Drag a plant onto a bed** (or pick it up and tap the bed): what you still need goes in on the bed's 10 cm grid at the plant's spacing, nearest where you dropped it, as many as fit. If it can't go in during the month shown, it's planned for its next planting time, and the message says when.
+- **Drop a plant on a pot garden** and each plant gets its own new pot, sized for that plant.
+- The Picture view's shadows by time of day are gone; the sun map on Garden still shows sun hours. Its to-pick and in-flower lists are in the planner's panel.
+- On a phone, Grow is as before for now.
 
 ## Unreleased: ready for illustrations
 

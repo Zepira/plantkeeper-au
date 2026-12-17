@@ -129,6 +129,10 @@ describe('users/{uid}/gardens/{gardenId}/plantings', () => {
     await assertSucceeds(getDoc(doc(as('ann'), path)));
     await assertSucceeds(deleteDoc(doc(as('ann'), path)));
   });
+  it('can be ticked planted (ADR 0013), with a true or false only', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), path), { ...planting, planted: true }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, planted: 'yes' }));
+  });
   it('nobody else can see or change them', async () => {
     await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), path), planting));
     await assertFails(getDoc(doc(as('bob'), path)));

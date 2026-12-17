@@ -1,5 +1,5 @@
 """
-Watercolour stickers for the plant illustrations (docs/ILLUSTRATIONS.md, ADR 0013).
+Watercolour stickers for the plant illustrations (docs/ILLUSTRATIONS.md, ADR 0014).
 
     python scripts/sticker.py                 every image in art/raw/
     python scripts/sticker.py art/raw/tomato.webp

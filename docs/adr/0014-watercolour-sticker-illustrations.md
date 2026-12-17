@@ -1,4 +1,4 @@
-# ADR 0013: Plant illustrations are watercolour stickers (WebP), not SVG
+# ADR 0014: Plant illustrations are watercolour stickers (WebP), not SVG
 
 - **Status:** accepted, 17 Dec 2026 (Alana chose the look from Recraft tests)
 - **Replaces:** the SVG format in `docs/ILLUSTRATIONS.md` (PR #71). **Follows:** the 16 Dec decision to keep the current design and illustrate the food plants.

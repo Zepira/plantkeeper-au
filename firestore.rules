@@ -77,14 +77,16 @@ service cloud.firestore {
       allow create, update: if ownUserTree(uid)
         && plantingId.matches('[a-z0-9-]{1,60}')
         && request.resource.data.id == plantingId
-        && request.resource.data.keys().hasOnly(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'sownOn', 'spots', 'patch', 'count', 'removedOn', 'succession', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'sownOn', 'spots', 'patch', 'count', 'removedOn', 'succession', 'planted', 'updatedAt'])
         && request.resource.data.keys().hasAll(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'count'])
         && request.resource.data.areaId is string && request.resource.data.areaId.matches('[a-z0-9-]{1,40}')
         && request.resource.data.plantId is string && request.resource.data.plantId.size() > 0 && request.resource.data.plantId.size() <= 80
         && request.resource.data.plantedOn is string && request.resource.data.plantedOn.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
         && request.resource.data.count is int && request.resource.data.count >= 1 && request.resource.data.count <= 2000
         && (!('spots' in request.resource.data) || (request.resource.data.spots is list && request.resource.data.spots.size() <= 200))
-        && (!('patch' in request.resource.data) || request.resource.data.patch is map);
+        && (!('patch' in request.resource.data) || request.resource.data.patch is map)
+        // NEW (ADR 0013): ticked once it's in the ground.
+        && (!('planted' in request.resource.data) || request.resource.data.planted is bool);
     }
 
     // NEW: ticks and snoozes on a garden's jobs, and the person's own jobs (M3). Only the owner can see them.

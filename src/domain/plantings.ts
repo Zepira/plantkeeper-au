@@ -44,6 +44,8 @@ export const Planting = z.object({
   removedOn: z.string().refine(isDate, 'a date').optional(),
   /** Batches of one crop planted a few weeks apart share a succession id. */
   succession: z.string().max(60).optional(),
+  /** Ticked by the person once it's actually in the ground or its pot (ADR 0013); until then it's planned. */
+  planted: z.boolean().optional(),
 }).refine(p => (p.spots ? !p.patch && p.spots.length === p.count : !!p.patch), 'single plants (spots, one per plant) or a patch');
 export type Planting = z.infer<typeof Planting>;
 

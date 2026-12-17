@@ -1,6 +1,6 @@
 # CLAUDE.md — PlantKeeper (Australia)
 
-An app that teaches beginners to grow food in Australia and plans the year from their postcode's climate. Web first (Expo + React Native Web), iOS and Android later from the same code. The plan is `docs/PLAN.md`; the data model's decisions are in `docs/adr/`. Studio rules and how this repo follows them: `docs/STUDIO-LEARNINGS.md`.
+An app that teaches beginners to grow food in Australia and plans the year from their postcode's climate. Web first (Expo + React Native Web), iOS and Android later from the same code. The plan is `docs/PLAN.md`, with the screens and navigation in `docs/UX-PLAN.md`; the data model's decisions are in `docs/adr/`. Studio rules and how this repo follows them: `docs/STUDIO-LEARNINGS.md`.
 
 ## Read first, every session
 
@@ -35,7 +35,7 @@ An app that teaches beginners to grow food in Australia and plans the year from 
 - **Cloud Storage:** only under `plantkeeper-au/users/{uid}/…` (plan images: ADR 0011). Never other paths in the bucket.
 - **Esri (Find my plot, ADR 0012):** the free tier only, with pay-as-you-go off. Never store geocoder results (that's Esri's paid "stored" geocoding): the garden keeps the point the person taps. Never cache or save imagery tiles. Keep the "Powered by Esri" credit on the map.
 - Rules tests (Firestore and Storage) run on the emulator (`demo-plantkeeper`, needs Java): `npm run test:rules`. Sign-in comes first (`docs/adr/0002-sign-in-first.md`); try it locally with `npm run dev:emulator` (sign in with an emailed link: the emulator records it, nothing is sent; read it from `http://127.0.0.1:9099/emulator/v1/projects/demo-plantkeeper/oobCodes`).
-- **Don't deploy, and don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. The project is on the Blaze plan since 14 Dec 2026 (ADR 0011), with an A$5 budget alert; still no new paid services without an ADR and Alana's go-ahead.
+- **Deploying the web app is allowed** (hosting only: the Deploy workflow, or `npm run deploy`, from `main`). First check that any rules block the change needs is merged in the console, and say in the reply what went live. **Don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. The project is on the Blaze plan since 14 Dec 2026 (ADR 0011), with an A$5 budget alert; still no new paid services without an ADR and Alana's go-ahead.
 - The Google Cloud project limit is reached: don't create another project.
 
 ## Commands

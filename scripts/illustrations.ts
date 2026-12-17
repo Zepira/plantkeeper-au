@@ -1,5 +1,5 @@
 /**
- * Plant illustrations (docs/ILLUSTRATIONS.md, ADR 0013):
+ * Plant illustrations (docs/ILLUSTRATIONS.md, ADR 0014):
  *   npm run illustrations:build   check assets/illustrations/*.webp and write src/data/illustrations.ts
  *
  * Each file must be named for a catalogue plant ({id}.webp, {id}--seedling.webp, {id}--growing.webp) and pass

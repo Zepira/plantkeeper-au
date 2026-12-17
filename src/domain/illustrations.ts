@@ -1,5 +1,5 @@
 /*
- * Plant illustrations (docs/ILLUSTRATIONS.md, ADR 0013). Pure.
+ * Plant illustrations (docs/ILLUSTRATIONS.md, ADR 0014). Pure.
  *
  * Each is a watercolour sticker: a square WebP with transparency in assets/illustrations/, named `{plantId}.webp`
  * (the grown plant), `{plantId}--seedling.webp` or `{plantId}--growing.webp`. scripts/sticker.py makes them from the
