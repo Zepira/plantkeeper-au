@@ -1,6 +1,6 @@
 # CLAUDE.md — PlantKeeper (Australia)
 
-An app that teaches beginners to grow food in Australia and plans the year from their postcode's climate. Web first (Expo + React Native Web), iOS and Android later from the same code. The plan is `docs/PLAN.md`; the data model's decisions are in `docs/adr/`. Studio rules and how this repo follows them: `docs/STUDIO-LEARNINGS.md`.
+An app that teaches beginners to grow food in Australia and plans the year from their postcode's climate. Web first (Expo + React Native Web), iOS and Android later from the same code. The plan is `docs/PLAN.md`, with the screens and navigation in `docs/UX-PLAN.md`; the data model's decisions are in `docs/adr/`. Studio rules and how this repo follows them: `docs/STUDIO-LEARNINGS.md`.
 
 ## Read first, every session
 

@@ -1,5 +1,7 @@
 # Claude Design prompt: PlantKeeper's new screens (draft)
 
+_Superseded on 14 Dec 2026 by `docs/prompts/DESIGN-PROMPT.md` and `docs/UX-PLAN.md`._
+
 _Drafted 13 Dec 2026 with the design-brief-to-prompt method, for HQ task "Write the Claude Design prompt for the new screens". **Not ready to send:** three inputs only Alana can give are marked **NEEDED**. Fill them, then run it in Claude Design._
 
 ---

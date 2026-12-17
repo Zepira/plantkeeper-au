@@ -1,6 +1,6 @@
 # PlantKeeper: UX redesign plan
 
-_Drafted 14 Dec 2026 from Alana's brief and answers. Sits on top of `plantkeeper/PLAN.md` (features and data) and replaces its §3 navigation and screen list. The design prompt that follows from it is `plantkeeper/DESIGN-PROMPT.md`._
+_Drafted 14 Dec 2026 from Alana's brief and answers. Sits on top of `docs/PLAN.md` (features and data) and replaces its §3 navigation and screen list. The design prompt that follows from it is `docs/prompts/DESIGN-PROMPT.md`._
 
 ## 1. Why a redesign
 
