@@ -413,7 +413,7 @@
    "id": "finger-lime",
    "name": "Finger lime",
    "tier": 2,
-   "subject": "three slender finger limes, one cut to show the pearl-like vesicles"
+   "subject": "three slender finger-shaped citrus fruits, each a narrow cylinder about the size of a finger with dark green bumpy skin, one cut open with small round glistening pale pink pearls spilling out"
   },
   {
    "id": "macadamia",
@@ -431,13 +431,13 @@
    "id": "mulberry",
    "name": "Mulberry",
    "tier": 2,
-   "subject": "a small cluster of dark purple mulberries with one broad leaf"
+   "subject": "three elongated dark purple-black mulberries, each a long oval cluster made of many tiny round bumps like a long thin blackberry, on a short stem with one broad heart-shaped toothed leaf"
   },
   {
    "id": "blackberry",
    "name": "Blackberry",
    "tier": 2,
-   "subject": "a small cluster of glossy black blackberries with one serrated leaf"
+   "subject": "three glossy black blackberries, each a rounded cone made of many small shiny round drupelet bumps packed together, on a short thorny stem with one serrated leaf"
   },
   {
    "id": "pomegranate",
@@ -521,7 +521,7 @@
    "id": "sugar-snap-peas",
    "name": "Sugar snap peas",
    "tier": 2,
-   "subject": "a small bunch of plump round sugar snap pea pods"
+   "subject": "three plump bright green sugar snap pea pods, each a long curved pod with rounded bumps where the peas swell inside and a little curled stem and calyx at one end, one pod split open to show a row of round green peas"
   },
   {
    "id": "chinese-cabbage",
@@ -587,7 +587,7 @@
    "id": "galangal",
    "name": "Galangal",
    "tier": 2,
-   "subject": "a pinkish-cream galangal root with a short shoot"
+   "subject": "a galangal rhizome, like a chunky knobbly ginger root but with smooth pale cream skin marked by thin pinkish-brown rings, with pink shoot tips and one short green shoot"
   },
   {
    "id": "curry-leaf",
@@ -605,13 +605,13 @@
    "id": "snake-beans",
    "name": "Snake beans",
    "tier": 2,
-   "subject": "a loose bundle of very long thin green snake bean pods"
+   "subject": "a loosely coiled bundle of very long thin round green bean pods, each pod as thin as a pencil and longer than an arm, looped and tied in the middle with a string"
   },
   {
    "id": "bitter-melon",
    "name": "Bitter melon",
    "tier": 2,
-   "subject": "a warty pale green bitter melon"
+   "subject": "a bitter melon, a long cucumber-shaped gourd tapering at both ends with bright green skin covered in bumpy wrinkled ridges and warts, beside a sliced ring showing white pith and pale seeds"
   },
   {
    "id": "daikon",
@@ -665,13 +665,13 @@
    "id": "celeriac",
    "name": "Celeriac",
    "tier": 2,
-   "subject": "a knobbly cream celeriac root with a few celery-like leaf stalks"
+   "subject": "a celeriac, a round rough knobbly root bulb with pale beige-brown skin and a tangle of small roots at the bottom, with a few thin green celery-like leaf stalks rising from the top"
   },
   {
    "id": "fennel",
    "name": "Florence fennel",
    "tier": 2,
-   "subject": "a pale swollen fennel bulb with short feathery fronds"
+   "subject": "a Florence fennel bulb, a flattened white-and-pale-green bulb made of broad overlapping layered leaf bases, with several thick green celery-like stalks rising from the top ending in fine feathery green fronds"
   },
   {
    "id": "squash",
@@ -701,7 +701,7 @@
    "id": "radicchio",
    "name": "Radicchio",
    "tier": 2,
-   "subject": "a round red-and-white radicchio head"
+   "subject": "a radicchio, a small round head of loosely cupped leaves like a little lettuce, each leaf deep wine-red with bold bright white veins and ribs, the outer leaves slightly open and ruffled at the edges"
   },
   {
    "id": "choko",
@@ -797,7 +797,7 @@
    "id": "sunflower",
    "name": "Sunflower",
    "tier": 2,
-   "subject": "a single big yellow sunflower head"
+   "subject": "a single big sunflower head, a large dark brown seed-filled centre disc with a spiral seed pattern, ringed by bright golden-yellow pointed petals, on a short green stem with one broad leaf"
   },
   {
    "id": "calendula",
@@ -833,7 +833,7 @@
    "id": "zinnia",
    "name": "Zinnia",
    "tier": 2,
-   "subject": "two bright layered zinnia flowers, one pink and one orange"
+   "subject": "two bright zinnia flowers side by side with a little space around them, each a neat dome of many layered rounded petals, one hot pink and one orange, each on a short green stem with one narrow leaf"
   },
   {
    "id": "lemon-myrtle",
@@ -845,13 +845,13 @@
    "id": "warrigal-greens",
    "name": "Warrigal greens",
    "tier": 2,
-   "subject": "a sprig of warrigal greens with thick triangular fleshy leaves"
+   "subject": "a trailing stem of warrigal greens (New Zealand spinach) lying sideways, a single creeping green stem with alternate thick fleshy arrowhead-shaped triangular leaves along its length, getting smaller toward the tip, with tiny yellow flowers in the leaf joints"
   },
   {
    "id": "davidson-plum",
    "name": "Davidson's plum",
    "tier": 3,
-   "subject": "a cluster of dark purple Davidson's plums hanging on a short stem"
+   "subject": "three large oval Davidson's plums, each the size and shape of a small plum, very dark blue-purple almost black skin with a dusty bloom, one cut open showing bright crimson-red flesh, growing straight from a short piece of brown branch with no stem"
   },
   {
    "id": "midyim",
@@ -983,7 +983,7 @@
    "id": "jaboticaba",
    "name": "Jaboticaba",
    "tier": 3,
-   "subject": "a cluster of round dark purple jaboticaba fruit on a short branch"
+   "subject": "a short upright section of thick smooth mottled grey-brown tree trunk with about eight round glossy purple-black jaboticaba fruit, each the size of a large grape, stuck directly onto the bark with no stems and no leaves"
   },
   {
    "id": "white-sapote",
@@ -1007,7 +1007,7 @@
    "id": "babaco",
    "name": "Babaco",
    "tier": 3,
-   "subject": "a five-sided yellow babaco beside a slice showing its star shape"
+   "subject": "one long torpedo-shaped yellow babaco fruit lying on its side, about three times as long as it is wide, with five straight flat sides running from end to end and a pointed tip, beside a round cross-section slice that is a five-pointed star outline with pale yellow flesh and no seeds"
   },
   {
    "id": "pepino",
@@ -1019,7 +1019,7 @@
    "id": "kiwiberry",
    "name": "Kiwiberry",
    "tier": 3,
-   "subject": "a small cluster of smooth green kiwiberries"
+   "subject": "five small oval kiwiberries, each the size and shape of a large grape, smooth hairless lime-green skin with a tiny brown dried tip at one end and a short thin stalk at the other, one cut in half showing bright green flesh with a ring of tiny black seeds around a pale centre exactly like a miniature kiwifruit"
   },
   {
    "id": "gooseberry",
@@ -1037,7 +1037,7 @@
    "id": "boysenberry",
    "name": "Boysenberry",
    "tier": 3,
-   "subject": "a small cluster of deep purple boysenberries with one serrated leaf"
+   "subject": "three large elongated boysenberries, each a long blackberry-shaped fruit made of many small round glossy drupelets packed tightly together, deep wine-purple to almost black, with a small green calyx on top, and one serrated bramble leaf"
   },
   {
    "id": "elderberry",
@@ -1055,7 +1055,7 @@
    "id": "rosella",
    "name": "Rosella",
    "tier": 3,
-   "subject": "a few deep red rosella calyxes with one lobed leaf"
+   "subject": "three glossy deep crimson rosella hibiscus calyxes, each a plump closed bud the size of a walnut made of five thick fleshy pointed sepals wrapped tightly around a central seed pod like a tulip bud with pointed tips, with a ring of thin narrow red bracts at the base, on a short red stem with one green three-lobed leaf"
   },
   {
    "id": "jerusalem-artichoke",
@@ -1085,19 +1085,19 @@
    "id": "tomatillo",
    "name": "Tomatillo",
    "tier": 3,
-   "subject": "green tomatillos, one in its papery husk"
+   "subject": "three round bright green tomatillos the size of golf balls, each partly wrapped in a pale tan-green papery lantern-shaped husk with fine veins, one husk peeled back to show the smooth glossy green fruit"
   },
   {
    "id": "cardoon",
    "name": "Cardoon",
    "tier": 3,
-   "subject": "a few ribbed grey-green cardoon stalks"
+   "subject": "a small bundle of three short cut cardoon stalks standing upright, like thick wide celery stalks, silvery grey-green with deep ridges, each topped with a few jagged silvery spiky leaves like an artichoke leaf, the whole bundle complete and small enough to sit well inside the frame with white space all around"
   },
   {
    "id": "salsify",
    "name": "Salsify",
    "tier": 3,
-   "subject": "a few long thin brown salsify roots"
+   "subject": "a small bunch of three salsify roots lying diagonally, each like a long thin tapering parsnip with rough light brown skin and fine root hairs, with a tuft of long narrow grass-like grey-green leaves at the top, the whole bunch complete with both ends visible and white space all around"
   },
   {
    "id": "corn-salad",
@@ -1139,7 +1139,7 @@
    "id": "luffa",
    "name": "Luffa",
    "tier": 3,
-   "subject": "a ridged green luffa gourd with a yellow flower"
+   "subject": "one long slender luffa gourd lying diagonally, shaped like a long thin cucumber about six times as long as it is wide, slightly wider at the far end, mid-green with ten sharp raised darker green ridges running its full length, a short curly stalk at one end, with one open bright yellow five-petalled flower beside it"
   },
   {
    "id": "cowpea",

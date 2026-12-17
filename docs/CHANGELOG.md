@@ -6,7 +6,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - **A new logo:** a loose watercolour eggplant, tomato and carrot, in the sidebar and on the sign-in and setup screens. The browser tab's icon is the watercolour tomato.
 - **Illustrations everywhere a plant has one:** Home's jobs, the planner's lists, the tray, harvests, Feed my family, pot gardens and the plant lists all show the watercolour in place of the icon. On the garden map they're drawn bigger, filling each plant's spacing circle.
-- **The first 41 plants now have watercolour illustrations** in place of their icons: tomato, lettuce, basil, strawberry, lemon, zucchini and the rest of the most-grown crops. 17 more are drawn and waiting for those plants to be added.
+- **All 58 food plants in the app now have watercolour illustrations** in place of their icons, from tomato and lettuce to lemon myrtle and warrigal greens. 138 more (the whole 196-plant list) are drawn and waiting for those plants to be added.
 - The illustration list now covers 196 edible plants, most popular first, including ones the app doesn't have data for yet, so their pictures are ready when they arrive (`data/illustration-list.json`).
 - The plant illustrations will be hand-drawn watercolour stickers of the produce itself (the fruit, root, bunch or flower), with a white sticker border, so they sit well on any background. None are in the app yet: `docs/ILLUSTRATIONS.md` has the new style, a subject for each of the 57 food plants, and how to add them (ADR 0014).
 

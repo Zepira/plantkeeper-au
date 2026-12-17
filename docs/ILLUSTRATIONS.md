@@ -98,8 +98,16 @@ Record the tool, plan and date for each batch here (the licence depends on the p
 | Batch | Plants | Tool and plan | Date |
 |---|---|---|---|
 | 1 | Tier 1: the 58 most popular (`data/illustration-list.json`) | Recraft V4.1 raster, Basic plan (paid: commercial rights, private), made through the Recraft connector; 6 retakes | 17 Dec 2026 |
+| 2 | Tier 2: 83 plants | Recraft V4.1 raster, Basic plan, made by a delegated agent; 13 retakes | 17 Dec 2026 |
+| 3 | Tier 3: 55 plants | Recraft V4.1 raster, Basic plan, made by a delegated agent; 10 retakes | 17 Dec 2026 |
 
 Style tests (not committed, free plan, 17 Dec 2026): lemon, tomato and carrot in Recraft V4.1 raster. They were deleted and remade on the paid plan for batch 1.
+
+Worth retaking when there are credits to spare (accepted, but weak): finger-lime (reads as a cucumber), warrigal-greens
+(a thin horizontal sprig, tiny as an icon), tamarillo and persimmon (small in the frame), makrut-lime (leaves not
+double-lobed), gai-lan (flowers too big), nasturtium (flower like a hibiscus), endive, cardoon (like bamboo shoots),
+jaboticaba (a stiff trunk block), pigface (flower only, no fleshy leaves), illawarra-plum (no seed on top),
+lilly-pilly (round, not crowned), cranberry (generic; the species isn't pinned down).
 
 Learned in batch 1: a Recraft style saved from two of the images pulled every subject towards them (lettuce came out as a yellow lemon shape), so the set uses the plain prompt; `scripts/sticker.py` crops and scales each drawing to the same size, which keeps the set consistent. Herbs and leaves with look-alikes (parsley, rocket, sage, lemongrass) needed their shape spelled out in the subject.
 
