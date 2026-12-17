@@ -4,6 +4,7 @@ import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { SignIn } from './Account';
 import { READ_W } from './kit';
 import { T, card, text } from './theme';
+import { Logo } from './icons';
 
 /*
  * The first screen (ADR 0002): sign in before any questions, so every answer, price and plant is saved to the
@@ -16,6 +17,7 @@ export function SignInScreen({ notice }: { notice?: string }) {
     <ScrollView style={{ flex: 1, backgroundColor: T.paper }} contentContainerStyle={{ alignItems: 'center', padding: 12, paddingTop: 48, paddingBottom: 48 }}>
       <View style={{ width: w, gap: 20 }}>
         <View style={{ alignItems: 'center', gap: 6 }}>
+          <Logo size={96} />
           <Text style={text.title} accessibilityRole="header">PlantKeeper</Text>
           <Text style={[text.muted, { textAlign: 'center' }]}>Grow food your family eats, planned for your postcode.</Text>
         </View>

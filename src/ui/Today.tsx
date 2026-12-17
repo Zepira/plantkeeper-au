@@ -8,7 +8,7 @@ import type { JournalEntry } from '../domain/journal';
 import type { PlantRecord } from '../domain/schema';
 import type { Job, ReadyToPick, SnoozeFor, Today as TodayList } from '../domain/today';
 import { Account } from './Account';
-import { PlantGlyph } from './icons';
+import { PlantGlyph, hasArt } from './icons';
 import { Card, Columns, Page, Unverified } from './kit';
 import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
 import { F, T, chip, round, text } from './theme';
@@ -164,8 +164,8 @@ function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea, 
         </Pressable>
         <Pressable onPress={() => setOpen(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           {first ? (
-            <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: `${first.identity.colour}22`, alignItems: 'center', justifyContent: 'center' }}>
-              <PlantGlyph id={first.id} variantOf={first.identity.variantOf} size={18} color={first.identity.colour} />
+            <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: hasArt(first.id, first.identity.variantOf) ? 'transparent' : `${first.identity.colour}22`, alignItems: 'center', justifyContent: 'center' }}>
+              <PlantGlyph id={first.id} variantOf={first.identity.variantOf} size={hasArt(first.id, first.identity.variantOf) ? 28 : 18} color={first.identity.colour} />
             </View>
           ) : null}
           <View style={{ flex: 1 }}>

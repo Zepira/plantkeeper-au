@@ -6,7 +6,7 @@ Watercolour stickers for the plant illustrations (docs/ILLUSTRATIONS.md, ADR 001
 
 Takes the tool's square original (watercolour on white paper), named by the plant's id like the finished file
 (tomato.png, tomato--seedling.webp ...), and writes assets/illustrations/{same name}.webp: 512 px, cut out like a
-sticker. The drawing and its highlights stay solid; a rounded white border of paper goes round it; everything outside
+sticker. The drawing is cropped and scaled to fill the same share of every sticker (FILL), its highlights stay solid; a rounded white border of paper goes round it; everything outside
 is transparent. Loose splatter dots too small to matter are dropped.
 
 Needs Python 3 and Pillow (pip install pillow). Runs on your machine only: commit the .webp it writes.
@@ -22,6 +22,7 @@ INK = 232         # a pixel darker than this (after lifting) is part of the draw
 BORDER = 9        # px of white border round the drawing
 MIN_AREA = 400    # px; islands smaller than this (splatter dots) are dropped
 QUALITY = 80      # WebP quality; lower it if a file is over the size limit
+FILL = 0.88       # the drawing's longer side as a share of the sticker, so every plant sits at the same size
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / 'art' / 'raw', ROOT / 'assets' / 'illustrations'
@@ -52,8 +53,23 @@ def drawing_mask(rgb):
     return m.point(lambda v: 255 if v else 0)
 
 
+def fitted(src: pathlib.Path):
+    """The original, cropped square round its drawing and scaled so every plant fills the frame the same way."""
+    full = Image.open(src).convert('RGB').point(LIFT * 3)
+    box = drawing_mask(full.resize((SIZE, SIZE), Image.LANCZOS)).getbbox()
+    if not box:
+        return full.resize((SIZE, SIZE), Image.LANCZOS)
+    k = full.width / SIZE
+    x0, y0, x1, y1 = (v * k for v in box)
+    side = max(x1 - x0, y1 - y0) / FILL                     # the drawing takes FILL of the side; the rest is margin
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    canvas = Image.new('RGB', (round(side), round(side)), (255, 255, 255))
+    canvas.paste(full, (round(side / 2 - cx), round(side / 2 - cy)))   # white paper past the original's edges
+    return canvas.resize((SIZE, SIZE), Image.LANCZOS)
+
+
 def sticker(src: pathlib.Path) -> pathlib.Path:
-    rgb = Image.open(src).convert('RGB').resize((SIZE, SIZE), Image.LANCZOS).point(LIFT * 3)
+    rgb = fitted(src)
     m = drawing_mask(rgb)
     m = m.filter(ImageFilter.GaussianBlur(BORDER)).point(lambda v: 255 if v > 18 else 0)            # grow a round border
     m = m.filter(ImageFilter.GaussianBlur(BORDER * 0.8)).point(lambda v: 255 if v > 110 else 0)     # smooth its wiggles

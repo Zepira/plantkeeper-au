@@ -10,7 +10,7 @@ Decided 17 Dec 2026 (ADR 0014): the look is **watercolour stickers** of the prod
    free-plan images belong to Recraft, are public and aren't licensed for commercial use; on a paid plan you own what
    you make. Check the terms on the day you start, and note the plan and date under "Where they came from" below.
    Never commit free-plan images.
-2. **Make each plant from the style line plus its subject** below, square (1:1). Don't use a stock picture as a
+2. **Make each plant from the style line plus its subject** (`npm run illustrations:prompts`), square (1:1). Don't use a stock picture as a
    reference or a saved style: a stock set's look is someone else's work. Once two or three plants look right, save
    that as a Recraft style from those images and keep it for the whole set.
 3. **Save the original** in `art/raw/`, named by the plant's id (`tomato.webp`, `tomato.png`, any of png, jpg, webp).
@@ -25,9 +25,24 @@ Decided 17 Dec 2026 (ADR 0014): the look is **watercolour stickers** of the prod
 Seedling and growing stages (`tomato--seedling.webp`, `tomato--growing.webp`) are for the picture view later; do them
 once the grown set is done.
 
+## Where they show
+
+Everywhere a plant's picture appears: `PlantGlyph`, `PlantTile` and `PlantSprite` in `src/ui/icons.tsx` draw the
+illustration when the plant (or the plant it's a variety of) has one, and the line icon otherwise. A sticker is drawn
+about a third larger than the icon's box (`ART_SCALE`), since its white border makes it read smaller; tinted icon tiles
+drop their tint behind it. On the garden map it overflows the plant's spacing circle a little.
+
+## The logo
+
+`assets/brand/logo.webp` (the `Logo` component in `src/ui/icons.tsx`) is a looser watercolour of a whole eggplant,
+tomato and carrot side by side, none hidden behind another: Alana wanted it a bit messy and nothing cut off. The web
+favicon (`assets/favicon.png`, 48 px) is the tomato sticker alone, which still reads at 16 px. Both were cut out by
+`scripts/sticker.py` (Recraft V4.1 raster, Basic plan, 17 Dec 2026). The native app icons (`assets/icon.png`, the
+Android adaptive icons, the splash) are still the old leaf; they need an opaque square version for the stores.
+
 ## The checks (src/domain/illustrations.ts)
 
-- Named for a catalogue plant, as above.
+- Named for a plant in the catalogue or in `data/illustration-list.json`, as above.
 - A WebP, 512 × 512 px, with transparency (made by `scripts/sticker.py`).
 - At most 60 KB. About 60 plants ride in the app download; lower `QUALITY` in the script if one is over.
 
@@ -39,75 +54,42 @@ once the grown set is done.
 > highlight. Three or four tiny paint dots nearby at most. Plain pure white background, no text, no labels, no border,
 > centred, square.
 
+The same text is `STYLE_LINE` in `src/domain/illustrations.ts`, which the prompts command uses; change both together.
 Keep the background plain white: the sticker step needs it to find the drawing. Asking the tool for a transparent
 background doesn't work, and its background remover cuts away the soft watercolour edges.
 
-## The subjects
+## The list: what to make, in order
 
-The produce itself, close up: the fruit, root, head, bunch or flower, not the whole plant, and no roots unless the
-root is what's eaten. Australian names.
+`data/illustration-list.json` holds 196 plants, most popular first, each with its subject: the produce itself, close up
+(the fruit, root, head, bunch or flower, not the whole plant), with Australian names. It covers the 57 food plants in
+the catalogue and the edibles we don't have data for yet, so the art is ready when their records arrive.
 
-| Id | Plant | Subject |
+- **Tier 1 (58):** what most Australian home gardens grow: the everyday vegetables, herbs, citrus and berries.
+- **Tier 2 (83):** common but less universal: stone fruit and subtropicals, Asian greens and roots, the other
+  brassicas and roots, more herbs, and the edible and companion flowers.
+- **Tier 3 (55):** specialist: bush foods, nuts, rare fruit, heirloom roots and leafy oddities.
+
+The order is a judgement, not a measurement: no source publishes what Australian gardeners grow most. The plant names
+were checked against Gardenate's directory of what it covers (read 17 Dec 2026); Diggers' range couldn't be read
+(it refused automated requests) and Yates' pages don't list theirs. Fruit trees, nuts and bush foods come from
+general knowledge. Add to or reorder the file freely.
+
+`npm run illustrations:prompts` prints the full prompt for each plant still to make, in order (`-- --tier 1` for one
+tier, `-- --all` for everything). Plants not in the catalogue yet are kept in `assets/illustrations/` and checked, but
+only bundled into the app once a record with the same id exists.
+
+### The credit budget (one month of Recraft Basic: 1,000 credits)
+
+| | Images | Credits (2 each, V4.1 raster) |
 |---|---|---|
-| `apple` | Apple | two round red-green apples with one leaf on a short stem |
-| `asparagus` | Asparagus | a small bundle of green asparagus spears with purple-tinged tips |
-| `basil` | Basil | a sprig of basil with broad glossy green leaves |
-| `beetroot` | Beetroot | a round deep-red beetroot with a few red-veined green leaves and a thin tail root |
-| `broccoli` | Broccoli | a domed green head of broccoli on a short thick stalk |
-| `beans` | Bush beans | a small bunch of slim green bean pods |
-| `cabbage` | Cabbage | a round green cabbage with its outer leaves folding open |
-| `capsicum` | Capsicum | a single glossy red capsicum with its green stalk |
-| `carrot` | Carrot | a single orange carrot with its feathery green top, lying diagonally |
-| `cauliflower` | Cauliflower | a white cauliflower head cupped in green leaves |
-| `chilli` | Chilli | two slender chillies, one red and one green, with their stalks |
-| `chives` | Chives | a small bunch of thin hollow chive leaves with one round mauve flower |
-| `coriander` | Coriander | a sprig of coriander with flat lacy leaves |
-| `cosmos` | Cosmos | a single pink cosmos flower with a few fine feathery leaves |
-| `cucumber` | Cucumber | a single green cucumber with a small yellow flower at its tip |
-| `eggplant` | Eggplant | a single glossy deep-purple eggplant with its green cap |
-| `feijoa` | Feijoa | two oval green feijoas, one cut in half to show its cream flesh |
-| `fig` | Fig | two purple-brown figs, one cut in half to show its pink centre |
-| `fennel` | Florence fennel | a pale swollen fennel bulb with short feathery fronds |
-| `garlic` | Garlic | a white garlic bulb with a loose clove beside it |
-| `garlic-chives` | Garlic chives | a small bunch of flat garlic chive leaves with small white star flowers |
-| `kale` | Kale | a few curly dark green kale leaves |
-| `lavender` | Lavender | a small bunch of purple lavender flower spikes |
-| `lemon` | Lemon | two whole lemons with one green leaf on a short stem |
-| `lemon-myrtle` | Lemon myrtle | a sprig of long glossy lemon myrtle leaves with small cream flowers |
-| `lemongrass` | Lemongrass | a few lemongrass stalks with pale bases and long arching green blades |
-| `lettuce` | Lettuce | a loose-leaf lettuce head with ruffled light green leaves |
-| `lime` | Lime | two green limes with one glossy leaf |
-| `marigold` | Marigold | two orange and yellow pompom marigold flowers |
-| `mint` | Mint | a sprig of mint with bright toothed leaves |
-| `mulberry` | Mulberry | a small cluster of dark purple mulberries with one broad leaf |
-| `nasturtium` | Nasturtium | an orange nasturtium flower with one round leaf |
-| `onion` | Onion | a brown-gold onion with dry papery skin |
-| `oregano` | Oregano | a sprig of oregano with small round leaves and tiny pink flowers |
-| `parsley` | Parsley | a sprig of curly parsley with bright green leaves |
-| `passionfruit` | Passionfruit | two purple passionfruit, one cut open to show the yellow pulp and seeds |
-| `perennial-basil` | Perennial basil | a sprig of perennial basil with purple-tinged leaves and a mauve flower spike |
-| `potato` | Potato | three potatoes with pale brown skin, a little soil on them |
-| `pumpkin` | Pumpkin | a grey-blue pumpkin with a short curled stalk |
-| `radish` | Radish | a small bunch of round red radishes with white tips and short green leaves |
-| `rhubarb` | Rhubarb | a few thick red rhubarb stalks with the leaf trimmed short |
-| `rockmelon` | Rockmelon | a netted orange-tan rockmelon with a wedge cut to show the orange flesh |
-| `rosemary` | Rosemary | a sprig of rosemary with needle-like leaves and small blue flowers |
-| `sage` | Sage | a sprig of sage with soft grey-green oval leaves |
-| `silverbeet` | Silverbeet | a few big glossy dark green silverbeet leaves on wide white stems |
-| `snow-peas` | Snow peas | a small bunch of flat green snow pea pods |
-| `spring-onion` | Spring onion | a small bunch of spring onions with white bases and green tops |
-| `strawberry` | Strawberry | three red strawberries with green caps and one leaf |
-| `sunflower` | Sunflower | a single big yellow sunflower head |
-| `sweet-corn` | Sweet corn | a cob of sweet corn with its husk pulled back and a few silks |
-| `sweet-potato` | Sweet potato | two orange-skinned sweet potatoes |
-| `thyme` | Thyme | a sprig of thyme with tiny leaves on woody stems |
-| `tomato` | Tomato | a single ripe red tomato with its green star-shaped calyx and short stem |
-| `vietnamese-mint` | Vietnamese mint | a sprig of Vietnamese mint with narrow pointed leaves marked with dark chevrons |
-| `warrigal-greens` | Warrigal greens | a sprig of warrigal greens with thick triangular fleshy leaves |
-| `zinnia` | Zinnia | two bright layered zinnia flowers, one pink and one orange |
-| `zucchini` | Zucchini | a single green zucchini with its yellow flower still attached |
+| One take of every plant | 196 | 392 |
+| Retakes, if about 1 in 2 needs another go | ~100 | ~200 |
+| Style setup and a few test variations | ~30 | ~60 |
+| **Total** | **~326** | **~650** |
 
-The 59 ornamental plants (the look-and-feel set) keep their icons for now.
+That leaves about 350 credits spare, enough for a third take where needed or to start the seedling stage for tier 1.
+Make one image per prompt (not two variants): retake only the ones that miss. Work down the list in order, so if the
+month runs short it's the tier 3 plants that wait.
 
 ## Where they came from
 
@@ -115,12 +97,26 @@ Record the tool, plan and date for each batch here (the licence depends on the p
 
 | Batch | Plants | Tool and plan | Date |
 |---|---|---|---|
-| | | | |
+| 1 | Tier 1: the 58 most popular (`data/illustration-list.json`) | Recraft V4.1 raster, Basic plan (paid: commercial rights, private), made through the Recraft connector; 6 retakes | 17 Dec 2026 |
+| 2 | Tier 2: 83 plants | Recraft V4.1 raster, Basic plan, made by a delegated agent; 13 retakes | 17 Dec 2026 |
+| 3 | Tier 3: 55 plants | Recraft V4.1 raster, Basic plan, made by a delegated agent; 10 retakes | 17 Dec 2026 |
 
-Style tests (not committed, free plan, 17 Dec 2026): lemon, tomato and carrot in Recraft V4.1 raster.
+Style tests (not committed, free plan, 17 Dec 2026): lemon, tomato and carrot in Recraft V4.1 raster. They were deleted and remade on the paid plan for batch 1.
+
+Worth retaking when there are credits to spare (accepted, but weak): finger-lime (reads as a cucumber), warrigal-greens
+(a thin horizontal sprig, tiny as an icon), tamarillo and persimmon (small in the frame), makrut-lime (leaves not
+double-lobed), gai-lan (flowers too big), nasturtium (flower like a hibiscus), endive, cardoon (like bamboo shoots),
+jaboticaba (a stiff trunk block), pigface (flower only, no fleshy leaves), illawarra-plum (no seed on top),
+lilly-pilly (round, not crowned), cranberry (generic; the species isn't pinned down).
+
+Learned in batch 1: a Recraft style saved from two of the images pulled every subject towards them (lettuce came out as a yellow lemon shape), so the set uses the plain prompt; `scripts/sticker.py` crops and scales each drawing to the same size, which keeps the set consistent. Herbs and leaves with look-alikes (parsley, rocket, sage, lemongrass) needed their shape spelled out in the subject.
 
 ## A note on rights
 
 Generated images may not be protected by copyright in Australia or elsewhere, because no person drew them. That
 mostly means others could copy them; it doesn't stop the app using them. The tool's own terms decide whether we may
 use them commercially, hence the paid plan.
+
+Recraft's terms for paid plans (read by Alana on 17 Dec 2026): the subscriber keeps full ownership and commercial
+rights over what they generate, the images stay private (out of the public gallery), and the rights remain after the
+subscription ends. So one paid month is enough for the set.

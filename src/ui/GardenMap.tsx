@@ -33,7 +33,7 @@ import { PlanSheet } from './PlanSheet';
 import { canPickPlan } from './planFile';
 import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type MonthPlanting, PlannerPanel, type PlannerRow, type SuggestedRow } from './PlannerPanel';
-import { PlantSprite } from './icons';
+import { PlantSprite, hasArt } from './icons';
 import { dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, startDay, stateOf, stillSuggested } from '../domain/planner';
 import { monthLists } from '../domain/picture';
 import type { Ambition } from '../domain/whatYouNeed';
@@ -1464,7 +1464,10 @@ function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?
 function PlantOnBed({ p, h, s }: { p: MiniPlant; h: Pt; s: number }) {
   const W = p.w * s, H = p.h * s;
   const seedling = p.stage === 'seedling';
-  const icon = Math.max(8, Math.min(W, H) * (seedling ? 0.5 : 0.82));
+  // A sticker reads small for its box (it carries a white border), so it's drawn past its spacing circle, centred:
+  // neighbours may overlap a little, which reads as a full bed. A line icon keeps inside the circle.
+  const art = hasArt(p.plantId ?? '', p.variantOf);
+  const icon = Math.max(art ? 16 : 8, Math.min(W, H) * (seedling ? (art ? 0.8 : 0.5) : art ? 1.3 : 0.82));
   const colour = p.colour ?? T.plantFallback;
   const many = !p.round && W > icon * 2.2 && H > icon * 2.2;
   const marks = p.stage === 'flowering' ? T.bloom : p.stage === 'picking' ? T.pick : null;
@@ -1494,14 +1497,15 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
   const showLabel = Math.min(W, H) > 22 && W > 50;
   const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden';
   // The plants, in the area's own (rotated) frame: the same for a drawn outline as for a rectangle or circle.
-  const plantDots = illustrate
-    ? plants?.map((p, i) => <PlantOnBed key={i} p={p} h={h} s={view.s} />)
-    : plants?.map((p, i) => (
+  // Plants with an illustration show it on the layout too; the rest keep their colour dot there (the planner draws icons).
+  const plantDots = plants?.map((p, i) => (illustrate || hasArt(p.plantId ?? '', p.variantOf)
+    ? <PlantOnBed key={i} p={p} h={h} s={view.s} />
+    : (
       <View key={i} style={{
         position: 'absolute', left: (p.x + h.x) * view.s - (p.w * view.s) / 2, top: (p.y + h.y) * view.s - (p.h * view.s) / 2,
         width: p.w * view.s, height: p.h * view.s, borderRadius: p.round ? 9999 : 3, backgroundColor: p.colour ?? T.plantFallback, opacity: 0.75,
       }} />
-    ));
+    )));
   if (isDrawn(area) && area.points) {
     // An outline or a line drawn with the pen: its points sit in the same rotated box as any other area.
     const at = area.points.map(p => `${(p.x + h.x) * view.s},${(p.y + h.y) * view.s}`);

@@ -1,0 +1,1181 @@
+{
+ "_note": "Plant illustrations to make, most popular first (docs/ILLUSTRATIONS.md). Order is a judgement, not measured. Ids match the catalogue's where the plant is in it; use the same id when its record is added.",
+ "plants": [
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "tier": 1,
+   "subject": "a single ripe red tomato with its green star-shaped calyx and short stem"
+  },
+  {
+   "id": "lettuce",
+   "name": "Lettuce",
+   "tier": 1,
+   "subject": "a loose-leaf lettuce head with ruffled light green leaves"
+  },
+  {
+   "id": "basil",
+   "name": "Basil",
+   "tier": 1,
+   "subject": "a sprig of basil with broad glossy green leaves"
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "tier": 1,
+   "subject": "three red strawberries with green caps and one leaf"
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "tier": 1,
+   "subject": "two whole lemons with one green leaf on a short stem"
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "tier": 1,
+   "subject": "a single green zucchini with its yellow flower still attached"
+  },
+  {
+   "id": "capsicum",
+   "name": "Capsicum",
+   "tier": 1,
+   "subject": "a single glossy red capsicum with its green stalk"
+  },
+  {
+   "id": "chilli",
+   "name": "Chilli",
+   "tier": 1,
+   "subject": "two slender chillies, one red and one green, with their stalks"
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "tier": 1,
+   "subject": "a single green cucumber with a small yellow flower at its tip"
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "tier": 1,
+   "subject": "a sprig of curly-leaf parsley: tightly ruffled, frilly, moss-like bright green leaf clusters on thin stems"
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "tier": 1,
+   "subject": "a sprig of mint with bright toothed leaves"
+  },
+  {
+   "id": "spring-onion",
+   "name": "Spring onion",
+   "tier": 1,
+   "subject": "a small bunch of spring onions with white bases and green tops"
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "tier": 1,
+   "subject": "a single orange carrot with its feathery green top, lying diagonally"
+  },
+  {
+   "id": "beans",
+   "name": "Bush beans",
+   "tier": 1,
+   "subject": "a small bundle of long, slim, smooth, straight green beans (French beans), round in section with no bumps"
+  },
+  {
+   "id": "snow-peas",
+   "name": "Snow peas",
+   "tier": 1,
+   "subject": "a small bunch of flat green snow pea pods"
+  },
+  {
+   "id": "peas",
+   "name": "Peas",
+   "tier": 1,
+   "subject": "two plump green pea pods, one split open to show the round peas"
+  },
+  {
+   "id": "silverbeet",
+   "name": "Silverbeet",
+   "tier": 1,
+   "subject": "a few big glossy dark green silverbeet leaves on wide white stems"
+  },
+  {
+   "id": "rosemary",
+   "name": "Rosemary",
+   "tier": 1,
+   "subject": "a sprig of rosemary with needle-like leaves and small blue flowers"
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "tier": 1,
+   "subject": "a sprig of thyme with tiny leaves on woody stems"
+  },
+  {
+   "id": "coriander",
+   "name": "Coriander",
+   "tier": 1,
+   "subject": "a sprig of coriander with flat lacy leaves"
+  },
+  {
+   "id": "potato",
+   "name": "Potato",
+   "tier": 1,
+   "subject": "three potatoes with pale brown skin, a little soil on them"
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "tier": 1,
+   "subject": "a grey-blue pumpkin with a short curled stalk"
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "tier": 1,
+   "subject": "a white garlic bulb with a loose clove beside it"
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "tier": 1,
+   "subject": "two green limes with one glossy leaf"
+  },
+  {
+   "id": "passionfruit",
+   "name": "Passionfruit",
+   "tier": 1,
+   "subject": "two purple passionfruit, one cut open to show the yellow pulp and seeds"
+  },
+  {
+   "id": "kale",
+   "name": "Kale",
+   "tier": 1,
+   "subject": "a few curly dark green kale leaves"
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "tier": 1,
+   "subject": "a domed green head of broccoli on a short thick stalk"
+  },
+  {
+   "id": "spinach",
+   "name": "English spinach",
+   "tier": 1,
+   "subject": "a small bunch of smooth dark green spinach leaves"
+  },
+  {
+   "id": "radish",
+   "name": "Radish",
+   "tier": 1,
+   "subject": "a small bunch of round red radishes with white tips and short green leaves"
+  },
+  {
+   "id": "beetroot",
+   "name": "Beetroot",
+   "tier": 1,
+   "subject": "a round deep-red beetroot with a few red-veined green leaves and a thin tail root"
+  },
+  {
+   "id": "chives",
+   "name": "Chives",
+   "tier": 1,
+   "subject": "a small bunch of thin hollow chive leaves with one round mauve flower"
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "tier": 1,
+   "subject": "a brown-gold onion with dry papery skin"
+  },
+  {
+   "id": "eggplant",
+   "name": "Eggplant",
+   "tier": 1,
+   "subject": "a single glossy deep-purple eggplant with its green cap"
+  },
+  {
+   "id": "sweet-corn",
+   "name": "Sweet corn",
+   "tier": 1,
+   "subject": "a cob of sweet corn with its husk pulled back and a few silks"
+  },
+  {
+   "id": "blueberry",
+   "name": "Blueberry",
+   "tier": 1,
+   "subject": "a small cluster of dusky blue blueberries with two green leaves"
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "tier": 1,
+   "subject": "a sprig of oregano with small round leaves and tiny pink flowers"
+  },
+  {
+   "id": "cherry-tomato",
+   "name": "Cherry tomato",
+   "tier": 1,
+   "subject": "a short truss of small round red cherry tomatoes on a green stem"
+  },
+  {
+   "id": "mandarin",
+   "name": "Mandarin",
+   "tier": 1,
+   "subject": "two orange mandarins with one glossy leaf, one partly peeled to show segments"
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "tier": 1,
+   "subject": "a round orange with one glossy leaf, beside a cut half showing the segments"
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "tier": 1,
+   "subject": "a small bunch of rocket leaves: long, narrow, dark green leaves with a few deep narrow side lobes and a rounded tip, on thin pale stems"
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "tier": 1,
+   "subject": "a dark green avocado beside a cut half showing the pale flesh and round seed"
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "tier": 1,
+   "subject": "a round green cabbage with its outer leaves folding open"
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "tier": 1,
+   "subject": "a white cauliflower head cupped in green leaves"
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "tier": 1,
+   "subject": "a sprig of garden sage with soft, velvety, oval leaves in muted sage green with silvery highlights and a pebbled texture"
+  },
+  {
+   "id": "sweet-potato",
+   "name": "Sweet potato",
+   "tier": 1,
+   "subject": "two long, knobbly, tapered sweet potato tubers with rough copper-red skin, one cut open to show bright orange flesh"
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "tier": 1,
+   "subject": "two round red-green apples with one leaf on a short stem"
+  },
+  {
+   "id": "fig",
+   "name": "Fig",
+   "tier": 1,
+   "subject": "two purple-brown figs, one cut in half to show its pink centre"
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "tier": 1,
+   "subject": "a bundle of three straight, firm lemongrass stalks lying diagonally: swollen pale cream-yellow bases with fine root ends, turning pale green and cut off flat at the top"
+  },
+  {
+   "id": "raspberry",
+   "name": "Raspberry",
+   "tier": 1,
+   "subject": "a small cluster of red raspberries with one serrated leaf"
+  },
+  {
+   "id": "bok-choy",
+   "name": "Bok choy",
+   "tier": 1,
+   "subject": "a head of bok choy with white stems and dark green spoon-shaped leaves"
+  },
+  {
+   "id": "leek",
+   "name": "Leek",
+   "tier": 1,
+   "subject": "a single leek with a white shank and fanned blue-green leaves"
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "tier": 1,
+   "subject": "a bunch of pale green celery stalks with leafy tops"
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "tier": 1,
+   "subject": "a striped green watermelon beside a wedge showing red flesh and black seeds"
+  },
+  {
+   "id": "rockmelon",
+   "name": "Rockmelon",
+   "tier": 1,
+   "subject": "a netted orange-tan rockmelon with a wedge cut to show the orange flesh"
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "tier": 1,
+   "subject": "a sprig of dill with fine feathery leaves and a yellow flower umbel"
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "tier": 1,
+   "subject": "a red-blushed yellow mango with one long leaf"
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "tier": 1,
+   "subject": "a small hand of yellow bananas"
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "tier": 1,
+   "subject": "two downy yellow-red peaches with one long leaf"
+  },
+  {
+   "id": "nectarine",
+   "name": "Nectarine",
+   "tier": 2,
+   "subject": "two smooth red-yellow nectarines with one long leaf"
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "tier": 2,
+   "subject": "three dark purple plums with a soft bloom, on a short stem with a leaf"
+  },
+  {
+   "id": "apricot",
+   "name": "Apricot",
+   "tier": 2,
+   "subject": "three orange apricots with one leaf, one cut to show the stone"
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry",
+   "tier": 2,
+   "subject": "a pair of glossy dark red cherries joined at their stems, with one leaf"
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "tier": 2,
+   "subject": "two green-gold pears with one leaf on a short stem"
+  },
+  {
+   "id": "grape",
+   "name": "Grape",
+   "tier": 2,
+   "subject": "a bunch of purple grapes with a lobed vine leaf and a tendril"
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "tier": 2,
+   "subject": "a sprig of olive with narrow grey-green leaves and green and black olives"
+  },
+  {
+   "id": "cumquat",
+   "name": "Cumquat",
+   "tier": 2,
+   "subject": "a small cluster of round orange cumquats with glossy leaves"
+  },
+  {
+   "id": "grapefruit",
+   "name": "Grapefruit",
+   "tier": 2,
+   "subject": "a pale yellow grapefruit beside a cut half showing pink segments"
+  },
+  {
+   "id": "makrut-lime",
+   "name": "Makrut lime",
+   "tier": 2,
+   "subject": "a bumpy green makrut lime with its double-lobed glossy leaves"
+  },
+  {
+   "id": "finger-lime",
+   "name": "Finger lime",
+   "tier": 2,
+   "subject": "three slender finger-shaped citrus fruits, each a narrow cylinder about the size of a finger with dark green bumpy skin, one cut open with small round glistening pale pink pearls spilling out"
+  },
+  {
+   "id": "macadamia",
+   "name": "Macadamia",
+   "tier": 2,
+   "subject": "macadamia nuts, some in their green husks and one cracked to show the cream kernel"
+  },
+  {
+   "id": "feijoa",
+   "name": "Feijoa",
+   "tier": 2,
+   "subject": "two oval green feijoas, one cut in half to show its cream flesh"
+  },
+  {
+   "id": "mulberry",
+   "name": "Mulberry",
+   "tier": 2,
+   "subject": "three elongated dark purple-black mulberries, each a long oval cluster made of many tiny round bumps like a long thin blackberry, on a short stem with one broad heart-shaped toothed leaf"
+  },
+  {
+   "id": "blackberry",
+   "name": "Blackberry",
+   "tier": 2,
+   "subject": "three glossy black blackberries, each a rounded cone made of many small shiny round drupelet bumps packed together, on a short thorny stem with one serrated leaf"
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "tier": 2,
+   "subject": "a red pomegranate beside a cut half showing the jewel-like seeds"
+  },
+  {
+   "id": "kiwifruit",
+   "name": "Kiwifruit",
+   "tier": 2,
+   "subject": "a brown fuzzy kiwifruit beside a cut half showing green flesh and black seeds"
+  },
+  {
+   "id": "pawpaw",
+   "name": "Pawpaw",
+   "tier": 2,
+   "subject": "a yellow-orange pawpaw beside a cut half showing orange flesh and black seeds"
+  },
+  {
+   "id": "dragon-fruit",
+   "name": "Dragon fruit",
+   "tier": 2,
+   "subject": "a pink dragon fruit with green-tipped scales beside a cut half showing white flesh and black seeds"
+  },
+  {
+   "id": "lychee",
+   "name": "Lychee",
+   "tier": 2,
+   "subject": "a small bunch of bumpy red lychees, one peeled to show the white flesh"
+  },
+  {
+   "id": "persimmon",
+   "name": "Persimmon",
+   "tier": 2,
+   "subject": "two orange persimmons with their flat green-brown caps"
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "tier": 2,
+   "subject": "a green-yellow guava beside a cut half showing pink flesh"
+  },
+  {
+   "id": "loquat",
+   "name": "Loquat",
+   "tier": 2,
+   "subject": "a small cluster of oval orange loquats with one long leathery leaf"
+  },
+  {
+   "id": "quince",
+   "name": "Quince",
+   "tier": 2,
+   "subject": "a lumpy golden quince with one downy leaf"
+  },
+  {
+   "id": "tamarillo",
+   "name": "Tamarillo",
+   "tier": 2,
+   "subject": "two egg-shaped deep red tamarillos on a long stalk"
+  },
+  {
+   "id": "cape-gooseberry",
+   "name": "Cape gooseberry",
+   "tier": 2,
+   "subject": "orange cape gooseberries, one in its open papery husk"
+  },
+  {
+   "id": "broad-beans",
+   "name": "Broad beans",
+   "tier": 2,
+   "subject": "two fat green broad bean pods, one open to show the large beans"
+  },
+  {
+   "id": "climbing-beans",
+   "name": "Climbing beans",
+   "tier": 2,
+   "subject": "a cluster of long flat green climbing bean pods with a twining stem"
+  },
+  {
+   "id": "sugar-snap-peas",
+   "name": "Sugar snap peas",
+   "tier": 2,
+   "subject": "three plump bright green sugar snap pea pods, each a long curved pod with rounded bumps where the peas swell inside and a little curled stem and calyx at one end, one pod split open to show a row of round green peas"
+  },
+  {
+   "id": "chinese-cabbage",
+   "name": "Wombok",
+   "tier": 2,
+   "subject": "a tall pale green wombok (Chinese cabbage) with crinkled leaves"
+  },
+  {
+   "id": "choy-sum",
+   "name": "Choy sum",
+   "tier": 2,
+   "subject": "a bunch of choy sum with slender stems, green leaves and small yellow flowers"
+  },
+  {
+   "id": "gai-lan",
+   "name": "Gai lan",
+   "tier": 2,
+   "subject": "a bunch of gai lan with thick stems, blue-green leaves and a few white flower buds"
+  },
+  {
+   "id": "tatsoi",
+   "name": "Tatsoi",
+   "tier": 2,
+   "subject": "a flat rosette of small round dark green tatsoi leaves"
+  },
+  {
+   "id": "mizuna",
+   "name": "Mizuna",
+   "tier": 2,
+   "subject": "a bunch of finely cut, jagged mizuna leaves"
+  },
+  {
+   "id": "mustard-greens",
+   "name": "Mustard greens",
+   "tier": 2,
+   "subject": "a few broad frilly mustard green leaves, some red-tinged"
+  },
+  {
+   "id": "thai-basil",
+   "name": "Thai basil",
+   "tier": 2,
+   "subject": "a sprig of Thai basil with purple stems and purple flower spikes"
+  },
+  {
+   "id": "perilla",
+   "name": "Perilla",
+   "tier": 2,
+   "subject": "a sprig of perilla with broad toothed leaves, green on top and purple beneath"
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "tier": 2,
+   "subject": "a knobbly hand of fresh ginger root with a short green shoot"
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "tier": 2,
+   "subject": "a few knobbly turmeric roots, one broken to show the bright orange inside"
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "tier": 2,
+   "subject": "a galangal rhizome, like a chunky knobbly ginger root but with smooth pale cream skin marked by thin pinkish-brown rings, with pink shoot tips and one short green shoot"
+  },
+  {
+   "id": "curry-leaf",
+   "name": "Curry leaf",
+   "tier": 2,
+   "subject": "a sprig of curry leaves with small glossy paired leaflets"
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "tier": 2,
+   "subject": "three ridged green okra pods with a pale yellow flower"
+  },
+  {
+   "id": "snake-beans",
+   "name": "Snake beans",
+   "tier": 2,
+   "subject": "a loosely coiled bundle of very long thin round green bean pods, each pod as thin as a pencil and longer than an arm, looped and tied in the middle with a string"
+  },
+  {
+   "id": "bitter-melon",
+   "name": "Bitter melon",
+   "tier": 2,
+   "subject": "a bitter melon, a long cucumber-shaped gourd tapering at both ends with bright green skin covered in bumpy wrinkled ridges and warts, beside a sliced ring showing white pith and pale seeds"
+  },
+  {
+   "id": "daikon",
+   "name": "Daikon",
+   "tier": 2,
+   "subject": "a long white daikon radish with a short green top"
+  },
+  {
+   "id": "asparagus",
+   "name": "Asparagus",
+   "tier": 2,
+   "subject": "a small bundle of green asparagus spears with purple-tinged tips"
+  },
+  {
+   "id": "rhubarb",
+   "name": "Rhubarb",
+   "tier": 2,
+   "subject": "a few thick red rhubarb stalks with the leaf trimmed short"
+  },
+  {
+   "id": "brussels-sprouts",
+   "name": "Brussels sprouts",
+   "tier": 2,
+   "subject": "a short stalk of Brussels sprouts with a few loose sprouts beside it"
+  },
+  {
+   "id": "kohlrabi",
+   "name": "Kohlrabi",
+   "tier": 2,
+   "subject": "a round purple kohlrabi with a few leaf stalks"
+  },
+  {
+   "id": "parsnip",
+   "name": "Parsnip",
+   "tier": 2,
+   "subject": "a single cream parsnip with a short green top"
+  },
+  {
+   "id": "turnip",
+   "name": "Turnip",
+   "tier": 2,
+   "subject": "a round white turnip with a purple top and green leaves"
+  },
+  {
+   "id": "swede",
+   "name": "Swede",
+   "tier": 2,
+   "subject": "a round yellow-purple swede with a short top"
+  },
+  {
+   "id": "celeriac",
+   "name": "Celeriac",
+   "tier": 2,
+   "subject": "a celeriac, a round rough knobbly root bulb with pale beige-brown skin and a tangle of small roots at the bottom, with a few thin green celery-like leaf stalks rising from the top"
+  },
+  {
+   "id": "fennel",
+   "name": "Florence fennel",
+   "tier": 2,
+   "subject": "a Florence fennel bulb, a flattened white-and-pale-green bulb made of broad overlapping layered leaf bases, with several thick green celery-like stalks rising from the top ending in fine feathery green fronds"
+  },
+  {
+   "id": "squash",
+   "name": "Button squash",
+   "tier": 2,
+   "subject": "two scalloped yellow button squash"
+  },
+  {
+   "id": "shallot",
+   "name": "French shallot",
+   "tier": 2,
+   "subject": "a few coppery-skinned French shallots (eschalots)"
+  },
+  {
+   "id": "globe-artichoke",
+   "name": "Globe artichoke",
+   "tier": 2,
+   "subject": "a globe artichoke head with tight grey-green scales on a short stem"
+  },
+  {
+   "id": "endive",
+   "name": "Endive",
+   "tier": 2,
+   "subject": "a frilly curly endive head"
+  },
+  {
+   "id": "radicchio",
+   "name": "Radicchio",
+   "tier": 2,
+   "subject": "a radicchio, a small round head of loosely cupped leaves like a little lettuce, each leaf deep wine-red with bold bright white veins and ribs, the outer leaves slightly open and ruffled at the edges"
+  },
+  {
+   "id": "choko",
+   "name": "Choko",
+   "tier": 2,
+   "subject": "a pale green pear-shaped choko with soft spines"
+  },
+  {
+   "id": "peanut",
+   "name": "Peanut",
+   "tier": 2,
+   "subject": "a few peanuts in their crinkled shells, one cracked to show the nuts"
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame",
+   "tier": 2,
+   "subject": "a few fuzzy green edamame pods, one open to show the beans"
+  },
+  {
+   "id": "lemon-balm",
+   "name": "Lemon balm",
+   "tier": 2,
+   "subject": "a sprig of lemon balm with crinkled heart-shaped leaves"
+  },
+  {
+   "id": "bay",
+   "name": "Bay",
+   "tier": 2,
+   "subject": "a sprig of bay with glossy oval leaves"
+  },
+  {
+   "id": "tarragon",
+   "name": "French tarragon",
+   "tier": 2,
+   "subject": "a sprig of French tarragon with slender narrow leaves"
+  },
+  {
+   "id": "marjoram",
+   "name": "Marjoram",
+   "tier": 2,
+   "subject": "a sprig of sweet marjoram with small soft grey-green leaves"
+  },
+  {
+   "id": "chamomile",
+   "name": "Chamomile",
+   "tier": 2,
+   "subject": "a small bunch of chamomile flowers with white petals and yellow centres"
+  },
+  {
+   "id": "lemon-verbena",
+   "name": "Lemon verbena",
+   "tier": 2,
+   "subject": "a sprig of lemon verbena with long narrow pointed leaves"
+  },
+  {
+   "id": "vietnamese-mint",
+   "name": "Vietnamese mint",
+   "tier": 2,
+   "subject": "a sprig of Vietnamese mint with narrow pointed leaves marked with dark chevrons"
+  },
+  {
+   "id": "garlic-chives",
+   "name": "Garlic chives",
+   "tier": 2,
+   "subject": "a small bunch of flat garlic chive leaves with small white star flowers"
+  },
+  {
+   "id": "perennial-basil",
+   "name": "Perennial basil",
+   "tier": 2,
+   "subject": "a sprig of perennial basil with purple-tinged leaves and a mauve flower spike"
+  },
+  {
+   "id": "stevia",
+   "name": "Stevia",
+   "tier": 2,
+   "subject": "a sprig of stevia with small toothed oval leaves"
+  },
+  {
+   "id": "nasturtium",
+   "name": "Nasturtium",
+   "tier": 2,
+   "subject": "an orange nasturtium flower with one round leaf"
+  },
+  {
+   "id": "marigold",
+   "name": "Marigold",
+   "tier": 2,
+   "subject": "two orange and yellow pompom marigold flowers"
+  },
+  {
+   "id": "sunflower",
+   "name": "Sunflower",
+   "tier": 2,
+   "subject": "a single big sunflower head, a large dark brown seed-filled centre disc with a spiral seed pattern, ringed by bright golden-yellow pointed petals, on a short green stem with one broad leaf"
+  },
+  {
+   "id": "calendula",
+   "name": "Calendula",
+   "tier": 2,
+   "subject": "two bright orange calendula flowers"
+  },
+  {
+   "id": "borage",
+   "name": "Borage",
+   "tier": 2,
+   "subject": "a sprig of borage with star-shaped blue flowers and fuzzy leaves"
+  },
+  {
+   "id": "viola",
+   "name": "Viola",
+   "tier": 2,
+   "subject": "three small violas in purple, yellow and white"
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "tier": 2,
+   "subject": "a small bunch of purple lavender flower spikes"
+  },
+  {
+   "id": "cosmos",
+   "name": "Cosmos",
+   "tier": 2,
+   "subject": "a single pink cosmos flower with a few fine feathery leaves"
+  },
+  {
+   "id": "zinnia",
+   "name": "Zinnia",
+   "tier": 2,
+   "subject": "two bright zinnia flowers side by side with a little space around them, each a neat dome of many layered rounded petals, one hot pink and one orange, each on a short green stem with one narrow leaf"
+  },
+  {
+   "id": "lemon-myrtle",
+   "name": "Lemon myrtle",
+   "tier": 2,
+   "subject": "a sprig of long glossy lemon myrtle leaves with small cream flowers"
+  },
+  {
+   "id": "warrigal-greens",
+   "name": "Warrigal greens",
+   "tier": 2,
+   "subject": "a trailing stem of warrigal greens (New Zealand spinach) lying sideways, a single creeping green stem with alternate thick fleshy arrowhead-shaped triangular leaves along its length, getting smaller toward the tip, with tiny yellow flowers in the leaf joints"
+  },
+  {
+   "id": "davidson-plum",
+   "name": "Davidson's plum",
+   "tier": 3,
+   "subject": "three large oval Davidson's plums, each the size and shape of a small plum, very dark blue-purple almost black skin with a dusty bloom, one cut open showing bright crimson-red flesh, growing straight from a short piece of brown branch with no stem"
+  },
+  {
+   "id": "midyim",
+   "name": "Midyim",
+   "tier": 3,
+   "subject": "a few small white speckled midyim berries with tiny leaves"
+  },
+  {
+   "id": "muntries",
+   "name": "Muntries",
+   "tier": 3,
+   "subject": "a small cluster of red-green muntries berries with tiny leaves"
+  },
+  {
+   "id": "lilly-pilly",
+   "name": "Lilly pilly",
+   "tier": 3,
+   "subject": "a cluster of pink-magenta lilly pilly berries with glossy leaves"
+  },
+  {
+   "id": "native-raspberry",
+   "name": "Native raspberry",
+   "tier": 3,
+   "subject": "a few bright red native raspberries with one lobed leaf"
+  },
+  {
+   "id": "illawarra-plum",
+   "name": "Illawarra plum",
+   "tier": 3,
+   "subject": "two dark purple Illawarra plums with narrow leaves"
+  },
+  {
+   "id": "anise-myrtle",
+   "name": "Aniseed myrtle",
+   "tier": 3,
+   "subject": "a sprig of aniseed myrtle with long wavy-edged leaves"
+  },
+  {
+   "id": "native-mint",
+   "name": "River mint",
+   "tier": 3,
+   "subject": "a sprig of river mint with small soft toothed leaves"
+  },
+  {
+   "id": "saltbush",
+   "name": "Old man saltbush",
+   "tier": 3,
+   "subject": "a sprig of old man saltbush with silvery grey leaves"
+  },
+  {
+   "id": "pigface",
+   "name": "Pigface",
+   "tier": 3,
+   "subject": "a fleshy pigface stem with a bright magenta daisy-like flower"
+  },
+  {
+   "id": "sea-celery",
+   "name": "Sea celery",
+   "tier": 3,
+   "subject": "a sprig of sea celery with glossy lobed leaves"
+  },
+  {
+   "id": "native-ginger",
+   "name": "Native ginger",
+   "tier": 3,
+   "subject": "a native ginger stem with broad leaves and blue berries"
+  },
+  {
+   "id": "desert-lime",
+   "name": "Desert lime",
+   "tier": 3,
+   "subject": "a sprig of desert lime with small round green-yellow fruit and narrow leaves"
+  },
+  {
+   "id": "lemon-aspen",
+   "name": "Lemon aspen",
+   "tier": 3,
+   "subject": "a small cluster of pale yellow lemon aspen fruit with glossy leaves"
+  },
+  {
+   "id": "wattleseed",
+   "name": "Wattleseed",
+   "tier": 3,
+   "subject": "a few twisted brown wattle pods, one open to show dark seeds, with a yellow wattle flower ball"
+  },
+  {
+   "id": "bush-tomato",
+   "name": "Bush tomato",
+   "tier": 3,
+   "subject": "a few small dried golden-brown bush tomatoes"
+  },
+  {
+   "id": "almond",
+   "name": "Almond",
+   "tier": 3,
+   "subject": "almonds in their fuzzy green hulls, one cracked to show the nut"
+  },
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "tier": 3,
+   "subject": "a walnut in its green husk beside a cracked walnut showing the kernel"
+  },
+  {
+   "id": "pecan",
+   "name": "Pecan",
+   "tier": 3,
+   "subject": "a few glossy brown pecans, one cracked to show the kernel"
+  },
+  {
+   "id": "hazelnut",
+   "name": "Hazelnut",
+   "tier": 3,
+   "subject": "a cluster of hazelnuts in their frilly green husks"
+  },
+  {
+   "id": "chestnut",
+   "name": "Chestnut",
+   "tier": 3,
+   "subject": "a spiny green chestnut burr split open with glossy brown chestnuts"
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "tier": 3,
+   "subject": "a cluster of pinkish pistachio fruit, with a few cracked nuts showing green kernels"
+  },
+  {
+   "id": "jaboticaba",
+   "name": "Jaboticaba",
+   "tier": 3,
+   "subject": "a short upright section of thick smooth mottled grey-brown tree trunk with about eight round glossy purple-black jaboticaba fruit, each the size of a large grape, stuck directly onto the bark with no stems and no leaves"
+  },
+  {
+   "id": "white-sapote",
+   "name": "White sapote",
+   "tier": 3,
+   "subject": "two round green white sapotes, one cut to show cream flesh"
+  },
+  {
+   "id": "black-sapote",
+   "name": "Black sapote",
+   "tier": 3,
+   "subject": "a green black sapote beside a cut half showing dark chocolate-brown flesh"
+  },
+  {
+   "id": "custard-apple",
+   "name": "Custard apple",
+   "tier": 3,
+   "subject": "a green knobbly custard apple beside a cut half showing white flesh and black seeds"
+  },
+  {
+   "id": "babaco",
+   "name": "Babaco",
+   "tier": 3,
+   "subject": "one long torpedo-shaped yellow babaco fruit lying on its side, about three times as long as it is wide, with five straight flat sides running from end to end and a pointed tip, beside a round cross-section slice that is a five-pointed star outline with pale yellow flesh and no seeds"
+  },
+  {
+   "id": "pepino",
+   "name": "Pepino",
+   "tier": 3,
+   "subject": "two cream pepinos streaked with purple"
+  },
+  {
+   "id": "kiwiberry",
+   "name": "Kiwiberry",
+   "tier": 3,
+   "subject": "five small oval kiwiberries, each the size and shape of a large grape, smooth hairless lime-green skin with a tiny brown dried tip at one end and a short thin stalk at the other, one cut in half showing bright green flesh with a ring of tiny black seeds around a pale centre exactly like a miniature kiwifruit"
+  },
+  {
+   "id": "gooseberry",
+   "name": "Gooseberry",
+   "tier": 3,
+   "subject": "a few translucent green gooseberries with fine stripes"
+  },
+  {
+   "id": "currant",
+   "name": "Red currant",
+   "tier": 3,
+   "subject": "a string of glossy translucent red currants with one lobed leaf"
+  },
+  {
+   "id": "boysenberry",
+   "name": "Boysenberry",
+   "tier": 3,
+   "subject": "three large elongated boysenberries, each a long blackberry-shaped fruit made of many small round glossy drupelets packed tightly together, deep wine-purple to almost black, with a small green calyx on top, and one serrated bramble leaf"
+  },
+  {
+   "id": "elderberry",
+   "name": "Elderberry",
+   "tier": 3,
+   "subject": "a cluster of tiny dark purple elderberries on red stems"
+  },
+  {
+   "id": "cranberry",
+   "name": "Native cranberry",
+   "tier": 3,
+   "subject": "a few small red berries on a sprig of tiny leaves"
+  },
+  {
+   "id": "rosella",
+   "name": "Rosella",
+   "tier": 3,
+   "subject": "three glossy deep crimson rosella hibiscus calyxes, each a plump closed bud the size of a walnut made of five thick fleshy pointed sepals wrapped tightly around a central seed pod like a tulip bud with pointed tips, with a ring of thin narrow red bracts at the base, on a short red stem with one green three-lobed leaf"
+  },
+  {
+   "id": "jerusalem-artichoke",
+   "name": "Jerusalem artichoke",
+   "tier": 3,
+   "subject": "a few knobbly pale brown Jerusalem artichoke tubers"
+  },
+  {
+   "id": "yacon",
+   "name": "Yacon",
+   "tier": 3,
+   "subject": "two long brown yacon tubers, one cut to show the pale flesh"
+  },
+  {
+   "id": "taro",
+   "name": "Taro",
+   "tier": 3,
+   "subject": "a hairy brown taro corm with the base of a large heart-shaped leaf"
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "tier": 3,
+   "subject": "a long rough cream horseradish root with one large leaf"
+  },
+  {
+   "id": "tomatillo",
+   "name": "Tomatillo",
+   "tier": 3,
+   "subject": "three round bright green tomatillos the size of golf balls, each partly wrapped in a pale tan-green papery lantern-shaped husk with fine veins, one husk peeled back to show the smooth glossy green fruit"
+  },
+  {
+   "id": "cardoon",
+   "name": "Cardoon",
+   "tier": 3,
+   "subject": "a small bundle of three short cut cardoon stalks standing upright, like thick wide celery stalks, silvery grey-green with deep ridges, each topped with a few jagged silvery spiky leaves like an artichoke leaf, the whole bundle complete and small enough to sit well inside the frame with white space all around"
+  },
+  {
+   "id": "salsify",
+   "name": "Salsify",
+   "tier": 3,
+   "subject": "a small bunch of three salsify roots lying diagonally, each like a long thin tapering parsnip with rough light brown skin and fine root hairs, with a tuft of long narrow grass-like grey-green leaves at the top, the whole bunch complete with both ends visible and white space all around"
+  },
+  {
+   "id": "corn-salad",
+   "name": "Corn salad",
+   "tier": 3,
+   "subject": "a small rosette of soft round corn salad leaves"
+  },
+  {
+   "id": "sorrel",
+   "name": "Sorrel",
+   "tier": 3,
+   "subject": "a few arrow-shaped sorrel leaves"
+  },
+  {
+   "id": "chervil",
+   "name": "Chervil",
+   "tier": 3,
+   "subject": "a sprig of chervil with fine lacy leaves"
+  },
+  {
+   "id": "lovage",
+   "name": "Lovage",
+   "tier": 3,
+   "subject": "a sprig of lovage with glossy celery-like leaves"
+  },
+  {
+   "id": "winter-savory",
+   "name": "Winter savory",
+   "tier": 3,
+   "subject": "a sprig of winter savory with small narrow leaves and tiny white flowers"
+  },
+  {
+   "id": "kang-kong",
+   "name": "Kang kong",
+   "tier": 3,
+   "subject": "a bunch of kang kong with hollow stems and arrow-shaped leaves"
+  },
+  {
+   "id": "luffa",
+   "name": "Luffa",
+   "tier": 3,
+   "subject": "one long slender luffa gourd lying diagonally, shaped like a long thin cucumber about six times as long as it is wide, slightly wider at the far end, mid-green with ten sharp raised darker green ridges running its full length, a short curly stalk at one end, with one open bright yellow five-petalled flower beside it"
+  },
+  {
+   "id": "cowpea",
+   "name": "Cowpea",
+   "tier": 3,
+   "subject": "a few long cowpea pods, one open to show the cream beans with dark eyes"
+  },
+  {
+   "id": "amaranth",
+   "name": "Amaranth",
+   "tier": 3,
+   "subject": "a sprig of amaranth with red-green leaves and a drooping red flower tassel"
+  },
+  {
+   "id": "pandan",
+   "name": "Pandan",
+   "tier": 3,
+   "subject": "a fan of long glossy pandan leaves"
+  },
+  {
+   "id": "marrow",
+   "name": "Marrow",
+   "tier": 3,
+   "subject": "a large striped green marrow"
+  },
+  {
+   "id": "potato-onion",
+   "name": "Shallot onion",
+   "tier": 3,
+   "subject": "a cluster of golden-brown multiplier onions"
+  },
+  {
+   "id": "microgreens",
+   "name": "Microgreens",
+   "tier": 3,
+   "subject": "a small mound of mixed microgreen shoots with tiny seed leaves"
+  }
+ ]
+}
