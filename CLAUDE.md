@@ -31,11 +31,11 @@ An app that teaches beginners to grow food in Australia and plans the year from 
 ## Firebase (shared project: be careful)
 
 - Project `plantkeeper-67879` is **shared with the 2024 PlantKeeper app.** Never read or write its `users` profile docs (`users/{uid}` itself), `userGardens`, `userPlants` or `plants`. This app uses only `plantCatalogue/{id}`, `users/{uid}/plans/{planId}`, `users/{uid}/plants/{id}`, `users/{uid}/gardens/{id}`, and `plantings`, `tasks`, `journal` and `harvests` under each garden.
-- **Never publish `firestore.rules` or `storage.rules` as they are.** They hold only our new blocks, which Alana merges by hand in the console. Keep `firestore` and `storage` out of the root `firebase.json` (a bare `firebase deploy` would publish them); the emulator uses `firebase/emulator.json`.
+- **Firestore rules: `firestore.rules` is the whole live file** (since 19 Dec 2026; the 2024 app's allow-all is gone, which Alana accepted: this app replaces it). Claude may publish it with `npm run rules:publish` (rules tests on the emulator first, then `firestore:rules` only, from `firebase/rules-publish.json`), once the change that needs it is merged, and says in the reply that rules went live. Before publishing, check the live rules still match `firestore.rules` apart from the change (someone may have edited them in the console); if they don't, stop and ask. **`storage.rules` still holds only our blocks:** never publish it; Alana merges it by hand. Keep `firestore` and `storage` out of the root `firebase.json` (a bare `firebase deploy` would publish them); the emulator uses `firebase/emulator.json`.
 - **Cloud Storage:** only under `plantkeeper-au/users/{uid}/…` (plan images: ADR 0011). Never other paths in the bucket.
 - **Esri (Find my plot, ADR 0012):** the free tier only, with pay-as-you-go off. Never store geocoder results (that's Esri's paid "stored" geocoding): the garden keeps the point the person taps. Never cache or save imagery tiles. Keep the "Powered by Esri" credit on the map.
 - Rules tests (Firestore and Storage) run on the emulator (`demo-plantkeeper`, needs Java): `npm run test:rules`. Sign-in comes first (`docs/adr/0002-sign-in-first.md`); try it locally with `npm run dev:emulator` (sign in with an emailed link: the emulator records it, nothing is sent; read it from `http://127.0.0.1:9099/emulator/v1/projects/demo-plantkeeper/oobCodes`).
-- **Deploying the web app is allowed** (hosting only: the Deploy workflow, or `npm run deploy`, from `main`). First check that any rules block the change needs is merged in the console, and say in the reply what went live. **Don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. The project is on the Blaze plan since 14 Dec 2026 (ADR 0011), with an A$5 budget alert; still no new paid services without an ADR and Alana's go-ahead.
+- **Deploying the web app is allowed** (hosting only: the Deploy workflow, or `npm run deploy`, from `main`). First check that any rules the change needs are live (publish Firestore rules first; Storage blocks Alana merges), and say in the reply what went live. **Don't run the Seed workflow** against the live project; say when it's ready and Alana runs it. The project is on the Blaze plan since 14 Dec 2026 (ADR 0011), with an A$5 budget alert; still no new paid services without an ADR and Alana's go-ahead.
 - The Google Cloud project limit is reached: don't create another project.
 
 ## Commands
@@ -49,6 +49,7 @@ npm run typecheck
 npm run lint            # ESLint with the studio's boundaries
 npm run rules           # checks ESLint can't express (scripts/rules.mjs)
 npm run test:rules      # Firestore rules on the emulator
+npm run rules:publish   # rules tests, then publish firestore.rules to the live project
 npm run plants:build    # data/plants/*.json -> src/data/catalogue.json (+ tips, data/learn -> learn.json)
 npm run plants:check    # schema, ids, sources, no month names, Learn how-tos cover every job (CI)
 npm run plants:report   # docs/DATA-COVERAGE.md
