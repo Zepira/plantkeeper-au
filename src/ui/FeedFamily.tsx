@@ -125,7 +125,7 @@ export function FeedFamily(props: {
               <Text style={[text.small, { flex: 1 }]}>Food</Text>
               <Text style={[text.small, { width: 80, textAlign: 'right' }]}>You eat</Text>
               <Text style={[text.small, { width: 80, textAlign: 'right' }]}>Garden grows</Text>
-              <Text style={[text.small, { width: 96, textAlign: 'right' }]}>Eaten when needed</Text>
+              <Text style={[text.small, { width: 96, textAlign: 'right' }]}>Eaten</Text>
             </View>
             {[...p.foods].sort((a, b) => b.needKg - a.needKg).map(f => (
               <View key={f.id} style={{ flexDirection: 'row', gap: 8, paddingVertical: 4, borderTopWidth: 1, borderColor: T.hair }}>
@@ -139,7 +139,7 @@ export function FeedFamily(props: {
                 </Text>
               </View>
             ))}
-            <Text style={text.small}>Over the next 52 weeks. "Garden grows" is everything it should give; "eaten when needed" counts only what you'd eat in the weeks it's picked, so a crop that all comes at once covers little of your year. Amber: more than twice what you eat. "No figure": planted, but we have no yield figure to forecast it.</Text>
+            <Text style={text.small}>Over the next 52 weeks. "Garden grows" is everything it should give; "eaten" counts what you'd eat of it, fresh, from the store or from the freezer and jars, as you keep food (Settings › About us). The rest is spare or spoils. Amber: more than twice what you eat. "No figure": planted, but we have no yield figure to forecast it.</Text>
           </Card>
 
           <Card>

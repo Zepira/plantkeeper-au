@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
-import { Answers } from '../answers';
+import { Answers, Keeping } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
 import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
 import type { Area } from '../gardenMap';
@@ -152,5 +152,27 @@ describe('season-end feedback', () => {
   it('reads a stored log, dropping what it doesn\'t understand', () => {
     expect(readFeedback({ tomato: { 'tomato-1': 'not enough', bad: 'meh' }, 'Bad Id': { x: 'too much' } })).toEqual({ tomato: { 'tomato-1': 'not enough' } });
     expect(readFeedback(null)).toEqual({});
+  });
+});
+
+describe('feed my family with the pantry (ADR 0015)', () => {
+  const pumpkinFamily = estimateConsumption(Answers.parse({ foods: { pumpkin: 'loads' } }), MODEL_DATA, 2);
+  const crop = [at('pumpkin', TODAY, 'p', 4)];
+  it('carries a stored crop into later weeks, covering more than eating it as it’s picked', () => {
+    const fresh = feedMyFamily({ estimate: pumpkinFamily, plantings: crop, records, climate: MELB, today: TODAY, keeping: Keeping.parse({ coolSpot: 'none', putBy: [] }) });
+    const kept = feedMyFamily({ estimate: pumpkinFamily, plantings: crop, records, climate: MELB, today: TODAY, keeping: Keeping.parse({ coolSpot: 'plenty' }) });
+    const f = fresh.foods.find(x => x.id === 'pumpkin')!, k = kept.foods.find(x => x.id === 'pumpkin')!;
+    expect(k.covered.typical).toBeGreaterThan(f.covered.typical);
+    expect(k.pantry!.fromStore.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+  });
+  it('never covers more than the garden grows, and keeps low ≤ typical ≤ high', () => {
+    const p = feedMyFamily({ estimate, plantings: [at('tomato', TODAY, 't', 6), ...crop], records, climate: MELB, today: TODAY, keeping: Keeping.parse({}) });
+    for (const f of p.foods) {
+      const grown = f.supply.high.reduce((a, b) => a + b, 0);
+      expect(f.covered.high).toBeLessThanOrEqual(grown * 2 + 1e-6); // two years run, the second reported
+      expect(f.covered.low).toBeLessThanOrEqual(f.covered.typical + 1e-6);
+      expect(f.covered.typical).toBeLessThanOrEqual(f.covered.high + 1e-6);
+      expect(f.covered.typical).toBeLessThanOrEqual(f.needKg + 1e-6);
+    }
   });
 });

@@ -388,8 +388,8 @@ export default function App() {
     ? calibrate(gardenExtras.harvests, gardenPlantings, recordsById, climate, todayISO()) : {}), [climate, gardenExtras, gardenPlantings, recordsById]);
   // Feed my family (M6): the family's need against the garden's forecasts, and the season-end check.
   const familyPicture = useMemo(() => (family && climate ? feedMyFamily({
-    estimate: family.estimate, plantings: gardenPlantings, records: recordsById, climate, today: todayISO(), calibration: harvestCalibration, storage: STORAGE,
-  }) : null), [family, climate, gardenPlantings, recordsById, harvestCalibration]);
+    estimate: family.estimate, plantings: gardenPlantings, records: recordsById, climate, today: todayISO(), calibration: harvestCalibration, storage: STORAGE, keeping: answers.keeping,
+  }) : null), [family, climate, gardenPlantings, recordsById, harvestCalibration, answers.keeping]);
   const feedbackAsks = useMemo(() => (family && climate
     ? feedbackDue(gardenPlantings, recordsById, climate, todayISO(), new Set(family.estimate.foods.map(f => f.id)), readFeedback(plan.feedback)) : []),
   [family, climate, gardenPlantings, recordsById, plan.feedback]);

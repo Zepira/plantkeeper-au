@@ -1,5 +1,7 @@
 import { toEnginePlant } from './catalogue';
+import type { Keeping } from './answers';
 import type { Estimate, FeedbackLog } from './consumption';
+import { type Band, type FoodWeeks, runPantry } from './pantry';
 import { lifeOf } from './care';
 import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
 import { type Calibration, forecastPlanting } from './harvests';
@@ -67,8 +69,38 @@ export interface FamilyInput {
   climate: Climate;
   today: ISODate;
   calibration?: Record<string, Calibration>;
-  /** Foods kept for weeks after picking (pumpkin, potato…), from the consumption baselines. */
+  /** Foods kept for weeks after picking (pumpkin, potato…), from the consumption baselines. Only without `keeping`. */
   storage?: Set<string>;
+  /**
+   * How the household keeps food. Given, the pantry (pantry.ts) decides what's eaten fresh, from the store, from
+   * preserves, spare or spoiled (ADR 0015); without it, the old rule spreads storage crops over their keeping days.
+   */
+  keeping?: Keeping;
+}
+
+/**
+ * The pantry over the horizon (ADR 0015): the plan's harvest and the family's need, run for two years (the second a
+ * repeat of the first, as if the same plan were grown again) and reported for the second, so stores carried over
+ * from last season count. One run per band.
+ */
+function pantryYear(input: FamilyInput, supply: Map<string, Supply>): Map<string, Record<Band, FoodWeeks>> {
+  const { estimate, records, climate, today } = input;
+  const out = new Map<string, Record<Band, FoodWeeks>>();
+  const foods = estimate.foods.filter(f => records[f.id]);
+  const twice = (a: number[]) => [...a, ...a];
+  const startWeek = Math.floor(weekOf(today)) % 52;
+  for (const band of ['low', 'typical', 'high'] as const) {
+    const res = runPantry({
+      foods: foods.map(f => ({ id: f.id, record: records[f.id], harvest: twice((supply.get(f.id) ?? emptySupply())[band]), need: twice(needOf(f.weekly, today)) })),
+      keeping: input.keeping!, climate, startWeek, band,
+    });
+    for (const f of foods) {
+      const w = res.byFood[f.id];
+      const second = Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.slice(HORIZON)])) as unknown as FoodWeeks;
+      out.set(f.id, { ...(out.get(f.id) ?? {} as Record<Band, FoodWeeks>), [band]: second });
+    }
+  }
+  return out;
 }
 
 /** Each food's supply over the horizon, kg a week. Removed plantings stop at their removal; perennials give each year. */
@@ -118,6 +150,10 @@ export interface FoodPicture {
   /** Whether any planting of it has a forecast (no yield figure = no supply, but not "nothing planted"). */
   planted: boolean;
   forecastable: boolean;
+  /** The pantry's weeks (typical), when the household's keeping is known: where each week's food comes from. */
+  pantry?: FoodWeeks;
+  /** Kg spoiled in store or preserves over the horizon (typical). */
+  spoiledKg: number;
 }
 
 export interface Suggestion {
@@ -196,7 +232,7 @@ function oneMore(input: FamilyInput, r: PlantRecord, foodId: string, on: ISODate
   const probe: Planting = isPatch(r)
     ? { id: 'probe', areaId: 'probe', plantId: r.id, method: r.start.beginnerMethod, plantedOn: on, count: 1, patch: { x: 0, y: 0, w: side, h: side, pinned: false } }
     : { id: 'probe', areaId: 'probe', plantId: r.id, method: r.start.beginnerMethod, plantedOn: on, count: 1, spots: [{ x: 0, y: 0, pinned: false }] };
-  return (supplyByFood({ ...input, plantings: [probe] }).get(foodId) ?? emptySupply()).typical;
+  return (supplyByFood({ ...input, plantings: [probe], ...(input.keeping ? { storage: new Set<string>() } : {}) }).get(foodId) ?? emptySupply()).typical;
 }
 
 /** Plantings (plants, or patches) of each plant in the ground on `day` or later. */
@@ -227,19 +263,35 @@ export function nextStart(r: PlantRecord, climate: Climate, today: ISODate): ISO
 
 export function feedMyFamily(input: FamilyInput): FamilyPicture {
   const { estimate, records, climate, today } = input;
-  const supply = supplyByFood(input);
+  // With the pantry, supply is the harvest as picked (the pantry carries it on); without, the old keeping-days spread.
+  const supply = supplyByFood(input.keeping ? { ...input, storage: new Set() } : input);
+  const pantry = input.keeping ? pantryYear(input, supply) : null;
   const plantedFoods = new Set(input.plantings.map(p => records[p.plantId]).filter(Boolean).map(r => foodOf(r, new Set(estimate.foods.map(f => f.id)))));
   const foods: FoodPicture[] = estimate.foods.map(f => {
     const need = needOf(f.weekly, today);
     const s = supply.get(f.id) ?? emptySupply();
     const cov = (arr: number[]) => arr.reduce((n, x, k) => n + Math.min(x, need[k]), 0);
+    const p = pantry?.get(f.id);
+    if (p) {
+      // Covered = eaten fresh + from the store + from preserves; spare = what had nowhere to go.
+      const eaten = (w: FoodWeeks) => w.fresh.reduce((t, x, k) => t + x + w.fromStore[k] + w.fromPreserves[k], 0);
+      const spareKg = p.typical.surplus.reduce((a, b) => a + b, 0);
+      const spareWeeks = p.typical.surplus.map((x, k) => (x >= SURPLUS_WEEK_KG && x > need[k] * (SURPLUS_RATIO - 1) ? k : -1)).filter(k => k >= 0);
+      return {
+        id: f.id, category: f.category, need, supply: s, needKg: need.reduce((a, b) => a + b, 0),
+        covered: { low: eaten(p.low), typical: eaten(p.typical), high: eaten(p.high) },
+        surplusKg: spareKg >= SURPLUS_MIN_KG ? spareKg : 0, surplusWeeks: spareKg >= SURPLUS_MIN_KG ? spareWeeks : [],
+        planted: plantedFoods.has(f.id), forecastable: !!records[f.id]?.yield,
+        pantry: p.typical, spoiledKg: p.typical.spoiled.reduce((a, b) => a + b, 0),
+      };
+    }
     const surplusWeeks = s.typical.map((x, k) => (x > need[k] * SURPLUS_RATIO && x - need[k] >= SURPLUS_WEEK_KG ? k : -1)).filter(k => k >= 0);
     const surplusKg = s.typical.reduce((n, x, k) => n + Math.max(0, x - need[k]), 0);
     return {
       id: f.id, category: f.category, need, supply: s, needKg: need.reduce((a, b) => a + b, 0),
       covered: { low: cov(s.low), typical: cov(s.typical), high: cov(s.high) },
       surplusKg: surplusKg >= SURPLUS_MIN_KG ? surplusKg : 0, surplusWeeks: surplusKg >= SURPLUS_MIN_KG ? surplusWeeks : [],
-      planted: plantedFoods.has(f.id), forecastable: !!records[f.id]?.yield,
+      planted: plantedFoods.has(f.id), forecastable: !!records[f.id]?.yield, spoiledKg: 0,
     };
   });
 
@@ -280,7 +332,8 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
     }
     if (room < 0.25) continue;
     const extra = oneMore(input, r, f.id, plantFrom);
-    const short = f.need.map((n, k) => Math.max(0, n - f.supply.typical[k]));
+    // What's still bought each week (with the pantry), or the shortfall against the harvest (without).
+    const short = f.pantry ? f.pantry.bought : f.need.map((n, k) => Math.max(0, n - f.supply.typical[k]));
     const most = Math.max(1, Math.floor(room / unitM2(r)));
     const cover = (n: number) => short.reduce((t, d, k) => t + Math.min(d, n * extra[k]), 0);
     const best = cover(most);
