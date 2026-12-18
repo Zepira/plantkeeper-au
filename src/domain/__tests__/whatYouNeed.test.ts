@@ -25,6 +25,11 @@ describe('what you need', () => {
     expect(taste.lines.find(l => l.plantId === 'tomato')!.count).toBeLessThan(tom.count);
     expect(tom.why).toMatch(/kg a year/);
   });
+  it('keeps low-yield treats in balance: strawberries get about a square metre, however much the family eats', () => {
+    const p = whatYouNeed({ estimate: estimate({ strawberry: 30, tomato: 40 }), records, climate: MELB, today, ambition: 'most', where: 'beds', spaceM2: null });
+    expect(p.lines.find(l => l.plantId === 'strawberry')!.count).toBeLessThanOrEqual(11);
+    expect(p.lines.find(l => l.plantId === 'tomato')!.count).toBeGreaterThan(1);
+  });
   it('pots only: one pot per plant at its size, and crops that need the ground left out', () => {
     const p = whatYouNeed({ estimate: FAMILY, records, climate: MELB, today, ambition: 'taste', where: 'pots', spaceM2: null });
     expect(p.beds).toEqual([]);

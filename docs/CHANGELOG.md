@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: balanced filling, and loading screens
+
+- **Fewer strawberries:** crops that give little food for their room (under 1.5 kg a m² a year: strawberries, asparagus, garlic, kale, rhubarb, parsley) are now kept to about 1 m² each. For a family of four, "about half" used to ask for 41 strawberry plants. It now asks for 11. Tell me what I need, To cover more and the room left in a pot garden all follow this, and To cover more stops suggesting a crop once you have that much.
+- **Fill my garden and Plan my year now close the gaps in To cover more:** they add what Feed my family says you're short of to your plan's own amounts, so a bed you add for more food gets those crops, and your plan's counts go up to match.
+- **Fill my garden shares the room out:** each crop gets about half a square metre at a time, round by round, so a small bed gets some of everything instead of filling up with the first crop on the list or the one with the biggest gap. The plants of one crop put in one bed on one day still show as one planting.
+- **Loading screens:** every screen that waits for something (your garden, your plants, the climate for your postcode, the journal, harvests) now shows the same spinner and says what it's loading, after a short pause so quick loads don't flash. The garden page no longer shows the plant list for a moment before the map. One component (`src/ui/Loading.tsx`) draws it, ready for a custom animation.
+
 ## Unreleased: app icon
 
 - The phone app's icon is now the watercolour eggplant, tomato and carrot on white, in place of the leaf. On Android 13 and later, themed icons use a one-colour version of the same drawing.

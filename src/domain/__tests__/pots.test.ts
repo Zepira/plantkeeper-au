@@ -51,6 +51,15 @@ describe('pot gardens', () => {
     expect(res.left).toEqual({});
     expect(res.pots[0].diameterCm).toBe(potFor(records.mint)!.diameterCm);
   });
+  it('shares a bed that is too small between the crops, rather than giving it all to the first', () => {
+    const bed: Area = { ...smallBed, widthCm: 120, lengthCm: 120 };
+    const res = fillGarden(input([bed]), [{ plantId: 'lettuce', count: 40 }, { plantId: 'beetroot', count: 40 }]);
+    expect(res.placed.lettuce ?? 0).toBeGreaterThan(0);
+    expect(res.placed.beetroot ?? 0).toBeGreaterThan(0);
+    // Single plants of one crop on one day are one planting, whatever the rounds.
+    const keys = res.plantings.filter(p => !p.patch).map(p => `${p.areaId}|${p.plantId}|${p.plantedOn}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
   it('leaves what doesn’t fit, and sizes a bed for it', () => {
     const res = fillGarden(input([smallBed]), [{ plantId: 'tomato', count: 6 }]);
     expect(res.pots).toEqual([]);

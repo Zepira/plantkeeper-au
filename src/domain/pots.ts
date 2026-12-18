@@ -1,5 +1,6 @@
 import { type Want } from './arrange';
 import { type ISODate, toDay } from './dates';
+import { unitM2 } from './family';
 import { type Area, type Pt, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds, toPlace } from './placing';
 import { inGround, insideArea } from './plantings';
@@ -75,8 +76,59 @@ export interface FillResult {
   left: Record<string, number>;
 }
 
-/** Fill my garden: beds first, then new pots in the pot gardens for what's left. */
+/** Ground each crop gets per round of Fill my garden, m² (at least one plant or patch). */
+export const FILL_STEP_M2 = 0.5;
+/** Most rounds (a backstop: a fill stops sooner, once a round puts nothing in). */
+export const FILL_MAX_ROUNDS = 60;
+
+/**
+ * Fill my garden: beds first, then new pots in the pot gardens for what's left. Shared out fairly: round by round,
+ * every crop still short gets about FILL_STEP_M2 more ground, so when room runs short each crop has some, not the
+ * first on the list (or the one with the biggest gap) all of it. Single plants of a crop put in one bed on one day end
+ * up as one planting, as if placed in one go.
+ */
 export function fillGarden(input: PlaceInput, wants: Want[]): FillResult {
+  const start = toPlace(wants, input.plantings, input.records, input.climate, input.from);
+  const step = Object.fromEntries(start.map(r => [r.plantId, Math.max(1, Math.round(FILL_STEP_M2 / unitM2(input.records[r.plantId])))]));
+  const before = new Set(input.plantings.map(p => p.id));
+  let state = input;
+  const pots: Area[] = [], placed: Record<string, number> = {};
+  const target: Record<string, number> = Object.fromEntries(start.map(r => [r.plantId, r.placed]));
+  const stuck = new Set<string>();
+  for (let k = 0; k < FILL_MAX_ROUNDS; k += 1) {
+    const open = start.filter(r => !stuck.has(r.plantId) && target[r.plantId] < r.wanted);
+    if (!open.length) break;
+    for (const r of open) target[r.plantId] = Math.min(r.wanted, target[r.plantId] + step[r.plantId]);
+    const res = fillOnce(state, open.map(r => ({ plantId: r.plantId, count: target[r.plantId] })));
+    state = { ...state, plantings: res.plantings, garden: { ...state.garden, areas: { ...state.garden.areas, ...Object.fromEntries(res.pots.map(p => [p.id, p])) } } };
+    pots.push(...res.pots);
+    for (const [id, n] of Object.entries(res.placed)) placed[id] = (placed[id] ?? 0) + n;
+    // A crop that couldn't take all of this round's share has no more room: it stops, and the others carry on.
+    for (const id of Object.keys(res.left)) stuck.add(id);
+  }
+  const left: Record<string, number> = {};
+  for (const r of start) {
+    const n = r.left - (placed[r.plantId] ?? 0);
+    if (n > 0) left[r.plantId] = n;
+  }
+  return { plantings: joinNew(state.plantings, before), pots, placed, left };
+}
+
+/** New single-plant plantings of one crop, in one area, on one day, as one planting (the rounds make several). */
+function joinNew(list: Planting[], before: Set<string>): Planting[] {
+  const out: Planting[] = [], into = new Map<string, number>();
+  for (const p of list) {
+    if (before.has(p.id) || p.patch || !p.spots) { out.push(p); continue; }
+    const key = `${p.areaId}|${p.plantId}|${p.plantedOn}|${p.method}|${p.sownOn ?? ''}`;
+    const at = into.get(key);
+    if (at == null) { into.set(key, out.length); out.push(p); continue; }
+    const had = out[at];
+    out[at] = { ...had, spots: [...had.spots!, ...p.spots], count: had.count + p.count };
+  }
+  return out;
+}
+
+function fillOnce(input: PlaceInput, wants: Want[]): FillResult {
   const beds = fillBeds(input, wants);
   let state: PlaceInput = { ...input, plantings: beds.plantings };
   const placed = { ...beds.placed }, left: Record<string, number> = {};
