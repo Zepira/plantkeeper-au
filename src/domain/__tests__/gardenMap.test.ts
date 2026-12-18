@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_GARDEN, gardenOf } from '../garden';
 import {
   type Area, Garden, MIN_SIDE_CM, areaAt, areaM2, bounds, contains, commit, corners, gardenBounds, gardenFromPlan, historyOf,
-  layoutInputFor, moveArea, newArea, overlapping, overlaps, redo, resizeArea, rotateTowards, setSize, toLocal, toMap,
+  layoutInputFor, moveArea, newArea, overlapping, overlaps, quickBeds, redo, resizeArea, rotateTowards, setSize, toLocal, toMap,
   undo,
 } from '../gardenMap';
 
@@ -162,5 +162,30 @@ describe('undo and redo', () => {
     h = commit(h, 9); expect(h.future).toEqual([]);
     expect(redo(h)).toBe(h);
     expect(commit(h, h.present)).toBe(h);
+  });
+});
+
+describe('quick-start beds (ADR 0016)', () => {
+  it('makes a row of equal beds with a path between, long sides north to south', () => {
+    const beds = quickBeds(3, 240, 120, []);
+    expect(beds.map(b => b.name)).toEqual(['Bed 1', 'Bed 2', 'Bed 3']);
+    expect(beds.every(b => b.kind === 'bed' && b.widthCm === 120 && b.lengthCm === 240)).toBe(true);
+    expect(beds.map(b => b.x)).toEqual([60, 240, 420]); // 120 wide, 60 between
+    expect(new Set(beds.map(b => b.id)).size).toBe(3);
+    expect(beds.some((a, i) => beds.some((b, j) => i < j && overlaps(a, b)))).toBe(false);
+  });
+  it('goes east of what is already there and carries on the names', () => {
+    const old = bed({ name: 'Bed 1' }); // 80–320 across
+    const more = quickBeds(2, 120, 120, [old, pot({ id: 'pot-1', x: 1000, y: 0 })]);
+    expect(more.map(b => b.name)).toEqual(['Bed 2', 'Bed 3']);
+    expect(more.every(b => !overlaps(b, old) && !more.some(o => o !== b && o.id === b.id))).toBe(true);
+    expect(bounds(more[0]).minX).toBeGreaterThanOrEqual(1020 + 60);
+    expect(more.map(b => b.id)).not.toContain('bed-1');
+  });
+  it('keeps to at most twelve beds and to sizes on the grid', () => {
+    expect(quickBeds(40, 120, 240, [])).toHaveLength(12);
+    expect(quickBeds(0, 120, 240, [])).toEqual([]);
+    const odd = quickBeds(1, 123, 4, [])[0];
+    expect([odd.widthCm, odd.lengthCm]).toEqual([10, 120]);
   });
 });

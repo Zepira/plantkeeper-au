@@ -360,6 +360,31 @@ export function newArea(kind: AreaKind, at: Pt, existing: Area[]): Area {
   return a;
 }
 
+/** Quick start (ADR 0016): the most beds made in one go, and the path left between them. */
+export const QUICK_BEDS_MAX = 12;
+export const QUICK_PATH_CM = 60;
+
+/**
+ * A row of equal beds in one go, for someone who'd rather say "four beds, 1.2 by 2.4 m" than draw them. They run
+ * west to east with a path between, long sides north to south (so the row gets even sun), east of anything already
+ * in the garden. Sizes are snapped to the grid; names carry on from the beds already there.
+ */
+export function quickBeds(count: number, widthCm: number, lengthCm: number, existing: Area[]): Area[] {
+  const n = Math.max(0, Math.min(QUICK_BEDS_MAX, Math.floor(count)));
+  const side = (v: number) => Math.max(MIN_SIDE_CM, Math.min(1000, snap(v)));
+  const w = side(Math.min(widthCm, lengthCm)), l = side(Math.max(widthCm, lengthCm));
+  const there = existing.filter(isPlanting).map(bounds);
+  const left = there.length ? snap(Math.max(...there.map(b => b.maxX)) + QUICK_PATH_CM) : 0;
+  const top = there.length ? snap(Math.min(...there.map(b => b.minY))) : 0;
+  const beds = existing.filter(a => a.kind === 'bed').length;
+  const out: Area[] = [];
+  for (let k = 0; k < n; k += 1) {
+    const id = newId('bed', [...existing, ...out].map(a => a.id));
+    out.push({ id, kind: 'bed', name: `Bed ${beds + k + 1}`, shape: 'rect', widthCm: w, lengthCm: l, depthCm: PRESETS.bed.depthCm, x: left + k * (w + QUICK_PATH_CM) + w / 2, y: top + l / 2, rotation: 0 });
+  }
+  return out;
+}
+
 /* ---------- Using an area for the plan's bed layout (until M2 puts plants straight into areas) ---------- */
 
 /** The bed-layout input for an area: beds and plots in exact 30 cm squares, pots and boxes by size. */

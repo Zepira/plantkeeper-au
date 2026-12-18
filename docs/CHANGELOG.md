@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: getting started in four steps
+
+- **Getting started:** after the welcome questions, one page shows four steps in order, with what's done and what's next: about you and what you eat, your garden, your growing summary, and plan it. It replaces the "How would you like to start?" doors. Nothing is locked; each step opens and can be changed at any time. The same steps sit at the top of Start here, and Home leads to them, until you've planned something.
+- **Quick start for beds:** say how many beds you have and how big (1.2 × 2.4 m, 1.2 × 1.2 m, 1 × 2 m, 0.9 × 1.8 m or 1.2 × 3 m) and they're made in a row with a path between. Move, turn or resize them on the map afterwards, or draw your garden there as before.
+
 ## Unreleased: what we eat, as amounts
 
 - **Say how much you eat, not just what.** The foods question (in the welcome and in Settings › About us) is now a list with an amount beside each food, a week or a month: lettuces and avocados by the each, herbs by the bunch, the rest in kg. Our estimate for your household is already there in grey, so leave anything you're not sure of. "Don't eat" takes a food out (it replaces the "We don't like" list). The separate kg-a-year card in Settings is gone: this is the same thing, asked where you'd expect it.

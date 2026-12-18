@@ -1,6 +1,6 @@
 # ADR 0016: A guided four-step journey, with amounts in place of ticks
 
-- **Status:** direction accepted, 19 Dec 2026 (Alana's brief). **Step 1 of the order of work is built** (19 Dec 2026); the rest is not. Points marked **open** need her answer before their step is built.
+- **Status:** direction accepted, 19 Dec 2026 (Alana's brief). **Step 1 and the checklist with quick-start beds are built**; the summary page and "Plan it for me" are not. Points marked **open** need her answer before their step is built.
 - **Changes:** PLAN §6 (Feed my family), UX-PLAN (welcome, Start here, Grow), ADR 0006 (how need is worked out), ADR 0013 (Grow's suggestions). **Follows:** ADR 0015 (the pantry), `docs/PLANNER-MODEL.md`, `docs/CONSUMPTION-MODEL.md`, `docs/PANTRY-MODEL.md`.
 
 ## Context
@@ -32,7 +32,11 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 - **Not done:** foods with no baseline (chilli, cherry tomato as its own food) can be given an amount, which marks them as liked for the picks, but they aren't in the family's year. Varieties a person added share their parent's estimate in the year but show the parent's full estimate in grey here.
 - **Open:** is a week/month switch for the whole list right, or per food (herbs by the week, pumpkin by the month)? Built as one switch; nothing stored depends on it.
 
-### Step 2. Our garden
+### Step 2. Our garden (checklist and quick-start beds built 19 Dec 2026)
+
+- **As built:** the checklist (`src/domain/journey.ts`, `src/ui/GettingStarted.tsx`) is the page after the welcome in place of the doors, sits at the top of Start here, and is where Home leads until something is planned. A step is done when: there's a postcode and some answers; there's somewhere to plant; the summary has been opened this visit (or a plan exists); anything is planned. The summary and plan steps open once there's a garden.
+- **Quick start as built:** 1 to 12 equal beds in five sizes (1.2 × 2.4 m first), in a row with 60 cm paths, long sides north to south, east of anything already there (`quickBeds`). Pots still go in through the map's pot garden; there is no pot quick start yet, and the sun-map prompt isn't added.
+- **For now** step 3 opens Feed my family and step 4 opens Grow, where Plan my year is, until their own steps are built.
 
 - The Garden page as it is (draw, trace or find my plot), plus a **quick start**: "How many beds, and how big?" makes a row of equal beds in one go, and "How many pots?" does the same for a pot garden. The sun map prompt comes straight after, since the planner needs sun hours.
 - A person with no garden yet can skip to step 3 and be told how much space their answers need (today's "Tell me what I need").
@@ -58,7 +62,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 Each step ships by itself and leaves the app working.
 
 1. **Done, 19 Dec 2026: amounts in place of ticks.** (The need-line check was already done on 18 Dec: no counting fault.)
-2. **The checklist and the quick-start beds.** The doors go.
+2. **Done, 19 Dec 2026: the checklist and the quick-start beds.** The doors are gone. Left for later: a pot quick start and the sun-map prompt.
 3. **The summary page**, from Feed my family's chart and numbers.
 4. **"Plan it for me"**: one button over what exists (auto-calculate for the counts, Plan my year for the beds, Even it out for the gluts), in place of the separate ones.
 5. **Plant data** for the planner: one yield basis, bed days, unit weights, prices.

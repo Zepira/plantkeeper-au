@@ -21,7 +21,8 @@ import { type Feedback, applyFeedback, estimateConsumption, readFeedback, tastes
 import { type Idea, evenItOut } from './src/domain/evenOut';
 import { feedMyFamily, feedbackDue, gapExtras, tooMuch } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
-import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
+import { type Area, type Garden, KIND_WORD, areaM2, gardenFromPlan, isPlanting, layoutInputFor, newId, quickBeds } from './src/domain/gardenMap';
+import { journey } from './src/domain/journey';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
 import { type Planting, footprints, heightOf, inGround, inGroundOn, overlapsInTime } from './src/domain/plantings';
 import { plantedByJob } from './src/domain/planner';
@@ -67,7 +68,7 @@ import { Welcome } from './src/ui/Welcome';
 import { YourPlants } from './src/ui/YourPlants';
 import { Shed } from './src/ui/Shed';
 import { WhatYouNeed } from './src/ui/WhatYouNeed';
-import { Doors } from './src/ui/Doors';
+import { GettingStarted, GettingStartedPage } from './src/ui/GettingStarted';
 import { type Ambition, type Proposal, autoPlan, makeGarden, spareRoom, whatYouNeed } from './src/domain/whatYouNeed';
 import { fillGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
@@ -136,6 +137,8 @@ export default function App() {
   const [saving, setSaving] = useState<'saved' | 'saving' | 'error' | null>(null);
   // Tell me what I need: building the garden (saving its plantings before it opens).
   const [making, setMaking] = useState(false);
+  // Getting started: whether the growing summary has been opened (this visit; a plan completes the step anyway).
+  const [seenSummary, setSeenSummary] = useState(false);
   const loadedFor = useRef<string | null>(null);
 
   useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogueRecords(list)); }, []);
@@ -648,6 +651,31 @@ export default function App() {
           } : undefined}
           place={g.id === current?.id ? mapPlace : undefined} />
   );
+  // Getting started (ADR 0016): the four steps, what's done and what's next.
+  const steps = journey({
+    postcode: !!climate,
+    answered: answers.done === 'finished' || Object.keys(answers.amounts).length > 0 || Object.keys(answers.household).length > 0 || Object.keys(answers.foods).length > 0,
+    places: plantingAreas.length, seenSummary, plantings: gardenPlantings.length,
+  });
+  const people = householdFor(answers).people.length;
+  const m2 = plantingAreas.reduce((n, a) => n + areaM2(a), 0);
+  const gettingStarted = (
+    <GettingStarted journey={steps}
+      status={{
+        eat: steps.steps[0].done ? `${people} ${people === 1 ? 'person' : 'people'} in ${plan.postcode}, with what you eat.` : undefined,
+        garden: plantingAreas.length ? `${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m².` : undefined,
+        plan: gardenPlantings.length ? `${gardenPlantings.length} plantings in your plan.` : undefined,
+      }}
+      onEat={() => go(steps.steps[0].done ? 'settings' : 'welcome')}
+      onMap={() => go(current ? 'map' : 'gardens')} onNeed={() => go('need')}
+      onSummary={() => { setSeenSummary(true); go('family'); }} onPlan={() => go('plan')}
+      onMakeBeds={(count, w, l) => {
+        const g: Garden = current ?? { id: newId('garden', gardens.map(x => x.id)), name: 'My garden', postcode: plan.postcode, northDeg: 0, areas: {} };
+        const beds = quickBeds(count, w, l, Object.values(g.areas));
+        saveGarden({ ...g, areas: { ...g.areas, ...Object.fromEntries(beds.map(b => [b.id, b])) } });
+        if (!current) setPlan(p => ({ ...p, gardenId: g.id }));
+      }} />
+  );
   let screen: React.ReactNode;
   const redirect = (to: Screen) => <Redirect key={`to-${to}`} onGo={() => setPlan(p => ({ ...p, view: to }))} />;
   /** No climate yet: still looking it up, or no postcode (setup asks for one). */
@@ -658,7 +686,7 @@ export default function App() {
         onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'doors' }))} />;
       break;
     case 'doors':
-      screen = <Doors onMap={() => go(current ? 'map' : 'gardens')} onNeed={() => go('need')} onLater={() => go('start')} />;
+      screen = <GettingStartedPage onLater={() => go('start')}>{gettingStarted}</GettingStartedPage>;
       break;
     case 'shed': {
       if (!current) { screen = redirect('gardens'); break; }
@@ -714,6 +742,7 @@ export default function App() {
     }
     case 'start':
       screen = <StartHere picks={picks} tips={tips} place={placeShort} skipped={answers.done === 'skipped'} renting={answers.renting || answers.space === 'pots'} family={family}
+        starting={steps.complete ? undefined : gettingStarted}
         onPlan={ids => setPlan(p => ({ ...p, selected: [...new Set([...p.selected, ...ids])], view: !plantingAreas.length ? 'map' : climate ? 'plan' : 'setup' }))}
         onSettings={() => go('settings')} onOpen={open} onGardens={() => go('gardens')}
         postcode={climate ? undefined : { value: plan.postcode, set: setPostcode, looking }} />;
@@ -852,7 +881,8 @@ export default function App() {
           onFamily={() => go('family')} familyLine={familyPicture ? `Your garden covers ${coverageWords(familyPicture.coverage.veg, answers.experience === 'none')} of your vegetables.` : undefined} />
       );
   }
-  const goTab = (t: Tab) => go(t === 'today' ? 'today' : t === 'learn' ? 'learn' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup');
+  // Home leads back to the getting-started steps until a plan exists (ADR 0016).
+  const goTab = (t: Tab) => go(t === 'today' ? (steps.complete ? 'today' : 'doors') : t === 'learn' ? 'learn' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup');
   // The dashboard on wide screens: a sidebar instead of the tab bar, on every screen but the welcome and account deletion.
   if (desk && plan.view !== 'welcome' && plan.view !== 'delete') {
     const SIDE_TAB: Partial<Record<Screen, Tab>> = { ...(TAB_OF as Partial<Record<Screen, Tab>>), area: 'garden', lesson: 'learn' };

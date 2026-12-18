@@ -22,7 +22,7 @@ Every milestone in PLAN (D1, M1–M6) is built and merged, with later refinement
 | Garden view | **Edit in 2D** top-down; a **picture view** on top (illustrated or 3D) with a month slider and sun. |
 | Devices | **Big screen for planning** (computer or tablet); **phone for daily use** (jobs, logging, browsing, shopping list). |
 | Home | A **dashboard whose focus is today's jobs**. |
-| First flow | Two doors after the welcome: **"Map my garden"** or **"Tell me what I need"**. |
+| First flow | Since 19 Dec 2026 (ADR 0016): **four getting-started steps** after the welcome (about you and what you eat, your garden, your growing summary, plan it). Before: two doors, "Map my garden" or "Tell me what I need". |
 | Pots | **Pot areas the app fills**: draw a zone, the app works out and arranges the pots; any pot can still be moved or swapped. |
 | Site map from an image | **Claude draws it from day one** (needs a server: Firebase Blaze plan, A$5 budget alert, an ADR). Tracing by hand is the fallback. |
 | 3D bed planner | **Separate app, shared plant data.** PlantKeeper stays food-first; its picture view is its own. |
@@ -55,7 +55,10 @@ Journal and harvest history open from Home and from any bed or plant. Account, h
 
 ## 5. Key flows
 
-### 5a. Welcome, then two doors
+### 5a. Welcome, then getting started
+
+_Changed 19 Dec 2026 (ADR 0016): the two doors below became a four-step checklist. Step 2 keeps both ways in (a quick start of equal beds, or the map) and "No garden yet: tell me what I need". The checklist is the page after the welcome, sits at the top of Start here, and is where Home leads until a plan exists._
+
 The welcome questions stay (postcode, goals, experience, space, time, foods, household, pets), skippable. Then one screen with two doors:
 - **Map my garden:** "I have beds or a space to plan." → site map from an image, a ready-made shape, or draw.
 - **Tell me what I need:** "I know what I want to eat." → plants first (5b).
