@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: nine more edibles
+
+- **Nine more plants you can plan:** peas, English spinach, rocket, bok choy, leek, celery, dill, watermelon and cherry tomato, with spacing, care, picking and keeping. They're drafts (unverified) from ABC Gardening Australia, Sustainable Gardening Australia, Cornell and the University of Vermont. A cherry tomato counts towards your family's tomatoes.
+
 ## Unreleased: the pantry (a harvest that lasts through the year)
 
 - **How do you keep food?** A new, skippable question in the welcome and in Settings › About us: a cool dark spot (none, a shelf, plenty), fridge room (the crisper or a spare fridge), freezer room (a drawer, half a freezer, a chest freezer), whether you freeze, bottle or dry, and whether you share spare food. If you skip it, we assume a shelf, a crisper, a freezer drawer and freezing only.

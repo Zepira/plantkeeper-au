@@ -1,0 +1,500 @@
+{
+  "id": "peas",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Peas",
+      "aliases": [
+        "garden peas",
+        "shelling peas",
+        "English peas"
+      ]
+    },
+    "latin": "Pisum sativum",
+    "family": "Fabaceae",
+    "kind": "vegetable",
+    "colour": "#6E9E4A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 50,
+        "needs": [
+          "soak"
+        ],
+        "notes": "Sow into damp soil about 5 cm deep and hold off watering until the shoots are up."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 15,
+      "betweenRows": 45
+    },
+    "squares": 1,
+    "heightCm": [
+      60,
+      200
+    ],
+    "spreadCm": [
+      20,
+      40
+    ],
+    "rootDepthCm": 45,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 30
+    },
+    "climbs": true,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "sowing",
+        "weeks": 0
+      },
+      "howTo": "Put up wire mesh or a stake teepee before sowing; climbing types reach about 2 m.",
+      "why": "The vines climb by tendrils, and air around them keeps mildew down.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "sowing",
+        "weeks": 0
+      },
+      "howTo": "Cover young plants with bird netting, or hang shiny bird scarers.",
+      "why": "Birds love the seedlings.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 4,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water in the morning only when the soil feels dry, at the base, not on the leaves.",
+      "why": "Overwatering young peas causes most problems.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "A seaweed liquid every three weeks, and a sprinkle of blood and bone a couple of times.",
+      "why": "Peas make some of their own nitrogen; a light feed is enough.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Pick often while the pods are plump and the peas sweet: taste one to check.",
+      "why": "The more you pick, the more they flower.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 80,
+    "pickWeeks": 3,
+    "signs": "Pods swollen and plump; taste one off the vine.",
+    "how": "Hold the vine and pinch or snip the pod off.",
+    "storage": "In the pod in the fridge; shell just before cooking.",
+    "keepsDays": [
+      3,
+      5
+    ],
+    "preserves": [
+      {
+        "how": "freeze",
+        "keepsMonths": [
+          8,
+          12
+        ],
+        "kgFreshPerUnit": 0.75,
+        "unit": "L freezer",
+        "goodFor": "cooking"
+      }
+    ]
+  },
+  "yield": {
+    "basis": "per plant",
+    "low": 0.06,
+    "typical": 0.085,
+    "high": 0.11,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "vine",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [
+      {
+        "id": "beetroot",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "cabbage",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "cauliflower",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "sweet-corn",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "eggplant",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "lettuce",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "potato",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "sage",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "cucumber",
+        "why": "Listed as a good pea companion by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      }
+    ],
+    "apart": [
+      {
+        "id": "chives",
+        "why": "Listed as unsuitable next to peas by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "garlic",
+        "why": "Listed as unsuitable next to peas by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      },
+      {
+        "id": "onion",
+        "why": "Listed as unsuitable next to peas by Sustainable Gardening Australia.",
+        "evidence": "traditional"
+      }
+    ]
+  },
+  "kitchen": {
+    "eatParts": [
+      "peas",
+      "young shoots and tendrils"
+    ],
+    "uses": "Shelled and cooked, or eaten raw off the vine by kids.",
+    "mealTags": [
+      "snack",
+      "soup"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "cooking veg",
+    "job": "glut",
+    "cookedShare": 0.8
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 8,
+      "high": 14,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy cool-season crop kids love to pick, but it needs a frame and suffers in hot spells.",
+    "mistakes": [
+      "Watering seed before it comes up, so it rots.",
+      "Forgetting the frame until the vines flop.",
+      "Sowing so late that flowering meets hot weather."
+    ],
+    "firstYear": "Sow a row along a fence or mesh panel in the cool season."
+  },
+  "problems": [
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on leaves and pods, worst late in the crop.",
+      "fix": "Pick off the worst leaves and water the soil, not the leaves.",
+      "prevent": "Grow on a trellis with room for air, and choose mildew-resistant varieties."
+    },
+    {
+      "name": "Birds",
+      "kind": "pest",
+      "signs": "Seedlings pecked or pulled out soon after they come up.",
+      "fix": "Net the rows until the plants are established."
+    },
+    {
+      "name": "Seeds rotting",
+      "kind": "disorder",
+      "signs": "Seeds don't come up, or seedlings yellow in soggy soil.",
+      "fix": "Sow into moist soil and wait until shoots appear before watering."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ],
+      "harvest.preserves": [
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/",
+          "checked": "2026-12-18",
+          "note": "Listed with a blanching time, so it freezes."
+        },
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/",
+          "checked": "2026-12-18",
+          "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh: about 0.75 kg fresh a litre."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804",
+          "checked": "2026-12-18"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804",
+          "checked": "2026-12-18",
+          "note": "Sow into wet soil about 5 cm deep; do not water until germination."
+        }
+      ],
+      "space": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "Plant no closer than 15 cm; climbers to about 2 m."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/peas-beans-and-leafy-greens/9432800",
+          "checked": "2026-12-18",
+          "note": "Rows about 40-50 cm apart."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "Full sun; pH 6.5-7.5; water only when dry, in the morning."
+        }
+      ],
+      "climate": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "A winter crop; cold sensitivity listed as a problem. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "Trellis or teepee; bird netting; seaweed every three weeks, blood and bone."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804",
+          "checked": "2026-12-18"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "Ready in 11-14 weeks; about 3 weeks of picking from garden peas; pick often."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804",
+          "checked": "2026-12-18",
+          "note": "About 10 weeks; taste to check."
+        }
+      ],
+      "yield": [
+        {
+          "id": "cornell-garden-yields",
+          "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+          "checked": "2026-12-18",
+          "note": "Peas: 3 ounces a plant (about 85 g). Low and high are PlantKeeper's ±30%."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "Suits beetroot, cabbage, cauliflower, corn, eggplant, lettuce, potato, sage, cucumber; not chives, garlic, onions."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/peas/9671804",
+          "checked": "2026-12-18",
+          "note": "Powdery mildew common; mildew-resistant varieties."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/peas/",
+          "checked": "2026-12-18",
+          "note": "Overwatering, mildew and birds."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check."
+  }
+}

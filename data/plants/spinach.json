@@ -1,0 +1,365 @@
+{
+  "id": "spinach",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "English spinach",
+      "aliases": [
+        "spinach"
+      ]
+    },
+    "latin": "Spinacia oleracea",
+    "family": "Amaranthaceae",
+    "kind": "vegetable",
+    "colour": "#3E6B3A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 15,
+        "notes": "Sow a little thickly on a mound or ridge for drainage, then thin. Don't transplant: disturbing the roots makes it bolt."
+      },
+      {
+        "method": "seedling",
+        "ok": false,
+        "beginnerFriendly": false,
+        "notes": "Transplanting damages its big root system and it runs to seed."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 10,
+      "betweenRows": 30
+    },
+    "perSquare": 9,
+    "squares": 1,
+    "heightCm": [
+      15,
+      30
+    ],
+    "spreadCm": [
+      15,
+      25
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "high",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 5,
+    "growMax": 25,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil evenly moist.",
+      "why": "Dry plants bolt.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Dig in manure and blood and bone before sowing; a seaweed spray after each picking.",
+      "why": "Fast leafy growth needs steady feeding.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 4,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Pick outer leaves as they reach a good size; eat the thinnings too.",
+      "why": "Keeps it producing until it bolts.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 45,
+    "pickWeeks": 6,
+    "signs": "Outer leaves big enough to pick, before a flower stalk forms.",
+    "how": "Snap or cut outer leaves at the base.",
+    "storage": "Bagged in the fridge.",
+    "keepsDays": [
+      3,
+      7
+    ],
+    "preserves": [
+      {
+        "how": "freeze",
+        "keepsMonths": [
+          8,
+          12
+        ],
+        "kgFreshPerUnit": 0.75,
+        "unit": "L freezer",
+        "goodFor": "cooking"
+      }
+    ]
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.9,
+    "typical": 1.35,
+    "high": 1.57,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves"
+    ],
+    "uses": "Salads when young, wilted, in pies and pasta.",
+    "mealTags": [
+      "salad",
+      "stir-fry",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg",
+    "job": "daily",
+    "cookedShare": 0.7
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 5,
+      "per": "bunch",
+      "gramsPerUnit": 250,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in cool weather, but it bolts at the first hot spell.",
+    "mistakes": [
+      "Planting seedlings, so it bolts.",
+      "Sowing as the weather warms.",
+      "Not thinning, so leaves stay small."
+    ],
+    "firstYear": "Sow a short row in the cool season and pick the outer leaves."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ],
+      "harvest.preserves": [
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/",
+          "checked": "2026-12-18",
+          "note": "Listed with a blanching time, so it freezes."
+        },
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/",
+          "checked": "2026-12-18",
+          "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh: about 0.75 kg fresh a litre."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/petes-patch/9427774",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/petes-patch/9427774",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/petes-patch/9427774",
+          "checked": "2026-12-18",
+          "note": "Sow on a mound for drainage; don't transplant (it bolts)."
+        }
+      ],
+      "space": [
+        {
+          "id": "cornell-garden-yields",
+          "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+          "checked": "2026-12-18",
+          "note": "Spinach: 12 in between rows, 3 in between plants."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/petes-patch/9427774",
+          "checked": "2026-12-18"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/petes-patch/9427774",
+          "checked": "2026-12-18",
+          "note": "Seed survives freezing; a cool-season crop. sowMin and growMax are Claude estimates."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/time-to-plant/9436962",
+          "checked": "2026-12-18",
+          "note": "Bolts at the first hot weather."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/in-love-with-plants/9434118",
+          "checked": "2026-12-18",
+          "note": "Chicken manure and blood and bone at planting; seaweed after each harvest."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/petes-patch/9427774",
+          "checked": "2026-12-18",
+          "note": "Thin and eat the thinnings. Days to first pick and picking weeks are Claude estimates."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-18",
+          "note": "Spinach: 8,000, 12,000 and 14,000 lb per acre (low, good, excellent)."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check."
+  }
+}

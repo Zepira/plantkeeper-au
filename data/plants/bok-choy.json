@@ -1,0 +1,358 @@
+{
+  "id": "bok-choy",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Bok choy",
+      "aliases": [
+        "pak choy",
+        "pak choi",
+        "Chinese white cabbage"
+      ]
+    },
+    "latin": "Brassica rapa subsp. chinensis",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#8DB86A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 5,
+        "notes": "Mix the fine seed with sand and sprinkle it along the row; up in about a week."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 30
+    },
+    "perSquare": 4,
+    "squares": 1,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      20,
+      30
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "high",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 28,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water daily and mulch to keep the soil evenly moist.",
+      "why": "Dry for too long, it stops growing and goes to seed.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Liquid feed with fish emulsion and seaweed every fortnight.",
+      "why": "Fast leafy growth.",
+      "skill": "easy"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Look for caterpillars; pick them off, or use BT or spinosad for many.",
+      "why": "Caterpillars are the main pest.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Thin crowded plants and clear dead leaves.",
+      "why": "Crowded plants rot in cool, wet weather.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 42,
+    "pickWeeks": 4,
+    "signs": "A loose head of thick stalks and leaves; pick outer leaves from a few weeks old.",
+    "how": "Pick outer leaves, or cut the whole head at the base.",
+    "storage": "Bagged in the fridge.",
+    "keepsDays": [
+      3,
+      5
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "stalks"
+    ],
+    "uses": "Stir-fries, soups and steamed with garlic.",
+    "mealTags": [
+      "stir-fry",
+      "soup"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg",
+    "job": "daily",
+    "cookedShare": 1
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 2,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 300,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "One of the easiest, fastest greens.",
+    "mistakes": [
+      "Letting it dry out, so it bolts.",
+      "Ignoring caterpillars.",
+      "Leaving it crowded in wet weather."
+    ],
+    "firstYear": "Sow a row in the cool season and pick in about six weeks."
+  },
+  "problems": [
+    {
+      "name": "Cabbage white caterpillars",
+      "kind": "pest",
+      "signs": "Holes chewed in the leaves, green caterpillars on them.",
+      "fix": "Pick them off; for many, spray BT or spinosad."
+    },
+    {
+      "name": "Rot in wet weather",
+      "kind": "disease",
+      "signs": "Slimy, rotting stalks at the base in cool, wet weather.",
+      "fix": "Remove rotting leaves and thin the plants.",
+      "prevent": "Don't crowd them; clear dead leaves."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/going-green/9433598",
+          "checked": "2026-12-18"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/fast-food/9432360",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/fast-food/9432360",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/fast-food/9432360",
+          "checked": "2026-12-18",
+          "note": "Fine seed mixed with sand, sown along the row; up in about a week."
+        }
+      ],
+      "space": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Spacing, height and pot size are Claude estimates: no figures on the pages read."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/going-green/9433598",
+          "checked": "2026-12-18",
+          "note": "Needs regular moisture; a cool autumn with warm soil is ideal."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/going-green/9433598",
+          "checked": "2026-12-18",
+          "note": "sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/going-green/9433598",
+          "checked": "2026-12-18",
+          "note": "Water daily, mulch, fortnightly fish and seaweed feed, caterpillars, thin to avoid rot."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/fast-food/9432360",
+          "checked": "2026-12-18",
+          "note": "Fast: feeds you in a few weeks."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/potted-winter-vegies/9428804",
+          "checked": "2026-12-18",
+          "note": "Potted crop ready in about six weeks; cut and regrow."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/going-green/9433598",
+          "checked": "2026-12-18"
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. No yield figure found for bok choy."
+  }
+}
