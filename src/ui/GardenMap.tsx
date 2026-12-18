@@ -609,7 +609,8 @@ export function GardenMap(props: {
   const clashes = useMemo(() => new Set(overlapping(list).flat()), [list]);
   const sel = selected ? areas[selected] : null;
   // Draw context shapes underneath, then planting areas; the selected one last.
-  const ordered = useMemo(() => [...list].sort((a, b) => Number(isPlanting(a)) - Number(isPlanting(b)) || Number(a.id === selected) - Number(b.id === selected)), [list, selected]);
+  // The property first (under everything, even when selected), then the things around the garden, then planting areas.
+  const ordered = useMemo(() => [...list].sort((a, b) => Number(b.kind === 'property') - Number(a.kind === 'property') || Number(isPlanting(a)) - Number(isPlanting(b)) || Number(a.id === selected) - Number(b.id === selected)), [list, selected]);
 
   const add = (kind: AreaKind) => {
     const centre = { x: view.ox + size.w / 2 / view.s, y: view.oy + size.h / 2 / view.s };
@@ -1488,7 +1489,7 @@ const FILL: Partial<Record<AreaKind, [string, string]>> = {
   bed: [T.soil, T.soilEdge], plot: [T.soil, T.soilEdge], box: [T.soil, T.soilEdge], bag: [T.soil, T.soilEdge],
   pot: [T.soil, T.soilEdge], vertical: [T.timber, T.ink], tree: [T.canopy, T.canopyEdge],
   house: [T.houseFill, T.ink2], shed: [T.houseFill, T.ink2], path: [T.pathFill, T.hair2], fence: [T.timber, T.timber], 'existing tree': [T.canopy, T.canopyEdge],
-  'pot garden': [T.pathFill, T.terracotta],
+  'pot garden': [T.pathFill, T.terracotta], property: [T.grass, T.grassEdge],
 };
 export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} cm across` : isDrawn(a) ? drawnWords(a) : `${fmt(a.widthCm!)} × ${fmt(a.lengthCm!)}`);
 const drawnWords = (a: Area) => (a.shape === 'line' && a.points ? `${fmt(lineLength(a.points))} long` : `about ${areaM2(a) < 10 ? areaM2(a).toFixed(1) : Math.round(areaM2(a))} m²`);
@@ -1578,7 +1579,7 @@ const AreaView = React.memo(function AreaView({ area, view, selected, clash, pla
   const rimColour = material ? MATERIAL_COLOUR[material] : edge;
   const label = area.name || KIND_WORD[area.kind];
   const showLabel = Math.min(W, H) > 22 && W > 50;
-  const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden';
+  const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden' || area.kind === 'property';
   // The plants, in the area's own (rotated) frame: the same for a drawn outline as for a rectangle or circle.
   // Plants with an illustration show it on the layout too; the rest keep their colour dot there (the planner draws icons).
   const plantDots = plants?.map((p, i) => (illustrate || hasArt(p.plantId ?? '', p.variantOf)

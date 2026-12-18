@@ -15,7 +15,7 @@ import { F, T, card, chip, round, text } from './theme';
  */
 export type DrawTool = 'box' | 'pen';
 
-const an = (w: string) => (/^[aeiou]/i.test(w) ? 'an' : 'a');
+const an = (w: string) => (/^your /i.test(w) ? '' : /^[aeiou]/i.test(w) ? 'an ' : 'a ');
 
 export function DrawBar({ kind, tool, pts, onTool, onFinish, onUndo, onTypical, onCancel }: {
   kind: AreaKind; tool: DrawTool; pts: Pt[];
@@ -29,7 +29,7 @@ export function DrawBar({ kind, tool, pts, onTool, onFinish, onUndo, onTypical, 
   return (
     <View style={[card, { padding: 18, gap: 10, flexShrink: 1 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text style={[text.h2, { flex: 1 }]} numberOfLines={1}>Draw {an(word)} {word}</Text>
+        <Text style={[text.h2, { flex: 1 }]} numberOfLines={1}>Draw {an(word)}{word}</Text>
         <Pressable onPress={onCancel} accessibilityRole="button" accessibilityLabel="Stop drawing" style={round}><X size={18} color={T.ink} /></Pressable>
       </View>
       {pen && (

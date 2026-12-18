@@ -15,6 +15,8 @@ export const T = {
   soil: '#B98B5E', soilEdge: '#7E5A38', terracotta: '#C97B4A', canopy: '#8FB37F', canopyEdge: '#4F7A45',
   // Soil marks (texture.ts) and what pots and beds are made of (rims and edges on the map).
   soilDark: '#7A5634', soilLight: '#D9B68C',
+  // Your property: lawn under everything.
+  grass: '#BCD49A', grassEdge: '#8AAE66',
   plastic: '#3B3E3C', glazed: '#3E6F8E', concrete: '#A9A7A0', fabric: '#55534D', steel: '#9EA7AB', brick: '#9A5B45',
   houseFill: '#CFCFCB', pathFill: '#E8E0CF', timber: '#8B7355', mapGrid: 'rgba(29,29,31,0.07)', mapGridStrong: 'rgba(29,29,31,0.14)',
   // Feed my family (M6): harvest that feeds you, and harvest beyond what you eat. Checked with the dataviz validator.
