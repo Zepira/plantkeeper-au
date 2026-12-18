@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
+import { Button } from './kit';
 import { T, text } from './theme';
 
 /*
@@ -95,6 +96,22 @@ export function Working({ state }: { state: WorkingState }) {
           </View>
         )}
         <Text style={[text.small, { textAlign: 'center' }]}>This can take a little while: we try every crop in every bed. Keep this page open.</Text>
+      </View>
+    </View>
+  );
+}
+
+/** A question before something big (Plan my year redoing the plan): a card over the page with a go and a cancel. */
+export function Confirm({ title, children, go, onGo, onCancel }: { title: string; children: string; go: string; onGo: () => void; onCancel: () => void }) {
+  return (
+    <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: T.scrim, alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 50 }}>
+      <View accessibilityRole="alert" style={{ width: '100%', maxWidth: 420, backgroundColor: T.card, borderRadius: 24, padding: 24, gap: 12 }}>
+        <Text style={text.h2}>{title}</Text>
+        <Text style={text.body}>{children}</Text>
+        <View style={{ flexDirection: 'row', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+          <Button label="Cancel" kind="quiet" onPress={onCancel} />
+          <Button label={go} onPress={onGo} />
+        </View>
       </View>
     </View>
   );

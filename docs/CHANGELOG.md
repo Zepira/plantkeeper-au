@@ -9,7 +9,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 - **The month bar shows which months aren't fully planned:** an amber dot and a number (how many plantings that month still needs) under each month that's short.
 - **Pots that fit the plant:** a pot is now at least as deep as the plant's roots go (up to 45 cm), and for vegetables and herbs at least as wide as the plant grows. Fill my garden picks pots that size, and a pot that's too shallow is turned away. Trees and shrubs keep their own pot minimum.
 - **Fruit tree spots take only trees:** auto-planning no longer puts basil or anything else in a fruit tree spot, and dropping a non-tree there says why.
-- **Plan my year starts from scratch each time:** it takes out what's only planned (not yet in the ground, not marked planted, not pinned) and plans the whole year again, so pressing it twice doesn't pile a second plan on the first. Pin anything you want it to keep. Undo brings the old plan back.
+- **Plan my year starts from scratch each time:** it takes out what's only planned (not yet in the ground, not marked planted, not pinned) and plans the whole year again, so pressing it twice doesn't pile a second plan on the first. Pin anything you want it to keep. Before it does, it asks ("Plan the whole year again?") and says how many plantings it will take out. Undo brings the old plan back.
 
 ## Unreleased: planned rows, honest gaps, bigger plants
 

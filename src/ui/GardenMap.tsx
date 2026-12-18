@@ -43,7 +43,7 @@ import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
 import { type SeasonResult, clearPlanned, planSeason } from '../domain/planYear';
 import { gapWants } from '../domain/family';
-import { Working, type WorkingState, nextPaint, workingClock } from './Loading';
+import { Confirm, Working, type WorkingState, nextPaint, workingClock } from './Loading';
 import { monthsShort, seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { inGround, overlapsInTime } from '../domain/plantings';
@@ -826,6 +826,13 @@ export function GardenMap(props: {
     setToast({ text: `Put ${put.join(', ')} in your garden.${pots}`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
   };
   /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
+  /** Plan my year replaces what's only planned: ask first when there is some (how many plantings it would take out). */
+  const [askYear, setAskYear] = useState<number | null>(null);
+  const askPlanYear = () => {
+    if (!place || !placeInput) return;
+    const n = clearPlanned(placeInput.plantings, place.today).cleared;
+    if (n > 0) setAskYear(n); else void planMyYear();
+  };
   const planMyYear = async () => {
     if (!place || !placeInput || !seasons.length || working) return;
     // From scratch each time: what's only planned comes out first (pinned and planted plants stay; Undo brings it back).
@@ -1048,7 +1055,7 @@ export function GardenMap(props: {
       inGarden={inGarden} onPlanted={(id, on) => place.setPlantings(setPlanted(place.input.plantings, id, on))}
       toPick={(lists?.toPick ?? []).flatMap(id => (place.input.records[id] ? [place.input.records[id]] : []))}
       inFlower={(lists?.inFlower ?? []).flatMap(id => (place.input.records[id] ? [place.input.records[id]] : []))}
-      onFill={() => fillAll()} onPlanYear={seasons.length ? planMyYear : undefined} toast={toastEl}
+      onFill={() => fillAll()} onPlanYear={seasons.length ? askPlanYear : undefined} toast={toastEl}
       shortfall={shortfall ? {
         words: shortfall.words, bed: newBedSize, onAddBed: addBedForLeftovers, onDismiss: () => setShortfall(null),
         onPotGarden: () => { setShortfall(null); props.onSwitch?.(); },
@@ -1281,6 +1288,11 @@ export function GardenMap(props: {
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
+        {askYear != null && !working && (
+          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}>
+            {`This takes out the ${askYear} ${askYear === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground, marked planted, or pinned stay where they are. You can undo it straight after.`}
+          </Confirm>
+        )}
         <Header title={`Plan ${props.garden.name}`} onBack={props.onBack} backLabel="Back"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -1328,6 +1340,11 @@ export function GardenMap(props: {
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
+        {askYear != null && !working && (
+          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}>
+            {`This takes out the ${askYear} ${askYear === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground, marked planted, or pinned stay where they are. You can undo it straight after.`}
+          </Confirm>
+        )}
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -1361,6 +1378,11 @@ export function GardenMap(props: {
   return (
     <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
+        {askYear != null && !working && (
+          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}>
+            {`This takes out the ${askYear} ${askYear === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground, marked planted, or pinned stay where they are. You can undo it straight after.`}
+          </Confirm>
+        )}
       <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
         right={plantMode ? (
           <Pressable onPress={() => { setMode('draw'); setArmed(null); setToast(null); }} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.card }]}>

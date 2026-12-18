@@ -89,7 +89,7 @@ export function PlannerPanel(props: {
               </Pressable>
             )}
             {props.onPlanYear && props.rows.length > 0 && (
-              <Pressable onPress={props.onPlanYear} accessibilityRole="button" accessibilityLabel="Plan my year: fill the next four seasons, one after another"
+              <Pressable onPress={props.onPlanYear} accessibilityRole="button" accessibilityLabel="Plan my year: plan the next four seasons again from scratch"
                 style={[chip, { height: 44, paddingHorizontal: 14, backgroundColor: T.green }]}>
                 <CalendarBlank size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan my year</Text>
               </Pressable>
