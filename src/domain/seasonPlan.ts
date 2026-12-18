@@ -85,9 +85,37 @@ export function seasonWants(rows: SeasonRow[], inGroundFrom: Record<string, numb
  * months' first days (the first may be today); each window runs to the next start (the last, a month on).
  */
 export function monthsShort(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, c: Climate, starts: ISODate[]): number[] {
-  return starts.map((start, i) => {
-    const end = starts[i + 1] ?? addDays(start, 30);
-    const window: SeasonWindow = { id: seasonOf(c, start).id, start, end };
-    return seasonRows(wants, plantings, records, c, window, start).reduce((n, r) => n + r.left, 0);
+  return starts.map((start, i) => monthRows(wants, plantings, records, c, start, starts[i + 1] ?? addDays(start, 30)).reduce((n, r) => n + r.left, 0));
+}
+
+/** One month's rows for the planner's panel, counted as the month bar counts them, with how many are ticked planted. */
+export interface MonthRow extends SeasonRow { planted: number }
+export function monthRows(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, c: Climate, start: ISODate, end: ISODate): MonthRow[] {
+  const window: SeasonWindow = { id: seasonOf(c, start).id, start, end };
+  const s = toDay(start), e = toDay(end);
+  return seasonRows(wants, plantings, records, c, window, start).map(row => {
+    const r = records[row.plantId];
+    const planted = plantings.filter(p => p.plantId === row.plantId && p.planted).reduce((n, p) => {
+      const g = inGround(p, r, c);
+      return toDay(g.to) > s && toDay(g.from) < e ? n + unitsOf(p) : n;
+    }, 0);
+    return { ...row, planted };
   });
 }
+
+/** The next twelve months as windows (the month bar's): from `today`, then the first of each month after. */
+export function monthsAhead(c: Climate, today: ISODate): SeasonWindow[] {
+  const starts: ISODate[] = [today];
+  let y = Number(today.slice(0, 4)), m = Number(today.slice(5, 7));
+  for (let i = 0; i < 12; i += 1) {
+    m += 1; if (m > 12) { m = 1; y += 1; }
+    starts.push(`${y}-${String(m).padStart(2, '0')}-01`);
+  }
+  return starts.slice(0, 12).map((start, i) => ({ id: seasonOf(c, start).id, start, end: starts[i + 1] }));
+}
+
+/** Months still short of the plan (the month bar's dots), as windows to top up. */
+export function shortMonths(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, c: Climate, today: ISODate): SeasonWindow[] {
+  return monthsAhead(c, today).filter(w => monthRows(wants, plantings, records, c, w.start, w.end).some(r => r.left > 0 && r.startsOn));
+}
+

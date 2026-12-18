@@ -18,6 +18,7 @@ import { type Want, autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
+import { type Idea, evenItOut } from './src/domain/evenOut';
 import { feedMyFamily, feedbackDue, gapExtras, tooMuch } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
@@ -437,10 +438,27 @@ export default function App() {
   // Confirming the plan turns on its sowing and planting jobs on Home (ADR 0013); Plan my year's new plan turns them off again.
   const confirmPlan = useCallback(() => { if (current) saveGarden({ ...current, confirmedOn: todayISO() }); }, [current, saveGarden]);
   const placeReplan = useCallback(() => { if (current?.confirmedOn) saveGarden({ ...current, confirmedOn: undefined }); }, [current, saveGarden]);
+  // Even it out (Feed my family): ideas worked out on demand; doing one changes the plantings and the plan's counts,
+  // and Undo puts both back.
+  const findIdeas = useCallback((): Idea[] => (family && climate && current && plantings?.gardenId === current.id ? evenItOut({
+    family: { estimate: family.estimate, records: recordsById, climate, today: todayISO(), calibration: harvestCalibration, storage: STORAGE, keeping: answers.keeping },
+    place: { garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers, from: todayISO(), stagger },
+  }) : []), [family, climate, current, plantings?.gardenId, recordsById, harvestCalibration, answers, gardenPlantings, stagger]);
+  const [evenUndo, setEvenUndo] = useState<{ gardenId: string; plantings: Planting[]; selected: string[]; counts: Record<string, number> } | null>(null);
+  const applyIdea = useCallback((idea: Idea) => {
+    if (!current) return;
+    setEvenUndo({ gardenId: current.id, plantings: gardenPlantings, selected: plan.selected, counts: plan.counts });
+    changePlantings(current.id, idea.plantings);
+    setPlan(p => ({ ...p, selected: [...new Set([...p.selected, ...Object.keys(idea.counts)])], counts: { ...p.counts, ...idea.counts } }));
+  }, [current, gardenPlantings, plan.selected, plan.counts, changePlantings]);
+  const undoIdea = useCallback(() => {
+    if (!evenUndo) return;
+    changePlantings(evenUndo.gardenId, evenUndo.plantings);
+    setPlan(p => ({ ...p, selected: evenUndo.selected, counts: evenUndo.counts }));
+    setEvenUndo(null);
+  }, [evenUndo, changePlantings]);
   const mapPlace = useMemo(() => (climate && currentId && plantings?.gardenId === currentId ? {
     input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger },
-    // placeSetPlantings touches refs only when the map calls it (on a drop or a fill), never during render.
-    // eslint-disable-next-line react-hooks/refs
     wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow, onReplan: placeReplan,
   } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow, placeReplan]);
   const jobs = useMemo(() => (current && climate && gardenExtras
@@ -767,7 +785,8 @@ export default function App() {
     case 'family':
       screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={Object.keys(answers.foods).length} tooMuch={overgrown} share={answers.keeping.share}
         household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}
-        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open} />;
+        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open}
+        onEvenOut={current && climate ? findIdeas : undefined} onApply={applyIdea} onUndo={evenUndo ? undoIdea : undefined} />;
       break;
     case 'learn':
       screen = <LearnHome docs={LEARN} learned={plan.learned ?? []} records={records} tips={TIPS} onDoc={openDoc} onPlant={open} />;

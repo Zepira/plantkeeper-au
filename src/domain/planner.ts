@@ -221,3 +221,39 @@ export function plantedByJob(plantings: Planting[], job: { kind: string; plantin
   if (!hits.length || hits.every(p => !!p.planted === on)) return null;
   return hits.reduce((list, p) => setPlanted(list, p.id, on), plantings);
 }
+
+/**
+ * Grow less of a crop (plan health's "Plan 6"): keep about `keep` of every `have` planned plantings of it, spread
+ * over its sowing days (so the year's spread stays), taking out the last of each day first.
+ * Single-plant plantings lose plants; patches go whole. Only planted ones stay: asking for fewer means fewer, plants
+ * placed by hand (pinned) included. `plantIds`: the crop and its varieties.
+ */
+export function trimTo(plantings: Planting[], plantIds: string[], have: number, keep: number): Planting[] {
+  if (have <= 0 || keep >= have) return plantings;
+  const share = Math.max(0, keep) / have;
+  const mine = plantings.filter(p => plantIds.includes(p.plantId) && !p.planted);
+  const byDay = new Map<string, Planting[]>();
+  for (const p of mine) byDay.set(p.plantedOn, [...(byDay.get(p.plantedOn) ?? []), p]);
+  const change = new Map<string, Planting | null>();
+  // The share kept is carried from one sowing day to the next (in date order), so many small sowings don't each keep
+  // one: across the year about `share` of them stay, spread over the same days.
+  let seen = 0, kept = 0;
+  for (const day of [...byDay.entries()].sort(([a], [b]) => toDay(a) - toDay(b)).map(([, list]) => list)) {
+    const units = day.reduce((n, p) => n + unitsOf(p), 0);
+    seen += units;
+    const keepHere = Math.max(0, Math.min(units, Math.round(seen * share) - kept));
+    kept += keepHere;
+    let drop = units - keepHere;
+    for (const p of [...day].reverse()) {
+      if (drop <= 0) break;
+      if (p.spots && p.count > 1 && p.count > drop) {
+        change.set(p.id, { ...p, count: p.count - drop, spots: p.spots.slice(0, p.count - drop) });
+        drop = 0;
+      } else {
+        change.set(p.id, null);
+        drop -= unitsOf(p);
+      }
+    }
+  }
+  return plantings.flatMap(p => (change.has(p.id) ? (change.get(p.id) ? [change.get(p.id)!] : []) : [p]));
+}

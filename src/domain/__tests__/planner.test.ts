@@ -201,3 +201,37 @@ describe('ticking a planting job on Home', () => {
     expect(plantedByJob([{ ...direct, planted: true }], { kind: 'sow', plantingIds: ['bean-1'] }, false)?.[0].planted).toBeFalsy();
   });
 });
+
+describe('growing less of a crop', () => {
+  it('keeps its share of each sowing, never planted ones', async () => {
+    const { trimTo } = await import('../planner');
+    const patch = (id: string, day: string, extra = {}) => ({ id, areaId: 'bed-1', plantId: 'carrot', method: 'direct seed' as const, plantedOn: day, count: 16, patch: { x: 0, y: 0, w: 30, h: 30, pinned: false }, ...extra });
+    const list = [
+      ...Array.from({ length: 6 }, (_, i) => patch(`carrot-a${i}`, '2026-10-01')),
+      ...Array.from({ length: 6 }, (_, i) => patch(`carrot-b${i}`, '2027-01-01')),
+      patch('carrot-planted', '2026-10-01', { planted: true }),
+    ];
+    const out = trimTo(list, ['carrot'], 12, 4);
+    expect(out.filter(p => p.plantedOn === '2026-10-01' && !p.planted)).toHaveLength(2);
+    expect(out.filter(p => p.plantedOn === '2027-01-01')).toHaveLength(2);
+    expect(out.some(p => p.id === 'carrot-planted')).toBe(true);
+  });
+  it('takes plants off a row of single plants rather than the whole row', async () => {
+    const { trimTo } = await import('../planner');
+    const row = { id: 'zucchini-1', areaId: 'bed-1', plantId: 'zucchini', method: 'seedling' as const, plantedOn: '2026-10-01', count: 6, spots: Array.from({ length: 6 }, (_, i) => ({ x: i * 60, y: 0, pinned: false })) };
+    const [z] = trimTo([row], ['zucchini'], 6, 3);
+    expect(z.count).toBe(3);
+    expect(z.spots).toHaveLength(3);
+  });
+});
+
+describe('growing less of a crop sown little and often', () => {
+  it('keeps about the share asked across the year, not one on every sowing day', async () => {
+    const { trimTo } = await import('../planner');
+    const days = Array.from({ length: 20 }, (_, i) => `2026-${String(10 + Math.floor(i / 10)).padStart(2, '0')}-${String(1 + (i % 10) * 2).padStart(2, '0')}`);
+    const list = days.map((d, i) => ({ id: `carrot-${i}`, areaId: 'bed-1', plantId: 'carrot', method: 'direct seed' as const, plantedOn: d, count: 16, patch: { x: 0, y: 0, w: 30, h: 30, pinned: false } }));
+    const out = trimTo(list, ['carrot'], 20, 5);
+    expect(out).toHaveLength(5);
+    expect(new Set(out.map(p => p.plantedOn)).size).toBe(5);
+  });
+});

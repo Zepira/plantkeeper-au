@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Even it out
+
+- **Carrots, beetroot and radishes are no longer planned nearly three times over.** The plan worked out a patch's harvest from the crop's row spacing (about 0.6 kg a carrot patch), while the forecast counts the plants a patch actually holds (16 carrots, about 1.6 kg). Both now count the plants in the patch, so a garden is no longer mostly carrot.
+- **"Plan 6" now does something:** besides the plan's count, it takes out the extra plantings across the year (Undo puts them back). Plants ticked planted stay; plants you placed by hand go too, since you asked for fewer.
+- **The month bar and the planner agree:** the panel's "to place" for a month is the same number as the dot under it, so you can see which plant a month is short of. Plan my year now also fills any month still short after the four seasons (a crop sown late one season used to leave the next season's later months empty).
+- **Start completely fresh:** Plan my year keeps plants you placed by hand, and now says how many; "Start completely fresh" takes those out too (never what's planted).
+
+- **Even it out** (Feed my family): "Find ideas" tries a few changes to your plan and shows the ones that feed you through more of the year, best first, each with the chart now and with the change, and "Do this" (Undo puts it back). The ideas: spread a glut that all goes in at once; grow less of a glut now and some for the lean months; swap some of a glut for a crop the family eats that's picked when the garden runs short; or add that crop where there's room. Each is checked against the whole year, eaten fresh or kept, and an idea that would grow more to throw away than it adds to the table isn't offered. Only planned plants change: anything planted or pinned stays.
+
 ## Unreleased: your own amounts, auto-calculate, and Save
 
 - **Jobs only for what's real:** Home no longer fills up with jobs for plants that are only planned. Confirm your plan (Home asks) to get the jobs to sow and plant it; a plant's care and picking jobs start once it's ticked planted. Ticking a planting-out job (or sowing straight into the bed) ticks the plant planted. Plan my year makes a new plan, so it asks to be confirmed again.

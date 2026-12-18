@@ -35,16 +35,16 @@ import { canPickPlan } from './planFile';
 import { MonthBar, monthIndex, monthsFrom } from './MonthBar';
 import { type MonthPlanting, PlannerPanel, type PlannerRow, type SuggestedRow } from './PlannerPanel';
 import { PlantSprite, hasArt } from './icons';
-import { dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, startDay, stateOf, stillSuggested } from '../domain/planner';
+import { dropInBed, dropInPots, fitsOnGrid, planRows, setPlanted, startDay, stateOf, stillSuggested, trimTo } from '../domain/planner';
 import { monthLists } from '../domain/picture';
 import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
-import { type SeasonResult, clearPlanned, planSeason } from '../domain/planYear';
+import { clearPlanned, planSeason, topUpMonth, type SeasonResult } from '../domain/planYear';
 import { type TooMuch, gapWants } from '../domain/family';
 import { Confirm, Working, type WorkingState, nextPaint, workingClock } from './Loading';
-import { monthsShort, seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
+import { monthRows, monthsShort, seasonOf, seasonRows, seasonWants, seasonsAhead, shortMonths } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { inGround, overlapsInTime } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
@@ -677,7 +677,19 @@ export function GardenMap(props: {
   // The planner: wanted, planned, planted and left for each plant, in the ground from the month shown.
   // Which months aren't fully planned: plantings each still needs, for the month bar's dots.
   const monthGaps = useMemo(() => (place ? monthsShort(place.wants, place.input.plantings, place.input.records, place.input.climate, monthsFrom(place.today).map(m => m.day)) : undefined), [place]);
-  const plannerRows = useMemo(() => (place && isPlanner ? planRows(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, isPlanner, from]);
+  // The panel's rows for the month shown, counted as the month bar's dots count them (what's growing that month, and
+  // what can still start in it), so a dot's number is the panel's "to place".
+  const plannerRows = useMemo(() => {
+    if (!place || !isPlanner) return [];
+    const starts = monthsFrom(place.today).map(m => m.day);
+    const i = monthIndex(place.today, from);
+    const start = starts[i] ?? from;
+    const rows = monthRows(place.wants, place.input.plantings, place.input.records, place.input.climate, start, starts[i + 1] ?? addDays(start, 30));
+    const listed = new Set(rows.map(r => r.plantId));
+    // Plants in the garden the plan doesn't list (added by hand): shown too, with nothing to place.
+    const extra = planRows([], place.input.plantings, place.input.records, place.input.climate, start).filter(r => !listed.has(r.plantId));
+    return [...rows.map(r => ({ plantId: r.plantId, wanted: place.wants.find(w => w.plantId === r.plantId)?.count ?? r.wanted, planned: r.placed, planted: r.planted, left: r.left, monthStart: r.startsOn })), ...extra.map(r => ({ ...r, monthStart: null }))];
+  }, [place, isPlanner, from]);
   const leftOf = (id: string) => (isPlanner ? plannerRows.find(r => r.plantId === id)?.left : season ? sRows.find(r => r.plantId === id)?.left : rows.find(r => r.plantId === id)?.left) ?? 0;
   // Suggestions beyond the plan: new plants, and more of one already in it when the amount goes up.
   const suggested = useMemo<SuggestedRow[] | null>(() => {
@@ -832,16 +844,18 @@ export function GardenMap(props: {
   };
   /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
   /** Plan my year replaces what's only planned: ask first when there is some (how many plantings it would take out). */
-  const [askYear, setAskYear] = useState<number | null>(null);
+  const [askYear, setAskYear] = useState<{ planned: number; byHand: number } | null>(null);
   const askPlanYear = () => {
     if (!place || !placeInput) return;
-    const n = clearPlanned(placeInput.plantings, place.today).cleared;
-    if (n > 0) setAskYear(n); else void planMyYear();
+    const planned = clearPlanned(placeInput.plantings, place.today).cleared;
+    const byHand = clearPlanned(placeInput.plantings, place.today, true).cleared - planned;
+    if (planned + byHand > 0) setAskYear({ planned, byHand }); else void planMyYear();
   };
-  const planMyYear = async () => {
+  const planMyYear = async (alsoPinned = false) => {
     if (!place || !placeInput || !seasons.length || working) return;
-    // From scratch each time: what's only planned comes out first (pinned and planted plants stay; Undo brings it back).
-    const fresh = clearPlanned(placeInput.plantings, place.today);
+    // From scratch each time: what's only planned comes out first (planted plants stay, and pinned ones unless starting
+    // completely fresh; Undo brings it back).
+    const fresh = clearPlanned(placeInput.plantings, place.today, alsoPinned);
     const yearWants = mergeWants(place.wants, gapWants(place.gaps ?? [], fresh.kept, placeInput.records, placeInput.climate, place.today));
     // Season by season, letting the screen show each step: on a big garden this takes a while.
     const title = 'Planning your whole year';
@@ -857,6 +871,14 @@ export function GardenMap(props: {
         state = step.state;
         res.pots.push(...step.pots);
         res.seasons.push(step.result);
+      }
+      // Then any month still short (a season counts a crop growing at any point in it, so later months can be empty).
+      // Only to the plan's own counts (the month bar's), not Feed my family's extras.
+      const months = shortMonths(place.wants, state.plantings, state.records, state.climate, place.today);
+      for (const [i, m] of months.entries()) {
+        setWorking({ title, detail: `Filling the months still short (${i + 1} of ${months.length})…`, step: seasons.length, of: seasons.length + 1 });
+        await nextPaint();
+        state = topUpMonth(state, place.wants, m, place.today);
       }
       setWorking({ title, detail: 'Done.', step: seasons.length, of: seasons.length });
       await nextPaint();
@@ -881,7 +903,7 @@ export function GardenMap(props: {
     setShortfall(words.length ? { left, words } : null);
     const bySeason = res.seasons.map(s => `${s.season.id} ${Object.values(s.placed).reduce((a, b) => a + b, 0)}`).join(', ');
     const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'}.` : '';
-    setToast({ text: `Planned your year from scratch: ${added} plantings (${bySeason}).${fresh.cleared ? ' It replaced what was only planned; pinned plants stayed.' : ''}${pots} See it in Year.`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
+    setToast({ text: `Planned your year from scratch: ${added} plantings (${bySeason}).${fresh.cleared ? ` ${alsoPinned ? 'It replaced everything not yet planted.' : 'It replaced what was only planned; plants you placed by hand stayed.'}` : ''}${pots} See it in Year.`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
   };
   const dropAreas = (ids: string[]) => setHist(h => { const next = { ...h.present }; ids.forEach(id => delete next[id]); return commit(h, next); });
   // Room ran out: what's left, offered a new bed (or a pot garden to draw).
@@ -1037,7 +1059,7 @@ export function GardenMap(props: {
   /* ---------- The planner's panel (ADR 0013) ---------- */
   const plannerPanelRows = useMemo<PlannerRow[]>(() => (place ? plannerRows.flatMap(r => {
     const record = place.input.records[r.plantId];
-    return record ? [{ record, ...r, startsOn: startDay(record, place.input.climate, from) }] : [];
+    return record ? [{ record, ...r, startsOn: r.monthStart ?? startDay(record, place.input.climate, from) }] : [];
   }) : []), [place, plannerRows, from]);
   // What's in the ground at some time in the month shown, planned or planted.
   const inGarden = useMemo<MonthPlanting[]>(() => {
@@ -1055,7 +1077,18 @@ export function GardenMap(props: {
   const plannerPanel = place ? (
     <PlannerPanel monthLabel={monthLabel} month={from} rows={plannerPanelRows} armed={armed} onArm={setArmed}
       tooMuch={(props.planner?.tooMuch ?? []).map(t => ({ ...t, name: place.input.records[t.plantId]?.identity.names.au ?? t.plantId }))}
-      onSetCount2={(id, n) => props.onSetCount?.(id, n)}
+      onSetCount2={(id, n) => {
+        // Plan health's "Plan 6": the plan's count, and the planned plantings past it taken out (Undo puts them back).
+        props.onSetCount?.(id, n);
+        const t = props.planner?.tooMuch?.find(x => x.plantId === id);
+        if (!t) return;
+        const ids = Object.values(place.input.records).filter(r => r.id === id || r.identity.variantOf === id).map(r => r.id);
+        const next = trimTo(place.input.plantings, ids, t.have, n);
+        const gone = place.input.plantings.length - next.length;
+        if (next === place.input.plantings) return;
+        setToast({ text: `Growing about ${n} ${place.input.records[id]?.identity.names.au.toLowerCase() ?? id} at a time now${gone ? `: took out ${gone} planned ${gone === 1 ? 'planting' : 'plantings'}` : ''}. Planted and pinned ones stayed.`, undo: place.input.plantings });
+        place.setPlantings(next);
+      }}
       onSetCount={(id, n) => props.onSetCount?.(id, n)}
       suggested={suggested} ambition={props.planner?.ambition ?? 'half'} onAmbition={a => props.planner?.onAmbition(a)}
       onAccept={(id, n) => props.planner?.onAccept(id, n)}
@@ -1297,8 +1330,9 @@ export function GardenMap(props: {
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
         {askYear != null && !working && (
-          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}>
-            {`This takes out the ${askYear} ${askYear === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground, marked planted, or pinned stay where they are. You can undo it straight after.`}
+          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}
+            alt={askYear.byHand ? { label: 'Start completely fresh', onPress: () => { setAskYear(null); void planMyYear(true); } } : undefined}>
+            {`This takes out the ${askYear.planned} ${askYear.planned === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground or marked planted stay where they are.${askYear.byHand ? ` So do the ${askYear.byHand} you placed by hand, unless you start completely fresh.` : ''} You can undo it straight after.`}
           </Confirm>
         )}
         <Header title={`Plan ${props.garden.name}`} onBack={props.onBack} backLabel="Back"
@@ -1349,8 +1383,9 @@ export function GardenMap(props: {
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
         {askYear != null && !working && (
-          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}>
-            {`This takes out the ${askYear} ${askYear === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground, marked planted, or pinned stay where they are. You can undo it straight after.`}
+          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}
+            alt={askYear.byHand ? { label: 'Start completely fresh', onPress: () => { setAskYear(null); void planMyYear(true); } } : undefined}>
+            {`This takes out the ${askYear.planned} ${askYear.planned === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground or marked planted stay where they are.${askYear.byHand ? ` So do the ${askYear.byHand} you placed by hand, unless you start completely fresh.` : ''} You can undo it straight after.`}
           </Confirm>
         )}
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
@@ -1387,8 +1422,9 @@ export function GardenMap(props: {
     <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
         {askYear != null && !working && (
-          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}>
-            {`This takes out the ${askYear} ${askYear === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground, marked planted, or pinned stay where they are. You can undo it straight after.`}
+          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}
+            alt={askYear.byHand ? { label: 'Start completely fresh', onPress: () => { setAskYear(null); void planMyYear(true); } } : undefined}>
+            {`This takes out the ${askYear.planned} ${askYear.planned === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground or marked planted stay where they are.${askYear.byHand ? ` So do the ${askYear.byHand} you placed by hand, unless you start completely fresh.` : ''} You can undo it straight after.`}
           </Confirm>
         )}
       <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"

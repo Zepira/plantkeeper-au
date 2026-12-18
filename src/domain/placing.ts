@@ -194,3 +194,18 @@ export function moveTo(input: PlaceInput, id: string, spot: number, to: Area): {
   const res = addToArea({ ...input, plantings: out.plantings }, to, out.plantId, out.units);
   return res.units ? { plantings: res.plantings, units: res.units } : { plantings: input.plantings, units: 0, why: res.why ?? 'no room' };
 }
+
+/** Put `count` of a plant into the garden from a day, area by area (the `prefer` areas first), as many as fit. */
+export function putInGarden(place: PlaceInput, plantings: Planting[], plantId: string, count: number, from: ISODate, prefer: string[] = []): { plantings: Planting[]; units: number } {
+  const areas = Object.values(place.garden.areas).filter(isPlanting)
+    .sort((a, b) => Number(prefer.includes(b.id)) - Number(prefer.includes(a.id)));
+  let list = plantings, units = 0;
+  for (const a of areas) {
+    if (units >= count) break;
+    const res = addToArea({ ...place, plantings: list, from }, a, plantId, count - units);
+    list = res.plantings;
+    units += res.units;
+  }
+  return { plantings: list, units };
+}
+
