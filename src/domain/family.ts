@@ -187,11 +187,16 @@ export interface FamilyPicture {
   noFigures: string[];
 }
 
+/** A crop grown in patches (several plants a 30 cm square), counted by the patch. */
+const isPatch = (r: PlantRecord) => (r.space.perSquare ?? 1) > 1;
 /** Kg per m² per crop, typical, from a plant's yield figure; null without one. */
 export function kgPerM2(r: PlantRecord): number | null {
   const y = r.yield;
   if (!y) return null;
-  const spacingM2 = (r.space.spacingCm.inRow / 100) * (r.space.spacingCm.betweenRows / 100);
+  // A crop grown in patches has as many plants a m² as its patches hold (as the harvest forecast counts them), not
+  // what its row spacing would give: the two differ (carrot 16 a square vs 66 a m² in rows), and using the rows here
+  // sized the plan for 0.6 kg a carrot patch while the forecast gave 1.6 kg, nearly three times too many.
+  const spacingM2 = isPatch(r) ? SQUARE_CM2 / 1e4 / (r.space.perSquare ?? 1) : (r.space.spacingCm.inRow / 100) * (r.space.spacingCm.betweenRows / 100);
   switch (y.basis) {
     case 'per m2 per crop': return y.typical;
     case 'per plant': return y.typical / spacingM2;
@@ -201,7 +206,6 @@ export function kgPerM2(r: PlantRecord): number | null {
   return null;
 }
 
-const isPatch = (r: PlantRecord) => (r.space.perSquare ?? 1) > 1;
 /** Ground one planting takes, m²: a patch of its squares for small crops, else one plant's spacing. */
 export const unitM2 = (r: PlantRecord) => (isPatch(r) ? (SQUARE_CM2 * r.space.squares) / 1e4 : (r.space.spacingCm.inRow * r.space.spacingCm.betweenRows) / 1e4);
 /** Kg a year from one planting (a plant, or a patch), typical; null without a yield figure. */

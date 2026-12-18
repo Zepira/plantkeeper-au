@@ -102,7 +102,7 @@ export function Working({ state }: { state: WorkingState }) {
 }
 
 /** A question before something big (Plan my year redoing the plan): a card over the page with a go and a cancel. */
-export function Confirm({ title, children, go, onGo, onCancel, cancel = 'Cancel' }: { title: string; children: string; go: string; onGo: () => void; onCancel: () => void; cancel?: string }) {
+export function Confirm({ title, children, go, onGo, onCancel, cancel = 'Cancel', alt }: { title: string; children: string; go: string; onGo: () => void; onCancel: () => void; cancel?: string; alt?: { label: string; onPress: () => void } }) {
   return (
     <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: T.scrim, alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 50 }}>
       <View accessibilityRole="alert" style={{ width: '100%', maxWidth: 420, backgroundColor: T.card, borderRadius: 24, padding: 24, gap: 12 }}>
@@ -110,6 +110,7 @@ export function Confirm({ title, children, go, onGo, onCancel, cancel = 'Cancel'
         <Text style={text.body}>{children}</Text>
         <View style={{ flexDirection: 'row', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           <Button label={cancel} kind="quiet" onPress={onCancel} />
+          {alt && <Button label={alt.label} kind="quiet" onPress={alt.onPress} />}
           <Button label={go} onPress={onGo} />
         </View>
       </View>

@@ -215,3 +215,20 @@ describe('sizing by job and a cap with a reason (step 6)', () => {
     expect(t[0].spareKg).toBeGreaterThan(5);
   });
 });
+
+describe('planning and the forecast agree on a patch', () => {
+  it('a carrot, beetroot or radish patch is planned at the kg its forecast gives', async () => {
+    const { kgPerUnit } = await import('../family');
+    const { forecastPlanting } = await import('../harvests');
+    const { defaultPatch, placeAt: put } = await import('../plantings');
+    for (const id of ['carrot', 'beetroot', 'radish']) {
+      const r = get(id);
+      const p = put(r, bed, { x: 0, y: 0 }, TODAY, []);
+      // One patch as the planner counts it: its squares of 30 cm, with the plants they hold.
+      const one = { ...p, patch: { ...p.patch!, w: 30, h: 30 * r.space.squares }, count: r.space.perSquare! * r.space.squares };
+      expect(defaultPatch(r, bed).w).toBeGreaterThan(0);
+      const f = forecastPlanting(one, r, MELB, TODAY)!;
+      expect(f.typical / 1000).toBeCloseTo(kgPerUnit(r)!, 1);
+    }
+  });
+});

@@ -186,7 +186,7 @@ function PlantRow({ r, armed, onArm, onSetCount, drag }: { r: PlannerRow; armed:
   const name = r.record.identity.names.au;
   const pan = useDrag(r.record.id, drag);
   const pct = r.wanted ? Math.min(1, r.planned / r.wanted) : 0;
-  const when = r.left === 0 ? `${r.planted} of ${r.planned} planted` : r.startsOn ? `${r.left} to place · from ${short(r.startsOn)}` : `${r.left} to place · not in season here`;
+  const when = r.left === 0 ? (r.planned ? `${r.planted} of ${r.planned} planted` : 'Not growing this month') : r.startsOn ? `${r.left} to place · from ${short(r.startsOn)}` : `${r.left} to place · not in season here`;
   return (
     // A plain View for the drag (gesture-handler on the web doesn't capture the pointer on role="button" elements).
     <GestureDetector gesture={pan}>

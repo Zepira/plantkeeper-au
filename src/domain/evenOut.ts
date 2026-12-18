@@ -1,8 +1,7 @@
 import { Keeping } from './answers';
 import { type ISODate, addDays, toDay } from './dates';
 import { type FamilyInput, type FamilyPicture, cropsAYear, feedMyFamily, foodOf, kgPerUnit, tooMuch, usefulKg, yearSummary } from './family';
-import { isPlanting } from './gardenMap';
-import { type PlaceInput, addToArea, unitsOf } from './placing';
+import { type PlaceInput, putInGarden as putIn, unitsOf } from './placing';
 import { type Planting, inGround, isPinned, picksOf } from './plantings';
 import type { PlantRecord } from './schema';
 
@@ -68,20 +67,6 @@ const spareOf = (p: FamilyPicture) => yearSummary(p).spareKg;
 function changeable(p: Planting, records: Record<string, PlantRecord>, input: EvenInput): boolean {
   const r = records[p.plantId];
   return !!r && !p.planted && !isPinned(p) && toDay(inGround(p, r, input.place.climate).to) > toDay(input.place.from);
-}
-
-/** Put `count` of a plant into the garden from a day, area by area (its own areas first), as many as fit. */
-function putIn(place: PlaceInput, plantings: Planting[], plantId: string, count: number, from: ISODate, prefer: string[] = []): { plantings: Planting[]; units: number } {
-  const areas = Object.values(place.garden.areas).filter(isPlanting)
-    .sort((a, b) => Number(prefer.includes(b.id)) - Number(prefer.includes(a.id)));
-  let list = plantings, units = 0;
-  for (const a of areas) {
-    if (units >= count) break;
-    const res = addToArea({ ...place, plantings: list, from }, a, plantId, count - units);
-    list = res.plantings;
-    units += res.units;
-  }
-  return { plantings: list, units };
 }
 
 const weeksWord = (n: number) => `${n} week${n === 1 ? '' : 's'}`;
