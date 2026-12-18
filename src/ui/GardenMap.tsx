@@ -42,6 +42,7 @@ import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
 import { type SeasonResult, planSeason } from '../domain/planYear';
+import { gapWants } from '../domain/family';
 import { Working, type WorkingState, nextPaint, workingClock } from './Loading';
 import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
@@ -129,7 +130,7 @@ export function GardenMap(props: {
   place?: {
     input: Omit<PlaceInput, 'garden' | 'from' | 'sun'>; wants: Want[]; today: ISODate;
     setPlantings: (list: Planting[]) => void; onChoose: () => void;
-    /** Feed my family's "To cover more", as plantings (family.ts gapWants): Fill my garden and Plan my year add them. */
+    /** Feed my family's "To cover more", as extra plantings (family.ts gapExtras): Fill my garden and Plan my year add them. */
     gaps?: Want[];
     /** The plan's counts grew to take in the gaps (after a fill that put something in). */
     onGrow?: (wants: Want[]) => void;
@@ -802,7 +803,8 @@ export function GardenMap(props: {
     if (!place || !input || working) return;
     // By season on the dashboard: only what this season still needs (on top of what's in the ground from now).
     // Plus what the family is still short of (To cover more), so new beds get the crops that close the gaps.
-    const gaps = place.gaps ?? [];
+    // The extras count from the same day the fill does (the month shown), so what's already there isn't counted twice.
+    const gaps = gapWants(place.gaps ?? [], input.plantings, input.records, input.climate, input.from);
     const wants = mergeWants(season ? seasonWants(sRows, Object.fromEntries(rows.map(r => [r.plantId, r.placed]))) : place.wants, gaps);
     const hold = workingClock();
     setWorking({ title: 'Filling your garden', detail: 'Sharing the room between your crops, in rows…' });
@@ -824,7 +826,7 @@ export function GardenMap(props: {
   /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
   const planMyYear = async () => {
     if (!place || !placeInput || !seasons.length || working) return;
-    const yearWants = mergeWants(place.wants, place.gaps ?? []);
+    const yearWants = mergeWants(place.wants, gapWants(place.gaps ?? [], placeInput.plantings, placeInput.records, placeInput.climate, place.today));
     // Season by season, letting the screen show each step: on a big garden this takes a while.
     const title = 'Planning your whole year';
     const word = (id: string) => id[0].toUpperCase() + id.slice(1);
@@ -1499,13 +1501,18 @@ function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?
 }
 
 /** One plant on the planner: its sprite on a soft disc, faded and dashed while it's only planned (ADR 0013). */
+/** How much bigger than its space a plant's sticker is drawn: a little overlap reads as a full, growing bed. */
+const STICKER_OVER = 1.55;
+
 function PlantOnBed({ p, h, s }: { p: MiniPlant; h: Pt; s: number }) {
   const W = p.w * s, H = p.h * s;
   const seedling = p.stage === 'seedling';
   // A sticker reads small for its box (it carries a white border), so it's drawn past its spacing circle, centred:
   // neighbours may overlap a little, which reads as a full bed. A line icon keeps inside the circle.
   const art = hasArt(p.plantId ?? '', p.variantOf);
-  const icon = Math.max(art ? 16 : 8, Math.min(W, H) * (seedling ? (art ? 0.8 : 0.5) : art ? 1.3 : 0.82));
+  // Stickers a little bigger than their space (about 1.55 across, the border and some leaf past the edge), so the bed reads full.
+  // Never bigger than the area itself (a pot clips at its rim).
+  const icon = Math.min(Math.min(h.x, h.y) * 2 * s * 0.95, Math.max(art ? 16 : 8, Math.min(W, H) * (seedling ? (art ? 1 : 0.5) : art ? STICKER_OVER : 0.82)));
   const colour = p.colour ?? T.plantFallback;
   const many = !p.round && W > icon * 2.2 && H > icon * 2.2;
   const marks = p.stage === 'flowering' ? T.bloom : p.stage === 'picking' ? T.pick : null;

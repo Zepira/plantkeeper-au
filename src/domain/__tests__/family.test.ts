@@ -4,7 +4,7 @@ import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
-import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapWants, groundCapM2, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
+import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -92,11 +92,27 @@ describe('feed my family', () => {
   it('turns To cover more into plantings for Fill my garden: what is in the ground plus what the m² holds', () => {
     const tomatoes = [at('tomato', TODAY, 't', 2)];
     const p = feedMyFamily({ estimate, plantings: tomatoes, records, climate: MELB, today: TODAY, storage });
-    const wants = gapWants(p, tomatoes, records, MELB, TODAY);
+    const wants = gapWants(gapExtras(p, records), tomatoes, records, MELB, TODAY);
     const sTom = p.suggestions.find(x => x.plantId === 'tomato');
     if (sTom) expect(wants.find(w => w.plantId === 'tomato')!.count).toBe(2 + Math.max(1, Math.round(sTom.m2 / unitM2(get('tomato')))));
     for (const w of wants) expect(p.suggestions.find(x => x.plantId === w.plantId)!.plantFrom).toBeTruthy();
     expect(wants.length).toBeGreaterThan(0);
+  });
+  it('counts only what more planting would cover when most of the shortfall is outside the crop’s season', () => {
+    // Plenty of capsicums now: their summer is covered; a later batch adds a few weeks, the rest of the year stays short.
+    const est = estimateConsumption(Answers.parse({ foods: { capsicum: 'loads' } }), MODEL_DATA, 2);
+    const p = feedMyFamily({ estimate: est, plantings: [at('capsicum', TODAY, 'c', 30)], records, climate: MELB, today: TODAY, storage });
+    const s = p.suggestions.find(x => x.plantId === 'capsicum');
+    if (s) {
+      expect(s.coverKg).toBeLessThan(s.gapKg / 2);
+      expect(s.m2).toBeLessThan(m2ForAll(s.gapKg, get('capsicum'))!);
+    } else expect(p.outOfSeason).toContain('capsicum');
+  });
+  it('sizes a suggestion by what one more planting would cover, never more than the gap', () => {
+    for (const s of pic.suggestions.filter(x => x.plantFrom)) {
+      expect(s.coverKg).toBeGreaterThan(0);
+      expect(s.coverKg).toBeLessThanOrEqual(s.gapKg + 1e-6);
+    }
   });
   it('builds 52 weeks for the chart', () => {
     expect(pic.weeks).toHaveLength(HORIZON);

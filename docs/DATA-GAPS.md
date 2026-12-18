@@ -10,6 +10,7 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - All plants, safety: ASPCA covers dogs, cats and horses only; chickens are unknown everywhere. Decide a rule for "toxic" vs "mild" where ASPCA says only "toxic" but the signs are mild stomach upset (oregano, lavender, parsley, mint, citrus, fig).
 - All plants, yield: many are null or converted from US tables (Cornell, Penn State, LSU, UVM); no Australian per-crop yield table. The MSU chart PDF was blocked.
 - All plants, value: retail prices are Claude's rough estimates, never checked against a shop.
+- All plants, neighbours.companions: auto-arrange doesn't plant companion pairs in alternate rows yet. That needs a sourced reason for each pair (most companion claims are folklore), so it stays blocks of one crop. See docs/research/garden-layout.md.
 - All plants, yield (balance rule): crops under 1.5 kg a m² a year are kept to about 1 m² (`groundCapM2`). The 1.5 kg and 1 m² are PlantKeeper's own round numbers, not sourced. The rule leans on the yield figures, so a doubtful low figure caps a crop it shouldn't. Garlic (0.6 kg a m²) and asparagus (0.22 kg a m², no ramp-up counted) look low; check them against a second source.
 - Schema, start: no start method for cloves or bulbs (garlic uses "division"); add "clove" or "bulb".
 - Schema, climate: no way to say garlic needs a cold spell before bulbing (vernalisation).

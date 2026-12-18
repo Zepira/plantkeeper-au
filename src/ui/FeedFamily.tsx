@@ -75,7 +75,7 @@ export function FeedFamily(props: {
             <Chart picture={p} nameOf={nameOf} />
           </Card>
 
-          {p.suggestions.length > 0 && (
+          {(p.suggestions.length > 0 || p.outOfSeason.length > 0) && (
             <Card>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Leaf size={20} color={T.green} /><Text style={text.h2} accessibilityRole="header">To cover more</Text></View>
               {p.suggestions.map(s => (
@@ -85,13 +85,18 @@ export function FeedFamily(props: {
                     <Text style={text.strong}>{nameOf(s.plantId)}: about {weightWords(s.gapKg * 1000)} short</Text>
                     <Text style={text.body}>
                       {s.plantFrom
-                        ? `Add about ${s.m2} m²${s.m2 >= 10 ? ' or more' : ''}; you can plant from ${day(s.plantFrom)}.`
+                        ? `Add about ${s.m2} m²${s.m2 >= 10 ? ' or more' : ''}; you can plant from ${day(s.plantFrom)}.${s.coverKg < s.gapKg * 0.8 ? ` That covers about ${weightWords(s.coverKg * 1000)}: the rest falls outside its season.` : ''}`
                         : 'It doesn\'t suit your climate by our rules: a friend or neighbour might grow it.'}
                     </Text>
                     <Text style={text.small}>About {weightWords(s.kgPerM2 * 1000)} a m² a crop.</Text>
                   </View>
                 </Pressable>
               ))}
+              {p.outOfSeason.length > 0 && (
+                <Text style={text.small}>
+                  Still short of {p.outOfSeason.map(nameOf).map(n => n.toLowerCase()).join(', ')} outside {p.outOfSeason.length === 1 ? 'its' : 'their'} season: planting more now would only add to the glut. Buy, or keep some of the glut (freeze, dry or preserve it).
+                </Text>
+              )}
               {p.noFigures.length > 0 && (
                 <Text style={text.small}>
                   We can't suggest {p.noFigures.map(nameOf).map(n => n.toLowerCase()).join(', ')} yet: we have no yield figures for them.

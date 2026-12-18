@@ -134,8 +134,11 @@ export function fillBeds(input: PlaceInput, wants: Want[]): { plantings: Plantin
     const tried = new Set<string>();
     while (need > 0) {
       const fits = bedFits(state, w.plantId, need);
+      // Keep a crop together: a bed it's already growing in comes before one with more room.
+      const has = (id: string) => (state.plantings.some(p => p.areaId === id && p.plantId === w.plantId && state.records[p.plantId]
+        && toDay(inGround(p, state.records[p.plantId], state.climate).to) > toDay(state.from)) ? 1 : 0);
       const best = Object.entries(fits).filter(([id, f]) => f.level !== 'no' && !tried.has(id))
-        .sort(([, f], [, g]) => RANK[g.level] - RANK[f.level] || g.room - f.room)[0];
+        .sort(([a, f], [b, g]) => RANK[g.level] - RANK[f.level] || has(b) - has(a) || g.room - f.room)[0];
       if (!best) break;
       tried.add(best[0]);
       const res = addToArea(state, state.garden.areas[best[0]], w.plantId, need);

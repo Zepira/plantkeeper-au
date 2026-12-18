@@ -18,7 +18,7 @@ import { autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
-import { feedMyFamily, feedbackDue, gapWants } from './src/domain/family';
+import { feedMyFamily, feedbackDue, gapExtras } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
@@ -587,7 +587,7 @@ export default function App() {
           place={climate && plantings?.gardenId === g.id ? {
             input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
             wants, today, setPlantings: list => changePlantings(g.id, list), onChoose: () => go('plan'),
-            gaps: familyPicture && g.id === current?.id ? gapWants(familyPicture, gardenPlantings, recordsById, climate, today) : undefined,
+            gaps: familyPicture && g.id === current?.id ? gapExtras(familyPicture, recordsById) : undefined,
             onGrow: grown => setPlan(p => ({
               ...p, selected: [...new Set([...p.selected, ...grown.map(w => w.plantId)])],
               counts: { ...p.counts, ...Object.fromEntries(grown.map(w => [w.plantId, Math.max(p.counts[w.plantId] ?? 0, w.count)])) },

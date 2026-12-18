@@ -19,10 +19,10 @@ import {
   type Footprint, type Planting, addSpot, defaultPatch, footprints, growsAsPatch, inGround, isPinned, movePlant, northIn, picksOf, placeAt,
   removeSpot, resizePatch, spacingOf, togglePin,
 } from '../domain/plantings';
-import { type Closeness, alignTo, closeness, fillPoints, plantAll, rowOf } from '../domain/plantingTools';
+import { type Closeness, alignTo, closeness, fillPoints, growingAlongside, laterClash, plantAll, rowOf } from '../domain/plantingTools';
 import type { PlantRecord } from '../domain/schema';
 import type { Climate } from '../domain/types';
-import { PlantGlyph } from './icons';
+import { PlantGlyph, hasArt } from './icons';
 import { Tray } from './Tray';
 import { Header } from './kit';
 import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
@@ -53,6 +53,12 @@ function fitView(a: Area, size: { w: number; h: number }): View2 {
   const W = h.x * 2 + m * 2, H = h.y * 2 + m * 2;
   const s = clampS(Math.min(w / W, size.h / H));
   return { s, ox: -h.x - m - (w / s - W) / 2, oy: -h.y - m - (size.h / s - H) / 2 };
+}
+
+/** Why a plant can't go there: what's planned in that spot while it grows, and when. */
+function clashWords(r: PlantRecord, hit: { planting: Planting; from: ISODate }, other?: PlantRecord): string {
+  const day = new Date(`${hit.from}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  return `${r.identity.names.au} would still be growing there when the ${(other?.identity.names.au ?? hit.planting.plantId).toLowerCase()} planned for that spot goes in (${day}). Try another spot.`;
 }
 
 export function AreaEditor(props: {
@@ -138,14 +144,16 @@ export function AreaEditor(props: {
     const on = startWithin(r, climate, dayRef.current, 52) ?? dayRef.current;
     const list = allRef.current;
     const same = !growsAsPatch(r) && list.find(p => p.areaId === area.id && p.plantId === plantId && p.plantedOn === on && p.spots);
+    // Not where something else is planned while it grows (next month's crop, say).
+    const next = same ? addSpot(same, at) : placeAt(r, area, at, on, list.map(x => x.id));
+    const hit = laterClash(next, same ? next.spots!.length - 1 : null, list, records, climate);
+    if (hit) { setNote(clashWords(r, hit, records[hit.planting.plantId])); return; }
     if (same) {
-      const next = addSpot(same, at);
       change(list.map(p => (p.id === same.id ? next : p)));
       setSelected({ id: same.id, spot: next.spots!.length - 1 });
     } else {
-      const p = placeAt(r, area, at, on, list.map(x => x.id));
-      change([...list, p]);
-      setSelected({ id: p.id, spot: 0 });
+      change([...list, next]);
+      setSelected({ id: next.id, spot: 0 });
     }
     if (on !== dayRef.current) setNote(`${r.identity.names.au} goes in from ${short(on)}, its next planting time.`);
   }, [records, climate, area, change]);
@@ -154,14 +162,16 @@ export function AreaEditor(props: {
   const plantPoints = useCallback((r: PlantRecord, pts: Pt[]) => {
     const on = startWithin(r, climate, dayRef.current, 52) ?? dayRef.current;
     const list = allRef.current;
-    const made = plantAll(r, area, pts, on, list.map(x => x.id));
+    // A row skips the spots where something else is planned while this crop would be growing.
+    const clear = pts.filter(pt => !laterClash(placeAt(r, area, pt, on, []), null, list, records, climate));
+    const made = plantAll(r, area, clear, on, list.map(x => x.id));
     if (!made.length) { setNote(`No room for ${r.identity.names.au.toLowerCase()} there.`); return; }
     change([...list, ...made]);
     const n = made.reduce((k, p) => k + (p.patch ? 1 : p.count), 0);
     const unit = growsAsPatch(r) ? (n === 1 ? 'patch' : 'patches') : (n === 1 ? 'plant' : 'plants');
     setNote(`Put in ${n} ${r.identity.names.au.toLowerCase()} ${unit}${on !== dayRef.current ? ` from ${short(on)}, its next planting time` : ''}.`);
     setPlacing(null);
-  }, [climate, area, change]);
+  }, [climate, area, change, records]);
   const fill = useCallback(() => {
     const r = records[placingRef.current ?? ''];
     if (!r) return;
@@ -233,7 +243,9 @@ export function AreaEditor(props: {
         if (d && t.kind === 'plant') {
           const f = footprints(d, records[d.plantId])[d.patch ? 0 : t.spot];
           const others = shownRef.current.flatMap(x => x.f.filter((_, i) => !(x.p.id === d.id && (x.p.patch || i === t.spot))));
-          setDragInfo({ close: closeness(f, others, area), guides: alignTo({ x: f.x, y: f.y }, others.map(g => ({ x: g.x, y: g.y })), 0.5).guides });
+          // Red over anything growing there at any time while this plant does, not only what's shown today.
+          const alongside = growingAlongside(d, d.patch ? null : t.spot, allRef.current, records, climate);
+          setDragInfo({ close: closeness(f, alongside, area), guides: alignTo({ x: f.x, y: f.y }, others.map(g => ({ x: g.x, y: g.y })), 0.5).guides });
         }
       }
     },
@@ -245,7 +257,12 @@ export function AreaEditor(props: {
         return;
       }
       const next = shaped(target.current, e.translationX, e.translationY);
-      if (next && panned.current >= 4) change(allRef.current.map(p => (p.id === next.id ? next : p)));
+      if (next && panned.current >= 4) {
+        // Moved onto something planned there while it grows: put it back, and say what's in the way.
+        const hit = t.kind === 'plant' ? laterClash(next, next.patch ? null : t.spot, allRef.current, records, climate) : null;
+        if (hit) { setNote(clashWords(records[next.plantId], hit, records[hit.planting.plantId])); return; }
+        change(allRef.current.map(p => (p.id === next.id ? next : p)));
+      }
     },
     onFinalize: () => {
       if (target.current.kind === 'ground' && panned.current < 4) {
@@ -480,6 +497,7 @@ function PlantMark({ fp, r, view, state, count, pinned, selected, severity }: {
   fp: Footprint; r: PlantRecord; view: View2; state: 'in' | 'soon'; count?: number; pinned: boolean; selected: boolean; severity?: Severity;
 }) {
   const colour = colourOf(r);
+  const art = hasArt(r.id, r.identity.variantOf);
   const cx = (fp.x - view.ox) * view.s, cy = (fp.y - view.oy) * view.s;
   const W = fp.kind === 'circle' ? fp.r * 2 * view.s : fp.w * view.s, H = fp.kind === 'circle' ? W : fp.h * view.s;
   const edge = selected ? T.green : severity === 'error' ? T.red : severity === 'warning' ? T.heat : colour;
@@ -490,9 +508,10 @@ function PlantMark({ fp, r, view, state, count, pinned, selected, severity }: {
         position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H,
         borderRadius: fp.kind === 'circle' ? 9999 : 6, backgroundColor: state === 'in' ? `${colour}55` : T.glass45,
         borderWidth: selected || severity === 'error' || severity === 'warning' ? 2.5 : 1.5, borderColor: edge,
-        borderStyle: state === 'soon' || fp.kind === 'rect' ? 'dashed' : 'solid', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
+        borderStyle: state === 'soon' || fp.kind === 'rect' ? 'dashed' : 'solid', alignItems: 'center', justifyContent: 'center', overflow: art ? 'visible' : 'hidden',
       }}>
-      {Math.min(W, H) >= 22 && <PlantGlyph id={r.id} variantOf={r.identity.variantOf} size={Math.min(28, Math.min(W, H) * 0.5)} color={colour} weight="bold" />}
+      {/* A watercolour sticker a little bigger than its space (neighbours overlap a touch); a line icon stays small inside. */}
+      {Math.min(W, H) >= 22 && <PlantGlyph id={r.id} variantOf={r.identity.variantOf} size={art ? Math.min(W, H) * 1.4 : Math.min(28, Math.min(W, H) * 0.5)} color={colour} weight="bold" />}
       {count != null && Math.min(W, H) >= 40 && <Text style={{ fontFamily: F.semi, fontSize: 12, lineHeight: 14, color: T.ink }}>{count}</Text>}
       {pinned && <View style={{ position: 'absolute', top: 2, right: 2 }}><PushPin size={12} color={T.ink} weight="fill" /></View>}
     </View>

@@ -1,9 +1,8 @@
 import { type Want } from './arrange';
 import { type ISODate, toDay } from './dates';
-import { unitM2 } from './family';
-import { type Area, type Pt, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
+import { type Area, type Pt, areaM2, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds, toPlace } from './placing';
-import { inGround, insideArea } from './plantings';
+import { growsAsPatch, heightOf, inGround, insideArea, spacingOf } from './plantings';
 import type { Planting } from './plantings';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
@@ -81,28 +80,83 @@ export const FILL_STEP_M2 = 0.5;
 /** Most rounds (a backstop: a fill stops sooner, once a round puts nothing in). */
 export const FILL_MAX_ROUNDS = 60;
 
+/** Share of a planting area's ground that plants can use, for working out fair shares (paths between rows, edges). */
+export const PACKING = 0.8;
+
+/** Ground one planting takes in a bed, m², as autoArrange packs it: its patch, or a square of its spacing. */
+const groundOf = (r: PlantRecord) => (growsAsPatch(r) ? (900 * r.space.squares) / 1e4 : (spacingOf(r) / 100) ** 2);
+
+/** Ground free for new plants on `from`, m²: the planting areas, less what's growing in them then. */
+function freeGround(input: PlaceInput): number {
+  const day = toDay(input.from);
+  let m2 = 0;
+  for (const a of Object.values(input.garden.areas)) {
+    if (a.kind === 'pot garden') { m2 += areaM2(a) * 0.5; continue; }
+    if (!isPlanting(a)) continue;
+    const used = input.plantings.filter(p => p.areaId === a.id && input.records[p.plantId]).reduce((t, p) => {
+      const life = inGround(p, input.records[p.plantId], input.climate);
+      return toDay(life.from) <= day && toDay(life.to) > day ? t + (p.patch ? (p.patch.w * p.patch.h) / 1e4 : p.count * groundOf(input.records[p.plantId])) : t;
+    }, 0);
+    m2 += Math.max(0, areaM2(a) * PACKING - used);
+  }
+  return m2;
+}
+
+/** Share `cap` between demands as evenly as it goes: none gets more than it asks, the rest split what's left. */
+export function shareOut(items: { id: string; demand: number }[], cap: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  let left = Math.max(0, cap);
+  const rest = [...items].sort((x, y) => x.demand - y.demand);
+  while (rest.length) {
+    const even = left / rest.length;
+    if (rest[0].demand <= even) { out[rest[0].id] = rest[0].demand; left -= rest[0].demand; rest.shift(); } else { for (const x of rest) out[x.id] = even; break; }
+  }
+  return out;
+}
+
 /**
- * Fill my garden: beds first, then new pots in the pot gardens for what's left. Shared out fairly: round by round,
- * every crop still short gets about FILL_STEP_M2 more ground, so when room runs short each crop has some, not the
- * first on the list (or the one with the biggest gap) all of it. Single plants of a crop put in one bed on one day end
- * up as one planting, as if placed in one go.
+ * Fill my garden: beds first, then new pots in the pot gardens for what's left. In blocks, shared fairly:
+ * 1. Each crop's fair share of the free ground is worked out first (shareOut): when room is short, each crop gets an
+ *    even share, none more than it needs. Tall crops (1 m or more, climbers) get all they need, and go first.
+ * 2. Crop by crop, tall first, each goes in as one block of rows (autoArrange keeps a crop's rows together).
+ * 3. Any room left over goes round the crops still short, a little at a time (FILL_STEP_M2), to use up the gaps.
+ * Single plants of a crop put in one bed on one day end up as one planting, as if placed in one go.
  */
 export function fillGarden(input: PlaceInput, wants: Want[]): FillResult {
-  const start = toPlace(wants, input.plantings, input.records, input.climate, input.from);
-  const step = Object.fromEntries(start.map(r => [r.plantId, Math.max(1, Math.round(FILL_STEP_M2 / unitM2(input.records[r.plantId])))]));
+  const tallFirst = (id: string) => { const r = input.records[id]; return r ? (r.space.climbs ? 1000 : 0) + heightOf(r) : 0; };
+  const isTall = (id: string) => { const r = input.records[id]; return !!r && (r.space.climbs || heightOf(r) >= 100); };
+  const start = toPlace(wants, input.plantings, input.records, input.climate, input.from).filter(r => input.records[r.plantId])
+    .sort((x, y) => tallFirst(y.plantId) - tallFirst(x.plantId));
+  const unit = (id: string) => groundOf(input.records[id]);
   const before = new Set(input.plantings.map(p => p.id));
   let state = input;
   const pots: Area[] = [], placed: Record<string, number> = {};
-  const target: Record<string, number> = Object.fromEntries(start.map(r => [r.plantId, r.placed]));
+  const run = (list: Want[]) => {
+    const res = fillOnce(state, list);
+    state = { ...state, plantings: res.plantings, garden: { ...state.garden, areas: { ...state.garden.areas, ...Object.fromEntries(res.pots.map(p => [p.id, p])) } } };
+    pots.push(...res.pots);
+    for (const [id, n] of Object.entries(res.placed)) placed[id] = (placed[id] ?? 0) + n;
+    return res;
+  };
+
+  // 1–2. Fair shares, then each crop as one block.
+  const tallNeed = start.filter(r => isTall(r.plantId)).reduce((t, r) => t + r.left * unit(r.plantId), 0);
+  const shares = shareOut(start.filter(r => !isTall(r.plantId) && r.left > 0).map(r => ({ id: r.plantId, demand: r.left * unit(r.plantId) })), freeGround(input) - tallNeed);
+  const first = start.filter(r => r.left > 0).map(r => ({
+    plantId: r.plantId,
+    count: r.placed + (isTall(r.plantId) ? r.left : Math.min(r.left, Math.max(1, Math.floor((shares[r.plantId] ?? 0) / unit(r.plantId))))),
+  }));
+  if (first.length) run(first);
+
+  // 3. Room left over: a little more at a time to the crops still short.
+  const target: Record<string, number> = Object.fromEntries(start.map(r => [r.plantId, r.placed + (placed[r.plantId] ?? 0)]));
+  const step = Object.fromEntries(start.map(r => [r.plantId, Math.max(1, Math.round(FILL_STEP_M2 / unit(r.plantId)))]));
   const stuck = new Set<string>();
   for (let k = 0; k < FILL_MAX_ROUNDS; k += 1) {
     const open = start.filter(r => !stuck.has(r.plantId) && target[r.plantId] < r.wanted);
     if (!open.length) break;
     for (const r of open) target[r.plantId] = Math.min(r.wanted, target[r.plantId] + step[r.plantId]);
-    const res = fillOnce(state, open.map(r => ({ plantId: r.plantId, count: target[r.plantId] })));
-    state = { ...state, plantings: res.plantings, garden: { ...state.garden, areas: { ...state.garden.areas, ...Object.fromEntries(res.pots.map(p => [p.id, p])) } } };
-    pots.push(...res.pots);
-    for (const [id, n] of Object.entries(res.placed)) placed[id] = (placed[id] ?? 0) + n;
+    const res = run(open.map(r => ({ plantId: r.plantId, count: target[r.plantId] })));
     // A crop that couldn't take all of this round's share has no more room: it stops, and the others carry on.
     for (const id of Object.keys(res.left)) stuck.add(id);
   }

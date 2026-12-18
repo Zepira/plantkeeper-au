@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { recordById } from '../../data/catalogue';
 import type { Area } from '../gardenMap';
-import { footprints, gapBetween, spacingOf } from '../plantings';
-import { alignTo, closeness, fillPoints, plantAll, rowOf } from '../plantingTools';
+import { addDays } from '../dates';
+import { footprints, gapBetween, inGround, placeAt, spacingOf } from '../plantings';
+import { alignTo, closeness, fillPoints, growingAlongside, laterClash, plantAll, rowOf } from '../plantingTools';
 import { climateOf } from './climates';
 
 const get = (id: string) => recordById(id)!;
@@ -49,5 +50,23 @@ describe('planting tools', () => {
   it('lines a point up with a neighbour within the tolerance, and gives the guides', () => {
     expect(alignTo({ x: 32, y: 61 }, [{ x: 30, y: 0 }, { x: 100, y: 60 }], 4)).toEqual({ at: { x: 30, y: 60 }, guides: { x: 30, y: 60 } });
     expect(alignTo({ x: 50, y: 50 }, [{ x: 0, y: 0 }], 4)).toEqual({ at: { x: 50, y: 50 }, guides: {} });
+  });
+});
+
+describe('later plantings in the same spot', () => {
+  it('won’t put a long crop where something is planned before it finishes, and names it', () => {
+    const lettuceLater = placeAt(get('lettuce'), bed, { x: 0, y: 0 }, addDays(on, 30), []);
+    const tomato = placeAt(get('tomato'), bed, { x: 0, y: 0 }, on, [lettuceLater.id]);
+    const hit = laterClash(tomato, null, [lettuceLater], records, MELB);
+    expect(hit?.planting.id).toBe(lettuceLater.id);
+    expect(hit?.from).toBe(inGround(lettuceLater, records.lettuce, MELB).from);
+    expect(growingAlongside(tomato, null, [lettuceLater], records, MELB).length).toBeGreaterThan(0);
+  });
+  it('lets it go there when the later crop goes in after it finishes, or somewhere else in the bed', () => {
+    const tomato = placeAt(get('tomato'), bed, { x: 0, y: 0 }, on, []);
+    const after = placeAt(get('lettuce'), bed, { x: 0, y: 0 }, addDays(inGround(tomato, records.tomato, MELB).to, 7), [tomato.id]);
+    expect(laterClash(tomato, null, [after], records, MELB)).toBeNull();
+    const elsewhere = placeAt(get('lettuce'), bed, { x: 0, y: 90 }, addDays(on, 30), [tomato.id]);
+    expect(laterClash(tomato, null, [elsewhere], records, MELB)).toBeNull();
   });
 });

@@ -125,6 +125,8 @@ export interface Suggestion {
   /** The plant to grow for it (the food itself, as a catalogue plant). */
   plantId: string;
   gapKg: number;
+  /** Kg of the gap these m², put in at plantFrom, would cover (less than gapKg when part of it is out of season). */
+  coverKg: number;
   m2: number;
   /** Kg a m² over a crop, typical, from the yield figure. */
   kgPerM2: number;
@@ -142,6 +144,8 @@ export interface FamilyPicture {
   /** Per week: the family's need of the foods they ticked, and the garden's typical supply by food. */
   weeks: { start: ISODate; need: number; byFood: Record<string, number> }[];
   suggestions: Suggestion[];
+  /** Foods still short where planting more now wouldn't help: the shortfall is outside the weeks it crops. */
+  outOfSeason: string[];
   /** Ticked foods with no yield figure, so no forecast or suggestion is possible. */
   noFigures: string[];
 }
@@ -184,6 +188,15 @@ export function cropsAYear(r: PlantRecord, climate: Climate): number {
 export function groundCapM2(r: PlantRecord, climate: Climate): number {
   const per = kgPerM2(r);
   return per != null && per * cropsAYear(r, climate) < LOW_YIELD_KG_M2 ? LOW_YIELD_M2 : MAX_SUGGEST_M2;
+}
+
+/** The weekly harvest (typical, kg) of one more planting of `r`, put in on `on`, as the forecast would give it. */
+function oneMore(input: FamilyInput, r: PlantRecord, foodId: string, on: ISODate): number[] {
+  const side = Math.sqrt(SQUARE_CM2 * r.space.squares);
+  const probe: Planting = isPatch(r)
+    ? { id: 'probe', areaId: 'probe', plantId: r.id, method: r.start.beginnerMethod, plantedOn: on, count: 1, patch: { x: 0, y: 0, w: side, h: side, pinned: false } }
+    : { id: 'probe', areaId: 'probe', plantId: r.id, method: r.start.beginnerMethod, plantedOn: on, count: 1, spots: [{ x: 0, y: 0, pinned: false }] };
+  return (supplyByFood({ ...input, plantings: [probe] }).get(foodId) ?? emptySupply()).typical;
 }
 
 /** Plantings (plants, or patches) of each plant in the ground on `day` or later. */
@@ -245,43 +258,64 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
     byFood: Object.fromEntries(foods.filter(f => f.supply.typical[k] > 0).map(f => [f.id, f.supply.typical[k]])),
   }));
 
-  // Suggestions: the biggest gaps first, for crops we can forecast, sized in m² and timed by the climate engine.
+  // Suggestions: the biggest gaps that planting more would close, for crops we can forecast, sized in m² and timed by
+  // the climate engine. More of a crop only helps in the weeks it crops: a capsicum short all winter isn't fixed by
+  // more summer capsicums, so each suggestion counts only what one more planting, put in at its next start, would
+  // cover (coverKg). Gaps that no planting now would close are named in `outOfSeason` instead.
   // A crop held to its share of the ground (groundCapM2) isn't suggested again once the garden has that much of it.
   const growing = inGroundFrom(input.plantings, records, climate, today);
-  const suggestions: Suggestion[] = foods
-    .map(f => ({ f, gap: f.needKg - f.covered.typical, r: records[f.id] }))
-    .filter(x => x.r && x.gap > 0.5 && kgPerM2(x.r))
-    .map(({ f, gap, r }) => {
-      const per = kgPerM2(r)!;
-      const room = groundCapM2(r, climate) - (growing[r.id] ?? 0) * unitM2(r);
-      return {
-        foodId: f.id, plantId: r.id, gapKg: gap, kgPerM2: per,
-        m2: Math.min(room, Math.max(0.5, Math.round((gap / per) * 2) / 2)),
-        plantFrom: nextStart(r, climate, today),
-      };
-    })
-    .filter(s => s.m2 >= 0.25)
-    .map(s => ({ ...s, m2: Math.round(s.m2 * 2) / 2 || 0.5 }))
-    .sort((a, b) => b.gapKg * Math.min(1, b.kgPerM2) - a.gapKg * Math.min(1, a.kgPerM2) || a.foodId.localeCompare(b.foodId))
-    .slice(0, 6);
+  const outOfSeason: string[] = [];
+  const suggestions: Suggestion[] = [];
+  for (const f of foods) {
+    const r = records[f.id];
+    const gap = f.needKg - f.covered.typical;
+    if (!r || gap <= 0.5 || !kgPerM2(r)) continue;
+    const per = kgPerM2(r)!;
+    const plantFrom = nextStart(r, climate, today);
+    const room = groundCapM2(r, climate) - (growing[r.id] ?? 0) * unitM2(r);
+    if (!plantFrom) {
+      // It can't be grown here: say so (a friend or neighbour might).
+      suggestions.push({ foodId: f.id, plantId: r.id, gapKg: gap, coverKg: 0, kgPerM2: per, m2: Math.max(0.5, Math.min(MAX_SUGGEST_M2, Math.round((gap / per) * 2) / 2)), plantFrom: null });
+      continue;
+    }
+    if (room < 0.25) continue;
+    const extra = oneMore(input, r, f.id, plantFrom);
+    const short = f.need.map((n, k) => Math.max(0, n - f.supply.typical[k]));
+    const most = Math.max(1, Math.floor(room / unitM2(r)));
+    const cover = (n: number) => short.reduce((t, d, k) => t + Math.min(d, n * extra[k]), 0);
+    const best = cover(most);
+    if (best < 0.5) { outOfSeason.push(f.id); continue; }
+    // The fewest plantings that cover nearly all the planting can (90% of it).
+    let units = 1;
+    while (units < most && cover(units) < best * 0.9) units += 1;
+    suggestions.push({
+      foodId: f.id, plantId: r.id, gapKg: gap, coverKg: Math.round(cover(units) * 10) / 10, kgPerM2: per,
+      m2: Math.max(0.5, Math.round(units * unitM2(r) * 2) / 2), plantFrom,
+    });
+  }
+  suggestions.sort((a, b) => b.coverKg * Math.min(1, b.kgPerM2) - a.coverKg * Math.min(1, a.kgPerM2) || b.gapKg - a.gapKg || a.foodId.localeCompare(b.foodId));
+  suggestions.splice(6);
 
   return {
-    start: today, foods, weeks, suggestions,
+    start: today, foods, weeks, suggestions, outOfSeason,
     coverage: { veg: coverOf(VEG), fruit: coverOf(['fruit']) },
     noFigures: foods.filter(f => !f.forecastable).map(f => f.id),
   };
 }
 
+/** "To cover more" as extra plantings (on top of what's in the ground), for Fill my garden and Plan my year. */
+export function gapExtras(picture: FamilyPicture, records: Record<string, PlantRecord>): { plantId: string; count: number }[] {
+  return picture.suggestions.filter(s => s.plantFrom && records[s.plantId])
+    .map(s => ({ plantId: s.plantId, count: Math.max(1, Math.round(s.m2 / unitM2(records[s.plantId]))) }));
+}
+
 /**
- * "To cover more", as plantings for Fill my garden: for each suggestion that can be planted here, what's in the ground
- * from `day` plus the plantings its m² holds (at least one). Totals, like the plan's counts.
+ * The extras as totals, like the plan's counts: what's in the ground from `day` (the day the fill counts from) plus the
+ * extra, at most MOST_PLANTINGS.
  */
-export function gapWants(picture: FamilyPicture, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate): { plantId: string; count: number }[] {
+export function gapWants(extras: { plantId: string; count: number }[], plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate): { plantId: string; count: number }[] {
   const growing = inGroundFrom(plantings, records, climate, day);
-  return picture.suggestions.filter(s => s.plantFrom && records[s.plantId]).map(s => ({
-    plantId: s.plantId,
-    count: Math.min(MOST_PLANTINGS, (growing[s.plantId] ?? 0) + Math.max(1, Math.round(s.m2 / unitM2(records[s.plantId])))),
-  }));
+  return extras.map(e => ({ plantId: e.plantId, count: Math.min(MOST_PLANTINGS, (growing[e.plantId] ?? 0) + e.count) }));
 }
 
 /** Ground needed to grow all of a food the family eats in a year, m²; null without a yield figure. */

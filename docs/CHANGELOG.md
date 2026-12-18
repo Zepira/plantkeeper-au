@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: planned rows, honest gaps, bigger plants
+
+- **Crops in blocks of rows:** Fill my garden, Plan my year and Auto-arrange now give each crop its own rows, running east–west, packed from the south edge. Tall crops and climbers go first, along the south side, so they shade nothing. Each crop first gets a fair share of the free ground, then goes in as one block, and only leftover room is shared out a little at a time. A crop already in a bed stays in that bed when there's room. In a 6 × 2.5 m plot you now get rows of tomatoes, then a row of basil, a block of carrots, a row each of capsicum and zucchini, and lettuce to the north, instead of a scatter.
+- **To cover more counts only what planting more would fix:** a crop short outside its season (capsicum in winter, say) is no longer suggested by the full shortfall. The suggestion is sized by what one more planting, put in at its next start, would actually cover, and says when the rest falls outside the season. If no planting now would help, Feed my family names the crop and suggests buying or keeping some of the glut. Fill my garden counts the extras from the month you're looking at, so plants already there aren't counted twice.
+- **Nothing goes where a later crop is planned:** in a bed, putting a plant in, drawing a row or dragging a plant now checks everything planned for that spot while the new plant would be growing, not only what's there on the day shown. If something's in the way, it says which crop and when it goes in, and the plant isn't put there. Auto-arrange in a bed keeps plantings due more than four weeks later (such as next season's from Plan my year) where they are, and arranges around them.
+- **Bigger plants:** watercolour plants are drawn about one and a half times their spacing, so neighbours overlap a little and less bare soil shows, as in a real bed. In a pot, the plant stays inside the pot.
+
 ## Unreleased: painted soil, pot materials, neat rows
 
 - **Painted soil:** beds, plots, pots, boxes and grow bags are now painted as soil, with soft washes and small clods, so the watercolour plants sit on something drawn rather than flat brown. Each bed keeps its own pattern, which stays put as you zoom.
