@@ -15,7 +15,7 @@ export type Severity = 'error' | 'warning' | 'tip';
 export type IssueCode =
   | 'method-not-ok' | 'method-hard-for-beginners' | 'perennial-first-year' | 'outside-window' | 'not-suited'
   | 'frost-at-transplant' | 'harvest-cut-short' | 'not-enough-chill' | 'chill-unknown' | 'no-pot' | 'pot-too-small'
-  | 'pet-toxic' | 'children';
+  | 'pet-toxic' | 'children' | 'winter-frost';
 
 export interface Issue {
   code: IssueCode;
@@ -45,6 +45,12 @@ export interface PlannedPlanting {
 }
 
 const FROST_OK = 0.25; // frosty nights per week above which tender plants are at risk (as in windows.ts)
+/** How much warmer an unheated greenhouse or polytunnel runs than outside, °C (a PlantKeeper assumption, DATA-GAPS). */
+export const UNDER_COVER_C = 5;
+/** The climate under cover: a few degrees warmer, and no frost. For "it would grow in a greenhouse". */
+export function underCover(c: Climate): Climate {
+  return { ...c, tmin: c.tmin.map(t => t + UNDER_COVER_C), tmax: c.tmax.map(t => t + UNDER_COVER_C), frostDays: c.frostDays.map(() => 0) };
+}
 const METHOD_WORDS: Record<StartMethodId, string> = {
   'direct seed': 'sown straight into the ground', 'punnet seed': 'sown in punnets', seedling: 'planted as a seedling',
   crown: 'planted as a crown', tuber: 'planted as a tuber', cutting: 'grown from a cutting', 'grafted tree': 'planted as a grafted tree',
@@ -83,8 +89,17 @@ export function checkPlanting(plan: PlannedPlanting, climate: Climate, household
   const ok = plantingWeeks(r, climate);
   const week = Math.floor(weekOf(plan.plantedOn)) % 52;
   if (!ok.some(Boolean)) {
-    add('not-suited', 'error', `${name} doesn't suit this climate at any time of year by our rules (too hot, cold, frosty or humid for long enough).`,
-      `Try it in a pot you can move, or pick something that suits your area.`);
+    // Would it grow under cover? Then say so, rather than just "no".
+    const covered = plantingWeeks(r, underCover(climate));
+    if (covered.some(Boolean)) {
+      // The start of its season under cover: the first week that follows one it can't go in (wrapping round the year).
+      const from = Math.max(0, covered.findIndex((v, w) => v && !covered[(w + 51) % 52]));
+      add('not-suited', 'warning', `${name} doesn't suit your garden outdoors by our rules (too cold or frosty for long enough), but it would grow under cover.`,
+        `Grow it in a greenhouse or polytunnel${r.space.pot ? ', or in a pot you keep there,' : ''} planted from about ${short(dateOfWeek(yearOf(plan.plantedOn), from))}.`);
+    } else {
+      add('not-suited', 'error', `${name} doesn't suit this climate at any time of year by our rules (too hot, cold, frosty or humid for long enough).`,
+        `Pick something that suits your area.`);
+    }
   } else if (!ok[week]) {
     const next = nextPlantingWeek(r, climate, week)!;
     const year = yearOf(plan.plantedOn) + (next < week ? 1 : 0);
@@ -122,10 +137,26 @@ export function checkPlanting(plan: PlannedPlanting, climate: Climate, household
     const [low] = r.climate.chillHours;
     if (climate.chillHours == null) {
       add('chill-unknown', 'tip', `${name} needs winter chill (about ${low}+ hours below 7 °C), and we don't have a chill figure for your postcode.`, `Ask a local nursery which varieties fruit well near you.`);
+    } else if (climate.chillHours < 50) {
+      add('not-enough-chill', 'error', `Your area gets almost no winter chill; ${lower(r)} needs ${r.climate.chillHours[0]}–${r.climate.chillHours[1]} hours below 7 °C to flower and fruit.`,
+        `Grow a fruit that doesn't need chill. A greenhouse won't help: it needs the cold.`);
     } else if (climate.chillHours < low) {
       add('not-enough-chill', climate.chillHours < low * 0.5 ? 'error' : 'warning',
         `Your area gets about ${Math.round(climate.chillHours)} chill hours a winter${climate.chillPortions != null ? ` (${Math.round(climate.chillPortions)} chill portions)` : ''}; ${lower(r)} varieties need ${r.climate.chillHours[0]}–${r.climate.chillHours[1]}. Without enough chill it flowers poorly and crops little.`,
-        `Choose a low-chill variety rated for ${Math.round(climate.chillHours)} hours or fewer, or grow something else.`);
+        `Choose a low-chill variety rated for ${Math.round(climate.chillHours)} hours or fewer, or grow something else. A greenhouse won't help: it needs the cold.`);
+    }
+  }
+
+  // 6b. Frost-tender trees and perennials where winters bring frost: planting in the warm months is fine, the first
+  // frosty winter kills them.
+  if (r.life.cycle !== 'annual' && r.site.frost === 'tender') {
+    const frostyWeeks = Array.from({ length: 52 }, (_, w) => weekClimate(climate, w).frostPerWeek).filter(f => f >= FROST_OK).length;
+    if (frostyWeeks > 0) {
+      add('winter-frost', frostyWeeks >= 12 ? 'error' : 'warning',
+        `${name} is killed or badly set back by frost, and your area gets frosty nights for about ${frostyWeeks} week${frostyWeeks === 1 ? '' : 's'} of winter.`,
+        r.space.pot
+          ? `Grow it in a big pot you can move into a greenhouse, a covered verandah or against a sunny wall for winter; or plant it in your warmest, most sheltered spot and cover it on frosty nights.`
+          : `Plant it in your warmest, most sheltered spot (against a sunny wall), and cover it on frosty nights; a greenhouse suits small plants.`);
     }
   }
 

@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: plant counts that add up, new foods counted, where things will grow
+
+- **Fixed: plant counts that kept growing.** Your plan's numbers mean "this many growing at once", but Grow, Fill my garden and Plan my year counted every planting due in the coming year, so a year of successions read as all at once ("Basil 32 of 12"). Each Fill then saved even bigger counts. Now only plantings growing at the same time as a new one count. Counts already saved too high stay until you change them (the "Plan N" buttons under "More than you'll eat or keep" do it in one tap).
+- **The new foods count in Feed my family:** peas, English spinach, rocket, bok choy, leek, celery, dill, watermelon, mandarin, orange, avocado, mango, banana, peach, blueberry and raspberry now have how-much-Australians-eat figures, so ticking them changes your family's estimate. Cherry tomatoes count as tomatoes. Avocado now sits under Salad, where the national figures put it.
+- **Warnings for trees that won't last the winter:** a frost-tender tree (mango, avocado, banana) where winters bring frost gets a warning, with what to do: a big pot you move into a greenhouse or onto a covered verandah, or the warmest sheltered spot, covered on frosty nights. Lemons, mandarins and oranges take light frost.
+- **"It would grow in a greenhouse":** when a crop doesn't suit your garden outdoors but would under cover (about 5 °C warmer and frost-free), the app says so and when to plant, instead of just "not suited". Watermelon in Hobart, for example.
+- **Chill:** where there's almost no winter chill (Darwin), the app says a peach, blueberry or raspberry won't fruit and that a greenhouse won't help, rather than suggesting a low-chill variety.
+
 ## Unreleased: eight fruits
 
 - **Fruit you can plan:** mandarin, orange, avocado, mango, peach (and nectarine), banana, blueberry and raspberry, with years to first fruit, pollination, dwarf and pot options, care (feeding, pruning, netting), picking and keeping. They're drafts (unverified) from ABC Gardening Australia, with Vermont yields for the berries. Bananas say up front that most states need a permit and certified stock.
