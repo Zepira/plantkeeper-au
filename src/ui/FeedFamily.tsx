@@ -4,7 +4,7 @@ import Svg, { Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { CaretDown, CaretUp, Leaf, ShareNetwork, UsersThree } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
-import type { FamilyPicture } from '../domain/family';
+import { type FamilyPicture, runway, yearSummary } from '../domain/family';
 import { weightWords } from '../domain/harvests';
 import type { PlantRecord } from '../domain/schema';
 import { PlantGlyph } from './icons';
@@ -63,7 +63,7 @@ export function FeedFamily(props: {
             <Text style={text.serif}>Your garden covers {coverageWords(p.coverage.veg, props.beginner)} of your vegetables</Text>
             <Text style={text.muted}>
               {p.coverage.fruit.typical > 0.005 ? `And ${coverageWords(p.coverage.fruit, props.beginner)} of your fruit. ` : ''}
-              Over the next 52 weeks, counting only what's picked when you need it. A garden rarely feeds a family completely; every bit counts.
+              Over the next 52 weeks, counting what you'd eat fresh or from the store, freezer and jars. A garden rarely feeds a family completely; every bit counts.
             </Text>
             <Unverified note="family amounts and yields are estimates" />
           </>
@@ -75,6 +75,7 @@ export function FeedFamily(props: {
           <Card>
             <Text style={text.h2} accessibilityRole="header">Each week: what you eat and what the garden gives</Text>
             <Chart picture={p} nameOf={nameOf} />
+            <YearWords picture={p} />
           </Card>
 
           {(p.suggestions.length > 0 || p.outOfSeason.length > 0) && (
@@ -129,7 +130,10 @@ export function FeedFamily(props: {
             </View>
             {[...p.foods].sort((a, b) => b.needKg - a.needKg).map(f => (
               <View key={f.id} style={{ flexDirection: 'row', gap: 8, paddingVertical: 4, borderTopWidth: 1, borderColor: T.hair }}>
-                <Text style={[text.body, { flex: 1 }]}>{nameOf(f.id)}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={text.body}>{nameOf(f.id)}</Text>
+                  {(() => { const r = runway(f); return r ? <Text style={text.small}>Picked {monthOf(p.weeks[r.picked].start)}, lasts until about {monthOf(p.weeks[r.lasts].start)}</Text> : null; })()}
+                </View>
                 <Text style={[text.body, { width: 80, textAlign: 'right' }]}>{weightWords(f.needKg * 1000)}</Text>
                 <Text style={[text.body, { width: 80, textAlign: 'right', color: grown(f) > f.needKg * 2 ? T.amber : T.ink }]}>
                   {!f.forecastable ? '–' : grown(f) < 0.05 ? '–' : weightWords(grown(f) * 1000)}
@@ -166,35 +170,61 @@ export function FeedFamily(props: {
 
 const H = 180, PAD_L = 36, PAD_B = 22, PAD_T = 8;
 
+/** Freezer litres to fresh kg for the pantry strip (the plant data's 0.75 kg a litre). */
+const KG_PER_L = 0.75;
+const STRIP_H = 40;
+
 function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: string) => string }) {
   const [w, setW] = useState(0);
   const [sel, setSel] = useState<number | null>(null);
+  const pantry = picture.foods.some(f => f.pantry);
+  // Each week: eaten fresh, from the store, from the freezer or jars, spare; and what's in the pantry at the week's end.
   const bars = useMemo(() => picture.weeks.map((wk, k) => {
-    const fed = picture.foods.reduce((n, f) => n + Math.min(f.supply.typical[k], f.need[k]), 0);
+    const sum = (g: (f: FamilyPicture['foods'][number]) => number) => picture.foods.reduce((n, f) => n + g(f), 0);
+    if (pantry) {
+      return {
+        fresh: sum(f => f.pantry?.fresh[k] ?? 0), store: sum(f => f.pantry?.fromStore[k] ?? 0), kept: sum(f => f.pantry?.fromPreserves[k] ?? 0),
+        spare: sum(f => f.pantry?.surplus[k] ?? 0), need: wk.need, held: sum(f => (f.pantry?.inStore[k] ?? 0) + (f.pantry?.inFreezerL[k] ?? 0) * KG_PER_L),
+      };
+    }
+    const fed = sum(f => Math.min(f.supply.typical[k], f.need[k]));
     const total = Object.values(wk.byFood).reduce((a, b) => a + b, 0);
-    return { fed, spare: Math.max(0, total - fed), need: wk.need };
-  }), [picture]);
-  const max = Math.max(0.1, ...bars.map(b => Math.max(b.fed + b.spare, b.need)));
-  const step = niceStep(max);
-  const top = Math.ceil(max / step) * step;
+    return { fresh: fed, store: 0, kept: 0, spare: Math.max(0, total - fed), need: wk.need, held: 0 };
+  }), [picture, pantry]);
+  // The axis stops at about twice the peak need, so one glut doesn't flatten the year; taller bars are cut and labelled.
+  const peakNeed = Math.max(0.1, ...bars.map(b => b.need));
+  const tallest = Math.max(0.1, ...bars.map(b => b.fresh + b.store + b.kept + b.spare));
+  const cap = Math.min(tallest, peakNeed * 2);
+  const step = niceStep(Math.max(cap, peakNeed));
+  const top = Math.ceil(Math.max(cap, peakNeed) / step) * step;
   const plotW = Math.max(0, w - PAD_L - 4), plotH = H - PAD_B - PAD_T;
   const bw = plotW / bars.length;
-  const y = (v: number) => PAD_T + plotH - (v / top) * plotH;
+  const y = (v: number) => PAD_T + plotH - (Math.min(v, top) / top) * plotH;
   const x = (k: number) => PAD_L + k * bw;
   const line = bars.map((b, k) => `${k ? 'L' : 'M'}${(x(k) + bw / 2).toFixed(1)},${y(b.need).toFixed(1)}`).join(' ');
-  // Month labels where each month starts, skipping any that would crowd the one before or run off the right edge.
   const months = picture.weeks.map((wk, k) => ({ k, m: monthOf(wk.start) })).filter((v, i, a) => i === 0 || v.m !== a[i - 1].m)
     .reduce<{ k: number; m: string }[]>((out, v) => (x(v.k) > w - 26 || (out.length && x(v.k) - x(out[out.length - 1].k) < 28) ? out : [...out, v]), []);
+  // Cut bars: label the biggest in each run of cut weeks with what's above the axis.
+  const over = bars.map((b, k) => ({ k, extra: b.fresh + b.store + b.kept + b.spare - top })).filter(o => o.extra > 0.05);
+  // One label per run of cut weeks: its biggest, placed mid-run.
+  const runs: { k: number; extra: number }[][] = [];
+  for (const o of over) { const last = runs[runs.length - 1]; if (last && o.k - last[last.length - 1].k <= 1) last.push(o); else runs.push([o]); }
+  const labels = runs.map(r => ({ k: r[Math.floor(r.length / 2)].k, extra: Math.max(...r.map(o => o.extra)) }));
+  const heldMax = Math.max(0.1, ...bars.map(b => b.held));
+  const strip = bars.map((b, k) => `${k ? 'L' : 'M'}${(x(k) + bw / 2).toFixed(1)},${(STRIP_H - 4 - (b.held / heldMax) * (STRIP_H - 10)).toFixed(1)}`).join(' ');
   const s = sel != null ? bars[sel] : null;
   const topFoods = sel != null ? Object.entries(picture.weeks[sel].byFood).sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
+  const fade = (k: number) => (sel == null || sel === k ? 1 : 0.55);
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
-        <Key colour={T.chartFed} label="Harvest you'll eat" />
-        <Key colour={T.chartSpare} label="More than you eat" />
+        <Key colour={T.chartFed} label={pantry ? 'Eaten fresh' : "Harvest you'll eat"} />
+        {pantry && <Key colour={T.chartStore} label="From the store" />}
+        {pantry && <Key colour={T.chartPreserved} label="From the freezer or jars" />}
+        <Key colour={T.chartSpare} label={pantry ? 'Spare (nowhere to go)' : 'More than you eat'} />
         <Key colour={T.ink} label="What you eat of the foods you ticked" line />
       </View>
-      <View onLayout={e => setW(e.nativeEvent.layout.width)} accessibilityLabel="Chart of weekly need and harvest; the table below has the same figures">
+      <View onLayout={e => setW(e.nativeEvent.layout.width)} accessibilityLabel="Chart of weekly need and where the food comes from; the table below has the same figures">
         {w > 0 && (
           <Svg width={w} height={H}>
             {[0, 1, 2, 3, 4].map(i => i * step).filter(v => v <= top).map(v => (
@@ -205,15 +235,25 @@ function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: strin
             ))}
             {bars.map((b, k) => {
               const bx = x(k) + 1, bW = Math.max(1, bw - 2);
-              const fedH = (b.fed / top) * plotH, spareH = (b.spare / top) * plotH;
+              // Stacked from the baseline, a 2 px gap between parts; anything past the axis is cut.
+              const parts: [number, string][] = [[b.fresh, T.chartFed], [b.store, T.chartStore], [b.kept, T.chartPreserved], [b.spare, T.chartSpare]];
+              let base = 0;
               return (
                 <React.Fragment key={k}>
-                  {fedH > 0 && <Rect x={bx} y={y(b.fed)} width={bW} height={fedH} fill={T.chartFed} opacity={sel == null || sel === k ? 1 : 0.55} />}
-                  {spareH > 2 && <Rect x={bx} y={y(b.fed + b.spare)} width={bW} height={spareH - 2} fill={T.chartSpare} opacity={sel == null || sel === k ? 1 : 0.55} />}
+                  {parts.map(([v, fill], i) => {
+                    const from = base; base += v;
+                    if (v <= 0 || from >= top) return null;
+                    const y0 = y(from), y1 = y(Math.min(base, top));
+                    const h = y0 - y1 - (i ? 2 : 0);
+                    return h > 0.5 ? <Rect key={i} x={bx} y={y1} width={bW} height={h} fill={fill} opacity={fade(k)} /> : null;
+                  })}
                 </React.Fragment>
               );
             })}
             <Path d={line} stroke={T.ink} strokeWidth={2} fill="none" />
+            {labels.map(o => (
+              <SvgText key={`o${o.k}`} x={Math.min(w - 4, x(o.k) + bw / 2)} y={PAD_T + 9} fontSize={10} fontFamily={SANS} fill={T.ink2} textAnchor="middle">{`+${trim(o.extra)} kg`}</SvgText>
+            ))}
             {months.map(({ k, m }) => (
               <SvgText key={k} x={x(k) + 2} y={H - 6} fontSize={10} fontFamily={SANS} fill={T.ink2}>{m}</SvgText>
             ))}
@@ -225,11 +265,39 @@ function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: strin
           </Svg>
         )}
       </View>
+      {pantry && w > 0 && bars.some(b => b.held > 0.05) && (
+        <View style={{ gap: 2 }}>
+          <Text style={text.small}>In the pantry (store, freezer and jars), up to about {weightWords(heldMax * 1000)}</Text>
+          <Svg width={w} height={STRIP_H} accessibilityLabel="What's kept in the store and freezer through the year">
+            <Line x1={PAD_L} x2={w} y1={STRIP_H - 4} y2={STRIP_H - 4} stroke={T.hair} strokeWidth={1} />
+            <Path d={strip} stroke={T.chartStore} strokeWidth={2} fill="none" />
+          </Svg>
+        </View>
+      )}
       <Text style={text.small}>
         {s && sel != null
-          ? `Week of ${day(picture.weeks[sel].start)}: you eat about ${weightWords(s.need * 1000)}; the garden gives ${weightWords((s.fed + s.spare) * 1000)}${topFoods.length ? ` (${topFoods.map(([id, kg]) => `${nameOf(id).toLowerCase()} ${weightWords(kg * 1000)}`).join(', ')})` : ''}.`
+          ? `Week of ${day(picture.weeks[sel].start)}: you eat about ${weightWords(s.need * 1000)}; ${pantry
+            ? `fresh ${weightWords(s.fresh * 1000)}, from the store ${weightWords(s.store * 1000)}, from the freezer or jars ${weightWords(s.kept * 1000)}, spare ${weightWords(s.spare * 1000)}`
+            : `the garden gives ${weightWords((s.fresh + s.spare) * 1000)}`}${topFoods.length ? ` (picked: ${topFoods.map(([id, kg]) => `${nameOf(id).toLowerCase()} ${weightWords(kg * 1000)}`).join(', ')})` : ''}.`
           : 'Tap a week for its numbers. Typical figures; the ranges are in the table below.'}
       </Text>
+    </View>
+  );
+}
+
+/** The year in three plain sentences under the chart. */
+function YearWords({ picture }: { picture: FamilyPicture }) {
+  const y = yearSummary(picture);
+  const monthAt = (k: number) => monthOf(picture.weeks[k].start);
+  const span = (r: { from: number; to: number }) => (monthAt(r.from) === monthAt(r.to) ? `in ${monthAt(r.from)}` : `${monthAt(r.from)} to ${monthAt(r.to)}`);
+  return (
+    <View style={{ gap: 4 }}>
+      <Text style={text.body}>Covered {y.coveredWeeks} of {picture.weeks.length} weeks.</Text>
+      {y.hungryGap && (y.hungryGap.to - y.hungryGap.from >= 26
+        ? <Text style={text.body}>For most of the year, less than half of what you eat comes from the garden.</Text>
+        : <Text style={text.body}>Your hungry gap is {span(y.hungryGap).replace(/^in /, '')}: less than half of what you eat comes from the garden then.</Text>)}
+      {y.spareKg >= 1 && y.spareWeeks && <Text style={text.body}>About {weightWords(y.spareKg * 1000)} has nowhere to go{y.spareWeeks ? `, mostly ${span(y.spareWeeks)}` : ''}.</Text>}
+      {y.spoiledKg >= 1 && <Text style={text.small}>About {weightWords(y.spoiledKg * 1000)} would spoil in the store or freezer before it's eaten.</Text>}
     </View>
   );
 }

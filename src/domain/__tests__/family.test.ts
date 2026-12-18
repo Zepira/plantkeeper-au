@@ -4,7 +4,7 @@ import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
-import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
+import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, runway, yearSummary, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -174,5 +174,23 @@ describe('feed my family with the pantry (ADR 0015)', () => {
       expect(f.covered.typical).toBeLessThanOrEqual(f.covered.high + 1e-6);
       expect(f.covered.typical).toBeLessThanOrEqual(f.needKg + 1e-6);
     }
+  });
+});
+
+describe('the year in sentences', () => {
+  const pumpkinFamily = estimateConsumption(Answers.parse({ foods: { pumpkin: 'loads', tomato: 'some' } }), MODEL_DATA, 2);
+  const p = feedMyFamily({ estimate: pumpkinFamily, plantings: [at('pumpkin', TODAY, 'p', 4), at('tomato', TODAY, 't', 12)], records, climate: MELB, today: TODAY, keeping: Keeping.parse({ coolSpot: 'plenty' }) });
+  it('counts covered weeks, finds the hungry gap, and totals what has nowhere to go', () => {
+    const y = yearSummary(p);
+    expect(y.coveredWeeks).toBeGreaterThanOrEqual(0);
+    expect(y.coveredWeeks).toBeLessThanOrEqual(p.weeks.length);
+    expect(y.hungryGap).not.toBeNull();
+    expect(y.hungryGap!.to).toBeGreaterThanOrEqual(y.hungryGap!.from);
+    expect(y.spareKg).toBeCloseTo(p.foods.reduce((t, f) => t + (f.pantry?.surplus.reduce((a, b) => a + b, 0) ?? 0), 0), 6);
+  });
+  it('says how long a stored crop lasts after it’s picked', () => {
+    const r = runway(p.foods.find(f => f.id === 'pumpkin')!);
+    expect(r).not.toBeNull();
+    expect(r!.lasts).toBeGreaterThan(r!.picked);
   });
 });

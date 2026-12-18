@@ -19,6 +19,9 @@ export const T = {
   houseFill: '#CFCFCB', pathFill: '#E8E0CF', timber: '#8B7355', mapGrid: 'rgba(29,29,31,0.07)', mapGridStrong: 'rgba(29,29,31,0.14)',
   // Feed my family (M6): harvest that feeds you, and harvest beyond what you eat. Checked with the dataviz validator.
   chartFed: '#23804F', chartSpare: '#86C06B',
+  // The pantry chart (PANTRY-MODEL step 5): eaten from the store, and from the freezer or jars. Validated with the
+  // dataviz validator alongside chartFed and chartSpare (light surface; gold and spare are relieved by the legend and table).
+  chartStore: '#D9A021', chartPreserved: '#9C3D57',
   // Plant your beds: how well a bed suits the crop picked up (good uses green and goSoft).
   amber: '#9A5B0C', amberSoft: 'rgba(154,91,12,0.16)', noSoft: 'rgba(29,29,31,0.18)',
   // The picture view (U5): flowers on a plant, and shadows on the ground.

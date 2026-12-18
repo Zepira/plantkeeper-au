@@ -395,3 +395,60 @@ export function feedbackDue(plantings: Planting[], records: Record<string, Plant
   }
   return out.sort((a, b) => toDay(b.ended) - toDay(a.ended));
 }
+
+/* ---------- The year in three sentences (PANTRY-MODEL step 5) ---------- */
+
+/** A week counts as covered when the garden (fresh, stored or preserved) gives at least this share of the need. */
+export const COVERED_SHARE = 0.9;
+/** A week is in the hungry gap when less than this share of the need comes from the garden. */
+export const GAP_SHARE = 0.5;
+
+export interface YearSummary {
+  /** Weeks of the horizon the garden covers (COVERED_SHARE of the need). */
+  coveredWeeks: number;
+  /** The longest run of weeks under GAP_SHARE, as week indexes (inclusive), or null. */
+  hungryGap: { from: number; to: number } | null;
+  /** Spare kg over the horizon, and the weeks most of it falls in (first and last week with spare). */
+  spareKg: number;
+  spareWeeks: { from: number; to: number } | null;
+  spoiledKg: number;
+}
+
+/** The ticked foods' year, summed: covered weeks, the hungry gap, and spare with nowhere to go. */
+export function yearSummary(p: FamilyPicture): YearSummary {
+  const weeks = p.weeks.length;
+  const fromGarden = (k: number) => p.foods.reduce((t, f) => t + (f.pantry ? f.pantry.fresh[k] + f.pantry.fromStore[k] + f.pantry.fromPreserves[k] : Math.min(f.supply.typical[k], f.need[k])), 0);
+  const spare = (k: number) => p.foods.reduce((t, f) => t + (f.pantry ? f.pantry.surplus[k] : Math.max(0, f.supply.typical[k] - f.need[k])), 0);
+  let coveredWeeks = 0, runFrom = -1;
+  let best: { from: number; to: number } | null = null;
+  for (let k = 0; k < weeks; k += 1) {
+    const need = p.weeks[k].need, got = fromGarden(k);
+    if (need > 0 && got >= need * COVERED_SHARE) coveredWeeks += 1;
+    if (need > 0 && got < need * GAP_SHARE) {
+      if (runFrom < 0) runFrom = k;
+      if (!best || k - runFrom > best.to - best.from) best = { from: runFrom, to: k };
+    } else runFrom = -1;
+  }
+  const spares = Array.from({ length: weeks }, (_, k) => spare(k));
+  const spareKg = spares.reduce((a, b) => a + b, 0);
+  // Where most of the spare falls: from where a tenth of it has come to where nine tenths has.
+  let acc = 0, from = -1, to = -1;
+  spares.forEach((x, k) => { acc += x; if (from < 0 && acc >= spareKg * 0.1) from = k; if (to < 0 && acc >= spareKg * 0.9) to = k; });
+  return {
+    coveredWeeks, hungryGap: best, spareKg,
+    spareWeeks: spareKg >= SURPLUS_WEEK_KG && from >= 0 ? { from, to: Math.max(from, to) } : null,
+    spoiledKg: p.foods.reduce((t, f) => t + f.spoiledKg, 0),
+  };
+}
+
+/**
+ * How long one food's harvest lasts (the "runway"): the first week it's picked and the last week it's still eaten
+ * from the store or preserves; null when nothing is kept.
+ */
+export function runway(f: FoodPicture): { picked: number; lasts: number } | null {
+  if (!f.pantry) return null;
+  const picked = f.supply.typical.findIndex(x => x > 0);
+  let lasts = -1;
+  f.pantry.fromStore.forEach((x, k) => { if (x + f.pantry!.fromPreserves[k] > 0.01) lasts = k; });
+  return picked >= 0 && lasts > picked ? { picked, lasts } : null;
+}
