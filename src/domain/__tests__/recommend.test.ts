@@ -43,6 +43,12 @@ describe('recommendStarters', () => {
     expect(ids(recommendStarters(family, COOL, CATALOGUE, '2026-06-15').season)).not.toContain('tomato'); // winter
   });
 
+  it('takes how keen they are from their amounts when given (ADR 0016)', () => {
+    const r = recommendStarters(ask({ goals: ['feed the family'] }), COOL, CATALOGUE, '2026-10-15', { tomato: 'loads', lemon: 'none' });
+    expect(ids(r.season)[0]).toBe('tomato');
+    expect(ids(r.tree)).not.toContain('lemon');
+  });
+
   it('never suggests a food the family won\'t eat, however good it is', () => {
     const r = recommendStarters(ask({ ...family, dislikes: { lemon: true } }), COOL, CATALOGUE, '2026-10-15');
     expect(ids(r.tree)).not.toContain('lemon');

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_ANSWERS, householdFor, readAnswers } from '../answers';
+import { DEFAULT_ANSWERS, eatsIt, householdFor, readAnswers } from '../answers';
 
 describe('answers', () => {
   it('skipping everything gives sensible defaults', () => {
@@ -30,5 +30,11 @@ describe('how we keep food', () => {
     expect(a.keeping.freezer).toBe('a chest freezer');
     expect(a.keeping.putBy).toEqual(['freeze', 'bottle']);
     expect(a.keeping.coolSpot).toBe('a shelf');
+  });
+  it('knows what the household eats: everything but the foods at 0, or only the ticks on an older plan', () => {
+    const now = readAnswers({ amounts: { tomato: 40, lettuce: 0 } });
+    expect([eatsIt(now, 'tomato'), eatsIt(now, 'lettuce'), eatsIt(now, 'pumpkin')]).toEqual([true, false, true]);
+    const old = readAnswers({ foods: { tomato: 'some' }, dislikes: { lettuce: true } });
+    expect([eatsIt(old, 'tomato'), eatsIt(old, 'lettuce'), eatsIt(old, 'pumpkin')]).toEqual([true, false, false]);
   });
 });

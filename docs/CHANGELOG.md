@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: what we eat, as amounts
+
+- **Say how much you eat, not just what.** The foods question (in the welcome and in Settings › About us) is now a list with an amount beside each food, a week or a month: lettuces and avocados by the each, herbs by the bunch, the rest in kg. Our estimate for your household is already there in grey, so leave anything you're not sure of. "Don't eat" takes a food out (it replaces the "We don't like" list). The separate kg-a-year card in Settings is gone: this is the same thing, asked where you'd expect it.
+- A running total under the list shows about how many kg of vegetables and fruit a week your answers come to, beside what Australians buy on average.
+- "Who's at home?" now comes before the foods question, so the estimates are for your household.
+- **Your family's year, Feed my family and Tell me what I need now count every food you eat**, not only the ones you ticked, and they work before you've answered anything, using our estimates. If you answered with ticks before, nothing changes until you change the foods question; then your ticks become amounts ("loads" more than our estimate, "a little" less, unticked foods "Don't eat"), and some numbers come out a little lower, because unticked foods no longer push the others up.
+
 ## Unreleased: Even it out
 
 - **Carrots, beetroot and radishes are no longer planned nearly three times over.** The plan worked out a patch's harvest from the crop's row spacing (about 0.6 kg a carrot patch), while the forecast counts the plants a patch actually holds (16 carrots, about 1.6 kg). Both now count the plants in the patch, so a garden is no longer mostly carrot.

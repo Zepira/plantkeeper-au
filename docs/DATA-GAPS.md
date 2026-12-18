@@ -686,3 +686,19 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - **Mushrooms (illustration list tier 6):** fungi, not plants. The catalogue has no way to describe them yet (grown from kits, logs or wood-chip beds, by temperature and humidity rather than the postcode's planting windows). Needs a schema decision (an ADR) before any record.
 - **Keeping time by variety (all storage crops):** Even it out can't suggest a long-keeping variety (pumpkin 'Queensland Blue' vs butternut, brown onions vs red, keeping apples): records have no per-variety keeping data. Needs a schema field and sources.
 - **carrot (yield, space.perSquare):** 16 a 30 cm square at 0.1 kg each is about 18 kg/m² a crop, well above typical home-garden figures (a few kg/m²). Planning and the forecast now both use the plants in a patch, so this figure drives how many carrots are planned: check it (and beetroot's 9 at 0.12 kg, radish's 16 at 0.02 kg) against a source.
+- **Planner research, 19 Dec 2026** (`docs/research/feeding-a-family-knowledge-base.md`, `docs/PLANNER-MODEL.md`):
+- All food plants · yield: no measured Australian yield per crop exists in a source we may use. The Edible Gardens (Csortan et al. 2020) per-crop table is unread and its dataset is non-commercial: ask the authors.
+- All food plants · yield basis: 33 of 71 food plants have a yield, on two bases (per m² per crop, per plant). The planner needs one basis, low/typical/high, for every food plant.
+- Herbs · yield: no home-garden yield per plant found anywhere; only misaligned commercial figures.
+- All food plants · value.retailAud: prices found (weeklyshop.au, ShopBack) are third-party trackers of Sydney stores in one month; need a usable source and a seasonal figure. Alana wants real prices before launch.
+- Vegetables priced by the kg (tomato, zucchini, capsicum, cucumber, carrot and most others) · unit weight (ADR 0016): no "each" weight, so the foods question asks them in kg. A weight for one tomato, zucchini or carrot would let people answer in the unit they shop in.
+- broccoli, cabbage, sweet-corn, nasturtium, lavender · value.retailAud: no price unit at all.
+- cherry-tomato, chilli, lavender, prostrate-rosemary · consumption baseline: in a food group but with no baseline, so they are never estimated and show no estimate in the foods question.
+- All food plants · harvest: no field for days in a seedling tray, so days in the bed can't be told from days to maturity; `successionWeeks` is filled for 2 of 71 and the intervals found are from a US seed company (Johnny's).
+- Climbers and sprawlers · space: no footprint field for a trellised plant or a pumpkin run over a path; spacing² overcharges them.
+- All food plants · site: sun thresholds (fruiting 6 h, roots 4 h, leaves 3 h) are sourced, but no source gives a yield penalty for part shade.
+- Temperate postcodes · hungry-gap crops and tropical postcodes · wet-season crops: lists come from search summaries; the NT Government vegetable manual and Gardening Australia columns need reading by a person.
+- Fruit trees · yield: no sourced Australian yield per tree for citrus or dwarf trees; years-to-bearing figures found are from Maine.
+- garlic and other crops that are hard in warm climates · beginner: difficulty is one score per plant; it needs to vary with climate.
+- All food plants · nutrition: no field or source yet. FSANZ's food composition database (Release 3) is usable commercially with credit, but which Creative Commons version applies (3.0 Australia or 4.0) is unconfirmed. No vegetable sub-group tag (green and brassica, orange, legumes, starchy, other) on any plant.
+- All sowings · crop-failure allowance (10%, 20% for a first-year gardener) in the planner model is assumed, with no source.

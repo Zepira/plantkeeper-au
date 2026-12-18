@@ -60,9 +60,12 @@ export const Answers = z.object({
   space: z.enum(SPACE).default('beds'),
   renting: z.boolean().default(false),
   time: z.enum(TIME).default('1 hour'),
-  /** Foods the family eats, keyed by plant id, with how much. */
+  /**
+   * Before amounts replaced ticks (ADR 0016): foods the family ticked, with how much. While any are here, only
+   * ticked foods count. The foods question clears it the first time it's changed, writing the ticks into `amounts`.
+   */
   foods: z.record(id, z.enum(AMOUNT)).default({}),
-  /** Foods nobody will eat, keyed by plant id. */
+  /** Before ADR 0016: foods nobody will eat. Cleared with `foods`; a 0 in `amounts` says the same. */
   dislikes: z.record(id, z.literal(true)).default({}),
   /** People, keyed by a local id. Empty = we assume two average adults and say so. */
   household: z.record(id, Person).default({}),
@@ -77,7 +80,10 @@ export const Answers = z.object({
   looks: z.enum(LOOKS).optional(),
   /** How we keep food, for the pantry (defaults: a shelf, a crisper, a freezer drawer, freezing only). */
   keeping: Keeping.default(Keeping.parse({})),
-  /** Their own figures, kg a year, by food: overrides the estimate (0 = we don't want to grow it). */
+  /**
+   * How much the household eats of a food, kg a year, where they've said: it replaces our estimate (0 = we don't
+   * eat it). Asked a week or a month in the food's own unit (ADR 0016); a food not here is eaten at our estimate.
+   */
   amounts: z.record(id, z.number().min(0).max(2000)).default({}),
   /** Size the whole plan from the family's needs on each save (beginners, first years). */
   autoPlan: z.boolean().default(false),
@@ -111,4 +117,13 @@ export function householdFor(a: Answers): { people: Person[]; assumed: boolean }
   return people.length
     ? { people, assumed: false }
     : { people: [{ ageBand: 'adult', appetite: 'average' }, { ageBand: 'adult', appetite: 'average' }], assumed: true };
+}
+
+/**
+ * Does the household eat this food? Yes unless they said 0. On a plan still answered with ticks (before ADR 0016):
+ * only the foods they ticked.
+ */
+export function eatsIt(a: Answers, foodId: string): boolean {
+  if (a.amounts[foodId] === 0 || a.dislikes[foodId]) return false;
+  return Object.keys(a.foods).length ? !!a.foods[foodId] : true;
 }

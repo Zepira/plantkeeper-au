@@ -17,7 +17,7 @@ import { type Answers, readAnswers, householdFor } from './src/domain/answers';
 import { type Want, autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
-import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
+import { type Feedback, applyFeedback, estimateConsumption, readFeedback, tastes, withVarieties } from './src/domain/consumption';
 import { type Idea, evenItOut } from './src/domain/evenOut';
 import { feedMyFamily, feedbackDue, gapExtras, tooMuch } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
@@ -214,13 +214,12 @@ export default function App() {
   const catalogue = useMemo<Plant[]>(() => records.map(r => ({ ...toEnginePlant(r), own: isOwn(r.id) })), [records]);
   const answers = useMemo(() => readAnswers(plan.answers), [plan.answers]);
   const today = todayISO();
-  const picks = useMemo(() => (climate ? recommendStarters(answers, climate, records, today) : { tree: [], herbs: [], season: [] }), [answers, climate, records, today]);
+  const picks = useMemo(() => (climate ? recommendStarters(answers, climate, records, today, tastes(answers, MODEL_DATA)) : { tree: [], herbs: [], season: [] }), [answers, climate, records, today]);
   const tips = useMemo(() => {
     const season = climate ? seasonAt(climate, new Date().getMonth() * 4.35, seasonsOf(climate)) : 'spring';
     return tipsFor(TIPS, { answers, season });
   }, [answers, climate]);
   const family = useMemo(() => {
-    if (!Object.keys(answers.foods).length) return null;
     const warmest = climate ? Array.from({ length: 52 }, (_, w) => weekClimate(climate, w).mean).reduce((b, v, w, a) => (v > a[b] ? w : b), 0) : 2;
     // M6: the family's season-end answers tune each food (model step 9).
     // Their own figures (answers.amounts) are exact: season-end feedback doesn't rescale them.
@@ -783,7 +782,7 @@ export default function App() {
       ) : redirect('start');
       break;
     case 'family':
-      screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={Object.keys(answers.foods).length} tooMuch={overgrown} share={answers.keeping.share}
+      screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={family.estimate.foods.length} tooMuch={overgrown} share={answers.keeping.share}
         household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}
         onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open}
         onEvenOut={current && climate ? findIdeas : undefined} onApply={applyIdea} onUndo={evenUndo ? undoIdea : undefined} />;

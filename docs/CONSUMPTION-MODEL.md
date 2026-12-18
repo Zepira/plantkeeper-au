@@ -5,13 +5,13 @@ _Drafted 12 Dec 2026. A guide that gets better each year, not a nutrition prescr
 ## What the user gives us (all optional, editable any time in Settings)
 
 - **Household:** people by age band (0–3, 4–8, 9–13, 14–18, adult, 70+), optional sex for the guideline serves, and an appetite slider (small, average, big eater).
-- **Foods we eat:** a tick list of foods built from the catalogue (plus their own plants). Each ticked food has an optional amount: *a little*, *some* (default), *loads*.
+- **Foods we eat** (changed 19 Dec 2026, ADR 0016): every food in the catalogue with an amount beside it, a week or a month, in the unit people think in (each, bunch, punnet, otherwise kg). Our estimate for the household shows in grey; a blank means "about that" and **"Don't eat" (0) leaves the food out**. Kept as kg a year in `answers.amounts`. _Before: a tick list with a little, some, loads, and a separate "We don't like" list. A plan still answered that way is read as before until its foods are changed; then its ticks are written out as amounts._
 - **How we eat now:** *our usual*, *a bit more veg* (default), or *dietary guidelines*.
 - **How we mostly eat** (added 18 Dec 2026): *meat most days* (default), *meat sometimes*, *vegetarian*, *vegan*. One tap, no amounts.
 - **On our plate most weeks** (added 18 Dec 2026): tick and rank potatoes, rice, pasta, bread, sweet potato or pumpkin. No amounts.
 - **Does this look right?** (added 18 Dec 2026): after the estimate is shown as one concrete picture ("about 9 kg of vegetables a week, roughly two full shopping bags"): *less*, *about right*, *more*.
 - **Preserving (optional):** for foods that suit it, "we make…" (jam, chutney, passata or sauce, pickles, dried, frozen) with a rough number of jars or bags a year.
-- **Their own amounts** (added 18 Dec 2026, optional): kg a year for any food, used exactly and kept out of the season-end feedback; 0 leaves the food out. `answers.amounts`.
+- **Their own amounts** (added 18 Dec 2026; since 19 Dec asked in the foods question itself, not a separate kg-a-year card): used exactly and kept out of the season-end feedback; 0 leaves the food out. `answers.amounts`.
 - **Auto-calculate everything** (added 18 Dec 2026): on save, the plan is sized from the family (`whatYouNeed` autoPlan: aiming at as much as we can, capped per food by `usefulKg`).
 - **Eating out / away:** *mostly home* (default), *about half*, *often out*.
 
@@ -32,8 +32,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 3. **How we eat.** *Our usual* = the baseline. *Dietary guidelines* = scale each category up to the guideline serves (75 g veg, 150 g fruit per serve). *A bit more veg* = halfway.
 3a. **Diet style** (assumed multipliers, low confidence, to check against ABS and dietary survey figures): vegetables × 1.0 for *meat most days*, × 1.1 for *meat sometimes*, × 1.25 for *vegetarian*, × 1.35 for *vegan*. Vegetarian and vegan households also switch on a **legumes** group (dried beans, peas, broad beans, sweet corn), which the garden can supply and store.
 3b. **Starch on the plate.** Potatoes, sweet potato and pumpkin compete with rice, pasta and bread, which the garden can't supply. Each growable starch's need is its baseline × a factor from the ranking: ranked first × 1.5, ticked × 1, not ticked × 0.25 (assumed, to verify). A rice-and-pasta household therefore needs far fewer potatoes than a potatoes-most-nights one. This matters most for the crops that take the most space.
-4. **Only what they tick, but the total holds.** Families who don't eat broccoli eat other vegetables instead. Within each category (salad, cooking veg, roots and storage, fruit, herbs), the share of unticked foods moves to the ticked foods in proportion to their baseline, with a **transfer factor of 0.6**: not all of it moves, as some is replaced by bought or other food. Foods that can't be grown at the postcode (bananas in Hobart) keep their share and are shown as "buy".
-5. **Amount preference.** *a little* × 0.5, *some* × 1, *loads* × 1.75, then renormalise the category within ±25% of its total (loving tomatoes doesn't double your appetite).
+4. **Every food, unless they say 0** (changed 19 Dec 2026, ADR 0016). Each food in the baselines counts at the estimate from steps 1 to 3, or at the household's own amount where they gave one. A food set to 0 is left out, and **nothing moves to the other foods**: the running total under the list shows the effect. Someone who answers nothing eats every food at our estimate, so the family's year and Feed my family work from the first day. _A plan still answered with ticks keeps the old rule until its foods are changed: only ticked foods count, and the share of unticked foods moves to them in proportion to their baseline with a **transfer factor of 0.6**._ Foods that can't be grown at the postcode (bananas in Hobart) keep their share and are shown as "buy".
+5. **Amount preference** (plans still answered with ticks only). *a little* × 0.5, *some* × 1, *loads* × 1.75, then renormalise the category within ±25% of its total (loving tomatoes doesn't double your appetite).
 6. **Preserving.** Adds kg from a conversion table (data, sourced): fresh kg per jar or bag for each preserve type (for example, jam ≈ 0.5 kg fruit per 500 ml jar; passata ≈ 1.5–2 kg tomatoes per litre; numbers to verify). Preserving also spreads use across the year (step 7).
 7. **When in the year.** Weekly profile per food: flat by default; salads lean to summer, soups and roast veg to winter (a mild ±20% seasonal curve for the hemisphere). Storage crops (pumpkin, potato, onion, garlic, sweet potato) and preserves can cover weeks after harvest for their keeping time.
 8. **Output.** Per food: kg per year and per week as a range, plus totals per category and "% of what the family eats that the garden could grow". Feed my family compares this with the garden forecast week by week:
@@ -58,6 +58,8 @@ _18 Dec 2026: baselines added for peas, English spinach, rocket, bok choy, leek,
 
 - A single adult who ticks everything on *our usual* ≈ the national baseline.
 - Unticking half the vegetables raises the others but keeps the category total at 70–100% of before.
+- Someone who answers nothing eats every food at our estimate; a food at 0 is left out and the others don't change (ADR 0016).
+- Two lettuces a week is 41.6 kg a year at 400 g each, and reads back as 2; a ticked plan rewritten as amounts eats the same foods.
 - A toddler's estimate < an adult's < a teenage boy's.
 - *Loads* of tomatoes doesn't raise total vegetables by more than 25%.
 - Passata at 20 litres a year adds about 30–40 kg of tomatoes.
