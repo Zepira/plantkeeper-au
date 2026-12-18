@@ -2,7 +2,8 @@ import type { Want } from './arrange';
 import type { Household } from './checks';
 import type { Estimate } from './consumption';
 import { type ISODate, toDay } from './dates';
-import { MAX_CROPS, cropsAYear, groundCapM2, kgPerUnit, nextStart, unitM2 } from './family';
+import { MAX_CROPS, cropsAYear, groundCapM2, kgPerUnit, nextStart, unitM2, usefulKg } from './family';
+import type { Keeping } from './answers';
 import type { Area, Garden } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds } from './placing';
 import { type Planting, inGround } from './plantings';
@@ -145,6 +146,8 @@ export interface NeedInput {
   where: Where;
   /** Rough space, m² (null when not sure). */
   spaceM2: number | null;
+  /** How the household keeps food: given, each food is sized by its job (no more than can be eaten or kept). */
+  keeping?: Keeping;
 }
 
 /** What you need for the foods the family eats: plantings, pots and beds, trimmed to the space when given. */
@@ -160,7 +163,9 @@ export function whatYouNeed(input: NeedInput): Proposal {
     const each = kgPerUnit(r);
     const crops = cropsAYear(r, climate);
     const cap = Math.max(1, Math.floor(Math.min(MAX_CROP_M2, groundCapM2(r, climate)) / unitM2(r)));
-    const count = each ? Math.min(cap, Math.max(1, Math.ceil((f.kgPerYear.typical * share) / each / crops))) : noFigureCount(r);
+    // Sized by job when we know how the house keeps food: a glut no one can store or preserve isn't worth growing.
+    const target = Math.min(f.kgPerYear.typical * share, input.keeping ? usefulKg(r, f.kgPerYear.typical, input.keeping, climate, today) : Infinity);
+    const count = each ? Math.min(cap, Math.max(1, Math.ceil(target / each / crops))) : noFigureCount(r);
     const line = lineFor(r, count, where, each, crops);
     if ('plantId' in line) lines.push(line); else dropped.push({ plantId: r.id, why: line.why });
   }

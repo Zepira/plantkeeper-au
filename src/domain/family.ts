@@ -1,7 +1,7 @@
 import { toEnginePlant } from './catalogue';
-import type { Keeping } from './answers';
+import { type Keeping, Keeping as KeepingSchema } from './answers';
 import type { Estimate, FeedbackLog } from './consumption';
-import { type Band, type FoodWeeks, runPantry } from './pantry';
+import { type Band, type FoodWeeks, keepsWeeksHere, runPantry } from './pantry';
 import { lifeOf } from './care';
 import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
 import { type Calibration, forecastPlanting } from './harvests';
@@ -451,4 +451,52 @@ export function runway(f: FoodPicture): { picked: number; lasts: number } | null
   let lasts = -1;
   f.pantry.fromStore.forEach((x, k) => { if (x + f.pantry!.fromPreserves[k] > 0.01) lasts = k; });
   return picked >= 0 && lasts > picked ? { picked, lasts } : null;
+}
+
+/* ---------- Sizing by job, and a cap with a reason (PANTRY-MODEL step 6) ---------- */
+
+/** Weeks of cooked use a household that preserves a crop can expect from its jars or freezer (assumed: half a year). */
+export const PRESERVED_WEEKS = 26;
+
+/**
+ * The most of a food worth growing in a year, kg, by its job: what's eaten while it's picked (its crops' picking
+ * weeks, plus any weeks it can wait in the ground), plus what keeps (its best store this house has, at this postcode),
+ * plus, if this house puts it by, about half a year of the cooked share. Never more than the family eats in a year.
+ */
+export function usefulKg(r: PlantRecord, kgPerYear: number, keeping: Keeping, climate: Climate, today: ISODate): number {
+  const weekly = kgPerYear / 52;
+  const fresh = r.harvest.pickWeeks * cropsAYear(r, climate) + (r.harvest.holdsWeeks ?? 0);
+  const start = nextStart(r, climate, today);
+  const pickWeek = start ? Math.floor(weekOf(start) + r.harvest.daysToFirstPick / 7) % 52 : 0;
+  const stores = (r.harvest.stores ?? []).filter(s => s.where === 'fridge' || keeping.coolSpot !== 'none');
+  const kept = Math.max(0, ...stores.map(s => keepsWeeksHere(s, climate, pickWeek, 'typical')));
+  const putBy = (r.harvest.preserves ?? []).some(p => keeping.putBy.includes(p.how === 'pickle' ? 'bottle' : p.how));
+  const useful = weekly * (fresh + kept) + (putBy ? weekly * (r.kitchen.cookedShare ?? 1) * PRESERVED_WEEKS : 0);
+  return Math.min(kgPerYear, useful);
+}
+
+export interface TooMuch {
+  plantId: string;
+  /** Kg spare over the year (nowhere to go: not eaten, kept or preserved). */
+  spareKg: number;
+  /** Plantings now (in the ground from today), and about how many would do. */
+  have: number;
+  enough: number;
+}
+
+/** Plantings past what the family eats or keeps: spare of at least TOO_MUCH_KG and half again the need. */
+export const TOO_MUCH_KG = 5;
+export function tooMuch(p: FamilyPicture, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, today: ISODate, keeping: Keeping = KeepingSchema.parse({})): TooMuch[] {
+  const growing = inGroundFrom(plantings, records, climate, today);
+  return p.foods.flatMap(f => {
+    const spare = f.pantry ? f.pantry.surplus.reduce((a, b) => a + b, 0) : f.surplusKg;
+    const have = growing[f.id] ?? 0;
+    if (!have || spare < Math.max(TOO_MUCH_KG, f.needKg * 0.5)) return [];
+    // Enough: the share of what's grown that the family could eat or keep in a year (usefulKg, by its job).
+    const grown = f.supply.typical.reduce((a, b) => a + b, 0);
+    const r = records[f.id];
+    const worth = r ? usefulKg(r, f.needKg, keeping, climate, today) : grown - spare;
+    const enough = grown > 0 ? Math.max(1, Math.ceil(have * Math.min(1, worth / grown))) : have;
+    return enough < have ? [{ plantId: f.id, spareKg: spare, have, enough }] : [];
+  }).sort((a, b) => b.spareKg - a.spareKg);
 }

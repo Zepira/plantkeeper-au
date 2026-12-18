@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import type { Keeping } from '../domain/answers';
 import { Text, View } from 'react-native';
 
 import type { Estimate } from '../domain/consumption';
@@ -46,6 +47,8 @@ function summary(p: Proposal): string {
 
 export function WhatYouNeed(props: {
   estimate: Estimate | null; records: Record<string, PlantRecord>; climate: Climate | null; today: ISODate;
+  /** How the household keeps food: sizes each food by its job. */
+  keeping?: Keeping;
   /** The welcome's space answer, for the starting choice. */
   space: 'pots' | 'beds' | 'backyard' | 'big yard';
   onFoods: () => void; onBack: () => void;
@@ -58,8 +61,8 @@ export function WhatYouNeed(props: {
   const [where, setWhere] = useState<Where>(props.space === 'pots' ? 'pots' : props.space === 'beds' ? 'beds' : 'mix');
   const [space, setSpace] = useState<number | null>(props.space === 'pots' ? 4 : null);
   const [added, setAdded] = useState<string | null>(null);
-  const proposal = useMemo(() => (estimate && climate ? whatYouNeed({ estimate, records, climate, today: props.today, ambition, where, spaceM2: space }) : null),
-    [estimate, climate, records, props.today, ambition, where, space]);
+  const proposal = useMemo(() => (estimate && climate ? whatYouNeed({ estimate, records, climate, today: props.today, ambition, where, spaceM2: space, keeping: props.keeping }) : null),
+    [estimate, climate, records, props.today, ambition, where, space, props.keeping]);
   const nameOf = (id: string) => records[id]?.identity.names.au ?? id;
   const line = (l: NeedLine) => (
     <View key={l.plantId} style={{ gap: 2, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>

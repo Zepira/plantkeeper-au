@@ -18,7 +18,7 @@ import { autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
-import { feedMyFamily, feedbackDue, gapExtras } from './src/domain/family';
+import { feedMyFamily, feedbackDue, gapExtras, tooMuch } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
@@ -412,9 +412,11 @@ export default function App() {
     const pots = kinds.some(k => k === 'pot garden' || k === 'pot' || k === 'bag' || k === 'box');
     const beds = kinds.some(k => k === 'bed' || k === 'plot');
     const where = pots && beds ? 'mix' : pots ? 'pots' : 'beds';
-    const prop = whatYouNeed({ estimate: family.estimate, records: recordsById, climate, today: todayISO(), ambition, where, spaceM2: null });
+    const prop = whatYouNeed({ estimate: family.estimate, records: recordsById, climate, today: todayISO(), ambition, where, spaceM2: null, keeping: answers.keeping });
     return prop.lines.flatMap(l => (recordsById[l.plantId] ? [{ record: recordsById[l.plantId], count: l.count, kgYear: l.kgYear, why: l.why }] : []));
-  }, [family, climate, current, recordsById, ambition]);
+  }, [family, climate, current, recordsById, ambition, answers.keeping]);
+  // Plan health (PANTRY-MODEL step 6): crops grown past what the family eats or keeps.
+  const overgrown = useMemo(() => (familyPicture && climate ? tooMuch(familyPicture, gardenPlantings, recordsById, climate, todayISO(), answers.keeping) : []), [familyPicture, climate, gardenPlantings, recordsById, answers.keeping]);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
     : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);
@@ -568,7 +570,7 @@ export default function App() {
   const mapEl = (g: Garden, purpose: 'layout' | 'plan') => (
         <GardenMap key={`${g.id}-${purpose}-${plan.mapPlant ? 'plant' : 'draw'}`} garden={g} purpose={purpose}
           onSwitch={() => go(purpose === 'plan' ? 'map' : climate ? 'plan' : 'setup')}
-          planner={purpose === 'plan' ? { suggested, ambition, onAmbition: setAmbition, onAccept: (id, n) => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: n } })) } : undefined} save={saveGarden} onBack={() => go(purpose === 'plan' ? 'today' : 'gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
+          planner={purpose === 'plan' ? { suggested, ambition, tooMuch: overgrown, onAmbition: setAmbition, onAccept: (id, n) => setPlan(p => ({ ...p, selected: p.selected.includes(id) ? p.selected : [...p.selected, id], counts: { ...p.counts, [id]: n } })) } : undefined} save={saveGarden} onBack={() => go(purpose === 'plan' ? 'today' : 'gardens')} layoutAreaId={layoutArea?.id} plantsIn={miniPlants} casters={casters} lat={climate?.lat}
           onPlan={(areaId, fromPlanting) => setPlan(p => ({ ...p, areaId, mapPlant: !!fromPlanting, view: climate ? 'area' : 'setup' }))}
           renderBed={climate && plantings?.gardenId === g.id ? (areaId, back) => (g.areas[areaId] ? bedEditor(g.areas[areaId], back, true) : null) : undefined} startPlanting={plan.mapPlant}
           desk={desk} plantsAt={plantsAt} catalogue={records}
@@ -624,7 +626,7 @@ export default function App() {
       break;
     }
     case 'need':
-      screen = <WhatYouNeed estimate={family?.estimate ?? null} records={recordsById} climate={climate} today={todayISO()} space={answers.space}
+      screen = <WhatYouNeed estimate={family?.estimate ?? null} records={recordsById} climate={climate} today={todayISO()} space={answers.space} keeping={answers.keeping}
         onFoods={() => go('settings')} onBack={() => go(current ? 'plan' : 'start')} making={making} onMake={makeMyGarden}
         spare={current && climate && familyPicture && Object.values(current.areas).some(a => a.kind === 'pot garden') ? {
           gardenName: current.name,
@@ -726,7 +728,7 @@ export default function App() {
       ) : redirect('start');
       break;
     case 'family':
-      screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={Object.keys(answers.foods).length}
+      screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={Object.keys(answers.foods).length} tooMuch={overgrown} share={answers.keeping.share}
         household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}
         onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open} />;
       break;

@@ -4,7 +4,7 @@ import Svg, { Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { CaretDown, CaretUp, Leaf, ShareNetwork, UsersThree } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
-import { type FamilyPicture, runway, yearSummary } from '../domain/family';
+import { type FamilyPicture, type TooMuch, runway, yearSummary } from '../domain/family';
 import { weightWords } from '../domain/harvests';
 import type { PlantRecord } from '../domain/schema';
 import { PlantGlyph } from './icons';
@@ -36,6 +36,10 @@ export function coverageWords(c: { low: number; typical: number }, beginner: boo
 export function FeedFamily(props: {
   picture: FamilyPicture | null; records: Record<string, PlantRecord>; beginner: boolean;
   household: { people: number; assumed: boolean }; ticked: number;
+  /** Plan health: crops grown past what's eaten or kept, with about how many would do. */
+  tooMuch?: TooMuch[];
+  /** They share or swap spare food (the wording for spare). */
+  share?: boolean;
   onSettings: () => void; onBack: () => void; onOpen: (plantId: string) => void;
 }) {
   const p = props.picture;
@@ -114,9 +118,15 @@ export function FeedFamily(props: {
               {p.foods.filter(f => f.surplusKg > 0).sort((a, b) => b.surplusKg - a.surplusKg).map(f => {
                 const first = p.weeks[f.surplusWeeks[0]]?.start, last = p.weeks[f.surplusWeeks[f.surplusWeeks.length - 1]]?.start;
                 const when = first && last ? (monthOf(first) === monthOf(last) ? ` in ${monthOf(first)}` : `, mostly ${monthOf(first)}–${monthOf(last)}`) : '';
-                return <Text key={f.id} style={text.body}><Text style={text.strong}>{nameOf(f.id)}: </Text>about {weightWords(f.surplusKg * 1000)} extra{when}.</Text>;
+                const less = props.tooMuch?.find(t => t.plantId === f.id);
+                return (
+                  <Text key={f.id} style={text.body}>
+                    <Text style={text.strong}>{nameOf(f.id)}: </Text>about {weightWords(f.surplusKg * 1000)} extra{when}.
+                    {less ? ` About ${less.enough} ${less.enough === 1 ? 'planting' : 'plantings'} would do instead of ${less.have}.` : ''}
+                  </Text>
+                );
               })}
-              <Text style={text.small}>Share it, swap it with friends, or preserve it. Staggering plantings (on the Plan page) spreads a glut out.</Text>
+              <Text style={text.small}>{props.share === false ? 'Grow less of it, freeze or bottle more (Settings › About us), or compost it.' : 'Share it, swap it with friends, or put more by.'} Staggering plantings spreads a glut out.</Text>
             </Card>
           )}
 

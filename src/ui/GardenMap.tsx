@@ -42,7 +42,7 @@ import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
 import { type SeasonResult, clearPlanned, planSeason } from '../domain/planYear';
-import { gapWants } from '../domain/family';
+import { type TooMuch, gapWants } from '../domain/family';
 import { Confirm, Working, type WorkingState, nextPaint, workingClock } from './Loading';
 import { monthsShort, seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
@@ -155,7 +155,9 @@ export function GardenMap(props: {
   /** Layout: go to the planner. Plan: go to the layout. */
   onSwitch?: () => void;
   /** The planner: what's suggested for the family, how much of it to aim for, and adding a suggestion to the plan. */
-  planner?: { suggested: SuggestedRow[] | null; ambition: Ambition; onAmbition: (a: Ambition) => void; onAccept: (id: string, count: number) => void };
+  planner?: { suggested: SuggestedRow[] | null; ambition: Ambition; onAmbition: (a: Ambition) => void; onAccept: (id: string, count: number) => void;
+    /** Plan health: crops grown past what the family eats or keeps (family.ts tooMuch). */
+    tooMuch?: TooMuch[] };
   /** The plan image to trace over (ADR 0011): its URL once loaded, and storing or removing a picture. */
   planImage?: { url: string | null; pick: () => Promise<{ path: string; pxW: number; pxH: number } | null>; remove: (path: string) => void };
 }) {
@@ -1048,6 +1050,8 @@ export function GardenMap(props: {
   const lists = useMemo(() => (place && isPlanner ? monthLists(drawn, place.input.plantings, place.input.records, place.input.climate, from, place.today) : null), [place, isPlanner, drawn, from]);
   const plannerPanel = place ? (
     <PlannerPanel monthLabel={monthLabel} month={from} rows={plannerPanelRows} armed={armed} onArm={setArmed}
+      tooMuch={(props.planner?.tooMuch ?? []).map(t => ({ ...t, name: place.input.records[t.plantId]?.identity.names.au ?? t.plantId }))}
+      onSetCount2={(id, n) => props.onSetCount?.(id, n)}
       onSetCount={(id, n) => props.onSetCount?.(id, n)}
       suggested={suggested} ambition={props.planner?.ambition ?? 'half'} onAmbition={a => props.planner?.onAmbition(a)}
       onAccept={(id, n) => props.planner?.onAccept(id, n)}

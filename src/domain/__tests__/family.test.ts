@@ -4,7 +4,7 @@ import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
-import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, runway, yearSummary, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
+import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, runway, tooMuch, usefulKg, yearSummary, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -192,5 +192,26 @@ describe('the year in sentences', () => {
     const r = runway(p.foods.find(f => f.id === 'pumpkin')!);
     expect(r).not.toBeNull();
     expect(r!.lasts).toBeGreaterThan(r!.picked);
+  });
+});
+
+describe('sizing by job and a cap with a reason (step 6)', () => {
+  it('grows no more of a glut than the family eats while it crops, keeps, or puts by', () => {
+    const tomato = records.tomato;
+    const year = 40;
+    const none = usefulKg(tomato, year, Keeping.parse({ putBy: [] }), MELB, TODAY);
+    const freezes = usefulKg(tomato, year, Keeping.parse({ putBy: ['freeze'] }), MELB, TODAY);
+    expect(none).toBeLessThan(year);
+    expect(freezes).toBeGreaterThan(none);
+    expect(freezes).toBeLessThanOrEqual(year);
+  });
+  it('names a crop grown well past what is eaten or kept, with about how many would do', () => {
+    const lots = [at('zucchini', TODAY, 'z', 12)];
+    const est = estimateConsumption(Answers.parse({ foods: { zucchini: 'some' } }), MODEL_DATA, 2);
+    const p = feedMyFamily({ estimate: est, plantings: lots, records, climate: MELB, today: TODAY, keeping: Keeping.parse({}) });
+    const t = tooMuch(p, lots, records, MELB, TODAY);
+    expect(t[0].plantId).toBe('zucchini');
+    expect(t[0].enough).toBeLessThan(t[0].have);
+    expect(t[0].spareKg).toBeGreaterThan(5);
   });
 });
