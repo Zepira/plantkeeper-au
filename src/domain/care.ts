@@ -69,8 +69,30 @@ interface Life {
   end: ISODate | null;
 }
 
+/**
+ * lifeOf is pure and costly (it steps the climate week by week), and the planners ask for the same planting's life
+ * thousands of times while they place plants. Results are kept per plant record and climate (by identity) and per
+ * planting's timing, so a repeat is a lookup. Callers must not change the result.
+ */
+const lifeCache = new WeakMap<PlantRecord, WeakMap<Climate, Map<string, Life>>>();
+const LIFE_CACHE_MAX = 20000;
+
 /** The planting's life events, up to `until`. */
 export function lifeOf(planting: Planting, plant: PlantRecord, climate: Climate, until: ISODate): Life {
+  let byClimate = lifeCache.get(plant);
+  if (!byClimate) { byClimate = new WeakMap(); lifeCache.set(plant, byClimate); }
+  let byKey = byClimate.get(climate);
+  if (!byKey) { byKey = new Map(); byClimate.set(climate, byKey); }
+  const key = `${planting.method}|${planting.plantedOn}|${planting.sownOn ?? ''}|${until}`;
+  const hit = byKey.get(key);
+  if (hit) return hit;
+  const life = lifeOfUncached(planting, plant, climate, until);
+  if (byKey.size >= LIFE_CACHE_MAX) byKey.clear();
+  byKey.set(key, life);
+  return life;
+}
+
+function lifeOfUncached(planting: Planting, plant: PlantRecord, climate: Climate, until: ISODate): Life {
   const engine = toEnginePlant(plant);
   const method = plant.start.methods.find(m => m.method === planting.method);
   const sow = planting.method === 'punnet seed'

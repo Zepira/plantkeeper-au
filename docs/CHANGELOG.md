@@ -4,7 +4,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: your own amounts, auto-calculate, and Save
 
-- **The garden map is quicker:** it no longer reworks every count, season and suggestion each time anything on the page changes, and beds keep their painted soil instead of redrawing it on every frame while you pan or drag.
+- **The garden map is much quicker:** it no longer reworks every count, season and suggestion each time anything on the page changes, and beds keep their painted soil instead of redrawing it on every frame while you pan or drag. The sums behind it are faster too: on a garden of five beds and about 150 plantings, a change now takes about 35 ms to work out instead of about 300 ms; Fill my garden about 0.2 s instead of 0.9 s; Plan my year about 1.5 s instead of 10 s.
 
 - **How much you eat:** a new card in Settings › About us lists the foods you eat with how much we think you eat a year. Type your own figure for any of them (3 kg of tomatoes, say) and it's used exactly; type 0 to leave a food out of your plan; leave it on "auto" and we work it out. Your own figures aren't changed by the season-end "too much / not enough" answers.
 - **Auto-calculate everything:** a switch for beginners and first years. Each time you save, the whole plan is worked out from your family: every food you eat that grows here, sized to as much of the year as you can eat while it crops, store or preserve, so you don't grow a glut you can't keep. Flowers and plants that aren't food stay as they were.

@@ -29,7 +29,20 @@ export function atWeek(monthly: number[], week: number): number {
 }
 
 export interface WeekClimate { mean: number; min: number; max: number; frostPerWeek: number; muggy: boolean }
+/** weekClimate is asked for the same climate and week over and over while planning: kept per climate (by identity). */
+const weekCache = new WeakMap<Climate, Map<number, WeekClimate>>();
 export function weekClimate(c: Climate, week: number): WeekClimate {
+  let byWeek = weekCache.get(c);
+  if (!byWeek) { byWeek = new Map(); weekCache.set(c, byWeek); }
+  const hit = byWeek.get(week);
+  if (hit) return hit;
+  const out = weekClimateUncached(c, week);
+  if (byWeek.size > 20000) byWeek.clear();
+  byWeek.set(week, out);
+  return out;
+}
+
+function weekClimateUncached(c: Climate, week: number): WeekClimate {
   const frostPerDay = c.frostDays.map((n, m) => n / DAYS[m]);
   return {
     mean: (atWeek(c.tmin, week) + atWeek(c.tmax, week)) / 2,
