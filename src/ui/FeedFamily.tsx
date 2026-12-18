@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { Line, Path, Rect, Text as SvgText } from 'react-native-svg';
-import { CaretDown, CaretUp, Leaf, ShareNetwork, UsersThree } from 'phosphor-react-native';
+import { ArrowCounterClockwise, CaretDown, CaretUp, Leaf, Scales, ShareNetwork, UsersThree } from 'phosphor-react-native';
 
 import type { ISODate } from '../domain/dates';
+import type { Idea } from '../domain/evenOut';
 import { type FamilyPicture, type TooMuch, runway, yearSummary } from '../domain/family';
 import { weightWords } from '../domain/harvests';
 import type { PlantRecord } from '../domain/schema';
@@ -41,6 +42,8 @@ export function FeedFamily(props: {
   /** They share or swap spare food (the wording for spare). */
   share?: boolean;
   onSettings: () => void; onBack: () => void; onOpen: (plantId: string) => void;
+  /** Even it out: work out ideas that cover more of the year (slow on a big garden), make one, take it back. */
+  onEvenOut?: () => Idea[]; onApply?: (idea: Idea) => void; onUndo?: () => void;
 }) {
   const p = props.picture;
   const nameOf = (id: string) => props.records[id]?.identity.names.au ?? id;
@@ -81,6 +84,8 @@ export function FeedFamily(props: {
             <Chart picture={p} nameOf={nameOf} />
             <YearWords picture={p} />
           </Card>
+
+          {props.onEvenOut && <EvenItOut picture={p} nameOf={nameOf} onEvenOut={props.onEvenOut} onApply={props.onApply} onUndo={props.onUndo} />}
 
           {(p.suggestions.length > 0 || p.outOfSeason.length > 0) && (
             <Card>
@@ -296,6 +301,65 @@ function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: strin
 }
 
 /** The year in three plain sentences under the chart. */
+/**
+ * Even it out (PANTRY-MODEL step 3): on a tap, a few changes to the plan ranked by weeks of the year covered, each
+ * with the chart before and after, and "Do this". Worked out on demand: each idea reruns the whole year.
+ */
+function EvenItOut(props: { picture: FamilyPicture; nameOf: (id: string) => string; onEvenOut: () => Idea[]; onApply?: (idea: Idea) => void; onUndo?: () => void }) {
+  const [ideas, setIdeas] = useState<Idea[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState<number | null>(0);
+  const [done, setDone] = useState<string | null>(null);
+  const work = () => {
+    setBusy(true); setDone(null);
+    // Let the screen show "Working it out" before the sums start.
+    setTimeout(() => { setIdeas(props.onEvenOut()); setOpen(0); setBusy(false); }, 30);
+  };
+  return (
+    <Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Scales size={20} color={T.green} /><Text style={text.h2} accessibilityRole="header">Even it out</Text></View>
+      <Text style={text.body}>Ideas to spread your harvest over more of the year: stagger a glut, swap some of it for a crop that fills the lean months, or add one that stands in the ground until you need it.</Text>
+      {done && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <Text style={[text.body, { flex: 1 }]}>Done: {done}. It's in your plan on Grow.</Text>
+          {props.onUndo && (
+            <Pressable onPress={() => { props.onUndo!(); setDone(null); }} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44 }}>
+              <ArrowCounterClockwise size={16} color={T.green} /><Text style={[text.strong, { color: T.green }]}>Undo</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
+      {!ideas && <Button label={busy ? 'Working it out…' : 'Find ideas'} onPress={busy ? () => undefined : work} />}
+      {ideas && !ideas.length && <Text style={text.muted}>Nothing we tried covers more of the year: there may be no room, or nothing the family eats grows in the lean months here.</Text>}
+      {ideas?.map((i, k) => (
+        <View key={i.title} style={{ gap: 6, paddingTop: 10, borderTopWidth: 1, borderColor: T.hair }}>
+          <Pressable onPress={() => setOpen(open === k ? null : k)} accessibilityRole="button" accessibilityState={{ expanded: open === k }} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
+            <PlantGlyph id={i.plantIds[i.plantIds.length - 1]} size={18} color={T.green} />
+            <View style={{ flex: 1 }}>
+              <Text style={text.strong}>{i.title}</Text>
+              <Text style={text.small}>
+                {i.weeks.after > i.weeks.before ? `Covers ${i.weeks.after - i.weeks.before} more ${i.weeks.after - i.weeks.before === 1 ? 'week' : 'weeks'} (${i.weeks.before} to ${i.weeks.after} of 52)` : `About ${weightWords(i.kgGained * 1000)} more eaten from the garden`}
+                {i.spareCut >= 1 ? `, ${weightWords(i.spareCut * 1000)} less going spare` : ''}
+              </Text>
+            </View>
+            {open === k ? <CaretUp size={18} color={T.ink} /> : <CaretDown size={18} color={T.ink} />}
+          </Pressable>
+          {open === k && (
+            <>
+              <Text style={text.body}>{i.detail}</Text>
+              <Text style={text.small}>Now</Text>
+              <Chart picture={props.picture} nameOf={props.nameOf} />
+              <Text style={text.small}>With this change</Text>
+              <Chart picture={i.after} nameOf={props.nameOf} />
+              {props.onApply && <Button label="Do this" onPress={() => { props.onApply!(i); setDone(i.title.toLowerCase()); setIdeas(null); }} />}
+            </>
+          )}
+        </View>
+      ))}
+    </Card>
+  );
+}
+
 function YearWords({ picture }: { picture: FamilyPicture }) {
   const y = yearSummary(picture);
   const monthAt = (k: number) => monthOf(picture.weeks[k].start);
