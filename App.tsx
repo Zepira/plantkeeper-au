@@ -14,7 +14,7 @@ import { SOURCES } from './src/data/sources';
 import learnJson from './src/data/learn.json';
 import tipsJson from './src/data/tips.json';
 import { type Answers, readAnswers, householdFor } from './src/domain/answers';
-import { autoArrange, wantsFromPlan } from './src/domain/arrange';
+import { type Want, autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
@@ -66,7 +66,7 @@ import { YourPlants } from './src/ui/YourPlants';
 import { Shed } from './src/ui/Shed';
 import { WhatYouNeed } from './src/ui/WhatYouNeed';
 import { Doors } from './src/ui/Doors';
-import { type Ambition, type Proposal, makeGarden, spareRoom, whatYouNeed } from './src/domain/whatYouNeed';
+import { type Ambition, type Proposal, autoPlan, makeGarden, spareRoom, whatYouNeed } from './src/domain/whatYouNeed';
 import { fillGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
 import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
@@ -221,7 +221,9 @@ export default function App() {
     if (!Object.keys(answers.foods).length) return null;
     const warmest = climate ? Array.from({ length: 52 }, (_, w) => weekClimate(climate, w).mean).reduce((b, v, w, a) => (v > a[b] ? w : b), 0) : 2;
     // M6: the family's season-end answers tune each food (model step 9).
-    const estimate = applyFeedback(estimateConsumption(answers, withVarieties(MODEL_DATA, own), warmest), readFeedback(plan.feedback));
+    // Their own figures (answers.amounts) are exact: season-end feedback doesn't rescale them.
+    const feedback = Object.fromEntries(Object.entries(readFeedback(plan.feedback)).filter(([food]) => answers.amounts[food] == null));
+    const estimate = applyFeedback(estimateConsumption(answers, withVarieties(MODEL_DATA, own), warmest), feedback);
     return { estimate, names: Object.fromEntries(records.map(r => [r.id, r.identity.names.au])), people: householdFor(answers).people.length };
   }, [answers, climate, own, records, plan.feedback]);
 
@@ -406,17 +408,37 @@ export default function App() {
   const wants = useMemo(() => wantsFromPlan(plan.selected, plan.counts), [plan.selected, plan.counts]);
   // The planner's suggestions (ADR 0013): what the family eats, as plants, for how much of it to grow.
   const [ambition, setAmbition] = useState<Ambition>('half');
-  const suggested = useMemo(() => {
-    if (!family || !climate || !current) return null;
-    const kinds = Object.values(current.areas).map(a => a.kind);
+  // Beds, pots or both: all the suggestions need from the garden, so moving a bed doesn't recompute them.
+  const gardenWhere = useMemo(() => {
+    const kinds = Object.values(current?.areas ?? {}).map(a => a.kind);
     const pots = kinds.some(k => k === 'pot garden' || k === 'pot' || k === 'bag' || k === 'box');
     const beds = kinds.some(k => k === 'bed' || k === 'plot');
-    const where = pots && beds ? 'mix' : pots ? 'pots' : 'beds';
+    return pots && beds ? 'mix' : pots ? 'pots' : 'beds';
+  }, [current?.areas]);
+  const where = gardenWhere;
+  const hasGarden = !!current;
+  const suggested = useMemo(() => {
+    if (!family || !climate || !hasGarden) return null;
     const prop = whatYouNeed({ estimate: family.estimate, records: recordsById, climate, today: todayISO(), ambition, where, spaceM2: null, keeping: answers.keeping });
     return prop.lines.flatMap(l => (recordsById[l.plantId] ? [{ record: recordsById[l.plantId], count: l.count, kgYear: l.kgYear, why: l.why }] : []));
-  }, [family, climate, current, recordsById, ambition, answers.keeping]);
+  }, [family, climate, hasGarden, recordsById, ambition, answers.keeping, where]);
   // Plan health (PANTRY-MODEL step 6): crops grown past what the family eats or keeps.
   const overgrown = useMemo(() => (familyPicture && climate ? tooMuch(familyPicture, gardenPlantings, recordsById, climate, todayISO(), answers.keeping) : []), [familyPicture, climate, gardenPlantings, recordsById, answers.keeping]);
+  // What the garden map plans with, made once per change (not on every render): the map's heavy sums key on it.
+  const placeSetPlantings = useCallback((list: Planting[]) => { if (currentId) changePlantings(currentId, list); }, [currentId, changePlantings]);
+  const placeChoose = useCallback(() => setPlan(p => ({ ...p, view: 'plan', mapPlant: false })), []);
+  const placeGrow = useCallback((grown: Want[]) => setPlan(p => ({
+    ...p, selected: [...new Set([...p.selected, ...grown.map(w => w.plantId)])],
+    counts: { ...p.counts, ...Object.fromEntries(grown.map(w => [w.plantId, Math.max(p.counts[w.plantId] ?? 0, w.count)])) },
+  })), []);
+  const placeGaps = useMemo(() => (familyPicture ? gapExtras(familyPicture, recordsById) : undefined), [familyPicture, recordsById]);
+  const stagger = plan.stagger !== false;
+  const mapPlace = useMemo(() => (climate && currentId && plantings?.gardenId === currentId ? {
+    input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger },
+    // placeSetPlantings touches refs only when the map calls it (on a drop or a fill), never during render.
+    // eslint-disable-next-line react-hooks/refs
+    wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow,
+  } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow]);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
     : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);
@@ -493,6 +515,23 @@ export default function App() {
   const update = useCallback((patch: Partial<Local>) => setPlan(p => ({ ...p, ...patch })), []);
   const setAnswers = useCallback((patch: Partial<Answers>) => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), ...patch } })), []);
   const go = useCallback((view: Screen) => setPlan(p => ({ ...p, view, mapPlant: false })), []);
+  /**
+   * Settings › About us saves here, all at once. With "auto-calculate everything" on, the plan's plants and counts are
+   * worked out again from the new answers (whatYouNeed's autoPlan: as much of the year as the house can eat, store or
+   * preserve); plants that aren't foods stay as they were.
+   */
+  const saveAnswers = useCallback((next: Answers) => setPlan(p => {
+    if (!next.autoPlan || !climate) return { ...p, answers: next };
+    const warmest = Array.from({ length: 52 }, (_, w) => weekClimate(climate, w).mean).reduce((b, v, w, a) => (v > a[b] ? w : b), 0);
+    const feedback = Object.fromEntries(Object.entries(readFeedback(p.feedback)).filter(([food]) => next.amounts[food] == null));
+    const estimate = applyFeedback(estimateConsumption(next, withVarieties(MODEL_DATA, own), warmest), feedback);
+    const kinds = Object.values(current?.areas ?? {}).map(a => a.kind);
+    const pots = kinds.some(k => k === 'pot garden' || k === 'pot' || k === 'bag' || k === 'box');
+    const beds = kinds.some(k => k === 'bed' || k === 'plot');
+    const where = pots && beds ? 'mix' : pots ? 'pots' : 'beds';
+    const sized = autoPlan({ estimate, records: recordsById, climate, today: todayISO(), where, keeping: next.keeping }, { selected: p.selected, counts: p.counts });
+    return { ...p, answers: next, ...sized };
+  }), [climate, own, current, recordsById]);
   const { width: winWidth } = useWindowDimensions();
   const desk = winWidth >= DESK_MIN_W;
   const open = useCallback((id: string) => setPlan(p => ({ ...p, view: 'detail', detail: id, back: p.view === 'detail' ? p.back : p.view })), []);
@@ -586,15 +625,7 @@ export default function App() {
             },
             remove: path => { repository.deletePlanImage(path).catch(() => undefined); },
           } : undefined}
-          place={climate && plantings?.gardenId === g.id ? {
-            input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
-            wants, today, setPlantings: list => changePlantings(g.id, list), onChoose: () => go('plan'),
-            gaps: familyPicture && g.id === current?.id ? gapExtras(familyPicture, recordsById) : undefined,
-            onGrow: grown => setPlan(p => ({
-              ...p, selected: [...new Set([...p.selected, ...grown.map(w => w.plantId)])],
-              counts: { ...p.counts, ...Object.fromEntries(grown.map(w => [w.plantId, Math.max(p.counts[w.plantId] ?? 0, w.count)])) },
-            })),
-          } : undefined} />
+          place={g.id === current?.id ? mapPlace : undefined} />
   );
   let screen: React.ReactNode;
   const redirect = (to: Screen) => <Redirect key={`to-${to}`} onGo={() => setPlan(p => ({ ...p, view: to }))} />;
@@ -644,7 +675,7 @@ export default function App() {
         } : undefined} />;
       break;
     case 'settings':
-      screen = <Settings answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
+      screen = <Settings key={JSON.stringify(answers)} answers={answers} onSave={saveAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         prices={plan.prices ?? {}} setPrices={(prices: Prices) => update({ prices })} today={today} family={family} ownCount={own.length}
         onBack={() => go('start')} onYourPlants={() => go('plants')} onWelcome={() => go('welcome')}
         onDeleteAccount={firebaseReady && user ? () => go('delete') : undefined} />;

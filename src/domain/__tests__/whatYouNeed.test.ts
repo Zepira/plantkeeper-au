@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import type { Estimate } from '../consumption';
 import { insideArea } from '../plantings';
-import { BED_MAX_L, bedsFor, cropsAYear, kgPerUnit, makeGarden, spareRoom, whatYouNeed } from '../whatYouNeed';
+import { BED_MAX_L, autoPlan, bedsFor, cropsAYear, kgPerUnit, makeGarden, spareRoom, whatYouNeed } from '../whatYouNeed';
+import { Keeping } from '../answers';
 import { climateOf } from './climates';
 
 const MELB = climateOf('3000');
@@ -100,5 +101,19 @@ describe('what you need', () => {
     expect(spare.picks[0].plantId).toBe('potato');
     expect(spare.picks.every(x => x.pots >= 1 && x.pots <= 4)).toBe(true);
     expect(spareRoom(garden, plantings, records, MELB, today, []).picks).toEqual([]);
+  });
+});
+
+describe('auto-calculate everything', () => {
+  it('sizes every food from the family, keeps non-food plants, and grows no more than the house can eat or keep', () => {
+    const big = estimate({ tomato: 400, lettuce: 20 });
+    const keeping = Keeping.parse({ putBy: [] });
+    const out = autoPlan({ estimate: big, records, climate: MELB, today, where: 'beds', keeping }, { selected: ['marigold', 'tomato'], counts: { marigold: 3, tomato: 99 } });
+    expect(out.selected).toContain('marigold');
+    expect(out.counts.marigold).toBe(3);
+    // 400 kg of tomatoes a year with nowhere to keep them: far fewer plants than 400 kg needs.
+    const all = Math.ceil(400 / kgPerUnit(records.tomato)! / cropsAYear(records.tomato, MELB));
+    expect(out.counts.tomato).toBeLessThan(all);
+    expect(out.counts.tomato).not.toBe(99);
   });
 });

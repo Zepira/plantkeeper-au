@@ -25,7 +25,8 @@ export function rimCm(a: Area, m: Material): number {
 }
 
 /** The soil texture over an area's box (w × h px at s px a cm), clipped to an outline when one is given. */
-export function SoilLayer({ w, h, s, id, clip }: { w: number; h: number; s: number; id: string; clip?: string }) {
+/** Memoised: panning moves the area, not its soil, so the hundreds of marks aren't redrawn on every frame. */
+export const SoilLayer = React.memo(function SoilLayer({ w, h, s, id, clip }: { w: number; h: number; s: number; id: string; clip?: string }) {
   const wCm = Math.round(w / s), hCm = Math.round(h / s);
   const marks = useMemo(() => soilMarks(id, wCm, hCm), [id, wCm, hCm]);
   if (w < 6 || h < 6) return null;
@@ -42,4 +43,4 @@ export function SoilLayer({ w, h, s, id, clip }: { w: number; h: number; s: numb
       </G>
     </Svg>
   );
-}
+});

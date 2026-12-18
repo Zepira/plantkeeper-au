@@ -1512,7 +1512,7 @@ function LayoutHelp({ hasBeds, onPlan }: { hasBeds: boolean; onPlan?: () => void
  * The bed's 10 cm grid (30 cm when zoomed far out), counted from the north-west corner of the box around it, as drops
  * snap to it. A bed drawn with the pen passes its outline (`clip`, an SVG path in the same pixels) to keep the lines in.
  */
-function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?: string; id?: string }) {
+const BedGrid = React.memo(function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?: string; id?: string }) {
   const step = 10 * s >= 8 ? 10 : 30;
   const px = step * s;
   if (px < 6) return null;
@@ -1528,7 +1528,7 @@ function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?
       </G>
     </Svg>
   );
-}
+});
 
 /** One plant on the planner: its sprite on a soft disc, faded and dashed while it's only planned (ADR 0013). */
 /** How much bigger than its space a plant's sticker is drawn: a little overlap reads as a full, growing bed. */
@@ -1566,7 +1566,8 @@ function PlantOnBed({ p, h, s }: { p: MiniPlant; h: Pt; s: number }) {
 /** Areas drawn as painted soil, with a rim or edge in what they're made of. */
 const SOILED: AreaKind[] = ['bed', 'plot', 'pot', 'box', 'bag'];
 
-function AreaView({ area, view, selected, clash, plants, fit, named, illustrate }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean; illustrate?: boolean }) {
+/** Memoised: while one area is dragged or a panel changes, the others keep their drawing. */
+const AreaView = React.memo(function AreaView({ area, view, selected, clash, plants, fit, named, illustrate }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean; illustrate?: boolean }) {
   const h = halfSize(area);
   const W = h.x * 2 * view.s, H = h.y * 2 * view.s;
   const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
@@ -1647,7 +1648,7 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
       )}
     </View>
   );
-}
+});
 
 /** Where the selected area's handles are, in map cm: its corners (or one on a circle's rim) and the turn knob above it. */
 function handlePoints(a: Area, s: number): [Handle | 'turn', Pt][] {

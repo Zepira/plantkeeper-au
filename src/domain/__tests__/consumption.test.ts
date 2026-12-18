@@ -147,3 +147,16 @@ describe('diet style, starches and the sanity check (steps 3a, 3b, 8a)', () => {
     for (const f of less.foods) expect(f.kgPerYear.typical).toBeCloseTo(right.foods.find(g => g.id === f.id)!.kgPerYear.typical * 0.75, 5);
   });
 });
+
+describe('their own amounts', () => {
+  const ALL_REAL = Object.fromEntries(MODEL_DATA.baselines.foods.map(f => [f.id, 'some' as const]));
+  it('uses their figure for a food, leaves out a 0, and still estimates the rest', () => {
+    const plain = estimateConsumption(ask({ foods: ALL_REAL }), MODEL_DATA);
+    const own = estimateConsumption(ask({ foods: ALL_REAL, amounts: { tomato: 3, potato: 0 } }), MODEL_DATA);
+    const tom = own.foods.find(f => f.id === 'tomato')!;
+    expect(tom.kgPerYear).toEqual({ low: 3, typical: 3, high: 3 });
+    expect(tom.weekly.reduce((a, b) => a + b, 0)).toBeCloseTo(3, 5);
+    expect(own.foods.some(f => f.id === 'potato')).toBe(false);
+    expect(own.foods.find(f => f.id === 'carrot')!.kgPerYear).toEqual(plain.foods.find(f => f.id === 'carrot')!.kgPerYear);
+  });
+});

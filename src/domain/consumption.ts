@@ -155,7 +155,10 @@ export function estimateConsumption(answers: Answers, data: ModelData, warmestWe
       // Step 6: preserving adds fresh kg.
       const made = answers.preserves[f.id] ?? {};
       const preserveKg = sum(Object.entries(made).map(([type, units]) => scale(data.preserves[type as PreserveType] ?? R0, units ?? 0)));
-      const kgPerYear = add(scale(kgYear(gDay), k), preserveKg);
+      // Their own figure, when they gave one, replaces the estimate (0 = leave it out of the plan).
+      const own = answers.amounts[f.id];
+      if (own === 0) continue;
+      const kgPerYear = own != null ? { low: own, typical: own, high: own } : add(scale(kgYear(gDay), k), preserveKg);
       foods.push({
         id: f.id, category: g, kgPerYear, kgPerWeek: scale(kgPerYear, 1 / 52), preserveKg,
         weekly: weeklyProfile(kgPerYear.typical, f.season ?? 'flat', warmestWeek),

@@ -244,3 +244,46 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
     </View>
   );
 }
+
+/**
+ * Settings only: their own figures for the foods they eat, kg a year. Each shows our estimate; a figure typed in
+ * replaces it (0 = don't plan any), blank goes back to the estimate. And "auto-calculate everything".
+ */
+export function AmountsQ({ answers, set, records }: QProps & { records: PlantRecord[] }) {
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const estimate = estimateConsumption({ ...answers, amounts: {} }, MODEL_DATA);
+  const ours = Object.fromEntries(estimate.foods.map(f => [f.id, f.kgPerYear.typical]));
+  const foods = records.filter(r => r.kitchen.foodGroup && (answers.foods[r.id] || answers.amounts[r.id] != null) && ours[r.id] != null);
+  const put = (id: string, v: string) => {
+    const amounts = { ...answers.amounts };
+    const n = Number(v.replace(',', '.'));
+    if (v.trim() === '' || Number.isNaN(n)) delete amounts[id]; else amounts[id] = Math.max(0, Math.min(2000, Math.round(n * 10) / 10));
+    set({ amounts });
+  };
+  return (
+    <View style={{ gap: 10 }}>
+      <Choice multi label="Auto-calculate everything" hint="Best for a first year: we size the whole plan from your family each time you save, as much of the year as you can eat, store or preserve."
+        on={answers.autoPlan} onPress={() => set({ autoPlan: !answers.autoPlan })} />
+      {foods.length === 0 ? <Text style={text.small}>Tick the foods your family eats (above) to see how much we think you eat.</Text> : (
+        <View style={{ gap: 2 }}>
+          <View style={{ flexDirection: 'row', gap: 8, paddingBottom: 4 }}>
+            <Text style={[text.small, { flex: 1 }]}>Food</Text>
+            <Text style={[text.small, { width: 90, textAlign: 'right' }]}>We think</Text>
+            <Text style={[text.small, { width: 96, textAlign: 'right' }]}>Your kg a year</Text>
+          </View>
+          {foods.map(r => (
+            <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4, borderTopWidth: 1, borderColor: T.hair }}>
+              <Text style={[text.body, { flex: 1 }]}>{r.identity.names.au}</Text>
+              <Text style={[text.body, { width: 90, textAlign: 'right', color: T.ink2 }]}>{ours[r.id] < 10 ? ours[r.id].toFixed(1) : Math.round(ours[r.id])} kg</Text>
+              <TextInput value={typed[r.id] ?? (answers.amounts[r.id] != null ? String(answers.amounts[r.id]) : '')} placeholder="auto"
+                placeholderTextColor={T.placeholder} inputMode="decimal" accessibilityLabel={`${r.identity.names.au}: your kg a year`}
+                onChangeText={v => { setTyped(t => ({ ...t, [r.id]: v })); put(r.id, v); }}
+                style={{ width: 96, minHeight: 40, borderRadius: 10, backgroundColor: T.tile, paddingHorizontal: 10, textAlign: 'right', fontFamily: F.sans, fontSize: 15, color: T.ink, outlineStyle: 'none' } as object} />
+            </View>
+          ))}
+          <Text style={text.small}>Leave a food on "auto" and we work it out; type 0 to leave it out of your plan.</Text>
+        </View>
+      )}
+    </View>
+  );
+}

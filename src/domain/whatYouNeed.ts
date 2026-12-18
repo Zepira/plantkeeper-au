@@ -305,3 +305,19 @@ export function spareRoom(garden: Garden, plantings: Planting[], records: Record
   }
   return { room, empty, picks };
 }
+
+/* ---------- Auto-calculate everything (Settings › About us) ---------- */
+
+/**
+ * The whole plan from the family's needs, for "auto-calculate everything": every food they eat that grows here, sized
+ * by its job (as much of the year as the house can eat while it crops, store or preserve: usefulKg), aiming at as much
+ * as we can. Plants in the plan that aren't foods (flowers, herbs with no figure) stay as they were.
+ */
+export function autoPlan(input: Omit<NeedInput, 'ambition' | 'spaceM2'>, current: { selected: string[]; counts: Record<string, number> }): { selected: string[]; counts: Record<string, number> } {
+  const p = whatYouNeed({ ...input, ambition: 'most', spaceM2: null });
+  const foods = new Set(input.estimate.foods.map(f => f.id));
+  const keep = current.selected.filter(id => !foods.has(id));
+  const counts: Record<string, number> = Object.fromEntries(keep.filter(id => current.counts[id] != null).map(id => [id, current.counts[id]]));
+  for (const l of p.lines) counts[l.plantId] = l.count;
+  return { selected: [...keep, ...p.lines.map(l => l.plantId)], counts };
+}

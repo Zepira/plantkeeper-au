@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: your own amounts, auto-calculate, and Save
+
+- **The garden map is quicker:** it no longer reworks every count, season and suggestion each time anything on the page changes, and beds keep their painted soil instead of redrawing it on every frame while you pan or drag.
+
+- **How much you eat:** a new card in Settings › About us lists the foods you eat with how much we think you eat a year. Type your own figure for any of them (3 kg of tomatoes, say) and it's used exactly; type 0 to leave a food out of your plan; leave it on "auto" and we work it out. Your own figures aren't changed by the season-end "too much / not enough" answers.
+- **Auto-calculate everything:** a switch for beginners and first years. Each time you save, the whole plan is worked out from your family: every food you eat that grows here, sized to as much of the year as you can eat while it crops, store or preserve, so you don't grow a glut you can't keep. Flowers and plants that aren't food stay as they were.
+- **Save:** About us now has a floating Save button. Changes wait until you press it, and your plan and your family's year are worked out once when you do. Leaving with unsaved changes asks whether to save them.
+
 ## Unreleased: plant counts that add up, new foods counted, where things will grow
 
 - **Fixed: plant counts that kept growing.** Your plan's numbers mean "this many growing at once", but Grow, Fill my garden and Plan my year counted every planting due in the coming year, so a year of successions read as all at once ("Basil 32 of 12"). Each Fill then saved even bigger counts. Now only plantings growing at the same time as a new one count. Counts already saved too high stay until you change them (the "Plan N" buttons under "More than you'll eat or keep" do it in one tap).

@@ -77,6 +77,10 @@ export const Answers = z.object({
   looks: z.enum(LOOKS).optional(),
   /** How we keep food, for the pantry (defaults: a shelf, a crisper, a freezer drawer, freezing only). */
   keeping: Keeping.default(Keeping.parse({})),
+  /** Their own figures, kg a year, by food: overrides the estimate (0 = we don't want to grow it). */
+  amounts: z.record(id, z.number().min(0).max(2000)).default({}),
+  /** Size the whole plan from the family's needs on each save (beginners, first years). */
+  autoPlan: z.boolean().default(false),
   /** Preserves they make: food id → type → units a year (jars, litres or bags). */
   preserves: z.record(id, z.partialRecord(z.enum(PRESERVES), z.number().min(0).max(500))).default({}),
   /** Set when the welcome flow was finished or skipped. */
