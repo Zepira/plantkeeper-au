@@ -7,8 +7,13 @@ _Drafted 12 Dec 2026. A guide that gets better each year, not a nutrition prescr
 - **Household:** people by age band (0–3, 4–8, 9–13, 14–18, adult, 70+), optional sex for the guideline serves, and an appetite slider (small, average, big eater).
 - **Foods we eat:** a tick list of foods built from the catalogue (plus their own plants). Each ticked food has an optional amount: *a little*, *some* (default), *loads*.
 - **How we eat now:** *our usual*, *a bit more veg* (default), or *dietary guidelines*.
+- **How we mostly eat** (added 18 Dec 2026): *meat most days* (default), *meat sometimes*, *vegetarian*, *vegan*. One tap, no amounts.
+- **On our plate most weeks** (added 18 Dec 2026): tick and rank potatoes, rice, pasta, bread, sweet potato or pumpkin. No amounts.
+- **Does this look right?** (added 18 Dec 2026): after the estimate is shown as one concrete picture ("about 9 kg of vegetables a week, roughly two full shopping bags"): *less*, *about right*, *more*.
 - **Preserving (optional):** for foods that suit it, "we make…" (jam, chutney, passata or sauce, pickles, dried, frozen) with a rough number of jars or bags a year.
 - **Eating out / away:** *mostly home* (default), *about half*, *often out*.
+
+We deliberately don't ask how much meat, bread, pasta or rice the family eats: people can't estimate it, it reads like a diet tracker, and it predicts vegetable use only loosely. The three questions added on 18 Dec capture the parts that do matter.
 
 ## The algorithm
 
@@ -21,6 +26,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
    - Retail figures miss home-grown produce, food service and waste, so they are a floor; the "high" case allows for that.
 2. **Person scaling.** Multiply by each person's share of an adult's vegetable and fruit serves from the Australian Dietary Guidelines table (e.g. a 4–8-year-old ≈ 4.5 ÷ 5.5 of an adult's vegetables), then by appetite (0.8 / 1 / 1.25) and eating at home (1 / 0.75 / 0.5).
 3. **How we eat.** *Our usual* = the baseline. *Dietary guidelines* = scale each category up to the guideline serves (75 g veg, 150 g fruit per serve). *A bit more veg* = halfway.
+3a. **Diet style** (assumed multipliers, low confidence, to check against ABS and dietary survey figures): vegetables × 1.0 for *meat most days*, × 1.1 for *meat sometimes*, × 1.25 for *vegetarian*, × 1.35 for *vegan*. Vegetarian and vegan households also switch on a **legumes** group (dried beans, peas, broad beans, sweet corn), which the garden can supply and store.
+3b. **Starch on the plate.** Potatoes, sweet potato and pumpkin compete with rice, pasta and bread, which the garden can't supply. Each growable starch's need is its baseline × a factor from the ranking: ranked first × 1.5, ticked × 1, not ticked × 0.25 (assumed, to verify). A rice-and-pasta household therefore needs far fewer potatoes than a potatoes-most-nights one. This matters most for the crops that take the most space.
 4. **Only what they tick, but the total holds.** Families who don't eat broccoli eat other vegetables instead. Within each category (salad, cooking veg, roots and storage, fruit, herbs), the share of unticked foods moves to the ticked foods in proportion to their baseline, with a **transfer factor of 0.6**: not all of it moves, as some is replaced by bought or other food. Foods that can't be grown at the postcode (bananas in Hobart) keep their share and are shown as "buy".
 5. **Amount preference.** *a little* × 0.5, *some* × 1, *loads* × 1.75, then renormalise the category within ±25% of its total (loving tomatoes doesn't double your appetite).
 6. **Preserving.** Adds kg from a conversion table (data, sourced): fresh kg per jar or bag for each preserve type (for example, jam ≈ 0.5 kg fruit per 500 ml jar; passata ≈ 1.5–2 kg tomatoes per litre; numbers to verify). Preserving also spreads use across the year (step 7).
@@ -32,6 +39,7 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
    - **Fill my garden** adds To cover more to the plan's own amounts, counted from the day the fill starts. It works out each crop's fair share of the free ground (`shareOut`), places each crop as one block of east–west rows (tall crops first, on the south side), then shares any leftover room in steps of about 0.5 m² (`fillGarden` in `pots.ts`; rows in `autoArrange`). Why rows: `docs/research/garden-layout.md`.
    - **surplus:** "share it, swap it, or preserve it", with preserving ideas for that food (later)
    _Built in M6 (`src/domain/family.ts`, Plan → Feed my family)._
+8a. **Sanity check.** Show the total as one picture and ask *less / about right / more*: × 0.75, × 1, × 1.3 on every food (assumed). Stored as the household's own multiplier, shown in Settings, and replaced over time by step 9. A shopping bag is taken as about 4–5 kg (assumed).
 9. **It learns.** Each season end, a 10-second check per crop: *too much / about right / not enough*, plus harvest logs and (once the expense tracker exists) what they still bought. Each answer moves that food's personal multiplier, pulled towards the table until there's enough data (shrinkage), and capped at ×0.25–×4. After a year or two the estimate is mostly theirs. _M6 asks the question on the Harvests page for each planting whose picking ended in the last 120 days and stores the answers on the plan (`feedback`); harvest logs tune the yield side (M5). The expense-tracker signal is later._
 
 ## Honesty rules in the UI
@@ -48,6 +56,13 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 - *Loads* of tomatoes doesn't raise total vegetables by more than 25%.
 - Passata at 20 litres a year adds about 30–40 kg of tomatoes.
 - After three "too much" seasons for zucchini, the estimate falls but stays above zero.
+- A vegan household's vegetable total is higher than a meat-most-days household's of the same people, and it has a legumes need.
+- Ranking rice first and not ticking potatoes cuts the potato need to a quarter; ranking potatoes first raises it by half.
+- "Less" on the sanity check lowers every food by a quarter and never changes which foods are ticked.
+
+## Check first: why the need line is low
+
+A family's need showed as about 3 kg a week in the app (18 Dec 2026), against about 5 kg for four people at the ABS figure of roughly 180 g of vegetables a person a day. Before adding the new questions, confirm the cause: the line counts only ticked foods, unticked foods pass on only part of their share (the transfer in step 4), and the eating level may be *our usual*. Fix any counting fault first so the new inputs don't cover it up.
 
 ## Data to source (logged in the repo's `DATA-GAPS.md`)
 
