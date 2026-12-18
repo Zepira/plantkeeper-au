@@ -4,7 +4,7 @@ import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
-import { HORIZON, feedbackDue, feedMyFamily, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood } from '../family';
+import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapWants, groundCapM2, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -76,6 +76,27 @@ describe('feed my family', () => {
     // Coriander and lemon have no yield figure: named, not suggested.
     expect(pic.noFigures).toEqual(expect.arrayContaining(['coriander', 'lemon']));
     expect(pic.suggestions.some(s => s.plantId === 'coriander')).toBe(false);
+  });
+  it('keeps a low-yield crop like strawberries to its share of the ground, and stops suggesting it once that is in', () => {
+    expect(groundCapM2(get('strawberry'), MELB)).toBe(LOW_YIELD_M2);
+    expect(groundCapM2(get('tomato'), MELB)).toBe(MAX_SUGGEST_M2);
+    const berries = Answers.parse({ foods: { strawberry: 'loads', tomato: 'some' }, household: { a: { ageBand: 'adult' }, b: { ageBand: 'adult' }, c: { ageBand: '9-13' } } });
+    const est = estimateConsumption(berries, MODEL_DATA, 2);
+    const none = feedMyFamily({ estimate: est, plantings: [], records, climate: MELB, today: TODAY, storage });
+    const s = none.suggestions.find(x => x.plantId === 'strawberry')!;
+    expect(s.m2).toBeLessThanOrEqual(LOW_YIELD_M2);
+    const full = Math.floor(LOW_YIELD_M2 / unitM2(get('strawberry')));
+    const planted = feedMyFamily({ estimate: est, plantings: [at('strawberry', TODAY, 's', full)], records, climate: MELB, today: TODAY, storage });
+    expect(planted.suggestions.some(x => x.plantId === 'strawberry')).toBe(false);
+  });
+  it('turns To cover more into plantings for Fill my garden: what is in the ground plus what the m² holds', () => {
+    const tomatoes = [at('tomato', TODAY, 't', 2)];
+    const p = feedMyFamily({ estimate, plantings: tomatoes, records, climate: MELB, today: TODAY, storage });
+    const wants = gapWants(p, tomatoes, records, MELB, TODAY);
+    const sTom = p.suggestions.find(x => x.plantId === 'tomato');
+    if (sTom) expect(wants.find(w => w.plantId === 'tomato')!.count).toBe(2 + Math.max(1, Math.round(sTom.m2 / unitM2(get('tomato')))));
+    for (const w of wants) expect(p.suggestions.find(x => x.plantId === w.plantId)!.plantFrom).toBeTruthy();
+    expect(wants.length).toBeGreaterThan(0);
   });
   it('builds 52 weeks for the chart', () => {
     expect(pic.weeks).toHaveLength(HORIZON);

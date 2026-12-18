@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import { ArrowsOutCardinal, Eye, EyeSlash, MagnifyingGlass, Trash } from 'phosphor-react-native';
 
 import { type Place, type Suggestion, esriReady, locateAddress, suggestAddresses } from '../data/esri';
 import type { Site } from '../domain/gardenMap';
 import { Chip, Label } from './kit';
+import { LoadingMark } from './Loading';
 import { F, T, chip, text } from './theme';
 
 /*
@@ -102,7 +103,7 @@ function Search({ onFound, onCancel }: { onFound: (p: Place) => void; onCancel?:
         <TextInput value={q} onChangeText={t => { setQ(t); setError(undefined); }} onSubmitEditing={() => q.trim() && pick(q.trim())} placeholder="12 Example Street, Suburb" placeholderTextColor={T.placeholder}
           accessibilityLabel="Your address" autoComplete="street-address" returnKeyType="search"
           style={{ flex: 1, minHeight: 44, borderRadius: 12, backgroundColor: T.tile, paddingHorizontal: 12, fontFamily: F.sans, fontSize: 16, lineHeight: 22, color: T.ink, outlineStyle: 'none' } as object} />
-        {busy && <ActivityIndicator color={T.green} />}
+        {busy && <LoadingMark small />}
       </View>
       {list.length > 0 && (
         <View accessibilityRole="list" style={{ borderRadius: 12, borderWidth: 1, borderColor: T.hair, overflow: 'hidden' }}>

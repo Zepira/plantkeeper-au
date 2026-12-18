@@ -2,7 +2,7 @@ import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { RECORDS, recordById } from '../../data/catalogue';
-import { autoArrange, followOn } from '../arrange';
+import { autoArrange, followOn, mergeWants } from '../arrange';
 import { type PlanIssueCode, checkPlan } from '../checkPlan';
 import { addDays } from '../dates';
 import type { Area, Garden } from '../gardenMap';
@@ -113,4 +113,11 @@ describe('auto-arrange, on random gardens', () => {
       },
     ), { numRuns: 1000 });
   }, 600_000);
+});
+
+describe('merging wants', () => {
+  it('keeps the larger count of each plant, the first list\'s order, then new plants', () => {
+    expect(mergeWants([{ plantId: 'tomato', count: 4 }, { plantId: 'basil', count: 2 }], [{ plantId: 'basil', count: 5 }, { plantId: 'tomato', count: 1 }, { plantId: 'carrot', count: 3 }]))
+      .toEqual([{ plantId: 'tomato', count: 4 }, { plantId: 'basil', count: 5 }, { plantId: 'carrot', count: 3 }]);
+  });
 });

@@ -9,6 +9,7 @@ import { AusMap } from './AusMap';
 import { F, SANS, T, card, go, goText, ground, text } from './theme';
 import { Account } from './Account';
 import { Logo } from './icons';
+import { Loading } from './Loading';
 
 export function Setup(props: {
   climate: Climate | null; pickPostcode: (pc: string) => void; loading: boolean;
@@ -59,7 +60,7 @@ export function Setup(props: {
               <AusMap points={points} chosen={climate} onPick={code => { setPc(code); pickPostcode(code); }} width={colW - 72} />
             </View>
             <View style={{ marginTop: 14, minHeight: 48 }}>
-              {loading ? <Text style={text.muted}>Looking up {pc}…</Text> : climate && zone ? (
+              {loading ? <Loading inline label={`Looking up ${pc}…`} /> : climate && zone ? (
                 <>
                   <Text style={[text.strong, { fontSize: 17 }]}>{zone.name} · {frost}</Text>
                   <Text style={text.muted}>{climate.demo ? `Using ${climate.place} averages: no local data for ${climate.postcode}.` : `${zone.blurb}.`}</Text>

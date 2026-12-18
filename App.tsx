@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, Platform, View, useWindowDimensions } from 'react-native';
+import { Platform, View, useWindowDimensions } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
@@ -18,7 +18,7 @@ import { autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, withVarieties } from './src/domain/consumption';
-import { feedMyFamily, feedbackDue } from './src/domain/family';
+import { feedMyFamily, feedbackDue, gapWants } from './src/domain/family';
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
@@ -43,6 +43,7 @@ import { AreaEditor } from './src/ui/AreaEditor';
 import { GardenList } from './src/ui/GardenList';
 import { Journal } from './src/ui/Journal';
 import { GardenMap, type MiniPlant, areaSummary } from './src/ui/GardenMap';
+import { Loading } from './src/ui/Loading';
 import { pickPlanImage } from './src/ui/planFile';
 import { Plan } from './src/ui/Plan';
 import { DeleteAccount, type DeleteState } from './src/ui/DeleteAccount';
@@ -542,7 +543,7 @@ export default function App() {
     return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></View>;
   }
   if (!fontsLoaded || !ready || (firebaseReady && user && loadedUid !== user.uid)) {
-    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper }}><ActivityIndicator color={T.green} /></View>;
+    return <Loading full label={fontsLoaded ? 'Loading your garden…' : undefined} />;
   }
   // Plant your beds, for the Plan tab: how many of the plan's plants are in a bed so far.
   const bedsRows = climate ? toPlace(wants, gardenPlantings, recordsById, climate, today) : [];
@@ -586,13 +587,17 @@ export default function App() {
           place={climate && plantings?.gardenId === g.id ? {
             input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger: plan.stagger !== false },
             wants, today, setPlantings: list => changePlantings(g.id, list), onChoose: () => go('plan'),
+            gaps: familyPicture && g.id === current?.id ? gapWants(familyPicture, gardenPlantings, recordsById, climate, today) : undefined,
+            onGrow: grown => setPlan(p => ({
+              ...p, selected: [...new Set([...p.selected, ...grown.map(w => w.plantId)])],
+              counts: { ...p.counts, ...Object.fromEntries(grown.map(w => [w.plantId, Math.max(p.counts[w.plantId] ?? 0, w.count)])) },
+            })),
           } : undefined} />
   );
   let screen: React.ReactNode;
-  const spinner = <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>;
   const redirect = (to: Screen) => <Redirect key={`to-${to}`} onGo={() => setPlan(p => ({ ...p, view: to }))} />;
   /** No climate yet: still looking it up, or no postcode (setup asks for one). */
-  const noClimate = () => (looking ? spinner : redirect('setup'));
+  const noClimate = () => (looking ? <Loading label="Looking up your climate…" /> : redirect('setup'));
   switch (plan.view) {
     case 'welcome':
       screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
@@ -664,7 +669,7 @@ export default function App() {
       if (!climate || !jobs || !gardenExtras) {
         screen = !climate && !looking
           ? <Setup climate={climate} loading={looking} pickPostcode={setPostcode} gardenSummary={`${current.name}: ${areaSummary(Object.values(current.areas))}`} onMap={() => go('map')} onContinue={() => go('today')} />
-          : <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>;
+          : <Loading label={looking ? 'Looking up your climate…' : 'Loading today’s jobs…'} />;
         break;
       }
       const docs = gardenExtras.tasks;
@@ -703,7 +708,7 @@ export default function App() {
     case 'harvests': {
       if (!current) { screen = redirect('today'); break; }
       if (!climate) { screen = noClimate(); break; }
-      if (!gardenExtras) { screen = spinner; break; }
+      if (!gardenExtras) { screen = <Loading label="Loading your harvests…" />; break; }
       const nameOfArea = (id: string) => { const a = current.areas[id]; return a ? (a.name || KIND_WORD[a.kind]).toLowerCase() : ''; };
       const growing = inGroundOn(gardenPlantings, recordsById, climate, today).map(p => ({
         planting: p, label: `${recordsById[p.plantId]?.identity.names.au ?? p.plantId}, ${nameOfArea(p.areaId)}`, info: harvestInfo(p.id),
@@ -744,7 +749,7 @@ export default function App() {
         <Journal gardenName={current.name} entries={gardenExtras.journal} areas={plantingAreas}
           plantingName={id => { const p = gardenPlantings.find(x => x.id === id); return p ? recordsById[p.plantId]?.identity.names.au : undefined; }}
           onAdd={e => addNote(e)} onDelete={deleteNote} onBack={() => go('today')} />
-      ) : current ? spinner : redirect('today');
+      ) : current ? <Loading label="Loading your journal…" /> : redirect('today');
       break;
     case 'gardens':
       screen = <GardenList gardens={gardens} currentId={current?.id} onBack={() => go('start')}
@@ -767,14 +772,16 @@ export default function App() {
       if (!area) { screen = redirect('map'); break; }
       if (!climate) { screen = noClimate(); break; }
       screen = plantings?.gardenId !== current.id ? (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={T.green} /></View>
+        <Loading label="Loading your plants…" />
       ) : (
         bedEditor(area, () => setPlan(p => ({ ...p, view: 'map' })))
       );
       break;
     }
     default:
-      screen = plan.view !== 'setup' && climate && desk && current && plantingAreas.length && plantings?.gardenId === current.id ? mapEl(current, 'plan') : plan.view === 'setup' || !climate ? (
+      // On the dashboard the plan is the garden map: wait for its plantings rather than flash the list first.
+      screen = plan.view !== 'setup' && climate && desk && current && plantingAreas.length && plantings?.gardenId !== current.id ? <Loading label="Loading your plants…" />
+        : plan.view !== 'setup' && climate && desk && current && plantingAreas.length ? mapEl(current, 'plan') : plan.view === 'setup' || !climate ? (
         <Setup climate={climate} loading={looking} pickPostcode={setPostcode} gardenSummary={current ? `${current.name}: ${areaSummary(Object.values(current.areas))}` : 'Nothing drawn yet.'}
           onMap={() => go('map')} onContinue={() => go(plantingAreas.length ? 'plan' : 'map')} />
       ) : (

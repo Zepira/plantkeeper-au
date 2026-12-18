@@ -15,7 +15,7 @@ import { AreaSheet, AddAreaSheet } from './AreaSheet';
 import { PotExtras, PotGardenPanel } from './PotPanels';
 import { SunLayer, SunPanel } from './SunMap';
 import { type SunSeason, bestSpots, sunGrid } from '../domain/sunMap';
-import type { Want } from '../domain/arrange';
+import { type Want, mergeWants } from '../domain/arrange';
 import type { SeasonSun } from '../domain/checkPlan';
 import { type ISODate, addDays, toDay } from '../domain/dates';
 import { type Fit, type PlaceInput, addToArea, bedFits, moveTo, takeOut, toPlace } from '../domain/placing';
@@ -127,6 +127,10 @@ export function GardenMap(props: {
   place?: {
     input: Omit<PlaceInput, 'garden' | 'from' | 'sun'>; wants: Want[]; today: ISODate;
     setPlantings: (list: Planting[]) => void; onChoose: () => void;
+    /** Feed my family's "To cover more", as plantings (family.ts gapWants): Fill my garden and Plan my year add them. */
+    gaps?: Want[];
+    /** The plan's counts grew to take in the gaps (after a fill that put something in). */
+    onGrow?: (wants: Want[]) => void;
   };
   /** Open in Plant your beds. */
   startPlanting?: boolean;
@@ -794,7 +798,9 @@ export function GardenMap(props: {
   const fillAll = (input: PlaceInput | null = placeInput) => {
     if (!place || !input) return;
     // By season on the dashboard: only what this season still needs (on top of what's in the ground from now).
-    const wants = season ? seasonWants(sRows, Object.fromEntries(rows.map(r => [r.plantId, r.placed]))) : place.wants;
+    // Plus what the family is still short of (To cover more), so new beds get the crops that close the gaps.
+    const gaps = place.gaps ?? [];
+    const wants = mergeWants(season ? seasonWants(sRows, Object.fromEntries(rows.map(r => [r.plantId, r.placed]))) : place.wants, gaps);
     const res = fillGarden(input, wants);
     const n = Object.values(res.placed).reduce((x, y) => x + y, 0);
     const left = Object.entries(res.left).map(([id, k]) => howMany(id, k));
@@ -802,6 +808,7 @@ export function GardenMap(props: {
     if (!n) { setToast(left.length ? null : { text: 'Everything is already in.' }); return; }
     if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
     place.setPlantings(res.plantings);
+    if (gaps.length) place.onGrow?.(mergeWants(place.wants, gaps));
     setArmed(null);
     const put = Object.entries(res.placed).map(([id, k]) => howMany(id, k));
     const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'} to your pot garden.` : '';
@@ -810,11 +817,13 @@ export function GardenMap(props: {
   /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
   const planMyYear = () => {
     if (!place || !placeInput || !seasons.length) return;
-    const res = planYear({ ...placeInput, from: place.today }, place.wants, seasons, place.today);
+    const yearWants = mergeWants(place.wants, place.gaps ?? []);
+    const res = planYear({ ...placeInput, from: place.today }, yearWants, seasons, place.today);
     const added = res.plantings.length - place.input.plantings.length;
     if (!added) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
     if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
     place.setPlantings(res.plantings);
+    if (place.gaps?.length) place.onGrow?.(yearWants);
     setArmed(null);
     // What didn't fit in any season (the most short in one season), offered a new bed like Fill my garden.
     const left: Record<string, number> = {}, words: string[] = [];

@@ -33,6 +33,14 @@ export interface Want {
 export const wantsFromPlan = (selected: string[], counts: Record<string, number>): Want[] =>
   selected.map(plantId => ({ plantId, count: Math.max(1, Math.round(counts[plantId] || 1)) }));
 
+/** Two lists of wants as one: the larger count of each plant, in the first list's order, then the second's new plants. */
+export function mergeWants(a: Want[], b: Want[]): Want[] {
+  const more = new Map(b.map(w => [w.plantId, w.count]));
+  const out = a.map(w => ({ plantId: w.plantId, count: Math.max(w.count, more.get(w.plantId) ?? 0) }));
+  const have = new Set(a.map(w => w.plantId));
+  return [...out, ...b.filter(w => !have.has(w.plantId))];
+}
+
 export interface ArrangeInput {
   area: Area;
   northDeg: number;

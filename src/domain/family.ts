@@ -3,7 +3,7 @@ import type { Estimate, FeedbackLog } from './consumption';
 import { lifeOf } from './care';
 import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
 import { type Calibration, forecastPlanting } from './harvests';
-import type { Planting } from './plantings';
+import { type Planting, inGround } from './plantings';
 import type { FoodGroup, PlantRecord } from './schema';
 import type { Climate } from './types';
 import { startWeeks } from './windows';
@@ -28,6 +28,18 @@ export const SURPLUS_RATIO = 1.5;
 export const SURPLUS_MIN_KG = 0.5;
 /** Most a single suggestion asks for, m². */
 export const MAX_SUGGEST_M2 = 10;
+/**
+ * Balance (a PlantKeeper rule, not a plant fact): a crop that gives less than LOW_YIELD_KG_M2 kg a m² in a year (all its
+ * rounds) is kept to about LOW_YIELD_M2 of ground, so a low-yield treat like strawberries doesn't take more room than
+ * the vegetables that feed the family. Everything else may take up to MAX_SUGGEST_M2.
+ */
+export const LOW_YIELD_KG_M2 = 1.5;
+export const LOW_YIELD_M2 = 1;
+/** Most crops of one plant proposed in a year (rounds sown one after another). */
+export const MAX_CROPS = 4;
+/** Most plantings of one plant a plan holds (as the plan's own counts allow). */
+export const MOST_PLANTINGS = 60;
+const SQUARE_CM2 = 900;
 /** A single week counts toward a surplus only when it is at least this much over, kg. */
 export const SURPLUS_WEEK_KG = 0.1;
 
@@ -148,6 +160,43 @@ export function kgPerM2(r: PlantRecord): number | null {
   return null;
 }
 
+const isPatch = (r: PlantRecord) => (r.space.perSquare ?? 1) > 1;
+/** Ground one planting takes, m²: a patch of its squares for small crops, else one plant's spacing. */
+export const unitM2 = (r: PlantRecord) => (isPatch(r) ? (SQUARE_CM2 * r.space.squares) / 1e4 : (r.space.spacingCm.inRow * r.space.spacingCm.betweenRows) / 1e4);
+/** Kg a year from one planting (a plant, or a patch), typical; null without a yield figure. */
+export function kgPerUnit(r: PlantRecord): number | null {
+  const per = kgPerM2(r);
+  return per == null ? null : per * unitM2(r);
+}
+
+/**
+ * How many crops of an annual fit in a year here, one after another: each round starts when the last one finishes
+ * (sowing to the last pick) and must still start within the weeks it can be started here. Perennials: one.
+ */
+export function cropsAYear(r: PlantRecord, climate: Climate): number {
+  if (r.life.cycle !== 'annual') return 1;
+  const startable = startWeeks(toEnginePlant(r), climate).filter(Boolean).length;
+  const crop = r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks;
+  return startable ? Math.max(1, Math.min(MAX_CROPS, Math.floor((startable - 1) / crop) + 1)) : 1;
+}
+
+/** Most ground worth giving one crop, m² (the balance rule above). Crops without a yield figure aren't capped here. */
+export function groundCapM2(r: PlantRecord, climate: Climate): number {
+  const per = kgPerM2(r);
+  return per != null && per * cropsAYear(r, climate) < LOW_YIELD_KG_M2 ? LOW_YIELD_M2 : MAX_SUGGEST_M2;
+}
+
+/** Plantings (plants, or patches) of each plant in the ground on `day` or later. */
+export function inGroundFrom(plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const p of plantings) {
+    const r = records[p.plantId];
+    if (!r || toDay(inGround(p, r, climate).to) <= toDay(day)) continue;
+    out[p.plantId] = (out[p.plantId] ?? 0) + (p.patch ? 1 : p.count);
+  }
+  return out;
+}
+
 /** The next week from `today` it can be started here; null when it can't be grown here. */
 export function nextStart(r: PlantRecord, climate: Climate, today: ISODate): ISODate | null {
   const ok = startWeeks(toEnginePlant(r), climate);
@@ -197,17 +246,22 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
   }));
 
   // Suggestions: the biggest gaps first, for crops we can forecast, sized in m² and timed by the climate engine.
+  // A crop held to its share of the ground (groundCapM2) isn't suggested again once the garden has that much of it.
+  const growing = inGroundFrom(input.plantings, records, climate, today);
   const suggestions: Suggestion[] = foods
     .map(f => ({ f, gap: f.needKg - f.covered.typical, r: records[f.id] }))
     .filter(x => x.r && x.gap > 0.5 && kgPerM2(x.r))
     .map(({ f, gap, r }) => {
       const per = kgPerM2(r)!;
+      const room = groundCapM2(r, climate) - (growing[r.id] ?? 0) * unitM2(r);
       return {
         foodId: f.id, plantId: r.id, gapKg: gap, kgPerM2: per,
-        m2: Math.min(MAX_SUGGEST_M2, Math.max(0.5, Math.round((gap / per) * 2) / 2)),
+        m2: Math.min(room, Math.max(0.5, Math.round((gap / per) * 2) / 2)),
         plantFrom: nextStart(r, climate, today),
       };
     })
+    .filter(s => s.m2 >= 0.25)
+    .map(s => ({ ...s, m2: Math.round(s.m2 * 2) / 2 || 0.5 }))
     .sort((a, b) => b.gapKg * Math.min(1, b.kgPerM2) - a.gapKg * Math.min(1, a.kgPerM2) || a.foodId.localeCompare(b.foodId))
     .slice(0, 6);
 
@@ -216,6 +270,18 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
     coverage: { veg: coverOf(VEG), fruit: coverOf(['fruit']) },
     noFigures: foods.filter(f => !f.forecastable).map(f => f.id),
   };
+}
+
+/**
+ * "To cover more", as plantings for Fill my garden: for each suggestion that can be planted here, what's in the ground
+ * from `day` plus the plantings its m² holds (at least one). Totals, like the plan's counts.
+ */
+export function gapWants(picture: FamilyPicture, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate): { plantId: string; count: number }[] {
+  const growing = inGroundFrom(plantings, records, climate, day);
+  return picture.suggestions.filter(s => s.plantFrom && records[s.plantId]).map(s => ({
+    plantId: s.plantId,
+    count: Math.min(MOST_PLANTINGS, (growing[s.plantId] ?? 0) + Math.max(1, Math.round(s.m2 / unitM2(records[s.plantId])))),
+  }));
 }
 
 /** Ground needed to grow all of a food the family eats in a year, m²; null without a yield figure. */

@@ -1,16 +1,14 @@
 import type { Want } from './arrange';
-import { toEnginePlant } from './catalogue';
 import type { Household } from './checks';
 import type { Estimate } from './consumption';
 import { type ISODate, toDay } from './dates';
-import { kgPerM2, nextStart } from './family';
+import { MAX_CROPS, cropsAYear, groundCapM2, kgPerUnit, nextStart, unitM2 } from './family';
 import type { Area, Garden } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds } from './placing';
 import { type Planting, inGround } from './plantings';
 import { POT_GAP_CM, POT_SIZES, freeSpot, potFor, potsIn, roomFor } from './pots';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
-import { startWeeks } from './windows';
 
 /*
  * Tell me what I need (U4b, UX-PLAN §5b): plants first. Pure.
@@ -71,26 +69,8 @@ export interface Proposal {
 }
 
 const isPatch = (r: PlantRecord) => (r.space.perSquare ?? 1) > 1;
-const unitM2 = (r: PlantRecord) => (isPatch(r) ? (SQUARE_CM2 * r.space.squares) / 1e4 : (r.space.spacingCm.inRow * r.space.spacingCm.betweenRows) / 1e4);
-/** Kg a year from one planting (a plant, or a patch), typical; null without a yield figure. */
-export function kgPerUnit(r: PlantRecord): number | null {
-  const per = kgPerM2(r);
-  return per == null ? null : per * unitM2(r);
-}
 const name = (r: PlantRecord) => r.identity.names.au.toLowerCase();
-/** Most crops of one plant proposed in a year (rounds sown one after another). */
-export const MAX_CROPS = 4;
-
-/**
- * How many crops of an annual fit in a year here, one after another: each round starts when the last one finishes
- * (sowing to the last pick) and must still start within the weeks it can be started here. Perennials: one.
- */
-export function cropsAYear(r: PlantRecord, climate: Climate): number {
-  if (r.life.cycle !== 'annual') return 1;
-  const startable = startWeeks(toEnginePlant(r), climate).filter(Boolean).length;
-  const crop = r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks;
-  return startable ? Math.max(1, Math.min(MAX_CROPS, Math.floor((startable - 1) / crop) + 1)) : 1;
-}
+export { MAX_CROPS, cropsAYear, kgPerUnit };
 
 function potLine(r: PlantRecord, count: number): NeedLine['pot'] | null {
   let size = potFor(r);
@@ -179,7 +159,7 @@ export function whatYouNeed(input: NeedInput): Proposal {
     if (!nextStart(r, climate, today)) { dropped.push({ plantId: r.id, why: 'doesn’t grow in your climate' }); continue; }
     const each = kgPerUnit(r);
     const crops = cropsAYear(r, climate);
-    const cap = Math.max(1, Math.floor(MAX_CROP_M2 / unitM2(r)));
+    const cap = Math.max(1, Math.floor(Math.min(MAX_CROP_M2, groundCapM2(r, climate)) / unitM2(r)));
     const count = each ? Math.min(cap, Math.max(1, Math.ceil((f.kgPerYear.typical * share) / each / crops))) : noFigureCount(r);
     const line = lineFor(r, count, where, each, crops);
     if ('plantId' in line) lines.push(line); else dropped.push({ plantId: r.id, why: line.why });
@@ -312,7 +292,7 @@ export function spareRoom(garden: Garden, plantings: Planting[], records: Record
     if (!r || !size || !nextStart(r, climate, day) || left <= 0) continue;
     const share = Math.max(1, Math.round((size.diameterCm / 30) ** 2));
     const each = kgPerUnit(r), crops = cropsAYear(r, climate);
-    const want = each ? Math.ceil(g.gapKg / (each * crops)) : 1;
+    const want = each ? Math.min(Math.ceil(g.gapKg / (each * crops)), Math.max(1, Math.floor(groundCapM2(r, climate) / unitM2(r)))) : 1;
     const pots = Math.min(most, want, Math.floor(left / share));
     if (pots < 1) continue;
     picks.push({ plantId: r.id, pots, kgYear: each ? Math.round(each * crops * pots * 10) / 10 : null });
