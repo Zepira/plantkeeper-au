@@ -1,0 +1,326 @@
+{
+  "id": "watermelon",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Watermelon",
+      "aliases": []
+    },
+    "latin": "Citrullus lanatus",
+    "family": "Cucurbitaceae",
+    "kind": "fruit",
+    "colour": "#3F7A3A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 30,
+        "notes": "Sow three seeds about two knuckles deep on a mound of soil and compost; keep the strongest."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 90,
+      "betweenRows": 150
+    },
+    "squares": 9,
+    "heightCm": [
+      30,
+      60
+    ],
+    "spreadCm": [
+      150,
+      300
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 45
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 7,
+    "water": "low",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 18,
+    "growMax": 40,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 5,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply but not often; don't overwater.",
+      "why": "Make it work for water early so it grows a deep root system.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Of the three seeds on each mound, keep the strongest seedling.",
+      "why": "One strong vine per mound crops better.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "sowing",
+        "weeks": 6
+      },
+      "howTo": "Spread straw under the vines and the young fruit.",
+      "why": "Keeps fruit off wet soil and holds moisture.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 85,
+    "pickWeeks": 3,
+    "signs": "A low, hollow sound when tapped with an open hand.",
+    "how": "Cut the stalk with a knife.",
+    "storage": "Whole on a cool bench; cut, in the fridge.",
+    "keepsDays": [
+      7,
+      14
+    ]
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 1.35,
+    "typical": 2.24,
+    "high": 2.69,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "flesh"
+    ],
+    "uses": "Fresh, in fruit salads and drinks.",
+    "mealTags": [
+      "snack",
+      "lunchbox"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0
+  },
+  "value": {
+    "band": "low",
+    "retailAud": {
+      "low": 1.5,
+      "high": 3,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in a hot summer with room to sprawl; hard in cool areas.",
+    "mistakes": [
+      "Overwatering.",
+      "Not enough room.",
+      "Big varieties in a cool climate."
+    ],
+    "firstYear": "Grow a small variety such as Sugar Baby on a compost mound in the warm season."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/marvellous-melons/102249106",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/marvellous-melons/102249106",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/the-vegie-guide/9431962",
+          "checked": "2026-12-18",
+          "note": "Mound of soil and compost; three seeds two knuckles deep; keep the strongest."
+        }
+      ],
+      "space": [
+        {
+          "id": "cornell-garden-yields",
+          "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+          "checked": "2026-12-18",
+          "note": "Watermelon: 60 in between rows, 36 in between plants."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/marvellous-melons/102249106",
+          "checked": "2026-12-18",
+          "note": "Free-draining soil; plenty of space; loves heat."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/marvellous-melons/102249106",
+          "checked": "2026-12-18",
+          "note": "Mid-30s °C ideal by day. sowMin is a Claude estimate."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Warm temperate and tropical; not frost tolerant; full or half sun."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/marvellous-melons/102249106",
+          "checked": "2026-12-18",
+          "note": "Don't overwater; make it work for water early."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/marvellous-melons/102249106",
+          "checked": "2026-12-18",
+          "note": "About 9-12 weeks from seed; tap for a low-pitched sound."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-18",
+          "note": "Watermelon: 12,000, 20,000 and 24,000 lb per acre (low, good, excellent)."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check."
+  }
+}

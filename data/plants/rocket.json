@@ -1,0 +1,310 @@
+{
+  "id": "rocket",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Rocket",
+      "aliases": [
+        "arugula",
+        "roquette"
+      ]
+    },
+    "latin": "Eruca vesicaria subsp. sativa",
+    "family": "Brassicaceae",
+    "kind": "vegetable",
+    "colour": "#5E8A45"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 5,
+        "notes": "Sprinkle seed thinly every 4-6 weeks for a steady supply."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 10,
+      "betweenRows": 20
+    },
+    "perSquare": 9,
+    "squares": 1,
+    "heightCm": [
+      20,
+      40
+    ],
+    "spreadCm": [
+      15,
+      25
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 15
+    },
+    "climbs": false,
+    "sill": true
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 7,
+    "growMax": 28,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep it watered.",
+      "why": "Underwatered rocket turns very bitter.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Thin seedlings to about 10 cm apart; eat the thinnings.",
+      "why": "Crowded plants stay small and bolt sooner.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Pick leaves from early on; pinch out flower stalks or let a few flower for seed.",
+      "why": "Once it flowers the leaves turn bitter.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 30,
+    "pickWeeks": 5,
+    "signs": "Leaves big enough to pick, as soon as the plants are established.",
+    "how": "Pick or cut leaves above the growing point.",
+    "storage": "Bagged in the fridge.",
+    "keepsDays": [
+      2,
+      5
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "flowers"
+    ],
+    "uses": "Salads, on pizza, pesto; the flowers are peppery.",
+    "mealTags": [
+      "salad"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "salad",
+    "job": "daily",
+    "cookedShare": 0.1
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 5,
+      "per": "bunch",
+      "gramsPerUnit": 120,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Fast and hardy; it even sows itself.",
+    "mistakes": [
+      "Letting it dry out, so it turns bitter.",
+      "Sowing once instead of every few weeks."
+    ],
+    "firstYear": "Sow a little every month in the cool season."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18",
+          "note": "Short-lived."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18",
+          "note": "Sow every 4-6 weeks for continuous harvests; slow-bolting varieties."
+        }
+      ],
+      "space": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Spacing, height and pot size are Claude estimates: no figures on the pages read."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18",
+          "note": "Bitter if underwatered."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18",
+          "note": "Hardy. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rocket/9671986",
+          "checked": "2026-12-18",
+          "note": "Begin picking as plants establish. Days and weeks are Claude estimates."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/salad-days/9437288",
+          "checked": "2026-12-18",
+          "note": "Leaves turn bitter once it flowers; flowers are edible."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. No yield figure found."
+  }
+}

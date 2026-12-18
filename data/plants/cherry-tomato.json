@@ -1,0 +1,354 @@
+{
+  "id": "cherry-tomato",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Cherry tomato",
+      "aliases": [
+        "cherry tomatoes",
+        "grape tomato"
+      ]
+    },
+    "latin": "Solanum lycopersicum var. cerasiforme",
+    "family": "Solanaceae",
+    "kind": "vegetable",
+    "colour": "#C8432F",
+    "variantOf": "tomato"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant deep, right up to the lowest proper leaves."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 90
+    },
+    "squares": 4,
+    "heightCm": [
+      60,
+      200
+    ],
+    "spreadCm": [
+      50,
+      80
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 35
+    },
+    "climbs": true,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 7,
+    "water": "medium",
+    "ph": [
+      6.5,
+      6.7
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 14,
+    "growMax": 33,
+    "frostTender": true,
+    "nightMax": 22,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "planting",
+        "weeks": 0
+      },
+      "howTo": "Stake every plant, even small ones; tie with something that gives.",
+      "why": "Keeps fruit off the ground and the plant upright.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Never let the soil dry out, especially once it flowers; don't overwater either.",
+      "why": "Uneven water causes problems with the fruit.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Little at first; liquid manure every two to three weeks once it flowers and fruits.",
+      "why": "Too much fertiliser makes leaves, not fruit.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Pick as they colour but are still firm.",
+      "why": "Left too long in heat, they over-ripen and split.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 85,
+    "pickWeeks": 12,
+    "signs": "Changed colour but still firm.",
+    "how": "Snap the truss or pick fruit by hand.",
+    "storage": "On the bench out of the sun; never in the fridge.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "vine",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "fruit"
+    ],
+    "uses": "Salads, snacks, lunchboxes and roasted.",
+    "mealTags": [
+      "salad",
+      "snack",
+      "lunchbox",
+      "roast"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "salad",
+    "job": "glut",
+    "cookedShare": 0.3
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 10,
+      "high": 16,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "More forgiving than big tomatoes and loved by kids.",
+    "mistakes": [
+      "Letting the soil dry out.",
+      "Too much fertiliser.",
+      "Planting where tomatoes, potatoes, capsicums or eggplants grew in the last two years."
+    ],
+    "firstYear": "One staked plant in a big pot in the sun."
+  },
+  "problems": [
+    {
+      "name": "Splitting",
+      "kind": "disorder",
+      "signs": "Fruit cracks open on the plant.",
+      "fix": "Pick as soon as they colour.",
+      "prevent": "Even watering; pick promptly in hot weather."
+    },
+    {
+      "name": "Blossom end rot",
+      "kind": "disorder",
+      "signs": "Dark, sunken patches at the bottom of the fruit.",
+      "fix": "Water evenly.",
+      "prevent": "Lime the soil before planting if it hasn't been limed recently."
+    },
+    {
+      "name": "Tomato brown rugose fruit virus",
+      "kind": "disease",
+      "signs": "Mosaic on young leaves, rough fruit that fails to ripen.",
+      "fix": "Call the Exotic Plant Pest Hotline (1800 084 881); don't take plants to a nursery.",
+      "prevent": "Clean tools with diluted pool chlorine; buy clean seed."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18",
+          "note": "Plant deep, up to the lowest proper leaves."
+        }
+      ],
+      "space": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Spacing, size and pot: taken from the tomato record (same species); Claude estimates for cherry types."
+        }
+      ],
+      "site": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18",
+          "note": "About seven hours of sun; pH 6.5-6.7."
+        }
+      ],
+      "climate": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Climate rules copied from the tomato record (same species)."
+        }
+      ],
+      "care": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18",
+          "note": "Stake all tomatoes; never let the soil dry out; liquid manure every 2-3 weeks when flowering."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18",
+          "note": "Cherry tomatoes take about 11-13 weeks; pick when coloured but firm; splitting from heat; never in the fridge."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "problems": [
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomatoes/",
+          "checked": "2026-12-18"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/tomato-brown-rugose-fruit-virus/",
+          "checked": "2026-12-18"
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. No yield figure for cherry types: the tomato yields are for full-size fruit."
+  }
+}

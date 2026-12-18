@@ -1,0 +1,321 @@
+{
+  "id": "celery",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Celery",
+      "aliases": []
+    },
+    "latin": "Apium graveolens var. dulce",
+    "family": "Apiaceae",
+    "kind": "vegetable",
+    "colour": "#9CC07A"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      2
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant about 20 cm apart in a trench, crowns above the soil."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 6,
+        "notes": "Stand the punnet in shallow water until the seed comes up."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 45
+    },
+    "squares": 1,
+    "heightCm": [
+      40,
+      60
+    ],
+    "spreadCm": [
+      20,
+      30
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "high",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water every day; in a trench you can flood the furrow.",
+      "why": "From boggy country: if it dries out it bolts.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "after": "planting",
+        "weeks": 1
+      },
+      "howTo": "Mulch well around the plants.",
+      "why": "Holds the moisture celery needs every day.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 5,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Pick outer stalks as you need them.",
+      "why": "It keeps cropping for months.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 90,
+    "pickWeeks": 20,
+    "signs": "Stalks long and crisp; most growth comes late, so be patient.",
+    "how": "Snap outer stalks off at the base.",
+    "storage": "Wrapped, in the fridge.",
+    "keepsDays": [
+      7,
+      14
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "stalks",
+      "leaves"
+    ],
+    "uses": "Soups, stews, salads and snacks.",
+    "mealTags": [
+      "soup",
+      "salad",
+      "snack"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg",
+    "job": "daily",
+    "cookedShare": 0.6
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3,
+      "high": 5,
+      "per": "each",
+      "gramsPerUnit": 800,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Needs water every day and patience, but crops for months.",
+    "mistakes": [
+      "Letting it dry out, so it bolts.",
+      "Giving up before it fills out."
+    ],
+    "firstYear": "Plant a block of seedlings and keep them wet."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/celery/9636218",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/celery/9636218",
+          "checked": "2026-12-18",
+          "note": "Biennial grown as an annual."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crunch-time/10929148",
+          "checked": "2026-12-18",
+          "note": "Punnet stood in shallow water; transplant in 5-6 weeks; 20 cm apart in trenches."
+        }
+      ],
+      "space": [
+        {
+          "id": "cornell-garden-yields",
+          "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+          "checked": "2026-12-18",
+          "note": "Celery: 18 in between rows, 6 in between plants."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/celery/9636218",
+          "checked": "2026-12-18",
+          "note": "Plant in blocks for longer stems."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crunch-time/10929148",
+          "checked": "2026-12-18",
+          "note": "Deep fertile soil, full sun, daily water."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/celery/9636218",
+          "checked": "2026-12-18",
+          "note": "sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crunch-time/10929148",
+          "checked": "2026-12-18"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/celery/9636218",
+          "checked": "2026-12-18",
+          "note": "Harvest in 12-14 weeks; most growth late."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crunch-time/10929148",
+          "checked": "2026-12-18",
+          "note": "Cut and come again for about 12 months before it bolts."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. Cornell gives celery yield as a count (one plant), not a weight, so no yield figure."
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "id": "leek",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Leek",
+      "aliases": [
+        "leeks"
+      ]
+    },
+    "latin": "Allium ampeloprasum var. porrum",
+    "family": "Amaryllidaceae",
+    "kind": "vegetable",
+    "colour": "#A8C686"
+  },
+  "life": {
+    "cycle": "biennial",
+    "lifespanYears": [
+      1,
+      2
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant deep (in 5-8 cm holes) and mound soil around the stems as they grow, for long white stems."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "weeksToTransplant": 8
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 15,
+      "betweenRows": 30
+    },
+    "perSquare": 4,
+    "squares": 1,
+    "heightCm": [
+      40,
+      80
+    ],
+    "spreadCm": [
+      10,
+      20
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 7,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 4,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist.",
+      "why": "Steady growth makes thick stems.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "A soluble fertiliser every couple of weeks.",
+      "why": "A long crop in fairly rich soil.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "every": 3,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Mound soil up around the stems, or slip a tube over them.",
+      "why": "Blanches the stems white and long.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 120,
+    "pickWeeks": 4,
+    "signs": "Stems as thick as you like them; they can wait in the ground.",
+    "how": "Loosen with a fork and lift.",
+    "storage": "Trimmed, in the fridge.",
+    "keepsDays": [
+      7,
+      21
+    ],
+    "holdsWeeks": 8
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 1.57,
+    "typical": 1.79,
+    "high": 2.02,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "root",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "white stem"
+    ],
+    "uses": "Soups, pies, braised.",
+    "mealTags": [
+      "soup",
+      "roast"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "cooking veg",
+    "job": "standing",
+    "cookedShare": 1
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 2,
+      "high": 4,
+      "per": "each",
+      "gramsPerUnit": 300,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Slow but easy, and it waits in the ground until you need it.",
+    "mistakes": [
+      "Planting shallow, so stems stay short and green.",
+      "Forgetting to hill up."
+    ],
+    "firstYear": "Plant seedlings deep and pull them through the cool months."
+  },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Young plants chewed, slime trails.",
+      "fix": "Pick them off at night."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ],
+      "harvest.holdsWeeks": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/johns-vegie-plot---part-6/9429804",
+          "checked": "2026-12-18",
+          "note": "Leeks can stay in the ground until needed (8 weeks is a PlantKeeper figure)."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18",
+          "note": "Plant seedlings deeply and mound soil up."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-leeks/13606098",
+          "checked": "2026-12-18",
+          "note": "Seedlings save 4-6 weeks over seed."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/johns-vegie-plot---part-6/9429804",
+          "checked": "2026-12-18",
+          "note": "About 15 cm apart; feed fortnightly; can stay in the ground until needed."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-growing-leeks/13606098",
+          "checked": "2026-12-18",
+          "note": "Sunny spot, fairly rich soil."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18",
+          "note": "sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18",
+          "note": "Mound soil up as they grow."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18",
+          "note": "Harvest in 16-22 weeks (seedlings about 3-4 months)."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-18",
+          "note": "Leeks: 14,000, 16,000 and 18,000 lb per acre (low, good, excellent)."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/leek/9636926",
+          "checked": "2026-12-18",
+          "note": "Occasionally snails and slugs; otherwise generally pest free."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check."
+  }
+}

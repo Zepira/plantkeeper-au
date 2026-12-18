@@ -1,0 +1,306 @@
+{
+  "id": "dill",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Dill",
+      "aliases": []
+    },
+    "latin": "Anethum graveolens",
+    "family": "Apiaceae",
+    "kind": "herb",
+    "colour": "#9DBF6A"
+  },
+  "life": {
+    "cycle": "annual",
+    "lifespanYears": [
+      1,
+      1
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "sowDepthMm": 5,
+        "notes": "Sow where it will grow and keep moist until it comes up; sow every few weeks."
+      }
+    ],
+    "beginnerMethod": "direct seed"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 25,
+      "betweenRows": 40
+    },
+    "squares": 1,
+    "heightCm": [
+      60,
+      120
+    ],
+    "spreadCm": [
+      20,
+      40
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist; in pots, check daily.",
+      "why": "It wilts fast, and runs to seed when stressed.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "sowing",
+        "weeks": 3
+      },
+      "howTo": "Thin seedlings to about 25 cm apart.",
+      "why": "Room and air keep the plants bushy.",
+      "skill": "easy"
+    },
+    {
+      "kind": "harvest regularly",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "picking"
+      },
+      "howTo": "Pick leaves from about 40 cm tall.",
+      "why": "Use it before it goes to seed.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "cut-and-come-again",
+    "daysToFirstPick": 45,
+    "pickWeeks": 5,
+    "signs": "Plant about 40 cm high.",
+    "how": "Snip leafy sprigs; collect seed from ripe heads.",
+    "storage": "Stems in a glass of water, or wrapped in the fridge.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "leaves",
+      "seeds"
+    ],
+    "uses": "Fish, potatoes, pickles and dips.",
+    "mealTags": [
+      "salad"
+    ],
+    "kids": {
+      "snackable": false,
+      "sweet": false
+    },
+    "foodGroup": "herbs",
+    "job": "daily",
+    "cookedShare": 0.4
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 3,
+      "high": 4,
+      "per": "bunch",
+      "gramsPerUnit": 30,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Quick, but a little fussy and quick to seed.",
+    "mistakes": [
+      "Transplanting it.",
+      "Sowing once instead of every few weeks.",
+      "Leaving a pot in hot sun."
+    ],
+    "firstYear": "Sow a little every few weeks in the cool season."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dill/9636406",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dill/9636406",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cool-season-herbs/9429680",
+          "checked": "2026-12-18",
+          "note": "Broadcast seed, water deeply, then twice daily until up."
+        }
+      ],
+      "space": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Spacing and pot size are Claude estimates: no figures on the pages read."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crop-pots/104542532",
+          "checked": "2026-12-18",
+          "note": "Does well with morning sun."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/life/growing-vegetables-herbs-without-a-garden/9745752",
+          "checked": "2026-12-18",
+          "note": "Wilts quickly in direct sun in a pot."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dill/9636406",
+          "checked": "2026-12-18",
+          "note": "Goes to seed quickly. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dill/9636406",
+          "checked": "2026-12-18"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dill/9636406",
+          "checked": "2026-12-18",
+          "note": "Begin at about 40 cm; pick as needed; harvest seed from mature heads; sow every few weeks."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. No yield figure found."
+  }
+}
