@@ -176,7 +176,8 @@
     "keepsDays": [
       5,
       10
-    ]
+    ],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
   },
   "yield": {
     "basis": "per plant",
@@ -255,7 +256,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "cooking veg"
+    "foodGroup": "cooking veg",
+    "job": "glut",
+    "cookedShare": 0.9
   },
   "value": {
     "band": "medium",
@@ -323,6 +326,11 @@
     { "name": "Bolting and small heads", "kind": "disorder", "signs": "The head stays small, loosens and runs to flower early.", "fix": "Cut the head straight away while it’s still worth eating.", "prevent": "Water deeply and steadily, don’t overdo nitrogen, and choose a variety that holds its head well." }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/cabbage-white-butterfly/", "checked": "2026-12-13", "note": "Holes and green droppings, hand picking, hosing, fine mesh and Bt; names broccoli and cauliflower." },

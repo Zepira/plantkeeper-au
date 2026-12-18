@@ -55,7 +55,9 @@
       { "id": "passionfruit", "why": "Spreading fig roots and shade compete with a passionfruit vine.", "evidence": "practical" }
     ]
   },
-  "kitchen": { "eatParts": ["fruit"], "uses": "Fresh, with cheese, in baking, jam and dried.", "mealTags": ["snack", "baking", "preserve", "lunchbox"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "kitchen": { "eatParts": ["fruit"], "uses": "Fresh, with cheese, in baking, jam and dried.", "mealTags": ["snack", "baking", "preserve", "lunchbox"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.2 },
   "value": {
     "band": "high",
     "retailAud": { "low": 15, "high": 30, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
@@ -98,6 +100,10 @@
     { "name": "Fruit splitting", "kind": "disorder", "signs": "Developing figs crack open.", "fix": "Water at the base of the tree rather than over the fruit.", "prevent": "Water deeply and regularly so the soil moisture stays even." }
   ],
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/figs/", "checked": "2026-12-13", "note": "Birds and possums (net, check nets), Queensland fruit fly (traps, destroy fallen fruit), fig rust and anthracnose (coastal; SGA names copper sprays, left out here), fig blister mite." },

@@ -47,7 +47,9 @@
     "signs": "Full size for the variety. Green chillies are milder; left to colour, they get hotter and richer.",
     "how": "Cut with scissors or secateurs rather than pulling; wear gloves for hot varieties.",
     "storage": "In the fridge, or dry, pickle or freeze them for later.",
-    "keepsDays": [7, 21]
+    "keepsDays": [7, 21],
+    "stores": [{"where": "fridge", "idealC": 8, "keepsWeeks": [2, 3]}],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
   },
   "yield": null,
   "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": ["basil"], "chopAndDrop": false },
@@ -66,7 +68,9 @@
     "uses": "Fresh in stir-fries, curries and salsas, or dried into flakes, pickled or made into hot sauce.",
     "mealTags": ["stir-fry", "sauce", "preserve"],
     "kids": { "snackable": false, "sweet": false },
-    "foodGroup": "cooking veg"
+    "foodGroup": "cooking veg",
+    "job": "glut",
+    "cookedShare": 0.8
   },
   "value": {
     "band": "high",
@@ -206,6 +210,10 @@
       ]
     },
     "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/pepper/", "checked": "2026-12-18", "note": "Hot and sweet peppers: 7-10 °C, 80-90% humidity, 2-3 weeks."}],
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}],
       "start.methods": [
         { "id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/pepper/", "checked": "2026-12-14", "note": "Transplants 6 to 8 weeks old (weeksToTransplant 8)." }
       ]

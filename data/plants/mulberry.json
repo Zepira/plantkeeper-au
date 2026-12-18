@@ -54,7 +54,9 @@
       { "id": "passionfruit", "why": "A spreading mulberry shades and out-competes a passionfruit vine.", "evidence": "practical" }
     ]
   },
-  "kitchen": { "eatParts": ["fruit"], "uses": "Eaten fresh, frozen, or cooked in pies, jam and puddings.", "mealTags": ["snack", "baking", "preserve"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "kitchen": { "eatParts": ["fruit"], "uses": "Eaten fresh, frozen, or cooked in pies, jam and puddings.", "mealTags": ["snack", "baking", "preserve"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.2 },
   "value": {
     "band": "high",
     "retailAud": { "low": 6, "high": 10, "per": "punnet", "gramsPerUnit": 150, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
@@ -95,6 +97,10 @@
     { "name": "Queensland fruit fly", "kind": "pest", "signs": "Fruit softens and rots from the inside, with maggots in it.", "fix": "Pick ripe fruit promptly and eat, cook or freeze it; bag fallen or unwanted fruit and leave it in the sun for a week before binning, never compost it.", "prevent": "Net or bag fruit and keep the ground under the tree clear of fallen fruit." }
   ],
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "abc-news", "url": "https://www.abc.net.au/news/rural/2020-10-21/mulberry-farmers-harness-nostalgia-sell-popular-childhood-fruit/12789306", "checked": "2026-12-13", "note": "Figbirds ate most of a Queensland mulberry orchard’s crop; the grower netted it." },

@@ -183,7 +183,8 @@
     "keepsDays": [
       7,
       21
-    ]
+    ],
+    "holdsWeeks": 8
   },
   "yield": null,
   "permaculture": {
@@ -228,7 +229,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "fruit"
+    "foodGroup": "fruit",
+    "job": "standing",
+    "cookedShare": 0.5
   },
   "value": {
     "band": "high",
@@ -356,6 +359,11 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.holdsWeeks": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Weeks it can wait in the ground or on the tree once ready (PANTRY-MODEL.md examples); to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "look": [
         {

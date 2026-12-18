@@ -211,7 +211,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "herbs"
+    "foodGroup": "herbs",
+    "job": "daily",
+    "cookedShare": 0.6
   },
   "value": {
     "band": "high",
@@ -251,6 +253,10 @@
     "plantingSize": {"pot": "140mm"}
   },
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "look": [
         {"id": "daleys-fruit", "url": "https://daleysfruit.com.au/Basil--Perennial-Ocimum-sp.htm", "checked": "2026-12-13", "note": "Read for vigorous, bushy habit up to 1 m and fast growth. Other look values are Claude's general knowledge."}

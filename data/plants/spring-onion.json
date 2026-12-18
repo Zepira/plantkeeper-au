@@ -161,7 +161,8 @@
     "keepsDays": [
       5,
       10
-    ]
+    ],
+    "holdsWeeks": 4
   },
   "yield": { "basis": "per m2 per crop", "low": 1.79, "typical": 2.02, "high": 2.24, "rampYears": 1 },
   "permaculture": {
@@ -207,7 +208,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "salad"
+    "foodGroup": "salad",
+    "job": "daily",
+    "cookedShare": 0.5
   },
   "value": {
     "band": "medium",
@@ -259,6 +262,11 @@
     { "name": "Bolting", "kind": "disorder", "signs": "Plants send up a hard flower stalk early.", "fix": "Pull and use them before the stems toughen.", "prevent": "Sow at the right time for your area and choose a variety suited to your climate." }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.holdsWeeks": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Weeks it can wait in the ground or on the tree once ready (PANTRY-MODEL.md examples); to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/onions/", "checked": "2026-12-13", "note": "Bulb onions: downy mildew in damp weather, white rot, onion thrips, bolting from planting at the wrong time. Not specific to spring onions." },

@@ -46,7 +46,8 @@
     "signs": "The fruit has turned colour but is still firm.",
     "how": "Twist or snip off with the green cap. In very hot weather pick a little early so fruit doesn't split.",
     "storage": "On the bench out of direct sun, not in the fridge. Green fruit ripens in a paper bag with a banana.",
-    "keepsDays": [3, 7]
+    "keepsDays": [3, 7],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}, {"how": "bottle", "keepsMonths": [9, 15], "kgFreshPerUnit": 0.9, "unit": "500 ml jar", "goodFor": "cooking"}]
   },
   "yield": { "basis": "per plant", "low": 4.5, "typical": 6.8, "high": 9, "rampYears": 1 },
   "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": ["basil", "marigold"], "chopAndDrop": false },
@@ -66,7 +67,9 @@
     "uses": "Raw in salads and lunchboxes, cooked into sauces and soups.",
     "mealTags": ["salad", "sauce", "snack", "lunchbox", "soup", "preserve"],
     "kids": { "snackable": true, "sweet": true },
-    "foodGroup": "salad"
+    "foodGroup": "salad",
+    "job": "glut",
+    "cookedShare": 0.5
   },
   "value": {
     "band": "medium",
@@ -136,6 +139,11 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.preserves": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Tomatoes freeze for cooking only (they go soft); not on the NCHFP pages read."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}, {"id": "nchfp-tomato-sauce", "checked": "2026-12-12", "note": "Passata about 1.8 kg tomatoes a litre (preserves.json)."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Jars keep about a year (9-15 months); a rule of thumb from tested-recipe guidance, to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

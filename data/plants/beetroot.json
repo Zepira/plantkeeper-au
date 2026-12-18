@@ -158,7 +158,9 @@
     "keepsDays": [
       14,
       30
-    ]
+    ],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}, {"how": "pickle", "keepsMonths": [9, 15], "kgFreshPerUnit": 0.45, "unit": "500 ml jar", "goodFor": "any"}],
+    "holdsWeeks": 4
   },
   "yield": {
     "basis": "per plant",
@@ -208,7 +210,9 @@
       "snackable": false,
       "sweet": true
     },
-    "foodGroup": "roots and storage"
+    "foodGroup": "roots and storage",
+    "job": "staple",
+    "cookedShare": 0.7
   },
   "value": {
     "band": "medium",
@@ -279,6 +283,12 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}, {"id": "nchfp-pickled-beets", "checked": "2026-12-12", "note": "Pickles about 0.45 kg a 500 ml jar (preserves.json)."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Jars keep about a year (9-15 months); a rule of thumb from tested-recipe guidance, to check."}],
+      "harvest.holdsWeeks": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/carrot-beet-radish-parsnip/", "checked": "2026-12-18", "note": "Roots can be left in the ground and dug as needed."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

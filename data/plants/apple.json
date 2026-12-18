@@ -45,7 +45,9 @@
     "signs": "Full colour for the variety, seeds turned brown, and the apple lifts off with a twist.",
     "how": "Cup the apple and lift and twist; don't pull.",
     "storage": "Fridge crisper.",
-    "keepsDays": [14, 60]
+    "keepsDays": [14, 60],
+    "stores": [{"where": "fridge", "idealC": 2, "keepsWeeks": [2, 4]}],
+    "preserves": [{"how": "bottle", "keepsMonths": [9, 15], "kgFreshPerUnit": 0.6, "unit": "500 ml jar", "goodFor": "cooking"}, {"how": "dry", "keepsMonths": [6, 12], "kgFreshPerUnit": 0.96, "unit": "100 g dried", "goodFor": "any"}]
   },
   "yield": null,
   "permaculture": { "layer": "sub-canopy", "functions": ["pollinator attractor"], "zone": 2, "guild": [], "chopAndDrop": false },
@@ -56,7 +58,9 @@
     ],
     "apart": []
   },
-  "kitchen": { "eatParts": ["fruit"], "uses": "Eaten fresh, in lunchboxes, stewed, baked and juiced.", "mealTags": ["snack", "lunchbox", "baking", "preserve", "drink"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "kitchen": { "eatParts": ["fruit"], "uses": "Eaten fresh, in lunchboxes, stewed, baked and juiced.", "mealTags": ["snack", "lunchbox", "baking", "preserve", "drink"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.2 },
   "value": {
     "band": "low",
     "retailAud": { "low": 4, "high": 7, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
@@ -209,6 +213,10 @@
       "safety": "medium", "beginner": "low", "tree": "medium"
     },
     "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/using-storing-apples/", "checked": "2026-12-18", "note": "Cool dry place or fridge crisper in a ventilated bag: most varieties up to a month."}],
+      "harvest.preserves": [{"id": "nchfp-apple-chutney", "checked": "2026-12-12", "note": "Chutney about 0.6 kg a 500 ml jar (preserves.json)."}, {"id": "csu-drying-fruits", "checked": "2026-12-12", "note": "Dried apple about 0.96 kg fresh per 100 g (preserves.json)."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Jars keep about a year (9-15 months); a rule of thumb from tested-recipe guidance, to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}],
       "climate.chillHours": [{ "id": "qld-daf", "url": "https://data.longpaddock.qld.gov.au/static/dcap/DCAP3/DCAP%203__13%20Apple%20CTT%20Final.pdf", "checked": "2026-12-12", "note": "Dorsett Golden about 100 h up to Honeycrisp 800 to 1000 h." }],
       "tree.pollination": [{ "id": "beeaware", "url": "https://beeaware.org.au/pollination/pollinator-reliant-crops/apples-pears/", "checked": "2026-12-12" }]
     },

@@ -55,7 +55,9 @@
     "uses": "Stewed with sugar for crumbles, pies and jam.",
     "mealTags": ["baking", "preserve"],
     "kids": { "snackable": false, "sweet": false },
-    "foodGroup": "fruit"
+    "foodGroup": "fruit",
+    "job": "daily",
+    "cookedShare": 1
   },
   "value": {
     "band": "medium",
@@ -108,6 +110,10 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

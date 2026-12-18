@@ -401,6 +401,7 @@
       "licenceChecked": "2026-12-12",
       "note": "Used for which AUSNUT group each food sits in and edible portions. The FSANZ copyright page doesn't name AUSNUT specifically. Different from the Australian Food Composition Database, whose data-user licence says CC BY-SA 3.0 AU (see docs/research/planta-yield-nutrition.md §3)."
     },
+    {"id": "nchfp-freezing", "title": "Freezing: general information (how long frozen food keeps, foods that don't freeze well, blanching times)", "publisher": "National Center for Home Food Preservation (University of Georgia)", "url": "https://nchfp.uga.edu/how/freeze/", "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.", "use": "source", "licenceChecked": "2026-12-18"},
     {
       "id": "nchfp-strawberry-jam-pectin",
       "title": "Strawberry Jam (with powdered pectin)",

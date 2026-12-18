@@ -46,7 +46,8 @@
     "signs": "Full yellow colour and a slight give when squeezed.",
     "how": "Clip or twist off with a short stalk.",
     "storage": "Bench for a week or two, or the fridge for longer.",
-    "keepsDays": [14, 42]
+    "keepsDays": [14, 42],
+    "holdsWeeks": 12
   },
   "yield": null,
   "permaculture": { "layer": "sub-canopy", "functions": ["pollinator attractor"], "zone": 1, "guild": [], "chopAndDrop": false },
@@ -59,7 +60,9 @@
       { "id": "passionfruit", "why": "A vigorous vine competes with the shallow citrus roots and can smother the canopy.", "evidence": "practical" }
     ]
   },
-  "kitchen": { "eatParts": ["fruit", "juice", "zest"], "uses": "Juice and zest for drinks, dressings, baking and cooking.", "mealTags": ["drink", "baking", "sauce", "preserve"], "kids": { "snackable": false, "sweet": false }, "foodGroup": "fruit" },
+  "kitchen": { "eatParts": ["fruit", "juice", "zest"], "uses": "Juice and zest for drinks, dressings, baking and cooking.", "mealTags": ["drink", "baking", "sauce", "preserve"], "kids": { "snackable": false, "sweet": false }, "foodGroup": "fruit",
+    "job": "standing",
+    "cookedShare": 0.5 },
   "value": {
     "band": "high",
     "retailAud": { "low": 0.7, "high": 1.5, "per": "each", "gramsPerUnit": 130, "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
@@ -130,6 +133,11 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.holdsWeeks": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Weeks it can wait in the ground or on the tree once ready (PANTRY-MODEL.md examples); to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

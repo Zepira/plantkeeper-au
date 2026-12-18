@@ -160,7 +160,10 @@
     "keepsDays": [
       14,
       28
-    ]
+    ],
+    "stores": [{"where": "fridge", "idealC": 1, "keepsWeeks": [2, 17]}],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}],
+    "holdsWeeks": 8
   },
   "yield": {
     "basis": "per plant",
@@ -225,7 +228,9 @@
       "snackable": true,
       "sweet": true
     },
-    "foodGroup": "roots and storage"
+    "foodGroup": "roots and storage",
+    "job": "standing",
+    "cookedShare": 0.6
   },
   "value": {
     "band": "low",
@@ -303,6 +308,13 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/carrot-beet-radish-parsnip/", "checked": "2026-12-18", "note": "About 0.5 °C, humid, tops off: 4-6 months; bunched 10-14 days."}],
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "harvest.holdsWeeks": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/carrot-beet-radish-parsnip/", "checked": "2026-12-18", "note": "Roots can be left in the ground and dug as needed."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

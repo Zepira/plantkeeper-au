@@ -63,7 +63,9 @@
     "uses": "Salads, sandwiches, wraps and burgers.",
     "mealTags": ["salad", "lunchbox"],
     "kids": { "snackable": false, "sweet": false },
-    "foodGroup": "salad"
+    "foodGroup": "salad",
+    "job": "daily",
+    "cookedShare": 0
   },
   "value": {
     "band": "medium",
@@ -100,6 +102,10 @@
     { "name": "Downy mildew", "kind": "disease", "signs": "Yellow patches on the upper leaf with grey fuzz underneath, worst in cool, wet weather.", "fix": "Remove and bin affected leaves; a milk spray (3 parts milk to 10 of water) can slow it.", "prevent": "Water in the morning, at the soil, and space plants for airflow." }
   ],
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/lettuce/", "checked": "2026-12-13", "note": "Snails the biggest pest (coffee grounds, beer traps, soft growth from liquid feeds); bolting and bitterness when soil dries." },
