@@ -2,7 +2,7 @@ import type { Want } from './arrange';
 import { type ISODate, toDay } from './dates';
 import type { Area } from './gardenMap';
 import { type PlaceInput, toPlace } from './placing';
-import type { Planting } from './plantings';
+import { type Planting, isPinned } from './plantings';
 import { fillGarden } from './pots';
 import { type SeasonWindow, seasonRows, seasonWants } from './seasonPlan';
 
@@ -36,4 +36,14 @@ export function planYear(input: PlaceInput, wants: Want[], seasons: SeasonWindow
     out.push(step.result);
   }
   return { plantings: state.plantings, pots, seasons: out };
+}
+
+/**
+ * Plan my year starts afresh: it takes out what's only planned (going in after `today`), so each press plans the whole
+ * year again rather than adding to last time's. It keeps what's in the ground already (planted on or before today, or
+ * marked planted) and anything pinned.
+ */
+export function clearPlanned(plantings: Planting[], today: ISODate): { kept: Planting[]; cleared: number } {
+  const kept = plantings.filter(p => toDay(p.plantedOn) <= toDay(today) || p.planted || isPinned(p));
+  return { kept, cleared: plantings.length - kept.length };
 }

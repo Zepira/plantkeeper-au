@@ -41,10 +41,10 @@ import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
-import { type SeasonResult, planSeason } from '../domain/planYear';
+import { type SeasonResult, clearPlanned, planSeason } from '../domain/planYear';
 import { gapWants } from '../domain/family';
 import { Working, type WorkingState, nextPaint, workingClock } from './Loading';
-import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
+import { monthsShort, seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { inGround, overlapsInTime } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
@@ -670,6 +670,8 @@ export function GardenMap(props: {
   const seasons = useMemo(() => (place && desk ? seasonsAhead(place.input.climate, place.today) : []), [place, desk]);
   const sRows = useMemo(() => (place && season ? seasonRows(place.wants, place.input.plantings, place.input.records, place.input.climate, season, from) : []), [place, season, from]);
   // The planner: wanted, planned, planted and left for each plant, in the ground from the month shown.
+  // Which months aren't fully planned: plantings each still needs, for the month bar's dots.
+  const monthGaps = useMemo(() => (place ? monthsShort(place.wants, place.input.plantings, place.input.records, place.input.climate, monthsFrom(place.today).map(m => m.day)) : undefined), [place]);
   const plannerRows = useMemo(() => (place && isPlanner ? planRows(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, isPlanner, from]);
   const leftOf = (id: string) => (isPlanner ? plannerRows.find(r => r.plantId === id)?.left : season ? sRows.find(r => r.plantId === id)?.left : rows.find(r => r.plantId === id)?.left) ?? 0;
   // Suggestions beyond the plan: new plants, and more of one already in it when the amount goes up.
@@ -710,7 +712,7 @@ export function GardenMap(props: {
       const res = dropInBed(placeInput, a, plantId, want, toLocal(a, at ?? { x: a.x, y: a.y }));
       const bed = a.name || KIND_WORD[a.kind].toLowerCase();
       if (!res.units) {
-        const why = res.why === 'container' ? 'the pot is too small' : res.why === 'climate' ? 'it doesn’t grow in your climate' : 'no room left then';
+        const why = res.why === 'only trees' ? 'a fruit tree spot takes only a tree' : res.why === 'container' ? 'the pot is too small' : res.why === 'climate' ? 'it doesn’t grow in your climate' : 'no room left then';
         setToast({ text: `${nameOf(plantId)} won't go in the ${bed}: ${why}.` });
         return;
       }
@@ -792,7 +794,7 @@ export function GardenMap(props: {
         return;
       }
       const res = moveTo(placeInput, id, spot, to);
-      if (!res.units) { setToast({ text: `${plantName} won't go in the ${bed}: ${res.why === 'container' ? 'the pot is too small' : res.why === 'climate' ? 'it can’t go in then' : 'no room'}.` }); return; }
+      if (!res.units) { setToast({ text: `${plantName} won't go in the ${bed}: ${res.why === 'only trees' ? 'a fruit tree spot takes only a tree' : res.why === 'container' ? 'the pot is too small' : res.why === 'climate' ? 'it can’t go in then' : 'no room'}.` }); return; }
       place.setPlantings(res.plantings);
       setToast({ text: `Moved ${howMany(name ?? '', res.units)} into the ${bed}.`, undo: before });
     };
@@ -826,11 +828,13 @@ export function GardenMap(props: {
   /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
   const planMyYear = async () => {
     if (!place || !placeInput || !seasons.length || working) return;
-    const yearWants = mergeWants(place.wants, gapWants(place.gaps ?? [], placeInput.plantings, placeInput.records, placeInput.climate, place.today));
+    // From scratch each time: what's only planned comes out first (pinned and planted plants stay; Undo brings it back).
+    const fresh = clearPlanned(placeInput.plantings, place.today);
+    const yearWants = mergeWants(place.wants, gapWants(place.gaps ?? [], fresh.kept, placeInput.records, placeInput.climate, place.today));
     // Season by season, letting the screen show each step: on a big garden this takes a while.
     const title = 'Planning your whole year';
     const word = (id: string) => id[0].toUpperCase() + id.slice(1);
-    let state: PlaceInput = { ...placeInput, from: place.today };
+    let state: PlaceInput = { ...placeInput, plantings: fresh.kept, from: place.today };
     const res: { plantings: Planting[]; pots: Area[]; seasons: SeasonResult[] } = { plantings: [], pots: [], seasons: [] };
     const hold = workingClock();
     try {
@@ -847,8 +851,8 @@ export function GardenMap(props: {
       await hold();
     } finally { setWorking(null); }
     res.plantings = state.plantings;
-    const added = res.plantings.length - place.input.plantings.length;
-    if (!added) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
+    const added = res.plantings.length - fresh.kept.length;
+    if (!added && !fresh.cleared) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
     if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
     place.setPlantings(res.plantings);
     if (place.gaps?.length) place.onGrow?.(yearWants);
@@ -864,7 +868,7 @@ export function GardenMap(props: {
     setShortfall(words.length ? { left, words } : null);
     const bySeason = res.seasons.map(s => `${s.season.id} ${Object.values(s.placed).reduce((a, b) => a + b, 0)}`).join(', ');
     const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'}.` : '';
-    setToast({ text: `Planned your year: ${added} new plantings (${bySeason}).${pots} See it in Year.`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
+    setToast({ text: `Planned your year from scratch: ${added} plantings (${bySeason}).${fresh.cleared ? ' It replaced what was only planned; pinned plants stayed.' : ''}${pots} See it in Year.`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
   };
   const dropAreas = (ids: string[]) => setHist(h => { const next = { ...h.present }; ids.forEach(id => delete next[id]); return commit(h, next); });
   // Room ran out: what's left, offered a new bed (or a pot garden to draw).
@@ -1298,7 +1302,7 @@ export function GardenMap(props: {
                 ? <YearTimeline rows={yearRows} from={yearFrom} to={yearTo} pick={yearPick} onPick={setYearPick} onMonth={d => { setFrom(d === place.today ? null : d); setCanvasMode('map'); setYearPick(null); }} />
                 : canvasEl}
             </View>
-            {canvasMode === 'map' && <MonthBar today={place.today} value={from} onChange={d => { setFrom(d === place.today ? null : d); setArmed(null); }} />}
+            {canvasMode === 'map' && <MonthBar today={place.today} value={from} short={monthGaps} onChange={d => { setFrom(d === place.today ? null : d); setArmed(null); }} />}
           </View>
           <View style={{ width: 380, padding: 12, paddingLeft: 0, gap: 8 }}>
             {toastEl && detail !== plannerPanel && <View style={[card, { padding: 8 }]}>{toastEl}</View>}

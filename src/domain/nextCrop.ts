@@ -1,6 +1,7 @@
 import { type ISODate, dateOfWeek, toDay, weekOf, yearOf } from './dates';
 import { type Area, halfSize } from './gardenMap';
 import { nextPlantingWeek, suitsClimate } from './planting';
+import { isTreeCrop, potNeeds } from './plantings';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
 
@@ -21,8 +22,11 @@ export function potOf(a: Area): { diameterCm: number; depthCm: number } | null {
 }
 
 export function fitsArea(r: PlantRecord, a: Area): boolean {
+  // A fruit tree spot takes a tree, and only a tree (no basil under the apple).
+  if (a.kind === 'tree') return isTreeCrop(r);
   const pot = potOf(a);
-  if (pot && (!r.space.pot || pot.diameterCm < r.space.pot.minDiameterCm || pot.depthCm < r.space.pot.minDepthCm)) return false;
+  const need = potNeeds(r);
+  if (pot && (!need || pot.diameterCm < need.diameterCm || pot.depthCm < need.depthCm)) return false;
   if (a.sunHours != null && r.site.sun !== 'shade-tolerant' && a.sunHours < r.site.sunHoursMin) return false;
   // A container is judged by the plant's own minimum pot (one plant to a pot): its row spacing is about neighbours.
   if (pot) return true;

@@ -57,6 +57,24 @@ export type Footprint =
 
 /** A plant's spacing circle diameter, cm. */
 export const spacingOf = (r: PlantRecord) => r.space.spacingCm.inRow;
+/** Trees: what a fruit tree spot on the map is for (fruit trees, other trees, and tree bush foods such as lemon myrtle). */
+export const isTreeCrop = (r: PlantRecord) => r.identity.kind === 'fruit tree' || (r.identity.kind as string) === 'tree' || (r.identity.kind === 'bush food' && r.space.heightCm[1] >= 300);
+
+/** Deepest pot we ask for, cm: deeper roots than this still grow in a pot this deep (it's watered), just less well. */
+export const POT_DEPTH_MAX = 45;
+/**
+ * The smallest pot a plant should go in, one plant to a pot: its own minimum (plant data), at least as deep as its
+ * roots go (up to POT_DEPTH_MAX) and, for vegetables and herbs, at least as wide as the plant grows (the smaller of
+ * its row spacing and its spread). Trees and shrubs keep their pot minimum: a pot keeps them smaller than in the ground.
+ */
+export function potNeeds(r: PlantRecord): { diameterCm: number; depthCm: number } | null {
+  const p = r.space.pot;
+  if (!p) return null;
+  const crop = r.identity.kind === 'vegetable' || r.identity.kind === 'herb';
+  const wide = crop ? Math.min(r.space.spacingCm.inRow, r.space.spreadCm[0]) : 0;
+  return { diameterCm: Math.max(p.minDiameterCm, wide), depthCm: Math.max(p.minDepthCm, Math.min(POT_DEPTH_MAX, r.space.rootDepthCm)) };
+}
+
 /** A plant's mature height, cm (the middle of its range). */
 export const heightOf = (r: PlantRecord) => (r.space.heightCm[0] + r.space.heightCm[1]) / 2;
 /** Small crops are sown as a patch rather than placed one by one. */

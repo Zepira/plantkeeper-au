@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { Answers, type AnswersInput } from '../answers';
-import { type ModelData, estimateConsumption, feedbackMultiplier, weeklyProfile } from '../consumption';
+import { type ModelData, estimateConsumption, feedbackMultiplier, starchFactor, weeklyProfile } from '../consumption';
+import { MODEL_DATA } from '../../data/consumption';
 
 /* SYNTHETIC model data shaped like data/consumption/*.json. The real figures are tested in catalogue.test.ts. */
 const r = (t: number) => ({ low: t * 0.8, typical: t, high: t * 1.3 });
@@ -118,5 +119,31 @@ describe('more of the model', () => {
     const e = estimateConsumption(ask({ foods: { tomato: 'some' } }), DATA);
     expect(e.growableShare).toBeGreaterThan(0);
     expect(e.growableShare).toBeLessThan(0.2);
+  });
+});
+
+describe('diet style, starches and the sanity check (steps 3a, 3b, 8a)', () => {
+  const ALL_REAL = Object.fromEntries(MODEL_DATA.baselines.foods.map(f => [f.id, 'some' as const]));
+  const people = { a: { ageBand: 'adult' as const }, b: { ageBand: 'adult' as const } };
+  const veg = (e: ReturnType<typeof estimateConsumption>) => e.foods.filter(f => f.category !== 'fruit').reduce((t, f) => t + f.kgPerYear.typical, 0);
+  const potato = (e: ReturnType<typeof estimateConsumption>) => e.foods.find(f => f.id === 'potato')!.kgPerYear.typical;
+  it('a vegan household eats more vegetables than a meat-most-days one of the same people', () => {
+    const meat = estimateConsumption(ask({ foods: ALL_REAL, household: people }), MODEL_DATA);
+    const vegan = estimateConsumption(ask({ foods: ALL_REAL, household: people, diet: 'vegan' }), MODEL_DATA);
+    expect(veg(vegan) / veg(meat)).toBeCloseTo(1.35, 2);
+  });
+  it('ranking rice first without potatoes cuts the potato need to a quarter; potatoes first raises it by half', () => {
+    const plain = estimateConsumption(ask({ foods: ALL_REAL, household: people }), MODEL_DATA);
+    const rice = estimateConsumption(ask({ foods: ALL_REAL, household: people, starches: ['rice', 'pasta'] }), MODEL_DATA);
+    const spuds = estimateConsumption(ask({ foods: ALL_REAL, household: people, starches: ['potatoes', 'rice'] }), MODEL_DATA);
+    expect(potato(rice) / potato(plain)).toBeCloseTo(0.25, 2);
+    expect(potato(spuds) / potato(plain)).toBeCloseTo(1.5, 2);
+    expect(starchFactor('carrot', ['rice'])).toBe(1);
+  });
+  it('"less" lowers every food by a quarter and never changes which foods are ticked', () => {
+    const right = estimateConsumption(ask({ foods: ALL_REAL, household: people }), MODEL_DATA);
+    const less = estimateConsumption(ask({ foods: ALL_REAL, household: people, looks: 'less' }), MODEL_DATA);
+    expect(less.foods.map(f => f.id)).toEqual(right.foods.map(f => f.id));
+    for (const f of less.foods) expect(f.kgPerYear.typical).toBeCloseTo(right.foods.find(g => g.id === f.id)!.kgPerYear.typical * 0.75, 5);
   });
 });

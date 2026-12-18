@@ -13,6 +13,8 @@ _Drafted 12 Dec 2026. A guide that gets better each year, not a nutrition prescr
 - **Preserving (optional):** for foods that suit it, "we make…" (jam, chutney, passata or sauce, pickles, dried, frozen) with a rough number of jars or bags a year.
 - **Eating out / away:** *mostly home* (default), *about half*, *often out*.
 
+_Built 18 Dec 2026 (`answers.ts` `diet`, `starches`, `looks`; `consumption.ts` steps 3a, 3b, 8a; Settings › About us). The legumes group is not built yet: it needs sourced baselines (DATA-GAPS)._
+
 We deliberately don't ask how much meat, bread, pasta or rice the family eats: people can't estimate it, it reads like a diet tracker, and it predicts vegetable use only loosely. The three questions added on 18 Dec capture the parts that do matter.
 
 ## The algorithm
@@ -61,6 +63,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 - "Less" on the sanity check lowers every food by a quarter and never changes which foods are ticked.
 
 ## Check first: why the need line is low
+
+_Checked 18 Dec 2026: no counting fault. Four people ticking every food on "our usual" come to about 4.8 kg of vegetables a week, close to the ABS figure (children eat less than adults). Feed my family's need line counts only the foods ticked: seven ticked foods gave 2.4–2.8 kg a week, plus a little from the 0.6 transfer of unticked foods. The line is now labelled "What you eat of the foods you ticked"._
 
 A family's need showed as about 3 kg a week in the app (18 Dec 2026), against about 5 kg for four people at the ABS figure of roughly 180 g of vegetables a person a day. Before adding the new questions, confirm the cause: the line counts only ticked foods, unticked foods pass on only part of their share (the transfer in step 4), and the eating level may be *our usual*. Fix any counting fault first so the new inputs don't cover it up.
 

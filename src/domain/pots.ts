@@ -2,7 +2,7 @@ import { type Want } from './arrange';
 import { type ISODate, toDay } from './dates';
 import { type Area, type Pt, areaM2, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds, toPlace } from './placing';
-import { growsAsPatch, heightOf, inGround, insideArea, spacingOf } from './plantings';
+import { growsAsPatch, heightOf, inGround, insideArea, potNeeds, spacingOf } from './plantings';
 import type { Planting } from './plantings';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
@@ -18,12 +18,15 @@ import type { Climate } from './types';
 export const POT_SIZES = [25, 30, 35, 40, 45, 50, 60, 70] as const;
 export const POT_GAP_CM = 10;
 
-/** The pot a plant needs: the smallest standard size at least its minimum, as deep as it needs. Null if it's no pot plant. */
+/**
+ * The pot a plant needs: the smallest standard size at least as wide as it needs (potNeeds: its minimum, its mature
+ * size for crops), as deep as its roots go. Null if it's no pot plant, or needs a pot bigger than we offer.
+ */
 export function potFor(r: PlantRecord): { diameterCm: number; depthCm: number } | null {
-  const p = r.space.pot;
-  if (!p) return null;
-  const d = POT_SIZES.find(s => s >= p.minDiameterCm) ?? null;
-  return d == null ? null : { diameterCm: d, depthCm: Math.max(p.minDepthCm, Math.round(d * 0.8)) };
+  const need = potNeeds(r);
+  if (!need) return null;
+  const d = POT_SIZES.find(s => s >= need.diameterCm) ?? null;
+  return d == null ? null : { diameterCm: d, depthCm: Math.max(need.depthCm, Math.round(d * 0.8)) };
 }
 
 /**

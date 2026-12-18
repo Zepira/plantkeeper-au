@@ -330,7 +330,7 @@ export function AreaEditor(props: {
     setSelected(null);
     const nameOf = (id: string) => records[id]?.identity.names.au.toLowerCase() ?? id;
     setNote(res.unplaced.length
-      ? `Didn't fit: ${res.unplaced.map(u => `${nameOf(u.plantId)} ×${u.count}${u.why === 'climate' ? ' (not for your climate)' : u.why === 'container' ? ' (too big for this pot)' : ''}`).join(', ')}.`
+      ? `Didn't fit: ${res.unplaced.map(u => `${nameOf(u.plantId)} ×${u.count}${u.why === 'climate' ? ' (not for your climate)' : u.why === 'container' ? ' (too big for this pot)' : u.why === 'only trees' ? ' (a fruit tree spot takes only a tree)' : ''}`).join(', ')}.`
       : 'Arranged: tall plants on the south side, thirsty plants together.');
   };
 

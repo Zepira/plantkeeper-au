@@ -2,6 +2,15 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: how you eat, months still to plan, pots that fit
+
+- **Three new questions in Settings › About us:** how you mostly eat (meat most days, meat sometimes, vegetarian, vegan), what's on your plate most weeks (tap potatoes, rice, pasta, bread, sweet potato or pumpkin in the order you eat them), and "does this look right?" under a plain picture of the estimate ("about 9 kg of vegetables a week, roughly 2 full shopping bags"). Vegetarian and vegan households need more vegetables. A household that eats mostly rice and pasta needs far fewer potatoes. "We eat less" or "we eat more" moves every food by about a quarter or a third.
+- **Feed my family's need line is labelled honestly:** "What you eat of the foods you ticked". It counts only ticked foods, which is why it can look low if you've ticked only a few.
+- **The month bar shows which months aren't fully planned:** an amber dot and a number (how many plantings that month still needs) under each month that's short.
+- **Pots that fit the plant:** a pot is now at least as deep as the plant's roots go (up to 45 cm), and for vegetables and herbs at least as wide as the plant grows. Fill my garden picks pots that size, and a pot that's too shallow is turned away. Trees and shrubs keep their own pot minimum.
+- **Fruit tree spots take only trees:** auto-planning no longer puts basil or anything else in a fruit tree spot, and dropping a non-tree there says why.
+- **Plan my year starts from scratch each time:** it takes out what's only planned (not yet in the ground, not marked planted, not pinned) and plans the whole year again, so pressing it twice doesn't pile a second plan on the first. Pin anything you want it to keep. Undo brings the old plan back.
+
 ## Unreleased: planned rows, honest gaps, bigger plants
 
 - **Crops in blocks of rows:** Fill my garden, Plan my year and Auto-arrange now give each crop its own rows, running east–west, packed from the south edge. Tall crops and climbers go first, along the south side, so they shade nothing. Each crop first gets a fair share of the free ground, then goes in as one block, and only leftover room is shared out a little at a time. A crop already in a bed stays in that bed when there's room. In a 6 × 2.5 m plot you now get rows of tomatoes, then a row of basil, a block of carrots, a row each of capsicum and zucchini, and lettuce to the north, instead of a scatter.

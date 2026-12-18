@@ -64,6 +64,7 @@ export function dropInBed(input: PlaceInput, area: Area, plantId: string, count:
   const none = (why: NoFit): Dropped => ({ plantings: input.plantings, added: [], units: 0, why });
   const r = input.records[plantId];
   if (!r) return none('unknown plant');
+  if (area.kind === 'tree' && !fitsArea(r, area)) return none('only trees');
   if (!isPlanting(area) || (potOf(area) && !fitsArea(r, area))) return none('container');
   const plantedOn = startDay(r, input.climate, input.from);
   if (!plantedOn) return none('climate');

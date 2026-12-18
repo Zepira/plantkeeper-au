@@ -57,7 +57,7 @@ export interface ArrangeInput {
 export interface ArrangeResult {
   plantings: Planting[];
   /** What didn't fit, or can't grow here. */
-  unplaced: (Want & { why: 'no room' | 'climate' | 'container' | 'unknown plant' })[];
+  unplaced: (Want & { why: 'no room' | 'climate' | 'container' | 'only trees' | 'unknown plant' })[];
 }
 
 const WATER_RANK = { high: 0, medium: 1, low: 2 } as const;
@@ -142,7 +142,7 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     const count = Math.max(0, Math.round(w.count) - (pinnedCount[w.plantId] ?? 0));
     if (count <= 0) continue;
     if (!r) { unplaced.push({ ...w, count, why: 'unknown plant' }); continue; }
-    if (potOf(a) && !fitsArea(r, a)) { unplaced.push({ ...w, count, why: 'container' }); continue; }
+    if ((potOf(a) || a.kind === 'tree') && !fitsArea(r, a)) { unplaced.push({ ...w, count, why: a.kind === 'tree' ? 'only trees' : 'container' }); continue; }
     const batches = successionOf(toEnginePlant(r), climate, count, weekOf(from), input.stagger);
     if (!batches.length) { unplaced.push({ ...w, count, why: 'climate' }); continue; }
     asked[r.id] = count;

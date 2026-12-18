@@ -186,7 +186,7 @@ function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: strin
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
         <Key colour={T.chartFed} label="Harvest you'll eat" />
         <Key colour={T.chartSpare} label="More than you eat" />
-        <Key colour={T.ink} label="What you eat" line />
+        <Key colour={T.ink} label="What you eat of the foods you ticked" line />
       </View>
       <View onLayout={e => setW(e.nativeEvent.layout.width)} accessibilityLabel="Chart of weekly need and harvest; the table below has the same figures">
         {w > 0 && (

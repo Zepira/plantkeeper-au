@@ -3,8 +3,10 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { MapPin, Plus, Trash } from 'phosphor-react-native';
 
 import {
-  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, EATING, EXPERIENCE, GOALS, PETS, SPACE, TIME,
+  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, DIET, EATING, EXPERIENCE, GOALS, LOOKS, PETS, SPACE, STARCHES, TIME,
 } from '../domain/answers';
+import { estimateConsumption } from '../domain/consumption';
+import { MODEL_DATA } from '../data/consumption';
 import type { FoodGroup, PlantRecord } from '../domain/schema';
 import { Choice, Chip, Label } from './kit';
 import { F, T, text } from './theme';
@@ -174,12 +176,41 @@ export function SafetyQ({ answers, set }: QProps) {
   );
 }
 
+const DIET_WORD: Record<(typeof DIET)[number], string> = { 'meat most days': 'Meat most days', 'meat sometimes': 'Meat sometimes', vegetarian: 'Vegetarian', vegan: 'Vegan' };
+const STARCH_WORD: Record<(typeof STARCHES)[number], string> = { potatoes: 'Potatoes', rice: 'Rice', pasta: 'Pasta', bread: 'Bread', 'sweet potato': 'Sweet potato', pumpkin: 'Pumpkin' };
+const LOOKS_WORD: Record<(typeof LOOKS)[number], string> = { less: 'We eat less', 'about right': 'About right', more: 'We eat more' };
+/** A full shopping bag of vegetables, kg (assumed: CONSUMPTION-MODEL step 8a). */
+const BAG_KG = 4.5;
+
 /** Settings only: how the family eats now, for the consumption estimate. */
 export function EatingQ({ answers, set }: QProps) {
+  // The estimate as one picture, to check against: every vegetable, bought ones too (not only the ticked foods).
+  const e = estimateConsumption({ ...answers, looks: undefined }, MODEL_DATA);
+  const vegWeek = Object.entries(e.categories).filter(([g]) => g !== 'fruit').reduce((t, [, c]) => t + c.kgPerYear.typical, 0) / 52;
+  const bags = vegWeek / BAG_KG;
+  const bagWords = bags < 0.4 ? 'less than half a shopping bag' : bags < 0.65 ? 'about half a shopping bag' : bags < 0.9 ? 'most of a shopping bag' : bags < 1.25 ? 'about one full shopping bag' : `roughly ${Math.round(bags)} full shopping bags`;
+  // Starches: tap to add in order (the first is the one you eat most); tap again to take it off.
+  const tapStarch = (x: (typeof STARCHES)[number]) => set({ starches: answers.starches.includes(x) ? answers.starches.filter(y => y !== x) : [...answers.starches, x] });
   return (
     <View style={{ gap: 10 }}>
-      <Row label="How do you eat now?">{EATING.map(e => <Chip key={e} label={EATING_WORD[e]} on={answers.eating === e} onPress={() => set({ eating: e })} />)}</Row>
+      <Row label="How do you eat now?">{EATING.map(x => <Chip key={x} label={EATING_WORD[x]} on={answers.eating === x} onPress={() => set({ eating: x })} />)}</Row>
+      <Row label="How do you mostly eat?">{DIET.map(x => <Chip key={x} label={DIET_WORD[x]} on={answers.diet === x} onPress={() => set({ diet: x })} />)}</Row>
+      <Row label="On your plate most weeks (tap the one you eat most first)">
+        {STARCHES.map(x => {
+          const at = answers.starches.indexOf(x);
+          return <Chip key={x} label={at >= 0 ? `${at + 1}. ${STARCH_WORD[x]}` : STARCH_WORD[x]} on={at >= 0} onPress={() => tapStarch(x)} />;
+        })}
+      </Row>
       <Row label="Eating out">{AWAY.map(a => <Chip key={a} label={AWAY_WORD[a]} on={answers.away === a} onPress={() => set({ away: a })} />)}</Row>
+      <View style={{ gap: 6, backgroundColor: T.tile, borderRadius: 14, padding: 12 }}>
+        <Text style={text.body}>
+          We think your household eats <Text style={text.strong}>about {vegWeek < 10 ? vegWeek.toFixed(1) : Math.round(vegWeek)} kg of vegetables a week</Text>, {bagWords}. Does that look right?
+        </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {LOOKS.map(x => <Chip key={x} label={LOOKS_WORD[x]} on={(answers.looks ?? 'about right') === x} onPress={() => set({ looks: x })} />)}
+        </View>
+        <Text style={text.small}>"Less" takes a quarter off every food, "more" adds about a third. Your harvest notes tune it further each season.</Text>
+      </View>
     </View>
   );
 }

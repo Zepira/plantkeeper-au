@@ -27,7 +27,11 @@ export function monthIndex(today: ISODate, day: ISODate): number {
   return Math.max(0, Math.min(11, (y1 - y0) * 12 + (m1 - m0)));
 }
 
-export function MonthBar({ today, value, onChange }: { today: ISODate; value: ISODate; onChange: (d: ISODate) => void }) {
+/**
+ * `short`, when given: plantings each month still needs (seasonPlan.ts monthsShort). A month with any shows an amber
+ * dot, so you can see at a glance which months aren't fully planned.
+ */
+export function MonthBar({ today, value, onChange, short }: { today: ISODate; value: ISODate; onChange: (d: ISODate) => void; short?: number[] }) {
   const months = monthsFrom(today);
   const on = toDay(value) <= toDay(today) ? 0 : monthIndex(today, value);
   return (
@@ -35,17 +39,27 @@ export function MonthBar({ today, value, onChange }: { today: ISODate; value: IS
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 4, alignItems: 'flex-end', flexGrow: 1, justifyContent: 'center' }}>
         {months.map((m, i) => {
           const active = i === on;
+          const gap = short?.[i] ?? 0;
           return (
             <Pressable key={m.day} onPress={() => onChange(m.day)} accessibilityRole="tab" accessibilityState={{ selected: active }}
-              accessibilityLabel={`${m.label}${m.year ? ` ${m.year}` : ''}${i === 0 ? ', now' : ''}`}
+              accessibilityLabel={`${m.label}${m.year ? ` ${m.year}` : ''}${i === 0 ? ', now' : ''}${gap ? `, ${gap} still to plant` : ''}`}
               style={{ alignItems: 'center', minWidth: 52, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 12, backgroundColor: active ? T.green : 'transparent' }}>
               <Text style={{ fontFamily: F.sans, fontSize: 10, lineHeight: 12, color: active ? T.white : T.ink2 }}>{m.year ?? ' '}</Text>
               <Text style={{ fontFamily: active ? F.semi : F.medium, fontSize: 14, lineHeight: 18, color: active ? T.white : T.ink }}>{m.label}</Text>
-              <Text style={{ fontFamily: F.sans, fontSize: 10, lineHeight: 12, color: active ? T.white : T.ink2 }}>{i === 0 ? 'now' : ' '}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3, height: 12 }}>
+                {gap > 0 && <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: active ? T.white : T.amber }} />}
+                <Text style={{ fontFamily: F.sans, fontSize: 10, lineHeight: 12, color: active ? T.white : T.ink2 }}>{i === 0 ? 'now' : gap > 0 ? String(gap) : ' '}</Text>
+              </View>
             </Pressable>
           );
         })}
       </ScrollView>
+      {short?.some(n => n > 0) && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingTop: 4 }}>
+          <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: T.amber }} />
+          <Text style={{ fontFamily: F.sans, fontSize: 11, lineHeight: 14, color: T.ink2 }}>Not fully planned yet: the number is how many plantings that month still needs</Text>
+        </View>
+      )}
     </View>
   );
 }
