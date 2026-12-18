@@ -157,7 +157,9 @@
     "keepsDays": [
       30,
       60
-    ]
+    ],
+    "stores": [{"where": "fridge", "idealC": 1, "keepsWeeks": [2, 20]}],
+    "holdsWeeks": 3
   },
   "yield": {
     "basis": "per plant",
@@ -203,7 +205,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "cooking veg"
+    "foodGroup": "cooking veg",
+    "job": "standing",
+    "cookedShare": 0.7
   },
   "value": {
     "band": "medium",
@@ -278,6 +282,12 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/cabbage-chinese-cabbage/", "checked": "2026-12-18", "note": "1 °C, 98% humidity: up to 5 months (a home fridge keeps it less long)."}],
+      "harvest.holdsWeeks": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Weeks it can wait in the ground or on the tree once ready (PANTRY-MODEL.md examples); to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "look": [
         {

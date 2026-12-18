@@ -18,6 +18,26 @@ export const EATING = ['usual', 'bit more veg', 'guidelines'] as const;
 export const AWAY = ['mostly home', 'about half', 'often out'] as const;
 export const PETS = ['dogs', 'cats', 'horses', 'chickens'] as const;
 export const PRESERVES = ['jam', 'chutney', 'passata', 'pickles', 'dried', 'frozen'] as const;
+/** How we mostly eat (CONSUMPTION-MODEL step 3a). */
+export const DIET = ['meat most days', 'meat sometimes', 'vegetarian', 'vegan'] as const;
+/** Starches on the plate most weeks (step 3b), ranked: the first is the one eaten most. */
+export const STARCHES = ['potatoes', 'rice', 'pasta', 'bread', 'sweet potato', 'pumpkin'] as const;
+/** Does the estimate look right? (step 8a) */
+export const LOOKS = ['less', 'about right', 'more'] as const;
+/** How we keep food (PANTRY-MODEL.md): a cool dark spot, fridge room, freezer room, and how we put food by. */
+export const COOL_SPOT = ['none', 'a shelf', 'plenty'] as const;
+export const FRIDGE = ['a crisper', 'a spare fridge'] as const;
+export const FREEZER = ['a drawer', 'half a freezer', 'a chest freezer'] as const;
+export const PUT_BY = ['freeze', 'bottle', 'dry'] as const;
+export const Keeping = z.object({
+  coolSpot: z.enum(COOL_SPOT).default('a shelf'),
+  fridge: z.enum(FRIDGE).default('a crisper'),
+  freezer: z.enum(FREEZER).default('a drawer'),
+  putBy: z.array(z.enum(PUT_BY)).default(['freeze']),
+  /** We share or swap spare food (wording only). */
+  share: z.boolean().default(true),
+});
+export type Keeping = z.infer<typeof Keeping>;
 
 export type Goal = (typeof GOALS)[number];
 export type Amount = (typeof AMOUNT)[number];
@@ -50,6 +70,13 @@ export const Answers = z.object({
   children: z.boolean().default(false),
   eating: z.enum(EATING).default('bit more veg'),
   away: z.enum(AWAY).default('mostly home'),
+  diet: z.enum(DIET).default('meat most days'),
+  /** Starches on the plate most weeks, most eaten first. Empty = not said (no change to the estimate). */
+  starches: z.array(z.enum(STARCHES)).max(STARCHES.length).default([]),
+  /** Their answer to "does this look right?" on the estimate (absent until they answer). */
+  looks: z.enum(LOOKS).optional(),
+  /** How we keep food, for the pantry (defaults: a shelf, a crisper, a freezer drawer, freezing only). */
+  keeping: Keeping.default(Keeping.parse({})),
   /** Preserves they make: food id → type → units a year (jars, litres or bags). */
   preserves: z.record(id, z.partialRecord(z.enum(PRESERVES), z.number().min(0).max(500))).default({}),
   /** Set when the welcome flow was finished or skipped. */

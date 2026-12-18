@@ -1,4 +1,4 @@
-import { type AgeBand, type Answers, type Person, type PreserveType, householdFor } from './answers';
+import { type AgeBand, type Answers, type Person, type PreserveType, type STARCHES, householdFor } from './answers';
 import type { FoodGroup } from './schema';
 
 /*
@@ -39,6 +39,21 @@ export const AMOUNT_CAP = 0.25; // a category's ticked total moves at most ±25%
 export const APPETITE_FACTOR = { small: 0.8, average: 1, big: 1.25 } as const;
 export const AWAY_FACTOR = { 'mostly home': 1, 'about half': 0.75, 'often out': 0.5 } as const;
 export const SEASON_SWING = 0.2;
+/** Step 3a: vegetables by diet style (assumed, low confidence, to check against ABS and dietary survey figures). */
+export const DIET_FACTOR = { 'meat most days': 1, 'meat sometimes': 1.1, vegetarian: 1.25, vegan: 1.35 } as const;
+/** Step 3b: growable starches by where they rank on the plate (assumed, to verify). */
+export const STARCH_FACTOR = { first: 1.5, ticked: 1, not: 0.25 } as const;
+/** The growable starches, by the plant that gives them. */
+export const STARCH_FOOD: Partial<Record<(typeof STARCHES)[number], string>> = { potatoes: 'potato', 'sweet potato': 'sweet-potato', pumpkin: 'pumpkin' };
+/** Step 8a: "does this look right?" (assumed): every food. */
+export const LOOKS_FACTOR = { less: 0.75, 'about right': 1, more: 1.3 } as const;
+
+/** Step 3b's factor for one food: 1 unless it's a growable starch and they've said what's on their plate. */
+export function starchFactor(foodId: string, starches: readonly (typeof STARCHES)[number][]): number {
+  const which = (Object.entries(STARCH_FOOD) as [(typeof STARCHES)[number], string][]).find(([, id]) => id === foodId)?.[0];
+  if (!which || !starches.length) return 1;
+  return starches[0] === which ? STARCH_FACTOR.first : starches.includes(which) ? STARCH_FACTOR.ticked : STARCH_FACTOR.not;
+}
 
 const VEG_GROUPS: FoodGroup[] = ['salad', 'cooking veg', 'roots and storage', 'herbs'];
 const R0: Range = { low: 0, typical: 0, high: 0 };
@@ -101,7 +116,7 @@ export interface Estimate {
 export function estimateConsumption(answers: Answers, data: ModelData, warmestWeek = 2): Estimate {
   const { people, assumed } = householdFor(answers);
   const factor = {
-    veg: people.reduce((s, p) => s + personFactor(p, 'veg', data.serves, answers.away), 0) * eatingFactor('veg', answers.eating, data),
+    veg: people.reduce((s, p) => s + personFactor(p, 'veg', data.serves, answers.away), 0) * eatingFactor('veg', answers.eating, data) * DIET_FACTOR[answers.diet],
     fruit: people.reduce((s, p) => s + personFactor(p, 'fruit', data.serves, answers.away), 0) * eatingFactor('fruit', answers.eating, data),
   };
   const groupFactor = (g: FoodGroup) => (g === 'fruit' ? factor.fruit : factor.veg);
@@ -133,8 +148,10 @@ export function estimateConsumption(answers: Answers, data: ModelData, warmestWe
       after = after.map(m => ({ ...m, g: scale(m.g, capped / ratio) }));
     }
 
-    const k = groupFactor(g);
-    for (const { f, g: gDay } of after) {
+    const k = groupFactor(g) * LOOKS_FACTOR[answers.looks ?? 'about right'];
+    for (const { f, g: gDay0 } of after) {
+      // Step 3b: potatoes, sweet potato and pumpkin by how much of the plate they are (rice, pasta and bread compete).
+      const gDay = scale(gDay0, starchFactor(f.id, answers.starches));
       // Step 6: preserving adds fresh kg.
       const made = answers.preserves[f.id] ?? {};
       const preserveKg = sum(Object.entries(made).map(([type, units]) => scale(data.preserves[type as PreserveType] ?? R0, units ?? 0)));

@@ -3,8 +3,10 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { MapPin, Plus, Trash } from 'phosphor-react-native';
 
 import {
-  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, EATING, EXPERIENCE, GOALS, PETS, SPACE, TIME,
+  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, COOL_SPOT, DIET, EATING, EXPERIENCE, FREEZER, FRIDGE, GOALS, LOOKS, PETS, PUT_BY, SPACE, STARCHES, TIME,
 } from '../domain/answers';
+import { estimateConsumption } from '../domain/consumption';
+import { MODEL_DATA } from '../data/consumption';
 import type { FoodGroup, PlantRecord } from '../domain/schema';
 import { Choice, Chip, Label } from './kit';
 import { F, T, text } from './theme';
@@ -16,7 +18,7 @@ import { F, T, text } from './theme';
 
 export interface QProps { answers: Answers; set: (patch: Partial<Answers>) => void }
 
-export type QuestionId = 'postcode' | 'goals' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'safety';
+export type QuestionId = 'postcode' | 'goals' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'keeping' | 'safety';
 export const QUESTIONS: { id: QuestionId; title: string; why?: string }[] = [
   { id: 'postcode', title: 'Where is your garden?', why: 'Your postcode sets the planting dates: we use its own climate, not a zone.' },
   { id: 'goals', title: 'What do you want from your garden?', why: 'Pick any.' },
@@ -25,6 +27,7 @@ export const QUESTIONS: { id: QuestionId; title: string; why?: string }[] = [
   { id: 'time', title: 'How much time a week?' },
   { id: 'foods', title: 'What does your family eat?', why: 'Tap a food once for "some", again for "loads", again for "a little". We plan around what you actually eat.' },
   { id: 'household', title: 'Who\'s at home?', why: 'Optional. It lets us estimate how much your family eats in a year. It stays private to your account and is used for nothing else.' },
+  { id: 'keeping', title: 'How do you keep food?', why: 'Optional. So we know how long a harvest lasts in your house: a pumpkin on a cool shelf, beans in the freezer.' },
   { id: 'safety', title: 'Pets or small children at home?', why: 'Only used to warn you about plants with parts that aren\'t safe to eat.' },
 ];
 
@@ -165,6 +168,26 @@ export function HouseholdQ({ answers, set }: QProps) {
   );
 }
 
+const COOL_WORD: Record<(typeof COOL_SPOT)[number], string> = { none: 'None', 'a shelf': 'A shelf', plenty: 'Plenty' };
+const FRIDGE_WORD: Record<(typeof FRIDGE)[number], string> = { 'a crisper': 'Just the crisper', 'a spare fridge': 'A spare fridge' };
+const FREEZER_WORD: Record<(typeof FREEZER)[number], string> = { 'a drawer': 'A drawer (about 20 L)', 'half a freezer': 'Half a freezer (about 60 L)', 'a chest freezer': 'A chest freezer (150 L or more)' };
+const PUT_BY_WORD: Record<(typeof PUT_BY)[number], string> = { freeze: 'Freeze', bottle: 'Bottle (passata, jam, pickles)', dry: 'Dry' };
+
+/** How the household keeps food: for the pantry (how long a harvest lasts in this house). */
+export function KeepingQ({ answers, set }: QProps) {
+  const k = answers.keeping;
+  const put = (patch: Partial<Answers['keeping']>) => set({ keeping: { ...k, ...patch } });
+  return (
+    <View style={{ gap: 10 }}>
+      <Row label="A cool, dark spot (a cupboard, under the house, the garage)">{COOL_SPOT.map(x => <Chip key={x} label={COOL_WORD[x]} on={k.coolSpot === x} onPress={() => put({ coolSpot: x })} />)}</Row>
+      <Row label="Fridge room for the garden">{FRIDGE.map(x => <Chip key={x} label={FRIDGE_WORD[x]} on={k.fridge === x} onPress={() => put({ fridge: x })} />)}</Row>
+      <Row label="Freezer room">{FREEZER.map(x => <Chip key={x} label={FREEZER_WORD[x]} on={k.freezer === x} onPress={() => put({ freezer: x })} />)}</Row>
+      <Row label="We put food by">{PUT_BY.map(x => <Chip key={x} label={PUT_BY_WORD[x]} on={k.putBy.includes(x)} onPress={() => put({ putBy: toggle(k.putBy, x) })} />)}</Row>
+      <Choice multi label="We share or swap spare food" on={k.share} onPress={() => put({ share: !k.share })} />
+    </View>
+  );
+}
+
 export function SafetyQ({ answers, set }: QProps) {
   return (
     <View style={{ gap: 10 }}>
@@ -174,12 +197,41 @@ export function SafetyQ({ answers, set }: QProps) {
   );
 }
 
+const DIET_WORD: Record<(typeof DIET)[number], string> = { 'meat most days': 'Meat most days', 'meat sometimes': 'Meat sometimes', vegetarian: 'Vegetarian', vegan: 'Vegan' };
+const STARCH_WORD: Record<(typeof STARCHES)[number], string> = { potatoes: 'Potatoes', rice: 'Rice', pasta: 'Pasta', bread: 'Bread', 'sweet potato': 'Sweet potato', pumpkin: 'Pumpkin' };
+const LOOKS_WORD: Record<(typeof LOOKS)[number], string> = { less: 'We eat less', 'about right': 'About right', more: 'We eat more' };
+/** A full shopping bag of vegetables, kg (assumed: CONSUMPTION-MODEL step 8a). */
+const BAG_KG = 4.5;
+
 /** Settings only: how the family eats now, for the consumption estimate. */
 export function EatingQ({ answers, set }: QProps) {
+  // The estimate as one picture, to check against: every vegetable, bought ones too (not only the ticked foods).
+  const e = estimateConsumption({ ...answers, looks: undefined }, MODEL_DATA);
+  const vegWeek = Object.entries(e.categories).filter(([g]) => g !== 'fruit').reduce((t, [, c]) => t + c.kgPerYear.typical, 0) / 52;
+  const bags = vegWeek / BAG_KG;
+  const bagWords = bags < 0.4 ? 'less than half a shopping bag' : bags < 0.65 ? 'about half a shopping bag' : bags < 0.9 ? 'most of a shopping bag' : bags < 1.25 ? 'about one full shopping bag' : `roughly ${Math.round(bags)} full shopping bags`;
+  // Starches: tap to add in order (the first is the one you eat most); tap again to take it off.
+  const tapStarch = (x: (typeof STARCHES)[number]) => set({ starches: answers.starches.includes(x) ? answers.starches.filter(y => y !== x) : [...answers.starches, x] });
   return (
     <View style={{ gap: 10 }}>
-      <Row label="How do you eat now?">{EATING.map(e => <Chip key={e} label={EATING_WORD[e]} on={answers.eating === e} onPress={() => set({ eating: e })} />)}</Row>
+      <Row label="How do you eat now?">{EATING.map(x => <Chip key={x} label={EATING_WORD[x]} on={answers.eating === x} onPress={() => set({ eating: x })} />)}</Row>
+      <Row label="How do you mostly eat?">{DIET.map(x => <Chip key={x} label={DIET_WORD[x]} on={answers.diet === x} onPress={() => set({ diet: x })} />)}</Row>
+      <Row label="On your plate most weeks (tap the one you eat most first)">
+        {STARCHES.map(x => {
+          const at = answers.starches.indexOf(x);
+          return <Chip key={x} label={at >= 0 ? `${at + 1}. ${STARCH_WORD[x]}` : STARCH_WORD[x]} on={at >= 0} onPress={() => tapStarch(x)} />;
+        })}
+      </Row>
       <Row label="Eating out">{AWAY.map(a => <Chip key={a} label={AWAY_WORD[a]} on={answers.away === a} onPress={() => set({ away: a })} />)}</Row>
+      <View style={{ gap: 6, backgroundColor: T.tile, borderRadius: 14, padding: 12 }}>
+        <Text style={text.body}>
+          We think your household eats <Text style={text.strong}>about {vegWeek < 10 ? vegWeek.toFixed(1) : Math.round(vegWeek)} kg of vegetables a week</Text>, {bagWords}. Does that look right?
+        </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {LOOKS.map(x => <Chip key={x} label={LOOKS_WORD[x]} on={(answers.looks ?? 'about right') === x} onPress={() => set({ looks: x })} />)}
+        </View>
+        <Text style={text.small}>"Less" takes a quarter off every food, "more" adds about a third. Your harvest notes tune it further each season.</Text>
+      </View>
     </View>
   );
 }

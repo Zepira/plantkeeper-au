@@ -163,7 +163,8 @@
     "keepsDays": [
       2,
       5
-    ]
+    ],
+    "preserves": [{"how": "bottle", "keepsMonths": [9, 15], "kgFreshPerUnit": 0.45, "unit": "500 ml jar", "goodFor": "any"}]
   },
   "yield": {
     "basis": "per m2 per crop",
@@ -211,7 +212,9 @@
       "snackable": true,
       "sweet": true
     },
-    "foodGroup": "fruit"
+    "foodGroup": "fruit",
+    "job": "daily",
+    "cookedShare": 0.2
   },
   "value": {
     "band": "high",
@@ -320,6 +323,11 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.preserves": [{"id": "nchfp-strawberry-jam-pectin", "checked": "2026-12-12", "note": "Jam about 0.45 kg fruit a 500 ml jar (preserves.json)."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Jars keep about a year (9-15 months); a rule of thumb from tested-recipe guidance, to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "look": [
         {

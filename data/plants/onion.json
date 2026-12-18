@@ -181,7 +181,9 @@
     "keepsDays": [
       30,
       240
-    ]
+    ],
+    "stores": [{"where": "cool-dry", "idealC": 10, "keepsWeeks": [8, 20], "cureDays": 14}],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
   },
   "yield": {
     "basis": "per m2 per crop",
@@ -240,7 +242,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "roots and storage"
+    "foodGroup": "roots and storage",
+    "job": "staple",
+    "cookedShare": 0.9
   },
   "value": {
     "band": "low",
@@ -577,6 +581,10 @@
       ]
     },
     "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/onion-leek-shallot-garlic/", "checked": "2026-12-18", "note": "7-13 °C, 50-60% humidity, air-dried in shade first; short-day types store poorly."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Keeps 8-20 weeks and 14 days drying: Clemson gives no length; to check."}],
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}],
       "climate.dayLength": [
         {
           "id": "qld-daf",

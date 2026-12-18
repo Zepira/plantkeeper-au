@@ -2,6 +2,8 @@
 
 _Drafted 18 Dec 2026. Research: `research/plantkeeper-storage-and-year-round-supply.md`. Extends `plantkeeper/CONSUMPTION-MODEL.md` (what the family eats) and PLAN §6 (Feed my family). Pure domain code: a new pantry.ts in src/domain, used by `family.ts`._
 
+_Status 18 Dec 2026: steps 0–6 of the brief below are built (step 4: `family.ts` runs the pantry, ADR 0015; step 5: the chart, `yearSummary` and `runway`) (the need-line check and three questions; the storage fields drafted for the 54 food plants; "How we keep food" as `answers.keeping`). Steps 3–6 are being built in PR #84._
+
 ## The problem
 
 The weekly chart shows a huge bulk for ten weeks and nothing in the others. Two causes:
@@ -33,6 +35,10 @@ kitchen.job                 'daily' | 'staple' | 'glut' | 'standing'   (research
 ```
 
 `keepsDays` stays as the fresh, in-the-fridge life. Record storage varieties (Jarrahdale and Queensland Blue pumpkin, brown onions, late potatoes).
+
+## Space in the house (built: `src/domain/pantry.ts`)
+
+Assumed, round numbers to tune: a shelf holds about 40 kg and "plenty" about 250 kg; the crisper about 5 kg and a spare fridge about 50 kg; a freezer drawer 20 L, half a freezer 60 L, a chest freezer 150 L. Space is shared between foods, staples first, then standing crops, gluts and daily picks. Jars and drying have no space limit.
 
 ## Keeping time for this household
 

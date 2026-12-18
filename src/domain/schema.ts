@@ -232,6 +232,28 @@ export const Harvest = z.object({
   storage: text,
   /** How long it keeps once picked, days [low, high]. */
   keepsDays: range,
+  /** Pantry model: weeks it can wait in the ground or on the plant once ready (leeks, citrus); absent = pick when ready. */
+  holdsWeeks: z.number().min(0).max(52).optional(),
+  /** Pantry model: where it keeps for weeks after picking (a cool dry spot, the fridge), at its ideal there. */
+  stores: z.array(z.object({
+    where: z.enum(['cool-dry', 'fridge']),
+    /** Ideal store temperature, °C. */
+    idealC: z.number().min(-2).max(30),
+    /** Weeks it keeps at that ideal, [low, high]. */
+    keepsWeeks: range,
+    /** Days curing before it's stored (garlic, sweet potato), if any. */
+    cureDays: z.number().int().min(0).max(60).optional(),
+  })).optional(),
+  /** Pantry model: how it can be put by (freezer, jars, drying), and how long that keeps. */
+  preserves: z.array(z.object({
+    how: z.enum(['freeze', 'bottle', 'dry', 'pickle']),
+    keepsMonths: range,
+    /** Fresh kg that fill one unit (a litre of freezer, a 500 ml jar, 100 g dried). */
+    kgFreshPerUnit: z.number().positive().max(20),
+    unit: z.enum(['L freezer', '500 ml jar', '100 g dried']),
+    /** Frozen tomatoes go soft: good for cooking only, so they replace only the cooked share of fresh use. */
+    goodFor: z.enum(['cooking', 'any']),
+  })).optional(),
 });
 
 export const Yield = z.object({
@@ -277,6 +299,10 @@ export const Kitchen = z.object({
   kids: z.object({ snackable: z.boolean(), sweet: z.boolean() }),
   /** Where it sits in the family tick list; null for plants grown for flowers, not food. */
   foodGroup: FoodGroup.nullable(),
+  /** Pantry model: share of the family's use that is cooked (tomato about half, lettuce none, pumpkin all). */
+  cookedShare: z.number().min(0).max(1).optional(),
+  /** Pantry model: its job in feeding a family (research §3): picked daily, a staple to store, a glut to preserve, or one that stands in the ground. */
+  job: z.enum(['daily', 'staple', 'glut', 'standing']).optional(),
 });
 
 export const PriceUnit = z.enum(['kg', 'bunch', 'punnet', 'each']);

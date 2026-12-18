@@ -20,3 +20,15 @@ describe('answers', () => {
     expect(householdFor(kid)).toEqual({ assumed: false, people: [{ ageBand: '4-8', appetite: 'average' }] });
   });
 });
+
+describe('how we keep food', () => {
+  it('defaults to a typical house: a shelf, a crisper, a freezer drawer, freezing only', () => {
+    expect(DEFAULT_ANSWERS.keeping).toEqual({ coolSpot: 'a shelf', fridge: 'a crisper', freezer: 'a drawer', putBy: ['freeze'], share: true });
+  });
+  it('keeps what was answered and fills the rest with defaults', () => {
+    const a = readAnswers({ keeping: { freezer: 'a chest freezer', putBy: ['freeze', 'bottle'] } });
+    expect(a.keeping.freezer).toBe('a chest freezer');
+    expect(a.keeping.putBy).toEqual(['freeze', 'bottle']);
+    expect(a.keeping.coolSpot).toBe('a shelf');
+  });
+});

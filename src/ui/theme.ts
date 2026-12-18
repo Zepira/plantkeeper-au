@@ -13,9 +13,15 @@ export const T = {
   scrim: 'rgba(29,29,31,0.35)', paperGlass: 'rgba(242,242,240,0.94)',
   // The garden map (M1): soil, pots, canopy and the things around the garden.
   soil: '#B98B5E', soilEdge: '#7E5A38', terracotta: '#C97B4A', canopy: '#8FB37F', canopyEdge: '#4F7A45',
+  // Soil marks (texture.ts) and what pots and beds are made of (rims and edges on the map).
+  soilDark: '#7A5634', soilLight: '#D9B68C',
+  plastic: '#3B3E3C', glazed: '#3E6F8E', concrete: '#A9A7A0', fabric: '#55534D', steel: '#9EA7AB', brick: '#9A5B45',
   houseFill: '#CFCFCB', pathFill: '#E8E0CF', timber: '#8B7355', mapGrid: 'rgba(29,29,31,0.07)', mapGridStrong: 'rgba(29,29,31,0.14)',
   // Feed my family (M6): harvest that feeds you, and harvest beyond what you eat. Checked with the dataviz validator.
   chartFed: '#23804F', chartSpare: '#86C06B',
+  // The pantry chart (PANTRY-MODEL step 5): eaten from the store, and from the freezer or jars. Validated with the
+  // dataviz validator alongside chartFed and chartSpare (light surface; gold and spare are relieved by the legend and table).
+  chartStore: '#D9A021', chartPreserved: '#9C3D57',
   // Plant your beds: how well a bed suits the crop picked up (good uses green and goSoft).
   amber: '#9A5B0C', amberSoft: 'rgba(154,91,12,0.16)', noSoft: 'rgba(29,29,31,0.18)',
   // The picture view (U5): flowers on a plant, and shadows on the ground.

@@ -50,7 +50,9 @@
   "yield": null,
   "permaculture": { "layer": "shrub", "functions": ["windbreak", "pollinator attractor"], "zone": 1, "guild": [], "chopAndDrop": false },
   "neighbours": { "companions": [], "apart": [] },
-  "kitchen": { "eatParts": ["fruit", "petals"], "uses": "Scoop the flesh fresh, or use in jam, jelly, cakes and smoothies. The flower petals are edible.", "mealTags": ["snack", "baking", "preserve", "drink"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit" },
+  "kitchen": { "eatParts": ["fruit", "petals"], "uses": "Scoop the flesh fresh, or use in jam, jelly, cakes and smoothies. The flower petals are edible.", "mealTags": ["snack", "baking", "preserve", "drink"], "kids": { "snackable": true, "sweet": true }, "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.1 },
   "value": {
     "band": "medium",
     "retailAud": { "low": 8, "high": 15, "per": "kg", "estimatedOn": "2026-12-12", "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop" }
@@ -102,6 +104,10 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

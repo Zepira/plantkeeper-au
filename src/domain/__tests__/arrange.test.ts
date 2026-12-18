@@ -121,3 +121,28 @@ describe('merging wants', () => {
       .toEqual([{ plantId: 'tomato', count: 4 }, { plantId: 'basil', count: 5 }, { plantId: 'carrot', count: 3 }]);
   });
 });
+
+describe('neat rows', () => {
+  it('puts a crop in east–west rows at its own spacing, from the south edge, in as few rows as it needs', () => {
+    const { plantings } = autoArrange({ area: bed, northDeg: 0, plantings: [], records, climate: MELB, from: '2026-10-20', stagger: false, wants: [{ plantId: 'capsicum', count: 6 }] });
+    const spots = plantings.flatMap(p => p.spots ?? []);
+    expect(spots).toHaveLength(6);
+    const step = get('capsicum').space.spacingCm.inRow;
+    const rows = [...new Set(spots.map(s => s.y))];
+    const perRow = Math.floor(bed.widthCm! / step);
+    expect(rows.length).toBe(Math.ceil(6 / perRow));
+    // The first row sits against the south edge (north is up, so south is +y), and plants in a row are a step apart.
+    expect(Math.max(...rows)).toBeCloseTo(bed.lengthCm! / 2 - step / 2, 0);
+    for (const y of rows) {
+      const xs = spots.filter(s => s.y === y).map(s => s.x).sort((a, b) => a - b);
+      xs.slice(1).forEach((x, i) => expect(x - xs[i]).toBeCloseTo(step, 0));
+    }
+  });
+  it('keeps each crop in its own rows rather than mixing them', () => {
+    const { plantings } = autoArrange({ area: bed, northDeg: 0, plantings: [], records, climate: MELB, from: '2026-10-20', stagger: false,
+      wants: [{ plantId: 'capsicum', count: 4 }, { plantId: 'basil', count: 4 }] });
+    const rowsOf = (id: string) => new Set(plantings.filter(p => p.plantId === id).flatMap(p => p.spots ?? []).map(s => s.y));
+    const shared = [...rowsOf('capsicum')].filter(y => rowsOf('basil').has(y));
+    expect(shared).toEqual([]);
+  });
+});

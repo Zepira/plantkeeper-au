@@ -45,7 +45,8 @@
     "signs": "Spears are firm with tight tips. In year two, leave spears thinner than a pencil.",
     "how": "Snap or cut at soil level. Pick nothing in year one, no more than half in year two, then most spears for about ten weeks.",
     "storage": "Stand upright in a little water in the fridge.",
-    "keepsDays": [3, 7]
+    "keepsDays": [3, 7],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
   },
   "yield": { "basis": "per m2 per crop", "low": 0.18, "typical": 0.22, "high": 0.45, "rampYears": 4 },
   "permaculture": { "layer": "herb", "functions": [], "zone": 1, "guild": [], "chopAndDrop": false },
@@ -61,7 +62,9 @@
     "uses": "Steamed, grilled or roasted as a side dish.",
     "mealTags": ["roast", "stir-fry", "soup"],
     "kids": { "snackable": false, "sweet": false },
-    "foodGroup": "cooking veg"
+    "foodGroup": "cooking veg",
+    "job": "daily",
+    "cookedShare": 0.9
   },
   "value": {
     "band": "high",
@@ -98,6 +101,11 @@
     { "name": "Thin, weak spears", "kind": "disorder", "signs": "Spears come up thinner and fewer than in earlier years.", "fix": "Stop picking and let the rest grow into fern so the crowns can rebuild; weed, feed and mulch the bed.", "prevent": "Pick nothing in the first year, only part of the crop in the second, and always leave spears thinner than about 1 cm." }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/planting-asparagus/9426986", "checked": "2026-12-13", "note": "Says slugs and snails in spring are the main trouble and few other pests or diseases bother it." },

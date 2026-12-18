@@ -45,6 +45,9 @@ export function PlannerPanel(props: {
   inGarden: MonthPlanting[]; onPlanted: (id: string, planted: boolean) => void;
   toPick: PlantRecord[]; inFlower: PlantRecord[];
   onFill: () => void; onPlanYear?: () => void; toast?: React.ReactNode; drag: PanelDrag;
+  /** Plan health: crops grown past what the family eats or keeps, with about how many would do. */
+  tooMuch?: { plantId: string; name: string; spareKg: number; have: number; enough: number }[];
+  onSetCount2?: (id: string, n: number) => void;
   /** After Fill my garden or Plan my year: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
   shortfall?: { words: string[]; bed: { widthCm: number; lengthCm: number } | null; onAddBed: () => void; onPotGarden: () => void; onDismiss: () => void };
 }) {
@@ -62,6 +65,21 @@ export function PlannerPanel(props: {
           : 'Start with what’s suggested for your family, or add plants below. Then drag them onto your beds.'}
       </Text>
       {props.toast}
+      {!!props.tooMuch?.length && (
+        <View style={{ gap: 6, backgroundColor: T.amberSoft, borderRadius: 14, padding: 12 }}>
+          <Text style={text.strong}>More than you'll eat or keep</Text>
+          {props.tooMuch.slice(0, 4).map(t => (
+            <View key={t.plantId} style={{ gap: 4 }}>
+              <Text style={text.small}>About {Math.round(t.spareKg)} kg more {t.name.toLowerCase()} than you'll eat or keep. Grow {t.enough} instead of {t.have}, or plan to share.</Text>
+              {props.onSetCount2 && (
+                <Pressable onPress={() => props.onSetCount2!(t.plantId, t.enough)} accessibilityRole="button" style={[chip, { height: 36, paddingHorizontal: 12, alignSelf: 'flex-start', backgroundColor: T.card }]}>
+                  <Text style={{ fontFamily: F.semi, fontSize: 13, lineHeight: 18, color: T.ink }}>Plan {t.enough}</Text>
+                </Pressable>
+              )}
+            </View>
+          ))}
+        </View>
+      )}
       {props.shortfall && (
         <View style={{ gap: 8, backgroundColor: T.amberSoft, borderRadius: 14, padding: 12 }} accessibilityLiveRegion="polite">
           <Text style={text.strong}>Not enough room for {props.shortfall.words.join(', ')}.</Text>
@@ -89,7 +107,7 @@ export function PlannerPanel(props: {
               </Pressable>
             )}
             {props.onPlanYear && props.rows.length > 0 && (
-              <Pressable onPress={props.onPlanYear} accessibilityRole="button" accessibilityLabel="Plan my year: fill the next four seasons, one after another"
+              <Pressable onPress={props.onPlanYear} accessibilityRole="button" accessibilityLabel="Plan my year: plan the next four seasons again from scratch"
                 style={[chip, { height: 44, paddingHorizontal: 14, backgroundColor: T.green }]}>
                 <CalendarBlank size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan my year</Text>
               </Pressable>

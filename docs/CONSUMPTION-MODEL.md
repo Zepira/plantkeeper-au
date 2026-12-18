@@ -13,6 +13,8 @@ _Drafted 12 Dec 2026. A guide that gets better each year, not a nutrition prescr
 - **Preserving (optional):** for foods that suit it, "we make…" (jam, chutney, passata or sauce, pickles, dried, frozen) with a rough number of jars or bags a year.
 - **Eating out / away:** *mostly home* (default), *about half*, *often out*.
 
+_Built 18 Dec 2026 (`answers.ts` `diet`, `starches`, `looks`; `consumption.ts` steps 3a, 3b, 8a; Settings › About us). The legumes group is not built yet: it needs sourced baselines (DATA-GAPS)._
+
 We deliberately don't ask how much meat, bread, pasta or rice the family eats: people can't estimate it, it reads like a diet tracker, and it predicts vegetable use only loosely. The three questions added on 18 Dec capture the parts that do matter.
 
 ## The algorithm
@@ -35,7 +37,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 8. **Output.** Per food: kg per year and per week as a range, plus totals per category and "% of what the family eats that the garden could grow". Feed my family compares this with the garden forecast week by week:
    - **gap:** "plant more", or "a neighbour or friend might grow this"
    - **balance (a PlantKeeper rule, not a plant fact):** a crop that gives less than 1.5 kg a m² a year, counting all its rounds, is kept to about 1 m² (strawberries, asparagus, garlic, kale, rhubarb, parsley), so a low-yield treat doesn't take more ground than the vegetables that feed the family. Everything else may take up to 10 m². Tell me what I need and To cover more both use it, and To cover more stops suggesting a crop once that much is in the ground (`groundCapM2` in `family.ts`).
-   - **Fill my garden** adds To cover more to the plan's own amounts and shares the room out in rounds of about 0.5 m² per crop, so a small bed gets some of each crop rather than all of the biggest gap (`fillGarden` in `pots.ts`).
+   - **What planting more would cover:** a suggestion counts only the weeks one more planting, put in at its next start, would crop in (`coverKg`). A shortfall outside the crop's season is named in `outOfSeason` (buy it, or keep some of the glut), not sized as ground to plant.
+   - **Fill my garden** adds To cover more to the plan's own amounts, counted from the day the fill starts. It works out each crop's fair share of the free ground (`shareOut`), places each crop as one block of east–west rows (tall crops first, on the south side), then shares any leftover room in steps of about 0.5 m² (`fillGarden` in `pots.ts`; rows in `autoArrange`). Why rows: `docs/research/garden-layout.md`.
    - **surplus:** "share it, swap it, or preserve it", with preserving ideas for that food (later)
    _Built in M6 (`src/domain/family.ts`, Plan → Feed my family)._
 8a. **Sanity check.** Show the total as one picture and ask *less / about right / more*: × 0.75, × 1, × 1.3 on every food (assumed). Stored as the household's own multiplier, shown in Settings, and replaced over time by step 9. A shopping bag is taken as about 4–5 kg (assumed).
@@ -60,6 +63,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 - "Less" on the sanity check lowers every food by a quarter and never changes which foods are ticked.
 
 ## Check first: why the need line is low
+
+_Checked 18 Dec 2026: no counting fault. Four people ticking every food on "our usual" come to about 4.8 kg of vegetables a week, close to the ABS figure (children eat less than adults). Feed my family's need line counts only the foods ticked: seven ticked foods gave 2.4–2.8 kg a week, plus a little from the 0.6 transfer of unticked foods. The line is now labelled "What you eat of the foods you ticked"._
 
 A family's need showed as about 3 kg a week in the app (18 Dec 2026), against about 5 kg for four people at the ABS figure of roughly 180 g of vegetables a person a day. Before adding the new questions, confirm the cause: the line counts only ticked foods, unticked foods pass on only part of their share (the transfer in step 4), and the eating level may be *our usual*. Fix any counting fault first so the new inputs don't cover it up.
 

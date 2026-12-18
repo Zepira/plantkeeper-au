@@ -57,10 +57,12 @@ export interface ArrangeInput {
 export interface ArrangeResult {
   plantings: Planting[];
   /** What didn't fit, or can't grow here. */
-  unplaced: (Want & { why: 'no room' | 'climate' | 'container' | 'unknown plant' })[];
+  unplaced: (Want & { why: 'no room' | 'climate' | 'container' | 'only trees' | 'unknown plant' })[];
 }
 
 const WATER_RANK = { high: 0, medium: 1, low: 2 } as const;
+/** Plantings going in within this many days of `from` count as this round's, and are rearranged with it. */
+export const REARRANGE_DAYS = 28;
 
 /** The start of a batch, from its engine week (counted from 1 January of `from`'s year, running on past 52). */
 function dayOfBatch(from: ISODate, outWeek: number): ISODate {
@@ -82,6 +84,27 @@ function candidates(a: Area, north: Pt): Pt[] {
   return pts.sort((p, q) => key(q).s - key(p).s || key(p).e - key(q).e);
 }
 
+/**
+ * Neat rows: centres on a lattice at the crop's own spacing (or patch size), lined up from the area's edges, in the
+ * same order as `candidates`. Tried first, so each crop sits in straight rows and columns; the finer candidates are
+ * the fallback where the lattice has no room.
+ */
+export function lattice(a: Area, north: Pt, stepX: number, stepY: number): Pt[] {
+  const h = halfSize(a);
+  if (stepX <= 0 || stepY <= 0 || stepX > h.x * 2 + 0.01 || stepY > h.y * 2 + 0.01) return [];
+  const across = Math.floor((h.x * 2 + 0.01) / stepX), down = Math.floor((h.y * 2 + 0.01) / stepY);
+  // Centred in the leftover, so the rows sit evenly between the edges.
+  const x0 = -((across - 1) * stepX) / 2, y0 = -((down - 1) * stepY) / 2;
+  const pts: Pt[] = [];
+  for (let i = 0; i < across; i += 1) for (let j = 0; j < down; j += 1) {
+    const p = { x: Math.round((x0 + i * stepX) * 10) / 10, y: Math.round((y0 + j * stepY) * 10) / 10 };
+    if (insideArea(a, p)) pts.push(p);
+  }
+  const south = { x: -north.x, y: -north.y }, east = { x: -north.y, y: north.x };
+  const key = (p: Pt) => ({ s: Math.round((p.x * south.x + p.y * south.y) / Math.min(stepX, stepY)), e: p.x * east.x + p.y * east.y });
+  return pts.sort((p, q) => key(q).s - key(p).s || key(p).e - key(q).e);
+}
+
 interface Placed { r: PlantRecord; f: Footprint[]; when: { from: ISODate; to: ISODate } }
 
 export function autoArrange(input: ArrangeInput): ArrangeResult {
@@ -95,7 +118,9 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
   const pinnedCount: Record<string, number> = {};
   for (const p of input.plantings) {
     const r = records[p.plantId];
-    const current = p.areaId === a.id && (!r || toDay(inGround(p, r, climate).to) > fromDay);
+    // Only what's in the ground now, or going in within REARRANGE_DAYS, is rearranged: plantings due later (the next
+    // season's, from Plan my year) stay where the plan put them, and what's placed now must fit around them.
+    const current = p.areaId === a.id && (!r || (toDay(inGround(p, r, climate).to) > fromDay && toDay(inGround(p, r, climate).from) <= fromDay + REARRANGE_DAYS));
     if (!current) { kept.push(p); continue; }
     if (p.patch) {
       if (p.patch.pinned) { kept.push(p); pinnedCount[p.plantId] = (pinnedCount[p.plantId] ?? 0) + 1; }
@@ -117,7 +142,7 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     const count = Math.max(0, Math.round(w.count) - (pinnedCount[w.plantId] ?? 0));
     if (count <= 0) continue;
     if (!r) { unplaced.push({ ...w, count, why: 'unknown plant' }); continue; }
-    if (potOf(a) && !fitsArea(r, a)) { unplaced.push({ ...w, count, why: 'container' }); continue; }
+    if ((potOf(a) || a.kind === 'tree') && !fitsArea(r, a)) { unplaced.push({ ...w, count, why: a.kind === 'tree' ? 'only trees' : 'container' }); continue; }
     const batches = successionOf(toEnginePlant(r), climate, count, weekOf(from), input.stagger);
     if (!batches.length) { unplaced.push({ ...w, count, why: 'climate' }); continue; }
     asked[r.id] = count;
@@ -131,6 +156,51 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     || heightOf(v.r) - heightOf(u.r) || u.r.id.localeCompare(v.r.id) || u.batch - v.batch);
 
   const spots = candidates(a, north);
+  // Rows run along the area's axis nearest east–west. S: how far south (bigger is further south); E: how far east.
+  const alongX = Math.abs(north.y) >= Math.abs(north.x);
+  const hh = halfSize(a);
+  const hS = alongX ? hh.y : hh.x, hE = alongX ? hh.x : hh.y;
+  const sSign = (alongX ? Math.sign(-north.y) : Math.sign(-north.x)) || 1;
+  const eSign = (alongX ? Math.sign(-north.y) : Math.sign(north.x)) || 1;
+  const S = (p: Pt) => sSign * (alongX ? p.y : p.x);
+  const toPt = (sv: number, ev: number): Pt => (alongX ? { x: eSign * ev, y: sSign * sv } : { x: sSign * sv, y: eSign * ev });
+  const extentS = (f: Footprint) => (f.kind === 'circle' ? f.r : (alongX ? f.h : f.w) / 2);
+  /** Points along one row (its centre `sv`), west to east, at `dE` apart from the west edge. */
+  const along = (sv: number, dE: number): Pt[] => {
+    const out: Pt[] = [];
+    for (let ev = -hE + dE / 2; ev <= hE - dE / 2 + 0.01; ev += dE) {
+      const pt = toPt(sv, ev);
+      const p = { x: Math.round(pt.x * 10) / 10, y: Math.round(pt.y * 10) / 10 };
+      if (insideArea(a, p)) out.push(p);
+    }
+    return out;
+  };
+  /** Is the band of rows `sv` ± dS/2 clear of other crops growing at the same time? */
+  const bandFree = (plantId: string, when: Placed['when'], sv: number, dS: number) => !placed.some(q => q.r.id !== plantId && overlapsInTime(when, q.when)
+    && q.f.some(f => Math.abs(S(f) - sv) < dS / 2 + extentS(f) - 1));
+  const rowCandidates = (plantId: string, when: Placed['when'], dE: number, dS: number): Pt[] => {
+    const own = placed.filter(q => q.r.id === plantId && overlapsInTime(when, q.when)).flatMap(q => q.f);
+    const rows: number[] = [];
+    // Its own rows, south first.
+    const ownRows = [...new Set(own.map(f => Math.round(S(f) * 10) / 10))].sort((x, y) => y - x);
+    rows.push(...ownRows);
+    // The rows either side of its block, when free.
+    if (ownRows.length) {
+      const north = Math.min(...ownRows) - dS, south = Math.max(...ownRows) + dS;
+      for (const sv of [south, north]) if (Math.abs(sv) <= hS - dS / 2 + 0.01 && bandFree(plantId, when, sv, dS)) rows.push(sv);
+    }
+    // The southmost free row.
+    for (let sv = hS - dS / 2; sv >= -hS + dS / 2 - 0.01; sv -= 5) {
+      if (bandFree(plantId, when, sv, dS)) { rows.push(sv); break; }
+    }
+    return rows.flatMap(sv => along(sv, dE));
+  };
+  const rows = new Map<string, Pt[]>();
+  const rowsFor = (stepX: number, stepY: number) => {
+    const k = `${stepX}x${stepY}`;
+    if (!rows.has(k)) rows.set(k, lattice(a, north, stepX, stepY));
+    return rows.get(k)!;
+  };
   const isPot = !!potOf(a);
   const fits = (r: PlantRecord, f: Footprint, when: Placed['when']) => {
     // Keep spacing circles inside the area (in an area narrower than the circle, on its centre line).
@@ -158,7 +228,13 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     const emptyPot = isPot && !u.patch && !placed.some(q => overlapsInTime(when, q.when));
     let at: Pt | null = emptyPot ? { x: 0, y: 0 } : null;
     if (!at) {
-      for (const c of spots) {
+      // Grouped, in rows running east–west, packed from the south edge (tall crops come first, so they take the
+      // south rows and shade nothing): along this crop's own rows first, then the free row next to its block, then
+      // the southmost row free of other crops, then anywhere on its row grid, then anywhere it fits.
+      const dims = u.patch ? { x: size!.w, y: size!.h } : { x: spacingOf(u.r), y: spacingOf(u.r) };
+      const grid = rowsFor(dims.x, dims.y);
+      const rowCands = rowCandidates(u.r.id, when, alongX ? dims.x : dims.y, alongX ? dims.y : dims.x);
+      for (const c of [...rowCands, ...grid, ...spots]) {
         const f: Footprint = u.patch ? { kind: 'rect', x: c.x, y: c.y, w: size!.w, h: size!.h } : { kind: 'circle', x: c.x, y: c.y, r: spacingOf(u.r) / 2 };
         if (fits(u.r, f, when)) { at = c; break; }
       }

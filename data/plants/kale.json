@@ -170,7 +170,9 @@
     "keepsDays": [
       4,
       7
-    ]
+    ],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}],
+    "holdsWeeks": 10
   },
   "yield": { "basis": "per m2 per crop", "low": 1.12, "typical": 1.35, "high": 2.02, "rampYears": 1 },
   "permaculture": {
@@ -207,7 +209,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "cooking veg"
+    "foodGroup": "cooking veg",
+    "job": "standing",
+    "cookedShare": 0.9
   },
   "value": {
     "band": "medium",
@@ -434,6 +438,10 @@
       ]
     },
     "fieldSources": {
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "harvest.holdsWeeks": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Weeks it can wait in the ground or on the tree once ready (PANTRY-MODEL.md examples); to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}],
       "start.methods": [
         {
           "id": "abc-gardening-australia",

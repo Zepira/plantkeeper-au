@@ -45,7 +45,9 @@
     "signs": "Lebanese and salad types 15 to 20 cm long, gherkins 5 to 10 cm, apple cucumbers tennis-ball size. Pick slightly young rather than old.",
     "how": "Cut with scissors or secateurs, leaving a short stalk; pulling can snap the vine.",
     "storage": "In the fridge crisper.",
-    "keepsDays": [5, 10]
+    "keepsDays": [5, 10],
+    "stores": [{"where": "fridge", "idealC": 8, "keepsWeeks": [1, 1]}],
+    "preserves": [{"how": "pickle", "keepsMonths": [9, 15], "kgFreshPerUnit": 0.45, "unit": "500 ml jar", "goodFor": "any"}]
   },
   "yield": { "basis": "per m2 per crop", "low": 1.35, "typical": 2.24, "high": 2.91, "rampYears": 1 },
   "permaculture": { "layer": "vine", "functions": ["pollinator attractor"], "zone": 1, "guild": ["beans", "nasturtium"], "chopAndDrop": false },
@@ -62,7 +64,9 @@
     "uses": "Sliced raw in salads, sandwiches and lunchboxes, or pickled.",
     "mealTags": ["salad", "snack", "lunchbox", "preserve"],
     "kids": { "snackable": true, "sweet": false },
-    "foodGroup": "salad"
+    "foodGroup": "salad",
+    "job": "glut",
+    "cookedShare": 0.05
   },
   "value": {
     "band": "low",
@@ -100,6 +104,12 @@
     { "name": "Snails and slugs", "kind": "pest", "signs": "Seedlings are chewed off or leaves holed, with slime trails nearby.", "fix": "Pick them off at night and set beer traps.", "prevent": "Hold off mulching while the soil is still wet; it shelters them." }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/cucumber/", "checked": "2026-12-18", "note": "7-10 °C, 95% humidity: about a week."}],
+      "harvest.preserves": [{"id": "nchfp-bread-butter-pickles", "checked": "2026-12-12", "note": "Pickles about 0.45 kg a 500 ml jar (preserves.json)."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Jars keep about a year (9-15 months); a rule of thumb from tested-recipe guidance, to check."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "sga", "url": "https://www.sgaonline.org.au/cucumber/", "checked": "2026-12-13", "note": "Fungal problems from wet leaves, hand-pollinating, bitter fruit from drying out, scarring from harsh sun." },

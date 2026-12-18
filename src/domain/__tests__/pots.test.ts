@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { type Area, type Garden, overlaps } from '../gardenMap';
 import type { PlaceInput } from '../placing';
-import { POT_SIZES, addPots, bedForLeftovers, emptyPot, fillGarden, freeSpot, potFor, potsIn, resizePot, roomFor, zoneSummary } from '../pots';
+import { POT_SIZES, shareOut, addPots, bedForLeftovers, emptyPot, fillGarden, freeSpot, potFor, potsIn, resizePot, roomFor, zoneSummary } from '../pots';
 import { addToArea } from '../placing';
 import { climateOf } from './climates';
 
@@ -108,5 +108,13 @@ describe('managing a pot garden', () => {
     expect(out.map(p => p.id)).toEqual(['a', 'c']);
     expect(out[0].removedOn).toBe('2026-12-16');
     expect(out[1].removedOn).toBeUndefined();
+  });
+});
+
+describe('fair shares of the ground', () => {
+  it('gives small asks all they want and splits the rest evenly', () => {
+    expect(shareOut([{ id: 'a', demand: 1 }, { id: 'b', demand: 10 }, { id: 'c', demand: 10 }], 7)).toEqual({ a: 1, b: 3, c: 3 });
+    expect(shareOut([{ id: 'a', demand: 1 }, { id: 'b', demand: 2 }], 10)).toEqual({ a: 1, b: 2 });
+    expect(shareOut([{ id: 'a', demand: 1 }], -3)).toEqual({ a: 0 });
   });
 });

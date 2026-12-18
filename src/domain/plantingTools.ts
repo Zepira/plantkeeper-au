@@ -90,3 +90,39 @@ export function alignTo(p: Pt, centres: Pt[], tol: number): { at: Pt; guides: { 
   }
   return { at: { x: bx ?? p.x, y: by ?? p.y }, guides: { ...(bx != null ? { x: bx } : {}), ...(by != null ? { y: by } : {}) } };
 }
+
+/* ---------- Later plantings: nothing goes where the plan has something else growing while it's there ---------- */
+
+/**
+ * Footprints of everything in the same area at any time while `p` grows (from its planting to its last pick), other
+ * than `p` itself (or, when `spot` is given, that one spot of it). A spot that's clear today may be planned for next
+ * month's crop: this counts that crop too.
+ */
+export function growingAlongside(p: Planting, spot: number | null, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate): Footprint[] {
+  const r = records[p.plantId];
+  if (!r) return [];
+  const when = inGround(p, r, climate);
+  return plantings.flatMap(q => {
+    if (q.areaId !== p.areaId || !records[q.plantId]) return [];
+    if (q.id === p.id) return spot == null ? [] : footprints(q, records[q.plantId]).filter((_, i) => i !== spot && !q.patch);
+    return overlapsInTime(when, inGround(q, records[q.plantId], climate)) ? footprints(q, records[q.plantId]) : [];
+  });
+}
+
+/**
+ * The first other planting `p` (or its spot `spot`) would sit on at some time while it grows, with the day that one
+ * goes in; null when it's clear the whole time.
+ */
+export function laterClash(p: Planting, spot: number | null, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate): { planting: Planting; from: ISODate } | null {
+  const r = records[p.plantId];
+  if (!r) return null;
+  const mine = footprints(p, r).filter((_, i) => spot == null || p.patch || i === spot);
+  const when = inGround(p, r, climate);
+  for (const q of plantings) {
+    if (q.id === p.id || q.areaId !== p.areaId || !records[q.plantId]) continue;
+    const life = inGround(q, records[q.plantId], climate);
+    if (!overlapsInTime(when, life)) continue;
+    if (footprints(q, records[q.plantId]).some(g => mine.some(f => gapBetween(f, g) < -1))) return { planting: q, from: life.from };
+  }
+  return null;
+}

@@ -225,7 +225,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "herbs"
+    "foodGroup": "herbs",
+    "job": "daily",
+    "cookedShare": 0.6
   },
   "value": {
     "band": "high",
@@ -277,6 +279,10 @@
     { "name": "Dieback in humid weather", "kind": "disease", "signs": "A dense bush browns off and dies back in patches through a hot, humid summer.", "fix": "Prune the whole bush back to open it up.", "prevent": "In humid climates, trim it just before the hottest weeks and give it sun and airflow." }
   ],
   "provenance": {
+    "fieldSources": {
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238", "checked": "2026-12-13", "note": "Phytophthora in warm moist soil, a problem in humid Queensland summers; well-drained soil, no overwatering, prune before summer to open it up." },

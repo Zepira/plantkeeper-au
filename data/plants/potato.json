@@ -144,7 +144,8 @@
     "keepsDays": [
       30,
       120
-    ]
+    ],
+    "stores": [{"where": "cool-dry", "idealC": 8, "keepsWeeks": [2, 4]}]
   },
   "yield": {
     "basis": "per plant",
@@ -191,7 +192,9 @@
       "snackable": false,
       "sweet": false
     },
-    "foodGroup": "roots and storage"
+    "foodGroup": "roots and storage",
+    "job": "staple",
+    "cookedShare": 1
   },
   "value": {
     "band": "low",
@@ -281,6 +284,11 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/using-storing-potatoes/", "checked": "2026-12-18", "note": "7-10 °C, dark, airy, humid; keeps up to about a month; below 4 °C it turns sweet."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

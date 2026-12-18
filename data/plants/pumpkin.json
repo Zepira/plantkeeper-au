@@ -43,7 +43,9 @@
     "signs": "The skin is hard, the fruit sounds hollow when knocked, and the tendril nearest the fruit (or the whole vine) has died back.",
     "how": "Cut with at least 5 cm of stalk left on, then leave the fruit in the sun for a few days to a week to harden the skin.",
     "storage": "Cool, dark, dry and airy, once cured. Don't store damaged fruit.",
-    "keepsDays": [90, 300]
+    "keepsDays": [90, 300],
+    "stores": [{"where": "cool-dry", "idealC": 12, "keepsWeeks": [8, 26]}],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
   },
   "yield": { "basis": "per plant", "low": 4.5, "typical": 6, "high": 13, "rampYears": 1 },
   "permaculture": { "layer": "groundcover", "functions": ["ground cover", "pollinator attractor"], "zone": 2, "guild": ["nasturtium"], "chopAndDrop": false },
@@ -62,7 +64,9 @@
     "uses": "Roasted, mashed and in soups; seeds roasted as a snack.",
     "mealTags": ["roast", "soup", "baking"],
     "kids": { "snackable": false, "sweet": true },
-    "foodGroup": "roots and storage"
+    "foodGroup": "roots and storage",
+    "job": "staple",
+    "cookedShare": 1
   },
   "value": {
     "band": "low",
@@ -102,6 +106,12 @@
     { "name": "Fruit rot", "kind": "disorder", "signs": "Soft, rotting patches where a pumpkin sits on damp soil, or rot in stored fruit.", "fix": "Lift ripening fruit onto cardboard or straw and cut away rotten ones.", "prevent": "Harvest with at least 5 cm of stalk attached so stored fruit doesn’t rot." }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.stores": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/using-storing-winter-squash/", "checked": "2026-12-18", "note": "Cool, dry place; most winter squash about 3 months, Hubbard types up to 6."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Ideal 12 °C: Clemson gives no figure for pumpkin; cool room temperature."}],
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/growing-pumpkin/104986474", "checked": "2026-12-13", "note": "Poor pollination, hand-pollinating, slugs and snails, aphids, powdery mildew (full sun, morning watering), straw under fruit, 5 cm stalk." },

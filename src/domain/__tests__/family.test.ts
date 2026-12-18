@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
-import { Answers } from '../answers';
+import { Answers, Keeping } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
-import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapWants, groundCapM2, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
+import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, runway, tooMuch, usefulKg, yearSummary, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -92,11 +92,27 @@ describe('feed my family', () => {
   it('turns To cover more into plantings for Fill my garden: what is in the ground plus what the m² holds', () => {
     const tomatoes = [at('tomato', TODAY, 't', 2)];
     const p = feedMyFamily({ estimate, plantings: tomatoes, records, climate: MELB, today: TODAY, storage });
-    const wants = gapWants(p, tomatoes, records, MELB, TODAY);
+    const wants = gapWants(gapExtras(p, records), tomatoes, records, MELB, TODAY);
     const sTom = p.suggestions.find(x => x.plantId === 'tomato');
     if (sTom) expect(wants.find(w => w.plantId === 'tomato')!.count).toBe(2 + Math.max(1, Math.round(sTom.m2 / unitM2(get('tomato')))));
     for (const w of wants) expect(p.suggestions.find(x => x.plantId === w.plantId)!.plantFrom).toBeTruthy();
     expect(wants.length).toBeGreaterThan(0);
+  });
+  it('counts only what more planting would cover when most of the shortfall is outside the crop’s season', () => {
+    // Plenty of capsicums now: their summer is covered; a later batch adds a few weeks, the rest of the year stays short.
+    const est = estimateConsumption(Answers.parse({ foods: { capsicum: 'loads' } }), MODEL_DATA, 2);
+    const p = feedMyFamily({ estimate: est, plantings: [at('capsicum', TODAY, 'c', 30)], records, climate: MELB, today: TODAY, storage });
+    const s = p.suggestions.find(x => x.plantId === 'capsicum');
+    if (s) {
+      expect(s.coverKg).toBeLessThan(s.gapKg / 2);
+      expect(s.m2).toBeLessThan(m2ForAll(s.gapKg, get('capsicum'))!);
+    } else expect(p.outOfSeason).toContain('capsicum');
+  });
+  it('sizes a suggestion by what one more planting would cover, never more than the gap', () => {
+    for (const s of pic.suggestions.filter(x => x.plantFrom)) {
+      expect(s.coverKg).toBeGreaterThan(0);
+      expect(s.coverKg).toBeLessThanOrEqual(s.gapKg + 1e-6);
+    }
   });
   it('builds 52 weeks for the chart', () => {
     expect(pic.weeks).toHaveLength(HORIZON);
@@ -136,5 +152,66 @@ describe('season-end feedback', () => {
   it('reads a stored log, dropping what it doesn\'t understand', () => {
     expect(readFeedback({ tomato: { 'tomato-1': 'not enough', bad: 'meh' }, 'Bad Id': { x: 'too much' } })).toEqual({ tomato: { 'tomato-1': 'not enough' } });
     expect(readFeedback(null)).toEqual({});
+  });
+});
+
+describe('feed my family with the pantry (ADR 0015)', () => {
+  const pumpkinFamily = estimateConsumption(Answers.parse({ foods: { pumpkin: 'loads' } }), MODEL_DATA, 2);
+  const crop = [at('pumpkin', TODAY, 'p', 4)];
+  it('carries a stored crop into later weeks, covering more than eating it as it’s picked', () => {
+    const fresh = feedMyFamily({ estimate: pumpkinFamily, plantings: crop, records, climate: MELB, today: TODAY, keeping: Keeping.parse({ coolSpot: 'none', putBy: [] }) });
+    const kept = feedMyFamily({ estimate: pumpkinFamily, plantings: crop, records, climate: MELB, today: TODAY, keeping: Keeping.parse({ coolSpot: 'plenty' }) });
+    const f = fresh.foods.find(x => x.id === 'pumpkin')!, k = kept.foods.find(x => x.id === 'pumpkin')!;
+    expect(k.covered.typical).toBeGreaterThan(f.covered.typical);
+    expect(k.pantry!.fromStore.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+  });
+  it('never covers more than the garden grows, and keeps low ≤ typical ≤ high', () => {
+    const p = feedMyFamily({ estimate, plantings: [at('tomato', TODAY, 't', 6), ...crop], records, climate: MELB, today: TODAY, keeping: Keeping.parse({}) });
+    for (const f of p.foods) {
+      const grown = f.supply.high.reduce((a, b) => a + b, 0);
+      expect(f.covered.high).toBeLessThanOrEqual(grown * 2 + 1e-6); // two years run, the second reported
+      expect(f.covered.low).toBeLessThanOrEqual(f.covered.typical + 1e-6);
+      expect(f.covered.typical).toBeLessThanOrEqual(f.covered.high + 1e-6);
+      expect(f.covered.typical).toBeLessThanOrEqual(f.needKg + 1e-6);
+    }
+  });
+});
+
+describe('the year in sentences', () => {
+  const pumpkinFamily = estimateConsumption(Answers.parse({ foods: { pumpkin: 'loads', tomato: 'some' } }), MODEL_DATA, 2);
+  const p = feedMyFamily({ estimate: pumpkinFamily, plantings: [at('pumpkin', TODAY, 'p', 4), at('tomato', TODAY, 't', 12)], records, climate: MELB, today: TODAY, keeping: Keeping.parse({ coolSpot: 'plenty' }) });
+  it('counts covered weeks, finds the hungry gap, and totals what has nowhere to go', () => {
+    const y = yearSummary(p);
+    expect(y.coveredWeeks).toBeGreaterThanOrEqual(0);
+    expect(y.coveredWeeks).toBeLessThanOrEqual(p.weeks.length);
+    expect(y.hungryGap).not.toBeNull();
+    expect(y.hungryGap!.to).toBeGreaterThanOrEqual(y.hungryGap!.from);
+    expect(y.spareKg).toBeCloseTo(p.foods.reduce((t, f) => t + (f.pantry?.surplus.reduce((a, b) => a + b, 0) ?? 0), 0), 6);
+  });
+  it('says how long a stored crop lasts after it’s picked', () => {
+    const r = runway(p.foods.find(f => f.id === 'pumpkin')!);
+    expect(r).not.toBeNull();
+    expect(r!.lasts).toBeGreaterThan(r!.picked);
+  });
+});
+
+describe('sizing by job and a cap with a reason (step 6)', () => {
+  it('grows no more of a glut than the family eats while it crops, keeps, or puts by', () => {
+    const tomato = records.tomato;
+    const year = 40;
+    const none = usefulKg(tomato, year, Keeping.parse({ putBy: [] }), MELB, TODAY);
+    const freezes = usefulKg(tomato, year, Keeping.parse({ putBy: ['freeze'] }), MELB, TODAY);
+    expect(none).toBeLessThan(year);
+    expect(freezes).toBeGreaterThan(none);
+    expect(freezes).toBeLessThanOrEqual(year);
+  });
+  it('names a crop grown well past what is eaten or kept, with about how many would do', () => {
+    const lots = [at('zucchini', TODAY, 'z', 12)];
+    const est = estimateConsumption(Answers.parse({ foods: { zucchini: 'some' } }), MODEL_DATA, 2);
+    const p = feedMyFamily({ estimate: est, plantings: lots, records, climate: MELB, today: TODAY, keeping: Keeping.parse({}) });
+    const t = tooMuch(p, lots, records, MELB, TODAY);
+    expect(t[0].plantId).toBe('zucchini');
+    expect(t[0].enough).toBeLessThan(t[0].have);
+    expect(t[0].spareKg).toBeGreaterThan(5);
   });
 });

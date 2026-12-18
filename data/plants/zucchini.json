@@ -44,7 +44,8 @@
     "signs": "Fruit 12 to 20 cm long, still small and glossy.",
     "how": "Cut the stalk with a knife. Male flowers can be picked to eat too.",
     "storage": "In the fridge crisper.",
-    "keepsDays": [4, 7]
+    "keepsDays": [4, 7],
+    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
   },
   "yield": { "basis": "per m2 per crop", "low": 2.24, "typical": 3.36, "high": 4.48, "rampYears": 1 },
   "permaculture": { "layer": "herb", "functions": ["pollinator attractor", "ground cover"], "zone": 1, "guild": ["nasturtium", "beans"], "chopAndDrop": false },
@@ -60,7 +61,9 @@
     "uses": "Grated into muffins and fritters, sliced into stir-fries, roasted; flowers stuffed or battered.",
     "mealTags": ["stir-fry", "roast", "baking", "soup"],
     "kids": { "snackable": false, "sweet": false },
-    "foodGroup": "cooking veg"
+    "foodGroup": "cooking veg",
+    "job": "glut",
+    "cookedShare": 0.9
   },
   "value": {
     "band": "medium",
@@ -116,6 +119,11 @@
     }
   ],
   "provenance": {
+    "fieldSources": {
+      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
+      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
+      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+    },
     "sources": {
       "problems": [
         {

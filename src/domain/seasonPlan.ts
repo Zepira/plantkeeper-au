@@ -78,3 +78,16 @@ export function seasonRows(wants: Want[], plantings: Planting[], records: Record
 export function seasonWants(rows: SeasonRow[], inGroundFrom: Record<string, number>): Want[] {
   return rows.filter(r => r.left > 0 && r.startsOn).map(r => ({ plantId: r.plantId, count: (inGroundFrom[r.plantId] ?? 0) + r.left }));
 }
+
+/**
+ * Month by month (the month bar): how many plantings each month still needs, as seasonRows counts them for that
+ * month's window (crops that can start that month, or are growing then, short of the plan's count). `starts` are the
+ * months' first days (the first may be today); each window runs to the next start (the last, a month on).
+ */
+export function monthsShort(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, c: Climate, starts: ISODate[]): number[] {
+  return starts.map((start, i) => {
+    const end = starts[i + 1] ?? addDays(start, 30);
+    const window: SeasonWindow = { id: seasonOf(c, start).id, start, end };
+    return seasonRows(wants, plantings, records, c, window, start).reduce((n, r) => n + r.left, 0);
+  });
+}
