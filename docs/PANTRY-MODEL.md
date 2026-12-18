@@ -36,6 +36,10 @@ kitchen.job                 'daily' | 'staple' | 'glut' | 'standing'   (research
 
 `keepsDays` stays as the fresh, in-the-fridge life. Record storage varieties (Jarrahdale and Queensland Blue pumpkin, brown onions, late potatoes).
 
+## Space in the house (built: `src/domain/pantry.ts`)
+
+Assumed, round numbers to tune: a shelf holds about 40 kg and "plenty" about 250 kg; the crisper about 5 kg and a spare fridge about 50 kg; a freezer drawer 20 L, half a freezer 60 L, a chest freezer 150 L. Space is shared between foods, staples first, then standing crops, gluts and daily picks. Jars and drying have no space limit.
+
 ## Keeping time for this household
 
 ```
