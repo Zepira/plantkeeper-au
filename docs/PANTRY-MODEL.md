@@ -1,6 +1,6 @@
 # PlantKeeper: the pantry model (carrying harvests through the year)
 
-_Drafted 18 Dec 2026. Research: `research/plantkeeper-storage-and-year-round-supply.md`. Extends `plantkeeper/CONSUMPTION-MODEL.md` (what the family eats) and PLAN §6 (Feed my family). Pure domain code: `src/domain/pantry.ts`, used by `family.ts`._
+_Drafted 18 Dec 2026. Research: `research/plantkeeper-storage-and-year-round-supply.md`. Extends `plantkeeper/CONSUMPTION-MODEL.md` (what the family eats) and PLAN §6 (Feed my family). Pure domain code: a new pantry.ts in src/domain, used by `family.ts`._
 
 ## The problem
 
@@ -114,7 +114,7 @@ Read `docs/PANTRY-MODEL.md` and `docs/research/storage-and-year-round-supply.md`
 0. Need line: find out why a family's weekly need comes to about 3 kg ("Check first" in `docs/CONSUMPTION-MODEL.md`) and tell me before changing anything. Then add the three questions and steps 3a, 3b and 8a from that doc, with its tests.
 1. Schema: the harvest and kitchen additions above; fill them as drafts for every food plant with sources, lowest confidence where the only source is a cold-climate extension table; log doubts in `DATA-GAPS.md`.
 2. Answers: "How we keep food", with defaults, in the welcome (skippable) and Settings › About us.
-3. `src/domain/pantry.ts`: keeping time from the postcode climate and the weekly loop, pure, with the tests listed.
+3. A new pantry.ts in src/domain: keeping time from the postcode climate and the weekly loop, pure, with the tests listed.
 4. `family.ts`: use the pantry for supply, cover and surplus; run two years and report the second.
 5. Chart: stacked fresh / store / preserves, clipped axis with labels, pantry strip, the three sentences, runway per food.
 6. Plan health: the cap with a reason. Sizing by job in recommendations and "What you need".
