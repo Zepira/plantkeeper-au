@@ -14,20 +14,26 @@ import { type SeasonWindow, seasonRows, seasonWants } from './seasonPlan';
 export interface SeasonResult { season: SeasonWindow; placed: Record<string, number>; left: Record<string, number> }
 export interface YearResult { plantings: Planting[]; pots: Area[]; seasons: SeasonResult[] }
 
+/** One season of Plan my year: fill it with what it still needs, from its start (or today). */
+export function planSeason(state: PlaceInput, wants: Want[], season: SeasonWindow, today: ISODate): { state: PlaceInput; pots: Area[]; result: SeasonResult } {
+  const from = toDay(season.start) > toDay(today) ? season.start : today;
+  const at = { ...state, from };
+  const rows = seasonRows(wants, at.plantings, at.records, at.climate, season, from);
+  const inGroundFrom = Object.fromEntries(toPlace(wants, at.plantings, at.records, at.climate, from).map(r => [r.plantId, r.placed]));
+  const res = fillGarden(at, seasonWants(rows, inGroundFrom));
+  const areas = { ...at.garden.areas, ...Object.fromEntries(res.pots.map(p => [p.id, p])) };
+  return { state: { ...at, plantings: res.plantings, garden: { ...at.garden, areas } }, pots: res.pots, result: { season, placed: res.placed, left: res.left } };
+}
+
 export function planYear(input: PlaceInput, wants: Want[], seasons: SeasonWindow[], today: ISODate): YearResult {
   let state = input;
   const pots: Area[] = [];
   const out: SeasonResult[] = [];
   for (const season of seasons) {
-    const from = toDay(season.start) > toDay(today) ? season.start : today;
-    state = { ...state, from };
-    const rows = seasonRows(wants, state.plantings, state.records, state.climate, season, from);
-    const inGroundFrom = Object.fromEntries(toPlace(wants, state.plantings, state.records, state.climate, from).map(r => [r.plantId, r.placed]));
-    const res = fillGarden(state, seasonWants(rows, inGroundFrom));
-    const areas = { ...state.garden.areas, ...Object.fromEntries(res.pots.map(p => [p.id, p])) };
-    state = { ...state, plantings: res.plantings, garden: { ...state.garden, areas } };
-    pots.push(...res.pots);
-    out.push({ season, placed: res.placed, left: res.left });
+    const step = planSeason(state, wants, season, today);
+    state = step.state;
+    pots.push(...step.pots);
+    out.push(step.result);
   }
   return { plantings: state.plantings, pots, seasons: out };
 }

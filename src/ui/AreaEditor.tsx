@@ -13,7 +13,7 @@ import { type Casters, areaSun } from '../domain/shade';
 import type { Household, Severity } from '../domain/checks';
 import type { JournalEntry } from '../domain/journal';
 import { type ISODate, addDays, toDay } from '../domain/dates';
-import { type Area, type Garden, type History, KIND_WORD, type Pt, commit, halfSize, historyOf, redo, undo } from '../domain/gardenMap';
+import { type Area, type Garden, type History, KIND_WORD, type Pt, commit, halfSize, historyOf, materialOf, redo, undo } from '../domain/gardenMap';
 import { nextCrops, startWithin } from '../domain/nextCrop';
 import {
   type Footprint, type Planting, addSpot, defaultPatch, footprints, growsAsPatch, inGround, isPinned, movePlant, northIn, picksOf, placeAt,
@@ -26,6 +26,7 @@ import { PlantGlyph } from './icons';
 import { Tray } from './Tray';
 import { Header } from './kit';
 import { type HarvestInfo, QuickLog, harvestLine } from './QuickLog';
+import { MATERIAL_COLOUR, SoilLayer, rimCm } from './Materials';
 import { F, T, card, chip, round, text } from './theme';
 
 /*
@@ -339,6 +340,9 @@ export function AreaEditor(props: {
   const toScreen = (p: Pt): Pt => ({ x: (p.x - view.ox) * view.s, y: (p.y - view.oy) * view.s });
   const h = halfSize(area);
   const tl = toScreen({ x: -h.x, y: -h.y });
+  const material = materialOf(area);
+  const rim = material && material !== 'none' ? rimCm(area, material) * view.s : 0;
+  const rimColour = material && material !== 'none' ? MATERIAL_COLOUR[material] : T.soilEdge;
   const name = area.name || KIND_WORD[area.kind];
   const errors = issues.filter(i => i.severity === 'error').length, warnings = issues.filter(i => i.severity === 'warning').length;
 
@@ -369,15 +373,23 @@ export function AreaEditor(props: {
                 accessibilityLabel={`${name}: ${here.length} plantings`}>
                 {area.shape === 'poly' && area.points ? (
                   // An odd-shaped bed, drawn with the pen: its outline in its own frame.
-                  <Svg pointerEvents="none" width={size.w} height={size.h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
-                    <Path d={`M${area.points.map(toScreen).map(p => `${p.x},${p.y}`).join(' L')} Z`} fill={T.soil} stroke={T.soilEdge} strokeWidth={2} strokeLinejoin="round" />
-                  </Svg>
+                  <>
+                    <Svg pointerEvents="none" width={size.w} height={size.h} style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+                      <Path d={`M${area.points.map(toScreen).map(p => `${p.x},${p.y}`).join(' L')} Z`} fill={T.soil} stroke={rimColour} strokeWidth={Math.max(2, rim)} strokeLinejoin="round" />
+                    </Svg>
+                    <View pointerEvents="none" style={{ position: 'absolute', left: tl.x, top: tl.y, width: h.x * 2 * view.s, height: h.y * 2 * view.s }}>
+                      <SoilLayer w={h.x * 2 * view.s} h={h.y * 2 * view.s} s={view.s} id={area.id}
+                        clip={`M${area.points.map(p => `${(p.x + h.x) * view.s},${(p.y + h.y) * view.s}`).join(' L')} Z`} />
+                    </View>
+                  </>
                 ) : (
                   <View pointerEvents="none" style={{
                     position: 'absolute', left: tl.x, top: tl.y, width: h.x * 2 * view.s, height: h.y * 2 * view.s,
-                    backgroundColor: area.kind === 'pot' ? T.terracotta : T.soil, borderColor: T.soilEdge, borderWidth: 2,
-                    borderRadius: area.shape === 'circle' ? 9999 : 8,
-                  }} />
+                    backgroundColor: T.soil, borderRadius: area.shape === 'circle' ? 9999 : 8, overflow: 'hidden',
+                  }}>
+                    <SoilLayer w={h.x * 2 * view.s} h={h.y * 2 * view.s} s={view.s} id={area.id} />
+                    <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderWidth: Math.max(2, rim), borderColor: rimColour, borderRadius: area.shape === 'circle' ? 9999 : 8 }} />
+                  </View>
                 )}
                 {shown.map(({ p, r, state, f }) => (draft?.id === p.id ? { p: draft, r, state, f: footprints(draft, r) } : { p, r, state, f })).map(({ p, r, state, f }) => f.map((fp, i) => (
                   <PlantMark key={`${p.id}-${i}`} fp={fp} r={r} view={view} state={state} count={p.patch ? p.count : undefined}

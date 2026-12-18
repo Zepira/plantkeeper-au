@@ -43,6 +43,8 @@ export const Area = z.object({
   diameterCm: cm.optional(),
   /** Soil or mix depth (beds, pots, boxes). */
   depthCm: z.number().min(0).max(300).optional(),
+  /** What a pot, box, bag or raised bed is made of (how it's drawn); a typical one for its kind when absent. */
+  material: z.enum(['terracotta', 'plastic', 'glazed', 'concrete', 'fabric', 'timber', 'steel', 'brick', 'none']).optional(),
   x: z.number(),
   y: z.number(),
   rotation: z.number().min(-360).max(360).default(0),
@@ -430,4 +432,24 @@ export function areaAt(areas: Area[], p: Pt, selectedId?: string | null, lineSla
     Number(b.id === selectedId) - Number(a.id === selectedId) ||
     Number(isPlanting(b)) - Number(isPlanting(a)) ||
     areaM2(a) - areaM2(b))[0];
+}
+
+/* ---------- What containers and beds are made of (drawing only) ---------- */
+export type Material = NonNullable<Area['material']>;
+/** The materials offered for each kind, the typical one first. 'none' is a bed dug into the ground (no edge). */
+export const MATERIALS: Partial<Record<AreaKind, Material[]>> = {
+  pot: ['terracotta', 'plastic', 'glazed', 'concrete', 'fabric'],
+  bag: ['fabric', 'plastic'],
+  box: ['timber', 'plastic', 'terracotta', 'steel'],
+  bed: ['timber', 'steel', 'brick', 'none'],
+};
+export const MATERIAL_WORD: Record<Material, string> = {
+  terracotta: 'Terracotta', plastic: 'Plastic', glazed: 'Glazed', concrete: 'Concrete', fabric: 'Fabric',
+  timber: 'Timber', steel: 'Steel', brick: 'Brick or stone', none: 'In the ground',
+};
+/** What an area is made of: its own choice, else the typical one for its kind; null for areas without one. */
+export function materialOf(a: Area): Material | null {
+  const options = MATERIALS[a.kind];
+  if (!options) return null;
+  return a.material && options.includes(a.material) ? a.material : options[0];
 }

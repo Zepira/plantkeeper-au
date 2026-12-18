@@ -9,8 +9,9 @@ import {
 import {
   type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Site, type Snaps, lineLength, snap, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, toLocal, areaM2, bounds, commit, corners,
   gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
-  undo,
+  materialOf, undo,
 } from '../domain/gardenMap';
+import { MATERIAL_COLOUR, SoilLayer, rimCm } from './Materials';
 import { AreaSheet, AddAreaSheet } from './AreaSheet';
 import { PotExtras, PotGardenPanel } from './PotPanels';
 import { SunLayer, SunPanel } from './SunMap';
@@ -40,7 +41,8 @@ import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
-import { planYear } from '../domain/planYear';
+import { type SeasonResult, planSeason } from '../domain/planYear';
+import { Working, type WorkingState, nextPaint, workingClock } from './Loading';
 import { seasonOf, seasonRows, seasonWants, seasonsAhead } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { inGround, overlapsInTime } from '../domain/plantings';
@@ -795,13 +797,18 @@ export function GardenMap(props: {
     };
   });
   /** Fill my garden: beds first, then new pots in the pot gardens; what still doesn't fit is offered a new bed. */
-  const fillAll = (input: PlaceInput | null = placeInput) => {
-    if (!place || !input) return;
+  const [working, setWorking] = useState<WorkingState | null>(null);
+  const fillAll = async (input: PlaceInput | null = placeInput) => {
+    if (!place || !input || working) return;
     // By season on the dashboard: only what this season still needs (on top of what's in the ground from now).
     // Plus what the family is still short of (To cover more), so new beds get the crops that close the gaps.
     const gaps = place.gaps ?? [];
     const wants = mergeWants(season ? seasonWants(sRows, Object.fromEntries(rows.map(r => [r.plantId, r.placed]))) : place.wants, gaps);
-    const res = fillGarden(input, wants);
+    const hold = workingClock();
+    setWorking({ title: 'Filling your garden', detail: 'Sharing the room between your crops, in rows…' });
+    await nextPaint();
+    let res: ReturnType<typeof fillGarden>;
+    try { res = fillGarden(input, wants); await hold(); } finally { setWorking(null); }
     const n = Object.values(res.placed).reduce((x, y) => x + y, 0);
     const left = Object.entries(res.left).map(([id, k]) => howMany(id, k));
     setShortfall(Object.keys(res.left).length ? { left: res.left, words: left } : null);
@@ -815,10 +822,29 @@ export function GardenMap(props: {
     setToast({ text: `Put ${put.join(', ')} in your garden.${pots}`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
   };
   /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
-  const planMyYear = () => {
-    if (!place || !placeInput || !seasons.length) return;
+  const planMyYear = async () => {
+    if (!place || !placeInput || !seasons.length || working) return;
     const yearWants = mergeWants(place.wants, place.gaps ?? []);
-    const res = planYear({ ...placeInput, from: place.today }, yearWants, seasons, place.today);
+    // Season by season, letting the screen show each step: on a big garden this takes a while.
+    const title = 'Planning your whole year';
+    const word = (id: string) => id[0].toUpperCase() + id.slice(1);
+    let state: PlaceInput = { ...placeInput, from: place.today };
+    const res: { plantings: Planting[]; pots: Area[]; seasons: SeasonResult[] } = { plantings: [], pots: [], seasons: [] };
+    const hold = workingClock();
+    try {
+      for (const [i, s] of seasons.entries()) {
+        setWorking({ title, detail: `Fitting in ${word(s.id).toLowerCase()} (${i + 1} of ${seasons.length})…`, step: i, of: seasons.length });
+        await nextPaint();
+        const step = planSeason(state, yearWants, s, place.today);
+        state = step.state;
+        res.pots.push(...step.pots);
+        res.seasons.push(step.result);
+      }
+      setWorking({ title, detail: 'Done.', step: seasons.length, of: seasons.length });
+      await nextPaint();
+      await hold();
+    } finally { setWorking(null); }
+    res.plantings = state.plantings;
     const added = res.plantings.length - place.input.plantings.length;
     if (!added) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
     if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
@@ -1248,6 +1274,7 @@ export function GardenMap(props: {
     const detail = canvasMode === 'year' ? (yearDetail ?? plannerPanel) : plannerPanel;
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
+        {working && <Working state={working} />}
         <Header title={`Plan ${props.garden.name}`} onBack={props.onBack} backLabel="Back"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -1294,6 +1321,7 @@ export function GardenMap(props: {
       : sel ? sheet : <LayoutHelp hasBeds={planting.length > 0} onPlan={props.onSwitch} />);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
+        {working && <Working state={working} />}
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -1326,6 +1354,7 @@ export function GardenMap(props: {
 
   return (
     <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
+        {working && <Working state={working} />}
       <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
         right={plantMode ? (
           <Pressable onPress={() => { setMode('draw'); setArmed(null); setToast(null); }} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.card }]}>
@@ -1424,8 +1453,8 @@ function Grid({ view, w, h, northDeg }: { view: View2; w: number; h: number; nor
 
 /* ---------- One area: drawn to scale; drag to move ---------- */
 const FILL: Partial<Record<AreaKind, [string, string]>> = {
-  bed: [T.soil, T.soilEdge], plot: [T.soil, T.soilEdge], box: [T.soil, T.soilEdge], bag: [T.soilEdge, T.ink],
-  pot: [T.terracotta, T.soilEdge], vertical: [T.timber, T.ink], tree: [T.canopy, T.canopyEdge],
+  bed: [T.soil, T.soilEdge], plot: [T.soil, T.soilEdge], box: [T.soil, T.soilEdge], bag: [T.soil, T.soilEdge],
+  pot: [T.soil, T.soilEdge], vertical: [T.timber, T.ink], tree: [T.canopy, T.canopyEdge],
   house: [T.houseFill, T.ink2], shed: [T.houseFill, T.ink2], path: [T.pathFill, T.hair2], fence: [T.timber, T.timber], 'existing tree': [T.canopy, T.canopyEdge],
   'pot garden': [T.pathFill, T.terracotta],
 };
@@ -1497,11 +1526,18 @@ function PlantOnBed({ p, h, s }: { p: MiniPlant; h: Pt; s: number }) {
   );
 }
 
+/** Areas drawn as painted soil, with a rim or edge in what they're made of. */
+const SOILED: AreaKind[] = ['bed', 'plot', 'pot', 'box', 'bag'];
+
 function AreaView({ area, view, selected, clash, plants, fit, named, illustrate }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean; illustrate?: boolean }) {
   const h = halfSize(area);
   const W = h.x * 2 * view.s, H = h.y * 2 * view.s;
   const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
   const [fill, edge] = FILL[area.kind] ?? [T.soil, T.soilEdge];
+  const soiled = SOILED.includes(area.kind);
+  const material = materialOf(area);
+  const rim = material ? Math.max(1.5, rimCm(area, material) * view.s) : 0;
+  const rimColour = material ? MATERIAL_COLOUR[material] : edge;
   const label = area.name || KIND_WORD[area.kind];
   const showLabel = Math.min(W, H) > 22 && W > 50;
   const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden';
@@ -1526,8 +1562,14 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
         <Svg width={W} height={H} style={{ overflow: 'visible' } as object}>
           {line
             ? <Path d={`M${at.join(' L')}`} fill="none" stroke={stroke} strokeWidth={Math.max(selected ? 4 : 3, LINE_CM * view.s)} strokeLinecap="round" strokeLinejoin="round" />
-            : <Path d={`M${at.join(' L')} Z`} fill={fill} fillOpacity={0.85} stroke={stroke} strokeWidth={selected ? 2.5 : 1.5} strokeLinejoin="round" />}
+            : <Path d={`M${at.join(' L')} Z`} fill={fill} fillOpacity={soiled ? 1 : 0.85} stroke={stroke} strokeWidth={selected ? 2.5 : 1.5} strokeLinejoin="round" />}
         </Svg>
+        {soiled && !line && <SoilLayer w={W} h={H} s={view.s} id={area.id} clip={`M${at.join(' L')} Z`} />}
+        {soiled && !line && material && material !== 'none' && !selected && (
+          <Svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' } as object} pointerEvents="none">
+            <Path d={`M${at.join(' L')} Z`} fill="none" stroke={rimColour} strokeWidth={rim} strokeLinejoin="round" />
+          </Svg>
+        )}
         {illustrate && !line && isPlanting(area) && <BedGrid w={W} h={H} s={view.s} clip={`M${at.join(' L')} Z`} id={area.id} />}
         {!line && plantDots}
         {showLabel && !line && (
@@ -1548,6 +1590,11 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
         borderStyle: area.kind === 'existing tree' || area.kind === 'tree' || area.kind === 'pot garden' ? 'dashed' : 'solid',
         alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
+      {soiled && <SoilLayer w={W} h={H} s={view.s} id={area.id} />}
+      {soiled && material && material !== 'none' && !(fit || selected || clash) && (
+        // The rim (a pot's wall, a raised bed's sleepers), painted inside the box so plants keep their places.
+        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderWidth: rim, borderColor: rimColour, borderRadius: area.shape === 'circle' ? 9999 : Math.min(6, W / 4, H / 4) }} />
+      )}
       {illustrate && isPlanting(area) && area.shape === 'rect' && <BedGrid w={W} h={H} s={view.s} />}
       {plantDots}
       {showLabel && !!plants?.length && named && isPlanting(area) && (

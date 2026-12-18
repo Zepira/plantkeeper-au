@@ -2,7 +2,7 @@ import React, { useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { ArrowClockwise, ArrowCounterClockwise, Lock, LockOpen, Plant as PlantIcon, Trash, X } from 'phosphor-react-native';
 
-import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, type Garden, KIND_WORD, PEN_KINDS, ROTATE_STEP_DEG, areaM2, isDrawn, isPlanting, lineLength, setSize } from '../domain/gardenMap';
+import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, type Garden, KIND_WORD, MATERIALS, MATERIAL_WORD, PEN_KINDS, ROTATE_STEP_DEG, areaM2, isDrawn, isPlanting, lineLength, materialOf, setSize } from '../domain/gardenMap';
 import { type Casters, DEFAULT_HEIGHT_CM, areaSun } from '../domain/shade';
 import { Chip, Label } from './kit';
 import { F, T, card, chip, round, text } from './theme';
@@ -79,6 +79,16 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <View style={{ flex: 1 }}><Num key={`dp-${area.id}-${area.depthCm}`} label="Soil depth" value={area.depthCm ?? 0} optional onCommit={v => onChange({ ...area, depthCm: v || undefined })} /></View>
             <View style={{ flex: 1 }}><Num key={`sun-${area.id}-${area.sunHours}`} label="Hours of sun" value={area.sunHours ?? 0} optional max={14} onCommit={v => onChange({ ...area, sunHours: v || undefined })} /></View>
+          </View>
+        )}
+        {MATERIALS[area.kind] && (
+          <View style={{ gap: 6 }}>
+            <Label>{area.kind === 'bed' ? 'Its edge' : 'Made of'}</Label>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {MATERIALS[area.kind]!.map(m => (
+                <Chip key={m} label={MATERIAL_WORD[m]} on={materialOf(area) === m} onPress={() => onChange({ ...area, material: m })} />
+              ))}
+            </View>
           </View>
         )}
         {sun && (

@@ -82,6 +82,27 @@ function candidates(a: Area, north: Pt): Pt[] {
   return pts.sort((p, q) => key(q).s - key(p).s || key(p).e - key(q).e);
 }
 
+/**
+ * Neat rows: centres on a lattice at the crop's own spacing (or patch size), lined up from the area's edges, in the
+ * same order as `candidates`. Tried first, so each crop sits in straight rows and columns; the finer candidates are
+ * the fallback where the lattice has no room.
+ */
+export function lattice(a: Area, north: Pt, stepX: number, stepY: number): Pt[] {
+  const h = halfSize(a);
+  if (stepX <= 0 || stepY <= 0 || stepX > h.x * 2 + 0.01 || stepY > h.y * 2 + 0.01) return [];
+  const across = Math.floor((h.x * 2 + 0.01) / stepX), down = Math.floor((h.y * 2 + 0.01) / stepY);
+  // Centred in the leftover, so the rows sit evenly between the edges.
+  const x0 = -((across - 1) * stepX) / 2, y0 = -((down - 1) * stepY) / 2;
+  const pts: Pt[] = [];
+  for (let i = 0; i < across; i += 1) for (let j = 0; j < down; j += 1) {
+    const p = { x: Math.round((x0 + i * stepX) * 10) / 10, y: Math.round((y0 + j * stepY) * 10) / 10 };
+    if (insideArea(a, p)) pts.push(p);
+  }
+  const south = { x: -north.x, y: -north.y }, east = { x: -north.y, y: north.x };
+  const key = (p: Pt) => ({ s: Math.round((p.x * south.x + p.y * south.y) / Math.min(stepX, stepY)), e: p.x * east.x + p.y * east.y });
+  return pts.sort((p, q) => key(q).s - key(p).s || key(p).e - key(q).e);
+}
+
 interface Placed { r: PlantRecord; f: Footprint[]; when: { from: ISODate; to: ISODate } }
 
 export function autoArrange(input: ArrangeInput): ArrangeResult {
@@ -131,6 +152,12 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     || heightOf(v.r) - heightOf(u.r) || u.r.id.localeCompare(v.r.id) || u.batch - v.batch);
 
   const spots = candidates(a, north);
+  const rows = new Map<string, Pt[]>();
+  const rowsFor = (stepX: number, stepY: number) => {
+    const k = `${stepX}x${stepY}`;
+    if (!rows.has(k)) rows.set(k, lattice(a, north, stepX, stepY));
+    return rows.get(k)!;
+  };
   const isPot = !!potOf(a);
   const fits = (r: PlantRecord, f: Footprint, when: Placed['when']) => {
     // Keep spacing circles inside the area (in an area narrower than the circle, on its centre line).
@@ -158,7 +185,9 @@ export function autoArrange(input: ArrangeInput): ArrangeResult {
     const emptyPot = isPot && !u.patch && !placed.some(q => overlapsInTime(when, q.when));
     let at: Pt | null = emptyPot ? { x: 0, y: 0 } : null;
     if (!at) {
-      for (const c of spots) {
+      // In rows at its own spacing first (neat), then anywhere it fits.
+      const grid = u.patch ? rowsFor(size!.w, size!.h) : rowsFor(spacingOf(u.r), spacingOf(u.r));
+      for (const c of [...grid, ...spots]) {
         const f: Footprint = u.patch ? { kind: 'rect', x: c.x, y: c.y, w: size!.w, h: size!.h } : { kind: 'circle', x: c.x, y: c.y, r: spacingOf(u.r) / 2 };
         if (fits(u.r, f, when)) { at = c; break; }
       }

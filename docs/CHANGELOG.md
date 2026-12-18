@@ -2,6 +2,13 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: painted soil, pot materials, neat rows
+
+- **Painted soil:** beds, plots, pots, boxes and grow bags are now painted as soil, with soft washes and small clods, so the watercolour plants sit on something drawn rather than flat brown. Each bed keeps its own pattern, which stays put as you zoom.
+- **What it's made of:** a pot, box or grow bag can be terracotta, plastic, glazed, concrete, fabric, timber or steel, and a raised bed's edge timber, steel, brick or stone, or none for a bed dug into the ground. Choose it under "Made of" (or "Its edge") when the area is selected. The map and the bed editor draw the rim in that material around the soil. Pots start as terracotta, bags as fabric, and beds and boxes as timber.
+- **Neat rows:** Fill my garden, Plan my year and Auto-arrange now try each crop in straight rows at its own spacing first, lined up with the bed's edges, before squeezing plants in anywhere they fit.
+- **Plan my year shows its progress:** a card over the garden says which season it's fitting in (1 of 4 to 4 of 4), with a progress bar and a note that it can take a little while. Fill my garden shows a shorter version. Neither can be started twice while it runs.
+
 ## Unreleased: balanced filling, and loading screens
 
 - **Fewer strawberries:** crops that give little food for their room (under 1.5 kg a m² a year: strawberries, asparagus, garlic, kale, rhubarb, parsley) are now kept to about 1 m² each. For a family of four, "about half" used to ask for 41 strawberry plants. It now asks for 11. Tell me what I need, To cover more and the room left in a pot garden all follow this, and To cover more stops suggesting a crop once you have that much.

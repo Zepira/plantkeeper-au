@@ -121,3 +121,16 @@ describe('merging wants', () => {
       .toEqual([{ plantId: 'tomato', count: 4 }, { plantId: 'basil', count: 5 }, { plantId: 'carrot', count: 3 }]);
   });
 });
+
+describe('neat rows', () => {
+  it('puts a crop on straight rows and columns at its own spacing', () => {
+    const { plantings } = autoArrange({ area: bed, northDeg: 0, plantings: [], records, climate: MELB, from: '2026-10-20', stagger: false, wants: [{ plantId: 'capsicum', count: 6 }] });
+    const spots = plantings.flatMap(p => p.spots ?? []);
+    expect(spots).toHaveLength(6);
+    const step = get('capsicum').space.spacingCm.inRow;
+    const xs = [...new Set(spots.map(s => s.x))], ys = [...new Set(spots.map(s => s.y))];
+    // Every plant shares its column with the rest of its column, and the gaps are whole steps.
+    for (const v of [...xs, ...ys].map(Math.abs)) expect(Math.abs(v * 2 / step - Math.round(v * 2 / step))).toBeLessThan(0.05);
+    expect(xs.length * ys.length).toBeLessThanOrEqual(6 + Math.max(xs.length, ys.length));
+  });
+});
