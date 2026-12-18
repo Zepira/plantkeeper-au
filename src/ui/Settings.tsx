@@ -7,7 +7,7 @@ import { type Prices, pricePerKg, roughly, setPrice } from '../domain/value';
 import { FamilyYear, type FamilyYearProps } from './FamilyYear';
 import { Button, Card, Chip, Page } from './kit';
 import {
-  EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, PostcodeQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
+  EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
 } from './questions';
 import { F, T, text } from './theme';
 
@@ -40,6 +40,7 @@ export function Settings(props: {
         <Text style={text.small}>For the family's year. "A bit more veg" is halfway between your usual and the dietary guidelines.</Text>
         <EatingQ {...props} />
       </Card>
+      <Section id="keeping"><KeepingQ {...props} /></Section>
       <Section id="safety"><SafetyQ {...props} /></Section>
       {props.family && <FamilyYear {...props.family} />}
       <PricesCard records={props.records} answers={props.answers} prices={props.prices} setPrices={props.setPrices} today={props.today} />

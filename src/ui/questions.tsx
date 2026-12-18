@@ -3,7 +3,7 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { MapPin, Plus, Trash } from 'phosphor-react-native';
 
 import {
-  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, DIET, EATING, EXPERIENCE, GOALS, LOOKS, PETS, SPACE, STARCHES, TIME,
+  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Amount, type Answers, COOL_SPOT, DIET, EATING, EXPERIENCE, FREEZER, FRIDGE, GOALS, LOOKS, PETS, PUT_BY, SPACE, STARCHES, TIME,
 } from '../domain/answers';
 import { estimateConsumption } from '../domain/consumption';
 import { MODEL_DATA } from '../data/consumption';
@@ -18,7 +18,7 @@ import { F, T, text } from './theme';
 
 export interface QProps { answers: Answers; set: (patch: Partial<Answers>) => void }
 
-export type QuestionId = 'postcode' | 'goals' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'safety';
+export type QuestionId = 'postcode' | 'goals' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'keeping' | 'safety';
 export const QUESTIONS: { id: QuestionId; title: string; why?: string }[] = [
   { id: 'postcode', title: 'Where is your garden?', why: 'Your postcode sets the planting dates: we use its own climate, not a zone.' },
   { id: 'goals', title: 'What do you want from your garden?', why: 'Pick any.' },
@@ -27,6 +27,7 @@ export const QUESTIONS: { id: QuestionId; title: string; why?: string }[] = [
   { id: 'time', title: 'How much time a week?' },
   { id: 'foods', title: 'What does your family eat?', why: 'Tap a food once for "some", again for "loads", again for "a little". We plan around what you actually eat.' },
   { id: 'household', title: 'Who\'s at home?', why: 'Optional. It lets us estimate how much your family eats in a year. It stays private to your account and is used for nothing else.' },
+  { id: 'keeping', title: 'How do you keep food?', why: 'Optional. So we know how long a harvest lasts in your house: a pumpkin on a cool shelf, beans in the freezer.' },
   { id: 'safety', title: 'Pets or small children at home?', why: 'Only used to warn you about plants with parts that aren\'t safe to eat.' },
 ];
 
@@ -163,6 +164,26 @@ export function HouseholdQ({ answers, set }: QProps) {
       <Pressable onPress={add} accessibilityRole="button" style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 18, borderWidth: 2, borderStyle: 'dashed', borderColor: T.hair2 }}>
         <Plus size={18} color={T.green} /><Text style={[text.row, { color: T.green }]}>Add a person</Text>
       </Pressable>
+    </View>
+  );
+}
+
+const COOL_WORD: Record<(typeof COOL_SPOT)[number], string> = { none: 'None', 'a shelf': 'A shelf', plenty: 'Plenty' };
+const FRIDGE_WORD: Record<(typeof FRIDGE)[number], string> = { 'a crisper': 'Just the crisper', 'a spare fridge': 'A spare fridge' };
+const FREEZER_WORD: Record<(typeof FREEZER)[number], string> = { 'a drawer': 'A drawer (about 20 L)', 'half a freezer': 'Half a freezer (about 60 L)', 'a chest freezer': 'A chest freezer (150 L or more)' };
+const PUT_BY_WORD: Record<(typeof PUT_BY)[number], string> = { freeze: 'Freeze', bottle: 'Bottle (passata, jam, pickles)', dry: 'Dry' };
+
+/** How the household keeps food: for the pantry (how long a harvest lasts in this house). */
+export function KeepingQ({ answers, set }: QProps) {
+  const k = answers.keeping;
+  const put = (patch: Partial<Answers['keeping']>) => set({ keeping: { ...k, ...patch } });
+  return (
+    <View style={{ gap: 10 }}>
+      <Row label="A cool, dark spot (a cupboard, under the house, the garage)">{COOL_SPOT.map(x => <Chip key={x} label={COOL_WORD[x]} on={k.coolSpot === x} onPress={() => put({ coolSpot: x })} />)}</Row>
+      <Row label="Fridge room for the garden">{FRIDGE.map(x => <Chip key={x} label={FRIDGE_WORD[x]} on={k.fridge === x} onPress={() => put({ fridge: x })} />)}</Row>
+      <Row label="Freezer room">{FREEZER.map(x => <Chip key={x} label={FREEZER_WORD[x]} on={k.freezer === x} onPress={() => put({ freezer: x })} />)}</Row>
+      <Row label="We put food by">{PUT_BY.map(x => <Chip key={x} label={PUT_BY_WORD[x]} on={k.putBy.includes(x)} onPress={() => put({ putBy: toggle(k.putBy, x) })} />)}</Row>
+      <Choice multi label="We share or swap spare food" on={k.share} onPress={() => put({ share: !k.share })} />
     </View>
   );
 }

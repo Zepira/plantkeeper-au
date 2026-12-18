@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the pantry (a harvest that lasts through the year)
+
+- **How do you keep food?** A new, skippable question in the welcome and in Settings › About us: a cool dark spot (none, a shelf, plenty), fridge room (the crisper or a spare fridge), freezer room (a drawer, half a freezer, a chest freezer), whether you freeze, bottle or dry, and whether you share spare food. If you skip it, we assume a shelf, a crisper, a freezer drawer and freezing only.
+- **Storage facts for the food plants** (drafts, to check): how long each keeps on a cool shelf or in the fridge, what freezes, bottles, pickles or dries, how long it can wait in the ground, and its job in the kitchen (picked daily, a staple to store, a glut to preserve, or one that stands in the ground).
+
 ## Unreleased: how you eat, months still to plan, pots that fit
 
 - **Three new questions in Settings › About us:** how you mostly eat (meat most days, meat sometimes, vegetarian, vegan), what's on your plate most weeks (tap potatoes, rice, pasta, bread, sweet potato or pumpkin in the order you eat them), and "does this look right?" under a plain picture of the estimate ("about 9 kg of vegetables a week, roughly 2 full shopping bags"). Vegetarian and vegan households need more vegetables. A household that eats mostly rice and pasta needs far fewer potatoes. "We eat less" or "we eat more" moves every food by about a quarter or a third.

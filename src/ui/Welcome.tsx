@@ -5,7 +5,7 @@ import type { Answers } from '../domain/answers';
 import type { PlantRecord } from '../domain/schema';
 import { Button, Page } from './kit';
 import {
-  ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, PostcodeQ, QUESTIONS, type QuestionId, SafetyQ, SpaceQ, TimeQ,
+  ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, type QuestionId, SafetyQ, SpaceQ, TimeQ,
 } from './questions';
 import { T, text } from './theme';
 
@@ -30,6 +30,7 @@ export function Welcome(props: {
     time: <TimeQ {...props} />,
     foods: <FoodsQ {...props} records={props.records} />,
     household: <HouseholdQ {...props} />,
+    keeping: <KeepingQ {...props} />,
     safety: <SafetyQ {...props} />,
   };
   return (
