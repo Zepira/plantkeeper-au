@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { autoArrange } from '../arrange';
 import type { Area } from '../gardenMap';
+import { checkPlanting } from '../checks';
 import { fitsArea } from '../nextCrop';
 import { clearPlanned } from '../planYear';
 import { POT_DEPTH_MAX, placeAt, potNeeds, togglePin } from '../plantings';
@@ -65,5 +66,37 @@ describe('months not fully planned', () => {
     const all = [0, 1].map(i => placeAt(records.lettuce, bed, { x: i * 40, y: 0 }, '2026-10-20', []));
     const two = { ...all[0], id: 'l2' };
     expect(monthsShort(wants, [all[0], two], records, MELB, starts)[0]).toBe(0);
+  });
+});
+
+describe('counting what is growing at once', () => {
+  it("counts this crop's plants, not next season's batch, so a year's plan doesn't read as all at once", async () => {
+    const { toPlace } = await import('../placing');
+    const now = '2026-10-20';
+    const thisCrop = { ...placeAt(records.lettuce, bed, { x: 0, y: 0 }, now, []), id: 'l1' };
+    const later = { ...placeAt(records.lettuce, bed, { x: 0, y: 60 }, '2027-05-01', []), id: 'l2' };
+    const row = toPlace([{ plantId: 'lettuce', count: 1 }], [thisCrop, later], records, MELB, now)[0];
+    expect(row.placed).toBe(1);
+    expect(row.left).toBe(0);
+  });
+});
+
+describe('where a plant will and won’t grow', () => {
+  const hh = { experience: 'none' as const, pets: [], children: false };
+  const codes = (id: string, pc: string) => checkPlanting({ plant: records[id], method: records[id].start.beginnerMethod, plantedOn: '2026-11-01' }, climateOf(pc), hh);
+  it('warns that a frost-tender tree won’t survive a frosty winter, and suggests a pot under cover', () => {
+    const mango = codes('mango', '3000').find(i => i.code === 'winter-frost')!;
+    expect(mango).toBeDefined();
+    expect(mango.fix).toMatch(/greenhouse|verandah/);
+    expect(codes('lemon', '3000').some(i => i.code === 'winter-frost')).toBe(false); // lemons take light frost
+  });
+  it('suggests a greenhouse when a crop would grow under cover but not outdoors', () => {
+    const melon = codes('watermelon', '7000').find(i => i.code === 'not-suited')!;
+    expect(melon.severity).toBe('warning');
+    expect(melon.fix).toMatch(/greenhouse/);
+  });
+  it('says a greenhouse won’t help a fruit that needs winter chill', () => {
+    const peach = codes('peach', '0800').find(i => i.code === 'not-enough-chill')!;
+    expect(peach.fix).toMatch(/greenhouse won.t help/);
   });
 });

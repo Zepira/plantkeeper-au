@@ -3,7 +3,8 @@ import { type PlanIssue, type PlanIssueCode, type SeasonSun, checkPlan, sunFor }
 import type { Household } from './checks';
 import { type ISODate, toDay } from './dates';
 import { type Area, type Garden, isPlanting } from './gardenMap';
-import { type Planting, inGround } from './plantings';
+import { startWithin } from './nextCrop';
+import { type Planting, inGround, overlapsInTime } from './plantings';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
 
@@ -37,14 +38,34 @@ export interface PlaceInput {
 /** A planting's size in the plan's units: plants, or one per patch. */
 export const unitsOf = (p: Planting) => (p.patch ? 1 : p.count);
 
-/** Wanted, placed and left for each plant in the plan, counting plantings still in the ground on or after `from`. */
-export function toPlace(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate) {
-  const placed: Record<string, number> = {};
+/**
+ * Plantings of each plant growing at the same time as one more would, if it went in at its next planting day from
+ * `from`: the plan's counts mean "this many growing at once", so next season's batches, or the crop that follows this
+ * one, don't count against now. (Counting everything in the ground from `from` on made a year's successions read as
+ * all at once, and Fill my garden kept adding to them.)
+ */
+export function growingAlongside(plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate): Record<string, number> {
+  const out: Record<string, number> = {};
+  const life = new Map<string, { from: ISODate; to: ISODate }>();
+  const window = (r: PlantRecord) => {
+    if (!life.has(r.id)) {
+      const on = startWithin(r, climate, from, 52) ?? from;
+      life.set(r.id, inGround({ id: 'probe', areaId: 'probe', plantId: r.id, method: r.start.beginnerMethod, plantedOn: on, count: 1, spots: [{ x: 0, y: 0, pinned: false }] }, r, climate));
+    }
+    return life.get(r.id)!;
+  };
   for (const p of plantings) {
     const r = records[p.plantId];
     if (!r || toDay(inGround(p, r, climate).to) <= toDay(from)) continue;
-    placed[p.plantId] = (placed[p.plantId] ?? 0) + unitsOf(p);
+    if (!overlapsInTime(window(r), inGround(p, r, climate))) continue;
+    out[p.plantId] = (out[p.plantId] ?? 0) + unitsOf(p);
   }
+  return out;
+}
+
+/** Wanted, placed and left for each plant in the plan, counting plantings growing alongside a new one (above). */
+export function toPlace(wants: Want[], plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate) {
+  const placed = growingAlongside(plantings, records, climate, from);
   return wants.filter(w => records[w.plantId]).map(w => ({ plantId: w.plantId, wanted: w.count, placed: placed[w.plantId] ?? 0, left: Math.max(0, w.count - (placed[w.plantId] ?? 0)) }));
 }
 

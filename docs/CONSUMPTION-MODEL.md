@@ -44,6 +44,8 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 8a. **Sanity check.** Show the total as one picture and ask *less / about right / more*: × 0.75, × 1, × 1.3 on every food (assumed). Stored as the household's own multiplier, shown in Settings, and replaced over time by step 9. A shopping bag is taken as about 4–5 kg (assumed).
 9. **It learns.** Each season end, a 10-second check per crop: *too much / about right / not enough*, plus harvest logs and (once the expense tracker exists) what they still bought. Each answer moves that food's personal multiplier, pulled towards the table until there's enough data (shrinkage), and capped at ×0.25–×4. After a year or two the estimate is mostly theirs. _M6 asks the question on the Harvests page for each planting whose picking ended in the last 120 days and stores the answers on the plan (`feedback`); harvest logs tune the yield side (M5). The expense-tracker signal is later._
 
+_18 Dec 2026: baselines added for peas, English spinach, rocket, bok choy, leek, celery, dill, watermelon, mandarin, orange, avocado, mango, banana, peach, blueberry and raspberry, as shares of their ABS groups (assumptions listed in DATA-GAPS)._
+
 ## Honesty rules in the UI
 
 - Always a range and the word "about"; explain the basis in one tap ("Australians eat about 180 g of veg a day; your family ticked…").

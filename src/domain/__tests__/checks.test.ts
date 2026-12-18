@@ -87,7 +87,7 @@ describe('chill', () => {
   it('errors when the postcode gets far too little chill', () => {
     const i = checkPlanting({ plant: APPLEISH, method: 'grafted tree', plantedOn: '2026-07-01' }, { ...TROPIC, chillHours: 0 }, beginner).find(x => x.code === 'not-enough-chill')!;
     expect(i.severity).toBe('error');
-    expect(i.fix).toMatch(/low-chill variety/);
+    expect(i.fix).toMatch(/doesn't need chill/); // at almost no chill no variety will do
   });
   it('shows chill portions alongside hours when the postcode has them', () => {
     const i = checkPlanting({ plant: APPLEISH, method: 'grafted tree', plantedOn: '2026-07-01' }, { ...TROPIC, chillHours: 120, chillPortions: 8.4 }, beginner).find(x => x.code === 'not-enough-chill')!;

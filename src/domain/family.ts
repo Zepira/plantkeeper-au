@@ -5,7 +5,8 @@ import { type Band, type FoodWeeks, keepsWeeksHere, runPantry } from './pantry';
 import { lifeOf } from './care';
 import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
 import { type Calibration, forecastPlanting } from './harvests';
-import { type Planting, inGround } from './plantings';
+import { growingAlongside } from './placing';
+import type { Planting } from './plantings';
 import type { FoodGroup, PlantRecord } from './schema';
 import type { Climate } from './types';
 import { startWeeks } from './windows';
@@ -237,13 +238,8 @@ function oneMore(input: FamilyInput, r: PlantRecord, foodId: string, on: ISODate
 
 /** Plantings (plants, or patches) of each plant in the ground on `day` or later. */
 export function inGroundFrom(plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, day: ISODate): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const p of plantings) {
-    const r = records[p.plantId];
-    if (!r || toDay(inGround(p, r, climate).to) <= toDay(day)) continue;
-    out[p.plantId] = (out[p.plantId] ?? 0) + (p.patch ? 1 : p.count);
-  }
-  return out;
+  // Growing at the same time as one more would be (placing.ts growingAlongside), not everything due this year.
+  return growingAlongside(plantings, records, climate, day);
 }
 
 /** The next week from `today` it can be started here; null when it can't be grown here. */
