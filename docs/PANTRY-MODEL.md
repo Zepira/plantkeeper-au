@@ -106,11 +106,12 @@ Capacity is shared across foods: route week by week in order of value (staples b
 1. Defaults: is "a shelf, a crisper, a freezer drawer, freezes only" the right typical household?
 2. Should stores assume people actually weigh in and out, or run purely on the forecast until a harvest is logged? (Suggested: forecast, corrected by logged harvests, with a one-tap "we've run out" on each stored food.)
 3. Do we count food given away as covered, wasted, or its own category? (Suggested: its own: "shared".)
-4. The need line in the screenshot is about 3 kg a week. For a family that looks low against the ABS figure of about 180 g of vegetables a person a day; worth checking which foods are ticked and the eating-level setting.
+4. The need line in the screenshot is about 3 kg a week. For a family that looks low against the ABS figure of about 180 g of vegetables a person a day. Decided 18 Dec 2026: check the counting first, then add three quick questions (how we mostly eat, starches on the plate, "does this look right?"); see `plantkeeper/CONSUMPTION-MODEL.md`.
 
 ## Brief for Claude Code (paste after reading the two docs)
 
 Read `docs/PANTRY-MODEL.md` and `docs/research/storage-and-year-round-supply.md`. Show me a plan first. Then, one commit per step, with tests, docs and changelog in the same commit and an ADR for replacing the "spread over keeping days" rule:
+0. Need line: find out why a family's weekly need comes to about 3 kg ("Check first" in `docs/CONSUMPTION-MODEL.md`) and tell me before changing anything. Then add the three questions and steps 3a, 3b and 8a from that doc, with its tests.
 1. Schema: the harvest and kitchen additions above; fill them as drafts for every food plant with sources, lowest confidence where the only source is a cold-climate extension table; log doubts in `DATA-GAPS.md`.
 2. Answers: "How we keep food", with defaults, in the welcome (skippable) and Settings › About us.
 3. `src/domain/pantry.ts`: keeping time from the postcode climate and the weekly loop, pure, with the tests listed.
