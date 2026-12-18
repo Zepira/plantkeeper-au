@@ -65,19 +65,32 @@ background doesn't work, and its background remover cuts away the soft watercolo
 
 ## The list: what to make, in order
 
-`data/illustration-list.json` holds 196 plants, most popular first, each with its subject: the produce itself, close up
+`data/illustration-list.json` holds 501 plants, most popular first within each tier, each with its subject: the produce itself, close up
 (the fruit, root, head, bunch or flower, not the whole plant), with Australian names. It covers the 57 food plants in
-the catalogue and the edibles we don't have data for yet, so the art is ready when their records arrive.
+the catalogue and the edibles we don't have data for yet, so the art is ready when their records arrive. Tiers 4 and 5 add flowers and Australian natives, for when the
+app grows beyond food plants.
 
 - **Tier 1 (58):** what most Australian home gardens grow: the everyday vegetables, herbs, citrus and berries.
 - **Tier 2 (83):** common but less universal: stone fruit and subtropicals, Asian greens and roots, the other
   brassicas and roots, more herbs, and the edible and companion flowers.
 - **Tier 3 (55):** specialist: bush foods, nuts, rare fruit, heirloom roots and leafy oddities.
+- **Tier 4 (110):** garden flowers: annuals, perennials, bulbs, climbers and shrubs grown for their flowers. Edible
+  and companion flowers already in tier 2 (nasturtium, marigold, calendula, cosmos ...) aren't repeated.
+- **Tier 5 (111):** Australian natives: shrubs, groundcovers, grasses, ferns, climbers, trees and wildflowers. Bush
+  foods are in tier 3.
+- **Tier 6 (18):** mushrooms grown at home from kits, logs, straw or wood-chip beds (oyster, shiitake, lion's mane,
+  button, wine cap ...). Planned for the next Recraft month (from 17 Jan 2027).
+- **Tier 7 (66):** more edibles to consider: bush foods (quandong, Kakadu plum, riberry ...), tropical and rare fruit,
+  heat-tolerant spinach substitutes, unusual citrus, spices and beverage plants, staples and roots. Also for the next
+  month; prune it freely.
 
 The order is a judgement, not a measurement: no source publishes what Australian gardeners grow most. The plant names
 were checked against Gardenate's directory of what it covers (read 17 Dec 2026); Diggers' range couldn't be read
 (it refused automated requests) and Yates' pages don't list theirs. Fruit trees, nuts and bush foods come from
-general knowledge. Add to or reorder the file freely.
+general knowledge. Tier 4's kinds follow the Diggers Club's flower menu and The Seed Collection's flower range
+(read 18 Dec 2026; neither publishes sales, and most of their pages couldn't be read automatically). Tier 5's
+genera follow the Australian Native Plants Society's list of common genera and Ozbreed's native range (read 18 Dec
+2026); popularity order within both is a judgement. Add to or reorder the file freely.
 
 `npm run illustrations:prompts` prints the full prompt for each plant still to make, in order (`-- --tier 1` for one
 tier, `-- --all` for everything). Plants not in the catalogue yet are kept in `assets/illustrations/` and checked, but
@@ -105,6 +118,8 @@ Record the tool, plan and date for each batch here (the licence depends on the p
 | 1 | Tier 1: the 58 most popular (`data/illustration-list.json`) | Recraft V4.1 raster, Basic plan (paid: commercial rights, private), made through the Recraft connector; 6 retakes | 17 Dec 2026 |
 | 2 | Tier 2: 83 plants | Recraft V4.1 raster, Basic plan, made by a delegated agent; 13 retakes | 17 Dec 2026 |
 | 3 | Tier 3: 55 plants | Recraft V4.1 raster, Basic plan, made by a delegated agent; 10 retakes | 17 Dec 2026 |
+| 4 | Tier 4: 110 flowers | Recraft V4.1 raster, Basic plan, made by a delegated agent; 10 retakes | 18 Dec 2026 |
+| 5 | Tier 5: 111 Australian natives | Recraft V4.1 raster, Basic plan, made by a delegated agent; 9 retakes, then 23 more with sharper subjects (32 images) | 18 Dec 2026 |
 
 Style tests (not committed, free plan, 17 Dec 2026): lemon, tomato and carrot in Recraft V4.1 raster. They were deleted and remade on the paid plan for batch 1.
 
@@ -113,6 +128,14 @@ Worth retaking when there are credits to spare (accepted, but weak): finger-lime
 double-lobed), gai-lan (flowers too big), nasturtium (flower like a hibiscus), endive, cardoon (like bamboo shoots),
 jaboticaba (a stiff trunk block), pigface (flower only, no fleshy leaves), illawarra-plum (no seed on top),
 lilly-pilly (round, not crowned), cranberry (generic; the species isn't pinned down).
+
+From batches 4 and 5 (18 Dec 2026). Flowers: love-lies-bleeding (a short cone, not a drooping rope), stock (spike cut
+flat), torenia, portulaca (a closed bud), statice (like lilac), strawflower (like a chrysanthemum), bulbine (a dense
+cone), begonia (blobby leaf), canna (leaf too big), hellebore (a closed bud, pink leaf), primula (muddy leaves),
+delphinium (sparse), canterbury-bells (one bell), hydrangea (highlight hole); the white flowers (orchid, calla-lily,
+tuberose, ammi) are shaded only in grey. Natives: scribbly-gum and ghost-gum (odd shapes, not retaken),
+firewheel-tree (airy), tree-fern (hard cut edge), leschenaultia (a little crocus-like), everlasting-pink (small),
+crowea (small flower), bloodwood (gumnuts like pots), grevillea, golden-wattle and silver-wattle (balls not fluffy).
 
 Learned in batch 1: a Recraft style saved from two of the images pulled every subject towards them (lettuce came out as a yellow lemon shape), so the set uses the plain prompt; `scripts/sticker.py` crops and scales each drawing to the same size, which keeps the set consistent. Herbs and leaves with look-alikes (parsley, rocket, sage, lemongrass) needed their shape spelled out in the subject.
 

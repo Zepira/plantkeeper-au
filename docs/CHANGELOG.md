@@ -49,6 +49,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: watercolour illustrations
 
+- **Watercolour illustrations for flowers and Australian natives:** 16 plants already in the app get theirs now, including kangaroo paw, correa, hardenbergia, westringia, hydrangea, gardenia, foxglove and echinacea. 205 more flowers and natives are drawn and waiting for their plants to be added, and the list now includes mushrooms and more edibles for next month.
 - **A new logo:** a loose watercolour eggplant, tomato and carrot, in the sidebar and on the sign-in and setup screens. The browser tab's icon is the watercolour tomato.
 - **Illustrations everywhere a plant has one:** Home's jobs, the planner's lists, the tray, harvests, Feed my family, pot gardens and the plant lists all show the watercolour in place of the icon. On the garden map they're drawn bigger, filling each plant's spacing circle.
 - **All 58 food plants in the app now have watercolour illustrations** in place of their icons, from tomato and lettuce to lemon myrtle and warrigal greens. 138 more (the whole 196-plant list) are drawn and waiting for those plants to be added.
