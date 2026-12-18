@@ -2,6 +2,18 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: your own amounts, auto-calculate, and Save
+
+- **Jobs only for what's real:** Home no longer fills up with jobs for plants that are only planned. Confirm your plan (Home asks) to get the jobs to sow and plant it; a plant's care and picking jobs start once it's ticked planted. Ticking a planting-out job (or sowing straight into the bed) ticks the plant planted. Plan my year makes a new plan, so it asks to be confirmed again.
+
+- **Your property on the map:** under Around the garden, draw your block of land (a box, or its real outline with the pen). It shows as lawn under everything else, so you can see what's yours; a tap on a bed inside it still picks the bed.
+
+- **The garden map is much quicker:** it no longer reworks every count, season and suggestion each time anything on the page changes, and beds keep their painted soil instead of redrawing it on every frame while you pan or drag. The sums behind it are faster too: on a garden of five beds and about 150 plantings, a change now takes about 35 ms to work out instead of about 300 ms; Fill my garden about 0.2 s instead of 0.9 s; Plan my year about 1.5 s instead of 10 s.
+
+- **How much you eat:** a new card in Settings › About us lists the foods you eat with how much we think you eat a year. Type your own figure for any of them (3 kg of tomatoes, say) and it's used exactly; type 0 to leave a food out of your plan; leave it on "auto" and we work it out. Your own figures aren't changed by the season-end "too much / not enough" answers.
+- **Auto-calculate everything:** a switch for beginners and first years. Each time you save, the whole plan is worked out from your family: every food you eat that grows here, sized to as much of the year as you can eat while it crops, store or preserve, so you don't grow a glut you can't keep. Flowers and plants that aren't food stay as they were.
+- **Save:** About us now has a floating Save button. Changes wait until you press it, and your plan and your family's year are worked out once when you do. Leaving with unsaved changes asks whether to save them.
+
 ## Unreleased: plant counts that add up, new foods counted, where things will grow
 
 - **Fixed: plant counts that kept growing.** Your plan's numbers mean "this many growing at once", but Grow, Fill my garden and Plan my year counted every planting due in the coming year, so a year of successions read as all at once ("Basil 32 of 12"). Each Fill then saved even bigger counts. Now only plantings growing at the same time as a new one count. Counts already saved too high stay until you change them (the "Plan N" buttons under "More than you'll eat or keep" do it in one tap).

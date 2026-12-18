@@ -26,3 +26,10 @@ On a big screen the Garden page did everything: drawing beds, the aerial photo a
 - The Firestore plantings rule needs `planted` added to its allowed keys (`firestore.rules`, block marked NEW); Alana merges it by hand. Until it's merged, ticking "planted" fails to save for signed-in people.
 - The Picture view's shadows by time of day go (the sun map on Garden still shows sun hours). Its month lists (to do, to pick, in flower) move to the planner's panel.
 - Plants placed by drag are on a 10 cm grid; plants placed before stay where they are. Arrange-for-me and Fill my garden keep their own layout rules.
+
+## Amendment (18 Dec 2026): jobs follow what's planted and a confirmed plan
+
+- **Home's jobs come only from what is real or agreed.** A planting ticked **planted** gives all its jobs from then on (water, feed, pick, pull out), and no more sowing or planting jobs. A planting that is only planned gives just its **sowing and planting jobs**, and only once the garden's plan is **confirmed**; before that it gives none. Nothing planned shows as ready to pick.
+- **Confirming the plan:** Home asks "Happy with your plan?" while some plantings are only planned and the plan isn't confirmed; "Confirm my plan" stores the day on the garden (new optional field `confirmedOn`, a date). Plan my year makes a new plan, so it clears the confirmation.
+- **Ticking a planting job ticks the plants planted:** planting out, or sowing straight into the bed (not sowing into punnets: they aren't in the garden yet). Unticking takes it back. Once planted, the planting job leaves Home's list, so undo it from the planner's tick.
+- **Consequence:** the Firestore gardens rule needs `confirmedOn` in its allowed keys, with a date check (`firestore.rules`); Alana merges it by hand. **Until it's merged, every save of a garden that has been confirmed fails**, so deploy only after the merge. Gardens from before this change lose their jobs until their plants are ticked planted or the plan is confirmed.

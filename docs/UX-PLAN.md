@@ -139,7 +139,7 @@ The plant data and its rules, climate per postcode, planting windows, care-task 
 
 Alana's brief, with her answers; the decision is ADR 0013. It replaces §4's Garden and Grow rows and §5d–5e on big screens.
 
-- **Garden = layout.** Beds, pot gardens, structures, the aerial photo or traced plan, north, ruler, snapping, sun map. Nothing about plants.
+- **Garden = layout.** Beds, pot gardens, structures, your property (lawn, drawn under everything), the aerial photo or traced plan, north, ruler, snapping, sun map. Nothing about plants.
 - **Grow = the planner.** Opens on the garden's beds (no photo underneath), one month at a time, with a Beds / Year switch.
   - Plants drawn at their stage for the month: seedling sprout when young, the plant (illustration, else its icon) when grown, flowering and picking marked.
   - Right panel, top to bottom: **Suggested for your family** (from the consumption model: plants and kg a year), **Your plants** (planned, planted, still to place; drag from here), **Add another plant**, and **In the garden this month** (planned vs planted, tick when it's in; to pick; in flower).

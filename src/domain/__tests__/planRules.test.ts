@@ -100,3 +100,13 @@ describe('where a plant will and won’t grow', () => {
     expect(peach.fix).toMatch(/greenhouse won.t help/);
   });
 });
+
+describe('your property', () => {
+  it('is the ground under everything: a tap on a bed inside it picks the bed, and it never counts as overlapping', async () => {
+    const { areaAt, overlapping } = await import('../gardenMap');
+    const land: Area = { id: 'property-1', kind: 'property', name: '', shape: 'rect', widthCm: 2000, lengthCm: 3000, x: 0, y: 0, rotation: 0 };
+    expect(areaAt([land, bed], { x: 0, y: 0 }, land.id)?.id).toBe(bed.id);
+    expect(areaAt([land, bed], { x: 900, y: 0 })?.id).toBe(land.id);
+    expect(overlapping([land, bed])).toEqual([]);
+  });
+});

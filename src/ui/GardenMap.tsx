@@ -134,6 +134,8 @@ export function GardenMap(props: {
     gaps?: Want[];
     /** The plan's counts grew to take in the gaps (after a fill that put something in). */
     onGrow?: (wants: Want[]) => void;
+    /** Plan my year made a new plan: it needs confirming again before its sowing and planting jobs show. */
+    onReplan?: () => void;
   };
   /** Open in Plant your beds. */
   startPlanting?: boolean;
@@ -609,7 +611,8 @@ export function GardenMap(props: {
   const clashes = useMemo(() => new Set(overlapping(list).flat()), [list]);
   const sel = selected ? areas[selected] : null;
   // Draw context shapes underneath, then planting areas; the selected one last.
-  const ordered = useMemo(() => [...list].sort((a, b) => Number(isPlanting(a)) - Number(isPlanting(b)) || Number(a.id === selected) - Number(b.id === selected)), [list, selected]);
+  // The property first (under everything, even when selected), then the things around the garden, then planting areas.
+  const ordered = useMemo(() => [...list].sort((a, b) => Number(b.kind === 'property') - Number(a.kind === 'property') || Number(isPlanting(a)) - Number(isPlanting(b)) || Number(a.id === selected) - Number(b.id === selected)), [list, selected]);
 
   const add = (kind: AreaKind) => {
     const centre = { x: view.ox + size.w / 2 / view.s, y: view.oy + size.h / 2 / view.s };
@@ -864,6 +867,7 @@ export function GardenMap(props: {
     if (!added && !fresh.cleared) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
     if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
     place.setPlantings(res.plantings);
+    place.onReplan?.();
     if (place.gaps?.length) place.onGrow?.(yearWants);
     setArmed(null);
     // What didn't fit in any season (the most short in one season), offered a new bed like Fill my garden.
@@ -1488,7 +1492,7 @@ const FILL: Partial<Record<AreaKind, [string, string]>> = {
   bed: [T.soil, T.soilEdge], plot: [T.soil, T.soilEdge], box: [T.soil, T.soilEdge], bag: [T.soil, T.soilEdge],
   pot: [T.soil, T.soilEdge], vertical: [T.timber, T.ink], tree: [T.canopy, T.canopyEdge],
   house: [T.houseFill, T.ink2], shed: [T.houseFill, T.ink2], path: [T.pathFill, T.hair2], fence: [T.timber, T.timber], 'existing tree': [T.canopy, T.canopyEdge],
-  'pot garden': [T.pathFill, T.terracotta],
+  'pot garden': [T.pathFill, T.terracotta], property: [T.grass, T.grassEdge],
 };
 export const sizeWords = (a: Area) => (a.shape === 'circle' ? `${a.diameterCm} cm across` : isDrawn(a) ? drawnWords(a) : `${fmt(a.widthCm!)} × ${fmt(a.lengthCm!)}`);
 const drawnWords = (a: Area) => (a.shape === 'line' && a.points ? `${fmt(lineLength(a.points))} long` : `about ${areaM2(a) < 10 ? areaM2(a).toFixed(1) : Math.round(areaM2(a))} m²`);
@@ -1512,7 +1516,7 @@ function LayoutHelp({ hasBeds, onPlan }: { hasBeds: boolean; onPlan?: () => void
  * The bed's 10 cm grid (30 cm when zoomed far out), counted from the north-west corner of the box around it, as drops
  * snap to it. A bed drawn with the pen passes its outline (`clip`, an SVG path in the same pixels) to keep the lines in.
  */
-function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?: string; id?: string }) {
+const BedGrid = React.memo(function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?: string; id?: string }) {
   const step = 10 * s >= 8 ? 10 : 30;
   const px = step * s;
   if (px < 6) return null;
@@ -1528,7 +1532,7 @@ function BedGrid({ w, h, s, clip, id }: { w: number; h: number; s: number; clip?
       </G>
     </Svg>
   );
-}
+});
 
 /** One plant on the planner: its sprite on a soft disc, faded and dashed while it's only planned (ADR 0013). */
 /** How much bigger than its space a plant's sticker is drawn: a little overlap reads as a full, growing bed. */
@@ -1566,7 +1570,8 @@ function PlantOnBed({ p, h, s }: { p: MiniPlant; h: Pt; s: number }) {
 /** Areas drawn as painted soil, with a rim or edge in what they're made of. */
 const SOILED: AreaKind[] = ['bed', 'plot', 'pot', 'box', 'bag'];
 
-function AreaView({ area, view, selected, clash, plants, fit, named, illustrate }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean; illustrate?: boolean }) {
+/** Memoised: while one area is dragged or a panel changes, the others keep their drawing. */
+const AreaView = React.memo(function AreaView({ area, view, selected, clash, plants, fit, named, illustrate }: { area: Area; view: View2; selected: boolean; clash: boolean; plants?: MiniPlant[]; fit?: Fit; named?: boolean; illustrate?: boolean }) {
   const h = halfSize(area);
   const W = h.x * 2 * view.s, H = h.y * 2 * view.s;
   const cx = (area.x - view.ox) * view.s, cy = (area.y - view.oy) * view.s;
@@ -1577,7 +1582,7 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
   const rimColour = material ? MATERIAL_COLOUR[material] : edge;
   const label = area.name || KIND_WORD[area.kind];
   const showLabel = Math.min(W, H) > 22 && W > 50;
-  const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden';
+  const dark = area.kind === 'house' || area.kind === 'path' || area.kind === 'shed' || area.kind === 'pot garden' || area.kind === 'property';
   // The plants, in the area's own (rotated) frame: the same for a drawn outline as for a rectangle or circle.
   // Plants with an illustration show it on the layout too; the rest keep their colour dot there (the planner draws icons).
   const plantDots = plants?.map((p, i) => (illustrate || hasArt(p.plantId ?? '', p.variantOf)
@@ -1647,7 +1652,7 @@ function AreaView({ area, view, selected, clash, plants, fit, named, illustrate 
       )}
     </View>
   );
-}
+});
 
 /** Where the selected area's handles are, in map cm: its corners (or one on a circle's rim) and the turn knob above it. */
 function handlePoints(a: Area, s: number): [Handle | 'turn', Pt][] {

@@ -84,14 +84,27 @@ const andList = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0,
 const areaWord = (a: Area) => (a.name ? a.name : `the ${KIND_WORD[a.kind].toLowerCase()}`);
 
 /** Each planting's tasks from `from` to `to`, for the care engine, as tasks with their area. */
+/** The jobs that get a plant into the garden. */
+export const START_KINDS: readonly TaskKind[] = ['sow', 'plant out'];
+
+/**
+ * Which of a planting's jobs to show (ADR 0013): once it's ticked planted, everything after it went in; while it's
+ * only planned, just its sowing and planting jobs, and only once the plan is confirmed; before that, nothing.
+ */
+export function showsJob(p: Planting, kind: TaskKind, confirmed: boolean): boolean {
+  if (p.planted) return !START_KINDS.includes(kind);
+  return confirmed && START_KINDS.includes(kind);
+}
+
 export function tasksIn(garden: Garden, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate, to: ISODate): (CareTask & { areaId: string })[] {
   const out: (CareTask & { areaId: string })[] = [];
+  const confirmed = !!garden.confirmedOn;
   for (const p of plantings) {
     const r = records[p.plantId], a = garden.areas[p.areaId];
-    if (!r || !a) continue;
+    if (!r || !a || (!p.planted && !confirmed)) continue;
     const tasks = careTasksFor({ id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn, pot: potOf(a) }, r, climate, from, to);
     // Pulled out early: nothing after that day.
-    for (const t of tasks) if (!p.removedOn || toDay(t.date) < toDay(p.removedOn)) out.push({ ...t, areaId: a.id });
+    for (const t of tasks) if (showsJob(p, t.kind, confirmed) && (!p.removedOn || toDay(t.date) < toDay(p.removedOn))) out.push({ ...t, areaId: a.id });
   }
   return out;
 }
@@ -219,7 +232,8 @@ export function todayList(input: TodayInput): Today {
   const ready: ReadyToPick[] = [];
   for (const p of plantings) {
     const r = records[p.plantId];
-    if (!r || (p.removedOn && toDay(p.removedOn) <= t)) continue;
+    // Only what's actually in the ground can be ready to pick.
+    if (!r || !p.planted || (p.removedOn && toDay(p.removedOn) <= t)) continue;
     const life = lifeOf({ id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn }, r, climate, to);
     const now = life.picks.find(k => toDay(k.first) <= t && t <= toDay(k.last));
     if (now) ready.push({ plantingId: p.id, plantId: p.plantId, areaId: p.areaId, until: now.last });

@@ -16,8 +16,8 @@ const MELB = climateOf('3000');
 const bed: Area = { id: 'bed-1', kind: 'bed', name: '', shape: 'rect', widthCm: 120, lengthCm: 240, x: 0, y: 0, rotation: 0 };
 const pot: Area = { id: 'pot-1', kind: 'pot', name: 'Lemon pot', shape: 'circle', diameterCm: 50, depthCm: 45, x: 300, y: 0, rotation: 0 };
 const garden: Garden = { id: 'g', name: 'G', postcode: '3000', northDeg: 0, areas: { [bed.id]: bed, [pot.id]: pot } };
-const tomato = { ...placeAt(get('tomato'), bed, { x: 0, y: 60 }, '2026-10-25', []), id: 'tomato-1' };
-const basil = { ...placeAt(get('basil'), bed, { x: 0, y: -60 }, '2026-10-25', []), id: 'basil-1' };
+const tomato = { ...placeAt(get('tomato'), bed, { x: 0, y: 60 }, '2026-10-25', []), id: 'tomato-1', planted: true };
+const basil = { ...placeAt(get('basil'), bed, { x: 0, y: -60 }, '2026-10-25', []), id: 'basil-1', planted: true };
 const plantings: Planting[] = [tomato, basil];
 const docsOf = (list: TaskDoc[]) => Object.fromEntries(list.map(d => [d.id, d]));
 
@@ -122,5 +122,28 @@ describe('tidying', () => {
       { custom: true, id: 'c-1', title: 'Old', due: '2026-01-01' },
     ]);
     expect(staleStates(docs, '2026-11-20')).toEqual(['t-a-1--water--2026-08-01']);
+  });
+});
+
+describe('jobs only for what is in the garden, or a confirmed plan (ADR 0013)', () => {
+  const planned: Planting = { ...tomato, id: 'tomato-9', planted: undefined };
+  const kinds = (g: Garden, list: Planting[]) => new Set(tasksIn(g, list, records, MELB, '2026-08-01', '2027-03-31').map(t => t.kind));
+  it('a planned planting gives no jobs until the plan is confirmed', () => {
+    expect(kinds(garden, [planned]).size).toBe(0);
+  });
+  it('once confirmed, only its sowing and planting jobs', () => {
+    const k = kinds({ ...garden, confirmedOn: '2026-08-01' }, [planned]);
+    expect(k.has('plant out')).toBe(true);
+    expect([...k].every(x => x === 'sow' || x === 'plant out')).toBe(true);
+  });
+  it('once ticked planted, its care and picking, and no more sowing or planting', () => {
+    const k = kinds(garden, [{ ...planned, planted: true }]);
+    expect(k.has('water')).toBe(true);
+    expect(k.has('first pick')).toBe(true);
+    expect(k.has('sow') || k.has('plant out')).toBe(false);
+  });
+  it('nothing planned is ready to pick', () => {
+    const list = todayList({ garden, plantings: [planned], records, climate: MELB, docs: {}, today: '2027-02-15' });
+    expect(list.ready).toEqual([]);
   });
 });

@@ -27,6 +27,8 @@ export function Today(props: {
   onAddJob: (job: { title: string; due: ISODate; areaId?: string; repeat?: 'weekly' | 'fortnightly' }) => void; onDeleteJob: (id: string) => void;
   onOpenArea: (areaId: string) => void; onAddNote: (text: string) => void; onJournal: () => void;
   onGarden: () => void; onStart: () => void; onSettings: () => void;
+  /** Some plantings are only planned and the plan isn't confirmed: their sowing and planting jobs wait for it. */
+  unconfirmed?: boolean; onConfirm?: () => void;
   /** The how-to for a job (M4), and opening it. */
   howTo?: (j: Job) => { key: string; title: string } | undefined; onHowTo?: (key: string) => void;
   /** Harvests (M5): what's been picked and expected, logging one, and the harvests page. */
@@ -68,6 +70,20 @@ export function Today(props: {
         {props.empty ? `${props.gardenName}: nothing planted yet.` : open ? `${open} job${open === 1 ? '' : 's'} this week in ${props.gardenName}.` : `Nothing due this week in ${props.gardenName}.`}
         {list.doneThisWeek > 0 ? ` ${list.doneThisWeek} done in the last 7 days.` : ''}
       </Text>
+      {!props.empty && props.unconfirmed && (
+        <Card>
+          <Text style={text.h2}>Happy with your plan?</Text>
+          <Text style={text.body}>Confirm it and the jobs to sow and plant it show up here. Care jobs (water, feed, pick) start once you tick a plant planted.</Text>
+          <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+            <Pressable onPress={props.onConfirm} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.green }]}>
+              <Text style={{ fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: T.white }}>Confirm my plan</Text>
+            </Pressable>
+            <Pressable onPress={props.onGarden} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16 }]}>
+              <Text style={{ fontFamily: F.medium, fontSize: 15, lineHeight: 20, color: T.ink }}>Look at it first</Text>
+            </Pressable>
+          </View>
+        </Card>
+      )}
       {props.empty && (
         <Card>
           <Text style={text.h2}>Put some plants in</Text>

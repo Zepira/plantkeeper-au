@@ -11,6 +11,8 @@ _Drafted 12 Dec 2026. A guide that gets better each year, not a nutrition prescr
 - **On our plate most weeks** (added 18 Dec 2026): tick and rank potatoes, rice, pasta, bread, sweet potato or pumpkin. No amounts.
 - **Does this look right?** (added 18 Dec 2026): after the estimate is shown as one concrete picture ("about 9 kg of vegetables a week, roughly two full shopping bags"): *less*, *about right*, *more*.
 - **Preserving (optional):** for foods that suit it, "we make…" (jam, chutney, passata or sauce, pickles, dried, frozen) with a rough number of jars or bags a year.
+- **Their own amounts** (added 18 Dec 2026, optional): kg a year for any food, used exactly and kept out of the season-end feedback; 0 leaves the food out. `answers.amounts`.
+- **Auto-calculate everything** (added 18 Dec 2026): on save, the plan is sized from the family (`whatYouNeed` autoPlan: aiming at as much as we can, capped per food by `usefulKg`).
 - **Eating out / away:** *mostly home* (default), *about half*, *often out*.
 
 _Built 18 Dec 2026 (`answers.ts` `diet`, `starches`, `looks`; `consumption.ts` steps 3a, 3b, 8a; Settings › About us). The legumes group is not built yet: it needs sourced baselines (DATA-GAPS)._

@@ -16,7 +16,7 @@ import { type GardenInput, POTS, SILLS } from './garden';
 
 export const AREA_KINDS = ['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree'] as const;
 /** Things on the map that aren't for planting: drawn for context, and the house, fences, sheds and trees cast shade (shade.ts). */
-export const CONTEXT_KINDS = ['house', 'fence', 'path', 'shed', 'existing tree', 'pot garden'] as const;
+export const CONTEXT_KINDS = ['house', 'fence', 'path', 'shed', 'existing tree', 'pot garden', 'property'] as const;
 export type AreaKind = (typeof AREA_KINDS)[number] | (typeof CONTEXT_KINDS)[number];
 
 export const GRID_CM = 10;
@@ -28,7 +28,7 @@ export const HISTORY_LIMIT = 50;
 /** A drawn fence line is this thick (for hit testing and drawing). */
 export const LINE_CM = 10;
 /** The kinds the pen can draw: outlines for beds, plots, buildings and paths, a line for fences. */
-export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { bed: 'poly', plot: 'poly', house: 'poly', shed: 'poly', path: 'poly', fence: 'line', 'pot garden': 'poly' };
+export const PEN_KINDS: Partial<Record<AreaKind, 'poly' | 'line'>> = { bed: 'poly', plot: 'poly', house: 'poly', shed: 'poly', path: 'poly', fence: 'line', 'pot garden': 'poly', property: 'poly' };
 
 const cm = z.number().min(MIN_SIDE_CM).max(MAX_SIDE_CM);
 export const Area = z.object({
@@ -104,6 +104,8 @@ export const Garden = z.object({
   plan: PlanImage.optional(),
   /** Where it is, for the aerial photo (optional). */
   site: Site.optional(),
+  /** The day the person confirmed the plan: sowing and planting jobs show from then (ADR 0013). */
+  confirmedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 export type Garden = z.infer<typeof Garden>;
 
@@ -332,10 +334,12 @@ export const PRESETS: Record<AreaKind, Pick<Area, 'shape' | 'widthCm' | 'lengthC
   'existing tree': { shape: 'circle', diameterCm: 400 },
   // A zone for pots (a balcony, a back step, paving): Fill my garden packs pots into it (pots.ts).
   'pot garden': { shape: 'rect', widthCm: 300, lengthCm: 120 },
+  // Your block of land: drawn as lawn, under everything else (the pen draws its real outline).
+  property: { shape: 'rect', widthCm: 1500, lengthCm: 3000 },
 };
 export const KIND_WORD: Record<AreaKind, string> = {
   bed: 'Raised bed', plot: 'Garden plot', pot: 'Pot', box: 'Window box', bag: 'Grow bag', vertical: 'Trellis or wall',
-  tree: 'Fruit tree', house: 'House', fence: 'Fence', path: 'Path', shed: 'Shed', 'existing tree': 'Existing tree', 'pot garden': 'Pot garden',
+  tree: 'Fruit tree', house: 'House', fence: 'Fence', path: 'Path', shed: 'Shed', 'existing tree': 'Existing tree', 'pot garden': 'Pot garden', property: 'Your property',
 };
 
 /** A new id that isn't taken. */
@@ -429,6 +433,8 @@ export function areaAt(areas: Area[], p: Pt, selectedId?: string | null, lineSla
   const hits = areas.filter(a => contains(a, p, lineSlackCm));
   if (!hits.length) return null;
   return hits.sort((a, b) =>
+    // The property is the ground everything sits on: anything on top of it is picked first, even while it's selected.
+    Number(a.kind === 'property') - Number(b.kind === 'property') ||
     Number(b.id === selectedId) - Number(a.id === selectedId) ||
     Number(isPlanting(b)) - Number(isPlanting(a)) ||
     areaM2(a) - areaM2(b))[0];

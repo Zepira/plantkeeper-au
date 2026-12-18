@@ -81,7 +81,7 @@ export interface FillResult {
 /** Ground each crop gets per round of Fill my garden, m² (at least one plant or patch). */
 export const FILL_STEP_M2 = 0.5;
 /** Most rounds (a backstop: a fill stops sooner, once a round puts nothing in). */
-export const FILL_MAX_ROUNDS = 60;
+export const FILL_MAX_ROUNDS = 12;
 
 /** Share of a planting area's ground that plants can use, for working out fair shares (paths between rows, edges). */
 export const PACKING = 0.8;

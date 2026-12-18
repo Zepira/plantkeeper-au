@@ -115,6 +115,10 @@ describe('users/{uid}/gardens', () => {
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, site: { ...site, lat: 'Melbourne' } }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, site: { ...site, lat: -120 } }));
   });
+  it('keeps the day the plan was confirmed, as a date', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, confirmedOn: '2026-12-18' }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, confirmedOn: true }));
+  });
   it('lets the plan remember the open garden and area', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, gardenId: 'garden-1', areaId: 'bed-1' }));
   });

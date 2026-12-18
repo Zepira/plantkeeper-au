@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
+import { FloppyDisk } from 'phosphor-react-native';
 
 import type { Answers } from '../domain/answers';
 import type { PlantRecord, PriceUnit } from '../domain/schema';
@@ -7,8 +8,9 @@ import { type Prices, pricePerKg, roughly, setPrice } from '../domain/value';
 import { FamilyYear, type FamilyYearProps } from './FamilyYear';
 import { Button, Card, Chip, Page } from './kit';
 import {
-  EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
+  AmountsQ, EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
 } from './questions';
+import { Confirm } from './Loading';
 import { F, T, text } from './theme';
 
 /*
@@ -17,7 +19,10 @@ import { F, T, text } from './theme';
  * their own plants.
  */
 export function Settings(props: {
-  answers: Answers; set: (patch: Partial<Answers>) => void; records: PlantRecord[];
+  answers: Answers;
+  /** Save the edited answers (and, with auto-calculate on, resize the plan). Nothing changes until this. */
+  onSave: (a: Answers) => void;
+  records: PlantRecord[];
   postcode: string; setPostcode: (pc: string) => void; place?: string;
   prices: Prices; setPrices: (p: Prices) => void; today: string;
   family: FamilyYearProps | null; ownCount: number;
@@ -25,25 +30,38 @@ export function Settings(props: {
   /** Delete my account (ADR 0007); absent when signed out. */
   onDeleteAccount?: () => void;
 }) {
+  // A draft: edits stay here until Save, so the plan is worked out once, not on every tap.
+  const [draft, setDraft] = useState(props.answers);
+  const [asking, setAsking] = useState(false);
+  const dirty = JSON.stringify(draft) !== JSON.stringify(props.answers);
+  const q = { ...props, answers: draft, set: (patch: Partial<Answers>) => setDraft(d => ({ ...d, ...patch })) };
+  const save = () => props.onSave(draft);
+  const back = () => (dirty ? setAsking(true) : props.onBack());
   return (
-    <Page title="About us" onBack={props.onBack} backLabel="Back to Start here">
-      <Text style={text.muted}>Change anything here; your picks and your family's year update as you go.</Text>
+    <View style={{ flex: 1 }}>
+    <Page title="About us" onBack={back} backLabel="Back to Start here">
+      <Text style={text.muted}>Change anything here, then save: your plan and your family's year are worked out again when you do.</Text>
       <Section id="postcode"><PostcodeQ postcode={props.postcode} setPostcode={props.setPostcode} place={props.place} /></Section>
-      <Section id="goals"><GoalsQ {...props} /></Section>
-      <Section id="experience"><ExperienceQ {...props} /></Section>
-      <Section id="space"><SpaceQ {...props} /></Section>
-      <Section id="time"><TimeQ {...props} /></Section>
-      <Section id="foods"><FoodsQ {...props} records={props.records} /></Section>
-      <Section id="household"><HouseholdQ {...props} /></Section>
+      <Section id="goals"><GoalsQ {...q} /></Section>
+      <Section id="experience"><ExperienceQ {...q} /></Section>
+      <Section id="space"><SpaceQ {...q} /></Section>
+      <Section id="time"><TimeQ {...q} /></Section>
+      <Section id="foods"><FoodsQ {...q} records={props.records} /></Section>
+      <Section id="household"><HouseholdQ {...q} /></Section>
+      <Card>
+        <Text style={text.h2} accessibilityRole="header">How much you eat</Text>
+        <Text style={text.small}>Optional. Give your own figure for any food and we use it exactly; we work out the rest.</Text>
+        <AmountsQ {...q} records={props.records} />
+      </Card>
       <Card>
         <Text style={text.h2} accessibilityRole="header">How you eat</Text>
         <Text style={text.small}>For the family's year. "A bit more veg" is halfway between your usual and the dietary guidelines.</Text>
-        <EatingQ {...props} />
+        <EatingQ {...q} />
       </Card>
-      <Section id="keeping"><KeepingQ {...props} /></Section>
-      <Section id="safety"><SafetyQ {...props} /></Section>
+      <Section id="keeping"><KeepingQ {...q} /></Section>
+      <Section id="safety"><SafetyQ {...q} /></Section>
       {props.family && <FamilyYear {...props.family} />}
-      <PricesCard records={props.records} answers={props.answers} prices={props.prices} setPrices={props.setPrices} today={props.today} />
+      <PricesCard records={props.records} answers={draft} prices={props.prices} setPrices={props.setPrices} today={props.today} />
       <Card>
         <Text style={text.h2} accessibilityRole="header">Your plants</Text>
         <Text style={text.small}>Add a variety we don't list, or a plant we don't have yet. Only you can see them.</Text>
@@ -58,6 +76,19 @@ export function Settings(props: {
         </Card>
       )}
     </Page>
+      {/* Save: floating, bottom right; it reads "Saved" when there's nothing to save. */}
+      <Pressable onPress={save} disabled={!dirty} accessibilityRole="button" accessibilityLabel={dirty ? 'Save your changes' : 'Saved'}
+        style={{ position: 'absolute', right: 24, bottom: 24, flexDirection: 'row', alignItems: 'center', gap: 8, height: 56, paddingHorizontal: 22, borderRadius: 28,
+          backgroundColor: dirty ? T.green : T.hair2, shadowColor: T.shadow, shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}>
+        <FloppyDisk size={20} color={dirty ? T.white : T.ink2} />
+        <Text style={{ fontFamily: F.semi, fontSize: 16, lineHeight: 20, color: dirty ? T.white : T.ink2 }}>{dirty ? 'Save' : 'Saved'}</Text>
+      </Pressable>
+      {asking && (
+        <Confirm title="Save your changes?" go="Save" cancel="Discard" onGo={() => { save(); setAsking(false); props.onBack(); }} onCancel={() => { setAsking(false); props.onBack(); }}>
+          You changed some answers. Save them and work out your plan again, or leave without saving?
+        </Confirm>
+      )}
+    </View>
   );
 }
 
