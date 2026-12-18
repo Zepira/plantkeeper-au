@@ -1,0 +1,356 @@
+{
+  "id": "peach",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Peach",
+      "aliases": [
+        "nectarine"
+      ]
+    },
+    "latin": "Prunus persica",
+    "family": "Rosaceae",
+    "kind": "fruit tree",
+    "colour": "#EFA27A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      20
+    ],
+    "firstPickYear": 3,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "grafted tree",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy a grafted tree of a variety with the chill your area gets; low-chill types for warm areas."
+      }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 400,
+      "betweenRows": 500
+    },
+    "squares": 100,
+    "heightCm": [
+      90,
+      600
+    ],
+    "spreadCm": [
+      100,
+      600
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 5,
+    "growMax": 35,
+    "frostTender": false,
+    "chillHours": [
+      150,
+      1000
+    ]
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "After harvest, cut out branches that have fruited and thin the rest.",
+      "why": "Fruit forms on last year’s wood.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Feed in late winter, before and during flowering.",
+      "why": "Feeds flowers and fruit set.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "after": "flowering",
+        "weeks": 4
+      },
+      "howTo": "Thin small fruit where they rub or crowd.",
+      "why": "Bigger, juicier fruit.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply and often.",
+      "why": "Water carries the nutrients.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "flowering",
+        "weeks": 6
+      },
+      "howTo": "Net the tree as fruit colours.",
+      "why": "Birds and fruit fly.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 150,
+    "pickWeeks": 4,
+    "signs": "Background colour turned from green, fruit gives a little.",
+    "how": "Lift and twist gently.",
+    "storage": "Bench to ripen, then the fridge.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "fruit"
+    ],
+    "uses": "Fresh, stewed, in crumbles and jam.",
+    "mealTags": [
+      "snack",
+      "baking",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.3
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 5,
+      "high": 9,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Self-fertile and quick to fruit, but needs yearly pruning and the right chill.",
+    "mistakes": [
+      "A variety with the wrong chill for your area.",
+      "Not pruning out fruited wood.",
+      "Not thinning the fruit."
+    ],
+    "firstYear": "A dwarf such as 'Sunset' in a big pot, or a low-chill variety in warm areas."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/starting-an-orchard/106683612",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/flat-out-fruits/12677924",
+          "checked": "2026-12-18",
+          "note": "Low-chill 'Flordagold' suits warm areas."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Nectarine/peach: 2.4-6 m tall, 1.8-6 m spread."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/flat-out-fruits/12677924",
+          "checked": "2026-12-18",
+          "note": "Dwarf 'Sunset' under a metre."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/starting-an-orchard/106683612",
+          "checked": "2026-12-18",
+          "note": "Warm, sheltered; well-drained, compost-rich soil; plant shallow."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Cool climate; frost tolerant. Chill hours, sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/fruit-tree-maintenance/9429572",
+          "checked": "2026-12-18",
+          "note": "Prune out fruited branches after harvest; thin fruit."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/starting-an-orchard/106683612",
+          "checked": "2026-12-18",
+          "note": "Feed late winter; water deeply and often."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Fruits in summer and autumn."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "tree": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/starting-an-orchard/106683612",
+          "checked": "2026-12-18",
+          "note": "Self-fertile; can fruit in two to three years."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "tree": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  },
+  "tree": {
+    "yearsToFirstFruit": [
+      2,
+      3
+    ],
+    "pollination": "self-fertile",
+    "dwarfOrPot": "Genetic dwarfs such as 'Sunset' (under a metre) suit pots; low-chill varieties such as 'Flordagold' suit warm areas."
+  }
+}

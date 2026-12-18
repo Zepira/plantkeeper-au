@@ -1,0 +1,344 @@
+{
+  "id": "mango",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Mango",
+      "aliases": [
+        "Kensington Pride",
+        "Bowen mango"
+      ]
+    },
+    "latin": "Mangifera indica",
+    "family": "Anacardiaceae",
+    "kind": "fruit tree",
+    "colour": "#E9A23B"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      100
+    ],
+    "firstPickYear": 4,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "grafted tree",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy a grafted tree; dwarf types and rootstocks suit backyards."
+      }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 600,
+      "betweenRows": 800
+    },
+    "squares": 100,
+    "heightCm": [
+      250,
+      2400
+    ],
+    "spreadCm": [
+      250,
+      800
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 18,
+    "growMax": 40,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "About a kilogram of organic fruit tree fertiliser in early summer and again in late summer.",
+      "why": "Mangoes are hungry feeders.",
+      "skill": "easy"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Prune after harvest to keep it small; flowers form at branch tips on mature wood.",
+      "why": "Hard cuts bring heavy new growth.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Watch for anthracnose (black spots on flowers and fruit); a copper spray from flowering.",
+      "why": "Anthracnose is the main problem.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 150,
+    "pickWeeks": 6,
+    "signs": "Full size, colour turning, a little give near the stalk.",
+    "how": "Clip with a long stalk to avoid sap burn.",
+    "storage": "Ripen on the bench; ripe ones in the fridge.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "flesh"
+    ],
+    "uses": "Fresh, in smoothies and salads, frozen.",
+    "mealTags": [
+      "snack",
+      "drink"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 1.5,
+      "high": 3,
+      "per": "each",
+      "gramsPerUnit": 450,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in the tropics and subtropics; a huge tree unless kept small.",
+    "mistakes": [
+      "No room for its full size.",
+      "Ignoring anthracnose.",
+      "Pruning off the flowering tips."
+    ],
+    "firstYear": "A dwarf variety such as 'Palmer' or a dwarfing rootstock in a warm, sunny spot."
+  },
+  "problems": [
+    {
+      "name": "Anthracnose",
+      "kind": "disease",
+      "signs": "Black spots on flowers, leaves and fruit; fruit rots as it ripens.",
+      "fix": "Remove affected parts; a copper spray from flowering.",
+      "prevent": "Prune for airflow."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/mango-maintenance/102111748",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/potted-fruit/9433706",
+          "checked": "2026-12-18",
+          "note": "Dwarfing rootstock gives a smaller tree suited to pots."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Mango: 24 m tall, 8 m spread at full size."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Full sun."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Warm temperate and tropical; not frost tolerant. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it-mangoeschilliesstruggling-lime/9432674",
+          "checked": "2026-12-18",
+          "note": "A kilogram of organic fruit tree fertiliser twice in summer; anthracnose and copper sprays from flowering."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/mango-maintenance/102111748",
+          "checked": "2026-12-18",
+          "note": "Pruning: flowers at branch tips on mature wood; hard cuts bring heavy flush."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Fruits any time of year in tropical areas."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it-mangoeschilliesstruggling-lime/9432674",
+          "checked": "2026-12-18"
+        }
+      ],
+      "tree": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/potted-fruit/9433706",
+          "checked": "2026-12-18",
+          "note": "Dwarf 'Palmer' grows to about 2-2.5 m."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low",
+      "tree": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  },
+  "tree": {
+    "yearsToFirstFruit": [
+      3,
+      5
+    ],
+    "pollination": "self-fertile",
+    "dwarfOrPot": "Dwarf 'Palmer' (about 2-2.5 m) or a dwarfing rootstock suits a big pot."
+  }
+}

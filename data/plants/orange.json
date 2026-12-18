@@ -1,0 +1,351 @@
+{
+  "id": "orange",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Orange",
+      "aliases": [
+        "Valencia",
+        "navel orange"
+      ]
+    },
+    "latin": "Citrus × sinensis",
+    "family": "Rutaceae",
+    "kind": "fruit tree",
+    "colour": "#F2992E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 3,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "grafted tree",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy a grafted tree; dwarfing rootstock suits small gardens and big pots."
+      }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 300,
+      "betweenRows": 400
+    },
+    "squares": 100,
+    "heightCm": [
+      300,
+      900
+    ],
+    "spreadCm": [
+      200,
+      300
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 13,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "every": 13,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Feed four times a year with a citrus fertiliser; poultry manure pellets every three months in pots.",
+      "why": "Citrus are heavy feeders.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Mulch out to the drip line, keeping it off the trunk.",
+      "why": "Mulch against the trunk causes collar rot.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply; more often in pots and in hot spells.",
+      "why": "Steady water keeps the fruit on.",
+      "skill": "easy"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "climate": "dormant",
+        "fromYear": 1
+      },
+      "howTo": "A light prune after fruiting to keep the tree compact.",
+      "why": "Keeps it small and productive.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 270,
+    "pickWeeks": 12,
+    "signs": "Full colour and sweet; taste one.",
+    "how": "Clip with secateurs or twist off.",
+    "storage": "Cool bench or fridge.",
+    "keepsDays": [
+      14,
+      42
+    ],
+    "holdsWeeks": 12
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "fruit",
+      "juice",
+      "zest"
+    ],
+    "uses": "Fresh, in lunchboxes, juice and marmalade.",
+    "mealTags": [
+      "snack",
+      "lunchbox",
+      "drink"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "standing",
+    "cookedShare": 0.1
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3,
+      "high": 5,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in a warm, sunny spot; patience for the first crops.",
+    "mistakes": [
+      "Mulch against the trunk.",
+      "Too little feeding.",
+      "A shady or soggy spot."
+    ],
+    "firstYear": "Plant a grafted dwarf tree in full sun, or in a big pot."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/news/2025-04-05/how-long-does-potted-citrus-take-to-fruit/105074728",
+          "checked": "2026-12-18",
+          "note": "Three to five years to a full crop; removing early fruit helps the tree mature."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/a-peel-ing-citrus/105767990",
+          "checked": "2026-12-18"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Grapefruit, orange and tangelo: about 9 m tall and 3 m spread at full size."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/a-peel-ing-citrus/105767990",
+          "checked": "2026-12-18",
+          "note": "Full sun, at least 5 hours; well-drained, mounded soil."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Warm temperate and tropical; not frost tolerant. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/a-peel-ing-citrus/105767990",
+          "checked": "2026-12-18",
+          "note": "Feed four times a year; light prune after fruiting; mulch to the drip line, off the trunk."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/news/2025-04-05/how-long-does-potted-citrus-take-to-fruit/105074728",
+          "checked": "2026-12-18",
+          "note": "Pots: slow-release every three months, repot every 3-4 years."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Fruits in autumn and winter."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/a-peel-ing-citrus/105767990",
+          "checked": "2026-12-18",
+          "note": "Valencia is the hardiest; Washington Navel suits cold climates; Navelina is compact."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "tree": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/news/2025-04-05/how-long-does-potted-citrus-take-to-fruit/105074728",
+          "checked": "2026-12-18"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/small-growing-citrus/9427168",
+          "checked": "2026-12-18"
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "tree": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  },
+  "tree": {
+    "yearsToFirstFruit": [
+      3,
+      5
+    ],
+    "pollination": "self-fertile",
+    "dwarfOrPot": "A compact variety such as 'Navelina', or a dwarfing rootstock, suits a big pot."
+  }
+}
