@@ -9,6 +9,11 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 - **Fill my garden shares the room out:** each crop gets about half a square metre at a time, round by round, so a small bed gets some of everything instead of filling up with the first crop on the list or the one with the biggest gap. The plants of one crop put in one bed on one day still show as one planting.
 - **Loading screens:** every screen that waits for something (your garden, your plants, the climate for your postcode, the journal, harvests) now shows the same spinner and says what it's loading, after a short pause so quick loads don't flash. The garden page no longer shows the plant list for a moment before the map. One component (`src/ui/Loading.tsx`) draws it, ready for a custom animation.
 
+## Unreleased: app icon
+
+- The phone app's icon is now the watercolour eggplant, tomato and carrot on white, in place of the leaf. On Android 13 and later, themed icons use a one-colour version of the same drawing.
+- The phone app opens on the watercolour logo on white while it loads.
+
 ## Unreleased: watercolour illustrations
 
 - **A new logo:** a loose watercolour eggplant, tomato and carrot, in the sidebar and on the sign-in and setup screens. The browser tab's icon is the watercolour tomato.
