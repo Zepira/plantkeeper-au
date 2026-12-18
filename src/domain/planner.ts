@@ -210,3 +210,14 @@ export function planRows(wants: Want[], plantings: Planting[], records: Record<s
   }
   return rows;
 }
+
+/**
+ * Ticking a job that puts plants in the ground (planting out, or sowing straight into the bed) ticks those plantings
+ * planted, and unticking it takes that back (ADR 0013). Sowing into punnets doesn't: they aren't in the garden yet.
+ */
+export function plantedByJob(plantings: Planting[], job: { kind: string; plantingIds: string[] }, on: boolean): Planting[] | null {
+  const ids = new Set(job.plantingIds);
+  const hits = plantings.filter(p => ids.has(p.id) && (job.kind === 'plant out' || (job.kind === 'sow' && p.method === 'direct seed')));
+  if (!hits.length || hits.every(p => !!p.planted === on)) return null;
+  return hits.reduce((list, p) => setPlanted(list, p.id, on), plantings);
+}

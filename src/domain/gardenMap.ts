@@ -104,6 +104,8 @@ export const Garden = z.object({
   plan: PlanImage.optional(),
   /** Where it is, for the aerial photo (optional). */
   site: Site.optional(),
+  /** The day the person confirmed the plan: sowing and planting jobs show from then (ADR 0013). */
+  confirmedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 export type Garden = z.infer<typeof Garden>;
 

@@ -4,6 +4,8 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: your own amounts, auto-calculate, and Save
 
+- **Jobs only for what's real:** Home no longer fills up with jobs for plants that are only planned. Confirm your plan (Home asks) to get the jobs to sow and plant it; a plant's care and picking jobs start once it's ticked planted. Ticking a planting-out job (or sowing straight into the bed) ticks the plant planted. Plan my year makes a new plan, so it asks to be confirmed again.
+
 - **Your property on the map:** under Around the garden, draw your block of land (a box, or its real outline with the pen). It shows as lawn under everything else, so you can see what's yours; a tap on a bed inside it still picks the bed.
 
 - **The garden map is much quicker:** it no longer reworks every count, season and suggestion each time anything on the page changes, and beds keep their painted soil instead of redrawing it on every frame while you pan or drag. The sums behind it are faster too: on a garden of five beds and about 150 plantings, a change now takes about 35 ms to work out instead of about 300 ms; Fill my garden about 0.2 s instead of 0.9 s; Plan my year about 1.5 s instead of 10 s.

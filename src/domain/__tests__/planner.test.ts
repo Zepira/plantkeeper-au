@@ -188,3 +188,16 @@ describe('suggestions beyond the plan', () => {
     expect(stillSuggested(suggested, wants)).toEqual([{ plantId: 'tomato', total: 6, have: 4, more: 2 }]);
   });
 });
+
+describe('ticking a planting job on Home', () => {
+  it('ticks the plantings planted when they go into the ground, not when seed goes into punnets', async () => {
+    const { plantedByJob } = await import('../planner');
+    const base = { areaId: 'bed-1', plantId: 'tomato', plantedOn: '2026-10-25', count: 1, patch: { x: 0, y: 0, w: 30, h: 30, pinned: false } };
+    const punnet = { ...base, id: 'tomato-1', method: 'punnet seed' as const };
+    const direct = { ...base, id: 'bean-1', plantId: 'beans', method: 'direct seed' as const };
+    expect(plantedByJob([punnet], { kind: 'sow', plantingIds: ['tomato-1'] }, true)).toBeNull();
+    expect(plantedByJob([punnet], { kind: 'plant out', plantingIds: ['tomato-1'] }, true)?.[0].planted).toBe(true);
+    expect(plantedByJob([direct], { kind: 'sow', plantingIds: ['bean-1'] }, true)?.[0].planted).toBe(true);
+    expect(plantedByJob([{ ...direct, planted: true }], { kind: 'sow', plantingIds: ['bean-1'] }, false)?.[0].planted).toBeFalsy();
+  });
+});

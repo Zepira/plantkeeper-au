@@ -23,6 +23,7 @@ import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, gardenFromPlan, isPlanting, layoutInputFor, newId } from './src/domain/gardenMap';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
 import { type Planting, footprints, heightOf, inGround, inGroundOn, overlapsInTime } from './src/domain/plantings';
+import { plantedByJob } from './src/domain/planner';
 import { stageOn } from './src/domain/picture';
 import { toPlace } from './src/domain/placing';
 import { plantedCasters } from './src/domain/shade';
@@ -433,12 +434,15 @@ export default function App() {
   })), []);
   const placeGaps = useMemo(() => (familyPicture ? gapExtras(familyPicture, recordsById) : undefined), [familyPicture, recordsById]);
   const stagger = plan.stagger !== false;
+  // Confirming the plan turns on its sowing and planting jobs on Home (ADR 0013); Plan my year's new plan turns them off again.
+  const confirmPlan = useCallback(() => { if (current) saveGarden({ ...current, confirmedOn: todayISO() }); }, [current, saveGarden]);
+  const placeReplan = useCallback(() => { if (current?.confirmedOn) saveGarden({ ...current, confirmedOn: undefined }); }, [current, saveGarden]);
   const mapPlace = useMemo(() => (climate && currentId && plantings?.gardenId === currentId ? {
     input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger },
     // placeSetPlantings touches refs only when the map calls it (on a drop or a fill), never during render.
     // eslint-disable-next-line react-hooks/refs
-    wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow,
-  } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow]);
+    wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow, onReplan: placeReplan,
+  } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow, placeReplan]);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
     : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);
@@ -726,7 +730,9 @@ export default function App() {
       screen = (
         <Today gardenName={current.name} list={jobs} records={recordsById} areas={plantingAreas} today={today} empty={!gardenPlantings.length}
           notes={[...gardenExtras.journal].sort((a, b) => (a.id < b.id ? 1 : -1))}
-          onTick={(j: Job) => writeTasks(tick(j, today, docs))} onUntick={(j: Job) => writeTasks(untick(j, docs))}
+          onTick={(j: Job) => { writeTasks(tick(j, today, docs)); const pl = plantedByJob(gardenPlantings, j, true); if (pl) changePlantings(current.id, pl); }}
+          onUntick={(j: Job) => { writeTasks(untick(j, docs)); const pl = plantedByJob(gardenPlantings, j, false); if (pl) changePlantings(current.id, pl); }}
+          unconfirmed={!current.confirmedOn && gardenPlantings.some(p => !p.planted)} onConfirm={confirmPlan}
           onSnooze={(j: Job, how: SnoozeFor) => writeTasks(snooze(j, today, how, docs))} onSkip={(j: Job) => writeTasks(skip(j, docs))}
           onAddJob={j => writeTasks([{ custom: true, id: newJobId(Object.keys(docs)), title: j.title, due: j.due, ...(j.areaId ? { areaId: j.areaId } : {}), ...(j.repeat ? { repeat: j.repeat } : {}) }])}
           onDeleteJob={id => writeTasks([], [id])}

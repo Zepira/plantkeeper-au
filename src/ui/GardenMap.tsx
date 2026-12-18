@@ -134,6 +134,8 @@ export function GardenMap(props: {
     gaps?: Want[];
     /** The plan's counts grew to take in the gaps (after a fill that put something in). */
     onGrow?: (wants: Want[]) => void;
+    /** Plan my year made a new plan: it needs confirming again before its sowing and planting jobs show. */
+    onReplan?: () => void;
   };
   /** Open in Plant your beds. */
   startPlanting?: boolean;
@@ -865,6 +867,7 @@ export function GardenMap(props: {
     if (!added && !fresh.cleared) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
     if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
     place.setPlantings(res.plantings);
+    place.onReplan?.();
     if (place.gaps?.length) place.onGrow?.(yearWants);
     setArmed(null);
     // What didn't fit in any season (the most short in one season), offered a new bed like Fill my garden.
