@@ -22,6 +22,8 @@ import { SANS, T, text } from './theme';
  */
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+/** Everything a food's plantings should give over the 52 weeks, typical, kg. */
+const grown = (f: { supply: { typical: number[] } }) => f.supply.typical.reduce((a, b) => a + b, 0);
 const day = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const monthOf = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { month: 'short', timeZone: 'UTC' });
 
@@ -121,19 +123,23 @@ export function FeedFamily(props: {
             <Text style={text.h2} accessibilityRole="header">By food</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Text style={[text.small, { flex: 1 }]}>Food</Text>
-              <Text style={[text.small, { width: 84, textAlign: 'right' }]}>You eat</Text>
-              <Text style={[text.small, { width: 100, textAlign: 'right' }]}>Garden covers</Text>
+              <Text style={[text.small, { width: 80, textAlign: 'right' }]}>You eat</Text>
+              <Text style={[text.small, { width: 80, textAlign: 'right' }]}>Garden grows</Text>
+              <Text style={[text.small, { width: 96, textAlign: 'right' }]}>Eaten when needed</Text>
             </View>
             {[...p.foods].sort((a, b) => b.needKg - a.needKg).map(f => (
               <View key={f.id} style={{ flexDirection: 'row', gap: 8, paddingVertical: 4, borderTopWidth: 1, borderColor: T.hair }}>
                 <Text style={[text.body, { flex: 1 }]}>{nameOf(f.id)}</Text>
-                <Text style={[text.body, { width: 84, textAlign: 'right' }]}>{weightWords(f.needKg * 1000)}</Text>
-                <Text style={[text.body, { width: 100, textAlign: 'right', color: T.ink2 }]}>
+                <Text style={[text.body, { width: 80, textAlign: 'right' }]}>{weightWords(f.needKg * 1000)}</Text>
+                <Text style={[text.body, { width: 80, textAlign: 'right', color: grown(f) > f.needKg * 2 ? T.amber : T.ink }]}>
+                  {!f.forecastable ? '–' : grown(f) < 0.05 ? '–' : weightWords(grown(f) * 1000)}
+                </Text>
+                <Text style={[text.body, { width: 96, textAlign: 'right', color: T.ink2 }]}>
                   {!f.forecastable ? (f.planted ? 'no figure' : '–') : f.covered.typical < 0.05 ? '–' : props.beginner ? `${weightWords(f.covered.low * 1000)}+` : weightWords(f.covered.typical * 1000)}
                 </Text>
               </View>
             ))}
-            <Text style={text.small}>Over the next 52 weeks. "No figure": planted, but we have no yield figure to forecast it.</Text>
+            <Text style={text.small}>Over the next 52 weeks. "Garden grows" is everything it should give; "eaten when needed" counts only what you'd eat in the weeks it's picked, so a crop that all comes at once covers little of your year. Amber: more than twice what you eat. "No figure": planted, but we have no yield figure to forecast it.</Text>
           </Card>
 
           <Card>
