@@ -1,5 +1,5 @@
 {
- "_note": "Plant illustrations to make, most popular first (docs/ILLUSTRATIONS.md). Order is a judgement, not measured. Ids match the catalogue's where the plant is in it; use the same id when its record is added.",
+ "_note": "Plant illustrations to make (tiers 1-3 edibles, 4 flowers, 5 Australian natives, 6 mushrooms, 7 more edibles to consider), most popular first (docs/ILLUSTRATIONS.md). Order is a judgement, not measured. Ids match the catalogue's where the plant is in it; use the same id when its record is added.",
  "plants": [
   {
    "id": "tomato",
@@ -1176,6 +1176,1836 @@
    "name": "Microgreens",
    "tier": 3,
    "subject": "a small mound of mixed microgreen shoots with tiny seed leaves"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "tier": 4,
+   "subject": "a single open red rose bloom with a short stem and two leaves"
+  },
+  {
+   "id": "sweet-pea",
+   "name": "Sweet pea",
+   "tier": 4,
+   "subject": "a short stem of sweet pea flowers, ruffled pink and mauve petals, with a curling tendril"
+  },
+  {
+   "id": "dahlia",
+   "name": "Dahlia",
+   "tier": 4,
+   "subject": "a single round pink pompom dahlia bloom with a short stem and one leaf"
+  },
+  {
+   "id": "hydrangea",
+   "name": "Hydrangea",
+   "tier": 4,
+   "subject": "a single round mophead hydrangea flower head in soft blue and mauve, with two leaves"
+  },
+  {
+   "id": "daisy",
+   "name": "Daisy",
+   "tier": 4,
+   "subject": "a single white marguerite daisy with a yellow centre and a short stem"
+  },
+  {
+   "id": "petunia",
+   "name": "Petunia",
+   "tier": 4,
+   "subject": "a single purple trumpet-shaped petunia flower with a soft leaf"
+  },
+  {
+   "id": "snapdragon",
+   "name": "Snapdragon",
+   "tier": 4,
+   "subject": "a single upright spike of pink snapdragon flowers"
+  },
+  {
+   "id": "salvia",
+   "name": "Salvia",
+   "tier": 4,
+   "subject": "an upright spike of deep blue-violet salvia flowers with a few leaves"
+  },
+  {
+   "id": "geranium",
+   "name": "Geranium",
+   "tier": 4,
+   "subject": "a round cluster of red pelargonium (geranium) flowers above a rounded scalloped leaf"
+  },
+  {
+   "id": "pansy",
+   "name": "Pansy",
+   "tier": 4,
+   "subject": "a single pansy flower with purple and yellow petals and a dark face"
+  },
+  {
+   "id": "poppy",
+   "name": "Poppy",
+   "tier": 4,
+   "subject": "a single papery red poppy flower with a dark centre and a hairy bud"
+  },
+  {
+   "id": "tulip",
+   "name": "Tulip",
+   "tier": 4,
+   "subject": "a single red tulip flower with a stem and one long leaf"
+  },
+  {
+   "id": "daffodil",
+   "name": "Daffodil",
+   "tier": 4,
+   "subject": "a single yellow daffodil flower with a trumpet and a long leaf"
+  },
+  {
+   "id": "cornflower",
+   "name": "Cornflower",
+   "tier": 4,
+   "subject": "a single bright blue cornflower with frilly petals and a bud"
+  },
+  {
+   "id": "alyssum",
+   "name": "Sweet alyssum",
+   "tier": 4,
+   "subject": "a small rounded clump of tiny white alyssum flower clusters with green leaves showing between them"
+  },
+  {
+   "id": "ranunculus",
+   "name": "Ranunculus",
+   "tier": 4,
+   "subject": "a single layered orange ranunculus flower with a stem"
+  },
+  {
+   "id": "anemone",
+   "name": "Anemone",
+   "tier": 4,
+   "subject": "a single red anemone flower with a black centre"
+  },
+  {
+   "id": "gerbera",
+   "name": "Gerbera",
+   "tier": 4,
+   "subject": "a single bright orange gerbera daisy with a stem"
+  },
+  {
+   "id": "hibiscus",
+   "name": "Hibiscus",
+   "tier": 4,
+   "subject": "a single large red hibiscus flower with a long stamen"
+  },
+  {
+   "id": "gardenia",
+   "name": "Gardenia",
+   "tier": 4,
+   "subject": "a single creamy white gardenia flower with glossy dark green leaves"
+  },
+  {
+   "id": "camellia",
+   "name": "Camellia",
+   "tier": 4,
+   "subject": "a single pink camellia flower with glossy leaves"
+  },
+  {
+   "id": "azalea",
+   "name": "Azalea",
+   "tier": 4,
+   "subject": "a cluster of pink azalea flowers with small leaves"
+  },
+  {
+   "id": "agapanthus",
+   "name": "Agapanthus",
+   "tier": 4,
+   "subject": "a round head of blue agapanthus flowers on a tall stem"
+  },
+  {
+   "id": "cosmos-chocolate",
+   "name": "Chocolate cosmos",
+   "tier": 4,
+   "subject": "a single dark maroon chocolate cosmos flower"
+  },
+  {
+   "id": "everlasting-daisy",
+   "name": "Paper daisy",
+   "tier": 4,
+   "subject": "a single papery pink and white everlasting daisy with a yellow centre"
+  },
+  {
+   "id": "gladiolus",
+   "name": "Gladiolus",
+   "tier": 4,
+   "subject": "a single upright spike of coral gladiolus flowers"
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "tier": 4,
+   "subject": "a single open white oriental lily flower with orange stamens"
+  },
+  {
+   "id": "iris",
+   "name": "Iris",
+   "tier": 4,
+   "subject": "a single purple bearded iris flower"
+  },
+  {
+   "id": "freesia",
+   "name": "Freesia",
+   "tier": 4,
+   "subject": "a short arching stem of yellow freesia flowers"
+  },
+  {
+   "id": "hellebore",
+   "name": "Hellebore",
+   "tier": 4,
+   "subject": "a single nodding dusky pink hellebore flower with a leaf"
+  },
+  {
+   "id": "foxglove",
+   "name": "Foxglove",
+   "tier": 4,
+   "subject": "a short spike of pink spotted foxglove bells on a green stem, the whole spike from tip to stem in view"
+  },
+  {
+   "id": "delphinium",
+   "name": "Delphinium",
+   "tier": 4,
+   "subject": "a short spike of blue delphinium flowers on a green stem, the whole spike from tip to stem in view"
+  },
+  {
+   "id": "larkspur",
+   "name": "Larkspur",
+   "tier": 4,
+   "subject": "a slender spike of violet larkspur flowers with feathery leaves"
+  },
+  {
+   "id": "stock",
+   "name": "Stock",
+   "tier": 4,
+   "subject": "a single dense spike of pale pink stock flowers"
+  },
+  {
+   "id": "aquilegia",
+   "name": "Columbine",
+   "tier": 4,
+   "subject": "a single nodding purple and white columbine flower with spurs"
+  },
+  {
+   "id": "echinacea",
+   "name": "Echinacea",
+   "tier": 4,
+   "subject": "a single pink coneflower with drooping petals and a spiky orange cone"
+  },
+  {
+   "id": "rudbeckia",
+   "name": "Rudbeckia",
+   "tier": 4,
+   "subject": "a single golden rudbeckia flower with a dark brown centre"
+  },
+  {
+   "id": "achillea",
+   "name": "Yarrow",
+   "tier": 4,
+   "subject": "a flat cluster of tiny pink yarrow flowers with a feathery leaf"
+  },
+  {
+   "id": "penstemon",
+   "name": "Penstemon",
+   "tier": 4,
+   "subject": "a single upright stem of deep red tubular penstemon flowers"
+  },
+  {
+   "id": "dianthus",
+   "name": "Dianthus",
+   "tier": 4,
+   "subject": "a single frilly pink dianthus flower with grey-green grass-like leaves"
+  },
+  {
+   "id": "carnation",
+   "name": "Carnation",
+   "tier": 4,
+   "subject": "a single ruffled red carnation flower on a stem"
+  },
+  {
+   "id": "chrysanthemum",
+   "name": "Chrysanthemum",
+   "tier": 4,
+   "subject": "a single round bronze-orange chrysanthemum flower with many curved petals, seen from the front, with one green lobed leaf"
+  },
+  {
+   "id": "aster",
+   "name": "Aster",
+   "tier": 4,
+   "subject": "a single lilac aster daisy with a yellow centre"
+  },
+  {
+   "id": "lisianthus",
+   "name": "Lisianthus",
+   "tier": 4,
+   "subject": "a single cupped purple and white lisianthus flower with a bud"
+  },
+  {
+   "id": "statice",
+   "name": "Statice",
+   "tier": 4,
+   "subject": "a stem of papery purple statice flowers"
+  },
+  {
+   "id": "celosia",
+   "name": "Celosia",
+   "tier": 4,
+   "subject": "a single feathery red plume of celosia"
+  },
+  {
+   "id": "gomphrena",
+   "name": "Globe amaranth",
+   "tier": 4,
+   "subject": "a few round magenta globe amaranth flower heads on stems"
+  },
+  {
+   "id": "strawflower",
+   "name": "Strawflower",
+   "tier": 4,
+   "subject": "a single glossy yellow strawflower with papery petals"
+  },
+  {
+   "id": "californian-poppy",
+   "name": "Californian poppy",
+   "tier": 4,
+   "subject": "a single small silky orange Californian poppy cup on a thin stem with a sprig of fine blue-green leaves"
+  },
+  {
+   "id": "nigella",
+   "name": "Love-in-a-mist",
+   "tier": 4,
+   "subject": "a single blue nigella flower with a feathery collar of fine leaves"
+  },
+  {
+   "id": "scabiosa",
+   "name": "Scabiosa",
+   "tier": 4,
+   "subject": "a single lavender pincushion scabiosa flower"
+  },
+  {
+   "id": "lobelia",
+   "name": "Lobelia",
+   "tier": 4,
+   "subject": "a small cluster of tiny bright blue lobelia flowers"
+  },
+  {
+   "id": "impatiens",
+   "name": "Impatiens",
+   "tier": 4,
+   "subject": "a few flat pink impatiens flowers with soft leaves"
+  },
+  {
+   "id": "begonia",
+   "name": "Begonia",
+   "tier": 4,
+   "subject": "a cluster of small red begonia flowers with a glossy rounded leaf"
+  },
+  {
+   "id": "fuchsia",
+   "name": "Fuchsia",
+   "tier": 4,
+   "subject": "a single hanging pink and purple fuchsia flower"
+  },
+  {
+   "id": "phlox",
+   "name": "Phlox",
+   "tier": 4,
+   "subject": "a rounded cluster of pink phlox flowers"
+  },
+  {
+   "id": "verbena",
+   "name": "Verbena",
+   "tier": 4,
+   "subject": "a flat cluster of small purple verbena flowers"
+  },
+  {
+   "id": "portulaca",
+   "name": "Portulaca",
+   "tier": 4,
+   "subject": "a single bright pink portulaca flower with fleshy needle leaves"
+  },
+  {
+   "id": "vinca",
+   "name": "Vinca",
+   "tier": 4,
+   "subject": "a single pink periwinkle flower with a glossy leaf"
+  },
+  {
+   "id": "salvia-red",
+   "name": "Scarlet sage",
+   "tier": 4,
+   "subject": "a single upright spike of bright red scarlet sage flowers"
+  },
+  {
+   "id": "cleome",
+   "name": "Cleome",
+   "tier": 4,
+   "subject": "a single airy pink spider flower head with long stamens"
+  },
+  {
+   "id": "hollyhock",
+   "name": "Hollyhock",
+   "tier": 4,
+   "subject": "a single tall stem of pink hollyhock flowers"
+  },
+  {
+   "id": "canna",
+   "name": "Canna",
+   "tier": 4,
+   "subject": "a single red canna lily flower above a broad leaf"
+  },
+  {
+   "id": "bird-of-paradise",
+   "name": "Bird of paradise",
+   "tier": 4,
+   "subject": "a single orange and blue bird of paradise flower"
+  },
+  {
+   "id": "frangipani",
+   "name": "Frangipani",
+   "tier": 4,
+   "subject": "a small cluster of white and yellow frangipani flowers"
+  },
+  {
+   "id": "bougainvillea",
+   "name": "Bougainvillea",
+   "tier": 4,
+   "subject": "a cluster of papery magenta bougainvillea bracts"
+  },
+  {
+   "id": "jasmine",
+   "name": "Jasmine",
+   "tier": 4,
+   "subject": "a small sprig of white star-shaped jasmine flowers with pink-tinged buds and glossy green leaves"
+  },
+  {
+   "id": "wisteria",
+   "name": "Wisteria",
+   "tier": 4,
+   "subject": "a single hanging cluster of lilac wisteria flowers"
+  },
+  {
+   "id": "clematis",
+   "name": "Clematis",
+   "tier": 4,
+   "subject": "a single large purple clematis flower"
+  },
+  {
+   "id": "magnolia",
+   "name": "Magnolia",
+   "tier": 4,
+   "subject": "a single pink and white magnolia flower on a bare twig"
+  },
+  {
+   "id": "peony",
+   "name": "Peony",
+   "tier": 4,
+   "subject": "a single lush pink peony bloom"
+  },
+  {
+   "id": "orchid",
+   "name": "Orchid",
+   "tier": 4,
+   "subject": "a single arching stem of white moth orchid flowers"
+  },
+  {
+   "id": "cymbidium",
+   "name": "Cymbidium",
+   "tier": 4,
+   "subject": "a short spike of green and maroon cymbidium orchid flowers"
+  },
+  {
+   "id": "clivia",
+   "name": "Clivia",
+   "tier": 4,
+   "subject": "a round head of orange clivia flowers"
+  },
+  {
+   "id": "bulbine",
+   "name": "Bulbine",
+   "tier": 4,
+   "subject": "a slender spike of small yellow star flowers"
+  },
+  {
+   "id": "gazania",
+   "name": "Gazania",
+   "tier": 4,
+   "subject": "a single striped orange gazania daisy"
+  },
+  {
+   "id": "osteospermum",
+   "name": "Osteospermum",
+   "tier": 4,
+   "subject": "a single purple and white African daisy with a blue centre"
+  },
+  {
+   "id": "felicia",
+   "name": "Blue daisy",
+   "tier": 4,
+   "subject": "a single small sky-blue felicia daisy with a yellow centre"
+  },
+  {
+   "id": "ageratum",
+   "name": "Ageratum",
+   "tier": 4,
+   "subject": "a fluffy cluster of blue ageratum flowers"
+  },
+  {
+   "id": "forget-me-not",
+   "name": "Forget-me-not",
+   "tier": 4,
+   "subject": "a small cluster of tiny sky-blue forget-me-not flowers"
+  },
+  {
+   "id": "cineraria",
+   "name": "Cineraria",
+   "tier": 4,
+   "subject": "a cluster of purple and white cineraria daisies"
+  },
+  {
+   "id": "primula",
+   "name": "Primula",
+   "tier": 4,
+   "subject": "a single cluster of yellow primrose flowers with crinkled leaves"
+  },
+  {
+   "id": "hyacinth",
+   "name": "Hyacinth",
+   "tier": 4,
+   "subject": "a single short spike of blue hyacinth flowers on a green stem with two strap leaves, the whole plant in view"
+  },
+  {
+   "id": "crocus",
+   "name": "Crocus",
+   "tier": 4,
+   "subject": "a single purple crocus flower with orange stamens"
+  },
+  {
+   "id": "bluebell",
+   "name": "Bluebell",
+   "tier": 4,
+   "subject": "a single arching stem of blue bluebell flowers"
+  },
+  {
+   "id": "dutch-iris",
+   "name": "Dutch iris",
+   "tier": 4,
+   "subject": "a single blue and yellow Dutch iris flower"
+  },
+  {
+   "id": "ixia",
+   "name": "Ixia",
+   "tier": 4,
+   "subject": "a slender stem of small pink ixia star flowers"
+  },
+  {
+   "id": "watsonia",
+   "name": "Watsonia",
+   "tier": 4,
+   "subject": "a tall spike of coral watsonia flowers"
+  },
+  {
+   "id": "calla-lily",
+   "name": "Calla lily",
+   "tier": 4,
+   "subject": "a single white calla lily flower"
+  },
+  {
+   "id": "amaryllis",
+   "name": "Amaryllis",
+   "tier": 4,
+   "subject": "a single large red trumpet amaryllis flower"
+  },
+  {
+   "id": "lupin",
+   "name": "Lupin",
+   "tier": 4,
+   "subject": "a single spike of purple and pink lupin flowers"
+  },
+  {
+   "id": "cockscomb",
+   "name": "Cockscomb",
+   "tier": 4,
+   "subject": "a single crested velvety red cockscomb flower"
+  },
+  {
+   "id": "love-lies-bleeding",
+   "name": "Love-lies-bleeding",
+   "tier": 4,
+   "subject": "a single long drooping rope-like tassel of crimson amaranth flowers hanging from a short stem with one green leaf"
+  },
+  {
+   "id": "queen-annes-lace",
+   "name": "Queen Anne's lace",
+   "tier": 4,
+   "subject": "a single flat lacy white Queen Anne's lace flower head of many tiny florets, on a green stem with a feathery leaf"
+  },
+  {
+   "id": "ammi",
+   "name": "Bishop's flower",
+   "tier": 4,
+   "subject": "a single delicate white umbrella-shaped flower head on a thin stem"
+  },
+  {
+   "id": "echium",
+   "name": "Pride of Madeira",
+   "tier": 4,
+   "subject": "a single short cone-shaped spike of blue echium flowers on a stem with narrow grey-green leaves, the whole spike in view"
+  },
+  {
+   "id": "gaura",
+   "name": "Gaura",
+   "tier": 4,
+   "subject": "a single wispy stem of small white and pink gaura flowers"
+  },
+  {
+   "id": "coreopsis",
+   "name": "Coreopsis",
+   "tier": 4,
+   "subject": "a single yellow coreopsis daisy with a red ring"
+  },
+  {
+   "id": "gaillardia",
+   "name": "Gaillardia",
+   "tier": 4,
+   "subject": "a single red and yellow blanket flower"
+  },
+  {
+   "id": "helenium",
+   "name": "Helenium",
+   "tier": 4,
+   "subject": "a single orange and red helenium daisy with a round centre"
+  },
+  {
+   "id": "agastache",
+   "name": "Agastache",
+   "tier": 4,
+   "subject": "an upright spike of blue-purple agastache flowers"
+  },
+  {
+   "id": "catmint",
+   "name": "Catmint",
+   "tier": 4,
+   "subject": "a loose spray of small lavender-blue catmint flowers"
+  },
+  {
+   "id": "canterbury-bells",
+   "name": "Canterbury bells",
+   "tier": 4,
+   "subject": "a single stem of large blue bell-shaped flowers"
+  },
+  {
+   "id": "pincushion",
+   "name": "Pincushion protea",
+   "tier": 4,
+   "subject": "a single orange pincushion protea flower"
+  },
+  {
+   "id": "protea",
+   "name": "Protea",
+   "tier": 4,
+   "subject": "a single pink king protea flower"
+  },
+  {
+   "id": "leucadendron",
+   "name": "Leucadendron",
+   "tier": 4,
+   "subject": "a single red leucadendron flower head with leafy bracts"
+  },
+  {
+   "id": "heliotrope",
+   "name": "Heliotrope",
+   "tier": 4,
+   "subject": "a domed cluster of tiny purple heliotrope flowers"
+  },
+  {
+   "id": "torenia",
+   "name": "Torenia",
+   "tier": 4,
+   "subject": "a few small blue and white wishbone flowers"
+  },
+  {
+   "id": "mexican-sunflower",
+   "name": "Mexican sunflower",
+   "tier": 4,
+   "subject": "a single bright orange tithonia flower"
+  },
+  {
+   "id": "tuberose",
+   "name": "Tuberose",
+   "tier": 4,
+   "subject": "a single spike of white tuberose flowers"
+  },
+  {
+   "id": "grevillea",
+   "name": "Grevillea",
+   "tier": 5,
+   "subject": "a single curling red spider-flower cluster of grevillea with fine leaves"
+  },
+  {
+   "id": "kangaroo-paw",
+   "name": "Kangaroo paw",
+   "tier": 5,
+   "subject": "a stem of fuzzy red and green kangaroo paw flowers"
+  },
+  {
+   "id": "bottlebrush",
+   "name": "Bottlebrush",
+   "tier": 5,
+   "subject": "a single red bottlebrush flower spike with narrow leaves"
+  },
+  {
+   "id": "banksia",
+   "name": "Banksia",
+   "tier": 5,
+   "subject": "a single orange banksia flower cone with serrated leaves"
+  },
+  {
+   "id": "waratah",
+   "name": "Waratah",
+   "tier": 5,
+   "subject": "a single large red waratah flower head with a ring of red bracts"
+  },
+  {
+   "id": "golden-wattle",
+   "name": "Golden wattle",
+   "tier": 5,
+   "subject": "a sprig of fluffy round golden wattle flowers with leaves"
+  },
+  {
+   "id": "eucalyptus",
+   "name": "Eucalyptus",
+   "tier": 5,
+   "subject": "a sprig of grey-green eucalyptus leaves with gumnuts and fluffy cream blossom"
+  },
+  {
+   "id": "flowering-gum",
+   "name": "Flowering gum",
+   "tier": 5,
+   "subject": "a cluster of fluffy red eucalyptus blossoms, each a round pompom of fine stamens, with gumnuts and leaves"
+  },
+  {
+   "id": "westringia",
+   "name": "Native rosemary",
+   "tier": 5,
+   "subject": "a sprig of westringia with small white flowers and narrow grey-green leaves"
+  },
+  {
+   "id": "lomandra",
+   "name": "Lomandra",
+   "tier": 5,
+   "subject": "a tuft of long strappy green lomandra leaves"
+  },
+  {
+   "id": "dianella",
+   "name": "Dianella",
+   "tier": 5,
+   "subject": "a stem of dianella flax lily: small nodding blue star-shaped flowers with yellow stamens and a few shiny purple-blue berries, with one strappy leaf"
+  },
+  {
+   "id": "correa",
+   "name": "Correa",
+   "tier": 5,
+   "subject": "a sprig of hanging pink bell-shaped correa flowers"
+  },
+  {
+   "id": "tea-tree",
+   "name": "Tea tree",
+   "tier": 5,
+   "subject": "a sprig of leptospermum tea tree: small round flat pink flowers with five rounded petals and a green centre, among tiny pointed leaves"
+  },
+  {
+   "id": "paper-daisy",
+   "name": "Paper daisy",
+   "tier": 5,
+   "subject": "a single yellow everlasting paper daisy (xerochrysum)"
+  },
+  {
+   "id": "hardenbergia",
+   "name": "Hardenbergia",
+   "tier": 5,
+   "subject": "a sprig of small purple pea flowers of native sarsaparilla"
+  },
+  {
+   "id": "boronia",
+   "name": "Boronia",
+   "tier": 5,
+   "subject": "a sprig of small pink star-shaped boronia flowers"
+  },
+  {
+   "id": "brown-boronia",
+   "name": "Brown boronia",
+   "tier": 5,
+   "subject": "a sprig of small brown and yellow cup-shaped boronia flowers"
+  },
+  {
+   "id": "melaleuca",
+   "name": "Paperbark",
+   "tier": 5,
+   "subject": "a cream bottlebrush flower of melaleuca with a piece of papery bark"
+  },
+  {
+   "id": "callistemon-white",
+   "name": "White bottlebrush",
+   "tier": 5,
+   "subject": "a creamy white bottlebrush flower spike of fine stamens with narrow green leaves"
+  },
+  {
+   "id": "geraldton-wax",
+   "name": "Geraldton wax",
+   "tier": 5,
+   "subject": "a sprig of small waxy pink flowers with needle leaves"
+  },
+  {
+   "id": "eremophila",
+   "name": "Emu bush",
+   "tier": 5,
+   "subject": "a sprig of tubular pink emu bush flowers with grey leaves"
+  },
+  {
+   "id": "scaevola",
+   "name": "Fan flower",
+   "tier": 5,
+   "subject": "a sprig of scaevola fan flower: purple flowers with five petals all spread to one side like an open hand fan, on a green stem with small toothed leaves"
+  },
+  {
+   "id": "brachyscome",
+   "name": "Native daisy",
+   "tier": 5,
+   "subject": "a few small mauve brachyscome daisies with fine leaves"
+  },
+  {
+   "id": "chrysocephalum",
+   "name": "Yellow buttons",
+   "tier": 5,
+   "subject": "a few round yellow button everlasting flowers on grey stems"
+  },
+  {
+   "id": "everlasting-pink",
+   "name": "Pink everlasting",
+   "tier": 5,
+   "subject": "a single pink rhodanthe paper daisy with papery pink petals and a yellow centre, with a bud"
+  },
+  {
+   "id": "flannel-flower",
+   "name": "Flannel flower",
+   "tier": 5,
+   "subject": "a single flannel flower with ten soft felty white petals with green tips around a round green centre"
+  },
+  {
+   "id": "christmas-bush",
+   "name": "NSW Christmas bush",
+   "tier": 5,
+   "subject": "a sprig of red star-shaped NSW Christmas bush calyces"
+  },
+  {
+   "id": "christmas-bell",
+   "name": "Christmas bell",
+   "tier": 5,
+   "subject": "a few hanging red and yellow blandfordia bells"
+  },
+  {
+   "id": "sturts-desert-pea",
+   "name": "Sturt's desert pea",
+   "tier": 5,
+   "subject": "a cluster of red Sturt's desert pea flowers with black bosses"
+  },
+  {
+   "id": "sturts-desert-rose",
+   "name": "Sturt's desert rose",
+   "tier": 5,
+   "subject": "a single mauve Sturt's desert rose flower with a dark red centre"
+  },
+  {
+   "id": "hakea",
+   "name": "Hakea",
+   "tier": 5,
+   "subject": "a sprig of pincushion hakea: a round red ball of flowers studded with long cream pin-like styles, with narrow leaves"
+  },
+  {
+   "id": "isopogon",
+   "name": "Drumsticks",
+   "tier": 5,
+   "subject": "a single pink isopogon cone flower"
+  },
+  {
+   "id": "pimelea",
+   "name": "Rice flower",
+   "tier": 5,
+   "subject": "a sprig of pimelea rice flower: a domed head of many tiny white tubular star-shaped flowers with fine stamens, ringed by small green leaves"
+  },
+  {
+   "id": "ozothamnus",
+   "name": "Ozothamnus",
+   "tier": 5,
+   "subject": "a sprig of tiny white rice flower buds"
+  },
+  {
+   "id": "hibbertia",
+   "name": "Guinea flower",
+   "tier": 5,
+   "subject": "a sprig of hibbertia guinea flower: a single open flat bright yellow flower with five rounded petals, with small leaves"
+  },
+  {
+   "id": "native-hibiscus",
+   "name": "Native hibiscus",
+   "tier": 5,
+   "subject": "a single mauve native hibiscus flower"
+  },
+  {
+   "id": "native-violet",
+   "name": "Native violet",
+   "tier": 5,
+   "subject": "a few small purple and white native violet flowers with kidney leaves"
+  },
+  {
+   "id": "mint-bush",
+   "name": "Mint bush",
+   "tier": 5,
+   "subject": "a sprig of mauve prostanthera mint bush flowers"
+  },
+  {
+   "id": "crowea",
+   "name": "Crowea",
+   "tier": 5,
+   "subject": "a sprig of crowea: a single flat waxy pink five-pointed star flower with narrow green leaves"
+  },
+  {
+   "id": "epacris",
+   "name": "Native heath",
+   "tier": 5,
+   "subject": "a sprig of red and white tubular epacris heath flowers"
+  },
+  {
+   "id": "leschenaultia",
+   "name": "Blue leschenaultia",
+   "tier": 5,
+   "subject": "a sprig of blue leschenaultia: vivid sky-blue flowers with fan-shaped petals in two lips, on a stem with fine needle leaves"
+  },
+  {
+   "id": "verticordia",
+   "name": "Feather flower",
+   "tier": 5,
+   "subject": "a cluster of feathery pink verticordia flowers"
+  },
+  {
+   "id": "thryptomene",
+   "name": "Thryptomene",
+   "tier": 5,
+   "subject": "a sprig of tiny pink thryptomene flowers"
+  },
+  {
+   "id": "calytrix",
+   "name": "Fringe myrtle",
+   "tier": 5,
+   "subject": "a sprig of star-shaped purple fringe myrtle flowers"
+  },
+  {
+   "id": "dampiera",
+   "name": "Dampiera",
+   "tier": 5,
+   "subject": "a sprig of dampiera: small flat royal-blue flowers with five winged petals and a yellow centre, with grey-green leaves"
+  },
+  {
+   "id": "wahlenbergia",
+   "name": "Native bluebell",
+   "tier": 5,
+   "subject": "a native bluebell: a single open upturned sky-blue star-shaped flower with five pointed petals on a thin wiry stem"
+  },
+  {
+   "id": "orchid-rock",
+   "name": "Rock orchid",
+   "tier": 5,
+   "subject": "a spray of small white and cream rock orchid flowers"
+  },
+  {
+   "id": "cooktown-orchid",
+   "name": "Cooktown orchid",
+   "tier": 5,
+   "subject": "a single purple Cooktown orchid flower"
+  },
+  {
+   "id": "spider-orchid",
+   "name": "Spider orchid",
+   "tier": 5,
+   "subject": "a single spidery red and cream native spider orchid"
+  },
+  {
+   "id": "grass-tree",
+   "name": "Grass tree",
+   "tier": 5,
+   "subject": "a grass tree with a fine grassy skirt and a tall flower spear"
+  },
+  {
+   "id": "kangaroo-grass",
+   "name": "Kangaroo grass",
+   "tier": 5,
+   "subject": "a tuft of kangaroo grass with rusty seed heads"
+  },
+  {
+   "id": "poa",
+   "name": "Tussock grass",
+   "tier": 5,
+   "subject": "a clump of poa tussock grass: a fountain of fine arching blue-green grass blades with a few feathery seed heads"
+  },
+  {
+   "id": "tree-fern",
+   "name": "Tree fern",
+   "tier": 5,
+   "subject": "a tree fern fiddlehead: a tightly coiled brown furry frond tip unfurling into green fronds"
+  },
+  {
+   "id": "maidenhair",
+   "name": "Maidenhair fern",
+   "tier": 5,
+   "subject": "a delicate frond of maidenhair fern"
+  },
+  {
+   "id": "staghorn",
+   "name": "Staghorn fern",
+   "tier": 5,
+   "subject": "a staghorn fern with antler-shaped fronds"
+  },
+  {
+   "id": "birds-nest-fern",
+   "name": "Bird's nest fern",
+   "tier": 5,
+   "subject": "a rosette of glossy bird's nest fern fronds"
+  },
+  {
+   "id": "kentia-palm",
+   "name": "Bangalow palm",
+   "tier": 5,
+   "subject": "an arching bangalow palm frond with many long narrow leaflets along a central stem"
+  },
+  {
+   "id": "fan-palm",
+   "name": "Cabbage tree palm",
+   "tier": 5,
+   "subject": "a fan-shaped cabbage tree palm leaf"
+  },
+  {
+   "id": "cycad",
+   "name": "Cycad",
+   "tier": 5,
+   "subject": "a cycad: a short rough trunk topped with a crown of arching feather-like fronds, each frond with many stiff narrow leaflets"
+  },
+  {
+   "id": "bunya",
+   "name": "Bunya pine",
+   "tier": 5,
+   "subject": "a large green bunya pine cone"
+  },
+  {
+   "id": "wollemi-pine",
+   "name": "Wollemi pine",
+   "tier": 5,
+   "subject": "a branch tip of a Wollemi pine with its fern-like leaves"
+  },
+  {
+   "id": "casuarina",
+   "name": "She-oak",
+   "tier": 5,
+   "subject": "a sprig of drooping she-oak needles with a small woody cone"
+  },
+  {
+   "id": "acacia-cootamundra",
+   "name": "Cootamundra wattle",
+   "tier": 5,
+   "subject": "a sprig of silver-grey feathery cootamundra wattle leaves with yellow flowers"
+  },
+  {
+   "id": "silver-wattle",
+   "name": "Silver wattle",
+   "tier": 5,
+   "subject": "a sprig of fine silver-green leaves with fluffy yellow wattle balls"
+  },
+  {
+   "id": "coastal-banksia",
+   "name": "Coast banksia",
+   "tier": 5,
+   "subject": "a single pale yellow coast banksia flower spike"
+  },
+  {
+   "id": "old-man-banksia",
+   "name": "Old man banksia",
+   "tier": 5,
+   "subject": "a single grey woody banksia cone with open follicles"
+  },
+  {
+   "id": "hairpin-banksia",
+   "name": "Hairpin banksia",
+   "tier": 5,
+   "subject": "an upright orange hairpin banksia flower spike of hooked wiry styles on a stem with narrow leaves"
+  },
+  {
+   "id": "grevillea-robyn-gordon",
+   "name": "Grevillea Robyn Gordon",
+   "tier": 5,
+   "subject": "a large red toothbrush grevillea flower cluster with lobed leaves"
+  },
+  {
+   "id": "grevillea-honey-gem",
+   "name": "Grevillea Honey Gem",
+   "tier": 5,
+   "subject": "a large orange grevillea flower spike"
+  },
+  {
+   "id": "silky-oak",
+   "name": "Silky oak",
+   "tier": 5,
+   "subject": "a single orange toothbrush flower spike of silky oak with a fern-like leaf"
+  },
+  {
+   "id": "firewheel-tree",
+   "name": "Firewheel tree",
+   "tier": 5,
+   "subject": "a single firewheel tree flower head: a ring of curved red-orange tubular flowers radiating outward from the centre like the spokes of a wheel, seen face-on, with one long leathery leaf"
+  },
+  {
+   "id": "illawarra-flame",
+   "name": "Illawarra flame tree",
+   "tier": 5,
+   "subject": "a cluster of red bell-shaped flame tree flowers"
+  },
+  {
+   "id": "kurrajong",
+   "name": "Kurrajong",
+   "tier": 5,
+   "subject": "a cluster of cream and red kurrajong bell flowers"
+  },
+  {
+   "id": "native-frangipani",
+   "name": "Native frangipani",
+   "tier": 5,
+   "subject": "a cluster of cream and yellow native frangipani flowers"
+  },
+  {
+   "id": "blueberry-ash",
+   "name": "Blueberry ash",
+   "tier": 5,
+   "subject": "a sprig of fringed pink bell flowers and blue berries"
+  },
+  {
+   "id": "tuckeroo",
+   "name": "Tuckeroo",
+   "tier": 5,
+   "subject": "a cluster of orange tuckeroo seed capsules with black seeds"
+  },
+  {
+   "id": "weeping-lilly-pilly",
+   "name": "Weeping lilly pilly",
+   "tier": 5,
+   "subject": "a hanging sprig of glossy lilly pilly leaves with fluffy white flowers"
+  },
+  {
+   "id": "brush-cherry",
+   "name": "Brush cherry",
+   "tier": 5,
+   "subject": "a cluster of glossy magenta lilly pilly berries"
+  },
+  {
+   "id": "pandorea",
+   "name": "Bower vine",
+   "tier": 5,
+   "subject": "a cluster of pink trumpet-shaped bower vine flowers"
+  },
+  {
+   "id": "wonga-vine",
+   "name": "Wonga vine",
+   "tier": 5,
+   "subject": "a cluster of wonga vine flowers: creamy white tubular trumpet flowers with maroon-spotted throats, on a twining stem with glossy pinnate leaves"
+  },
+  {
+   "id": "clematis-native",
+   "name": "Native clematis",
+   "tier": 5,
+   "subject": "a cluster of white star-shaped native clematis flowers"
+  },
+  {
+   "id": "happy-wanderer",
+   "name": "Happy wanderer",
+   "tier": 5,
+   "subject": "a sprig of purple happy wanderer pea flowers"
+  },
+  {
+   "id": "emu-bush-red",
+   "name": "Red emu bush",
+   "tier": 5,
+   "subject": "a sprig of red tubular emu bush flowers with spotted throats"
+  },
+  {
+   "id": "saltbush-old-man",
+   "name": "Old man saltbush",
+   "tier": 5,
+   "subject": "a sprig of silvery round saltbush leaves"
+  },
+  {
+   "id": "cushion-bush",
+   "name": "Cushion bush",
+   "tier": 5,
+   "subject": "a sprig of cushion bush: tangled fine silvery-white woolly stems forming a small round mound, with a few small yellow button flowers"
+  },
+  {
+   "id": "native-flax",
+   "name": "Native flax",
+   "tier": 5,
+   "subject": "a single native flax flower: an open flat pale blue flower with five rounded petals on a thin wiry stem, with a bud"
+  },
+  {
+   "id": "pink-paper-daisy",
+   "name": "Pink paper daisy",
+   "tier": 5,
+   "subject": "a single pink papery daisy with a yellow centre"
+  },
+  {
+   "id": "swamp-banksia",
+   "name": "Swamp banksia",
+   "tier": 5,
+   "subject": "a single yellow-green swamp banksia flower spike"
+  },
+  {
+   "id": "pin-cushion-hakea",
+   "name": "Pincushion hakea",
+   "tier": 5,
+   "subject": "a round red pincushion hakea flower with long yellow styles"
+  },
+  {
+   "id": "silver-princess",
+   "name": "Silver princess",
+   "tier": 5,
+   "subject": "a sprig of silver princess eucalyptus: a bright pink fluffy gum blossom hanging from a slender chalky white stem, with long narrow silver-grey leaves"
+  },
+  {
+   "id": "scribbly-gum",
+   "name": "Scribbly gum",
+   "tier": 5,
+   "subject": "a piece of pale scribbly gum bark with scribble marks and a few leaves"
+  },
+  {
+   "id": "ghost-gum",
+   "name": "Ghost gum",
+   "tier": 5,
+   "subject": "a white ghost gum branch with narrow green leaves"
+  },
+  {
+   "id": "bloodwood",
+   "name": "Red bloodwood",
+   "tier": 5,
+   "subject": "a cluster of large woody urn-shaped gumnuts on a eucalyptus twig with long leaves"
+  },
+  {
+   "id": "mallee",
+   "name": "Mallee",
+   "tier": 5,
+   "subject": "a cluster of red mallee gum flowers with ribbed gumnuts"
+  },
+  {
+   "id": "gymea-lily",
+   "name": "Gymea lily",
+   "tier": 5,
+   "subject": "a gymea lily: a large round cluster of many bright red lily flowers on top of a thick tall stalk, with long sword-shaped leaves at its base"
+  },
+  {
+   "id": "spear-lily",
+   "name": "Spear lily",
+   "tier": 5,
+   "subject": "a tall stem topped by a long spike of clustered red lily flowers"
+  },
+  {
+   "id": "native-iris",
+   "name": "Native iris",
+   "tier": 5,
+   "subject": "a patersonia native iris: a single flat purple flower with three broad rounded petals, above grass-like leaves"
+  },
+  {
+   "id": "vanilla-lily",
+   "name": "Vanilla lily",
+   "tier": 5,
+   "subject": "a few small mauve star-shaped native lily flowers"
+  },
+  {
+   "id": "blue-pincushion",
+   "name": "Blue pincushion",
+   "tier": 5,
+   "subject": "a blue pincushion flower: a round head of many small separate sky-blue flowers on a slim stem, with a rosette of leaves at its base"
+  },
+  {
+   "id": "billy-buttons",
+   "name": "Billy buttons",
+   "tier": 5,
+   "subject": "a single round yellow billy button flower on a stem"
+  },
+  {
+   "id": "native-geranium",
+   "name": "Native geranium",
+   "tier": 5,
+   "subject": "a single small pink native geranium flower with a lobed leaf"
+  },
+  {
+   "id": "running-postman",
+   "name": "Running postman",
+   "tier": 5,
+   "subject": "a trailing stem of red pea flowers"
+  },
+  {
+   "id": "egg-and-bacon",
+   "name": "Egg and bacon pea",
+   "tier": 5,
+   "subject": "a cluster of yellow and red pea flowers"
+  },
+  {
+   "id": "tea-tree-lemon",
+   "name": "Lemon-scented tea tree",
+   "tier": 5,
+   "subject": "a sprig of white leptospermum flowers with small leaves"
+  },
+  {
+   "id": "hop-bush",
+   "name": "Hop bush",
+   "tier": 5,
+   "subject": "a cluster of papery red hop bush seed capsules"
+  },
+  {
+   "id": "native-cranberry",
+   "name": "Native cranberry",
+   "tier": 5,
+   "subject": "a sprig of small red astroloma berries"
+  },
+  {
+   "id": "coastal-rosemary",
+   "name": "Coastal rosemary",
+   "tier": 5,
+   "subject": "a sprig of grey-green coastal rosemary with small white flowers"
+  },
+  {
+   "id": "kunzea",
+   "name": "Kunzea",
+   "tier": 5,
+   "subject": "a sprig of fluffy pink kunzea flowers"
+  },
+  {
+   "id": "calothamnus",
+   "name": "Net bush",
+   "tier": 5,
+   "subject": "a woody stem with red claw-shaped stamen clusters on one side and needle leaves"
+  },
+  {
+   "id": "conostylis",
+   "name": "Conostylis",
+   "tier": 5,
+   "subject": "a clump of conostylis: grey-green grassy leaves with a short stem topped by a cluster of small woolly yellow tube flowers"
+  },
+  {
+   "id": "macrozamia",
+   "name": "Burrawang",
+   "tier": 5,
+   "subject": "a large green macrozamia cone with fronds"
+  },
+  {
+   "id": "oyster-mushroom",
+   "name": "Oyster mushroom",
+   "tier": 6,
+   "subject": "a cluster of pale grey oyster mushrooms with fan-shaped caps and gills underneath"
+  },
+  {
+   "id": "pink-oyster-mushroom",
+   "name": "Pink oyster mushroom",
+   "tier": 6,
+   "subject": "a ruffled cluster of bright pink oyster mushrooms"
+  },
+  {
+   "id": "golden-oyster-mushroom",
+   "name": "Golden oyster mushroom",
+   "tier": 6,
+   "subject": "a cluster of small bright yellow oyster mushrooms with thin wavy caps"
+  },
+  {
+   "id": "blue-oyster-mushroom",
+   "name": "Blue oyster mushroom",
+   "tier": 6,
+   "subject": "a cluster of slate blue-grey oyster mushrooms"
+  },
+  {
+   "id": "king-oyster-mushroom",
+   "name": "King oyster mushroom",
+   "tier": 6,
+   "subject": "two king oyster mushrooms with thick white stems and small brown caps"
+  },
+  {
+   "id": "shiitake",
+   "name": "Shiitake",
+   "tier": 6,
+   "subject": "a few brown shiitake mushrooms with cracked caps, one showing its pale gills, on a piece of log"
+  },
+  {
+   "id": "lions-mane",
+   "name": "Lion's mane",
+   "tier": 6,
+   "subject": "a single white shaggy lion's mane mushroom with hanging icicle-like spines"
+  },
+  {
+   "id": "button-mushroom",
+   "name": "Button mushroom",
+   "tier": 6,
+   "subject": "a few round white button mushrooms, one cut in half"
+  },
+  {
+   "id": "swiss-brown-mushroom",
+   "name": "Swiss brown mushroom",
+   "tier": 6,
+   "subject": "a few round light brown Swiss brown mushrooms with short stems"
+  },
+  {
+   "id": "portobello",
+   "name": "Portobello",
+   "tier": 6,
+   "subject": "a single large flat brown portobello mushroom showing its dark gills"
+  },
+  {
+   "id": "enoki",
+   "name": "Enoki",
+   "tier": 6,
+   "subject": "a bunch of long thin white enoki mushrooms with tiny caps"
+  },
+  {
+   "id": "shimeji",
+   "name": "Shimeji",
+   "tier": 6,
+   "subject": "a clump of small brown shimeji mushrooms with long white stems joined at the base"
+  },
+  {
+   "id": "wine-cap",
+   "name": "Wine cap",
+   "tier": 6,
+   "subject": "a few wine-red wine cap mushrooms with thick white stems on wood chips"
+  },
+  {
+   "id": "nameko",
+   "name": "Nameko",
+   "tier": 6,
+   "subject": "a cluster of small glossy orange nameko mushrooms"
+  },
+  {
+   "id": "pioppino",
+   "name": "Pioppino",
+   "tier": 6,
+   "subject": "a cluster of brown pioppino mushrooms with long slender stems"
+  },
+  {
+   "id": "chestnut-mushroom",
+   "name": "Chestnut mushroom",
+   "tier": 6,
+   "subject": "a cluster of orange-brown chestnut mushrooms with pale stems"
+  },
+  {
+   "id": "reishi",
+   "name": "Reishi",
+   "tier": 6,
+   "subject": "a single glossy red-brown kidney-shaped reishi mushroom"
+  },
+  {
+   "id": "maitake",
+   "name": "Maitake",
+   "tier": 6,
+   "subject": "a single frilly grey-brown maitake mushroom cluster"
+  },
+  {
+   "id": "quandong",
+   "name": "Quandong",
+   "tier": 7,
+   "subject": "a few round shiny red quandong fruit with a leaf"
+  },
+  {
+   "id": "kakadu-plum",
+   "name": "Kakadu plum",
+   "tier": 7,
+   "subject": "a few small pale green Kakadu plums on a twig"
+  },
+  {
+   "id": "riberry",
+   "name": "Riberry",
+   "tier": 7,
+   "subject": "a cluster of small pink-red riberry fruit with glossy leaves"
+  },
+  {
+   "id": "bunya-nut",
+   "name": "Bunya nut",
+   "tier": 7,
+   "subject": "a few large brown bunya nuts and one split open"
+  },
+  {
+   "id": "mountain-pepper",
+   "name": "Tasmanian mountain pepper",
+   "tier": 7,
+   "subject": "a sprig of red-stemmed mountain pepper with glossy leaves and black berries"
+  },
+  {
+   "id": "sandpaper-fig",
+   "name": "Sandpaper fig",
+   "tier": 7,
+   "subject": "a few small purple-black sandpaper figs with a rough leaf"
+  },
+  {
+   "id": "native-tamarind",
+   "name": "Native tamarind",
+   "tier": 7,
+   "subject": "a few orange native tamarind fruit split open"
+  },
+  {
+   "id": "river-mint",
+   "name": "River mint",
+   "tier": 7,
+   "subject": "a sprig of river mint with small leaves and tiny lilac flowers"
+  },
+  {
+   "id": "malabar-spinach",
+   "name": "Malabar spinach",
+   "tier": 7,
+   "subject": "a twining red stem of Malabar spinach with glossy heart-shaped leaves and purple berries"
+  },
+  {
+   "id": "okinawa-spinach",
+   "name": "Okinawa spinach",
+   "tier": 7,
+   "subject": "a sprig of Okinawa spinach with leaves green on top and purple underneath"
+  },
+  {
+   "id": "brazilian-spinach",
+   "name": "Brazilian spinach",
+   "tier": 7,
+   "subject": "a small mound of crinkly dark green Brazilian spinach leaves"
+  },
+  {
+   "id": "purslane",
+   "name": "Purslane",
+   "tier": 7,
+   "subject": "a sprig of purslane with fleshy round leaves on red stems"
+  },
+  {
+   "id": "watercress",
+   "name": "Watercress",
+   "tier": 7,
+   "subject": "a bunch of watercress with small round leaves"
+  },
+  {
+   "id": "dandelion",
+   "name": "Dandelion",
+   "tier": 7,
+   "subject": "a dandelion with toothed leaves and one yellow flower"
+  },
+  {
+   "id": "chicory",
+   "name": "Chicory",
+   "tier": 7,
+   "subject": "a sprig of chicory with toothed leaves and sky-blue flowers"
+  },
+  {
+   "id": "shungiku",
+   "name": "Shungiku",
+   "tier": 7,
+   "subject": "a bunch of shungiku edible chrysanthemum greens with one yellow flower"
+  },
+  {
+   "id": "mitsuba",
+   "name": "Mitsuba",
+   "tier": 7,
+   "subject": "a sprig of mitsuba with three-part leaves on long stems"
+  },
+  {
+   "id": "salad-burnet",
+   "name": "Salad burnet",
+   "tier": 7,
+   "subject": "a sprig of salad burnet with small round toothed leaflets"
+  },
+  {
+   "id": "cucamelon",
+   "name": "Cucamelon",
+   "tier": 7,
+   "subject": "a few tiny striped cucamelon fruit on a vine with a tendril"
+  },
+  {
+   "id": "ground-cherry",
+   "name": "Ground cherry",
+   "tier": 7,
+   "subject": "a few golden ground cherries, one in its papery husk"
+  },
+  {
+   "id": "lablab",
+   "name": "Lablab bean",
+   "tier": 7,
+   "subject": "a few flat purple lablab bean pods with a purple flower"
+  },
+  {
+   "id": "winged-bean",
+   "name": "Winged bean",
+   "tier": 7,
+   "subject": "a few green winged bean pods with frilly edges"
+  },
+  {
+   "id": "pigeon-pea",
+   "name": "Pigeon pea",
+   "tier": 7,
+   "subject": "a few hairy pigeon pea pods with green and purple-streaked peas"
+  },
+  {
+   "id": "moringa",
+   "name": "Moringa",
+   "tier": 7,
+   "subject": "a sprig of moringa with small round leaflets and a long drumstick pod"
+  },
+  {
+   "id": "jackfruit",
+   "name": "Jackfruit",
+   "tier": 7,
+   "subject": "a single large green bumpy jackfruit with one cut segment showing yellow pods"
+  },
+  {
+   "id": "rambutan",
+   "name": "Rambutan",
+   "tier": 7,
+   "subject": "a few hairy red rambutans, one peeled showing white flesh"
+  },
+  {
+   "id": "longan",
+   "name": "Longan",
+   "tier": 7,
+   "subject": "a small bunch of round tan longans, one peeled"
+  },
+  {
+   "id": "mangosteen",
+   "name": "Mangosteen",
+   "tier": 7,
+   "subject": "a single purple mangosteen with a green cap, cut open showing white segments"
+  },
+  {
+   "id": "carambola",
+   "name": "Star fruit",
+   "tier": 7,
+   "subject": "a single yellow star fruit and one star-shaped slice"
+  },
+  {
+   "id": "sapodilla",
+   "name": "Sapodilla",
+   "tier": 7,
+   "subject": "a single brown sapodilla cut open showing its brown flesh"
+  },
+  {
+   "id": "soursop",
+   "name": "Soursop",
+   "tier": 7,
+   "subject": "a single spiky green soursop"
+  },
+  {
+   "id": "abiu",
+   "name": "Abiu",
+   "tier": 7,
+   "subject": "a single round yellow abiu fruit with a leaf"
+  },
+  {
+   "id": "achacha",
+   "name": "Achacha",
+   "tier": 7,
+   "subject": "a few orange egg-shaped achacha fruit, one opened showing white flesh"
+  },
+  {
+   "id": "acerola",
+   "name": "Acerola",
+   "tier": 7,
+   "subject": "a few small red acerola cherries on a sprig"
+  },
+  {
+   "id": "miracle-fruit",
+   "name": "Miracle fruit",
+   "tier": 7,
+   "subject": "a few small red oval miracle berries with leaves"
+  },
+  {
+   "id": "ice-cream-bean",
+   "name": "Ice cream bean",
+   "tier": 7,
+   "subject": "a long green ice cream bean pod split open showing white fluffy pulp"
+  },
+  {
+   "id": "grumichama",
+   "name": "Grumichama",
+   "tier": 7,
+   "subject": "a few dark purple grumichama cherries with green calyces"
+  },
+  {
+   "id": "blood-orange",
+   "name": "Blood orange",
+   "tier": 7,
+   "subject": "a blood orange cut in half showing crimson flesh"
+  },
+  {
+   "id": "tangelo",
+   "name": "Tangelo",
+   "tier": 7,
+   "subject": "a single orange tangelo with a knobbly neck and a leaf"
+  },
+  {
+   "id": "yuzu",
+   "name": "Yuzu",
+   "tier": 7,
+   "subject": "a single bumpy yellow yuzu with a leaf"
+  },
+  {
+   "id": "calamansi",
+   "name": "Calamansi",
+   "tier": 7,
+   "subject": "a few tiny round green and orange calamansi on a sprig"
+  },
+  {
+   "id": "pomelo",
+   "name": "Pomelo",
+   "tier": 7,
+   "subject": "a single large pale green pomelo with a leaf"
+  },
+  {
+   "id": "buddhas-hand",
+   "name": "Buddha's hand",
+   "tier": 7,
+   "subject": "a single yellow Buddha's hand citron with finger-like segments"
+  },
+  {
+   "id": "cacao",
+   "name": "Cacao",
+   "tier": 7,
+   "subject": "a single ridged orange cacao pod cut open showing beans"
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "tier": 7,
+   "subject": "a sprig of coffee with glossy leaves and red coffee cherries"
+  },
+  {
+   "id": "tea",
+   "name": "Tea",
+   "tier": 7,
+   "subject": "a sprig of tea with two young leaves and a bud"
+  },
+  {
+   "id": "vanilla",
+   "name": "Vanilla",
+   "tier": 7,
+   "subject": "a few long dark vanilla pods with a pale green orchid flower"
+  },
+  {
+   "id": "black-pepper",
+   "name": "Black pepper",
+   "tier": 7,
+   "subject": "a hanging spike of green and red peppercorns with a heart-shaped leaf"
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "tier": 7,
+   "subject": "a few green cardamom pods, one open showing seeds"
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "tier": 7,
+   "subject": "a single purple saffron crocus flower with three red threads"
+  },
+  {
+   "id": "hops",
+   "name": "Hops",
+   "tier": 7,
+   "subject": "a few green papery hop cones on a vine"
+  },
+  {
+   "id": "sugar-cane",
+   "name": "Sugar cane",
+   "tier": 7,
+   "subject": "a few short pieces of jointed sugar cane stalk with a leaf"
+  },
+  {
+   "id": "cassava",
+   "name": "Cassava",
+   "tier": 7,
+   "subject": "a few long brown cassava roots, one cut showing white flesh"
+  },
+  {
+   "id": "jicama",
+   "name": "Jicama",
+   "tier": 7,
+   "subject": "a single round beige jicama root"
+  },
+  {
+   "id": "oca",
+   "name": "Oca",
+   "tier": 7,
+   "subject": "a few small knobbly pink and yellow oca tubers"
+  },
+  {
+   "id": "lotus-root",
+   "name": "Lotus root",
+   "tier": 7,
+   "subject": "a lotus root sliced showing its holes, with a lotus leaf"
+  },
+  {
+   "id": "water-chestnut",
+   "name": "Water chestnut",
+   "tier": 7,
+   "subject": "a few dark brown water chestnuts, one peeled white"
+  },
+  {
+   "id": "arrowroot",
+   "name": "Arrowroot",
+   "tier": 7,
+   "subject": "a few pale arrowroot rhizomes with ringed skin"
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "tier": 7,
+   "subject": "a single green knobbly wasabi rhizome with heart-shaped leaves"
+  },
+  {
+   "id": "quinoa",
+   "name": "Quinoa",
+   "tier": 7,
+   "subject": "a single quinoa seed head in red and gold"
+  },
+  {
+   "id": "sesame",
+   "name": "Sesame",
+   "tier": 7,
+   "subject": "a sesame stem with seed pods and a pale pink flower"
+  },
+  {
+   "id": "chickpeas",
+   "name": "Chickpeas",
+   "tier": 7,
+   "subject": "a few fuzzy chickpea pods with one open showing a chickpea"
+  },
+  {
+   "id": "lentils",
+   "name": "Lentils",
+   "tier": 7,
+   "subject": "a sprig of lentil plant with small flat pods"
+  },
+  {
+   "id": "chia",
+   "name": "Chia",
+   "tier": 7,
+   "subject": "a chia flower spike with tiny blue-purple flowers"
+  },
+  {
+   "id": "sweet-leaf",
+   "name": "Sweet leaf",
+   "tier": 7,
+   "subject": "a sprig of sweet leaf (katuk) with small oval leaves"
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "tier": 7,
+   "subject": "a few brown curved tamarind pods, one cracked showing sticky pulp"
   }
  ]
 }
