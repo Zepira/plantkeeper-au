@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: eight fruits
+
+- **Fruit you can plan:** mandarin, orange, avocado, mango, peach (and nectarine), banana, blueberry and raspberry, with years to first fruit, pollination, dwarf and pot options, care (feeding, pruning, netting), picking and keeping. They're drafts (unverified) from ABC Gardening Australia, with Vermont yields for the berries. Bananas say up front that most states need a permit and certified stock.
+
 ## Unreleased: nine more edibles
 
 - **Nine more plants you can plan:** peas, English spinach, rocket, bok choy, leek, celery, dill, watermelon and cherry tomato, with spacing, care, picking and keeping. They're drafts (unverified) from ABC Gardening Australia, Sustainable Gardening Australia, Cornell and the University of Vermont. A cherry tomato counts towards your family's tomatoes.

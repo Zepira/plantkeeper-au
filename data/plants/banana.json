@@ -1,0 +1,361 @@
+{
+  "id": "banana",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Banana",
+      "aliases": [
+        "Lady Finger",
+        "Dwarf Ducasse"
+      ]
+    },
+    "latin": "Musa acuminata and hybrids",
+    "family": "Musaceae",
+    "kind": "fruit",
+    "colour": "#E8CF4A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      20
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Only from a government-approved, certified disease-free source: most states need a permit to plant or move a banana."
+      }
+    ],
+    "beginnerMethod": "division"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 450,
+      "betweenRows": 500
+    },
+    "squares": 100,
+    "heightCm": [
+      250,
+      600
+    ],
+    "spreadCm": [
+      200,
+      240
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 8,
+    "water": "high",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 16,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "A scoop of poultry manure a stem each month.",
+      "why": "Bananas are heavy feeders.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water deeply and often.",
+      "why": "They need moisture all the time.",
+      "skill": "easy"
+    },
+    {
+      "kind": "thin",
+      "when": {
+        "every": 8,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep a leader and two followers; cut out other suckers.",
+      "why": "Too many suckers cut the yield.",
+      "skill": "easy"
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "after": "last pick",
+        "weeks": 0
+      },
+      "howTo": "Cut each stem down once its bunch is picked.",
+      "why": "A stem fruits only once.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "flowering",
+        "weeks": 4
+      },
+      "howTo": "Bag the bunch.",
+      "why": "Birds and flying foxes.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "once",
+    "daysToFirstPick": 365,
+    "pickWeeks": 3,
+    "signs": "Fruit plump and rounded, the top hands starting to colour.",
+    "how": "Cut hands off one at a time and ripen them indoors in paper bags.",
+    "storage": "Ripen on the bench; not in the fridge until ripe.",
+    "keepsDays": [
+      3,
+      7
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "fruit"
+    ],
+    "uses": "Fresh, lunchboxes, smoothies, banana bread.",
+    "mealTags": [
+      "snack",
+      "lunchbox",
+      "baking"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.2
+  },
+  "value": {
+    "band": "medium",
+    "retailAud": {
+      "low": 3.5,
+      "high": 6,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in a warm, frost-free spot, but regulated: check the permit rules first.",
+    "mistakes": [
+      "Planting without a permit or from an uncertified source.",
+      "Leaving too many suckers.",
+      "Chopping down a plant with bunchy top instead of reporting it."
+    ],
+    "firstYear": "Plant a certified 'Dwarf Ducasse' in full sun with plenty of water and food."
+  },
+  "problems": [
+    {
+      "name": "Bunchy top",
+      "kind": "disease",
+      "signs": "Leaves bunched at the top, narrow and upright, with dark green streaks.",
+      "fix": "Don't cut it down (that spreads it): call the Bunchy Top Hotline, 1800 068 371."
+    },
+    {
+      "name": "Panama disease",
+      "kind": "disease",
+      "signs": "Leaves yellow and collapse, stem splits.",
+      "fix": "Report it to your state agriculture department.",
+      "prevent": "Plant only certified disease-free stock."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/backyard-bananas/9435416",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/backyard-bananas/9435416",
+          "checked": "2026-12-18",
+          "note": "Permit needed to plant or move; certified disease-free sources only."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-bananas/9428562",
+          "checked": "2026-12-18",
+          "note": "Keep them 4-5 m apart."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Banana: 3.5-6 m tall, 2.4 m spread."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-bananas/9428562",
+          "checked": "2026-12-18",
+          "note": "Warm, frost-free; all-day sun and moisture."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Warm temperate and tropical; not frost tolerant. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/backyard-bananas/9435416",
+          "checked": "2026-12-18",
+          "note": "Leader and two followers; heavy feeders; remove fruited stems; bag bunches."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip-bananas/11506984",
+          "checked": "2026-12-18"
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/backyard-bananas/9435416",
+          "checked": "2026-12-18",
+          "note": "Cut off hands and ripen indoors in paper bags."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/backyard-bananas/9435416",
+          "checked": "2026-12-18",
+          "note": "Panama disease and bunchy top; Bunchy Top Hotline 1800 068 371."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  }
+}

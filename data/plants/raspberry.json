@@ -1,0 +1,367 @@
+{
+  "id": "raspberry",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Raspberry",
+      "aliases": [
+        "raspberries"
+      ]
+    },
+    "latin": "Rubus idaeus",
+    "family": "Rosaceae",
+    "kind": "fruit",
+    "colour": "#C0344A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      8,
+      15
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Plant canes at the depth they grew, with a couple of centimetres of stem buried."
+      }
+    ],
+    "beginnerMethod": "division"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 150
+    },
+    "squares": 4,
+    "heightCm": [
+      100,
+      150
+    ],
+    "spreadCm": [
+      60,
+      120
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 3,
+    "growMax": 29,
+    "frostTender": false,
+    "humidTender": true,
+    "chillHours": [
+      400,
+      1500
+    ]
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "planting",
+        "weeks": 0
+      },
+      "howTo": "Grow along wires or a trellis.",
+      "why": "Easier pruning and netting.",
+      "skill": "easy"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "climate": "dormant",
+        "fromYear": 2
+      },
+      "howTo": "Cut canes that have fruited to the ground.",
+      "why": "Old canes don’t fruit again and can rot.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Blood and bone with potash around the roots.",
+      "why": "Hungry plants: no food, no fruit.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "flowering",
+        "weeks": 4
+      },
+      "howTo": "Net while fruiting.",
+      "why": "Birds.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 120,
+    "pickWeeks": 6,
+    "signs": "Deep colour and pulls off the core easily.",
+    "how": "Pull gently; it comes away hollow.",
+    "storage": "Unwashed in the fridge; eat within days.",
+    "keepsDays": [
+      2,
+      4
+    ]
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.22,
+    "typical": 0.45,
+    "high": 0.67,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "berries"
+    ],
+    "uses": "Fresh, jam, desserts.",
+    "mealTags": [
+      "snack",
+      "baking",
+      "preserve"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.3
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 30,
+      "high": 50,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in a cool-winter area; suckers spread and need pruning.",
+    "mistakes": [
+      "A warm, humid climate.",
+      "Not feeding.",
+      "Letting suckers take over."
+    ],
+    "firstYear": "A short row of canes along a wire, where they can’t spread into the beds."
+  },
+  "problems": [
+    {
+      "name": "Rust",
+      "kind": "disease",
+      "signs": "Orange spots under the leaves.",
+      "fix": "Remove fallen leaves and bin them, not compost."
+    }
+  ],
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/maintaining-raspberries/9435136",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/planting-38-pruning-berry-vines/9427046",
+          "checked": "2026-12-18",
+          "note": "Plant about a metre apart at the original depth."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/maintaining-raspberries/9435136",
+          "checked": "2026-12-18",
+          "note": "Bury a couple of centimetres of stem."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/maintaining-raspberries/9435136",
+          "checked": "2026-12-18",
+          "note": "About 30 cm apart."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Raspberry: 1.5 m tall, 1.2 m spread."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/planting-38-pruning-berry-vines/9427046",
+          "checked": "2026-12-18",
+          "note": "Well-drained, humus-rich, acid to neutral soil; suckers can get weedy."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Cool climate; frost tolerant. Chill hours, sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/planting-38-pruning-berry-vines/9427046",
+          "checked": "2026-12-18",
+          "note": "Grow on supports; cut fruited canes to the ground."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/maintaining-raspberries/9435136",
+          "checked": "2026-12-18",
+          "note": "Hungry: blood and bone and potash."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Fruits in summer."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-18",
+          "note": "Raspberry: 2,000, 4,000 and 6,000 lb per acre."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/maintaining-raspberries/9435136",
+          "checked": "2026-12-18",
+          "note": "Rust: remove fallen leaves; not in the compost."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  }
+}

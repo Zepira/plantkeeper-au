@@ -1,0 +1,356 @@
+{
+  "id": "blueberry",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Blueberry",
+      "aliases": [
+        "highbush blueberry",
+        "rabbiteye blueberry"
+      ]
+    },
+    "latin": "Vaccinium corymbosum and hybrids",
+    "family": "Ericaceae",
+    "kind": "fruit",
+    "colour": "#4A5D9C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      15,
+      40
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy a potted bush of a variety suited to your area; low-chill types for warm areas."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 120,
+      "betweenRows": 150
+    },
+    "squares": 16,
+    "heightCm": [
+      90,
+      180
+    ],
+    "spreadCm": [
+      100,
+      150
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 5,
+    "water": "high",
+    "ph": [
+      4,
+      5.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 5,
+    "growMax": 32,
+    "frostTender": false,
+    "chillHours": [
+      150,
+      800
+    ]
+  },
+  "care": [
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Mulch with pine needles or coffee grounds.",
+      "why": "Keeps soil moist and acid.",
+      "skill": "easy"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 3,
+        "unit": "days",
+        "during": "growing"
+      },
+      "howTo": "Water regularly; plant on a mound so it drains.",
+      "why": "Shallow roots need moisture but rot in wet soil.",
+      "skill": "easy"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "climate": "dormant",
+        "fromYear": 2
+      },
+      "howTo": "Prune in winter to keep it compact.",
+      "why": "Keeps it productive.",
+      "skill": "easy"
+    },
+    {
+      "kind": "net",
+      "when": {
+        "after": "flowering",
+        "weeks": 6
+      },
+      "howTo": "Net the bushes as berries form.",
+      "why": "No net, no fruit: birds.",
+      "skill": "easy"
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 120,
+    "pickWeeks": 6,
+    "signs": "Fully blue all over; they don’t ripen after picking.",
+    "how": "Roll ripe berries off with your thumb.",
+    "storage": "Unwashed in the fridge.",
+    "keepsDays": [
+      5,
+      10
+    ]
+  },
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.34,
+    "typical": 0.67,
+    "high": 1.12,
+    "rampYears": 1
+  },
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "berries"
+    ],
+    "uses": "Fresh, on breakfast, in muffins and smoothies.",
+    "mealTags": [
+      "snack",
+      "baking",
+      "lunchbox"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": true
+    },
+    "foodGroup": "fruit",
+    "job": "glut",
+    "cookedShare": 0.2
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 20,
+      "high": 35,
+      "per": "kg",
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy once the soil is acid; a great pot plant.",
+    "mistakes": [
+      "Ordinary potting mix instead of an acid mix.",
+      "No net.",
+      "Letting it dry out."
+    ],
+    "firstYear": "One bush in a 50 cm pot of azalea mix, netted."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-blueberries/9434708",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-blueberries/9434708",
+          "checked": "2026-12-18",
+          "note": "Choose a variety for your region; low-chill for warm areas."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Blueberry: 0.9-1.8 m tall, 1.5 spread."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/news/2023-01-13/gardening-tips-to-grow-berries-in-a-pot-at-home/101843630",
+          "checked": "2026-12-18",
+          "note": "A really big pot, about 50 cm wide."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-blueberries/9434708",
+          "checked": "2026-12-18",
+          "note": "pH about 4-5.5; raised mounds for drainage."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Half sun."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Cool climate; frost tolerant. Chill hours, sowMin and growMax are Claude estimates."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-blueberries/9434708",
+          "checked": "2026-12-18",
+          "note": "Grown across Australia except the NT."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-blueberries/9434708",
+          "checked": "2026-12-18",
+          "note": "Coffee grounds and pine needles; mulch; winter pruning."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/berries-in-pots/12927884",
+          "checked": "2026-12-18",
+          "note": "Acid mix in pots; net: no net means no fruit."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/growing-blueberries/9434708",
+          "checked": "2026-12-18",
+          "note": "Pick berries as they ripen; they won’t ripen once picked."
+        }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-18",
+          "note": "Blueberry (highbush): 3,000, 6,000 and 10,000 lb per acre."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "yield": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  }
+}

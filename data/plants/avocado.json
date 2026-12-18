@@ -1,0 +1,356 @@
+{
+  "id": "avocado",
+  "schemaVersion": 3,
+  "identity": {
+    "names": {
+      "au": "Avocado",
+      "aliases": [
+        "avo"
+      ]
+    },
+    "latin": "Persea americana",
+    "family": "Lauraceae",
+    "kind": "fruit tree",
+    "colour": "#4F7A2C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      80
+    ],
+    "firstPickYear": 4,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "grafted tree",
+        "ok": true,
+        "beginnerFriendly": true,
+        "notes": "Buy a grafted tree: seedlings grow huge and take many years to fruit."
+      }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 500,
+      "betweenRows": 600
+    },
+    "squares": 100,
+    "heightCm": [
+      300,
+      1800
+    ],
+    "spreadCm": [
+      300,
+      900
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 14,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water regularly, more in heatwaves, but never let roots sit wet.",
+      "why": "Roots saturated for two days die.",
+      "skill": "easy"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Mulch well, keeping it away from the trunk.",
+      "why": "Holds moisture; mulch on the trunk causes collar rot.",
+      "skill": "easy"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "A complete organic fertiliser with extra potash.",
+      "why": "Feeds growth and fruit.",
+      "skill": "easy"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "climate": "dormant",
+        "fromYear": 2
+      },
+      "howTo": "Tip-prune lightly after harvest to keep the tree a size you can pick and net.",
+      "why": "Big varieties grow very tall.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "harvest": {
+    "pick": "continuous",
+    "daysToFirstPick": 300,
+    "pickWeeks": 12,
+    "signs": "Full size; pick one and let it soften on the bench to check.",
+    "how": "Clip with a bit of stalk.",
+    "storage": "Ripens on the bench after picking; ripe ones in the fridge.",
+    "keepsDays": [
+      5,
+      14
+    ],
+    "holdsWeeks": 8
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "kitchen": {
+    "eatParts": [
+      "flesh"
+    ],
+    "uses": "On toast, salads, guacamole.",
+    "mealTags": [
+      "salad",
+      "snack",
+      "lunchbox"
+    ],
+    "kids": {
+      "snackable": true,
+      "sweet": false
+    },
+    "foodGroup": "fruit",
+    "job": "standing",
+    "cookedShare": 0
+  },
+  "value": {
+    "band": "high",
+    "retailAud": {
+      "low": 1.5,
+      "high": 3,
+      "per": "each",
+      "gramsPerUnit": 200,
+      "estimatedOn": "2026-12-18",
+      "basis": "Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop"
+    }
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 2,
+    "reason": "Needs perfect drainage, warmth and room; a compact variety helps.",
+    "mistakes": [
+      "Soggy soil.",
+      "A seedling instead of a grafted tree.",
+      "A big variety in a small yard."
+    ],
+    "firstYear": "Plant a grafted compact variety such as 'Wurtz' on a mound in a warm, sheltered spot."
+  },
+  "provenance": {
+    "fieldSources": {
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
+    },
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/avocados/13460790",
+          "checked": "2026-12-18"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/avocados/13460790",
+          "checked": "2026-12-18",
+          "note": "Grafted cultivars; seedlings get huge and take years to fruit; plant in early spring."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Avocado: 18 m tall, 9 m spread at full size."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/avocados/9427838",
+          "checked": "2026-12-18",
+          "note": "'Wurtz' stays about 2.5-3 m."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/avocados/13460790",
+          "checked": "2026-12-18",
+          "note": "Warm, protected, frost-free; gypsum and compost in heavy soil; plant on a mound."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/avocados/9427838",
+          "checked": "2026-12-18",
+          "note": "Roots saturated for 48 hours die; drainage is everything."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Warm temperate; not frost tolerant. sowMin and growMax are Claude estimates."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/fruitful-beginnings-avocados/9434400",
+          "checked": "2026-12-18",
+          "note": "Mulch off the trunk; water regularly, especially in heatwaves."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/avocados/9427838",
+          "checked": "2026-12-18",
+          "note": "Complete organic fertiliser plus extra potash."
+        }
+      ],
+      "harvest": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/fruit-guide/102652284",
+          "checked": "2026-12-18",
+          "note": "Fruits in autumn and winter."
+        }
+      ],
+      "neighbours": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "No companions listed on the pages read."
+        }
+      ],
+      "tree": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/news/2016-10-20/growing-avocados-easier-with-apartment-boom-but-renters-miss-out/7949070",
+          "checked": "2026-12-18",
+          "note": "Best grown in pairs (A and B flowering types) for better pollination."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/potted-fruit/9433706",
+          "checked": "2026-12-18",
+          "note": "Dwarfing rootstocks suit pots."
+        }
+      ],
+      "safety": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Not checked against the ASPCA list yet; pets left unknown."
+        }
+      ],
+      "value": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "low",
+      "site": "low",
+      "climate": "low",
+      "care": "low",
+      "harvest": "low",
+      "permaculture": "low",
+      "neighbours": "low",
+      "kitchen": "low",
+      "value": "low",
+      "safety": "low",
+      "beginner": "low",
+      "tree": "low"
+    },
+    "verified": false,
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. For trees: chill hours, daysToFirstPick, pickWeeks, spacing and keeping days are Claude estimates; no yield figure (as for lemon)."
+  },
+  "tree": {
+    "yearsToFirstFruit": [
+      3,
+      5
+    ],
+    "pollination": "partial",
+    "dwarfOrPot": "Compact 'Wurtz' (about 3 m) or a dwarfing rootstock suits a large pot; a second tree of the other flowering type helps fruit set."
+  }
+}
