@@ -5,6 +5,7 @@ import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
 import { estimateConsumption } from '../consumption';
 import { quickBeds } from '../gardenMap';
+import { potFor, quickPotGarden } from '../pots';
 import { footprints, gapBetween, inGround, overlapsInTime } from '../plantings';
 import { GOAL } from '../choose';
 import { MOST_KEEPING, growingSummary, verdictOf, whereOf, withMostKeeping } from '../summary';
@@ -102,5 +103,26 @@ describe('the growing summary (ADR 0016)', () => {
     expect(more.veg.typical).toBeGreaterThanOrEqual(now.veg.typical);
     expect(more.worthAud).toBeGreaterThan(0);
     expect(withMostKeeping({ ...input, keeping: MOST_KEEPING })).toBeNull();
+  });
+  it('plans a garden of pots only: it adds the pots, each for its plant, inside the space', () => {
+    const zone = quickPotGarden(8, 40, []);
+    const pots = growingSummary({
+      estimate, garden: { id: 'g', name: 'G', postcode: '3000', northDeg: 0, areas: { [zone.id]: zone } }, plantings: [], records, climate: MELB,
+      household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}),
+    });
+    expect(pots.chosen.growM2).toBeGreaterThan(0);
+    expect(pots.selected.length).toBeGreaterThan(0);
+    expect(pots.selected.every(id => potFor(records[id]))).toBe(true);
+    expect(pots.pots.length).toBeGreaterThan(0);
+    expect(pots.pots.every(p => p.kind === 'pot')).toBe(true);
+    expect(pots.plantings.length).toBeGreaterThan(0);
+    expect(pots.plantings.every(p => pots.pots.some(a => a.id === p.areaId))).toBe(true);
+    // A pot garden has no sun estimate of its own: an empty sun map holds nothing back.
+    const noSun = growingSummary({
+      estimate, garden: { id: 'g', name: 'G', postcode: '3000', northDeg: 0, areas: { [zone.id]: zone } }, plantings: [], records, climate: MELB,
+      household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}), sun: {},
+    });
+    expect(noSun.chosen.left.some(l => l.why === 'not enough sun')).toBe(false);
+    expect(noSun.selected).toEqual(pots.selected);
   });
 });

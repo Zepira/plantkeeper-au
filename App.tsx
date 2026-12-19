@@ -73,7 +73,7 @@ import { Shed } from './src/ui/Shed';
 import { WhatYouNeed } from './src/ui/WhatYouNeed';
 import { GettingStarted, GettingStartedPage } from './src/ui/GettingStarted';
 import { type Ambition, type Proposal, autoPlan, makeGarden, spareRoom, whatYouNeed } from './src/domain/whatYouNeed';
-import { fillGarden } from './src/domain/pots';
+import { fillGarden, quickPotGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
 import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
 
@@ -609,15 +609,18 @@ export default function App() {
 
   // The growing summary (ADR 0016): a dry run of the plan for this garden, worked out only while its page is open.
   const summaryOpen = plan.view === 'summary';
+  // Places to plant: beds, pots and the like, and pot gardens (space the plan fills with pots).
+  const potGardens = useMemo(() => (current ? Object.values(current.areas).filter(a => a.kind === 'pot garden') : []), [current]);
+  const growPlaces = plantingAreas.length + potGardens.length;
   const summaryInput = useMemo<SummaryInput | null>(() => {
-    if (!summaryOpen || !climate || !current || !plantingAreas.length) return null;
+    if (!summaryOpen || !climate || !current || !growPlaces) return null;
     // The sun each place to plant gets (the sun map's estimate), so shaded beds aren't planned as sunny.
     const sun = Object.fromEntries(plantingAreas.flatMap(a => { const e = areaSun(a, current, climate.lat, casters); return e ? [[a.id, e] as const] : []; }));
     return {
       estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
       today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)], sun,
     };
-  }, [summaryOpen, climate, current, plantingAreas, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
+  }, [summaryOpen, climate, current, plantingAreas, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
   const summary = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);
   // Plan it for me can be taken back while its page stays open.
   const [planUndo, setPlanUndo] = useState<{ garden: Garden; plantings: Planting[]; selected: string[]; counts: Record<string, number>; added: number } | null>(null);
@@ -692,15 +695,16 @@ export default function App() {
   const steps = journey({
     postcode: !!climate,
     answered: answers.done === 'finished' || Object.keys(answers.amounts).length > 0 || Object.keys(answers.household).length > 0 || Object.keys(answers.foods).length > 0,
-    places: plantingAreas.length, seenSummary, plantings: gardenPlantings.length,
+    places: growPlaces, seenSummary, plantings: gardenPlantings.length,
   });
   const people = householdFor(answers).people.length;
-  const m2 = plantingAreas.reduce((n, a) => n + areaM2(a), 0);
+  // Growing space: beds and pots in full, half a pot garden's floor (pots don't cover it all).
+  const m2 = plantingAreas.reduce((n, a) => n + areaM2(a), 0) + potGardens.reduce((n, a) => n + areaM2(a) * 0.5, 0);
   const gettingStarted = (
     <GettingStarted journey={steps}
       status={{
         eat: steps.steps[0].done ? `${people} ${people === 1 ? 'person' : 'people'} in ${plan.postcode}, with what you eat.` : undefined,
-        garden: plantingAreas.length ? `${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m².` : undefined,
+        garden: growPlaces ? `${growPlaces} ${growPlaces === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m².` : undefined,
         plan: gardenPlantings.length ? `${gardenPlantings.length} plantings in your plan.` : undefined,
       }}
       onEat={() => go(steps.steps[0].done ? 'settings' : 'welcome')}
@@ -710,6 +714,12 @@ export default function App() {
         const g: Garden = current ?? { id: newId('garden', gardens.map(x => x.id)), name: 'My garden', postcode: plan.postcode, northDeg: 0, areas: {} };
         const beds = quickBeds(count, w, l, Object.values(g.areas));
         saveGarden({ ...g, areas: { ...g.areas, ...Object.fromEntries(beds.map(b => [b.id, b])) } });
+        if (!current) setPlan(p => ({ ...p, gardenId: g.id }));
+      }}
+      onMakePots={(count, d) => {
+        const g: Garden = current ?? { id: newId('garden', gardens.map(x => x.id)), name: 'My garden', postcode: plan.postcode, northDeg: 0, areas: {} };
+        const zone = quickPotGarden(count, d, Object.values(g.areas));
+        saveGarden({ ...g, areas: { ...g.areas, [zone.id]: zone } });
         if (!current) setPlan(p => ({ ...p, gardenId: g.id }));
       }} />
   );
@@ -725,7 +735,7 @@ export default function App() {
     case 'summary':
       screen = <GrowingSummary summary={summary} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
         priority={priorityOf(answers)} onPriority={priority => setAnswers({ priority })}
-        about={`${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
+        about={`${growPlaces} ${growPlaces === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
         onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary}
         planned={planUndo && current && planUndo.garden.id === current.id ? { plantings: planUndo.added, onGrow: () => { setPlanUndo(null); go('plan'); }, onUndo: undoPlanFromSummary } : undefined}
         onKeepMore={summaryInput ? () => { const m = withMostKeeping(summaryInput); return m ? { vegShare: answers.experience === 'none' ? m.veg.low : m.veg.typical, worthAud: m.worthAud } : null; } : undefined} />;
@@ -858,7 +868,7 @@ export default function App() {
     case 'family':
       screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={family.estimate.foods.length} tooMuch={overgrown} share={answers.keeping.share}
         household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}
-        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open} onSummary={plantingAreas.length ? () => go('summary') : undefined}
+        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open} onSummary={growPlaces ? () => go('summary') : undefined}
         onEvenOut={current && climate ? findIdeas : undefined} onApply={applyIdea} onUndo={evenUndo ? undoIdea : undefined} />;
       break;
     case 'learn':

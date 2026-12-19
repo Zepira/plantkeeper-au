@@ -1,6 +1,6 @@
 import { type Want } from './arrange';
 import { type ISODate, toDay } from './dates';
-import { type Area, type Pt, areaM2, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
+import { type Area, type Pt, areaM2, bounds, isPlanting, newId, overlaps, snap, toLocal, toMap } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds, toPlace } from './placing';
 import { growsAsPatch, heightOf, inGround, insideArea, potNeeds, spacingOf } from './plantings';
 import type { Planting } from './plantings';
@@ -266,6 +266,27 @@ export function zoneSummary(zone: Area, areas: Area[], plantings: Planting[], re
   const pots = potsIn(zone, areas);
   const planted = pots.filter(p => plantings.some(q => q.areaId === p.id && records[q.plantId] && toDay(inGround(q, records[q.plantId], climate).to) > toDay(day))).length;
   return { pots: pots.length, planted, room: roomFor(zone, areas, roomSize), roomSize };
+}
+
+/** Quick start (ADR 0016): the most pots a pot garden is made for in one go. */
+export const QUICK_POTS_MAX = 24;
+
+/**
+ * A pot garden with room for about `count` pots of a size, for someone who'd rather say "six 40 cm pots" than draw
+ * the space. It goes south of everything already in the garden. The pots themselves come with the plan, each sized
+ * for its plant, so the space is what matters here.
+ */
+export function quickPotGarden(count: number, diameterCm: number, existing: Area[]): Area {
+  const n = Math.max(1, Math.min(QUICK_POTS_MAX, Math.floor(count)));
+  // Pots sit a gap apart and a gap in from the edge; a little wider than deep, like a step or a strip of paving.
+  const cell = diameterCm + POT_GAP_CM;
+  const cols = Math.max(1, Math.ceil(Math.sqrt(n * 1.5)));
+  const rows = Math.ceil(n / cols);
+  const w = snap(cols * cell + POT_GAP_CM * 2), l = snap(rows * cell + POT_GAP_CM * 2);
+  const there = existing.filter(a => isPlanting(a) || a.kind === 'pot garden').map(bounds);
+  const left = there.length ? snap(Math.min(...there.map(b => b.minX))) : 0;
+  const top = there.length ? snap(Math.max(...there.map(b => b.maxY)) + 60) : 0;
+  return { id: newId('pot-garden', existing.map(a => a.id)), kind: 'pot garden', name: 'Pots', shape: 'rect', widthCm: w, lengthCm: l, x: left + w / 2, y: top + l / 2, rotation: 0 };
 }
 
 /** Add `count` empty pots of a size to a pot garden, packed from its north-west corner; fewer when it fills up. */

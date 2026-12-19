@@ -69,7 +69,7 @@ export function GrowingSummary(props: {
       {props.planned && (
         <Card>
           <Text style={text.h2} accessibilityRole="header">Your year is planned</Text>
-          <Text style={text.body}>{props.planned.plantings} plantings are in your beds as planned (not planted). Tick each one in Grow as it goes in.</Text>
+          <Text style={text.body}>{props.planned.plantings} plantings are in your garden as planned (not planted). Tick each one in Grow as it goes in.</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             <View style={{ flex: 1, minWidth: 160 }}><Button label="See it in Grow" onPress={props.planned.onGrow} /></View>
             <View style={{ flex: 1, minWidth: 160 }}><Button kind="quiet" label="Undo" onPress={props.planned.onUndo} /></View>
@@ -77,7 +77,7 @@ export function GrowingSummary(props: {
         </Card>
       )}
       <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
-      <Text style={text.muted}>{props.about}. {s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give in an ordinary year.</Text>
+      <Text style={text.muted}>{props.about}. {props.planned ? 'This is your plan' : s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{!props.planned && s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give over the next twelve months.</Text>
       <Unverified note="yields and prices are drafts" />
       <View style={{ gap: 6 }}>
         <Text style={text.small}>What matters most when space is short?</Text>
@@ -91,7 +91,7 @@ export function GrowingSummary(props: {
         <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small="of the vegetables you eat" />
         <Tile big={`${s.weeksPicking} weeks`} small="with something to pick" />
         {worth > 0 && <Tile big={`About $${Math.round(worth / 10) * 10}`} small="a year at shop prices" />}
-        <Tile big={`${s.chosen.selected.length} kinds`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
+        <Tile big={`${s.chosen.selected.length} ${s.chosen.selected.length === 1 ? 'kind' : 'kinds'}`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
       </View>
 
       <Card>

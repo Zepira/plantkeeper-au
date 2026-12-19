@@ -35,7 +35,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 ### Step 2. Our garden (checklist and quick-start beds built 19 Dec 2026)
 
 - **As built:** the checklist (`src/domain/journey.ts`, `src/ui/GettingStarted.tsx`) is the page after the welcome in place of the doors, sits at the top of Start here, and is where Home leads until something is planned. A step is done when: there's a postcode and some answers; there's somewhere to plant; the summary has been opened this visit (or a plan exists); anything is planned. The summary and plan steps open once there's a garden.
-- **Quick start as built:** 1 to 12 equal beds in five sizes (1.2 × 2.4 m first), in a row with 60 cm paths, long sides north to south, east of anything already there (`quickBeds`). Pots still go in through the map's pot garden; there is no pot quick start yet, and the sun-map prompt isn't added.
+- **Quick start as built:** 1 to 12 equal beds in five sizes (1.2 × 2.4 m first), in a row with 60 cm paths, long sides north to south, east of anything already there (`quickBeds`). **Pots** (19 Dec 2026): "I grow in pots" asks about how many pots there's room for (1 to 24) and how big (30, 40 or 50 cm), and makes a pot garden that size, south of anything already there (`quickPotGarden`); the plan then adds each pot, sized for its plant. A pot garden counts as a place to plant, so a pots-only garden goes through the summary and Plan it for me. The sun-map prompt isn't added.
 - **For now** step 3 opens Feed my family and step 4 opens Grow, where Plan my year is, until their own steps are built.
 
 - The Garden page as it is (draw, trace or find my plot), plus a **quick start**: "How many beds, and how big?" makes a row of equal beds in one go, and "How many pots?" does the same for a pot garden. The sun map prompt comes straight after, since the planner needs sun hours.
@@ -69,7 +69,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 Each step ships by itself and leaves the app working.
 
 1. **Done, 19 Dec 2026: amounts in place of ticks.** (The need-line check was already done on 18 Dec: no counting fault.)
-2. **Done, 19 Dec 2026: the checklist and the quick-start beds.** The doors are gone. Left for later: a pot quick start and the sun-map prompt.
+2. **Done, 19 Dec 2026: the checklist and the quick-start beds and pots.** The doors are gone. Left for later: the sun-map prompt.
 3. **Done, 19 Dec 2026: the summary page**, as a dry run.
 4. **Done, 19 Dec 2026: "Plan it for me"**, with a first cut of choosing for the space (value for the ground and the seasons, capped by what's useful). The older buttons remain for now.
 5. **Plant data** for the planner: one yield basis, bed days, unit weights, prices. The summary makes the gaps visible (carrot's yield, lettuce by the head).

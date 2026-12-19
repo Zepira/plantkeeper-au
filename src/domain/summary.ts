@@ -94,7 +94,9 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   const { estimate, garden, records, climate, household, today, keeping } = input;
   const areas = Object.values(garden.areas);
   // The sunniest place to plant, in summer, when the sun map has been worked out.
-  const sunny = input.sun ? Math.max(0, ...areas.filter(a => input.sun![a.id]).map(a => input.sun![a.id].summer)) : undefined;
+  // A pot garden has no estimate of its own (it's a space, not a bed): with nothing to go on, nothing is held back.
+  const lit = areas.filter(a => input.sun?.[a.id]);
+  const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
   const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny });
   const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
   const year = planYear(

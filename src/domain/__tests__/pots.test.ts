@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { RECORDS } from '../../data/catalogue';
-import { type Area, type Garden, overlaps } from '../gardenMap';
+import { type Area, type Garden, bounds, overlaps, quickBeds } from '../gardenMap';
 import type { PlaceInput } from '../placing';
-import { POT_SIZES, shareOut, addPots, bedForLeftovers, emptyPot, fillGarden, freeSpot, potFor, potsIn, resizePot, roomFor, zoneSummary } from '../pots';
+import { POT_SIZES, QUICK_POTS_MAX, quickPotGarden, shareOut, addPots, bedForLeftovers, emptyPot, fillGarden, freeSpot, potFor, potsIn, resizePot, roomFor, zoneSummary } from '../pots';
 import { addToArea } from '../placing';
 import { climateOf } from './climates';
 
@@ -116,5 +116,30 @@ describe('fair shares of the ground', () => {
     expect(shareOut([{ id: 'a', demand: 1 }, { id: 'b', demand: 10 }, { id: 'c', demand: 10 }], 7)).toEqual({ a: 1, b: 3, c: 3 });
     expect(shareOut([{ id: 'a', demand: 1 }, { id: 'b', demand: 2 }], 10)).toEqual({ a: 1, b: 2 });
     expect(shareOut([{ id: 'a', demand: 1 }], -3)).toEqual({ a: 0 });
+  });
+});
+
+describe('quick-start pot garden (ADR 0016)', () => {
+  it('makes a space that holds about that many pots of the size', () => {
+    const zone = quickPotGarden(6, 40, []);
+    expect(zone.kind).toBe('pot garden');
+    expect(addPots(zone, [zone], 6, 40)).toHaveLength(6);
+    // Not a great deal bigger than it needs to be.
+    expect(addPots(zone, [zone], 20, 40).length).toBeLessThanOrEqual(12);
+    for (const n of [1, 3, 10, 24]) expect(addPots(quickPotGarden(n, 30, []), [], n, 30)).toHaveLength(n);
+  });
+  it('goes south of the beds already there, clear of them', () => {
+    const beds = quickBeds(3, 120, 240, []);
+    const zone = quickPotGarden(4, 30, beds);
+    expect(beds.some(b => overlaps(b, zone))).toBe(false);
+    expect(bounds(zone).minY).toBeGreaterThanOrEqual(Math.max(...beds.map(b => bounds(b).maxY)) + 60);
+    const second = quickPotGarden(4, 30, [...beds, zone]);
+    expect(second.id).not.toBe(zone.id);
+    expect(overlaps(second, zone)).toBe(false);
+  });
+  it('keeps to at most 24 pots and at least one', () => {
+    const big = quickPotGarden(500, 40, []), most = quickPotGarden(QUICK_POTS_MAX, 40, []);
+    expect([big.widthCm, big.lengthCm]).toEqual([most.widthCm, most.lengthCm]);
+    expect(addPots(quickPotGarden(0, 40, []), [], 1, 40)).toHaveLength(1);
   });
 });
