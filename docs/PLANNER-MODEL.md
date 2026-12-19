@@ -16,6 +16,8 @@ _Corrected 19 Dec 2026. The first draft of this section described a checkout 31 
 - **Even it out:** tries a few changes and shows the ones that feed the family through more of the year, with the chart before and after.
 - **Amounts per food** in place of ticks (ADR 0016).
 
+- **Choosing for the space** (19 Dec, `src/domain/choose.ts`): the first cut of §4 and §5 below, for counts only. Each next plant is the one that adds the most useful food, weighted by shop price, for the ground and the seasons it holds it; nothing past what's eaten or kept; a little over for failed sowings; trees only in tree spots. It feeds the growing summary and "Plan it for me" (ADR 0016). It does not yet run the pantry per step, place plants, or take a goal from the person.
+
 **Still missing, as far as that read shows:**
 
 | Today | Effect |

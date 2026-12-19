@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: your growing summary, and Plan it for me
+
+- **Your growing summary:** step 3 of getting started shows what your garden could give your family before you plant anything: about how much of the vegetables you eat, how many weeks have something to pick, roughly what it's worth a year at shop prices, a chart of the year, what we'd grow (best use of the space first) and what was left out and why.
+- **Chosen for your space:** what to grow is now picked for the beds and pots you actually have. A small garden gets herbs, salad leaves and tomatoes before potatoes and onions, never more of anything than you'd eat or keep, and a little over for sowings that fail. Fruit trees are only suggested for fruit tree spots, never a raised bed.
+- **Plan it for me:** one button on the summary lays out the whole year in your beds, exactly as the summary showed, and opens Grow on it. It never touches anything in the ground, ticked planted or placed by hand, and asks before replacing plantings that are only planned.
+
 ## Unreleased: getting started in four steps
 
 - **Getting started:** after the welcome questions, one page shows four steps in order, with what's done and what's next: about you and what you eat, your garden, your growing summary, and plan it. It replaces the "How would you like to start?" doors. Nothing is locked; each step opens and can be changed at any time. The same steps sit at the top of Start here, and Home leads to them, until you've planned something.

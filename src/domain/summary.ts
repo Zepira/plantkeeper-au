@@ -1,0 +1,112 @@
+import { wantsFromPlan } from './arrange';
+import type { Keeping } from './answers';
+import type { Household } from './checks';
+import type { Estimate } from './consumption';
+import type { ISODate } from './dates';
+import { type FamilyPicture, feedMyFamily } from './family';
+import type { Area, Garden } from './gardenMap';
+import type { Calibration } from './harvests';
+import type { PlaceInput } from './placing';
+import { clearPlanned, planYear } from './planYear';
+import type { Planting } from './plantings';
+import type { PlantRecord } from './schema';
+import { seasonsAhead } from './seasonPlan';
+import type { Climate } from './types';
+import { type Chosen, type Goal, chooseForSpace } from './choose';
+import type { Prices } from './value';
+import type { Where } from './whatYouNeed';
+
+/*
+ * The growing summary (ADR 0016, step 3): what this garden can give this family, worked out before anything is
+ * planted. It is a dry run of the planner: the plan is chosen for the garden's real space (choose.ts), fitted into the
+ * garden's real beds and pots for a year (planYear), and read back through Feed my family. Nothing is saved; the
+ * same result is what "Plan it" then puts in. Pure.
+ */
+
+export interface SummaryInput {
+  estimate: Estimate;
+  garden: Garden;
+  /** What's in the garden now. Plants in the ground, ticked planted or placed by hand are kept; the rest is replanned. */
+  plantings: Planting[];
+  records: Record<string, PlantRecord>;
+  climate: Climate;
+  household: Household;
+  today: ISODate;
+  keeping: Keeping;
+  sun?: PlaceInput['sun'];
+  calibration?: Record<string, Calibration>;
+  prices?: Prices;
+  goal?: Goal;
+}
+
+/** How much of what the family eats of a food the garden would give. */
+export type Verdict = 'most' | 'some' | 'a little' | 'none';
+export interface SummaryFood {
+  id: string;
+  /** Kg a year the family eats. */
+  needKg: number;
+  /** Kg a year the plan would grow (typical). */
+  grownKg: number;
+  /** Kg of the need met, fresh or from the store, freezer or jars (typical). */
+  coveredKg: number;
+  verdict: Verdict;
+  /** No yield figure yet, so nothing can be forecast for it. */
+  noFigure: boolean;
+}
+export interface GrowingSummary {
+  selected: string[];
+  counts: Record<string, number>;
+  plantings: Planting[];
+  /** Pots the plan adds to the garden's pot gardens. */
+  pots: Area[];
+  picture: FamilyPicture;
+  /** What was chosen for the space, best first, and what was left out and why. */
+  chosen: Chosen;
+  foods: SummaryFood[];
+  /** Share of the vegetables, and of the fruit, the family eats (bought foods included) that the plan covers. */
+  veg: { low: number; typical: number; high: number };
+  fruit: { low: number; typical: number; high: number };
+  /** Weeks of the year with something to pick. */
+  weeksPicking: number;
+  /** Kg with nowhere to go: more than can be eaten or kept. */
+  spareKg: number;
+  /** Plantings the plan would add. */
+  added: number;
+  /** Plantings only planned (not in the ground, ticked or placed by hand) that it would replace. */
+  replaced: number;
+}
+
+/** Pots, beds or both, from what the garden has. */
+export function whereOf(areas: Area[]): Where {
+  const pots = areas.some(a => a.kind === 'pot garden' || a.kind === 'pot' || a.kind === 'bag' || a.kind === 'box');
+  const beds = areas.some(a => a.kind === 'bed' || a.kind === 'plot');
+  return pots && beds ? 'mix' : pots ? 'pots' : 'beds';
+}
+
+export const verdictOf = (coveredKg: number, needKg: number): Verdict => {
+  const share = needKg > 0 ? coveredKg / needKg : 0;
+  return share >= 0.75 ? 'most' : share >= 0.25 ? 'some' : share > 0.02 ? 'a little' : 'none';
+};
+
+export function growingSummary(input: SummaryInput): GrowingSummary {
+  const { estimate, garden, records, climate, household, today, keeping } = input;
+  const areas = Object.values(garden.areas);
+  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none' });
+  const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
+  const year = planYear(
+    { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun },
+    wantsFromPlan(sized.selected, sized.counts), seasonsAhead(climate, today), today,
+  );
+  const picture = feedMyFamily({ estimate, plantings: year.plantings, records, climate, today, calibration: input.calibration, keeping });
+  const foods: SummaryFood[] = picture.foods.map(f => {
+    const grownKg = f.supply.typical.reduce((a, b) => a + b, 0);
+    return { id: f.id, needKg: f.needKg, grownKg, coveredKg: f.covered.typical, verdict: verdictOf(f.covered.typical, f.needKg), noFigure: !records[f.id]?.yield };
+  }).sort((a, b) => b.coveredKg - a.coveredKg || b.needKg - a.needKg);
+  return {
+    selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, foods,
+    veg: picture.coverage.veg, fruit: picture.coverage.fruit,
+    weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
+    spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
+    added: year.plantings.length - kept.length, replaced,
+  };
+}

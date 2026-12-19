@@ -189,7 +189,7 @@ const H = 180, PAD_L = 36, PAD_B = 22, PAD_T = 8;
 const KG_PER_L = 0.75;
 const STRIP_H = 40;
 
-function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: string) => string }) {
+export function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: string) => string }) {
   const [w, setW] = useState(0);
   const [sel, setSel] = useState<number | null>(null);
   const pantry = picture.foods.some(f => f.pantry);

@@ -1,0 +1,122 @@
+import React, { useState } from 'react';
+import { Text, View } from 'react-native';
+
+import type { GrowingSummary as Summary } from '../domain/summary';
+import { Chart } from './FeedFamily';
+import { Button, Card, Page, Unverified } from './kit';
+import { Confirm } from './Loading';
+import { T, text } from './theme';
+
+/*
+ * Your growing summary (ADR 0016, step 3): what this garden can give this family, worked out before anything is
+ * planted, and the one button that plans it (step 4). The plan shown is a dry run; nothing is saved until "Plan it
+ * for me".
+ */
+
+const kg = (v: number) => (v >= 10 ? Math.round(v).toString() : (Math.round(v * 10) / 10).toString());
+const WHY: Record<Summary['chosen']['left'][number]['why'], string> = {
+  'no room': 'No room this year',
+  'needs a tree spot': 'Trees: add a fruit tree spot on the map',
+  'needs the ground': 'Need a bed, not a pot',
+  'not this climate': 'Don\'t grow in your climate',
+};
+
+export function GrowingSummary(props: {
+  /** Null while there's nothing to work it out from: no garden yet, or no climate. */
+  summary: Summary | null;
+  nameOf: (id: string) => string;
+  /** "3 beds, about 8.6 m², for 4 people in 3178". */
+  about: string;
+  beginner: boolean;
+  onBack: () => void; onEat: () => void; onGarden: () => void;
+  /** Put the plan in: the plants, how many, and the year's plantings. */
+  onPlan: () => void;
+}) {
+  const s = props.summary;
+  const [asking, setAsking] = useState(false);
+  if (!s) {
+    return (
+      <Page title="Your growing summary" onBack={props.onBack} backLabel="Getting started">
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Add your garden first</Text>
+          <Text style={text.body}>Once you've said what beds or pots you have, we can show what they could give your family through the year.</Text>
+          <Button label="Add your garden" onPress={props.onGarden} />
+        </Card>
+      </Page>
+    );
+  }
+  const pct = (x: number) => Math.round(x * 100);
+  const worth = s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
+  const left = (Object.keys(WHY) as (keyof typeof WHY)[])
+    .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => props.nameOf(l.plantId))] as const).filter(([, ids]) => ids.length);
+  const plan = () => (s.replaced ? setAsking(true) : props.onPlan());
+  return (
+    <Page title="Your growing summary" onBack={props.onBack} backLabel="Getting started"
+      footer={<Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
+      <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
+      <Text style={text.muted}>{props.about}. Nothing is planted yet: this is the plan we'd make, and what it should give in an ordinary year.</Text>
+      <Unverified note="yields and prices are drafts" />
+
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+        <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small="of the vegetables you eat" />
+        <Tile big={`${s.weeksPicking} weeks`} small="with something to pick" />
+        {worth > 0 && <Tile big={`About $${Math.round(worth / 10) * 10}`} small="a year at shop prices" />}
+        <Tile big={`${s.chosen.selected.length} kinds`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
+      </View>
+
+      <Card>
+        <Text style={text.h2} accessibilityRole="header">Through the year</Text>
+        <Text style={text.small}>Each bar is a week: what you'd eat from the garden, against what you eat in all. The gap is what you'd still buy.</Text>
+        <Chart picture={s.picture} nameOf={props.nameOf} />
+      </Card>
+
+      <Card>
+        <Text style={text.h2} accessibilityRole="header">What we'd grow, best use of the space first</Text>
+        <Text style={text.small}>Chosen for what it saves and how much it gives for the ground and the time it takes, and never more than you'd eat or keep.</Text>
+        {s.chosen.choices.map(c => (
+          <View key={c.plantId} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
+            <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
+            <Text style={[text.body, { width: 64, textAlign: 'right' }]}>{c.count} at a time</Text>
+            <Text style={[text.small, { width: 150, textAlign: 'right' }]}>
+              {c.usefulKg > 0 ? `about ${kg(c.usefulKg)} kg a year` : 'no yield figure yet'}{c.aud ? `, $${c.aud}` : ''}
+            </Text>
+          </View>
+        ))}
+        {!s.chosen.choices.length && <Text style={text.muted}>Nothing you eat can go in this space right now.</Text>}
+      </Card>
+
+      {left.length > 0 && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Left out, and why</Text>
+          {left.map(([why, names]) => (
+            <View key={why} style={{ gap: 2 }}>
+              <Text style={text.strong}>{WHY[why]}</Text>
+              <Text style={text.body}>{names.join(', ')}.</Text>
+            </View>
+          ))}
+          <Text style={text.small}>Cheap, bulky foods (potatoes, onions, pumpkin) are the first to be left out of a small garden: they cost little to buy and take a lot of ground.</Text>
+        </Card>
+      )}
+
+      {s.spareKg > 5 && <Text style={text.small}>About {kg(s.spareKg)} kg would be more than you'd eat or keep in a good year: some to share. Plans allow a little over for sowings that fail.</Text>}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change what we eat" onPress={props.onEat} /></View>
+        <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change the garden" onPress={props.onGarden} /></View>
+      </View>
+      {asking && (
+        <Confirm title="Plan the year again?" go="Plan it" cancel="Keep my plan" onGo={() => { setAsking(false); props.onPlan(); }} onCancel={() => setAsking(false)}>
+          {`This replaces the ${s.replaced} planting${s.replaced === 1 ? '' : 's'} that ${s.replaced === 1 ? 'is' : 'are'} only planned. Anything in the ground, ticked planted or placed by hand stays.`}
+        </Confirm>
+      )}
+    </Page>
+  );
+}
+
+function Tile({ big, small }: { big: string; small: string }) {
+  return (
+    <View style={{ flexGrow: 1, flexBasis: 150, backgroundColor: T.card, borderRadius: 20, padding: 16, gap: 2 }}>
+      <Text style={text.h2}>{big}</Text>
+      <Text style={text.small}>{small}</Text>
+    </View>
+  );
+}

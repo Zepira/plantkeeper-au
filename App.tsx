@@ -23,6 +23,8 @@ import { feedMyFamily, feedbackDue, gapExtras, tooMuch } from './src/domain/fami
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, areaM2, gardenFromPlan, isPlanting, layoutInputFor, newId, quickBeds } from './src/domain/gardenMap';
 import { journey } from './src/domain/journey';
+import { growingSummary } from './src/domain/summary';
+import { GrowingSummary } from './src/ui/GrowingSummary';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
 import { type Planting, footprints, heightOf, inGround, inGroundOn, overlapsInTime } from './src/domain/plantings';
 import { plantedByJob } from './src/domain/planner';
@@ -74,7 +76,7 @@ import { fillGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
 import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need' | 'doors';
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need' | 'doors' | 'summary';
 interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
 // The browser tab's title (Expo's web build takes the project slug otherwise).
 if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'PlantKeeper';
@@ -604,6 +606,12 @@ export default function App() {
     }
   };
 
+  // The growing summary (ADR 0016): a dry run of the plan for this garden, worked out only while its page is open.
+  const summaryOpen = plan.view === 'summary';
+  const summary = useMemo(() => (summaryOpen && climate && current && plantingAreas.length ? growingSummary({
+    estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
+    today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {},
+  }) : null), [summaryOpen, climate, current, plantingAreas.length, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices]);
   if (fontsLoaded && ready && firebaseReady && !user) {
     return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></View>;
   }
@@ -615,7 +623,7 @@ export default function App() {
   const bedsWanted = bedsRows.reduce((n, r) => n + r.wanted, 0), bedsPlaced = bedsRows.reduce((n, r) => n + Math.min(r.placed, r.wanted), 0);
   const bedsLine = !bedsWanted ? 'Choose some plants first.' : bedsPlaced >= bedsWanted ? 'Everything on your list is in a bed.' : `${bedsPlaced} of ${bedsWanted} on your list ${bedsPlaced === 1 ? 'is' : 'are'} in a bed.`;
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { need: 'plan', shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { need: 'plan', shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', summary: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -651,6 +659,18 @@ export default function App() {
           } : undefined}
           place={g.id === current?.id ? mapPlace : undefined} />
   );
+  const planFromSummary = () => {
+    if (!summary || !current) return;
+    const foods = new Set(family.estimate.foods.map(f => f.id));
+    // Plants in the plan that aren't foods (flowers) stay; the foods are the ones chosen for this space, best first.
+    setPlan(p => {
+      const keep = p.selected.filter(id => !foods.has(id));
+      return { ...p, selected: [...keep, ...summary.selected], counts: { ...Object.fromEntries(keep.filter(id => p.counts[id] != null).map(id => [id, p.counts[id]])), ...summary.counts }, view: 'plan' };
+    });
+    // A new plan isn't confirmed yet (Home asks), and any pots it needs join the garden.
+    if (summary.pots.length || current.confirmedOn) saveGarden({ ...current, confirmedOn: undefined, areas: { ...current.areas, ...Object.fromEntries(summary.pots.map(a => [a.id, a])) } });
+    changePlantings(current.id, summary.plantings);
+  };
   // Getting started (ADR 0016): the four steps, what's done and what's next.
   const steps = journey({
     postcode: !!climate,
@@ -668,7 +688,7 @@ export default function App() {
       }}
       onEat={() => go(steps.steps[0].done ? 'settings' : 'welcome')}
       onMap={() => go(current ? 'map' : 'gardens')} onNeed={() => go('need')}
-      onSummary={() => { setSeenSummary(true); go('family'); }} onPlan={() => go('plan')}
+      onSummary={() => { setSeenSummary(true); go('summary'); }} onPlan={() => go(gardenPlantings.length ? 'plan' : 'summary')}
       onMakeBeds={(count, w, l) => {
         const g: Garden = current ?? { id: newId('garden', gardens.map(x => x.id)), name: 'My garden', postcode: plan.postcode, northDeg: 0, areas: {} };
         const beds = quickBeds(count, w, l, Object.values(g.areas));
@@ -684,6 +704,11 @@ export default function App() {
     case 'welcome':
       screen = <Welcome answers={answers} set={setAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'doors' }))} />;
+      break;
+    case 'summary':
+      screen = <GrowingSummary summary={summary} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
+        about={`${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
+        onBack={() => go('doors')} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary} />;
       break;
     case 'doors':
       screen = <GettingStartedPage onLater={() => go('start')}>{gettingStarted}</GettingStartedPage>;

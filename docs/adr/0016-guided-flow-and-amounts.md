@@ -1,6 +1,6 @@
 # ADR 0016: A guided four-step journey, with amounts in place of ticks
 
-- **Status:** direction accepted, 19 Dec 2026 (Alana's brief). **Step 1 and the checklist with quick-start beds are built**; the summary page and "Plan it for me" are not. Points marked **open** need her answer before their step is built.
+- **Status:** direction accepted, 19 Dec 2026 (Alana's brief). **All four steps are built in a first form** (19 Dec 2026). Points marked **open** still need her answer; what's left is listed under each step.
 - **Changes:** PLAN §6 (Feed my family), UX-PLAN (welcome, Start here, Grow), ADR 0006 (how need is worked out), ADR 0013 (Grow's suggestions). **Follows:** ADR 0015 (the pantry), `docs/PLANNER-MODEL.md`, `docs/CONSUMPTION-MODEL.md`, `docs/PANTRY-MODEL.md`.
 
 ## Context
@@ -41,21 +41,23 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 - The Garden page as it is (draw, trace or find my plot), plus a **quick start**: "How many beds, and how big?" makes a row of equal beds in one go, and "How many pots?" does the same for a pot garden. The sun map prompt comes straight after, since the planner needs sun hours.
 - A person with no garden yet can skip to step 3 and be told how much space their answers need (today's "Tell me what I need").
 
-### Step 3. Our growing summary
+### Step 3. Our growing summary (built 19 Dec 2026)
 
-- One page before anything is planted: **what this garden can give this family.**
-  - the year chart from Feed my family (need line, with what the space could supply);
-  - by food: how much we eat, how much this garden can reasonably grow, and "grow", "grow some" or "cheaper to buy";
-  - the headline numbers from the planner model: share of need, A$ saved, weeks with something to pick.
-- **They can change things here:** an amount, drop a food, pin "we must have tomatoes", the goal (save the most, feed us, a bit of everything), time a week. The numbers update.
-- **Open:** "the growing summary graph we already have" is read here as the Feed my family year chart. If it meant the kg-a-year list on Start here, or What you need's plant counts, the page keeps its shape and swaps the main picture.
+- One page before anything is planted: **what this garden can give this family.** It is a dry run of the plan, worked out while the page is open and saved nowhere (`src/domain/summary.ts`, `src/ui/GrowingSummary.tsx`):
+  1. **what to grow is chosen for the space** (`src/domain/choose.ts`, the first cut of the planner model): each next plant is the one that adds the most for the ground and the seasons it holds it, counting only food the family will eat or keep, weighted by shop price. Trees go only in fruit tree spots, never a raised bed;
+  2. Plan my year's engine fits that into the real beds and pots for four seasons;
+  3. Feed my family reads the result back.
+- **It shows:** four headline figures (share of the vegetables you eat, weeks with something to pick, about what it's worth a year at shop prices, how many kinds in how much space); the year chart from Feed my family; what would be grown, best use of the space first, with how many at a time, kg and dollars a year; and what was left out, by reason (no room, needs a tree spot, needs the ground, doesn't grow here).
+- **They can change things from here:** "Change what we eat" and "Change the garden"; the page works itself out again on return.
+- **Not built yet:** the goal (save the most, feed us, a bit of everything: the chooser takes one, set to lean to money, 0.7 to 0.3, until it's a question), time a week, and pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
+- **Open (answered by building it):** "the growing summary graph we already have" was read as the Feed my family year chart.
 
-### Step 4. Plan it for me
+### Step 4. Plan it for me (built 19 Dec 2026, on today's placing engine)
 
-- **One button** that runs the planner (`docs/PLANNER-MODEL.md` §5) and lays out the whole year: what goes in which bed, when, what follows it. It shows the plan on Grow as planned (not planted) plantings, with the reason for each and Undo.
-- It replaces Fill my garden, Plan my year, Fill my beds and Make my garden, and takes in auto-calculate and Even it out. Auto-arrange for one bed stays.
-- After the first plan, the same button is "Re-plan around my changes". **It never changes anything without being asked**, and never moves a planting the person placed or ticked as planted.
-- Home then runs the plan month by month, as now.
+- **One button** on the summary page puts in exactly what the summary showed: the plan's plants and counts, the year's plantings as planned (not planted), and any pots it needs. It opens Grow on the result. The garden's plan is marked unconfirmed, so Home asks before giving jobs.
+- **It never changes anything without being asked**, and never touches a plant that is in the ground, ticked planted or placed by hand. If plantings that are only planned would be replaced, it says how many and asks first.
+- Plants in the plan that aren't foods (flowers) stay.
+- **Not done:** Fill my garden, Plan my year, Fill my beds and Make my garden are still there beside it; they come out once this has been lived with. No Undo on the button itself (Plan my year again, or the planner's own Undo, after). Reasons per plant and "Re-plan around my changes" wait for the planner's score.
 
 ## Order of work
 
@@ -63,11 +65,11 @@ Each step ships by itself and leaves the app working.
 
 1. **Done, 19 Dec 2026: amounts in place of ticks.** (The need-line check was already done on 18 Dec: no counting fault.)
 2. **Done, 19 Dec 2026: the checklist and the quick-start beds.** The doors are gone. Left for later: a pot quick start and the sun-map prompt.
-3. **The summary page**, from Feed my family's chart and numbers.
-4. **"Plan it for me"**: one button over what exists (auto-calculate for the counts, Plan my year for the beds, Even it out for the gluts), in place of the separate ones.
-5. **Plant data** for the planner: one yield basis, bed days, unit weights, prices.
-6. **The planner's score, then its greedy fill** (`docs/PLANNER-MODEL.md`), swapped in behind the same button.
-7. Pins, reasons, the what-if sliders, cards for trees and hens.
+3. **Done, 19 Dec 2026: the summary page**, as a dry run.
+4. **Done, 19 Dec 2026: "Plan it for me"**, with a first cut of choosing for the space (value for the ground and the seasons, capped by what's useful). The older buttons remain for now.
+5. **Plant data** for the planner: one yield basis, bed days, unit weights, prices. The summary makes the gaps visible (carrot's yield, lettuce by the head).
+6. **The planner's score and placing by it** (`docs/PLANNER-MODEL.md`): the chooser sets counts, but where and when is still today's engine, so a spring glut can still appear. Then retire the older buttons.
+7. The goal question, pins, reasons, the what-if sliders, cards for trees and hens.
 
 ## Consequences
 

@@ -40,7 +40,7 @@ const LINE: Record<StepId, string> = {
   eat: 'Your postcode, who\'s at home and roughly how much of each food you eat. Our estimates are filled in, so it\'s quick.',
   garden: 'The beds and pots you have, at their real size. Make a quick start or draw them on the map.',
   summary: 'What this garden can give your family through the year, before you plant anything.',
-  plan: 'Lay out the year: what goes in which bed, when, and what follows it.',
+  plan: 'One button lays out the year from your summary: what goes in which bed, when, and what follows it.',
 };
 
 export function GettingStarted(props: GettingStartedProps) {
@@ -76,7 +76,7 @@ export function GettingStarted(props: GettingStartedProps) {
       </View>
     ),
     summary: <Button label="See your growing summary" kind={journey.next === 'summary' ? 'go' : 'quiet'} onPress={props.onSummary} />,
-    plan: <Button label={journey.complete ? 'Open your plan' : 'Plan my year'} kind={journey.next === 'plan' ? 'go' : 'quiet'} onPress={props.onPlan} />,
+    plan: <Button label={journey.complete ? 'Open your plan' : 'Plan it for me'} kind={journey.next === 'plan' ? 'go' : 'quiet'} onPress={props.onPlan} />,
   };
 
   return (
