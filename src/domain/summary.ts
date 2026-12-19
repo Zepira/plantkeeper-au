@@ -85,6 +85,11 @@ export interface GrowingSummary {
   weeksPicking: number;
   /** Empty weeks at the start, waiting for the first harvest (not a gap in the year: the plan starts from nothing). */
   weeksToFirstPick: number;
+  /**
+   * With no cool spot (R42): the staples the family eats that keep only weeks without one, and those that keep anyway.
+   * Null when they have somewhere cool.
+   */
+  noCoolSpot: { shortKeepers: string[]; keepAnyway: string[] } | null;
   /** Kg with nowhere to go: more than can be eaten or kept. */
   spareKg: number;
   /** Plantings the plan would add. */
@@ -97,6 +102,8 @@ export interface GrowingSummary {
 
 /** A crop picked for this many weeks or fewer comes and goes fast: worth sowing in turns even when it's a glut crop. */
 export const SHORT_PICK_WEEKS = 6;
+/** R42: without a cool spot, potatoes and onions keep only weeks; pumpkin and sweet potato keep in an ordinary room. */
+export const NEED_COOL = ['potato', 'onion'], KEEP_ANYWAY = ['pumpkin', 'sweet-potato'];
 
 /**
  * Sown a little and often (knowledge base rule R9), when the plan has two or more growing at a time: crops picked
@@ -181,6 +188,10 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
     weeksPicking: picture.weeks.filter(picking).length,
     weeksToFirstPick: Math.max(0, picture.weeks.findIndex(picking)),
+    noCoolSpot: keeping.coolSpot === 'none' ? {
+      shortKeepers: NEED_COOL.filter(id => estimate.foods.some(f => f.id === id)),
+      keepAnyway: KEEP_ANYWAY.filter(id => estimate.foods.some(f => f.id === id)),
+    } : null,
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
     added: year.plantings.length - kept.length, replaced, byHand,
   };

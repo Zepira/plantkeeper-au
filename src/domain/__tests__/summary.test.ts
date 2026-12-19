@@ -95,6 +95,14 @@ describe('the growing summary (ADR 0016)', () => {
     expect(small.weeksToFirstPick).toBeLessThan(10);
     expect(small.weeksPicking + small.weeksToFirstPick).toBe(small.picture.weeks.length);
   });
+  it('with no cool spot, says potatoes and onions keep only weeks and names what keeps anyway (R42)', () => {
+    expect(small.noCoolSpot).toBeNull();
+    const none = growingSummary({
+      estimate, garden: garden(2), plantings: [], records, climate: MELB, household: { experience: 'none', pets: [], children: false }, today, keeping: Keeping.parse({ coolSpot: 'none' }),
+    });
+    expect(none.noCoolSpot!.shortKeepers).toEqual(expect.arrayContaining(['potato', 'onion']));
+    expect(none.noCoolSpot!.keepAnyway).toContain('pumpkin');
+  });
   it('gives the same plan twice', () => {
     expect(run(2).plantings).toEqual(small.plantings);
   });

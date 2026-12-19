@@ -376,7 +376,7 @@ _Alana's suggestion. Five videos from the More Than Farmers channel, transcripts
 **Rules these add** (numbered on from Part B)
 
 - **R41.** Suggest ways of keeping a food in order of work: cure and shelve, then fridge, then dry, then freeze, then bottle. Never suggest bottling a food that keeps dry or cured.
-- **R42.** With no cool spot and no spare fridge, the storage crops to plan are pumpkin, sweet potato and dry beans; say that potatoes and onions will keep only weeks.
+- **R42.** With no cool spot and no spare fridge, the storage crops to plan are pumpkin, sweet potato and dry beans; say that potatoes and onions will keep only weeks. *(Built 19 Dec 2026: the summary's no-cool-spot note; the chooser already sizes by what keeps.)*
 - **R43.** A tomato glut in a busy week: freeze whole now, bottle later. Count it against freezer space until then.
 - **R44.** Stored crops get jobs on Home: cure (onions four weeks, sweet potatoes three to four), check the store every few weeks, eat small and damaged ones first, rub sprouts off potatoes kept above about 5 °C. *(Built 19 Dec 2026 in `care.ts`: cure and look-over jobs for crops with a cool, dry store, every three weeks; R45's "keep them apart" is in the onion and potato jobs.)*
 - **R45.** Onions and potatoes are never put in the same store.

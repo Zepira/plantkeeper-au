@@ -8,6 +8,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: flowers for the bees
 
+- **No cool spot:** if you said you have nowhere cool to keep food, the growing summary says potatoes and onions will keep only a few weeks (so the plan grows only what you'll eat in that time) and that pumpkin and sweet potato keep for months in an ordinary room.
 - **The first weeks explained:** "46 weeks with something to pick" now says when that's every week once the first crops are ready, after about the first six. The missing weeks are the wait for the first harvest, not a gap in the year.
 - **Herbs dry:** parsley, basil, thyme, mint, dill, coriander and rosemary now say they keep dried for cooking, about 6 to 12 months (drafts), instead of "best picked as you need it". Oregano, sage and chives still have no drying figures.
 - **Ranges, not promises:** the growing summary now gives how much of your vegetables the garden covers and what it's worth as a range for a poor and a good year ("13 to 24%", "$250 to $300"), since yields vary a lot.

@@ -215,6 +215,12 @@ export function GrowingSummary(props: {
         )}
       </Card>
 
+      {s.noCoolSpot && s.noCoolSpot.shortKeepers.length > 0 && (
+        <Text style={text.small}>
+          You said you have nowhere cool to keep food, so {s.noCoolSpot.shortKeepers.map(id => props.nameOf(id).toLowerCase()).join(' and ')} will keep only a few weeks after picking, and the plan grows only what you'll eat in that time.
+          {s.noCoolSpot.keepAnyway.length > 0 ? ` ${s.noCoolSpot.keepAnyway.map(props.nameOf).join(' and ')} keep for months in an ordinary room.` : ''}
+        </Text>
+      )}
       {left.length > 0 && (
         <Card>
           <Text style={text.h2} accessibilityRole="header">Left out, and why</Text>
