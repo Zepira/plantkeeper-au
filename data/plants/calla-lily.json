@@ -1,0 +1,425 @@
+{
+  "id": "calla-lily",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Calla lily",
+      "aliases": [
+        "Coloured calla",
+        "Golden calla",
+        "Pink calla",
+        "Zantedeschia hybrids"
+      ]
+    },
+    "latin": "Zantedeschia hybrids (Z. elliottiana, Z. rehmannii)",
+    "family": "Araceae",
+    "kind": "bulb",
+    "colour": "#E3A33A",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "tuber",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant rhizomes eyes up, tops just covered, once frosts are over; water only once shoots show."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Cut rhizomes into pieces that each have a bud, as growth starts; they may take a year to flower."
+      }
+    ],
+    "beginnerMethod": "tuber"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 30
+    },
+    "squares": 1.0,
+    "heightCm": [
+      30,
+      75
+    ],
+    "spreadCm": [
+      30,
+      45
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 32,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a balanced liquid feed until the flowers fade.",
+      "why": "Feeds the flowers and next year's rhizome.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Pull each spent flower stem out at its base, and keep doing it while it flowers.",
+      "why": "Brings more flower stems.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 4
+      },
+      "howTo": "As the leaves yellow and die down after flowering, cut them off at ground level and stop watering.",
+      "why": "It's going to rest; wet soil now rots the rhizome.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Keep it dry while it rests. Where frosts come, lift the rhizomes, dry them and store them somewhere cool and dark, or move the pot under cover.",
+      "why": "Frost kills it.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "early",
+        "fromYear": 3
+      },
+      "howTo": "When a clump gets crowded, cut the rhizomes into pieces with a bud each and replant.",
+      "why": "Crowded clumps flower less.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Pulling spent stems out at the base brings more flowers."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "howFar": "to the ground",
+      "why": "Once the leaves yellow after flowering: it rests through winter and comes back in spring."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It grows from rhizomes: divide them instead."
+    },
+    "dont": [
+      {
+        "what": "Don't water it while it's resting.",
+        "why": "The rhizome rots in wet soil."
+      },
+      {
+        "what": "Don't leave it in the ground where frosts come.",
+        "why": "Frost kills it."
+      },
+      {
+        "what": "Don't let it stand in water.",
+        "why": "Unlike the white arum lily, it rots in wet ground."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (eaten)",
+      "sap (skin and eyes)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Poisonous if eaten."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in pots: bright summer flowers, then a dry winter rest.",
+    "mistakes": [
+      "Watering through winter.",
+      "Leaving it out in frost."
+    ],
+    "firstYear": "Plant rhizomes once frosts are over, feed while it flowers, then let it dry off and rest."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#4C7A3C"
+      ],
+      "texture": "bold",
+      "variegated": true
+    },
+    "flowers": {
+      "colours": [
+        "#E3A33A",
+        "#D9709A",
+        "#7A2E4A"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Soft rot",
+      "kind": "disease",
+      "signs": "The rhizome turns soft and smells foul; yellow kinds are most prone.",
+      "fix": "Dig out and bin rotten rhizomes.",
+      "prevent": "Don't damage the rhizomes, and don't overwater."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Holes in young leaves.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Mottled, streaked or twisted leaves.",
+      "fix": "Bin the plant.",
+      "prevent": "Start from clean rhizomes and control aphids and thrips."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/zantedeschia/9441606",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19191/zantedeschia-elliottiana/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19193/zantedeschia-rehmannii/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19191/zantedeschia-elliottiana/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19193/zantedeschia-rehmannii/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/summer-flowering-bulbs/9944194",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19193/zantedeschia-rehmannii/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19191/zantedeschia-elliottiana/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19191/zantedeschia-elliottiana/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19193/zantedeschia-rehmannii/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/19191/zantedeschia-elliottiana/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/impact_white_arum_lily-2.html",
+          "checked": "2026-12-19",
+          "note": "Impact assessment page, not the salt-tolerant plants page the registry names."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calla-lily",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/summer-flowering-bulbs/9944194",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/zantedeschia/9441606",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "uc-ipm",
+          "url": "https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/calla",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/zantedeschia/9441606",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Frost conflicts: RHS rates Z. elliottiana H1C and says below about 5 C can kill coloured callas; Gardening Australia says Z. elliottiana takes moderate frost. RHS is used (tender). Not listed as a weed on any page read (Weeds Australia: garden callas other than Z. aethiopica cultivars aren't known to escape). ASPCA's calla page is for Z. aethiopica; the genus shares its calcium oxalate. Lifespan, root depth, pot size, pH, climate rules, divide interval and the care timings are Claude's estimates."
+  }
+}

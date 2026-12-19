@@ -1,0 +1,377 @@
+{
+  "id": "native-ginger",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Native ginger",
+      "aliases": [
+        "Alpinia caerulea",
+        "Blue ginger",
+        "Australian ginger"
+      ]
+    },
+    "latin": "Alpinia caerulea",
+    "family": "Zingiberaceae",
+    "kind": "perennial",
+    "colour": "#3F6B3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant a piece of rhizome with a shoot or two; it settles in much faster than seed."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Seed comes up readily but takes about three years to make a mature clump."
+      }
+    ],
+    "beginnerMethod": "division"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 9.0,
+    "heightCm": [
+      150,
+      300
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 0,
+    "water": "high",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 34,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells, more while it settles in.",
+      "why": "A rainforest plant: it looks its best in moist soil.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Spread a thick layer of leafy mulch or compost over the roots.",
+      "why": "Keeps the soil moist and rich, like a forest floor.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Scatter a native plant fertiliser now and then while it grows.",
+      "why": "An occasional feed keeps the leaves lush.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Cut stems that have flowered (about two years old) off at the ground. To renew a tired old clump, cut the whole lot to the ground.",
+      "why": "Old canes look burnt and untidy; new shoots replace them fast.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "early",
+        "fromYear": 3
+      },
+      "howTo": "Dig up a big clump, cut the rhizome into three or four pieces, each with shoots, and replant them.",
+      "why": "The easy way to get more plants.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Leave the spent flowers: they turn into the bright blue fruit, which is part of the show and edible."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Cut each stem out at the base once it has flowered; an old clump can go right to the ground and regrow.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It grows from rhizomes: divide a clump instead."
+    },
+    "dont": [
+      {
+        "what": "Don't cut the old growth in winter where you get frost.",
+        "why": "It shields the new shoots; wait until the coldest weather has passed."
+      },
+      {
+        "what": "Don't plant it in full sun or an exposed, windy spot.",
+        "why": "Hot sun and frost burn the leaves, and tall stems blow over."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "The young shoots, rhizome and fruit are bush food; no known risk."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in a moist, shady spot; it only needs old stems cut out.",
+    "mistakes": [
+      "Planting it in hot sun.",
+      "Leaving flowered stems to go brown and untidy."
+    ],
+    "firstYear": "Plant in part to full shade in rich, moist soil, mulch well and water through dry spells."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#3F6B3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F3F0E2"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": false
+    },
+    "fruitDisplay": {
+      "colour": "#2F5FA8",
+      "seasons": [
+        "autumn",
+        "winter"
+      ]
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Ginger shoot borer",
+      "kind": "pest",
+      "signs": "Shoots wilt and die; the inside of the stem is eaten out, and it may not flower.",
+      "fix": "Cut affected stems off at the base and bin them."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-herbs/9432738",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-herbs/9432738",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-herbs/9432738",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-herbs/9432738",
+          "checked": "2026-12-19",
+          "note": "Prune and divide in late autumn (Sydney)."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-herbs/9432738",
+          "checked": "2026-12-19",
+          "note": "Edible parts."
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/alpinia-caerulea/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Cut-back timing: APS NSW says renew old clumps in spring and Gardening Australia (Sydney) prunes and divides in late autumn; early spring was chosen because old growth protects new shoots from frost. Flower season (spring to summer) and fruit season, lifespan, spacing, root depth, pot size, pH, climate rules, growth rate and sunHoursMin are Claude's estimates. Pets: not on the ASPCA lists, so unknown. The fruit colour gives the plant its name (APS NSW)."
+  }
+}

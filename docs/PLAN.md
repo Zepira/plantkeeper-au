@@ -15,7 +15,9 @@ Three jobs, in order:
 
 **Who for:** beginners first, without making experienced growers wade through basics. Australian, metric, local seasons and pests.
 
-**Not (for now):** ornamentals and lawn care; commercial growing; meal planning (future, §8).
+**Not (for now):** planning ornamentals, and lawn care; commercial growing; meal planning (future, §8).
+
+_Caring for the whole garden (ADR 0017, 19 Dec 2026): PlantKeeper now also cares for the ornamentals, natives and fruit people already have (jobs such as pruning, deadheading, cutting back and taking cuttings, and care at a glance), on the phone first. It still plans only food. Steps: `docs/GARDEN-CARE-PLAN.md`._
 
 _Shared catalogue (ADR 0008, 13 Dec 2026): PlantKeeper still doesn't plan ornamentals, but its plant catalogue now also holds them, with an optional `look` group, for Alana's sister app, a 3D garden bed planner that reads the built catalogue._
 
@@ -183,6 +185,7 @@ In the original artifact, the auto-layout and dates come from thin plant data, a
 | M5 | Harvest log and yields | Per-crop yield table (verified); forecasts with ranges; quick harvest entry; personal calibration. |
 | M6 | Feed my family | Household setup; need vs forecast chart; suggestions; coverage headline. |
 | M7 | Native apps and launch | iOS and Android builds, store listings, monetisation decided (ADR), plant data verified. |
+| G1–G6 | Garden care (ADR 0017) | Ornamentals, natives and fruit people already have get care at a glance and jobs on the phone; steps in `docs/GARDEN-CARE-PLAN.md`. |
 | Later | Meal plan, diagnosis, weather, varieties, community yields | §8 |
 
 The plant database makes or breaks the app, so D1 comes before the UI work. M1–M2 are the biggest UI work; M5–M6 depend on the yield table, which D1 starts. Data quality is reviewed monthly from `docs/DATA-COVERAGE.md`, `docs/DATA-GAPS.md` and `docs/DATA-WATCH.md` in the repo.

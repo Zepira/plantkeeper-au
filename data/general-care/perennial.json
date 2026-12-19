@@ -1,0 +1,159 @@
+{
+  "kind": "perennial",
+  "name": "Perennials",
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "While it's flowering, snip faded flowers back to the next bud or leaf. Leave seed heads you want for birds.",
+      "why": "Brings more flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "early"
+      },
+      "howTo": "Once it has died down, cut the old stems to just above the crown. Evergreen perennials only lose their dead leaves; frost-tender ones keep their old stems until the frosts are over.",
+      "why": "Clears the way for new shoots.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Many root from soft new shoots 5 to 10 cm long; or divide the clump instead.",
+      "why": "An easy way to get more plants.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "softwood"
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "mid",
+        "fromYear": 3
+      },
+      "howTo": "Every 3 or 4 years, lift the clump and split it into pieces with healthy roots and shoots; replant into soil with compost.",
+      "why": "Old clumps die out in the middle.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Spread an organic fertiliser over the bed.",
+      "why": "Feeds the new season's growth.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snipping faded flowers keeps most perennials flowering."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "howFar": "to the ground",
+      "why": "Once it dies down; evergreen ones only lose dead leaves."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Many root from soft shoots, but dividing is easier."
+    },
+    "dont": [
+      {
+        "what": "Don't cut an evergreen perennial to the ground.",
+        "why": "It doesn't die down; take off only dead leaves."
+      },
+      {
+        "what": "Don't plant the crown too deep.",
+        "why": "It rots."
+      },
+      {
+        "what": "Don't let the roots dry out while you divide it.",
+        "why": "The pieces struggle to re-establish."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "deciduous": false,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      30,
+      80
+    ],
+    "spacingCm": 40,
+    "rootDepthCm": 30,
+    "sun": "full",
+    "water": "medium",
+    "frost": "half-hardy",
+    "start": "seedling"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=129",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=362",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/perennial-border-maintenance/9431858",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-perennials/9424028",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/divide-and-conquer/12076100",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/propagation/techniques",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. Sizes, sun and water defaults are Claude's guesses."
+  }
+}

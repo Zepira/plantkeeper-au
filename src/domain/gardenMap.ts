@@ -93,6 +93,21 @@ export const Site = z.object({
 });
 export type Site = z.infer<typeof Site>;
 
+/**
+ * A place in the garden that isn't drawn (ADR 0017, G4): "front bed", "pots by the door". Plants can go in a place
+ * without a map. Places live in the garden document beside the areas (a planting's areaId may name either), but they
+ * have no shape, so nothing that works on the drawing sees them.
+ */
+export const Place = z.object({
+  id: z.string().regex(/^place-[a-z0-9-]{1,34}$/),
+  name: z.string().min(1).max(40),
+  /** The plants here are in pots. */
+  pots: z.boolean().optional(),
+  sunHours: z.number().min(0).max(14).optional(),
+  notes: z.string().max(200).optional(),
+}).strict();
+export type Place = z.infer<typeof Place>;
+
 export const Garden = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   name: z.string().min(1).max(60),
@@ -100,6 +115,8 @@ export const Garden = z.object({
   /** Degrees the map's "up" is turned from true north (0 = north up). */
   northDeg: z.number().min(-180).max(180).default(0),
   areas: z.record(z.string(), Area).default({}),
+  /** Places that aren't drawn (G4): plants can be added to one without a map. */
+  places: z.record(z.string(), Place).optional(),
   /** A plan or photo of the plot to trace over (optional). */
   plan: PlanImage.optional(),
   /** Where it is, for the aerial photo (optional). */

@@ -51,6 +51,12 @@ export function seasonsOf(c: Climate): Seasons {
   return out;
 }
 
+/** How many weeks a part of a season lasts (the whole season when no part is given): late takes what's left. */
+export function partWeeks(s: Span, part?: 'early' | 'mid' | 'late'): number {
+  const third = Math.floor(len(s) / 3);
+  return !part ? len(s) : part === 'late' ? len(s) - 2 * third : third;
+}
+
 /** The week a part of a season starts: early = its start, mid = a third in, late = two thirds in. */
 export function partStart(s: Span, part?: 'early' | 'mid' | 'late'): number {
   const third = Math.floor(len(s) / 3);

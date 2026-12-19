@@ -7,7 +7,7 @@ const expoConfig = require('eslint-config-expo/flat');
 /** Firebase JS SDK. An anchored regex, not a gitignore-style group (studio LEARNINGS L-B20). */
 const firebasePatterns = [
   {
-    regex: '^(firebase|@firebase|firebase-admin)(/.*)?$',
+    regex: '^(firebase|@firebase|firebase-admin|@react-native-google-signin)(/.*)?$',
     message: 'Use the repository from src/data/backend; only src/data/firestore/ imports Firebase (LEARNINGS L-F3).',
   },
 ];

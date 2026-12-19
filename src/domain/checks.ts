@@ -54,7 +54,7 @@ export function underCover(c: Climate): Climate {
 const METHOD_WORDS: Record<StartMethodId, string> = {
   'direct seed': 'sown straight into the ground', 'punnet seed': 'sown in punnets', seedling: 'planted as a seedling',
   crown: 'planted as a crown', tuber: 'planted as a tuber', cutting: 'grown from a cutting', 'grafted tree': 'planted as a grafted tree',
-  division: 'grown from a division', runner: 'grown from a runner',
+  division: 'grown from a division', runner: 'grown from a runner', bulb: 'planted as a bulb',
 };
 const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const lower = (r: PlantRecord) => r.identity.names.au.toLowerCase();

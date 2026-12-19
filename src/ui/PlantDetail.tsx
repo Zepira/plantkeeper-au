@@ -26,7 +26,7 @@ const EVIDENCE: Record<Evidence, string> = {
 const STAGE: Record<string, string> = {
   sowing: 'sowing', transplant: 'planting out', planting: 'planting', flowering: 'flowering starts', 'first pick': 'the first pick', 'last pick': 'the last pick',
 };
-const SPAN: Record<string, string> = { growing: 'while it grows', picking: 'while you\'re picking', 'whole life': 'all year' };
+const SPAN: Record<string, string> = { growing: 'while it grows', picking: 'while you\'re picking', 'whole life': 'all year', flowering: 'while it flowers' };
 const EVENT: Record<string, string> = {
   dormant: 'when it goes dormant', 'before first frost': 'before the first frost', 'after last frost': 'after the last frost',
   'hottest weeks': 'in the hottest weeks', 'coolest weeks': 'in the coolest weeks', 'before the wet': 'before the wet season',
@@ -39,6 +39,7 @@ export function whenWords(w: When): string {
   if ('every' in w) return `every ${w.every === 1 ? '' : `${w.every} `}${w.every === 1 ? w.unit.replace(/s$/, '') : w.unit} ${SPAN[w.during]}`;
   if ('everyYears' in w) return `every ${w.everyYears === 1 ? 'year' : `${w.everyYears} years`}${w.season ? ` in ${w.season}` : ''}${from(w.fromYear)}`;
   if ('season' in w) return `${w.part ? `${w.part} ` : ''}${w.season} where you live${from(w.fromYear)}`;
+  if ('flowers' in w) return `${w.weeks ? `${w.weeks} week${w.weeks === 1 ? '' : 's'} after ` : 'when '}it ${w.flowers === 'start' ? 'starts' : 'finishes'} flowering${from(w.fromYear)}`;
   return `${EVENT[w.climate]}${from(w.fromYear)}`;
 }
 

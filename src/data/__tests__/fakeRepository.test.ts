@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_GARDEN } from '../../domain/garden';
-import { RECORDS as PLANTS } from '../catalogue';
+import { makeGeneralPlant } from '../../domain/generalCare';
+import { addPlace, addPlant } from '../../domain/myPlants';
+import { ALL_RECORDS, RECORDS as PLANTS } from '../catalogue';
 import { FakePlantKeeperRepository } from '../fakeRepository';
+import { GENERAL_CARE } from '../generalCare';
 
 const plan = { name: 'My garden', postcode: '3175', garden: DEFAULT_GARDEN, selected: ['tomato'], counts: { tomato: 2 } };
 
@@ -63,5 +66,18 @@ describe('FakePlantKeeperRepository', () => {
     await expect(repo.savePlanImage('ann', 'garden-1', new Blob(['x'], { type: 'application/pdf' }))).rejects.toThrow(/JPEG, PNG or WebP/);
     await repo.deleteGarden('ann', 'garden-1');
     expect(await repo.planImageUrl(path)).toBeNull();
+  });
+  it('keeps a garden\'s places, the plants in them and own garden plants (G4)', async () => {
+    const repo = new FakePlantKeeperRepository();
+    const { garden, place } = addPlace({ id: 'garden-1', name: 'Home', postcode: '3175', northDeg: 0, areas: {} }, 'Front bed');
+    await repo.saveGarden('ann', garden);
+    const hydrangea = ALL_RECORDS.find(r => r.id === 'hydrangea')!;
+    const p = addPlant({ record: hydrangea, whereId: place.id, age: 'established', heightCm: 30, today: '2026-12-19', taken: [] });
+    await repo.savePlantings('ann', 'garden-1', [p], []);
+    const own = makeGeneralPlant({ name: 'Mystery shrub', kind: 'shrub' }, GENERAL_CARE.find(g => g.kind === 'shrub')!, [], '2026-12-19');
+    await repo.saveUserPlant('ann', own);
+    expect((await repo.listGardens('ann'))[0].places?.[place.id].name).toBe('Front bed');
+    expect(await repo.listPlantings('ann', 'garden-1')).toEqual([p]);
+    expect((await repo.listUserPlants('ann')).map(r => r.identity.kind)).toEqual(['shrub']);
   });
 });

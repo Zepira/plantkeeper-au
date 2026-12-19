@@ -1,0 +1,419 @@
+{
+  "id": "viburnum",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Viburnum",
+      "aliases": [
+        "Laurustinus",
+        "Viburnum tinus",
+        "Sweet viburnum",
+        "Viburnum odoratissimum",
+        "Awabuki",
+        "Emerald Lustre"
+      ]
+    },
+    "latin": "Viburnum tinus and Viburnum odoratissimum",
+    "family": "Viburnaceae",
+    "kind": "shrub",
+    "colour": "#F2EFE4"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-ripe heel cuttings in mid to late autumn."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 11,
+    "heightCm": [
+      150,
+      400
+    ],
+    "spreadCm": [
+      150,
+      300
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 45
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 3,
+    "water": "low",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water young plants through their first summer; established plants manage with mulch and the odd deep soak.",
+      "why": "Drought tolerant once settled; water at the roots, not over the leaves.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root zone about 5 cm deep.",
+      "why": "Holds moisture; it needs little else.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Laurustinus (V. tinus): cut back once a year after flowering to control height and shape. Sweet viburnum (V. odoratissimum): shape it at the same time.",
+      "why": "Pruning then doesn't cost next year's flowers, and removes the berries before birds spread them.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "every": 8,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Clip hedges and screens lightly through the warm months, mostly sweet viburnum, which grows faster.",
+      "why": "Keeps a hedge dense from top to bottom.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "Tear off a side shoot with a heel of older wood, strip the lower leaves, dip in rooting hormone and set it in sandy mix under a cover.",
+      "why": "Semi-ripe heel cuttings root in about eight weeks, ready to plant out in spring.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Not needed; the yearly prune after flowering takes off the faded heads and berries."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "Hedges take a light clip through the warm months."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Once a year after flowering, to keep its height and shape."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Semi-ripe heel cuttings in autumn root well."
+    },
+    "dont": [
+      {
+        "what": "Don't let laurustinus fruit near bushland.",
+        "why": "Birds spread the berries, and it has gone wild in Victorian forests."
+      },
+      {
+        "what": "Don't plant awabuki sweet viburnum ('Emerald Lustre') in subtropical gardens near bush.",
+        "why": "It is spreading into rainforest and creeks in south-east Queensland and northern NSW."
+      },
+      {
+        "what": "Don't water it with overhead sprinklers.",
+        "why": "Wet leaves bring leaf spot; water at the roots."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "VIC"
+      ],
+      "note": "Laurustinus (V. tinus) is naturalised in Victoria (bird-spread into moist forest near gardens) and in SA and the ACT. Awabuki sweet viburnum (V. odoratissimum var. awabuki, 'Emerald Lustre') is spreading into rainforest and creek-side bush in south-east Queensland and on the NSW north coast; it isn't declared. The ordinary sweet viburnum doesn't seem to spread."
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, drought-hardy hedging that needs one prune a year.",
+    "mistakes": [
+      "Planting a big hedge too close.",
+      "Letting berries spread near bush.",
+      "Overhead watering."
+    ],
+    "firstYear": "Plant in sun or part shade, water through the first summer, mulch, and prune after flowering."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#2F4F2A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2EFE4",
+        "#E9C3CF"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "fruitDisplay": {
+      "colour": "#3A3F6B",
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    "clippable": true,
+    "yearsToMature": [
+      3,
+      8
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/viburnum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/publication/ST660",
+          "checked": "2026-12-19",
+          "note": "Awabuki sweet viburnum (V. odoratissimum var. awabuki)."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/semi-ripe-cuttings/9428676",
+          "checked": "2026-12-19",
+          "note": "Semi-ripe cuttings in mid to late autumn; names camellias and viburnum."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/viburnum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/viburnum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/publication/ST660",
+          "checked": "2026-12-19",
+          "note": "Awabuki sweet viburnum (V. odoratissimum var. awabuki)."
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/viburnum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/publication/ST660",
+          "checked": "2026-12-19",
+          "note": "Awabuki sweet viburnum (V. odoratissimum var. awabuki)."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/viburnum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/publication/ST660",
+          "checked": "2026-12-19",
+          "note": "Awabuki sweet viburnum (V. odoratissimum var. awabuki)."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/viburnum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/semi-ripe-cuttings/9428676",
+          "checked": "2026-12-19",
+          "note": "Semi-ripe cuttings in mid to late autumn; names camellias and viburnum."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://ask.ifas.ufl.edu/publication/ST660",
+          "checked": "2026-12-19",
+          "note": "Awabuki sweet viburnum (V. odoratissimum var. awabuki)."
+        }
+      ],
+      "safety": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "vicflora",
+          "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/20a05898-e331-4a6a-a552-60f37de75488",
+          "note": "Viburnum tinus: naturalised in Victoria.",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "brisbane-weeds",
+          "url": "https://weeds.brisbane.qld.gov.au/weeds/awabuki-sweet-viburnum",
+          "note": "Awabuki sweet viburnum.",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-tinus/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record covers two hedging viburnums: laurustinus (V. tinus: cool and temperate gardens, 2 to 4 m, pink buds and white flowers in late winter and spring, blue-black berries) and sweet viburnum (V. odoratissimum, incl. awabuki: warm-temperate and subtropical gardens, bigger glossy leaves, grows to 6 m or more unclipped, white spring flowers, red berries turning black). The pruning advice (once a year after flowering) is from RHS for V. tinus; clipping sweet viburnum through the warm months is Claude's. Weed status is from pages not in the source registry (VicFlora, the Australian Plant Census, Brisbane City Council's weed identification tool): the safety group cites only NC State, so the weed block needs a citable source. Victoria is set as environmental from VicFlora (naturalised, bird-spread) and NatureMapr (environmental weed in Victoria); Qld and NSW are left out because Brisbane City Council calls awabuki only a potential weed, not declared. No ASPCA page for either species: pet risk unknown. Sizes, spacing, root depth, pot size, pH, climate rules, salt tolerance (NC State says V. tinus is salt tolerant; UF says sweet viburnum isn't) and lifespan are Claude's estimates."
+  }
+}

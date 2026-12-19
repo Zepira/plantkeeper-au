@@ -1,0 +1,408 @@
+{
+  "id": "bougainvillea",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Bougainvillea",
+      "aliases": [
+        "Boug",
+        "Bougainvillea glabra",
+        "Bougainvillea spectabilis",
+        "Paper flower"
+      ]
+    },
+    "latin": "Bougainvillea (hybrids)",
+    "family": "Nyctaginaceae",
+    "kind": "climber",
+    "colour": "#C2267F"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a named cultivar; compact kinds suit pots and small gardens."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Pencil-thick pieces of firm, brown wood; many cultivars only grow from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 200,
+      "betweenRows": 200
+    },
+    "squares": 25.0,
+    "heightCm": [
+      100,
+      800
+    ],
+    "spreadCm": [
+      100,
+      500
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": true,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 40,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "When a flush of colour finishes, cut back long, wayward shoots and shape the plant; it takes a hard cut. Wear thick gloves.",
+      "why": "It flowers on new growth, so a prune straight after flowering brings the next flush.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed with a slow-release fertiliser that is higher in potassium than nitrogen, and only lightly.",
+      "why": "Potassium drives flowers; too much nitrogen gives leaves instead.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "planting",
+        "weeks": 0
+      },
+      "howTo": "Give it a strong frame, fence or wall and tie the long canes to it; it has no tendrils.",
+      "why": "It scrambles with its thorns but needs tying to climb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Cut pencil-length, pencil-thick pieces of firm grey-brown wood, scrape a little bark off the base, and push two-thirds into damp washed sand.",
+      "why": "Many cultivars only grow from cuttings; they root in about four weeks in warmth.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "hardwood"
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Move pots under cover; cover young plants in the ground on frosty nights.",
+      "why": "Frost damages it badly.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The papery bracts drop by themselves; prune after each flush instead."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Prune straight after each flush of flowers: it flowers on new growth."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Firm, brown wood roots in summer in southern Australia, all year in the tropics."
+    },
+    "dont": [
+      {
+        "what": "Don't feed it much nitrogen (manures, lawn food).",
+        "why": "You get leaves instead of colour."
+      },
+      {
+        "what": "Don't prune late in the warm season, just before it would flower.",
+        "why": "You cut off the new growth that carries the flowers."
+      },
+      {
+        "what": "Don't plant a big thorny kind in a small space.",
+        "why": "Kinds like Magnifica grow huge and spiny; choose a compact cultivar."
+      },
+      {
+        "what": "Don't overwater it.",
+        "why": "It flowers better kept on the dry side."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "vine",
+    "functions": [],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "thorns (skin)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Tough and colourful in sun and warmth, but thorny and vigorous: it needs regular pruning.",
+    "mistakes": [
+      "Overfeeding and overwatering, so it makes leaves and no colour.",
+      "Planting a giant kind in a small garden."
+    ],
+    "firstYear": "Plant a compact cultivar in full sun against a strong support, water until settled, then keep it on the dry side."
+  },
+  "look": {
+    "form": "climbing",
+    "foliage": {
+      "colour": [
+        "#4C7A35"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C2267F",
+        "#E8532F",
+        "#F2EDF0"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "clippable": true,
+    "yearsToMature": [
+      2,
+      5
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Paper wasp nests",
+      "kind": "pest",
+      "signs": "Grey papery nests in dense, thorny growth.",
+      "fix": "Move them away with a long-handled pruner, carefully, or call a pest controller."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/bougainvillea-2/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/bougainvillea-2/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/bougainvillea-2/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/bougainvillea-2/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19",
+          "note": "Thorns."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/bougainvillea/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/beautiful-bougs/13871176",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Flowering: brightest in the cooler months in subtropical Brisbane (Gardening Australia) and heaviest in winter in Florida (UF/IFAS), so winter to spring was used; in southern Australia it colours mostly in the warm months, which this record does not capture (data gap). Gardening Australia segments prune after the winter flowering and lightly again later; UF/IFAS warns that pruning late in the warm season costs the next flowering. Sizes vary hugely by cultivar (compact pot kinds to 8 m climbers): Claude's estimate, as are lifespan, spacing, root depth, pot size, pH, climate rules and salt. Pets: not on the ASPCA lists. Gardening Australia notes Magnifica may be an environmental weed in some areas; no official weed page was read."
+  }
+}

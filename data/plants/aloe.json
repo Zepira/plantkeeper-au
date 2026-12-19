@@ -1,0 +1,403 @@
+{
+  "id": "aloe",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Aloe",
+      "aliases": [
+        "Candelabra aloe",
+        "Tree aloe",
+        "Krantz aloe",
+        "Aloe arborescens",
+        "Aloe 'Always Red'",
+        "Garden aloe"
+      ]
+    },
+    "latin": "Aloe arborescens and hybrids",
+    "family": "Asphodelaceae",
+    "kind": "succulent",
+    "colour": "#D9452B"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Cut pups (offsets) off at the base with a knife and replant them."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Branch tips with a rosette; let the cut end dry before planting."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 9.0,
+    "heightCm": [
+      60,
+      200
+    ],
+    "spreadCm": [
+      60,
+      200
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Cut each finished flower spike off at its base.",
+      "why": "Tidier, and stops seed forming; the flowers themselves feed birds for months, so leave them until they finish.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Cut off a branch tip with a healthy rosette, or a pup from the base with some root. Pull off old lower leaves, let the cut end dry for about a week, then plant it in gritty, free-draining mix and wait a week before watering.",
+      "why": "Drying the cut seals it so it doesn't rot.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Cut crowded pups off the clump with a serrated knife and replant them.",
+      "why": "Keeps the clump tidy and gives you more plants.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "In frosty places plant it against a warm wall or under eaves, or grow it in a pot you can move.",
+      "why": "Heavy frost damages the fleshy leaves.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Only for looks: cut spent spikes off at the base once they finish."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Pups and branch tips root easily once the cut end has dried."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it where water sits.",
+        "why": "Wet soil rots it."
+      },
+      {
+        "what": "Don't throw pups or prunings into bushland or green waste near bush.",
+        "why": "Some garden aloes are environmental weeds and spread from dumped pieces."
+      },
+      {
+        "what": "Don't plant soap aloe (Aloe maculata) near bushland.",
+        "why": "It's a spreading environmental weed in south-eastern Australia."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves and sap (eaten; skin irritation)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "QLD",
+        "NSW",
+        "VIC",
+        "SA"
+      ],
+      "note": "Candelabra aloe (A. arborescens) is a minor environmental weed of coastal Queensland and northern NSW, spread mostly in dumped garden waste; soap aloe (A. maculata) is an environmental weed in south-eastern Australia (Victoria, Adelaide's coastal dunes, Queensland). Neither was found declared in any state; WA and NT not checked."
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Very tough in sun and dry soil; winter flowers feed birds.",
+    "mistakes": [
+      "Overwatering or heavy wet soil.",
+      "Planting cuttings before the cut end dries.",
+      "Dumping pieces where they can spread."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, water only while establishing, and cut spent spikes off after flowering."
+  },
+  "look": {
+    "form": "rosette",
+    "foliage": {
+      "colour": [
+        "#6B8A5A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D9452B",
+        "#F28C28"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      6
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-aloe/12394132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/aloe/",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/aloe/",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/aloe/9441614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/go-forth-and-propagate/11966930",
+          "checked": "2026-12-19",
+          "note": "Removing pups and spent flower spikes."
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/hort-home-landscape/2015-06-04-propagating-succulents-and-cacti",
+          "checked": "2026-12-19",
+          "note": "Cuttings and offsets."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-aloe/12394132",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-aloe/12394132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/aloe/9441614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/aloe/",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-aloe/12394132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/aloe/9441614",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/go-forth-and-propagate/11966930",
+          "checked": "2026-12-19",
+          "note": "Removing pups and spent flower spikes."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-aloe/12394132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/hort-home-landscape/2015-06-04-propagating-succulents-and-cacti",
+          "checked": "2026-12-19",
+          "note": "Cuttings and offsets."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/aloe",
+          "checked": "2026-12-19",
+          "note": "Page is for Aloe vera; applied to the genus."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/aloe/",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weedscan.org.au/Weed?id=398",
+          "checked": "2026-12-19",
+          "note": "WeedScan profile for soap aloe (A. maculata), by the same publisher (CISS); no state listing on the page."
+        },
+        {
+          "id": "lucid-environmental-weeds",
+          "url": "https://keyserver.lucidcentral.org/weeds/data/media/Html/aloe_arborescens.htm",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "lucid-environmental-weeds",
+          "url": "https://keyserver.lucidcentral.org/weeds/data/media/Html/aloe_maculata.htm",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-aloe/12394132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/aloe/9441614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/aloe/",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Covers garden aloes like A. arborescens and red hybrids such as 'Always Red'; species vary a lot in size, so height and spread are a wide estimate. The weed status for A. arborescens and A. maculata comes from the Environmental Weeds of Australia (Lucid key) and Queensland WildNet, which aren't in the source registry; only the WeedScan page is cited. Pet toxicity is ASPCA's Aloe vera page applied to the genus. Lifespan, first flowering year, spacing, root depth, pot size, salt, climate rules and cutting timing are Claude's estimates."
+  }
+}

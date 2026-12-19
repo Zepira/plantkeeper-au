@@ -1,0 +1,522 @@
+{
+  "id": "lilium",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Lilium",
+      "aliases": [
+        "Lily",
+        "True lily",
+        "Christmas lily",
+        "November lily",
+        "Oriental lily",
+        "Asiatic lily",
+        "Trumpet lily",
+        "Regal lily"
+      ]
+    },
+    "latin": "Lilium",
+    "family": "Liliaceae",
+    "kind": "bulb",
+    "colour": "#E9A0B4",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      8
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "bulb",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant bulbs as soon as you buy them, in autumn or early spring; never let them dry out first. Most go about two and a half times their own height deep."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Twist off the small bulbs at the base of the stem, or snap off scales and root them in damp sphagnum; they take a few years to flower."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Several years to flower; hybrids don't come true."
+      }
+    ],
+    "beginnerMethod": "bulb"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 15,
+      "betweenRows": 20
+    },
+    "perSquare": 4,
+    "squares": 0.25,
+    "heightCm": [
+      50,
+      150
+    ],
+    "spreadCm": [
+      10,
+      50
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "planting",
+        "weeks": 0
+      },
+      "howTo": "Put a stake in beside tall kinds when you plant, and tie the stem to it as it grows.",
+      "why": "A stake pushed in later can spear the bulb.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Spread 7 to 10 cm of compost over the bulbs.",
+      "why": "Keeps the roots cool and moist.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Scatter a couple of handfuls of slow-release fertiliser around the clump.",
+      "why": "Feeds this season's flowers and next year's bulb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in dry spells, and keep pots watered after flowering until the leaves yellow. Never leave it sitting wet.",
+      "why": "Dry roots stunt it; wet soil rots the bulb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Cut or snap off each flower just below the head as it fades, and keep doing it while it flowers. Leave the stem and leaves.",
+      "why": "Stops it spending energy on seed pods.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "Once the stem has gone brown and dry, cut it off at ground level.",
+      "why": "Until then the leaves feed next year's bulb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "late",
+        "fromYear": 3
+      },
+      "howTo": "When a clump gets crowded, lift the bulbs as the stems die down and replant them further apart.",
+      "why": "Crowded bulbs flower less.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snap off faded flowers so the plant doesn't spend energy making seed."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "howFar": "to the ground",
+      "why": "Only once the stem has gone brown and dry: until then the leaves are feeding next year's bulb."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New lilies come from the small bulbs at the base of the stem, or from scales, not cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't cut the stem down while it's still green.",
+        "why": "The leaves feed next year's flowers."
+      },
+      {
+        "what": "Don't let cats near lilies, even the pollen or the water in a vase.",
+        "why": "Any part can cause kidney failure in a cat."
+      },
+      {
+        "what": "Don't plant in heavy clay or wet soil.",
+        "why": "The bulbs rot."
+      },
+      {
+        "what": "Don't store bulbs dry.",
+        "why": "They have no shelf life; keep them in damp sawdust or paper until planting."
+      },
+      {
+        "what": "Don't grow Taiwan lily (Lilium formosanum).",
+        "why": "It spreads by seed and is a weed in New South Wales."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, including pollen and vase water (cats: kidney failure)",
+      "bulbs (people)"
+    ],
+    "pets": {
+      "dogs": "mild",
+      "cats": "toxic",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "The bulbs shouldn't be eaten."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Bulbs flower in their first summer and come back each year if the soil drains.",
+    "mistakes": [
+      "Cutting the stems down while they're green.",
+      "Planting in wet soil.",
+      "Growing them where a cat can reach."
+    ],
+    "firstYear": "Plant bulbs as soon as you buy them, stake tall kinds at planting, and leave the stems until they brown."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#4E7A3A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4F1E8",
+        "#E9A0B4",
+        "#E8862E"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "New shoots chewed as they come up.",
+      "fix": "Pick them off at night, or use a pet-safe bait.",
+      "prevent": "Grow them in pots."
+    },
+    {
+      "name": "Basal rot",
+      "kind": "disease",
+      "signs": "The plant yellows and the bulb is soft and rotten at the base.",
+      "fix": "Lift and bin the bulb.",
+      "prevent": "Free-draining soil; warm wet soil is the risk."
+    },
+    {
+      "name": "Lily disease (botrytis)",
+      "kind": "disease",
+      "signs": "Oval brown spots on the leaves in wet weather.",
+      "fix": "Pick off spotted leaves and clear dead leaves away; bin them."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Yellow streaks, twisted leaves and few flowers.",
+      "fix": "Bin the plant; there's no cure.",
+      "prevent": "Control aphids, which spread it, and don't grow lilies with tulips."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lily",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lilium/9441568",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/liliums/9429624",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/subtropical-bulbs/102193844",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lilium/9441568",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/lilium-propagation/9427792",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/liliums/9429624",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lilium/9441568",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/lilium-propagation/9427792",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/lilies/how-to-grow-lilies",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/lilies/how-to-grow-lilies",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/10248/lilium-regale-ixb-a/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/75002/lilium-longiflorum-ixb-a/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/lilies/how-to-grow-lilies",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lilium/9441568",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/10248/lilium-regale-ixb-a/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/75002/lilium-longiflorum-ixb-a/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/10248/lilium-regale-ixb-a/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/75002/lilium-longiflorum-ixb-a/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/subtropical-bulbs/102193844",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-liliums-rain-vs-tap-water-pruning/9437680",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/liliums/9429624",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/lilies/how-to-grow-lilies",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=139",
+          "checked": "2026-12-19",
+          "note": "Taiwan lily (Lilium formosanum)."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lily",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/which-lilies-are-toxic-pets",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/subtropical-bulbs/102193844",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/75002/lilium-longiflorum-ixb-a/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/lilium/9441568",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/lilium-propagation/9427792",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/lilium-propagation/9427792",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/disease/lily-diseases",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for garden lilies (Asiatic, Oriental, trumpet and Christmas lily, L. longiflorum). pH differs by group (Orientals acid, Asiatics alkaline, trumpets most soils); 6 to 7 suits most. Frost: L. regale is very hardy, L. longiflorum only to about -5 C, so half-hardy for the genus. Lifting timing conflicts (RHS autumn at die-down; Gardening Australia spring for tiger lily); the crowding interval (from year 3) is Claude's. Lifespan, root depth, pot size, climate rules, salt and the cut-back timing are Claude's estimates. Dogs: ASPCA's plant page says non-toxic but its news page says Asiatic lilies can upset dogs, so mild."
+  }
+}

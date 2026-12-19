@@ -1,0 +1,421 @@
+{
+  "id": "gerbera",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Gerbera",
+      "aliases": [
+        "Gerbera daisy",
+        "Transvaal daisy",
+        "Barberton daisy",
+        "Gerbera jamesonii"
+      ]
+    },
+    "latin": "Gerbera jamesonii hybrids",
+    "family": "Asteraceae",
+    "kind": "perennial",
+    "colour": "#F26B3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      4
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lift and split crowded clumps in early spring; each piece needs a bud and roots."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "light to germinate",
+          "fresh seed"
+        ],
+        "notes": "Needs fresh seed and warmth (20 to 25 °C); flowers four to six months after sowing."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2.0,
+    "heightCm": [
+      30,
+      45
+    ],
+    "spreadCm": [
+      30,
+      40
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 32,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Cut or pull each faded flower stem right down at its base, among the leaves.",
+      "why": "New flower stems follow, and old stems left behind rot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Snip off dead, damaged or yellow leaves at the base. Do the same whenever you see them.",
+      "why": "Stops mould and rot in the crown and makes room for new leaves.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water the soil around the plant, not the crown or leaves, and let pots dry a little between waterings. Water less in winter.",
+      "why": "It likes moist soil but rots if the crown stays wet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a light liquid feed; a high-potash flower food in summer.",
+      "why": "Keeps it flowering.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "When the clump gets crowded and flowers less, lift it as new growth starts and split it into a few pieces, each with a bud and roots. Replant at the same depth.",
+      "why": "Old clumps decline; dividing renews them.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "In frosty places grow it in a pot and move it under cover for winter, or mulch thickly in milder spots.",
+      "why": "It's damaged below about 5 °C.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut each spent stem off at the base and new ones keep coming."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Just pull off dead or yellow leaves; it never needs cutting hard.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Divide a crowded clump instead; cuttings need a heated propagator."
+    },
+    "dont": [
+      {
+        "what": "Don't bury the crown.",
+        "why": "Set it slightly above the soil; a buried crown rots."
+      },
+      {
+        "what": "Don't water over the crown and leaves.",
+        "why": "Wet crowns rot and wet leaves get mildew and mould."
+      },
+      {
+        "what": "Don't leave pots standing in water.",
+        "why": "Roots rot, especially in winter."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in a warm, sunny spot, but it rots if planted too deep or kept wet.",
+    "mistakes": [
+      "Planting too deep.",
+      "Overwatering, or watering over the crown.",
+      "Leaving it out in frost."
+    ],
+    "firstYear": "Plant in full sun with the crown just above the soil, water the soil not the plant, and cut off each flower stem at the base as it fades."
+  },
+  "look": {
+    "form": "rosette",
+    "foliage": {
+      "colour": [
+        "#4E6B32"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F26B3A",
+        "#E0303A",
+        "#F7C531",
+        "#F08CB0",
+        "#F5F0E6"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      1
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Crown rot",
+      "kind": "disease",
+      "signs": "The plant wilts and the crown goes soft and brown.",
+      "fix": "Pull it out and bin it.",
+      "prevent": "Plant with the crown above the soil, in free-draining soil, and water the soil not the crown."
+    },
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on the leaves.",
+      "fix": "Pick off the worst leaves.",
+      "prevent": "Give plants room for air and keep water off the leaves."
+    },
+    {
+      "name": "Aphids and whitefly",
+      "kind": "pest",
+      "signs": "Small soft insects on buds, or tiny white flies under the leaves.",
+      "fix": "Hose them off or squash them."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gerber-daisy",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gerber-daisy",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gerbera/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. No Australian (ABC) page on gerberas was found; RHS and NC State are the sources, so the Australian timing is Claude's conversion. Lifespan, spacing, root depth, pot size, pH, salt, wind, climate rules, the feed interval and the divide interval are Claude's estimates. Flowering seasons are a broad estimate (NC State: mostly spring and autumn, can flower any time). ASPCA lists gerbera as non-toxic to dogs, cats and horses."
+  }
+}

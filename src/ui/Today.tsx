@@ -5,7 +5,7 @@ import { ArrowCounterClockwise, Basket, BookOpen, CalendarPlus, Check, Circle, C
 import type { ISODate } from '../domain/dates';
 import type { Area } from '../domain/gardenMap';
 import type { JournalEntry } from '../domain/journal';
-import type { PlantRecord } from '../domain/schema';
+import type { CatalogueRecord } from '../domain/schema';
 import type { Job, ReadyToPick, SnoozeFor, Today as TodayList } from '../domain/today';
 import { Account } from './Account';
 import { PlantGlyph, hasArt } from './icons';
@@ -19,10 +19,11 @@ import { F, T, chip, round, text } from './theme';
  * up. Your own jobs ("Fix the tap") sit alongside, and a line for the journal sits at the bottom.
  */
 
+const dayMonth = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 export function Today(props: {
-  gardenName: string; list: TodayList; records: Record<string, PlantRecord>; areas: Area[]; today: ISODate; empty: boolean; notes: JournalEntry[];
+  gardenName: string; list: TodayList; records: Record<string, CatalogueRecord>; areas: Area[]; today: ISODate; empty: boolean; notes: JournalEntry[];
   onTick: (j: Job) => void; onUntick: (j: Job) => void; onSnooze: (j: Job, how: SnoozeFor) => void; onSkip: (j: Job) => void;
   onAddJob: (job: { title: string; due: ISODate; areaId?: string; repeat?: 'weekly' | 'fortnightly' }) => void; onDeleteJob: (id: string) => void;
   onOpenArea: (areaId: string) => void; onAddNote: (text: string) => void; onJournal: () => void;
@@ -100,7 +101,7 @@ export function Today(props: {
       )}
       <Columns main={<>
       {list.ready.length > 0 && <Ready ready={list.ready} nameOf={nameOf} records={props.records} areas={props.areas} info={props.harvestInfo} onLog={props.onLog} onHarvests={props.onHarvests} beginner={!!props.beginner} />}
-      {list.overdue.length > 0 && <Section title="Still to do" note="From the last two weeks. Older jobs drop off on their own.">{list.overdue.map(row)}</Section>}
+      {list.overdue.length > 0 && <Section title="Still to do" note="From the last two weeks, or still in season. Older jobs drop off on their own.">{list.overdue.map(row)}</Section>}
       <Section title="Today">
         {list.today.length ? list.today.map(row) : <Text style={text.muted}>Nothing due today.</Text>}
         {list.doneToday.map(j => (
@@ -166,7 +167,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 }
 
 function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea, how, onHow }: {
-  job: Job; records: Record<string, PlantRecord>; onTick: () => void; onSnooze: (how: SnoozeFor) => void; onSkip: () => void;
+  job: Job; records: Record<string, CatalogueRecord>; onTick: () => void; onSnooze: (how: SnoozeFor) => void; onSkip: () => void;
   onDelete?: () => void; onOpenArea?: () => void; how?: { key: string; title: string }; onHow?: (key: string) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -187,7 +188,7 @@ function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea, 
           <View style={{ flex: 1 }}>
             <Text style={text.strong}>{job.title}</Text>
             <Text style={text.small}>
-              {job.showOn !== job.date ? `Snoozed to ${short(job.showOn)}` : short(job.date)}
+              {job.showOn !== job.date ? `Snoozed to ${short(job.showOn)}` : job.until && job.until > job.date ? `${dayMonth(job.date)} to ${dayMonth(job.until)}` : short(job.date)}
               {job.optional ? ' · optional' : ''}{job.skill === 'moderate' ? ' · takes some practice' : ''}{job.repeat ? ` · ${job.repeat}` : ''}
             </Text>
           </View>
@@ -240,7 +241,7 @@ function LaterRow({ job }: { job: Job }) {
 }
 
 function Ready({ ready, nameOf, records, areas, info, onLog, onHarvests, beginner }: {
-  ready: ReadyToPick[]; nameOf: (id: string) => string; records: Record<string, PlantRecord>; areas: Area[];
+  ready: ReadyToPick[]; nameOf: (id: string) => string; records: Record<string, CatalogueRecord>; areas: Area[];
   info?: (plantingId: string) => HarvestInfo; onLog?: (plantingId: string, grams: number) => string | null; onHarvests?: () => void; beginner: boolean;
 }) {
   const areaName = (id: string) => { const a = areas.find(x => x.id === id); return a ? (a.name || '') : ''; };

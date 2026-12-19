@@ -1,0 +1,369 @@
+{
+  "id": "magnolia-soulangeana",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Saucer magnolia",
+      "aliases": [
+        "Magnolia soulangeana",
+        "Tulip magnolia",
+        "Chinese magnolia",
+        "Deciduous magnolia"
+      ]
+    },
+    "latin": "Magnolia × soulangeana",
+    "family": "Magnoliaceae",
+    "kind": "tree",
+    "colour": "#D9A3C4"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      100
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Soft spring cuttings often fail; layering a low branch is easier."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 400,
+      "betweenRows": 400
+    },
+    "squares": 178,
+    "heightCm": [
+      400,
+      800
+    ],
+    "spreadCm": [
+      400,
+      600
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells, especially in its first few summers.",
+      "why": "It likes steady moisture with good drainage.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Mulch a wide circle over the roots, clear of the trunk, and don't dig there.",
+      "why": "The roots are near the surface and dislike disturbance.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Only if needed: remove dead, crossing or badly placed branches back to where they join, between late summer and early autumn. Dead wood can come off any time.",
+      "why": "Cuts made in late winter or spring bleed sap; it rarely needs more.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Take soft tips of new growth after the leaves open and root them in a warm, humid spot; or peg a low branch into the soil and leave it a year to root.",
+      "why": "Cuttings are hit and miss; layering is the easier way.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "softwood",
+      "ready": {
+        "note": "Layering needs a branch low enough to bend to the ground."
+      }
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Petals fall by themselves; no deadheading needed."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Never cut it back hard; it doesn't reshoot well and loses its shape."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Seldom needed: only dead or badly placed branches, between late summer and early autumn."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Soft spring cuttings often fail; layering a low branch is easier."
+    },
+    "dont": [
+      {
+        "what": "Don't prune it in winter or spring.",
+        "why": "The cuts bleed sap, and you'd cut off the flower buds."
+      },
+      {
+        "what": "Don't lop or top it to keep it small.",
+        "why": "It sprouts weak shoots and loses its shape; choose a smaller kind instead."
+      },
+      {
+        "what": "Don't plant it in a frost hollow or against a hot wall.",
+        "why": "Warmth opens buds early, and late frost browns the flowers."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy and long-lived in a sheltered spot with rich, slightly acid soil; it needs almost no pruning.",
+    "mistakes": [
+      "Pruning at the wrong time.",
+      "Too small a space.",
+      "Digging over the roots."
+    ],
+    "firstYear": "Plant in a sheltered, sunny spot in slightly acid, well-drained soil, mulch and water through summer."
+  },
+  "look": {
+    "form": "tree",
+    "foliage": {
+      "colour": [
+        "#557A3A"
+      ],
+      "texture": "bold",
+      "variegated": false,
+      "autumnColour": "#B59A4A"
+    },
+    "flowers": {
+      "colours": [
+        "#D9A3C4",
+        "#F4EEF2",
+        "#8E3A6E"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      10,
+      20
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "300mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Frosted flowers",
+      "kind": "disorder",
+      "signs": "Flowers turn brown overnight after a cold snap.",
+      "fix": "Nothing to do; it flowers again next year.",
+      "prevent": "Plant in a sheltered spot away from frost hollows, or choose a later-flowering kind."
+    },
+    {
+      "name": "Magnolia scale",
+      "kind": "pest",
+      "signs": "Large, waxy bumps on twigs, sticky leaves and black sooty mould.",
+      "fix": "Scrape off small patches; ask a nursery about horticultural oil in winter."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/magnolia-bush",
+          "checked": "2026-12-19",
+          "note": "Magnolia stellata, not this hybrid."
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. RHS (UK): prune deciduous magnolias only between its mid summer and early autumn; converted to late summer to early autumn for Australia. NC State gives 4.5 to 10 m tall and 4.5 to 7.5 m wide (US); garden plants here are often smaller: the range is Claude's estimate. NC State warns against warm, sunny walls that bring buds out early (in Australia that means a north-facing wall). Flowers on bare branches in late winter to spring. ASPCA covers Magnolia stellata only (non-toxic); the hybrid is assumed similar: low confidence. Shallow roots, the no-hard-pruning line, lifespan, spacing, root depth, pot size, climate rules, autumn colour and firstPickYear (first flowering year) are Claude's estimates."
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "id": "yellow-buttons",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Yellow buttons",
+      "aliases": [
+        "Common everlasting",
+        "Chrysocephalum apiculatum"
+      ]
+    },
+    "latin": "Chrysocephalum apiculatum",
+    "family": "Asteraceae",
+    "kind": "perennial",
+    "colour": "#E8B923"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Semi-firm new growth roots in two to four weeks, almost any time of year; named forms only come true this way."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Suckering forms can be split."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 2.8,
+    "heightCm": [
+      20,
+      60
+    ],
+    "spreadCm": [
+      50,
+      150
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      8.5
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Shear the spent flower heads off lightly (shears or a light pass with a line trimmer).",
+      "why": "Keeps it tidy and flowering.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "When flowering finishes, cut it back hard, by half or more; it reshoots.",
+      "why": "Keeps it compact; old plants go woody and sparse without it.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Take semi-firm tips, strip the lower leaves, trim the top leaves short and root in damp, gritty mix.",
+      "why": "Roots in two to four weeks and replaces older plants.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "A light shear of spent heads keeps it tidy, but it isn't needed."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Cut it back hard after flowering; it bounces back and flowers again.",
+      "howFar": "by half"
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Semi-firm tips root quickly, almost any time of year."
+    },
+    "dont": [
+      {
+        "what": "Don't mulch thickly around it.",
+        "why": "Heavy mulch keeps the crown too wet."
+      },
+      {
+        "what": "Don't plant it in boggy soil or shade.",
+        "why": "Wet, shaded plants get fungal problems on the grey leaves."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Easy, frost and drought tolerant, and recovers from hard cutting.",
+    "mistakes": [
+      "Heavy mulch.",
+      "Wet, shady spots."
+    ],
+    "firstYear": "Plant in full sun in well-drained soil, cut back after flowering, and take a few cuttings to replace it later."
+  },
+  "look": {
+    "form": "spreading",
+    "foliage": {
+      "colour": [
+        "#9AA79A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E8B923"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true,
+      "part": "mid"
+    },
+    "yearsToMature": [
+      1,
+      1
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "tube"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://austplants.com.au/Hunter-Valley-plant-profiles",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://austplants.com.au/Hunter-Valley-plant-profiles",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "aps-nsw",
+          "url": "https://austplants.com.au/Hunter-Valley-plant-profiles",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/creating-connection/9435070",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-everlasting-daisies/103798736",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://austplants.com.au/Hunter-Valley-plant-profiles",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19",
+          "note": "No toxicity noted; no ASPCA entry found."
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/chrysocephalum-apiculatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-everlasting-daisies/103798736",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Flowering: mainly summer and autumn (ANPSA), spring and summer (APS NSW), and at other times too. Height 30 cm (ANPSA) to 60 cm (APS NSW); forms vary. How far to cut back isn't given as a figure: Gardening Australia says it can be cut quite harshly, and ANPSA growers' notes (found in search, not read in full) report cutting it to the ground in autumn. The cutting method (trim top leaves, roots in 2 to 4 weeks) is the ANBG's, found in search. Lifespan, spacing, root depth, pot size, pH, salt, climate rules, deadhead interval and the cutting season are Claude's estimates. Pet toxicity unknown. Care confidence lowered to low on review (19 Dec 2026): part of the care rests on pages not read in full."
+  }
+}

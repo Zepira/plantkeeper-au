@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "plantkeeper-au",
+    "name": "PlantKeeper",
     "slug": "plantkeeper-au",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.zepiralabs.plantkeeper",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -15,7 +19,8 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.zepiralabs.plantkeeper"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -31,7 +36,20 @@
           "resizeMode": "contain",
           "backgroundColor": "#FFFFFF"
         }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.557631108634-enrddhurp64i47lqkt4i03s231rf5d8q"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2F6F4E"
+        }
       ]
-    ]
+    ],
+    "scheme": "plantkeeper"
   }
 }

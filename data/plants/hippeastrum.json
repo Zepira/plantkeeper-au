@@ -1,0 +1,412 @@
+{
+  "id": "hippeastrum",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Hippeastrum",
+      "aliases": [
+        "Hippie",
+        "Amaryllis"
+      ]
+    },
+    "latin": "Hippeastrum",
+    "family": "Amaryllidaceae",
+    "kind": "bulb",
+    "colour": "#C0283A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      25
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "bulb",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant with the neck and shoulders of the bulb above the soil, in late winter in temperate areas, in free-draining soil rich in compost."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Pry the offset bulbs away from the mother bulb when a clump or pot is crowded, and replant with their tops above the soil."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Two to three years or more to flower; hybrids vary."
+      }
+    ],
+    "beginnerMethod": "bulb"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 30
+    },
+    "squares": 1,
+    "heightCm": [
+      40,
+      70
+    ],
+    "spreadCm": [
+      30,
+      45
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 14,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Give a slow-release fertiliser once a year as growth starts.",
+      "why": "Builds next year's flower buds in the bulb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water well through the warm months while it's in leaf, more often in sandy soil; keep it drier in winter.",
+      "why": "Needs plenty of water while growing but rots if wet while resting.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "When all the flowers on a stem have faded, cut the stem off near the top of the bulb. Leave the leaves.",
+      "why": "Stops it making seed so the bulb saves its energy for next year's flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "late",
+        "fromYear": 3
+      },
+      "howTo": "When a pot or clump is crowded, lift it, pry the offsets off the big bulb, trim their roots and replant in a chunky, free-draining mix with the tops showing.",
+      "why": "Crowded bulbs flower less, and it gives you more plants.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Where it frosts, keep it in a pot and move it under cover for winter, kept fairly dry.",
+      "why": "Frost kills the bulb.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut the finished flower stem off near the bulb so it doesn't set seed; leave the leaves."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Leave the leaves: they feed the bulb. Only pull off ones that have died."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from offset bulbs or by cutting a bulb into sections (chipping), not stem cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't bury the neck of the bulb.",
+        "why": "It should sit with its top above the soil, or it can rot."
+      },
+      {
+        "what": "Don't keep it wet over winter.",
+        "why": "It rests then, and a wet bulb rots."
+      },
+      {
+        "what": "Don't grow it in deep shade.",
+        "why": "It grows but won't flower."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the bulb most (people and pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Don't let children eat the bulbs."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Very little care: plant with the neck showing, water lightly, and it flowers for years in warm areas.",
+    "mistakes": [
+      "Burying the bulb too deep.",
+      "Overwatering in winter.",
+      "Too much shade."
+    ],
+    "firstYear": "Plant bulbs with their necks out of the soil in a bright spot, cut the stem after flowering, and keep it drier in winter."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#4E7A3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C0283A",
+        "#F4F1E8",
+        "#E9A0B4",
+        "#E8862E"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Blue mould and bulb rot",
+      "kind": "disease",
+      "signs": "Soft, mouldy patches on the bulb; leaves yellow and collapse.",
+      "fix": "Bin soft bulbs.",
+      "prevent": "Free-draining mix, and dry in winter."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Leaves and flowers chewed.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/amaryllis",
+          "checked": "2026-12-19",
+          "note": "Amaryllis spp.; Hippeastrum is sold as amaryllis."
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-hippeastrum/105651900",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/jobs-for-the-weekend-15th-august/105651904",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-hippeastrum/105651900",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-hippeastrum/105651900",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/amaryllis",
+          "checked": "2026-12-19",
+          "note": "Amaryllis spp.; Hippeastrum is sold as amaryllis."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hooked-on-hippeastrums/9436268",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hippeastrum/9441556",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Gardening Australia: frost-free climates only (else pots under cover), bright but not harsh sun, plenty of water while growing, dry in winter; its plant finder lists winter and spring flowering, though garden hippeastrums in Australia commonly flower spring into summer (cross-check only), so look.flowers is spring to summer: check. Deadheading the spent stem is general practice: none of the cited pages covers it (a search summary of a Gardening Australia subtropical jobs list said to deadhead, but the page read didn't say so), so care is low confidence. ASPCA's page is for Amaryllis spp.; Hippeastrum is sold as amaryllis and is in the same family, so toxic is Claude's reading. Spacing, height, spread, root depth, pot size, pH, lifespan, sowMin/growMax, the divide interval and heat/wind/salt ratings are Claude's estimates. Lily caterpillar (Brithys crini), a common Australian pest of hippeastrums, isn't in problems: no allowed source read covers it."
+  }
+}

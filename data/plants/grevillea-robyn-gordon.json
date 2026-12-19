@@ -1,0 +1,366 @@
+{
+  "id": "grevillea-robyn-gordon",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Grevillea 'Robyn Gordon'",
+      "aliases": [
+        "Robyn Gordon grevillea"
+      ]
+    },
+    "latin": "Grevillea 'Robyn Gordon'",
+    "family": "Proteaceae",
+    "kind": "shrub",
+    "colour": "#C8243A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      20
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Firm tip cuttings in summer; it's a hybrid, so seed won't come true."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25.0,
+    "heightCm": [
+      100,
+      200
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply about once a week for its first summer, then only in long dry spells.",
+      "why": "Deep, occasional water builds tough roots; too much rots them.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snip spent flower spikes just above the next leaf. Look first: a new flower bud often sits at the base of the old one, so don't cut it off.",
+      "why": "Light trimming keeps it flowering and dense.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "After the main spring flush, tip prune this season's growth all over, cutting from the outside in. Do it every year from planting.",
+      "why": "Regular tip pruning keeps it bushy at the base instead of top-heavy.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Only for an old, woody plant: cut it back hard to about 10 cm above the ground in warm weather, then water and let it reshoot.",
+      "why": "This cultivar regrows from a hard cut, which renews a tired plant.",
+      "skill": "moderate",
+      "optional": true,
+      "ready": {
+        "note": "Only an old plant that has gone woody and sparse."
+      }
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Take 10 cm tips of this season's growth once they have firmed a little, strip the lower leaves and root them in free-draining mix in a warm, bright spot. Wear gloves.",
+      "why": "It's a hybrid: cuttings are the only way to get the same plant.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Snipping spent spikes keeps it tidy and flowering; mind the new bud at the base of each old flower."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Only to renew an old, woody plant: it regrows from about 10 cm above the ground, cut in warm weather."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A light tip prune after the spring flush, every year, keeps it dense."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "It's a hybrid, so only cuttings give you the same plant; firm summer tips root fairly easily."
+    },
+    "dont": [
+      {
+        "what": "Don't prune hard in the cold months.",
+        "why": "A hard cut in winter can kill it."
+      },
+      {
+        "what": "Don't handle it with bare arms.",
+        "why": "It's the grevillea best known for causing an itchy, blistering rash."
+      },
+      {
+        "what": "Don't feed it high-phosphorus fertiliser.",
+        "why": "Grevilleas are sensitive to phosphorus; use a native plant food."
+      },
+      {
+        "what": "Don't grow it from its own seed.",
+        "why": "Seedlings of a hybrid aren't 'Robyn Gordon'."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves, flowers and stems (skin: allergic rash)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "Can cause a strong itchy, blistering rash on skin; wear gloves and long sleeves, and don't plant it where children brush past."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough, flowers most of the year and feeds birds; just mind the rash and phosphorus.",
+    "mistakes": [
+      "Pruning hard in winter.",
+      "Using ordinary high-phosphorus fertiliser.",
+      "Pruning bare-handed."
+    ],
+    "firstYear": "Plant in sun with good drainage, water through the first summer, and start light tip pruning straight away."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#4F6B3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8243A",
+        "#E8B04A"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2009/mar09-s1.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Canberra timing, read as seasons."
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jul07-s2.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Canberra timing, read as seasons."
+        }
+      ],
+      "safety": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2009/mar09-s1.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/grevillea-robyn-gordon/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. A hybrid of G. bipinnatifida and a red G. banksii (ANPSA). ANPSA gives the hard rejuvenation cut (to about 10 cm, late spring to early summer, never in cold weather); APS NSW only says prune lightly. The deadhead caution about the new bud at the base of the old flower comes from a Gardens Online answer (not citable). Cutting timing from the ANBG propagation table (summer, soft tips); Bunnings (cross-check only) says late summer to winter. Phosphorus sensitivity is general Proteaceae advice (APS NSW Banksia page), not stated on this plant's page. Frost rating (half-hardy), lifespan, spacing, root depth, pot size, climate rules, the deadhead interval, growth rate and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

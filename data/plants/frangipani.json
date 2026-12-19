@@ -1,0 +1,406 @@
+{
+  "id": "frangipani",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Frangipani",
+      "aliases": [
+        "Plumeria",
+        "Plumeria rubra",
+        "Temple tree",
+        "Pagoda tree"
+      ]
+    },
+    "latin": "Plumeria rubra",
+    "family": "Apocynaceae",
+    "kind": "tree",
+    "colour": "#F4C430"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      80
+    ],
+    "firstPickYear": 2,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "A potted or advanced tree; the easiest start in cooler places."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Whole branch ends, dried until the cut calluses, struck in warm weather."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 400,
+      "betweenRows": 400
+    },
+    "squares": 100.0,
+    "heightCm": [
+      300,
+      600
+    ],
+    "spreadCm": [
+      300,
+      600
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 18,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Cut a branch end from the sunny top of the tree (up to a metre long, with a fork or two is fine). Strip the leaves, stand it upright in shade for about a week until the cut end dries and calluses, then plant it 2 to 3 cm deep in free-draining mix, tied to a stake. Barely water until leaves appear.",
+      "why": "Cuttings rot if planted wet; struck in cold weather they usually die.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "hardwood"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Only if needed: cut back a branch to shape the tree or keep it smaller. Use the pieces as cuttings.",
+      "why": "Each cut branches into two or three, giving a fuller canopy.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed with a slow-release fertiliser high in phosphorus and potassium, and again in summer.",
+      "why": "Strong roots and more flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells while it's in leaf; leave the bare winter tree to the rain.",
+      "why": "It dislikes overwatering, and a leafless tree rots in wet soil.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "Rake up and bin rusty and fallen leaves rather than composting them.",
+      "why": "Cuts down frangipani rust next season.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "In cool places grow it in a pot and move it to a sheltered, sunny spot against a north-facing wall or under a verandah for winter.",
+      "why": "Frost permanently damages the fleshy stems.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The flowers drop by themselves."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Only to shape it, in late spring or summer; each cut branches."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Branch cuttings root easily in warm weather once the cut end has dried."
+    },
+    "dont": [
+      {
+        "what": "Don't plant a cutting before the cut end has dried.",
+        "why": "A fresh, wet cut rots."
+      },
+      {
+        "what": "Don't water a bare tree in winter.",
+        "why": "It's dormant, and wet soil rots the roots and stems."
+      },
+      {
+        "what": "Don't compost rusty leaves.",
+        "why": "The rust spores carry over."
+      },
+      {
+        "what": "Don't get the milky sap on your skin or in your eyes.",
+        "why": "It irritates."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "milky sap (skin and eyes)",
+      "all parts (eaten, mild)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "The milky sap irritates skin and eyes; wear gloves when pruning."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in warm, frost-free gardens with sun and free-draining soil; struggles in cold.",
+    "mistakes": [
+      "Overwatering, especially in winter.",
+      "Planting a cutting before it calluses.",
+      "Planting in a frosty spot."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, water through the first summer, and leave it dry while it's bare in winter."
+  },
+  "look": {
+    "form": "tree",
+    "foliage": {
+      "colour": [
+        "#4C7A34"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F7F3E3",
+        "#F4C430",
+        "#E8768C",
+        "#C2273B"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      5,
+      15
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "300mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Frangipani rust",
+      "kind": "disease",
+      "signs": "Powdery orange spots under the leaves, then early leaf fall, worse in humid weather.",
+      "fix": "Pick off and bin affected leaves on small trees; a horticultural oil spray in the cool of the day helps.",
+      "prevent": "Rake up and bin fallen leaves in autumn."
+    },
+    {
+      "name": "Stem rot",
+      "kind": "disease",
+      "signs": "Stems go soft, black and shrivelled, usually in cold, wet winters.",
+      "fix": "Cut back to firm, healthy wood.",
+      "prevent": "Keep it dry and frost-free in winter."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/farming-frangipanis/13678462",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/farming-frangipanis/13678462",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/farming-frangipanis/13678462",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/frangipanis-in-cool-climates/13396586",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/frangipanis-in-cool-climates/13396586",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/farming-frangipanis/13678462",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/frangipanis-in-cool-climates/13396586",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "look": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/farming-frangipanis/13678462",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/plumeria/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Cutting timing: Gardening Australia says the warmer months (an ABC News article, not in the registry, says spring or mid summer); late spring is used. Drying time varies (Gardening Australia about 4 days, the ABC News article about 10); 'about a week' is used. Flowering season (summer into autumn) is Claude's conversion of UF's range and the ABC News article. Heights are Claude's estimate for Australian gardens (UF gives up to 25 ft). The ASPCA page for plumeria didn't load an entry, so pets are unknown; UF says the sap is irritant and less toxic than oleander. Lifespan, root depth, pot size, pH, climate rules and years to mature are Claude's estimates."
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "id": "tree-fern",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Soft tree fern",
+      "aliases": [
+        "Tree fern",
+        "Man fern",
+        "Dicksonia antarctica"
+      ]
+    },
+    "latin": "Dicksonia antarctica",
+    "family": "Dicksoniaceae",
+    "kind": "fern",
+    "colour": "#3D6B2F"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      100
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "A potted young fern."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Usually sold as a trunk section (a 'log') with no roots: plant its base and it roots from the trunk."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Offsets at the base can be cut off and potted."
+      }
+    ],
+    "beginnerMethod": "cutting"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 250,
+      "betweenRows": 250
+    },
+    "squares": 69.4,
+    "heightCm": [
+      200,
+      500
+    ],
+    "spreadCm": [
+      200,
+      400
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 2,
+    "water": "high",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water the trunk from the top down as well as the soil, and more often in hot weather; a newly planted log needs water almost daily until fronds appear.",
+      "why": "The roots grow down inside the trunk, so it must stay moist.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from heat",
+      "when": {
+        "climate": "hottest weeks"
+      },
+      "howTo": "Spray the trunk and fronds in hot, dry weather and shade it from hot afternoon sun and wind.",
+      "why": "Fronds scorch and the trunk dries out.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Cut dead or ragged old fronds off near the trunk before the new ones unfurl, without touching the crown.",
+      "why": "Damaged fronds never recover; this only tidies it.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid",
+        "fromYear": 2
+      },
+      "howTo": "Give a weak liquid feed every few weeks through spring and early summer, or slow-release fertiliser around the base.",
+      "why": "Helps it put out strong new fronds.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Mulch around the base.",
+      "why": "Keeps the roots moist.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "It's a fern: it doesn't flower."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Only cut off dead or ragged old fronds.",
+      "howFar": "tidy up"
+    },
+    "prune": {
+      "answer": "no",
+      "why": "Never cut the top: the crown is its only growing point."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Don't cut the trunk to make new plants; pot up offsets from the base instead."
+    },
+    "dont": [
+      {
+        "what": "Don't let the trunk dry out.",
+        "why": "Its roots are in the trunk."
+      },
+      {
+        "what": "Don't plant it in hot sun or wind.",
+        "why": "The fronds scorch."
+      },
+      {
+        "what": "Don't damage the crown.",
+        "why": "New fronds come only from there."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Long-lived and easy in a sheltered, shady spot, but the trunk needs regular watering.",
+    "mistakes": [
+      "Watering only the soil.",
+      "Too much sun or wind."
+    ],
+    "firstYear": "Plant in shade out of hot winds, water the trunk from the top down often, and mulch the base."
+  },
+  "look": {
+    "form": "palm-like",
+    "foliage": {
+      "colour": [
+        "#3D6B2F"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      10,
+      50
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "advanced"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-succulents-pruning-native-grasses-tree-ferns/13619082",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-succulents-pruning-native-grasses-tree-ferns/13619082",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-succulents-pruning-native-grasses-tree-ferns/13619082",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html",
+          "checked": "2026-12-19",
+          "note": "No toxicity noted; no ASPCA entry found."
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/5794/dicksonia-antarctica/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Trunks grow about 2.5 cm a year (RHS), so the height you buy is roughly the height you keep; up to 15 m in the wild (ANBG). Hardy to about -5 °C (RHS). RHS says avoid wetting the crown in cold weather; not added as a job. Frond tidying in early spring follows RHS (converted to the season). The 'crown is the only growing point' is general knowledge, not stated on the pages read. Wild-dug trunks are sold under state harvest rules (tags in Victoria and Tasmania); no citable source read. Lifespan, root depth, pot size, pH, climate rules and the watering interval are Claude's estimates. Pet toxicity unknown."
+  }
+}

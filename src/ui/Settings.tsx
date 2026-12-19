@@ -29,6 +29,8 @@ export function Settings(props: {
   onBack: () => void; onYourPlants: () => void; onWelcome: () => void;
   /** Delete my account (ADR 0007); absent when signed out. */
   onDeleteAccount?: () => void;
+  /** Job reminders, on the phone only (G6). */
+  reminders?: React.ReactNode;
 }) {
   // A draft: edits stay here until Save, so the plan is worked out once, not on every tap.
   const [draft, setDraft] = useState(props.answers);
@@ -41,6 +43,7 @@ export function Settings(props: {
     <View style={{ flex: 1 }}>
     <Page title="About us" onBack={back} backLabel="Back to Start here">
       <Text style={text.muted}>Change anything here, then save: your plan and your family's year are worked out again when you do.</Text>
+      {props.reminders}
       <Section id="postcode"><PostcodeQ postcode={props.postcode} setPostcode={props.setPostcode} place={props.place} /></Section>
       <Section id="goals"><GoalsQ {...q} /></Section>
       <Section id="priority"><PriorityQ {...q} /></Section>

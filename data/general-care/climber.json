@@ -1,0 +1,140 @@
+{
+  "kind": "climber",
+  "name": "Climbers",
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "If it flowered in winter or spring, prune it now, after flowering. If it flowers in summer or autumn, prune it in late winter instead. Vigorous climbers only need trimming to fit their space.",
+      "why": "Pruning at the wrong time costs a season of flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "tie in",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Train new stems sideways along the support and loosen any ties that are getting tight.",
+      "why": "Sideways stems flower and cover the base; tight ties cut into stems.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 10 cm semi-hardwood tips, or peg a low stem into the soil to root.",
+      "why": "Most climbers root this way.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "After watering, spread 5 to 7 cm of mulch, kept clear of the stems.",
+      "why": "Holds moisture in the soil and keeps stems from rotting.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Not practical on most climbers."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "After flowering for spring flowerers, late winter for summer ones."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Semi-hardwood cuttings or layering usually work."
+    },
+    "dont": [
+      {
+        "what": "Don't train the main stems straight up.",
+        "why": "The base goes bare; train them sideways."
+      },
+      {
+        "what": "Don't leave ties on until they cut into the stem.",
+        "why": "It strangles the stem."
+      },
+      {
+        "what": "Don't let it smother nearby shrubs.",
+        "why": "Vigorous climbers can kill what they cover."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "deciduous": false,
+    "heightCm": [
+      200,
+      500
+    ],
+    "spreadCm": [
+      100,
+      300
+    ],
+    "spacingCm": 150,
+    "rootDepthCm": 40,
+    "sun": "part",
+    "water": "medium",
+    "frost": "half-hardy",
+    "start": "seedling"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=129",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://rhs.org.uk/advice/profile?PID=379",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-climbers/9431854",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-tidy-up/9437508",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/propagation/techniques",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. Sizes, sun and water defaults are Claude's guesses."
+  }
+}

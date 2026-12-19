@@ -1,0 +1,114 @@
+{
+  "kind": "succulent",
+  "name": "Succulents",
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "In pots, water only when the mix has dried out: more often in a hot summer, much less as it cools, and hardly at all in winter.",
+      "why": "Wet roots rot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Take off old, brown or overhanging stems that unbalance the plant. Wear gloves: some (euphorbias) have sap that burns skin and eyes.",
+      "why": "Keeps it tidy and balanced.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Cut a piece of stem, let the cut end dry for a few days, then set it in gritty mix and don't water for about a week. A leaf that comes away cleanly can root too.",
+      "why": "Most succulents root easily from a dried piece.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "Only old or overhanging stems."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Most root easily once the cut end has dried."
+    },
+    "dont": [
+      {
+        "what": "Don't overwater, above all in winter.",
+        "why": "It's the usual way succulents die."
+      },
+      {
+        "what": "Don't feed it when it isn't growing.",
+        "why": "It can't use it."
+      },
+      {
+        "what": "Don't plant it in heavy soil or a pot without drainage.",
+        "why": "It needs gritty, fast-draining mix."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      30
+    ],
+    "deciduous": false,
+    "heightCm": [
+      10,
+      60
+    ],
+    "spreadCm": [
+      10,
+      60
+    ],
+    "spacingCm": 30,
+    "rootDepthCm": 15,
+    "sun": "full",
+    "water": "low",
+    "frost": "half-hardy",
+    "start": "cutting"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/caring-for-succulents/9433188",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/propagating-succulents/9440898",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-succulents-pruning-native-grasses-tree-ferns/13619082",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. No source found for deadheading succulents (so it isn't answered). Sizes are Claude's guesses; some succulents want part shade."
+  }
+}

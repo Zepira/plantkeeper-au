@@ -38,7 +38,7 @@ export function Setup(props: {
 
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
-      <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 120, alignItems: 'center' }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 12, paddingBottom: 120, alignItems: 'center' }}>
         <View style={{ width: '100%', maxWidth: 1240, flexDirection: 'row', justifyContent: 'flex-end' }}><Account /></View>
         <View style={{ alignItems: 'center', marginTop: 4, marginBottom: 22 }}>
           <Logo size={96} />

@@ -1,0 +1,125 @@
+{
+  "kind": "tree",
+  "name": "Trees",
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Take out dead, damaged and crossing branches, cutting just outside the collar where a branch meets the trunk. Spring-flowering trees are pruned straight after flowering instead. Never take more than a quarter of the branches at once.",
+      "why": "Clean cuts at the collar heal; big cuts and flush cuts let rot in.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch under the canopy, pulled back from the trunk.",
+      "why": "Holds moisture without rotting the bark.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Not practical on a tree."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Never top a tree: it sprouts weak growth and rots. Remove whole branches instead."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Light pruning of dead, damaged and crossing branches."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Most garden trees, eucalypts and many wattles among them, don't root from cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't top it or cut branches flush with the trunk.",
+        "why": "Both let rot in and weaken the tree."
+      },
+      {
+        "what": "Don't paint the cuts.",
+        "why": "Wound paint doesn't help a tree heal."
+      },
+      {
+        "what": "Don't plant a large tree close to the house.",
+        "why": "Roots and falling limbs cause damage."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      60
+    ],
+    "deciduous": false,
+    "heightCm": [
+      300,
+      800
+    ],
+    "spreadCm": [
+      200,
+      600
+    ],
+    "spacingCm": 400,
+    "rootDepthCm": 80,
+    "sun": "full",
+    "water": "medium",
+    "frost": "half-hardy",
+    "start": "seedling"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=129",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "umd-extension",
+          "url": "https://extension.umd.edu/resource/pruning-trees-home-landscape",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/natives-need-it-pruning-native-plants/102832176",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/propagat.htm",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/maintaining-natives/9426644",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/december-gardening-tips/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. UMD is a US page (seasons converted). Sizes, sun and water defaults are Claude's guesses."
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "id": "crepe-myrtle",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Crepe myrtle",
+      "aliases": [
+        "Crape myrtle",
+        "Crêpe myrtle",
+        "Lagerstroemia"
+      ]
+    },
+    "latin": "Lagerstroemia indica",
+    "family": "Lythraceae",
+    "kind": "tree",
+    "colour": "#D9547E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      80
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Hardwood cuttings in winter."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 300,
+      "betweenRows": 300
+    },
+    "squares": 100,
+    "heightCm": [
+      100,
+      800
+    ],
+    "spreadCm": [
+      100,
+      600
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 45,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 36,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water young trees through their first summers; established trees cope with dry spells but flower better with a deep soak.",
+      "why": "Drought tolerant once settled, but it dislikes wet feet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "On small trees, snip off finished flower heads.",
+      "why": "For looks; it may also bring a few late flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Optional. While it's bare, take out dead, crossing and inward-growing branches, cutting each back to where it starts. For bigger flower heads, shorten the thinner outer branches. Never cut the main branches back to the same stumps each year.",
+      "why": "It flowers on the new season's growth, so a winter prune costs no flowers; left alone it flowers just as well with smaller heads.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "winter",
+        "part": "mid"
+      },
+      "howTo": "Cut pencil-thick, 20 cm lengths of last season's bare wood, push them two-thirds deep into sandy mix or a sheltered bed, and keep them just moist.",
+      "why": "Hardwood cuttings root over winter and shoot in spring.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Only for looks on small trees."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Don't lop it back hard each year (\"crepe murder\"); it ends up with knobbly stumps and weak shoots."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Not needed. If you prune, do it in winter, taking branches back to where they start."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Hardwood cuttings in winter root well."
+    },
+    "dont": [
+      {
+        "what": "Don't lop all the branches back to the same stumps every winter.",
+        "why": "It forms ugly knuckles and whippy shoots that flop under the flowers; unpruned trees flower well."
+      },
+      {
+        "what": "Don't plant a big kind where it has to be cut back.",
+        "why": "Sizes run from 60 cm to 8 m; choose one that fits."
+      },
+      {
+        "what": "Don't plant old kinds in humid, shaded spots.",
+        "why": "They get powdery mildew; newer hybrids resist it."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough in sun and heat, and it doesn't need pruning at all.",
+    "mistakes": [
+      "Lopping it back hard every year.",
+      "Choosing a kind too big for the space.",
+      "Planting in shade."
+    ],
+    "firstYear": "Plant a kind sized for the spot in full sun, water through summer, and leave it to grow its natural shape."
+  },
+  "look": {
+    "form": "vase",
+    "foliage": {
+      "colour": [
+        "#4E7A3A"
+      ],
+      "texture": "medium",
+      "variegated": false,
+      "autumnColour": "#D9692E"
+    },
+    "flowers": {
+      "colours": [
+        "#D9547E",
+        "#F5F1EC",
+        "#B23A48",
+        "#8E5BA8"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      10
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "300mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powder on leaves and buds; flowers may be deformed.",
+      "fix": "Improve air flow by thinning in winter; it rarely harms the tree.",
+      "prevent": "Plant mildew-resistant hybrids in full sun."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtles/9428614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtles/9428614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtles/9428614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-over-fertiling-pruning-crepe-myrtles-storing-pumpkins/102490136",
+          "checked": "2026-12-19",
+          "note": "Pruning is optional; repeated cuts to the same point make knots."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/crape-myrtle",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtles/9428614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtles/9428614",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/crepe-myrtle/9423896",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "high",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Gardening Australia's advice varies by episode: one presenter cuts back at least 30 cm after flowering (hard pruning), another says cut main branches in winter for bigger heads, a 2023 FAQ says it needs no pruning and that cutting to the same point makes knots. NC State: severe pruning or topping isn't needed; thin in late winter. The record follows winter pruning as optional and warns against yearly lopping (\"crepe murder\"), but the ABC hard-prune view is left out of glance: Alana to decide. Deadheading as optional (for looks, perhaps a few late flowers) is Claude's; no source read. ABC: flowers from mid summer to early autumn; hardwood cuttings in winter. Lifespan, spacing, root depth, pot size, sun hours, pH, salt and wind tolerance, climate rules and cutting length are Claude's estimates."
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "id": "hibiscus",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Hibiscus",
+      "aliases": [
+        "Hawaiian hibiscus",
+        "Tropical hibiscus",
+        "Chinese hibiscus",
+        "Hibiscus rosa-sinensis"
+      ]
+    },
+    "latin": "Hibiscus rosa-sinensis",
+    "family": "Malvaceae",
+    "kind": "shrub",
+    "colour": "#D8323C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Stem cuttings in the warm months; many fancy hybrids are grafted and grow weakly on their own roots."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25,
+    "heightCm": [
+      150,
+      300
+    ],
+    "spreadCm": [
+      150,
+      250
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 35
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "low",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry weather; pots may need it every day or two in summer.",
+      "why": "It sulks and drops buds when dry.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Feed monthly from late winter to autumn with a citrus or hibiscus fertiliser.",
+      "why": "It flowers on new growth and is a hungry plant.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root area, keeping it off the stem.",
+      "why": "Holds moisture in summer.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Prune hard once a year as the weather warms: cut vigorous plants back by about half, gentler growers by a third. Where it frosts, wait until frosts are over. It regrows from anywhere, so you needn't hunt for buds.",
+      "why": "It flowers on new growth, so a hard spring prune gives a bushy plant covered in flowers.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "After the first big flush, shorten each branch by about 30 cm.",
+      "why": "Brings another flush of flowers in autumn.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Pick up fallen buds and bin them. If buds keep dropping, open a flower: no pollen left means hibiscus beetle; a dish of soapy water at the base of the plant traps them.",
+      "why": "The small black beetle eats the pollen and the buds fall; clearing them breaks the cycle.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Cut 10 to 15 cm tips of firm new growth, take off all but the top leaves, dip in rooting hormone and keep warm and moist in a shaded spot.",
+      "why": "Tip cuttings root in warm weather; worth trying with tough, common varieties.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Each flower lasts a day or two and drops by itself; just clear fallen buds for beetles."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "Shortening branches by about 30 cm after the first flush brings an autumn flush."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Hard once a year as it warms in spring, by a third to a half; after the last frost in cold areas."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Tip cuttings strike in warm weather; grafted fancy hybrids grow weakly from cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't prune hard in autumn or while frosts are still about.",
+        "why": "Frost burns the soft new growth."
+      },
+      {
+        "what": "Don't leave fallen buds lying under it.",
+        "why": "That's where hibiscus beetle breeds."
+      },
+      {
+        "what": "Don't grow it in cold, shaded spots.",
+        "why": "It needs sun and warmth; it struggles in the cool south."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy and showy in warm, frost-free gardens; harder in the cool south.",
+    "mistakes": [
+      "Pruning at the wrong time.",
+      "Letting pots dry out.",
+      "Planting in a cold, shaded spot."
+    ],
+    "firstYear": "Plant in full sun in a warm, sheltered spot, feed monthly through the warm months and give it a hard prune the next spring."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#2E5A2A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D8323C",
+        "#F2A93B",
+        "#F08CA0",
+        "#F7F3EC"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      5
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Hibiscus beetle",
+      "kind": "pest",
+      "signs": "Buds and flowers drop; inside, the pollen has been eaten by small black beetles.",
+      "fix": "Collect and bin fallen buds each morning, and set dishes of soapy water at the base of the plant to trap the beetles.",
+      "prevent": "Keep the ground under the plant clear of dropped buds."
+    },
+    {
+      "name": "Erinose mite",
+      "kind": "pest",
+      "signs": "Blistered, bubbly leaves and twisted shoot tips and buds; the mites are too small to see.",
+      "fix": "Cut off the worst shoots; it spoils the look but won't kill the plant.",
+      "prevent": "Prune in mid winter instead of early spring so new growth hardens first, feed with a flower-and-fruit food rather than high-nitrogen hibiscus food, and choose older varieties."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hibiscus/9423988",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hibiscus/9423988",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hibiscus/9442022",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hibiscus/9423988",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/pruning-hibiscus/9428102",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hibiscus/9423988",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it/9430004",
+          "checked": "2026-12-19",
+          "note": "Hibiscus beetle."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/hibiscus",
+          "checked": "2026-12-19",
+          "note": "The page is for Hibiscus syriacus, not this species."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/hibiscus/9423988",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/erinose-mite/9431616",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/ask-itsolve-it/9430004",
+          "checked": "2026-12-19",
+          "note": "Hibiscus beetle: soapy water traps, collect fallen buds."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Gardening Australia gives the hard prune at the start of spring in warm climates (after the last frost in colder areas) and a light prune in late summer; NC State (US) says cut back by about half in early spring. ABC says neutral to slightly alkaline soil. The ASPCA page that says non-toxic is for Hibiscus syriacus, not this species; NC State calls the flowers edible: pet safety is low confidence. The cutting method and timing, the grafted-hybrid warning, lifespan, spacing, root depth, pot size, climate rules, salt and wind tolerance are Claude's estimates."
+  }
+}

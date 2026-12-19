@@ -1,0 +1,375 @@
+{
+  "id": "native-frangipani",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Native frangipani",
+      "aliases": [
+        "Hymenosporum flavum",
+        "Gold Nugget (dwarf form)"
+      ]
+    },
+    "latin": "Hymenosporum flavum",
+    "family": "Pittosporaceae",
+    "kind": "tree",
+    "colour": "#E8C23A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      80
+    ],
+    "firstPickYear": 3,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Fresh seed germinates readily; cultivars don't come true."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "The way to keep a named form such as 'Gold Nugget'."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 400,
+      "betweenRows": 400
+    },
+    "squares": 177.8,
+    "heightCm": [
+      500,
+      1000
+    ],
+    "spreadCm": [
+      300,
+      500
+    ],
+    "rootDepthCm": 100,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells, especially young trees and in dry climates.",
+      "why": "It's hardy, but grows and flowers better with a steady supply of water.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root area with compost or leaf mulch.",
+      "why": "It likes soil rich in organic matter.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Tip-prune after flowering to thicken it up; it can be cut back hard if it gets too big. Clip 'Gold Nugget' as a low hedge.",
+      "why": "Unpruned it grows tall and sparse.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Take firm shoots of this season's growth, strip the lower leaves and root them in damp mix in bright shade.",
+      "why": "Only cuttings keep a named form true.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The flowers fall by themselves."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Not needed, but a trim after flowering makes it denser and smaller."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Fresh seed is easier; use cuttings for a named form like 'Gold Nugget'."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it within 3.5 m of a sewer pipe.",
+        "why": "South Australia's sewerage rules list it: the roots can get in."
+      },
+      {
+        "what": "Don't plant it in ground that stays wet.",
+        "why": "It needs good drainage."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "A narrow, scented tree for small gardens that's hardy once settled.",
+    "mistakes": [
+      "Planting in soggy ground.",
+      "Planting near sewer pipes."
+    ],
+    "firstYear": "Plant in sun in well-drained, enriched soil, mulch, and water through dry spells."
+  },
+  "look": {
+    "form": "columnar",
+    "foliage": {
+      "colour": [
+        "#2F5A2E"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F3EBC8",
+        "#E8C23A"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true,
+      "part": "early"
+    },
+    "yearsToMature": [
+      5,
+      15
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/nov07-s3.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/nov07-s3.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3144",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/hymenosporum-flavum/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Evergreen (Plant Selector+) or partly deciduous (APS NSW): recorded as evergreen. Growth rate: slow (other ANPSA pages found in search) or fast (APS NSW): recorded as medium. Height in gardens usually up to 10 m; 'Gold Nugget' about 1 m; the pot size is for 'Gold Nugget'. Seed toxicity: an old ANPSA mailbox note says the seeds are poisonous, but it describes a different plant (Fabaceae, 'black bean'), so it isn't recorded; pets unknown. The sewer-pipe rule is Plant Selector+ (SA Sewerage Act). Lifespan, first flowering year, spacing, root depth, pH, salt, climate rules, prune timing (after flowering) and the cutting season are Claude's estimates."
+  }
+}

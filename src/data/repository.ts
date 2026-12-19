@@ -7,7 +7,7 @@ import type { HarvestEntry } from '../domain/harvests';
 import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
 import type { TaskDoc } from '../domain/today';
-import type { PlantRecord } from '../domain/schema';
+import type { CatalogueRecord, PlantRecord } from '../domain/schema';
 import type { Prices } from '../domain/value';
 
 /*
@@ -66,9 +66,12 @@ export interface PlantKeeperRepository {
   loadCatalogue(): Promise<PlantRecord[] | null>;
   loadPlan(uid: string): Promise<SavedPlan | null>;
   savePlan(uid: string, plan: SavedPlan): Promise<void>;
-  /** Their own plants (rare varieties and gaps), visible only to them. */
-  listUserPlants(uid: string): Promise<PlantRecord[]>;
-  saveUserPlant(uid: string, plant: PlantRecord): Promise<void>;
+  /**
+   * Their own plants (rare varieties and gaps), visible only to them: food plants (schema v2) and, since G4, garden
+   * plants the catalogue doesn't have, cared for by their kind (ornamental, schema v4; ADR 0017).
+   */
+  listUserPlants(uid: string): Promise<CatalogueRecord[]>;
+  saveUserPlant(uid: string, plant: CatalogueRecord): Promise<void>;
   deleteUserPlant(uid: string, id: string): Promise<void>;
   /** Their gardens, each with its areas. */
   listGardens(uid: string): Promise<Garden[]>;

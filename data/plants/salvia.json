@@ -1,0 +1,347 @@
+{
+  "id": "salvia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Perennial salvia",
+      "aliases": [
+        "Woodland sage",
+        "Balkan clary",
+        "Violet sage",
+        "Salvia nemorosa",
+        "Salvia × sylvestris",
+        "Salvia × superba",
+        "Caradonna"
+      ]
+    },
+    "latin": "Salvia nemorosa and hybrids",
+    "family": "Lamiaceae",
+    "kind": "perennial",
+    "colour": "#5B4B9B"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      4,
+      8
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Soft shoot tips in spring."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Split established clumps in spring."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 45,
+      "betweenRows": 45
+    },
+    "squares": 2.0,
+    "heightCm": [
+      45,
+      90
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snip faded flower spikes back to the next pair of leaves or side shoot.",
+      "why": "Brings on more spikes.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "When the first flush of flowers fades, cut the whole plant back to near the ground, just above the new leaves at the base, and water it.",
+      "why": "It regrows and flowers again in late summer and autumn.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "When the stems turn brown after the last flowers, cut them down to the low leaves at the base. In cold, frosty gardens leave the old stems until early spring.",
+      "why": "Tidies it for winter; old stems shelter the crown where it's cold.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Take soft shoot tips about 8 cm long that haven't flowered, strip the lower leaves and root them in gritty mix.",
+      "why": "An easy way to get more plants.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "softwood"
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "Lift a crowded clump as growth starts, split it and replant the healthy outer pieces.",
+      "why": "Renews old clumps.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snipping spent spikes keeps it flowering."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Cut it right down after the first flush for a second one, and again when the stems brown off.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Soft spring tips root easily; dividing a clump is just as easy."
+    },
+    "dont": [
+      {
+        "what": "Don't confuse it with shrubby salvias.",
+        "why": "Shrubby kinds like 'Hot Lips' are trimmed by a third, not cut to the ground."
+      },
+      {
+        "what": "Don't overwater it.",
+        "why": "It's drought tolerant and does best in free-draining soil."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, drought tolerant and repeat-flowers if you cut it back.",
+    "mistakes": [
+      "Not cutting back after the first flush.",
+      "Treating it like a shrubby salvia."
+    ],
+    "firstYear": "Plant in sun, snip spent spikes, cut it right down after the first flush and again when it browns off."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#5B7246"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#5B4B9B",
+        "#3E3A8C",
+        "#D98BB4",
+        "#F5F0E6"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/salvia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/salvia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/salvia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Salvia nemorosa not found by name; pets left unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/salvia-nemorosa/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. For the herbaceous salvias (S. nemorosa, S. × sylvestris, S. × superba); shrubby salvias are separate records (salvia-hot-lips, mexican-sage). No Australian page from the registry was read; Australian nurseries cut these to the ground twice a year (mid summer and mid autumn), which matches RHS and NC State, but nurseries are cross-check only. Flowering seasons (late spring to autumn, in flushes) are converted from NC State. Lifespan, spread, spacing, root depth, pot size, pH, heat, climate rules and the divide interval are Claude's estimates. ASPCA has no entry for this species, so pets are unknown."
+  }
+}

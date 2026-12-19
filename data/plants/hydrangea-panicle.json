@@ -1,0 +1,369 @@
+{
+  "id": "hydrangea-panicle",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Panicle hydrangea",
+      "aliases": [
+        "Hydrangea paniculata",
+        "Limelight hydrangea",
+        "Peegee hydrangea",
+        "Vanille Fraise"
+      ]
+    },
+    "latin": "Hydrangea paniculata",
+    "family": "Hydrangeaceae",
+    "kind": "shrub",
+    "colour": "#E6E2C8",
+    "lookAlike": "hydrangea"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Shoots that haven't flowered, from late spring to mid summer."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25.0,
+    "heightCm": [
+      150,
+      250
+    ],
+    "spreadCm": [
+      100,
+      250
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells, more often in full sun.",
+      "why": "It takes sun only while the soil stays moist.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Cut faded heads off, or leave them to dry on the plant for winter.",
+      "why": "Only for looks.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Cut last year's stems back to a healthy pair of buds. Cut lower, to a framework about 25 cm high, for fewer but bigger heads; leave about 60 cm for a taller shrub.",
+      "why": "It flowers on this season's new growth, so a winter prune costs no flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Cut a 13 to 15 cm shoot that hasn't flowered, strip the lower leaves, and root it in damp mix under a plastic bag in bright shade.",
+      "why": "Soft shoots root in a few weeks.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "softwood",
+      "ready": {
+        "note": "Use shoots that haven't flowered. A small plant can spare one or two."
+      }
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch the root area thickly.",
+      "why": "Keeps the roots cool and moist.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Only for looks; the dried heads can stay on over winter."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "It flowers on new growth, so prune each late winter: harder for bigger heads."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Shoots that haven't flowered root well, a little slower than bigleaf hydrangeas."
+    },
+    "dont": [
+      {
+        "what": "Don't cut into the trunk of a tree-form (standard) plant.",
+        "why": "The trunk doesn't grow back; prune only the head."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (eaten)",
+      "sap (skin)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tougher in sun than other hydrangeas, and pruning can't cost you flowers.",
+    "mistakes": [
+      "Letting it dry out in full sun."
+    ],
+    "firstYear": "Plant in sun or part shade, water through summer and mulch; prune in late winter."
+  },
+  "look": {
+    "form": "vase",
+    "foliage": {
+      "colour": [
+        "#4F7139"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#EEEBD5",
+        "#E2B4BC"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      10
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hydrangea-paniculata/common-name/peegee-hydrangea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/154246/hydrangea-paniculata-limelight-(pbr)/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hydrangea-paniculata/common-name/peegee-hydrangea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/154246/hydrangea-paniculata-limelight-(pbr)/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hydrangea/shrubby/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/extensions-greatest-hits/2017-09-13-rooting-hydrangea-cuttings-five-easy-steps",
+          "checked": "2026-12-19",
+          "note": "Cutting method."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/154246/hydrangea-paniculata-limelight-(pbr)/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/264574/hydrangea-paniculata-vanille-fraise-renhy-pbr/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hydrangea-paniculata/common-name/peegee-hydrangea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/154246/hydrangea-paniculata-limelight-(pbr)/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/154246/hydrangea-paniculata-limelight-(pbr)/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "umd-extension",
+          "url": "https://extension.umd.edu/resource/pruning-hydrangeas",
+          "checked": "2026-12-19",
+          "note": "Old wood vs new wood; deadheading is optional."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hydrangea/pruning-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hydrangea-paniculata/common-name/peegee-hydrangea/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/extensions-greatest-hits/2017-09-13-rooting-hydrangea-cuttings-five-easy-steps",
+          "checked": "2026-12-19",
+          "note": "Cutting method."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/hydrangea",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/154246/hydrangea-paniculata-limelight-(pbr)/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/264574/hydrangea-paniculata-vanille-fraise-renhy-pbr/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hydrangea-paniculata/common-name/peegee-hydrangea/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Sizes are the common cultivars (Limelight, Vanille Fraise); the species grows much bigger. Flowers cream ageing pink, not changed by soil pH (RHS). Lifespan, spacing, root depth, pot size, climate rules, growth rate and beginner notes are Claude's estimates. ASPCA covers Hydrangea in general, not this species by name."
+  }
+}

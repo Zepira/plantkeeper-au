@@ -2,6 +2,20 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: PlantKeeper on your phone
+
+- **A phone app (first build):** PlantKeeper now builds for iPhone (and Android) from the same code, as "PlantKeeper". You sign in with Google on the phone; signing in with an emailed link comes to the phone later.
+- **Reminders for garden jobs:** on the phone, Settings has a Reminders switch. Turn it on and pick a time (7 am to 7 pm), and PlantKeeper sends one note on each day your garden has jobs ("2 garden jobs today: Deadhead lilium and Take cuttings from hydrangea."), for the next four weeks. Opening the app sets up the weeks after. Tapping a reminder opens Home. Reminders stay on that phone and are off until you turn them on.
+- **Fits the phone:** pages keep clear of the notch and the home bar, and move up when the keyboard opens so the box you're typing in and its button stay in view. On the phone, your postcode's own climate is used (it was falling back to the state's capital city).
+
+## Unreleased: the plants you already have
+
+- **My garden:** on the phone, the Garden tab now lists every plant you have by place ("Front bed", "Pots by the door"), food or flowers, with how old it is and its next job ("Take cuttings now", "Prune in July"). The Map button still opens your drawn garden. On a computer it's "My plants" in the sidebar.
+- **Add a plant you already have:** search the catalogue; when a name covers different plants ("lily", "hydrangea"), pick the one that looks like yours by its flower colours and a line about it. Then say where it is, roughly how old, how many and, if you like, how tall. A plant we don't have yet can still be added: say what kind it is and it gets general care for that kind, clearly marked as general.
+- **A care page for each plant:** care at a glance (deadhead? cut back, and how far? prune? take cuttings, and is it big enough?) in your postcode's months, what not to do, the year ahead month by month, any weed warning for your state and whether it's toxic to pets. It's from draft plant data and says so.
+- **Home shows these jobs too:** deadheading, pruning, cutting back and watering for flowers and natives sit beside the food garden's jobs, and Home opens on them as soon as you've added a plant. Jobs from before you added a plant aren't shown as missed. A job with a season, like taking cuttings in early summer, stays on Home until that part of the season ends, with its dates ("3 Dec to 30 Dec"), rather than dropping off after two weeks.
+- **New how-to: cutting back** perennials, grasses and bulbs (leave bulb leaves until they yellow). **Deadheading** now says what to do by type of plant: bulbs, shrubs with big heads, hydrangeas, and when to leave old flowers on.
+
 ## Unreleased: your say over the plan
 
 - **"Not this" and "Grow it anyway":** in your growing summary, any plant we'd grow can be turned down ("Not this": you'd rather buy it, and it stays on what you eat), and anything left out for lack of room or sun can be brought in ("Grow it anyway": it goes in first, wherever it fits, even where the sun map says it's too shady). The summary works itself out again straight away, and both can be undone. Plants you asked for say "You asked for it".
@@ -27,6 +41,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: harvests counted once
 
+- **New how-to: taking cuttings.** Learn now explains softwood, semi-hardwood and hardwood cuttings, and how much a small plant can spare. It's a first draft and not yet checked. Plant records can now say when to take cuttings, when to deadhead after flowering and what not to do, ready for care of the plants you already have (ADR 0017).
 - **Fixed: someone signing in on a browser another account had used could see that account's plan.** If the last person's session ended without them signing out, the next account started from their answers, postcode and plants, and a new account saved them as its own. Each account now starts from its own plan only.
 - **Pot gardens get sun too:** a pot garden now shows "Sun from your map" like a bed, and the plan checks it, so a shady balcony isn't planned with tomatoes and capsicums.
 - **A garden of pots only can be planned from the Garden page:** with just a pot garden drawn, the Garden page no longer says to draw your garden first, shows what you have ("1 pot garden: about 3.6 m² to grow in") and offers "Plan what to grow", which opens Grow's planner on the map.

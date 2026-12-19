@@ -1,0 +1,470 @@
+{
+  "id": "gladiolus",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Gladiolus",
+      "aliases": [
+        "Gladioli",
+        "Gladdies",
+        "Glads",
+        "Sword lily"
+      ]
+    },
+    "latin": "Gladiolus",
+    "family": "Iridaceae",
+    "kind": "bulb",
+    "colour": "#E0533D"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      6
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "bulb",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant corms pointy end up, about four times their own depth (10 to 15 cm for big ones), from late winter to spring. Plant a few batches a couple of weeks apart for a longer show."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Grow on the small cormlets that form around the corm; they take one or two years to reach flowering size."
+      }
+    ],
+    "beginnerMethod": "bulb"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 15,
+      "betweenRows": 30
+    },
+    "perSquare": 4,
+    "squares": 0.25,
+    "heightCm": [
+      60,
+      150
+    ],
+    "spreadCm": [
+      15,
+      30
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "planting",
+        "weeks": 0
+      },
+      "howTo": "In windy spots put a cane in beside tall kinds as you plant, or let them grow up through wide mesh.",
+      "why": "Tall spikes blow over; a cane pushed in later can spear the corm.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil just moist while it grows and flowers, especially in dry spells and in pots; let it dry out once the leaves start to yellow. Never leave it boggy.",
+      "why": "Dry soil while the spike forms gives small flowers; wet soil rots the corm.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "flowers": "start",
+        "weeks": 0
+      },
+      "howTo": "As the flower spikes appear, give a light slow-release or high-potash feed.",
+      "why": "Builds next year's corm as well as this year's flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "When the last flowers on a spike fade, cut the spike off just above the leaves. Leave every leaf.",
+      "why": "Stops it making seed, and the leaves go on feeding the new corm.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Look for silvery streaks and mottling on leaves and flowers (thrips).",
+      "why": "Thrips spoil the flowers and spread in hot dry weather.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 6
+      },
+      "howTo": "About six weeks after flowering, once the leaves yellow, cut them off at ground level.",
+      "why": "Until then the leaves are building next year's corm.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "flowers": "end",
+        "weeks": 6
+      },
+      "howTo": "In frosty or wet-winter areas, lift the corms when you cut the leaves, snap off the cormlets, dry everything somewhere airy for a few weeks, throw away the shrivelled old corm under the new one, and store the plump new corms cool and dry until late winter. In the tropics treat them as annuals.",
+      "why": "Corms rot in cold, wet soil; in frost-free, free-draining gardens they can stay in the ground for years.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Cut the spent spike off above the leaves so it doesn't make seed; leave all the leaves."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Only once the leaves have yellowed, about six weeks after flowering.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from the cormlets around the base of the corm, not cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't take the leaves when you cut flowers.",
+        "why": "Leave as many leaves as you can: they build next year's corm."
+      },
+      {
+        "what": "Don't grow wavy gladiolus (Gladiolus undulatus) or wild gladiolus (G. caryophyllaceus).",
+        "why": "They escape into bushland and pasture; wavy gladiolus is an environmental weed in several states."
+      },
+      {
+        "what": "Don't plant in boggy soil.",
+        "why": "The corms rot."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the corms most (pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Don't let children eat the corms.",
+    "weed": {
+      "declared": [],
+      "environmental": [],
+      "note": "Garden hybrids are not listed. Some species are: wavy gladiolus (G. undulatus) is an environmental weed in several states (HortFlora: should not be grown), and wild gladiolus (G. caryophyllaceus) is a naturalised garden escape in WA. States not yet confirmed from the state weed lists."
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Corms are cheap and flower in their first summer; staking and lifting are the only extra jobs.",
+    "mistakes": [
+      "Cutting the leaves off with the flowers.",
+      "Not staking tall kinds in windy spots.",
+      "Leaving corms in wet winter soil."
+    ],
+    "firstYear": "Plant corms deep in a sunny spot, water while the spikes form, and cut the leaves only once they yellow."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#5B8A4A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E0533D",
+        "#F4F1E8",
+        "#E9A0B4",
+        "#F2C14E",
+        "#8E3B8F"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.25,
+      0.5
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Thrips",
+      "kind": "pest",
+      "signs": "Silvery streaks and mottling on leaves; flowers spotted or fail to open.",
+      "fix": "Cut off and bin badly hit spikes; hose plants down.",
+      "prevent": "Discard corms that look scarred when you lift them."
+    },
+    {
+      "name": "Corm rot",
+      "kind": "disease",
+      "signs": "Leaves yellow early; the corm is soft or has dark sunken patches.",
+      "fix": "Lift and bin affected corms.",
+      "prevent": "Free-draining soil and dry storage."
+    },
+    {
+      "name": "Grey mould (botrytis)",
+      "kind": "disease",
+      "signs": "Brown spots on flowers and leaves in wet weather.",
+      "fix": "Pick off and bin spotted parts."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Young leaves chewed.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/gladiola",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bulbs-in-the-tropics/9432590",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bulbs-in-the-tropics/9432590",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adaa33b6-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Wavy gladiolus (Gladiolus undulatus)."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/1520",
+          "checked": "2026-12-19",
+          "note": "Wild gladiolus (Gladiolus caryophyllaceus)."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/gladiola",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adaa33b6-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Wavy gladiolus (Gladiolus undulatus)."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/1520",
+          "checked": "2026-12-19",
+          "note": "Wild gladiolus (Gladiolus caryophyllaceus)."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/gladiolus/9441552",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/gladioli/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for garden gladiolus hybrids (large-flowered and the smaller nanus kinds, which flower in mid to late spring). Neither source covers deadheading; cutting the spent spike above the leaves is Claude's reading of RHS's advice to keep the leaves, so the deadhead answer is optional and low confidence. Late-winter-to-spring planting comes from retailer pages (cross-check only). Height, spread, root depth, pot size, pH, lifespan, sowMin/growMax and between-row spacing are Claude's estimates. Weed status for species is from HortFlora (G. undulatus) and FloraBase (G. caryophyllaceus); the state lists weren't checked."
+  }
+}

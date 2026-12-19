@@ -71,6 +71,98 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **Reference photos (look.photo), 14 Dec 2026:** 102 of 103 plants have a Commons photo picked by Claude from search thumbnails; a person should check each one shows the right plant. Perennial basil has none: Commons has no photo reliably named as the African blue type (Ocimum kilimandscharicum × basilicum). Weaker picks that a better photo would improve: rockmelon (a grey-skinned melon, not a netted rockmelon), strawberry (small fruit, may not be a garden strawberry), canna (dark-leaved, red) (leaves only, no flowers), gardenia, lime and eggplant (close-ups rather than the whole plant), cucumber, feijoa and sweet potato (plant hard to make out), radish, beetroot and carrot (just pulled, not growing). Bush beans is a yellow-podded bush bean.
 - **Reference photos for the 12 Melbourne plants (14 Dec 2026):** picked the same way. Magnolia 'Little Gem' shows the species Magnolia grandiflora (no Little Gem photo on Commons); Japanese maple is a close-up of red-leaved 'Seigen' foliage, not the whole tree; lilly pilly is a tree with fruit that is hard to make out.
 
+- **Garden care, first records (G3, 19 Dec 2026):** carnation, lilium, arum-lily, calla-lily and hydrangea-panicle are new drafts, and hydrangea's care was redrafted. Most rest on RHS (UK) for how-to and ABC Gardening Australia for Australian timing. Plant Selector+, SGA and HortFlora had no usable page for any of them (HortFlora returned errors for Lilium and Zantedeschia). Root depth, pot sizes, climate rules (sowMin, growMax), lifespans and most care timings are Claude's estimates.
+- **hydrangea, care:** sources conflict on pruning timing for bigleaf types (ABC: winter; US extension: straight after flowering; RHS: spring). Alana decided (19 Dec 2026): prune in winter (late winter in the record), deadhead spent blooms in late summer and autumn. No source says how many cuttings a small plant can spare (the "one or two" note is Claude's). Smooth (H. arborescens, new wood, cut hard) and oakleaf (H. quercifolia, old wood, light prune) hydrangeas aren't records yet.
+- **hydrangea, site:** the UMass pages on colour and pH refused automated reading; aluminium overdose warning not cited.
+- **carnation, site.ph:** ABC's dianthus profile says slightly acid; RHS, NC State and ABC's plant finder say neutral to alkaline with lime each year. Set to 6.5 to 8.
+- **carnation, site.heat:** ABC says dianthus suit hot dry gardens; NC State says carnations dislike high heat (probably humid heat). Set to medium.
+- **carnation, care:** no citable source for how far or when to cut back after flowering (light trim after flowering is Claude's), for keeping mulch off the crown, or for layering steps. The OGTR "Biology of carnation" (Australian government) is likely the best Australian source but refused automated reading.
+- **carnation, safety:** ABC says dianthus flowers are edible; ASPCA lists carnation as toxic to dogs, cats and horses (mild signs). Shown as toxic for pets.
+- **lilium, identity:** one record for all garden lilies; whether L. regale is also sold as "Christmas lily" in Australia is unverified (only a NZ page, blocked). Lily beetle (Lilioceris lilii) is assumed absent from Australia; no Australian page confirmed it.
+- **lilium, care:** lifting and dividing timing conflicts (RHS: autumn as the stems die; Gardening Australia, tiger lily: spring). Autumn used; the "from year 3" crowding interval is Claude's. How much stem to leave when cutting for a vase has only cross-check sources (Tesselaar, Yates).
+- **lilium, site:** pH differs by group (Orientals acid, Asiatics alkaline, trumpets most soils); no salt data; frost set half-hardy because L. longiflorum takes only about -5 C while L. regale is very hardy.
+- **arum-lily, safety.weed:** WA and SA declared status rests on FloraBase, a 2006 WA government statement and Green Adelaide; the DPIRD and PIRSA pages themselves would not load, and WA's current control category (C1 to C3) is unconfirmed (check WAOL). Victoria's status under the CaLP Act is unconfirmed (the Agriculture Victoria list refused automated reading). NT and ACT lists would not load. Gardening Australia calls it a Weed of National Significance; Weeds Australia says it isn't.
+- **arum-lily, life:** it grows in autumn and winter and rests in dry summers, the opposite of the engine's "while growing" (spring to autumn) for ornamentals, so it has no water job. Needs a per-record growing season.
+- **calla-lily, site.frost:** RHS says coloured callas die below about 5 C (tender); Gardening Australia says Z. elliottiana takes moderate frost. Tender used. Horses: no ASPCA status read.
+- **Schema, care (v4):** a job has one date a year, so a window ("from late spring to mid summer") shows as one date; care at a glance says "now" for four weeks after it. "While growing" for ornamentals is spring to the end of autumn everywhere (ANNUAL_DISPLAY_DAYS, 180 days for an annual ornamental with no harvest, is also an assumption). Weed status covers states, not council areas.
+- **bromeliad, care:** dividing pups is timed `after: flowering`, but `look.flowers` is null (flowering varies by kind), so the job never gets a date. Needs flowering seasons from a source, or a season-based timing.
+
+- **general care (all nine kinds), care:** drafted 19 Dec 2026 from Gardening Australia, ANBG, Green Adelaide, SGA, RHS and UMD pages; confidence low and unverified. RHS and UMD are northern-hemisphere (used for how, not timing). One date per job can't suit every plant of a kind (shrub and climber pruning: after flowering vs late winter; bulbs: spring vs summer bulbs), so the job text says both.
+- **general care shrub, glance.dont:** no citable page found saying grevilleas and other natives won't reshoot from bare wood; only lavender is sourced (RHS), so the "don't" names lavender.
+- **general care succulent, deadhead:** no source for cutting spent aloe and succulent flower stalks, so the glance leaves deadhead unanswered.
+- **general care fern, divide:** no source read for dividing ferns or growing them from spores; no division job.
+- **general care, defaults:** sizes, sun and water defaults for a plant of each kind are Claude's guesses (only succulent sun/water and fern shade are sourced).
+- **grevillea-robyn-gordon, care.deadhead:** the warning about the new bud at the base of the old flower is only from Gardens Online (not citable); the deadhead interval is estimated.
+- **grevillea-robyn-gordon, care.take cuttings:** ANBG's table says summer; Bunnings says late summer to winter.
+- **grevillea-robyn-gordon, site.frost:** half-hardy is an estimate.
+- **waratah, care.prune:** how hard differs: ANPSA at least half the flowered stem, ANBG about three-quarters of the plant.
+- **waratah, site.sun:** ANBG part shade; ANPSA and APS NSW sun on the leaves with cool roots. Frost and pH estimated.
+- **flannel-flower, glance.deadhead / care.prune:** no source on deadheading (the "no" is Claude's) or on how hard to prune. Botanic Gardens of Sydney growing guide would help (not in the registry).
+- **everlasting-daisy, life:** annual seed strains and perennial named kinds share one record; may need splitting. Cuttings timing estimated.
+- **mint-bush, all:** written from P. ovalifolia; lifespan estimated; cuttings timing differs (APS NSW spring or autumn, ANBG late spring to early summer).
+- **boronia, all:** written from B. megastigma; height conflict (HortFlora up to 3 m, ANPSA and ANBG under 1 m).
+- **eremophila, care.prune:** method from ANBG's E. racemosa page; nothing found for E. glabra or E. maculata.
+- **coast-banksia, look.flowers.seasons / site.frost:** flowering season and frost tolerance conflict between Plant Selector SA and other references; WA weed status (naturalised, FloraBase) unclear; prostrate 'Roller Coaster' needs its own record.
+- **acacia-limelight, care.prune / space / site.ph:** timing converted from RHS's general acacia advice; height and pH conflicts (RHS vs Plant Selector SA).
+- **tea-tree, safety.weed:** coastal tea tree (L. laevigatum) declared in parts of SA and alien in WA is in the note only, so garden kinds aren't flagged; PIRSA's page isn't in the registry. "Don't cut into old wood" has no citable source; cuttings timing conflicts (RHS summer, ANBG late autumn).
+- **natives batch 1, safety.pets:** none of the ten are on ASPCA's lists, so pets are unknown.
+- **dwarf-flowering-gum, care / identity / safety:** removing shoots below the graft is general practice (the ANPSA study-group PDF wouldn't load); rootstock conflict (C. ptychocarpa per APS NSW, C. maculata elsewhere); pets set toxic from ASPCA's Eucalyptus page, which doesn't name Corymbia; lerp fix is Claude's wording of common practice.
+- **native-hibiscus, care.prune / look.flowers:** how hard varies (a third, half, two-thirds); flowering season conflicts (summer–autumn, late spring–summer, all year).
+- **fan-flower, site.frost / space.heightCm:** Gardening Australia says anything but frost, Plant Selector+ moderate frost; height 15 cm (ANPSA) or 30–50 cm (Plant Selector+).
+- **native-frangipani, life.deciduous / look.growthRate:** evergreen (Plant Selector+) or partly deciduous (APS NSW); growth rate conflicts. An old ANPSA note calling the seeds poisonous seems to be about another plant; not recorded.
+- **creeping-boobialla, look.flowers:** ANPSA gives flowers 75 mm across, almost certainly a slip for about 7–10 mm.
+- **gymea-lily, care:** no source for removing the old spike or dead leaves; timing and divide age estimated.
+- **melaleuca-claret-tops, all:** one sourced profile (Plant Selector+); salt tolerance only from nursery pages.
+- **bower-vine, safety.weed:** a WA shire lists Pandorea (mainly P. pandorana) as an environmental weed and a US risk assessment calls P. jasminoides a possible sleeper weed; no Australian state list read names it.
+- **tree-fern, glance.dont / care.water:** state harvest rules for wild-dug trunks (tags in Vic and Tas) not sourced; RHS's "don't wet the crown in winter" not added.
+- **natives batch 2, sourcing:** a few facts (fan-flower cuttings, Pandorea 'Lady Di' pruning, melaleuca cutting times, yellow-buttons cut to the ground) came from ANPSA pages seen in search but not read in full; each record's notes say which. Re-read before verifying.
+- **waratah, bower-vine, creeping-boobialla, fan-flower, melaleuca-claret-tops, yellow-buttons, care:** part of the care rests on ANPSA pages seen in search but not read in full (each record's notes say which); care confidence lowered to low. Read those pages before verifying.
+- **native-hibiscus, wisteria, care:** drafted at high confidence although sources disagree on how hard and when to prune; lowered to medium.
+- **running-postman, look.flowers / care.prune:** ANPSA says spring, Plant Selector+ says summer and winter (drafted winter to spring); no species pruning source, Gardening Australia's general native advice used.
+- **native-ginger, care.cut back:** APS NSW renews clumps in spring, Gardening Australia (Sydney) in late autumn; early spring chosen. Flowering season estimated.
+- **crowea, look.flowers:** C. exalata flowers most of the year, C. saligna late summer to midwinter; one record covers both.
+- **bottlebrush, safety.weed / space:** weed status not checked (some naturalise outside their range); sizes span 1 m dwarfs to 8 m trees.
+- **birds-nest-fern, site.frost / safety.pets:** both from Clemson's A. nidus page; A. australasicum is probably hardier. Removing brown fronds has no source.
+- **agapanthus, safety.weed:** Weeds Australia says emerging in WA but FloraBase says not naturalised; Tas doubtfully naturalised; VIC and SA state pages not read.
+- **bougainvillea, look.flowers / safety.weed:** set winter to spring from subtropical sources; in the south it colours mostly in warm months (one flowering season per record can't say both). 'Magnifica' may be an environmental weed (Gardening Australia), no official page.
+- **wisteria, care.prune / safety.weed:** older Gardening Australia segments warn against winter pruning, RHS and newer GA prune summer and winter; weed status not checked; chill hours estimated.
+- **jasmine, safety.weed / site.frost:** only NSW WeedWise read; no Weeds Australia profile; RHS rates it tender, drafted half-hardy for Australia.
+- **photinia, care.prune:** Clemson says prune only in winter (leaf spot) and advises against hedges; RHS and Gardening Australia trim while growing. Weed status not checked; height estimated.
+- **viburnum, safety.weed:** V. tinus marked environmental in VIC from pages not in the registry (VicFlora, NatureMapr, Brisbane City Council, APC); needs an official, citable source. Awabuki (V. odoratissimum 'Emerald Lustre') invading rainforest in SE Qld and the NSW north coast is "potential" only, so QLD and NSW are left out.
+- **plumbago, safety.weed:** no state weed list read (no Weeds Australia profile; HortFlora returned 500). Qld WildNet says pest status nil; not declared, so only a "don't plant by bushland" item.
+- **crepe-myrtle, care.prune:** Gardening Australia episodes conflict (hard prune after flowering, winter prune for bigger heads, or none); drafted as an optional winter prune. Optional deadhead has no source.
+- **daphne, care.prune / safety.pets:** sources conflict (ABC trim to shape, NC State cut back after flowering, RHS avoid); drafted as a light trim. No ASPCA page: pets set toxic by inference from human toxicity.
+- **hibiscus, safety.pets / cuttings:** ASPCA page is for H. syriacus, not rosa-sinensis; cuttings method and timing are estimates.
+- **fuchsia, safety.pets / care:** ASPCA covers only F. triphylla; pinch-out and heat protection are estimates; F. magellanica is on a Weeds Australia potential-weeds list not read.
+- **hebe, all:** one source only (RHS, UK); sizes, flowering seasons, salt and wind are estimates; no Australian page found.
+- **magnolia-soulangeana, safety.pets / space:** ASPCA covers only M. stellata; sizes from NC State (US).
+- **camellia-japonica, care.take cuttings:** timing conflicts (RHS late summer, ABC mid to late autumn); ABC used.
+- **azalea, space / look:** Kurume and Indica sizes merged into one range; deciduous Mollis azaleas not covered.
+- **schema, care kinds (bulbs):** there's no "chill" or "lift and store" job: tulip pre-chilling uses `protect from heat`, lifting uses `divide` or `protect from frost`. A lift-and-store kind would read better.
+- **schema, care timing (winter growers):** `during: 'growing'` runs spring to autumn, wrong for daffodil, freesia and tulip (winter growers); their water rule runs during flowering instead. Same root as arum-lily: a per-record growing season is needed.
+- **gladiolus, safety.weed:** G. undulatus and G. caryophyllaceus are weeds in "several states" (HortFlora); states unconfirmed, so lists empty. Deadhead answer is Claude's inference.
+- **freesia, safety.weed / all:** SA, WA and VIC from Green Adelaide, FloraBase and HortFlora, not formal state lists; no Gardening Australia page; RHS guide is for glasshouse growing.
+- **alstroemeria, safety.weed / care.divide:** VIC flag from HortFlora only; names A. pulchella and A. psittacina mixed up across sources; divide timing conflicts (GA mid summer, RHS spring).
+- **bearded-iris, start / care.divide:** rhizome depth conflicts (exposed vs under 2 cm); divide timing conflicts (GA after summer heat / while dormant, RHS 6 weeks after flowering).
+- **hippeastrum, care.deadhead / problems / look.flowers / safety:** deadhead not covered by a source; lily caterpillar (Brithys crini) missing; GA says winter and spring, drafted spring to summer (check); ASPCA page is for Amaryllis.
+- **freesia, cymbidium, safety.pets:** ASPCA has only bouquet articles for these, nothing on horses.
+- **cymbidium, care.repot:** every 3–4 years (GA) vs 2+ (RHS), 3 used; division size 3–5 vs 5+ bulbs.
+- **peace-lily, care:** a Gardening Australia result mentioned pruning by a third after flowering but wasn't read; flowering season estimated.
+- **aloe, space / safety.pets:** size varies hugely by species (60–200 cm is a wide estimate); ASPCA covers only Aloe vera, applied to the genus. WA and NT weed status not checked.
+- **jade-plant, care.prune / safety.weed:** no source for pruning (light shaping is Claude's); Weeds of Melbourne records it as an occasional garden escape (not in the registry), so no weed field.
+- **pelargonium, problems / care:** native budworm not sourced; regal pelargonium cut-back timing is Claude's reading.
+- **gerbera, all:** no Australian page found; timing converted from RHS and NC State.
+- **penstemon, care.cut back:** Gardening Australia says cut hard after flowering; RHS by a third, then hard in spring (RHS used).
+- **chrysanthemum, care:** "to the ground" is about 20 cm (RHS) or a few cm (some Australian pages); "stop pinching after mid summer" is Claude's reading.
+- **salvia, care:** no Australian registry source; nursery pages agree with RHS and NC State but are cross-check only.
+- **cyclamen, care.repot:** regrowth starts mid summer (ABC) or early autumn (Clemson); tied to new leaves showing.
+- **frangipani, care.take cuttings / look / space:** drying time 4–10 days and timing spring to mid summer vary between sources; flowers and sizes estimated.
+- **jacaranda, care.prune / safety.pets:** pruning season and "don't lop it" are general knowledge; pets set safe from NC State, ASPCA not checked.
+- **penstemon, salvia, frangipani, safety.pets:** no ASPCA entries; unknown.
+- **jacaranda, safety.weed:** QLD is cited (Brisbane City Council); the NSW environmental status came from the Lucid Environmental Weeds key, but the page URL wasn't recorded, so NSW is uncited until someone re-reads it.
+- **viburnum, aloe, jacaranda, safety.weed:** cite three sources added 19 Dec 2026 (lucid-environmental-weeds, brisbane-weeds, vicflora) whose licences haven't been read.
+- **lucid-environmental-weeds, brisbane-weeds, vicflora (sources):** added 19 Dec 2026 for weed status; licences not read.
+
 ## Feed my family (M6)
 
 - Deploys were blocked by `npm run release:check` while the baselines cited Hort Innovation. On 13 Dec 2026 they were rebuilt from ABS groups only (the Hort-based version is in git history), so release:check passes. If Hort Innovation gives written consent, record it as `permission` on `hort-innovation-handbook` and the per-food splits can be restored from history.
@@ -731,6 +823,9 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - sweet-potato · harvest.stores.cureDays: 7 days; R44 notes three to four. Check which the record's source means (sweet potato is often cured warm for about a week, then stored).
 - pumpkin · harvest.stores.cureDays: none recorded, though pumpkins are commonly left to harden in the sun before storing; so no "cure" job is given for them yet.
 - potato · harvest.stores.keepsWeeks: 2 to 4 weeks at 8 °C looks short for a cool, dark store (cold-climate figures are months); store jobs for potatoes stop early because of it.
+- **All look-alike groups, "which one is yours?"** (G5): no photos; the picker shows flower colours and a line from the record. Needs licensed or our own photos of each plant.
+- **Postcode to state** (`stateOfPostcode`, G5): general knowledge of Australia Post's ranges, no source cited; border and ACT-in-NSW postcodes may be wrong, which matters for weed warnings.
+- **how/cutting-back.md, how/deadheading-and-pinching.md "by type"** (G5): low confidence, cite RHS and Gardening Australia generally; the bulb leaf wait (six to eight weeks for daffodils), the hydrangea frost advice and "some natives such as kangaroo grass are best not cut" want checking against a specific page.
 - broccoli, bok choy, celery, cherry tomato, chilli, rocket, sweet corn · yield (broccoli, cherry tomato and sweet corn drafted the same day; see below): no yield figure, so the chooser can't weigh them; they get a set one or two and only after everything with a figure, which is why they're nearly always "no room" in a small garden (seen 19 Dec 2026 with "Grow it anyway"). Common vegetables: worth a registered source each.
 - broccoli, sweet corn, cherry tomato · yield: drafted 19 Dec 2026 (low confidence). Broccoli from UVM commercial heads (side shoots not counted); sweet corn from UVM ears per acre weighed in the husk at the source's bag weight (the kernels are less); cherry tomato from one LSU figure (2007, per 100 ft of row) spread over our 45 cm spacing, so no range.
 - bok choy, celery, chilli, rocket · yield: still none. Not in UVM, Penn State or LSU by weight (LSU gives Chinese cabbage in heads only); Cornell's NY table link returned a course page, not the PDF. Need another registered source.

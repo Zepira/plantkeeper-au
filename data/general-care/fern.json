@@ -1,0 +1,119 @@
+{
+  "kind": "fern",
+  "name": "Ferns",
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist, by hand or drip; don't leave pots standing in water.",
+      "why": "Shallow roots dry out quickly.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed with blood and bone as it starts to grow, then weak fish and seaweed in summer.",
+      "why": "Ferns are sensitive to strong fertilisers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Cut dead and brown fronds off at the base while it's growing.",
+      "why": "Tidier, and fewer hiding places for pests.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "After watering, spread 5 to 7 cm of mulch, kept clear of the stems.",
+      "why": "Holds moisture in the soil and keeps stems from rotting.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Ferns don't flower."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "Only dead and brown fronds."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Ferns don't grow from cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't put it in hot sun or wind.",
+        "why": "The fronds burn and dry out."
+      },
+      {
+        "what": "Don't leave a pot standing in water.",
+        "why": "The roots rot."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      30
+    ],
+    "deciduous": false,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      30,
+      100
+    ],
+    "spacingCm": 50,
+    "rootDepthCm": 25,
+    "sun": "shade-tolerant",
+    "water": "medium",
+    "frost": "half-hardy",
+    "start": "division"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/fabulous-ferns/11593216",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-succulents-pruning-native-grasses-tree-ferns/13619082",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. No source read for dividing ferns, so division isn't a job here. Sizes are Claude's guesses."
+  }
+}

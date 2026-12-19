@@ -1,0 +1,346 @@
+{
+  "id": "flannel-flower",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Flannel flower",
+      "aliases": [
+        "Sydney flannel flower",
+        "Actinotus"
+      ]
+    },
+    "latin": "Actinotus helianthi",
+    "family": "Apiaceae",
+    "kind": "perennial",
+    "colour": "#EDEBE0"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant where it is to stay: it hates being moved."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "75 to 100 mm stem pieces in late summer, not under mist."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Fresh seed is best; germination is unreliable."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 4.0,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      30,
+      80
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      5,
+      6.5
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when the top few centimetres are dry; never leave it standing wet.",
+      "why": "It won't tolerate wet feet.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch lightly around it.",
+      "why": "Protects the shallow roots.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "When flowering finishes, trim the spent stems back to leafy growth, lightly.",
+      "why": "Makes a bushier plant with more flowers next year.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 75 to 100 mm pieces of firm stem, root them in very free-draining mix, and keep them out of misting or constant damp.",
+      "why": "Short-lived plants are worth replacing; cuttings keep a good form.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Leave some heads to seed: plants are short-lived and seedlings replace them. The trim after flowering tidies the rest."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A light trim after flowering makes it bushier and brings more flowers next year."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Firm stem cuttings in late summer can work; it's trickier than buying a new plant."
+    },
+    "dont": [
+      {
+        "what": "Don't move it once planted.",
+        "why": "It's very sensitive to root disturbance."
+      },
+      {
+        "what": "Don't plant it in heavy or wet soil.",
+        "why": "Good drainage is essential; use a raised bed if needed."
+      },
+      {
+        "what": "Don't plant it in a windy spot.",
+        "why": "The stems are brittle and the roots shallow."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in sandy, free-draining soil; short-lived, but often reseeds.",
+    "mistakes": [
+      "Heavy, wet soil.",
+      "Moving it after planting.",
+      "A windy, exposed spot."
+    ],
+    "firstYear": "Plant from a pot into sandy soil or a raised bed in a sheltered sunny spot, water sparingly, and trim after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#A7B09F"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2F0E6"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2002/actinotus-helianthi.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/actinotus-helianthi/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Flowers on and off through the year, peaking spring to early summer (ANBG). ANBG says pruning after flowering makes it bushier but not how hard: the light trim is Claude's reading. Neither page says whether to deadhead: the 'no' (leave seed) is Claude's, from ANPSA's note that it self-sows and is short-lived. Salt tolerance, lifespan, spacing, root depth, pot size, climate rules and beginner notes are Claude's estimates. Protected in the wild in NSW (NSW National Parks, not citable here); the Botanic Gardens of Sydney growing guide would be a good extra source. Not on ASPCA's lists: pet risk unknown."
+  }
+}

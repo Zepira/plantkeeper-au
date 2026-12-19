@@ -7,5 +7,5 @@ import { firebaseReady, firestoreRepository } from './firestore';
 import type { PlantKeeperRepository } from './repository';
 
 export const repository: PlantKeeperRepository = firebaseReady ? firestoreRepository : new FakePlantKeeperRepository();
-export { deleteLogin, firebaseReady, minutesSinceSignIn, sendEmailLink, signInWithGoogle, signOut, useUser } from './firestore';
+export { deleteLogin, emailLinkOffered, firebaseReady, minutesSinceSignIn, sendEmailLink, signInWithGoogle, signOut, useUser } from './firestore';
 export type { PlantKeeperRepository, SavedPlan } from './repository';

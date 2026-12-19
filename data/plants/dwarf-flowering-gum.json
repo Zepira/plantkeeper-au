@@ -1,0 +1,386 @@
+{
+  "id": "dwarf-flowering-gum",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Dwarf flowering gum",
+      "aliases": [
+        "Grafted flowering gum",
+        "Red-flowering gum",
+        "Summer Red",
+        "Baby Orange",
+        "Corymbia ficifolia"
+      ]
+    },
+    "latin": "Corymbia ficifolia (grafted dwarf cultivars)",
+    "family": "Myrtaceae",
+    "kind": "tree",
+    "colour": "#C8283C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "grafted tree",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Bought grafted so the flower colour is known; seedlings vary."
+      }
+    ],
+    "beginnerMethod": "grafted tree"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 300,
+      "betweenRows": 300
+    },
+    "squares": 100.0,
+    "heightCm": [
+      250,
+      500
+    ],
+    "spreadCm": [
+      200,
+      400
+    ],
+    "rootDepthCm": 100,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "As the flower clusters fade, cut them off just behind the spent heads, before the gumnuts swell.",
+      "why": "Big gumnuts take the plant's energy and their weight can bend or break branches.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 3
+      },
+      "howTo": "Little is needed: take off low branches if you want to walk under it, and cut off any shoots from below the graft.",
+      "why": "Rootstock shoots grow fast and aren't the flowering gum you bought.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply through its first summer or two; after that it's drought tolerant.",
+      "why": "Young trees need help to root.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Look for lerps (small white scales) on the leaves.",
+      "why": "Heavy lerp attacks brown the leaves.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut off spent flowers before the heavy gumnuts form: it saves the plant's energy and its branches."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Little needed: lift low branches and remove shoots from below the graft."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Grafted forms aren't grown from cuttings at home; buy a grafted plant."
+    },
+    "dont": [
+      {
+        "what": "Don't let shoots grow from below the graft.",
+        "why": "The rootstock is a different gum and can take over."
+      },
+      {
+        "what": "Don't plant it in poorly drained soil.",
+        "why": "It needs good drainage."
+      },
+      {
+        "what": "Don't leave the gumnuts to grow.",
+        "why": "They're heavy and can break branches."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "sub-canopy",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves and oil (eaten)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Small enough for a suburban garden, with a huge summer show; grafted forms are reliable.",
+    "mistakes": [
+      "Leaving rootstock shoots.",
+      "Planting in wet soil."
+    ],
+    "firstYear": "Plant the grafted tree in full sun and free-draining soil, water through the first summer, and cut off spent flowers."
+  },
+  "look": {
+    "form": "tree",
+    "foliage": {
+      "colour": [
+        "#4E6B3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8283C",
+        "#E8743B",
+        "#E58FA8"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true,
+      "part": "mid"
+    },
+    "yearsToMature": [
+      3,
+      6
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Lerps",
+      "kind": "pest",
+      "signs": "Small white sugary scales on the leaves, which brown and drop.",
+      "fix": "Usually leave them: birds eat them, and a healthy tree recovers."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/aussie-stunners/9435342",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/eucalyptus",
+          "checked": "2026-12-19",
+          "note": "Covers Eucalyptus species; Corymbia was split from Eucalyptus."
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/corymbia-ficifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2007/jun07-s2.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/aussie-stunners/9435342",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-corymbia-ficifolia/103058382",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Covers the grafted dwarf forms: 'Summer Red' about 5 m (ANPSA, APS NSW), 'Baby Orange' about 3 m, 'Mini Red' about 2.5 m (APS NSW). 'Summer Red' is a C. ficifolia x C. ptychocarpa hybrid; APS NSW says grafted onto C. ptychocarpa, other pages found in search say spotted gum (C. maculata). Flowering: peak in summer (ANPSA), summer into autumn (APS NSW). Deadheading before gumnuts form is Gardening Australia's advice for 'Baby Orange'. The rootstock-shoot advice is from a page found in search that wouldn't load, and is general grafting practice. Pets: ASPCA lists Eucalyptus as toxic; Corymbia isn't named. The lerp 'fix' is Claude's wording of common practice, not from the source. Lifespan, spacing, root depth, pot size, pH, frost, salt, climate rules and timings are Claude's estimates."
+  }
+}

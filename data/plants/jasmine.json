@@ -1,0 +1,375 @@
+{
+  "id": "jasmine",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Pink jasmine",
+      "aliases": [
+        "Jasmine",
+        "Common jasmine",
+        "Chinese jasmine",
+        "Jasminum polyanthum"
+      ]
+    },
+    "latin": "Jasminum polyanthum",
+    "family": "Oleaceae",
+    "kind": "climber",
+    "colour": "#F2DDE3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      15,
+      40
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Half-firm shoots root easily in summer; stems also root where they touch the soil."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 200,
+      "betweenRows": 200
+    },
+    "squares": 25.0,
+    "heightCm": [
+      300,
+      800
+    ],
+    "spreadCm": [
+      150,
+      300
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": true,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 34,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Straight after flowering, cut flowered stems back to a strong side shoot and thin out tangled, weak and wayward stems. If it has outgrown its space, cut it back hard.",
+      "why": "It's very vigorous; pruning now gives new growth time to flower next year.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "tie in",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Tie new stems along the support and cut off any heading for trees, roofs or the ground.",
+      "why": "Keeps it where you want it and out of nearby bush.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Take 10 cm pieces of half-firm shoots, strip the lower leaves and root them in damp mix in bright shade.",
+      "why": "They root readily.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Spread compost or mulch over the roots, clear of the stems.",
+      "why": "Plants in the ground need little else.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The after-flowering prune takes the spent flowers off."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Every year straight after flowering, and a hard cut whenever it outgrows its space."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Half-firm shoots root easily in summer."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it near bushland, creeks or big trees.",
+        "why": "It's an environmental weed in NSW: it climbs into trees and smothers them."
+      },
+      {
+        "what": "Don't put prunings in green waste or dump them.",
+        "why": "Bits of stem take root; put them in the bin."
+      },
+      {
+        "what": "Don't let it run along the ground.",
+        "why": "Stems root wherever they touch the soil."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "vine",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "NSW"
+      ],
+      "note": "NSW: not a priority weed, but covered by the general biosecurity duty; it escapes into rainforest and creek banks, mostly from dumped garden waste. Other states not checked."
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy, fast and beautifully scented, but it needs a hard prune each year and can escape.",
+    "mistakes": [
+      "Never pruning, so it smothers its support.",
+      "Dumping prunings."
+    ],
+    "firstYear": "Plant in sun or part shade by a trellis, tie in new stems, and prune straight after the first flowering."
+  },
+  "look": {
+    "form": "climbing",
+    "foliage": {
+      "colour": [
+        "#2F5A2C"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F7F4F0",
+        "#E3A4B8"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      5
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jasmine",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/jasmine/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/jasmine/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/using-climbers/9435208",
+          "checked": "2026-12-19",
+          "note": "Cut back hard at least once a year."
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jasmine",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed/Jasmine",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. RHS treats it as a tender conservatory plant (hardy to about 1 to 5 C, not to freezing); in Australia it grows outdoors in most temperate gardens, so frost is rated half-hardy (Claude's call). Flowering: RHS says late winter and spring, NSW WeedWise spring and summer; late winter to spring used. Weed status: NSW WeedWise only; the Weeds Australia and other state pages were not found or not read. Lifespan, spacing, root depth, pot size, pH, climate rules and cutting length are Claude's estimates. Not to be confused with star jasmine (Trachelospermum, star-jasmine), which is not a true jasmine."
+  }
+}

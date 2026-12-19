@@ -1,0 +1,342 @@
+{
+  "id": "plumbago",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Plumbago",
+      "aliases": [
+        "Cape leadwort",
+        "Cape plumbago",
+        "Plumbago capensis"
+      ]
+    },
+    "latin": "Plumbago auriculata",
+    "family": "Plumbaginaceae",
+    "kind": "shrub",
+    "colour": "#8FB4E3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      15,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Semi-ripe cuttings in late summer or autumn."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25,
+    "heightCm": [
+      150,
+      300
+    ],
+    "spreadCm": [
+      150,
+      250
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 35
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water while it settles in; established plants cope with dry spells.",
+      "why": "It's drought tolerant once its roots are down.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Take out some of the oldest stems at the base and shorten the rest by about a third. Wear gloves.",
+      "why": "It flowers on new growth, so a late winter cut gives a dense plant covered in flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "every": 8,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Shorten long, wayward stems and clip hedges lightly.",
+      "why": "Keeps a sprawling plant in bounds.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Cut 10 cm pieces of firm young stem, strip the lower leaves and root them in damp, sandy mix in a warm, shaded spot. Wear gloves.",
+      "why": "Semi-ripe pieces root well in warm weather.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The faded flowers drop or dry off by themselves; trimming takes care of the rest."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "howFar": "by a third",
+      "why": "Cut back by about a third in late winter; it flowers on the new growth."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Semi-ripe cuttings root easily enough, but you rarely need more than one."
+    },
+    "dont": [
+      {
+        "what": "Don't handle it without gloves.",
+        "why": "The sap can redden, irritate and blister skin."
+      },
+      {
+        "what": "Don't plant it next to bushland, and keep it in bounds.",
+        "why": "It scrambles and suckers, and Gardening Australia warns it can turn weedy."
+      },
+      {
+        "what": "Don't give it a small space.",
+        "why": "It sprawls 2 m or more each way unless it's cut back."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "sap (skin)",
+      "all parts (eaten)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "The sap can blister skin; wear gloves when pruning."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Very tough: sun, drought and poor soil suit it; it just needs cutting back.",
+    "mistakes": [
+      "Not cutting it back.",
+      "Pruning without gloves.",
+      "Too small a space."
+    ],
+    "firstYear": "Plant in full sun, water until settled, and cut it back by a third in late winter."
+  },
+  "look": {
+    "form": "spreading",
+    "foliage": {
+      "colour": [
+        "#6E9A4C"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8FB4E3",
+        "#F4F6F8",
+        "#3E5FB0"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "clippable": true,
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/plumbago/9426188",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/plumbago/9426188",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/plumbago/9426188",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/plumbago/9426188",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/plumbago/9426188",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/plumbago/9426188",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "low",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Weed status: not a declared weed in any state that I found; Queensland's WildNet lists its pest status as nil and the Australian Plant Census has it only doubtfully naturalised (SA, Qld), but Gardening Australia warns it can become weedy, so no weed block was set (check). ABC: prune after flowering by removing old stems, flowers on the new season's growth, flowers from late spring with a peak in late summer and early autumn. NC State: cut back in late winter. The record uses late winter (covers both in most climates). NC State gives 1.8 to 4.5 m tall (US); Australian garden sizes are Claude's estimate. NC State recommends seed; cutting method and timing, lifespan, spacing, root depth, pot size, climate rules, salt tolerance and the in-season trim are Claude's estimates. No ASPCA page for Plumbago auriculata (only for Ceratostigma, a different genus): pet risk unknown. Sap irritation from NC State (plumbagin)."
+  }
+}

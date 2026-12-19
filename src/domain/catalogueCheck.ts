@@ -1,4 +1,4 @@
-import { type CatalogueRecord, GROUPS, type Group, isOrnamentalKind, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
+import { type CatalogueRecord, GeneralCare, GLANCE_KINDS, GROUPS, type Group, isOrnamentalKind, ORNAMENTAL_KINDS, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
 
 /*
  * The checks behind `npm run plants:check` and the table behind `npm run plants:report` (docs/DATA-COVERAGE.md).
@@ -23,7 +23,7 @@ function strings(v: unknown, at: string, out: [string, string][] = []): [string,
 }
 
 /** The parts of a record that are about growing (timing and advice), where months and orientation must not appear. */
-const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look', 'problems'] as const;
+const ADVICE_PARTS = ['start', 'care', 'glance', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look', 'problems'] as const;
 
 /** Groups a record must source: the required ones, without harvest for an ornamental that has none, plus look and problems when present. */
 export function requiredGroupsOf(r: CatalogueRecord): Group[] {
@@ -82,6 +82,23 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
     if (r.problems?.length && !r.provenance.confidence.problems) problems.push(`${where}: problems need a confidence`);
     if (r.yield && !r.provenance.sources.yield?.length) problems.push(`${where}: a yield needs a source`);
 
+    // Care at a glance agrees with the care rules (v4): a yes or optional has a rule that gives the when; a no has none.
+    if (r.glance) {
+      for (const [question, kind] of Object.entries(GLANCE_KINDS) as [keyof typeof GLANCE_KINDS, string][]) {
+        const item = r.glance[question];
+        if (!item) continue;
+        const has = r.care.some(c => c.kind === kind);
+        if (item.answer !== 'no' && !has) problems.push(`${where}: glance.${question} is "${item.answer}" but there's no "${kind}" care job to say when`);
+        if (item.answer === 'no' && has) problems.push(`${where}: glance.${question} is "no" but there's a "${kind}" care job`);
+      }
+    }
+    // Timing tied to flowering each year (v4) needs to know when it flowers. (The older { after: 'flowering' } on an
+    // ornamental without look.flowers gives no dates either; those are listed in docs/DATA-GAPS.md, not failed here.)
+    r.care.forEach((c, i) => {
+      const byFlowering = 'flowers' in c.when || ('during' in c.when && c.when.during === 'flowering');
+      if (byFlowering && !r.look?.flowers && !r.harvest) problems.push(`${where}: care.${i} is timed by flowering but the record has no look.flowers`);
+    });
+
     // No month names or northern-hemisphere orientation in growing advice.
     for (const part of ADVICE_PARTS) {
       for (const [path, s] of strings(r[part], part)) {
@@ -91,7 +108,50 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
       }
     }
   }
+  // A look-alike group is for telling plants apart, so it needs at least two of them.
+  const groups = new Map<string, string[]>();
+  for (const r of records) if (r.identity.lookAlike) groups.set(r.identity.lookAlike, [...groups.get(r.identity.lookAlike) ?? [], r.id]);
+  for (const [key, members] of groups) if (members.length < 2) problems.push(`${members[0]}: look-alike group "${key}" has no other plant in it`);
   return { records, problems };
+}
+
+/**
+ * General care by kind (data/general-care/<kind>.json, ADR 0017): the schema, the file name is the kind, sources exist
+ * and may be cited, the glance agrees with the care rules, no months or northern orientation, and every ornamental
+ * kind has one.
+ */
+export function checkGeneralCare(files: PlantFile[], registry: RegistrySource[]): { general: GeneralCare[]; problems: string[] } {
+  const problems: string[] = [];
+  const general: GeneralCare[] = [];
+  const byId = new Map(registry.map(s => [s.id, s]));
+  for (const { file, json } of files) {
+    const parsed = GeneralCare.safeParse(json);
+    if (!parsed.success) { parsed.error.issues.forEach(i => problems.push(`${file}: ${i.path.join('.') || '(file)'}: ${i.message}`)); continue; }
+    const g = parsed.data;
+    const where = `general care for ${g.kind}`;
+    if (file.replace(/^.*[\\/]/, '').replace(/\.json$/, '') !== g.kind) problems.push(`${file}: kind "${g.kind}" doesn't match the file name`);
+    for (const ref of g.provenance.sources.care) {
+      const src = byId.get(ref.id);
+      if (!src) problems.push(`${where}: cites "${ref.id}", which isn't in data/sources.json`);
+      else if (src.use === 'cross-check only' || src.use === 'dont-use') problems.push(`${where}: cites "${ref.id}" (${src.use}); it can't be the source of a value`);
+    }
+    for (const [question, kind] of Object.entries(GLANCE_KINDS) as [keyof typeof GLANCE_KINDS, string][]) {
+      const item = g.glance[question];
+      if (!item) continue;
+      const has = g.care.some(c => c.kind === kind);
+      if (item.answer !== 'no' && !has) problems.push(`${where}: glance.${question} is "${item.answer}" but there's no "${kind}" care job to say when`);
+      if (item.answer === 'no' && has) problems.push(`${where}: glance.${question} is "no" but there's a "${kind}" care job`);
+    }
+    if (g.care.some(c => 'flowers' in c.when || ('during' in c.when && c.when.during === 'flowering'))) problems.push(`${where}: timing by flowering needs a plant's own flowering seasons; use a season`);
+    for (const [path, s] of strings({ care: g.care, glance: g.glance, name: g.name }, 'general')) {
+      const m = MONTH_RE.exec(s);
+      if (m) problems.push(`${where}: ${path} names a month ("${m[1]}")`);
+      if (NORTHERN_RE.test(s)) problems.push(`${where}: ${path} has northern-hemisphere orientation advice`);
+    }
+    general.push(g);
+  }
+  if (files.length) for (const k of ORNAMENTAL_KINDS) if (!general.some(g => g.kind === k) && !problems.some(p => p.includes(`${k}.json`))) problems.push(`no general care for ${k} (data/general-care/${k}.json)`);
+  return { general, problems };
 }
 
 /* ---------- Coverage report ---------- */

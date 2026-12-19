@@ -1,0 +1,385 @@
+{
+  "id": "running-postman",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Running postman",
+      "aliases": [
+        "Kennedia prostrata",
+        "Scarlet runner",
+        "Running postman pea"
+      ]
+    },
+    "latin": "Kennedia prostrata",
+    "family": "Fabaceae",
+    "kind": "groundcover",
+    "colour": "#B2262C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant tube stock."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "scarify"
+        ],
+        "notes": "Hard seed: nick it or pour just-boiled water over it and soak overnight before sowing."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Firm tips of this season's growth root well."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 16.0,
+    "heightCm": [
+      5,
+      15
+    ],
+    "spreadCm": [
+      100,
+      300
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 34,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water while it settles in; after that only in long dry spells.",
+      "why": "Once established it needs little extra water.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Trim straggly runners and cut back spent flowering stems; cut harder if you want a denser patch.",
+      "why": "Keeps it compact and covering the ground.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Take 8 to 10 cm tips of firm new growth, strip the lower leaves and root them in damp mix in bright shade.",
+      "why": "Firm new growth strikes well.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "tip"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Lay mulch (over cardboard on a new bed) between the runners while it fills in.",
+      "why": "It is too open to smother weeds by itself.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Not needed; the pods follow the flowers and do no harm."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "A trim after flowering keeps it dense; it needs nothing more."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Firm tips of new growth root well in early summer."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it in soggy, poorly drained soil.",
+        "why": "It needs good drainage."
+      },
+      {
+        "what": "Don't rely on it to stop weeds.",
+        "why": "It's too open; mulch around it."
+      },
+      {
+        "what": "Don't pull it out if it dies back in a drought.",
+        "why": "It often reshoots from the roots when rain comes."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover",
+      "nitrogen fixer",
+      "beneficial-insect habitat"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough and drought hardy, with bright red pea flowers; needs sun and drainage.",
+    "mistakes": [
+      "Planting it where water sits."
+    ],
+    "firstYear": "Plant in sun in well-drained soil, water until settled, and mulch around it while it spreads."
+  },
+  "look": {
+    "form": "mat",
+    "foliage": {
+      "colour": [
+        "#6E8562"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B2262C"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "tube"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/166",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/166",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Seed with pre-treatment; soft tip cuttings in summer."
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/166",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/166",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/top-tip-native-groundcovers/105018860",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/166",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/top-tip-native-groundcovers/105018860",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-natives/9437384",
+          "checked": "2026-12-19",
+          "note": "General native pruning: after flowering."
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/kennedia-prostrata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/166",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Flowering season conflicts: ANPSA says spring, Plant Selector+ (SA) says summer and winter; winter to spring was chosen as the usual garden season (Claude's call). No source read gives a pruning rule for this species: the after-flowering trim follows Gardening Australia's general native advice, and an Australian Plants journal note (not read in full) mentions a hard prune after flowering for a dense clump. Nitrogen fixing is from its being a pea (general knowledge). Lifespan, spacing, root depth, pot size, pH, climate rules and cutting length are Claude's estimates. Pets: not on the ASPCA lists."
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "id": "acacia-limelight",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Wattle 'Limelight'",
+      "aliases": [
+        "Acacia Limelight",
+        "Dwarf bower wattle",
+        "Narrow-leaf bower wattle 'Limelight'",
+        "River wattle 'Limelight'"
+      ]
+    },
+    "latin": "Acacia cognata 'Limelight'",
+    "family": "Fabaceae",
+    "kind": "shrub",
+    "colour": "#A8C84A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-hardwood cuttings in summer; named kinds only come true from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 9.0,
+    "heightCm": [
+      50,
+      150
+    ],
+    "spreadCm": [
+      100,
+      150
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 35,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply about once a week for its first summer, then only in long dry spells.",
+      "why": "Deep, occasional water builds tough roots; too much rots them.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Trim lightly to shape, only into leafy growth, once the frosts are over.",
+      "why": "Keeps the mound neat; it dislikes hard pruning.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Take semi-hardwood cuttings of this season's growth, strip the lower leaves and root them in free-draining mix.",
+      "why": "Named kinds come true only from cuttings, and the plant lasts only 5 to 10 years.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The flowers are few and small; it's grown for its foliage."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "It resents hard pruning; trim lightly instead."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Only a light trim to shape, into leafy growth."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Summer cuttings work, and plants slow down after 5 to 10 years, so a replacement helps."
+    },
+    "dont": [
+      {
+        "what": "Don't cut back hard into bare wood.",
+        "why": "Wattles resent hard pruning and may not regrow."
+      },
+      {
+        "what": "Don't plant it in heavy, wet soil.",
+        "why": "It needs good drainage and is prone to root rot in humid climates."
+      },
+      {
+        "what": "Don't expect it to last forever.",
+        "why": "It has a useful life of about 5 to 10 years; replant then."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "nitrogen fixer"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Neat, low, soft lime-green mound that needs almost nothing.",
+    "mistakes": [
+      "Hard pruning.",
+      "Poor drainage."
+    ],
+    "firstYear": "Plant in sun or light shade in free-draining soil and water through its first summer."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#A8C84A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2E9A0"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3890",
+          "checked": "2026-12-19",
+          "note": "The species, not 'Limelight'."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/acacia/pruning-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/250506/acacia-cognata-limelight/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/acacia-cognata/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Applies to the other dwarf A. cognata kinds ('Bower Beauty', 'Mini Cog', 'Green Mist', 'Fettuccine') as well, which grow and prune the same way; the tall forms ('Cousin Itt', 'Waterfall', 'Lime Magik') and the species (4 to 10 m) get bigger and would need their own sizes. RHS gives 0.5 to 1 m but says to about 1.5 m. pH: RHS says acid to neutral; Plant Selector SA says neutral to alkaline for the species. Prune timing ('late spring, after frosts') converts RHS's mid-spring advice for acacias; no Australian source gave a time. Nitrogen fixing is general knowledge for wattles. Spacing, root depth, pot size, climate rules, humidity tenderness and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "id": "everlasting-daisy",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Everlasting daisy",
+      "aliases": [
+        "Golden everlasting",
+        "Paper daisy",
+        "Strawflower",
+        "Bracteantha",
+        "Helichrysum bracteatum"
+      ]
+    },
+    "latin": "Xerochrysum bracteatum",
+    "family": "Asteraceae",
+    "kind": "perennial",
+    "colour": "#F2C230"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      1,
+      3
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Easy, no treatment needed; named kinds don't come true."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "The only way to keep a named perennial kind."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2.0,
+    "heightCm": [
+      20,
+      100
+    ],
+    "spreadCm": [
+      30,
+      100
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when dry while it settles, then only in hot, dry spells; keep water off the leaves.",
+      "why": "Steady but not soggy keeps it flowering.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snip each faded flower back to a pair of leaves or a side shoot.",
+      "why": "Brings side shoots and more flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "When flowering ends, trim perennial kinds lightly all over to keep them branching. Don't cut into bare, leafless stems.",
+      "why": "Keeps it compact; hard cuts into old stems may not regrow.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Give perennial kinds a little slow-release fertiliser once a year.",
+      "why": "It responds to a yearly feed.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Take short tip cuttings from shoots without flowers and root them in gritty mix.",
+      "why": "Perennial kinds are short-lived; cuttings replace them.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snipping faded flowers brings more side shoots and flowers."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Trim perennial kinds lightly after flowering; annual kinds are pulled out when done.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Easy, and the only way to keep a named perennial kind."
+    },
+    "dont": [
+      {
+        "what": "Don't keep it wet.",
+        "why": "It's a dry-country daisy and rots in soggy soil."
+      },
+      {
+        "what": "Don't cut perennial kinds back to bare stems.",
+        "why": "Hard pruning is a last resort and may not regrow."
+      },
+      {
+        "what": "Don't expect seed from a named kind to match.",
+        "why": "Only cuttings come true."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Easy, quick to flower and happy in poor, dry soil.",
+    "mistakes": [
+      "Overwatering.",
+      "Rich, heavy soil."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, deadhead often, and trim perennial kinds lightly when flowering ends."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#7E9472"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2C230",
+        "#E58AA6",
+        "#E8812E",
+        "#F4F0E4"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      1
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4991",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/36",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4991",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/36",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4991",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Listed as Bracteantha: easy from tip cuttings."
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/36",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4991",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/36",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4991",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/36",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4991",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/36",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/xerochrysum-bracteatum/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Covers both the annual seed strains and the perennial named kinds ('Dargan Hill Monarch', 'Diamond Head', 'Cockatoo'); the species may be several species (ANPSA). Plant Selector SA: flowers spring and summer, neutral to alkaline soil; NC State: late spring until frost, deadhead regularly, cut back after flowering. ANPSA: light yearly prune for perennials, hard pruning only as a last resort. Frost 'hardy' maps Plant Selector's 'moderate frost tolerance'. Cutting timing, lifespan, spacing, root depth, pot size, climate rules, salt and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

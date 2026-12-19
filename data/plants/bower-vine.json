@@ -1,0 +1,362 @@
+{
+  "id": "bower-vine",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Bower vine",
+      "aliases": [
+        "Bower of beauty",
+        "Bower climber",
+        "Pandorea",
+        "Pandorea jasminoides"
+      ]
+    },
+    "latin": "Pandorea jasminoides",
+    "family": "Bignoniaceae",
+    "kind": "climber",
+    "colour": "#E9BFD0"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      15,
+      40
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Stem cuttings or layering in summer; semi-hardwood roots in three to six weeks."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Fresh seed in spring."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 200,
+      "betweenRows": 200
+    },
+    "squares": 4.0,
+    "heightCm": [
+      300,
+      600
+    ],
+    "spreadCm": [
+      200,
+      500
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": true,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Once flowering finishes, cut back most of last season's growth; it takes hard pruning well.",
+      "why": "Keeps it in bounds, limits wind damage and brings more flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "tie in",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Twine new shoots around the support and tie in any that wander.",
+      "why": "It twines, but young shoots need guiding.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Take semi-hardwood stem cuttings, or peg a low stem into the soil to layer it.",
+      "why": "Roots form in three to six weeks.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Cover young plants on frosty nights for their first winter or two.",
+      "why": "Young plants are easily frost-damaged.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "No need: the prune after flowering takes the spent flowers off."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Cut back hard after flowering each year to keep it in check."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Semi-hardwood cuttings or layering in summer."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it near underground pipes.",
+        "why": "Its roots are strong and penetrating."
+      },
+      {
+        "what": "Don't grow it in deep shade.",
+        "why": "It needs sun to flower well."
+      },
+      {
+        "what": "Don't leave it unpruned.",
+        "why": "It's vigorous and quickly outgrows its support."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "vine",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Vigorous, glossy and long-flowering; it only asks for a yearly hard prune.",
+    "mistakes": [
+      "Planting near pipes.",
+      "Skipping the prune."
+    ],
+    "firstYear": "Plant against a sturdy support in sun, tie in new shoots, and protect it from frost while young."
+  },
+  "look": {
+    "form": "climbing",
+    "foliage": {
+      "colour": [
+        "#2E5B2A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F5EDEF",
+        "#E9BFD0"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true,
+      "part": "late"
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/pandorea-jasminoides/",
+          "checked": "2026-12-19",
+          "note": "Found in search; pruning of 'Lady Di'."
+        }
+      ],
+      "safety": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19",
+          "note": "No toxicity noted; no ASPCA entry found."
+        }
+      ],
+      "look": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/interns-2014/pandorea-jasminoides.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/pandorea-jasminoides/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Frost: ANBG says young plants are very frost-tender and mature ones survive Canberra in shelter; APS NSW reports it flowering near Armidale. Size: APS NSW says it can reach tens of metres; the height recorded is a trained garden plant. 'Cut back most of last season's growth' and the cutting root times are from ANPSA pages found in search ('Lady Di', a Victorian trial), not read in full. A WA shire lists Pandorea (mainly P. pandorana) as a local environmental weed and a US risk assessment calls P. jasminoides a possible sleeper weed; no Australian state list checked names it. Lifespan, spacing, root depth, pot size, pH, salt, climate rules and the tie-in interval are Claude's estimates. Pet toxicity unknown. Care confidence lowered to low on review (19 Dec 2026): part of the care rests on pages not read in full."
+  }
+}

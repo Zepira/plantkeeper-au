@@ -1,0 +1,404 @@
+{
+  "id": "gymea-lily",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Gymea lily",
+      "aliases": [
+        "Giant lily",
+        "Doryanthes excelsa"
+      ]
+    },
+    "latin": "Doryanthes excelsa",
+    "family": "Doryanthaceae",
+    "kind": "perennial",
+    "colour": "#C8202E",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      100
+    ],
+    "firstPickYear": 7,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Even nursery plants can take years to flower."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Fresh seed germinates within two months, best sown in autumn; 5 to 20 years to flower."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Big established clumps can be divided."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25.0,
+    "heightCm": [
+      150,
+      200
+    ],
+    "spreadCm": [
+      150,
+      250
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 60
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Scatter a little blood and bone or slow-release fertiliser around it.",
+      "why": "It grows slowly and responds to a light feed.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells.",
+      "why": "Its roots shrink in drought; well-watered plants grow and flower better.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Where frosts are heavy, cover the flower spike as it rises through winter.",
+      "why": "The leaves take frost but the flower buds don't.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 6
+      },
+      "howTo": "Once the flower head has dried (and shed its seed, if you want some), cut the old spike off low down.",
+      "why": "Only for looks; the clump carries on.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Cut dead outer leaves off at the base.",
+      "why": "Tidies the clump.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "mid",
+        "fromYear": 8
+      },
+      "howTo": "Split a big clump with a sharp spade and replant the pieces in deep soil.",
+      "why": "The only way besides seed to get more.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Cut the old spike off once it's dried, only for looks; leave it if you want seed."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Just cut off dead outer leaves.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It doesn't grow from cuttings: sow fresh seed or divide a big clump."
+    },
+    "dont": [
+      {
+        "what": "Don't expect flowers in the first few years.",
+        "why": "From seed it takes about 7 to 8 years, sometimes far longer, and it flowers erratically."
+      },
+      {
+        "what": "Don't plant it in shallow or poorly drained soil.",
+        "why": "It needs deep, free-draining soil; its stem pulls itself deeper over time."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Very hardy and rarely troubled by pests, but slow to flower.",
+    "mistakes": [
+      "Expecting quick flowers.",
+      "Planting in shallow soil."
+    ],
+    "firstYear": "Plant in deep, free-draining soil in sun with room to spread, feed lightly in spring and water through dry spells."
+  },
+  "look": {
+    "form": "rosette",
+    "foliage": {
+      "colour": [
+        "#4F7D3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8202E"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true,
+      "part": "mid"
+    },
+    "yearsToMature": [
+      5,
+      10
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19",
+          "note": "No toxicity noted; no ASPCA entry found."
+        }
+      ],
+      "look": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/doryanthes-excelsa.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/doryanthes-excelsa/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Not a true lily; in the 'lily' look-alike group. Height is the leaf clump (leaves 1 to 1.5 m long); the flower spike reaches 2 to 5 m in spring. Years to flower: about 8 (ANBG), about 7 (APS NSW), 5 to 20 (ANPSA). No source covers removing the old spike or dead leaves: the deadhead and cut-back jobs, their timing, and the divide timing and age are Claude's estimates. APS NSW notes some gardeners' tricks (potash, rocks in the crown) to encourage flowering; not recorded. Lifespan, first flowering year, spacing, root depth, pot size, pH, heat, salt and climate rules are Claude's estimates. Pet toxicity unknown."
+  }
+}

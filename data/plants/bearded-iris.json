@@ -1,0 +1,410 @@
+{
+  "id": "bearded-iris",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Bearded iris",
+      "aliases": [
+        "Iris",
+        "Tall bearded iris",
+        "Flag iris",
+        "German iris",
+        "Iris germanica"
+      ]
+    },
+    "latin": "Iris germanica",
+    "family": "Iridaceae",
+    "kind": "bulb",
+    "colour": "#6C4FA3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      20
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "tuber",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Sit the rhizome on a ridge of soil with the roots spread down either side, so its top is level with or just below the surface, in full sun. Trim the leaves to about 15 cm first."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lift a crowded clump, keep young rhizomes with a fan of leaves, and throw away the old woody middle."
+      }
+    ],
+    "beginnerMethod": "tuber"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 35,
+      "betweenRows": 40
+    },
+    "squares": 1,
+    "heightCm": [
+      60,
+      100
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 34,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Scatter a little low-nitrogen fertiliser (more potash and phosphorus than nitrogen) around, not on, the rhizomes.",
+      "why": "Too much nitrogen gives soft growth that rots.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "When a flower stem has finished, cut it off near its base.",
+      "why": "Stops it making seed, so the rhizome keeps its energy.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "Pull or cut off brown and yellowing leaves and clear old leaves and stems from around the rhizomes.",
+      "why": "Pests and rot hide in old leaves.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "flowers": "end",
+        "weeks": 6,
+        "fromYear": 3
+      },
+      "howTo": "Every three to five years, once the summer heat has passed, lift the clump, cut off young rhizomes each with a fan of leaves, trim the leaves to about 15 cm, and replant them shallow. Throw away the old woody pieces.",
+      "why": "Crowded clumps flower less, and the old rhizome never flowers again.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut each spent flower stem near its base so it doesn't make seed."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Just tidy off brown leaves; only trim the green fans when you divide.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from dividing the rhizomes, not cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't bury the rhizome deep or pile mulch over it.",
+        "why": "It likes to bake in the sun; buried rhizomes rot and flower poorly."
+      },
+      {
+        "what": "Don't overwater or feed with high-nitrogen fertiliser.",
+        "why": "Both lead to soft rot."
+      },
+      {
+        "what": "Don't replant the old woody middle of a clump.",
+        "why": "It won't flower again."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the rhizome most (pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Don't let children eat the rhizomes."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Very tough in sun and dry soil; the one rule is not to bury the rhizome.",
+    "mistakes": [
+      "Planting the rhizome too deep.",
+      "Overwatering.",
+      "Never dividing."
+    ],
+    "firstYear": "Plant rhizomes shallow in full sun, water little, and cut spent stems after flowering."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#7A9A8A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#6C4FA3",
+        "#F4F1E8",
+        "#F2C94C",
+        "#3B2A55",
+        "#C98AB4"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Soft rot",
+      "kind": "disease",
+      "signs": "The rhizome turns mushy and smelly; leaves yellow and collapse.",
+      "fix": "Cut out the rotten part back to firm tissue and let it dry in the sun; bin the waste.",
+      "prevent": "Plant shallow in well-drained soil, don't overwater, go easy on nitrogen."
+    },
+    {
+      "name": "Leaf spot",
+      "kind": "disease",
+      "signs": "Brown spots with pale edges on the leaves.",
+      "fix": "Cut off and bin spotted leaves.",
+      "prevent": "Good airflow and clearing old leaves."
+    },
+    {
+      "name": "No flowers",
+      "kind": "disorder",
+      "signs": "Lots of leaves but no flower stems.",
+      "fix": "Move to full sun, lift buried rhizomes, divide crowded clumps."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/iris/9441390",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/iris",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/iris/9441390",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip:-bearded-iris/14047796",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/free-gardening/9436732",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip:-bearded-iris/14047796",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/iris/dividing",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/iris/dividing",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/bearded-iris/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/iris/9441390",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/free-gardening/9436732",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/bearded-iris/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/iris/9441390",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/free-gardening/9436732",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip:-bearded-iris/14047796",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/iris/dividing",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/bearded-iris/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/iris/9441390",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/iris",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/iris/9441390",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/bearded-iris/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/top-tip:-bearded-iris/14047796",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Planting depth conflicts: Gardening Australia's Free Gardening keeps the rhizome top exposed; its Top Tip covers it with about 2 cm of soil; RHS says at the surface on heavy soil, a little below on sandy soil. The record says level with or just below the surface. Divide timing: RHS about six weeks after flowering, Gardening Australia after the summer heat has passed (it also says divide while dormant); six weeks after flowering is the rule here. The autumn leaf tidy is from Clemson (US, converted to the season). Height, spread, root depth, pot size, pH, lifespan, sowMin/growMax and heat/wind/salt ratings are Claude's estimates. Flowering season: Gardening Australia lists spring and summer; mid spring is Claude's reading."
+  }
+}

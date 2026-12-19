@@ -1,8 +1,8 @@
 ---
-title: Pruning and cutting back
+title: Pruning
 summary: Clean cuts, just above a bud, with clean tools.
 minutes: 3
-kinds: [prune, cut back]
+kinds: [prune]
 sources: []
 confidence: low
 verified: false
@@ -11,7 +11,8 @@ verified: false
 2. Remove dead, damaged and diseased wood first.
 3. Then cut out branches that cross or crowd the middle, so light and air get in.
 4. Cut just above a bud or leaf that faces the way you want the new growth to go, on a slight slope.
-5. **Cutting back herbs and perennials:** shear off about a third of the growth to keep them bushy, but don't cut into old bare wood on woody herbs such as rosemary and lavender: it often won't regrow.
+5. **When:** most shrubs that flower in winter or spring are pruned straight after flowering; those that flower in summer or autumn are pruned in late winter. Natives usually want a light tip-prune after flowering, up to about a third.
+6. Don't cut into old bare wood on lavender, rosemary and similar shrubs: it often won't regrow. Keep some green below each cut.
 
 ## Watch out
 Each plant's guide says when to prune. Pruning at the wrong time can cost a year's fruit or flowers.

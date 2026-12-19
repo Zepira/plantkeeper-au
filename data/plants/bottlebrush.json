@@ -1,0 +1,395 @@
+{
+  "id": "bottlebrush",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Bottlebrush",
+      "aliases": [
+        "Callistemon",
+        "Crimson bottlebrush",
+        "Weeping bottlebrush",
+        "Callistemon citrinus",
+        "Callistemon viminalis",
+        "Melaleuca citrina",
+        "Melaleuca viminalis"
+      ]
+    },
+    "latin": "Callistemon (Melaleuca) citrinus, C. viminalis and cultivars",
+    "family": "Myrtaceae",
+    "kind": "shrub",
+    "colour": "#C8243A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a named cultivar; seedlings vary."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Firm, half-ripe tips root easily and keep a cultivar true."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 16.0,
+    "heightCm": [
+      100,
+      400
+    ],
+    "spreadCm": [
+      100,
+      300
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in long dry spells, especially while it flowers.",
+      "why": "It flowers best, and twice a year, when it gets enough water.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Straight after the spring flowers, cut each stem just behind the spent brush. If unsure how hard, take off about a third and keep plenty of leaves.",
+      "why": "Makes it bushier with more flowers next season, and stops woody seed capsules building up.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 8 to 12 cm tips of firm new growth, strip the lower leaves, dip in rooting hormone and keep them in damp mix in bright shade.",
+      "why": "Cuttings root easily and keep a cultivar true.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Look for blistered, twisted new leaves (scale) and clusters of sawfly larvae; cut off small outbreaks.",
+      "why": "Caught early, these are easy to deal with.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "There's no separate deadheading: the prune just behind the spent brushes does it."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Each year straight after the spring flowers, cut just behind the spent brushes. It also takes a hard cut if it gets leggy."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Firm, half-ripe tips root easily in late summer to autumn."
+    },
+    "dont": [
+      {
+        "what": "Don't shear a weeping bottlebrush all over.",
+        "why": "Weeping kinds (C. viminalis and its cultivars) lose their graceful shape; trim only the spent brushes."
+      },
+      {
+        "what": "Don't cut back to bare wood if you're unsure.",
+        "why": "A third off, leaving plenty of leaves, is always safe."
+      },
+      {
+        "what": "Don't prune late in autumn in frosty areas.",
+        "why": "The soft new shoots get frost-burnt."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, grows in almost any soil, even wet ground, and brings birds and bees.",
+    "mistakes": [
+      "Never pruning, so it gets woody with flowers only at the top."
+    ],
+    "firstYear": "Plant in full sun, water until it settles in, then prune lightly behind the spent brushes after flowering."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#4A6B3A",
+        "#A9643F"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8243A"
+      ],
+      "seasons": [
+        "spring",
+        "autumn"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "clippable": true,
+    "yearsToMature": [
+      3,
+      8
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Scale",
+      "kind": "pest",
+      "signs": "Blistered, twisted new leaves, sometimes with black sooty mould.",
+      "fix": "Prune off bad shoots, then spray with a horticultural oil; repeat after two weeks if needed."
+    },
+    {
+      "name": "Sawfly larvae",
+      "kind": "pest",
+      "signs": "Clumps of larvae eating the leaves.",
+      "fix": "Cut off the branch they are on and bin it."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/bottlebrush",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/frequently-asked-questions/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-natives/9437384",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Soft tip cuttings, summer to early winter."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/bottlebrush",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp2/callistemon-citrinus.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp12/callistemon-viminalis.html",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. A general record for garden bottlebrushes, mostly C. citrinus and C. viminalis cultivars; sizes run from 1 m dwarfs (Captain Cook) to 4 m and more, and C. viminalis can reach 8 m. Botanists now place Callistemon in Melaleuca; nurseries still use Callistemon. Main flowers late spring with a second flush in autumn (ANBG). Prune timing: ANBG and ANPSA say straight after flowering; ANBG citrinus also allows autumn in frost-free areas. Lifespan, spacing, root depth, pot size, pH, climate rules, cutting length and sunHoursMin are Claude's estimates. The catalogue also has callistemon-little-john (a dwarf cultivar). Weed status not checked: some bottlebrushes are planted outside their natural range."
+  }
+}

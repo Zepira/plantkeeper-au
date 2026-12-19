@@ -1,8 +1,12 @@
 import { z } from 'zod';
 
 /*
- * Plant record, schema v3 (docs/adr/0001-plant-data-model.md, docs/adr/0008-look-group-and-ornamentals.md). One record
- * per plant, in data/plants/<id>.json. v3 adds the optional `look` group and ornamental kinds; v2 records still validate.
+ * Plant record, schema v4 (docs/adr/0001-plant-data-model.md, docs/adr/0008-look-group-and-ornamentals.md,
+ * docs/adr/0017-care-for-the-garden-you-have.md). One record per plant, in data/plants/<id>.json. v3 added the optional
+ * `look` group and ornamental kinds; v4 adds care for the garden people already have: a "take cuttings" job, timing
+ * tied to flowering each year, a size gate on a job, `glance` (care at a glance and "don't" advice), `bulb` as a start
+ * method and `identity.lookAlike` (plants people mix up by name). v2 and v3
+ * records still validate.
  *
  * The catalogue is shared with the garden bed planner. `PlantRecord` is a food-garden record (what PlantKeeper's
  * engine and screens use, with harvest, kitchen and value always present); `OrnamentalRecord` is a plant grown for its
@@ -76,6 +80,11 @@ const identityShape = {
   colour: hex,
   /** A person's own variety of a catalogue plant: the plant it's a variety of. */
   variantOf: id.optional(),
+  /**
+   * Plants people mix up by name (v4, ADR 0017): records with the same key ("lily": Lilium, calla lily, daylily) are
+   * shown side by side, with photos, when someone adds one: "which one is yours?".
+   */
+  lookAlike: id.optional(),
 };
 export const Identity = z.object({ ...identityShape, kind: Kind });
 export const OrnamentalIdentity = z.object({ ...identityShape, kind: OrnamentalKind });
@@ -92,7 +101,7 @@ export const Life = z.object({
 
 /* ---------- Starting ---------- */
 
-export const StartMethodId = z.enum(['direct seed', 'punnet seed', 'seedling', 'crown', 'tuber', 'cutting', 'grafted tree', 'division', 'runner']);
+export const StartMethodId = z.enum(['direct seed', 'punnet seed', 'seedling', 'crown', 'tuber', 'cutting', 'grafted tree', 'division', 'runner', 'bulb']);
 export type StartMethodId = z.infer<typeof StartMethodId>;
 
 export const StartMethod = z.object({
@@ -176,13 +185,15 @@ export const CareKind = z.enum([
   'water', 'feed', 'mulch', 'prune', 'deadhead', 'pinch out', 'thin', 'pot on', 'repot', 'divide', 'stake or trellis',
   'tie in', 'net', 'hand pollinate', 'side dress', 'chop-and-drop', 'cut back', 'renew', 'protect from frost',
   'protect from heat', 'check for pests', 'harvest regularly',
+  // v4 (ADR 0017)
+  'take cuttings',
 ]);
 export type CareKind = z.infer<typeof CareKind>;
 
 /** Points in a planting's life that care can hang off. */
 export const StageEvent = z.enum(['sowing', 'transplant', 'flowering', 'first pick', 'last pick', 'planting']);
 /** Spans a repeat can run through. */
-export const StageSpan = z.enum(['growing', 'picking', 'whole life']);
+export const StageSpan = z.enum(['growing', 'picking', 'whole life', 'flowering']);
 export const Season = z.enum(['spring', 'summer', 'autumn', 'winter', 'wet', 'dry']);
 export const ClimateEvent = z.enum(['dormant', 'before first frost', 'after last frost', 'hottest weeks', 'coolest weeks', 'before the wet']);
 
@@ -193,6 +204,11 @@ export const ClimateEvent = z.enum(['dormant', 'before first frost', 'after last
  *   { season: 'winter', part: 'late' }                 late winter where you live
  *   { climate: 'before first frost' }
  *   { everyYears: 2, season: 'spring' }                every second spring (repotting)
+ *   { flowers: 'end', weeks: 1 }                       a week after it finishes flowering, each year (v4)
+ *   { every: 2, unit: 'weeks', during: 'flowering' }   every two weeks while it flowers (v4: deadheading)
+ *
+ * `flowers` comes from look.flowers (its seasons, listed in the order the plant flowers, and part) in this postcode's
+ * seasons; a food plant without look.flowers flowers about three weeks before each first pick.
  */
 export const When = z.union([
   z.object({ after: StageEvent, weeks: z.number().default(0) }).strict(),
@@ -200,6 +216,7 @@ export const When = z.union([
   z.object({ season: Season, part: z.enum(['early', 'mid', 'late']).optional(), fromYear: z.number().int().min(1).optional() }).strict(),
   z.object({ climate: ClimateEvent, fromYear: z.number().int().min(1).optional() }).strict(),
   z.object({ everyYears: z.number().int().positive(), season: Season.optional(), fromYear: z.number().int().min(1).optional() }).strict(),
+  z.object({ flowers: z.enum(['start', 'end']), weeks: z.number().int().min(0).default(0), fromYear: z.number().int().min(1).optional() }).strict(),
 ]);
 export type When = z.infer<typeof When>;
 
@@ -214,8 +231,35 @@ export const CareRule = z.object({
   optional: z.boolean().default(false),
   /** Only for plants in pots (repotting). */
   potsOnly: z.boolean().optional(),
-});
+  /** For "take cuttings": the kind of cutting (v4). */
+  cutting: z.enum(['softwood', 'semi-hardwood', 'hardwood', 'tip', 'root', 'leaf']).optional(),
+  /**
+   * Only once the plant is ready (v4): a size it should reach first, and how to tell in words ("once it has several
+   * shoots without flowers"). Jobs carry the note; a planting whose height is known skips the job until it's tall enough.
+   */
+  ready: z.object({ minHeightCm: z.number().positive().optional(), note: text }).strict().optional(),
+}).refine(r => (r.kind === 'take cuttings') === (r.cutting !== undefined), { message: 'a "take cuttings" job says which cutting, and only it does', path: ['cutting'] });
 export type CareRule = z.infer<typeof CareRule>;
+
+/**
+ * Care at a glance (v4, ADR 0017): the questions people ask, each answered yes, no or optional with a reason. Sourced
+ * with the care group. Timing isn't repeated here: a yes or optional has a matching care rule (deadhead, cut back,
+ * prune, take cuttings) that gives the when, and a no has none (plants:check).
+ */
+const Answer = z.enum(['yes', 'no', 'optional']);
+const GlanceItem = z.object({ answer: Answer, why: text }).strict();
+export const Glance = z.object({
+  deadhead: GlanceItem.optional(),
+  /** How far, when it's cut back. */
+  cutBack: GlanceItem.extend({ howFar: z.enum(['tidy up', 'by a third', 'by half', 'to the ground']).optional() }).strict().optional(),
+  prune: GlanceItem.optional(),
+  cuttings: GlanceItem.optional(),
+  /** Common mistakes, said plainly: "Don't cut the stems down while they're green". */
+  dont: z.array(z.object({ what: text, why: text }).strict()).max(6).optional(),
+}).strict();
+export type Glance = z.infer<typeof Glance>;
+/** Each glance question and the care kind that holds its timing. */
+export const GLANCE_KINDS = { deadhead: 'deadhead', cutBack: 'cut back', prune: 'prune', cuttings: 'take cuttings' } as const satisfies Record<string, CareKind>;
 
 /* ---------- Harvest and yield ---------- */
 
@@ -320,10 +364,18 @@ export const Value = z.object({
 });
 
 const petRisk = z.enum(['safe', 'mild', 'toxic', 'unknown']);
+export const AuState = z.enum(['WA', 'SA', 'VIC', 'NSW', 'TAS', 'QLD', 'NT', 'ACT']);
+export type AuState = z.infer<typeof AuState>;
 export const Safety = z.object({
   toxicParts: z.array(text).default([]),
   pets: z.object({ dogs: petRisk, cats: petRisk, horses: petRisk, chickens: petRisk }),
   children: z.string().optional(),
+  /**
+   * Weed status (v4, ADR 0017), sourced with the safety group: states where it's a declared weed (planting, sale or
+   * moving it is restricted by law) and where it's listed as an environmental weed. The app doesn't suggest a declared
+   * weed in those states, and warns about the rest.
+   */
+  weed: z.object({ declared: z.array(AuState).default([]), environmental: z.array(AuState).default([]), note: text }).strict().optional(),
 });
 
 export const Beginner = z.object({
@@ -379,7 +431,7 @@ export type Problem = z.infer<typeof Problem>;
  */
 export const Form = z.enum(['clump', 'mound', 'upright', 'spreading', 'rosette', 'mat', 'climbing', 'tree', 'palm-like', 'vase', 'columnar']);
 /** 'seed' for crops sown where they grow (carrots, beans); the rest are nursery sizes. */
-export const NurserySize = z.enum(['seed', 'tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced']);
+export const NurserySize = z.enum(['seed', 'tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced', 'bulb']);
 export const Look = z.object({
   form: Form,
   foliage: z.object({
@@ -431,13 +483,14 @@ export type Look = z.infer<typeof Look>;
 
 const recordShape = {
   id,
-  schemaVersion: z.union([z.literal(2), z.literal(3)]),
+  schemaVersion: z.union([z.literal(2), z.literal(3), z.literal(4)]),
   life: Life,
   start: Start,
   space: Space,
   site: Site,
   climate: ClimateRules,
   care: z.array(CareRule),
+  glance: Glance.optional(),
   yield: Yield.nullable(),
   permaculture: Permaculture,
   neighbours: z.object({ companions: z.array(Neighbour).default([]), apart: z.array(Neighbour).default([]) }),
@@ -449,11 +502,20 @@ const recordShape = {
   provenance: Provenance,
 };
 
-type Checked = { schemaVersion: 2 | 3; identity: { kind: string }; life: { cycle: string; firstPickYear: number }; tree?: unknown; look?: unknown };
+type Checked = {
+  schemaVersion: 2 | 3 | 4; life: { cycle: string; firstPickYear: number }; tree?: unknown; look?: unknown;
+  care: CareRule[]; glance?: Glance; identity: { kind: string; lookAlike?: string }; start: { methods: { method: string }[] };
+  safety: { weed?: unknown };
+};
+/** Does the record use anything new in v4? */
+const usesV4 = (p: Checked) => !!p.glance || !!p.identity.lookAlike || !!p.safety.weed || p.start.methods.some(m => m.method === 'bulb')
+  || (p.look as { plantingSize?: { pot?: string } } | undefined)?.plantingSize?.pot === 'bulb'
+  || p.care.some(r => r.kind === 'take cuttings' || r.ready || 'flowers' in r.when || ('during' in r.when && r.when.during === 'flowering'));
 const commonChecks = (p: Checked, ctx: z.RefinementCtx) => {
   if (p.identity.kind === 'fruit tree' && !p.tree) ctx.addIssue({ code: 'custom', path: ['tree'], message: 'fruit trees need a tree block' });
   if (p.life.cycle === 'annual' && p.life.firstPickYear !== 1) ctx.addIssue({ code: 'custom', path: ['life', 'firstPickYear'], message: 'annuals are picked in year 1' });
   if (p.look && p.schemaVersion < 3) ctx.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'a record with look is schema v3' });
+  if (usesV4(p) && p.schemaVersion < 4) ctx.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'a record with glance, cuttings, flowering timing, a size gate, a look-alike group, a bulb or a weed status is schema v4' });
 };
 
 /** A food-garden record: what PlantKeeper's engine and screens use. */
@@ -474,7 +536,7 @@ export type PlantRecordInput = z.input<typeof PlantRecord>;
  */
 export const OrnamentalRecord = z.object({
   ...recordShape,
-  schemaVersion: z.literal(3),
+  schemaVersion: z.union([z.literal(3), z.literal(4)]),
   identity: OrnamentalIdentity,
   harvest: Harvest.optional(),
   yield: Yield.nullable().optional(),
@@ -483,6 +545,42 @@ export const OrnamentalRecord = z.object({
 }).superRefine(commonChecks);
 export type OrnamentalRecord = z.infer<typeof OrnamentalRecord>;
 export type OrnamentalRecordInput = z.input<typeof OrnamentalRecord>;
+
+/**
+ * General care for a kind of plant (ADR 0017, G3): what applies to most shrubs, bulbs, grasses and so on, for a plant
+ * the catalogue doesn't have. One file per ornamental kind in data/general-care/<kind>.json, built into
+ * src/data/generalCare.json. Shown as "general care for <kind>s, not for this plant". `defaults` are safe guesses for
+ * a plant of this kind (all estimates), used only until the person says otherwise.
+ */
+export const GeneralCare = z.object({
+  kind: OrnamentalKind,
+  /** Plural, for "general care for shrubs". */
+  name: text,
+  care: z.array(CareRule).min(1),
+  glance: Glance,
+  defaults: z.object({
+    cycle: z.enum(['annual', 'biennial', 'perennial']),
+    lifespanYears: range,
+    deciduous: z.boolean(),
+    heightCm: range,
+    spreadCm: range,
+    spacingCm: z.number().positive(),
+    rootDepthCm: z.number().positive(),
+    sun: z.enum(['full', 'part', 'shade-tolerant']),
+    water: z.enum(['low', 'medium', 'high']),
+    frost: z.enum(['tender', 'half-hardy', 'hardy']),
+    start: StartMethodId,
+  }).strict(),
+  provenance: z.object({
+    sources: z.object({ care: z.array(SourceRef).min(1) }).strict(),
+    confidence: z.object({ care: Confidence }).strict(),
+    verified: z.boolean(),
+    verifiedBy: z.string().optional(),
+    verifiedOn: date.optional(),
+    notes: z.string().optional(),
+  }).refine(p => !p.verified || (p.verifiedBy && p.verifiedOn), 'a verified record says who verified it and when'),
+}).strict();
+export type GeneralCare = z.infer<typeof GeneralCare>;
 
 /** Any record in the shared catalogue (src/data/catalogue.json holds both). */
 export type CatalogueRecord = PlantRecord | OrnamentalRecord;

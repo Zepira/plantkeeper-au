@@ -46,6 +46,12 @@ export const Planting = z.object({
   succession: z.string().max(60).optional(),
   /** Ticked by the person once it's actually in the ground or its pot (ADR 0013); until then it's planned. */
   planted: z.boolean().optional(),
+  /** How tall it is now, cm, when the person has said (care jobs with a size gate wait for it; ADR 0017). */
+  heightCm: z.number().min(1).max(5000).optional(),
+  /** plantedOn is a rough guess from its age ("about 3 years old"), not a day they remember (G4). */
+  about: z.boolean().optional(),
+  /** The day they added a plant they already had (G5): no jobs from before it, as they weren't here to do them. */
+  addedOn: z.string().refine(isDate, 'a date').optional(),
 }).refine(p => (p.spots ? !p.patch && p.spots.length === p.count : !!p.patch), 'single plants (spots, one per plant) or a patch');
 export type Planting = z.infer<typeof Planting>;
 
