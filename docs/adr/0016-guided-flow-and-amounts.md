@@ -63,6 +63,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 
 - **One button** on the summary page puts in exactly what the summary showed: the plan's plants and counts, the year's plantings as planned (not planted), and any pots it needs. It opens Grow on the result. The garden's plan is marked unconfirmed, so Home asks before giving jobs.
 - **It never changes anything without being asked**, and never touches a plant that is in the ground, ticked planted or placed by hand. If plantings that are only planned would be replaced, it says how many and asks first.
+- **Start completely fresh** (19 Dec 2026, as Plan my year had): when plants placed by hand aren't in the ground yet, the question says how many stay and offers to replace them too. Still never what's in the ground or ticked planted.
 - Plants in the plan that aren't foods (flowers) stay.
 - **Undo** (built 19 Dec 2026): after planning, the page stays, says how many plantings went in, and offers "See it in Grow" and "Undo", which puts back the plantings, the plan's plants and counts, and the garden as they were. It is offered until the person leaves for Grow.
 - **Plan my year retired** (19 Dec 2026): Grow's planner button is now "Plan it for me" and opens the summary, so there is one way to plan the whole year from scratch, and it shows what the garden could give before it asks. The planner's own year engine (`planYear.ts`) still places what the summary chose.

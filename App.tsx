@@ -624,7 +624,7 @@ export default function App() {
       minutesAWeek: answers.done === 'finished' ? TIME_MINUTES[answers.time] : undefined,
     };
   }, [summaryOpen, climate, current, plantingAreas, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
-  const summary = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);
+  const summaryShown = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);
   // Plan it for me can be taken back while its page stays open.
   const [planUndo, setPlanUndo] = useState<{ garden: Garden; plantings: Planting[]; selected: string[]; counts: Record<string, number>; added: number } | null>(null);
   if (fontsLoaded && ready && firebaseReady && !user) {
@@ -674,8 +674,11 @@ export default function App() {
           } : undefined}
           place={g.id === current?.id ? mapPlace : undefined} />
   );
-  const planFromSummary = () => {
-    if (!summary || !current) return;
+  const planFromSummary = (fresh = false) => {
+    if (!summaryInput || !current) return;
+    // Starting completely fresh replaces plants placed by hand too, so it's a plan of its own, worked out now.
+    const summary = fresh ? growingSummary({ ...summaryInput, fresh: true }) : summaryShown;
+    if (!summary) return;
     setPlanUndo({ garden: current, plantings: gardenPlantings, selected: plan.selected, counts: plan.counts, added: summary.plantings.length });
     const foods = new Set(family.estimate.foods.map(f => f.id));
     // Plants in the plan that aren't foods (flowers) stay; the foods are the ones chosen for this space, best first.
@@ -736,7 +739,7 @@ export default function App() {
         onDone={how => setPlan(p => ({ ...p, answers: { ...readAnswers(p.answers), done: how }, view: 'doors' }))} />;
       break;
     case 'summary':
-      screen = <GrowingSummary summary={summary} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
+      screen = <GrowingSummary summary={summaryShown} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
         priority={priorityOf(answers)} onPriority={priority => setAnswers({ priority })}
         about={`${growPlaces} ${growPlaces === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
         onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary}

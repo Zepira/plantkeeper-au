@@ -42,6 +42,8 @@ export interface SummaryInput {
   goal?: Goal;
   /** Minutes a week the household has for the garden (absent: as much as it takes). */
   minutesAWeek?: number;
+  /** Start completely fresh: plants placed by hand but not yet in the ground are replaced too (never what's planted). */
+  fresh?: boolean;
 }
 
 /** How much of what the family eats of a food the garden would give. */
@@ -81,8 +83,10 @@ export interface GrowingSummary {
   spareKg: number;
   /** Plantings the plan would add. */
   added: number;
-  /** Plantings only planned (not in the ground, ticked or placed by hand) that it would replace. */
+  /** Plantings only planned (not in the ground or ticked; not placed by hand unless `fresh`) that it would replace. */
   replaced: number;
+  /** Plantings placed by hand, not yet in the ground, that it keeps (or replaces too, when `fresh`). */
+  byHand: number;
 }
 
 /** A crop picked for this many weeks or fewer comes and goes fast: worth sowing in turns even when it's a glut crop. */
@@ -143,7 +147,9 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   const lit = areas.filter(a => input.sun?.[a.id]);
   const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
   const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek });
-  const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
+  const planned = clearPlanned(input.plantings, today).cleared;
+  const byHand = clearPlanned(input.plantings, today, true).cleared - planned;
+  const { kept, cleared: replaced } = clearPlanned(input.plantings, today, input.fresh);
   const place: PlaceInput = { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun };
   // Quick crops first, a little and often, best first; then the rest season by season around them.
   let sownFirst = kept;
@@ -168,7 +174,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
     weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
-    added: year.plantings.length - kept.length, replaced,
+    added: year.plantings.length - kept.length, replaced, byHand,
   };
 }
 

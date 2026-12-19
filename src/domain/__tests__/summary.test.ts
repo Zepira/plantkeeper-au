@@ -68,6 +68,22 @@ describe('the growing summary (ADR 0016)', () => {
     expect(again.plantings.some(p => p.id === 'kept-1')).toBe(true);
     expect(again.added).toBe(again.plantings.length - 1);
   });
+  it('keeps plants placed by hand unless asked to start completely fresh', () => {
+    const later = small.plantings.find(p => toDay(p.plantedOn) > toDay(today))!;
+    const pin = (p: typeof later) => (p.patch ? { ...p, patch: { ...p.patch, pinned: true } } : { ...p, spots: (p.spots ?? []).map(s => ({ ...s, pinned: true })) });
+    const byHand = { ...pin(later), id: 'hand-1' };
+    const kept = run(2, [byHand]);
+    expect(kept.byHand).toBe(1);
+    expect(kept.replaced).toBe(0);
+    expect(kept.plantings.some(p => p.id === 'hand-1')).toBe(true);
+    const fresh = growingSummary({
+      estimate, garden: garden(2), plantings: [byHand], records, climate: MELB, household: { experience: 'none', pets: [], children: false }, today, keeping: Keeping.parse({}), fresh: true,
+    });
+    expect(fresh.byHand).toBe(1);
+    expect(fresh.replaced).toBe(1);
+    expect(fresh.plantings.some(p => p.id === 'hand-1')).toBe(false);
+    expect(small.byHand).toBe(0);
+  });
   it('gives the same plan twice', () => {
     expect(run(2).plantings).toEqual(small.plantings);
   });

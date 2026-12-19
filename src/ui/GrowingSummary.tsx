@@ -74,7 +74,8 @@ export function GrowingSummary(props: {
   priority: Priority; onPriority: (p: Priority) => void;
   onBack: () => void; backLabel?: string; onEat: () => void; onGarden: () => void;
   /** Put the plan in: the plants, how many, and the year's plantings. */
-  onPlan: () => void;
+  /** Plan it for me; `fresh` replaces plants placed by hand too (never what's planted). */
+  onPlan: (fresh?: boolean) => void;
   /** Set once the plan has been put in this visit: how many plantings, opening Grow, and taking it back. */
   planned?: { plantings: number; onGrow: () => void; onUndo: () => void };
   /** What the same garden could give if the household kept food every way it can; absent when they already do. */
@@ -101,9 +102,20 @@ export function GrowingSummary(props: {
   const worth = s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
   const left = (Object.keys(WHY) as (keyof typeof WHY)[])
     .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => props.nameOf(l.plantId))] as const).filter(([, ids]) => ids.length);
-  const plan = () => (s.replaced ? setAsking(true) : props.onPlan());
+  const plan = () => (s.replaced || s.byHand ? setAsking(true) : props.onPlan());
+  // Over the page, so it shows wherever the page is scrolled to.
+  const confirm = asking ? (
+    <Confirm title="Plan the year again?" go="Plan it" cancel="Keep my plan" onGo={() => { setAsking(false); props.onPlan(); }} onCancel={() => setAsking(false)}
+      alt={s.byHand ? { label: 'Start completely fresh', onPress: () => { setAsking(false); props.onPlan(true); } } : undefined}>
+      {`${s.replaced ? `This replaces the ${s.replaced} planting${s.replaced === 1 ? '' : 's'} that ${s.replaced === 1 ? 'is' : 'are'} only planned. ` : ''}Anything in the ground or ticked planted stays.${s.byHand ? ` So ${s.byHand === 1 ? 'does the 1 you placed by hand' : `do the ${s.byHand} you placed by hand`}, unless you start completely fresh.` : ''} You can undo it straight after.`}
+    </Confirm>
+  ) : null;
+  // Kept as it is: what's in the ground or ticked, and what was placed by hand.
+  const inGround = s.plantings.length - s.added - s.byHand;
+  const kept = inGround > 0 && s.byHand ? 'around what\'s in the ground and what you placed by hand'
+    : inGround > 0 ? 'around what\'s already in the ground' : s.byHand ? 'around what you placed by hand' : '';
   return (
-    <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}
+    <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'} overlay={confirm}
       footer={props.planned ? <Button label="See it in Grow" onPress={props.planned.onGrow} /> : <Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
       {props.planned && (
         <Card>
@@ -116,7 +128,7 @@ export function GrowingSummary(props: {
         </Card>
       )}
       <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
-      <Text style={text.muted}>{props.about}. {props.planned ? 'This is your plan' : s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{!props.planned && s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give over the next twelve months.</Text>
+      <Text style={text.muted}>{props.about}. {props.planned ? 'This is your plan' : kept ? `This is the plan we'd make ${kept}` : 'Nothing is planted yet: this is the plan we\'d make'}{!props.planned && s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give over the next twelve months.</Text>
       <Unverified note="yields and prices are drafts" />
       <View style={{ gap: 6 }}>
         <Text style={text.small}>What matters most when space is short?</Text>
@@ -193,11 +205,6 @@ export function GrowingSummary(props: {
         <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change what we eat" onPress={props.onEat} /></View>
         <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change the garden" onPress={props.onGarden} /></View>
       </View>
-      {asking && (
-        <Confirm title="Plan the year again?" go="Plan it" cancel="Keep my plan" onGo={() => { setAsking(false); props.onPlan(); }} onCancel={() => setAsking(false)}>
-          {`This replaces the ${s.replaced} planting${s.replaced === 1 ? '' : 's'} that ${s.replaced === 1 ? 'is' : 'are'} only planned. Anything in the ground, ticked planted or placed by hand stays.`}
-        </Confirm>
-      )}
     </Page>
   );
 }
