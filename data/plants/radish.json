@@ -145,10 +145,10 @@
     ]
   },
   "yield": {
-    "basis": "per plant",
-    "low": 0.01,
-    "typical": 0.02,
-    "high": 0.03,
+    "basis": "per m2 per crop",
+    "low": 1,
+    "typical": 2,
+    "high": 3,
     "rampYears": 1
   },
   "permaculture": {
@@ -439,6 +439,6 @@
       "problems": "medium"
     },
     "verified": false,
-    "notes": "Climate values kept from the prototype. ASPCA has no radish entry, so pet risk is unknown. Yield converted from a US per-row figure; rough."
+    "notes": "Climate values kept from the prototype. ASPCA has no radish entry, so pet risk is unknown. Yield is the US (Louisiana) per-row figure as kg per m² of rows 20 cm apart (0.01 to 0.03 kg a radish at 5 cm, so 1 to 3 kg/m²); rough. Until 19 Dec 2026 it was held per plant and multiplied by the 8 plants its half square is sown with, which gave about 3.6 kg/m²."
   }
 }

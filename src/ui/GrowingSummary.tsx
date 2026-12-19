@@ -28,7 +28,7 @@ export function GrowingSummary(props: {
   /** "3 beds, about 8.6 m², for 4 people in 3178". */
   about: string;
   beginner: boolean;
-  onBack: () => void; onEat: () => void; onGarden: () => void;
+  onBack: () => void; backLabel?: string; onEat: () => void; onGarden: () => void;
   /** Put the plan in: the plants, how many, and the year's plantings. */
   onPlan: () => void;
 }) {
@@ -36,7 +36,7 @@ export function GrowingSummary(props: {
   const [asking, setAsking] = useState(false);
   if (!s) {
     return (
-      <Page title="Your growing summary" onBack={props.onBack} backLabel="Getting started">
+      <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}>
         <Card>
           <Text style={text.h2} accessibilityRole="header">Add your garden first</Text>
           <Text style={text.body}>Once you've said what beds or pots you have, we can show what they could give your family through the year.</Text>
@@ -51,10 +51,10 @@ export function GrowingSummary(props: {
     .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => props.nameOf(l.plantId))] as const).filter(([, ids]) => ids.length);
   const plan = () => (s.replaced ? setAsking(true) : props.onPlan());
   return (
-    <Page title="Your growing summary" onBack={props.onBack} backLabel="Getting started"
+    <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}
       footer={<Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
       <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
-      <Text style={text.muted}>{props.about}. Nothing is planted yet: this is the plan we'd make, and what it should give in an ordinary year.</Text>
+      <Text style={text.muted}>{props.about}. {s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give in an ordinary year.</Text>
       <Unverified note="yields and prices are drafts" />
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
@@ -72,11 +72,11 @@ export function GrowingSummary(props: {
 
       <Card>
         <Text style={text.h2} accessibilityRole="header">What we'd grow, best use of the space first</Text>
-        <Text style={text.small}>Chosen for what it saves and how much it gives for the ground and the time it takes, and never more than you'd eat or keep.</Text>
+        <Text style={text.small}>How many grow at a time; each is sown again as it finishes. Chosen for what it saves and how much it gives for the ground and the time it takes, and never more than you'd eat or keep.</Text>
         {s.chosen.choices.map(c => (
           <View key={c.plantId} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
             <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
-            <Text style={[text.body, { width: 64, textAlign: 'right' }]}>{c.count} at a time</Text>
+            <Text style={[text.body, { width: 104, textAlign: 'right' }]}>{c.count} {c.patch ? (c.count === 1 ? 'patch' : 'patches') : (c.count === 1 ? 'plant' : 'plants')}</Text>
             <Text style={[text.small, { width: 150, textAlign: 'right' }]}>
               {c.usefulKg > 0 ? `about ${kg(c.usefulKg)} kg a year` : 'no yield figure yet'}{c.aud ? `, $${c.aud}` : ''}
             </Text>

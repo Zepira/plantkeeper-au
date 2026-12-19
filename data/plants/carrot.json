@@ -166,10 +166,10 @@
     "holdsWeeks": 8
   },
   "yield": {
-    "basis": "per plant",
-    "low": 0.05,
-    "typical": 0.1,
-    "high": 0.15,
+    "basis": "per m2 per crop",
+    "low": 3.3,
+    "typical": 6.7,
+    "high": 10,
     "rampYears": 1
   },
   "permaculture": {
@@ -436,6 +436,6 @@
       "beginner": "low"
     },
     "verified": false,
-    "notes": "Climate values kept from the prototype (src/domain/plants.ts). Yield converted from a US (Louisiana) per-row figure to per plant at 5 cm spacing; rough."
+    "notes": "Climate values kept from the prototype (src/domain/plants.ts). Yield is the US (Louisiana) per-row figure as kg per m² of rows 30 cm apart (0.05 to 0.15 kg a carrot at 5 cm, so 3.3 to 10 kg/m²); rough. Until 19 Dec 2026 it was held per plant and multiplied by the 16 plants a 30 cm square is sown with, which gave about 18 kg/m²: carrots that close don't each reach the row-grown weight."
   }
 }

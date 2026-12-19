@@ -6,6 +6,9 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - **Your growing summary:** step 3 of getting started shows what your garden could give your family before you plant anything: about how much of the vegetables you eat, how many weeks have something to pick, roughly what it's worth a year at shop prices, a chart of the year, what we'd grow (best use of the space first) and what was left out and why.
 - **Chosen for your space:** what to grow is now picked for the beds and pots you actually have. A small garden gets herbs, salad leaves and tomatoes before potatoes and onions, never more of anything than you'd eat or keep, and a little over for sowings that fail. Fruit trees are only suggested for fruit tree spots, never a raised bed.
+- **Cheap foods wait their turn:** potatoes, onions, carrots and pumpkin cost little in a shop and take a lot of ground, so they're only planned once everything dearer has its place. In a small garden that means they're left out, and the summary says so.
+- **Carrots, beetroot and radishes are no longer over-counted:** their expected harvest was about three times too high (a row-grown weight for each of the many plants in a close-sown patch). A carrot patch is now about 0.6 kg, not 1.6 kg, so plans and forecasts for them are smaller and gluts of them rarer.
+- The summary can be opened again from Feed my family ("What could this garden give? Plan it afresh").
 - **Plan it for me:** one button on the summary lays out the whole year in your beds, exactly as the summary showed, and opens Grow on it. It never touches anything in the ground, ticked planted or placed by hand, and asks before replacing plantings that are only planned.
 
 ## Unreleased: getting started in four steps

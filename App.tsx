@@ -708,7 +708,7 @@ export default function App() {
     case 'summary':
       screen = <GrowingSummary summary={summary} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
         about={`${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
-        onBack={() => go('doors')} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary} />;
+        onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary} />;
       break;
     case 'doors':
       screen = <GettingStartedPage onLater={() => go('start')}>{gettingStarted}</GettingStartedPage>;
@@ -838,7 +838,7 @@ export default function App() {
     case 'family':
       screen = <FeedFamily picture={familyPicture} records={recordsById} beginner={answers.experience === 'none'} ticked={family.estimate.foods.length} tooMuch={overgrown} share={answers.keeping.share}
         household={{ people: householdFor(answers).people.length, assumed: householdFor(answers).assumed }}
-        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open}
+        onSettings={() => go('settings')} onBack={() => go('plan')} onOpen={open} onSummary={plantingAreas.length ? () => go('summary') : undefined}
         onEvenOut={current && climate ? findIdeas : undefined} onApply={applyIdea} onUndo={evenUndo ? undoIdea : undefined} />;
       break;
     case 'learn':

@@ -33,6 +33,11 @@ export const FIRST_SHARE = 0.25;
 export const FIRST_BONUS = 1.5;
 /** A$ a kg used where a food has no price, and to weigh kg against dollars. */
 const FALLBACK_AUD = 6;
+/**
+ * Cheap to buy, A$ a kg: when the goal leans to money, foods under this (potatoes, onions, carrots, pumpkin) wait
+ * until everything dearer has had its turn, so a small garden isn't spent on what costs little in a shop (rule R5).
+ */
+export const CHEAP_AUD = 5;
 
 export interface ChooseInput {
   estimate: Estimate;
@@ -55,6 +60,10 @@ export interface Choice {
   aud: number | null;
   /** Ground it takes while it grows, m². */
   m2: number;
+  /** Counted in patches (several plants to a 30 cm square), not single plants. */
+  patch: boolean;
+  /** Cheap to buy, so it waited for the dearer foods (when the goal leans to money). */
+  cheap: boolean;
 }
 export interface Chosen {
   /** In the order they earned their place: the plan's order, so the best go into the beds first. */
@@ -105,7 +114,8 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   let treeSpots = areas.filter(a => a.kind === 'tree').length;
 
   const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
-  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number }
+  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean }
+  const moneyFirst = goal.money >= goal.food;
   const left: Chosen['left'] = [];
   const cands: Cand[] = [];
   const trees: Cand[] = [];
@@ -122,9 +132,12 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     // A herb with no yield figure: one plant is taken to cover what a household uses.
     const plan = roundsOf(r, climate, today);
     if (!plan.rounds) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
-    const each = perUnit == null ? need : perUnit * plan.rounds * (1 - loss);
+    // A first-year gardener is planned on the low yield, not the typical one (PLANNER-MODEL §4).
+    const band = input.beginner && r.yield && r.yield.typical > 0 ? r.yield.low / r.yield.typical : 1;
+    const each = perUnit == null ? need : perUnit * band * plan.rounds * (1 - loss);
+    const price = mid(r);
     const c: Cand = {
-      r, need, each, price: mid(r), m2: unitM2(r), quarters: plan.held, k: 0,
+      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD,
       cap: usefulKg(r, need, keeping, climate, today),
       max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
     };
@@ -149,7 +162,9 @@ export function chooseForSpace(input: ChooseInput): Chosen {
 
   const room = Array.from({ length: QUARTERS }, () => growM2 * FILL);
   const fits = (c: Cand) => c.quarters.every(q => room[q] >= c.m2 - 1e-9);
-  const open = new Set(cands);
+  // Dearer foods first; then, with what room is left, the ones that are cheap to buy.
+  for (const turn of [false, true]) {
+  const open = new Set(cands.filter(c => !!c.cheap === turn));
   while (open.size) {
     let best: Cand | null = null, bestWorth = 0;
     for (const c of open) {
@@ -163,6 +178,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     best.k += 1;
     best.quarters.forEach(q => { room[q] -= best!.m2; });
     if (best.k === 1) order.push(best.r.id);
+  }
   }
   // Foods with no yield figure can't be weighed: one (two of an annual) each while there's room, after everything else.
   for (const r of unknown) {
@@ -180,7 +196,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const choices: Choice[] = order.map(id => {
     const c = byId.get(id)!;
     const useful = Math.min(c.cap, c.k * c.each);
-    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100 };
+    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap };
   });
   return { selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10 };
 }

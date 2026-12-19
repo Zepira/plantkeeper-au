@@ -42,6 +42,8 @@ export function FeedFamily(props: {
   /** They share or swap spare food (the wording for spare). */
   share?: boolean;
   onSettings: () => void; onBack: () => void; onOpen: (plantId: string) => void;
+  /** The growing summary (ADR 0016): what this garden could give, planned afresh. */
+  onSummary?: () => void;
   /** Even it out: work out ideas that cover more of the year (slow on a big garden), make one, take it back. */
   onEvenOut?: () => Idea[]; onApply?: (idea: Idea) => void; onUndo?: () => void;
 }) {
@@ -72,6 +74,7 @@ export function FeedFamily(props: {
               {p.coverage.fruit.typical > 0.005 ? `And ${coverageWords(p.coverage.fruit, props.beginner)} of your fruit. ` : ''}
               Over the next 52 weeks, counting what you'd eat fresh or from the store, freezer and jars. A garden rarely feeds a family completely; every bit counts.
             </Text>
+            {props.onSummary && <Button kind="quiet" label="What could this garden give? Plan it afresh" onPress={props.onSummary} />}
             <Unverified note="family amounts and yields are estimates" />
           </>
         )}

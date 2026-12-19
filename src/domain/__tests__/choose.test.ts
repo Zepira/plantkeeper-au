@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { FILL, chooseForSpace, roundsOf } from '../choose';
+import { CHEAP_AUD, FILL, chooseForSpace, roundsOf } from '../choose';
+import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
 import { potFor } from '../pots';
@@ -28,9 +29,8 @@ describe('what to grow in this space', () => {
     expect(small.selected.some(isTree)).toBe(false);
     expect(small.selected).toEqual(expect.arrayContaining(['tomato', 'lettuce', 'chives', 'thyme']));
     expect(small.left.filter(l => l.why === 'needs a tree spot').map(l => l.plantId)).toEqual(expect.arrayContaining(['lemon', 'apple']));
-    // A herb comes before the first bulky staple.
-    const at = (id: string) => small.selected.indexOf(id);
-    expect(at('chives')).toBeLessThan(at('potato') === -1 ? Infinity : at('potato'));
+    // A herb comes before the salad.
+    expect(small.selected.indexOf('chives')).toBeLessThan(small.selected.indexOf('lettuce'));
   });
   it('one or two of a herb is enough: it never fills spare ground with more (R3)', () => {
     for (const id of ['thyme', 'chives', 'oregano', 'mint']) expect(big.counts[id] ?? 0).toBeLessThanOrEqual(2);
@@ -46,6 +46,26 @@ describe('what to grow in this space', () => {
     }
     expect(big.selected.length).toBeGreaterThan(small.selected.length);
     expect(big.growM2).toBeGreaterThan(small.growM2);
+  });
+  it('leaves what is cheap to buy until the dearer foods have had their turn (R5)', () => {
+    const cheap = (id: string) => { const p = pricePerKg(records[id]); return !!p && (p.low + p.high) / 2 < CHEAP_AUD; };
+    expect(['potato', 'onion', 'carrot', 'pumpkin'].every(cheap)).toBe(true);
+    // Two beds for four people: none of them gets in.
+    expect(small.selected.filter(cheap)).toEqual([]);
+    expect(small.left.filter(l => l.why === 'no room').map(l => l.plantId)).toEqual(expect.arrayContaining(['potato', 'onion', 'carrot']));
+    // With plenty of room they come in, after every dearer food.
+    const roomy = choose(beds(12));
+    const firstCheap = roomy.selected.findIndex(cheap);
+    expect(firstCheap).toBeGreaterThan(-1);
+    expect(roomy.selected.slice(firstCheap).filter(id => roomy.choices.find(c => c.plantId === id)!.usefulKg > 0).every(cheap)).toBe(true);
+    expect(roomy.choices.filter(c => c.cheap).map(c => c.plantId)).toEqual(expect.arrayContaining(['potato', 'carrot']));
+    // "Most food" doesn't make them wait: potatoes are in the small garden.
+    expect(choose(beds(2), { goal: { money: 0, food: 1 } }).selected).toContain('potato');
+  });
+  it('says which are counted in patches', () => {
+    const roomy = choose(beds(12));
+    expect(roomy.choices.find(c => c.plantId === 'carrot')!.patch).toBe(true);
+    expect(roomy.choices.find(c => c.plantId === 'tomato')!.patch).toBe(false);
   });
   it('gives a tree spot to a tree, the best one first', () => {
     const spot: Area = { id: 'tree-1', kind: 'tree', name: '', shape: 'circle', diameterCm: 300, x: 2000, y: 0, rotation: 0 };

@@ -49,6 +49,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
   3. Feed my family reads the result back.
 - **It shows:** four headline figures (share of the vegetables you eat, weeks with something to pick, about what it's worth a year at shop prices, how many kinds in how much space); the year chart from Feed my family; what would be grown, best use of the space first, with how many at a time, kg and dollars a year; and what was left out, by reason (no room, needs a tree spot, needs the ground, doesn't grow here).
 - **They can change things from here:** "Change what we eat" and "Change the garden"; the page works itself out again on return.
+- **Tuned 19 Dec 2026, after the first runs:** foods that are cheap to buy (under A$5 a kg: potatoes, onions, carrots, pumpkin) wait until every dearer food has had its turn, whenever the goal leans to money; a first-year gardener is planned on the low yield; counts say "patches" where a crop is sown several to a square. The summary stays reachable from Feed my family once a plan exists.
 - **Not built yet:** the goal (save the most, feed us, a bit of everything: the chooser takes one, set to lean to money, 0.7 to 0.3, until it's a question), time a week, and pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
 - **Open (answered by building it):** "the growing summary graph we already have" was read as the Feed my family year chart.
 

@@ -73,7 +73,8 @@ describe('Even it out', () => {
 
 describe('Even it out with a glut of what the gap needs', () => {
   it('moves some of the glut to the lean months instead of adding more of it', () => {
-    const lots: Planting[] = Array.from({ length: 10 }, (_, i) => ({ ...placeAt(get('carrot'), beds[i % 4], { x: 0, y: -150 + Math.floor(i / 4) * 60 }, TODAY, []), id: `carrot-${i + 1}` }));
+    // 28 patches sown at once: well over what the family eats while they stand (carrot's yield is per m² since 19 Dec 2026, about 0.6 kg a patch).
+    const lots: Planting[] = Array.from({ length: 28 }, (_, i) => ({ ...placeAt(get('carrot'), beds[i % 4], { x: 0, y: -150 + Math.floor(i / 4) * 30 }, TODAY, []), id: `carrot-${i + 1}` }));
     const carrotFamily = estimateConsumption(Answers.parse({ foods: { carrot: 'some' } }), MODEL_DATA, 2);
     const ideas = evenItOut({
       family: { estimate: carrotFamily, records, climate: MELB, today: TODAY, keeping },
