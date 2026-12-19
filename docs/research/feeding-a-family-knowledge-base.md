@@ -237,7 +237,7 @@ Each is written to be testable. "Need" is the consumption model's figure; "kept"
 
 - **R33.** Weekly work stays under what the household said it has (about 30–60 minutes a week per 10 m²).
 - **R34.** Anything the user pins (a crop, a count, a bed) is kept, and the plan is built around it; the app says what the pin costs.
-- **R35.** The plan reports cover of need, money saved, weeks with something to pick, kg with nowhere to go, and hours a week, each as a range.
+- **R35.** The plan reports cover of need, money saved, weeks with something to pick, kg with nowhere to go, and hours a week, each as a range. *(Partly built 19 Dec 2026: cover and money as poor-to-good-year ranges in the growing summary; weeks, spare kg and hours still single figures.)*
 - **R36.** Every suggestion carries its reason in a sentence.
 - **R37.** No plan promises to replace the grocery bill or meet calorie needs.
 - **R38.** Year two is forecast higher than year one where perennials and overwintered crops are in the plan.

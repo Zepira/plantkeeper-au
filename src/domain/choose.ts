@@ -95,6 +95,9 @@ export interface Choice {
   usefulKg: number;
   /** What that would cost in a shop, A$ a year; null without a price. */
   aud: number | null;
+  /** The same in a poor and a good year (the yield's low and high, R35). */
+  audLow: number | null;
+  audHigh: number | null;
   /** Ground it takes while it grows, m². */
   m2: number;
   /** Counted in patches (several plants to a 30 cm square), not single plants. */
@@ -181,7 +184,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   let treeSpots = areas.filter(a => a.kind === 'tree').length;
 
   const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
-  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean; rounds?: number }
+  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean; rounds?: number; lo?: number; hi?: number }
   const whyOf = (c: Cand): Why => (c.r.identity.kind === 'herb' ? 'herb' : (c.price ?? 0) >= DEAR_AUD ? 'dear' : (c.rounds ?? 1) >= QUICK_ROUNDS ? 'quick'
     : c.r.kitchen.job === 'staple' ? 'keeper' : c.need >= A_LOT_KG ? 'eaten a lot' : 'good use');
   const moneyFirst = goal.money > goal.food;
@@ -208,9 +211,12 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     // A first-year gardener is planned on the low yield, not the typical one (PLANNER-MODEL §4).
     const band = input.beginner && r.yield && r.yield.typical > 0 ? r.yield.low / r.yield.typical : 1;
     const each = perUnit == null ? need : perUnit * band * plan.rounds * (1 - loss);
+    // A poor and a good year (R35): the yield's low and high against what was planned on.
+    const ratio = (v: number) => (perUnit != null && r.yield && r.yield.typical > 0 ? v / r.yield.typical / band : 1);
     const price = mid(r);
     const c: Cand = {
       r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD, rounds: plan.rounds,
+      lo: ratio(r.yield?.low ?? 0) || 1, hi: ratio(r.yield?.high ?? 0) || 1,
       cap: usefulKg(r, need, keeping, climate, today),
       max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
     };
@@ -315,7 +321,9 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const choices: Choice[] = order.map(id => {
     const c = byId.get(id)!;
     const useful = Math.min(c.cap, c.k * c.each);
-    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap, why: whyOf(c), audPerKg: c.price == null ? null : Math.round(c.price * 10) / 10, pinned: pinned(c) };
+    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price),
+      audLow: c.price == null ? null : Math.round(Math.min(c.cap, c.k * c.each * (c.lo ?? 1)) * c.price),
+      audHigh: c.price == null ? null : Math.round(Math.min(c.cap, c.k * c.each * (c.hi ?? 1)) * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap, why: whyOf(c), audPerKg: c.price == null ? null : Math.round(c.price * 10) / 10, pinned: pinned(c) };
   });
   const busiestM2 = most === 0 ? 0 : most - Math.min(...room);
   return {

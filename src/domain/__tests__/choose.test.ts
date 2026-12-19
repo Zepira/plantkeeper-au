@@ -226,3 +226,18 @@ describe('flowers among the vegetables (R32)', () => {
     expect(choose(beds(12), { pins: { [first]: 'never' } }).flowers.map(f => f.plantId)).not.toContain(first);
   });
 });
+
+describe('a range, not a promise (R35)', () => {
+  it('gives each plant what it saves in a poor and a good year around the typical', () => {
+    for (const beginner of [false, true]) {
+      const g = choose(beds(6), { beginner });
+      for (const c of g.choices) {
+        if (c.aud == null) { expect(c.audLow).toBeNull(); expect(c.audHigh).toBeNull(); continue; }
+        expect(c.audLow!).toBeLessThanOrEqual(c.aud + 1);
+        expect(c.audHigh!).toBeGreaterThanOrEqual(c.aud - 1);
+      }
+      const sum = (k: 'aud' | 'audLow' | 'audHigh') => g.choices.reduce((n, c) => n + (c[k] ?? 0), 0);
+      expect(sum('audHigh')).toBeGreaterThan(sum('audLow'));
+    }
+  });
+});

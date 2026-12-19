@@ -104,6 +104,12 @@ export function GrowingSummary(props: {
   }
   const pct = (x: number) => Math.round(x * 100);
   const worth = s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
+  // A poor and a good year (R35): yields vary a lot, so the numbers are a range, not a promise (R37).
+  const worthLow = s.chosen.choices.reduce((n, c) => n + (c.audLow ?? 0), 0);
+  const worthHigh = s.chosen.choices.reduce((n, c) => n + (c.audHigh ?? 0), 0);
+  const tens = (v: number) => Math.round(v / 10) * 10;
+  const vegRange = pct(s.veg.low) !== pct(s.veg.high) ? ` (${pct(s.veg.low)} to ${pct(s.veg.high)}% in a poor or a good year)` : '';
+  const audRange = tens(worthLow) !== tens(worthHigh) ? ` ($${tens(worthLow)} to $${tens(worthHigh)})` : '';
   const left = (Object.keys(WHY) as (keyof typeof WHY)[])
     .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => l.plantId)] as const).filter(([, ids]) => ids.length);
   // Left out for a reason they can overrule: room (something else goes instead), sun (they know their garden), or their own "not this".
@@ -149,9 +155,9 @@ export function GrowingSummary(props: {
       </View>
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-        <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small="of the vegetables you eat" />
+        <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small={`of the vegetables you eat${vegRange}`} />
         <Tile big={`${s.weeksPicking} weeks`} small="with something to pick" />
-        {worth > 0 && <Tile big={`About $${Math.round(worth / 10) * 10}`} small="a year at shop prices" />}
+        {worth > 0 && <Tile big={`About $${tens(worth)}`} small={`a year at shop prices${audRange}`} />}
         <Tile big={`About ${s.chosen.minutesAWeek < 10 ? 10 : Math.round(s.chosen.minutesAWeek / 5) * 5} min`} small="a week to look after it" />
         <Tile big={`${s.chosen.selected.length} ${s.chosen.selected.length === 1 ? 'kind' : 'kinds'}`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
       </View>
