@@ -14,7 +14,7 @@ export function SignInScreen({ notice }: { notice?: string }) {
   const { width } = useWindowDimensions();
   const w = Math.min(READ_W, width - 24);
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: T.paper }} contentContainerStyle={{ alignItems: 'center', padding: 12, paddingTop: 48, paddingBottom: 48 }}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1, backgroundColor: T.paper }} contentContainerStyle={{ alignItems: 'center', padding: 12, paddingTop: 48, paddingBottom: 48 }}>
       <View style={{ width: w, gap: 20 }}>
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Logo size={96} />

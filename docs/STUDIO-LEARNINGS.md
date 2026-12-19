@@ -10,9 +10,9 @@ Checks: `npm run lint` (ESLint boundaries, `eslint.config.js`), `npm run rules` 
 
 | Id | Studio rule (short) | Here |
 |---|---|---|
-| L-L1 | Android is edge-to-edge; handle insets in JS | **At native.** The web has no insets. |
-| L-L2 | One `<Screen>` applies insets | **At native.** No `@zepira/ui`; when native ships, one screen wrapper owns insets. |
-| L-L3 | Never `SafeAreaView` from `react-native` | **At native.** Not used now. |
+| L-L1 | Android is edge-to-edge; handle insets in JS | **Applies** (G6): `react-native-safe-area-context`; the web's insets are zero. |
+| L-L2 | One `<Screen>` applies insets | **Applies** (G6): `src/ui/Frame.tsx` owns them, for every phone page and the tab bar. |
+| L-L3 | Never `SafeAreaView` from `react-native` | **Applies:** `Frame` uses the one from `react-native-safe-area-context`. |
 | L-L4 | No hardcoded tab-bar space | **At native.** No tab bar yet. |
 | L-L5 | Test 3-button nav, a Samsung, small screens, 200% font | **Applies now (web part):** check new screens at 320 px wide and with browser text zoom. The device part is at native. |
 | L-L6 | One header component | **Applies now** for the new D1 screens: one shared header in `src/ui`. |
@@ -20,7 +20,7 @@ Checks: `npm run lint` (ESLint boundaries, `eslint.config.js`), `npm run rules` 
 | L-L8 | Phone-only unless designed for iPad | Superseded by L-L11 in the studio. |
 | L-L9 | iOS 26 navigation bar floats; let UIKit inset | **At native.** |
 | L-L10 | A zero-length SVG arc with round caps draws a dot | **Applies now** to any ring or progress arc drawn with `react-native-svg` (none yet). |
-| L-L11 | Design for tablets; turn iPad on only when ready | **Applies now:** the web build already runs at desktop widths, so layouts stay flexible (no fixed widths). `ios.supportsTablet` is `true` in `app.json` from the Expo template; review before the first iOS build (at native). |
+| L-L11 | Design for tablets; turn iPad on only when ready | **Applies now:** the web build already runs at desktop widths, so layouts stay flexible (no fixed widths). `ios.supportsTablet` is `false` since G6, until the layouts are checked on an iPad. |
 | L-L12 | Android keeps a dashed border until `borderStyle: 'solid'` | **At native.** |
 | L-L13 | On a desktop window the tabs become a sidebar (`@zepira/ui`) | **Doesn't apply as written** (no shared UI). The idea applies: wide layouts from about 980 px, as `Setup` and `Plan` do. |
 
@@ -64,8 +64,8 @@ Checks: `npm run lint` (ESLint boundaries, `eslint.config.js`), `npm run rules` 
 | L-N2 | Back needs a fallback route | **At native / with a router.** No router yet; the view switch has no deep links. |
 | L-N3 | First launch offline has no uid | **Doesn't apply:** no anonymous sign-in. Signed out, the plan lives in browser storage. |
 | L-N4 | Create `users/{uid}` locally even if the read fails | **Doesn't apply, and must not:** `users/{uid}` profile docs belong to the 2024 app. We write only below `users/{uid}/plans` (and `users/{uid}/plants` from D1). |
-| L-N5 | Background tasks registered in the entry file | **At native** (M3 notifications). |
-| L-N6 | Notification gotchas | **At native** (M3). |
+| L-N5 | Background tasks registered in the entry file | **Applies since G6, nothing to register yet:** reminders have no buttons, so a tap only opens the app (ADR 0018). Add the task in `index.ts` if they ever get one. |
+| L-N6 | Notification gotchas | **Applies (G6):** the Android channel `jobs` names no sound; `remindersFor()` plans at most 60, soonest first, and the app replaces them on every open (`src/ui/notify.native.ts`). |
 | L-N7 | A page that keeps the tab bar is a stack in its tab | **When Expo Router comes in** (M1 or later). |
 
 ## Dev environment
@@ -74,7 +74,7 @@ Checks: `npm run lint` (ESLint boundaries, `eslint.config.js`), `npm run rules` 
 |---|---|---|
 | L-W1 | Short repo path with no spaces | **At native, and currently broken:** this clone is at `D:\Repos\Personal\Plantkeeper AU` (a space). Fine for the web; move it (for example `D:\pk`) before any local Android build. |
 | L-W2 | `eas build --local` doesn't run on Windows | **At native.** |
-| L-W3 | No Expo Go | **At native.** |
+| L-W3 | No Expo Go | **Applies (G6):** `expo-dev-client`; `npm run ios` / `npm run android` build the dev client. |
 | L-W4 | Quote `--` in PowerShell through npm | **Applies now:** README commands that pass flags are written for both shells; scripts are plain Node (`scripts/rules.mjs`, `scripts/test-rules.mjs`), no shell syntax. |
 | L-W5 | Dev build on an iPhone from Windows | **At native.** |
 | L-W6 | Stale anonymous user replaced | **Doesn't apply:** no anonymous sign-in. |
@@ -94,7 +94,7 @@ Checks: `npm run lint` (ESLint boundaries, `eslint.config.js`), `npm run rules` 
 | L-B5 | `app.config.ts` can't import TS | **At native** (we use `app.json`). |
 | L-B6 | Restart Metro after adding a workspace package | **Doesn't apply:** no workspaces. |
 | L-B7 | Shared native modules pinned once | **Doesn't apply:** no shared packages. |
-| L-B8 | `ITSAppUsesNonExemptEncryption: false` | **At native.** |
+| L-B8 | `ITSAppUsesNonExemptEncryption: false` | **Applies (G6):** set in `app.json`. |
 | L-B9 | `web.output` stays `'single'` | **Applies now:** set explicitly in `app.json`. |
 | L-B10 | New routes fail typecheck until Metro runs | **With Expo Router.** |
 | L-B11 | view-shot sizes differ per platform | **Doesn't apply.** |
@@ -217,3 +217,6 @@ Entries marked **→ studio** look generic; add them to the studio's LEARNINGS w
 
 - **P-32 → studio: profile before optimising pure planners.** PlantKeeper's Plan my year took 10 s; a CPU profile (`npx tsx --cpu-prof` on a script calling the pure function) showed 60% of it in a date-string parser and most of the rest in a per-week climate lookup, both called millions of times with the same few thousand inputs. Caching those two (a Map per direction for dates, a WeakMap per climate object for weeks) and the planting-life calculation took it to about 1.5 s, without touching the algorithm. Memoising React props (an inline `place={{…}}` object reran every useMemo keyed on it) mattered as much as the maths.
 
+- **P-35 → studio: CocoaPods on Ruby 4 needs a UTF-8 locale.** `pod install` (and so `expo run:ios`) died with `Unicode Normalization not appropriate for ASCII-8BIT` when the shell had no `LANG`; the build then failed with "The sandbox is not in sync with the Podfile.lock". Run with `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8` (or set them in the shell profile). Found on the first iOS dev build (G6, 19 Dec 2026).
+- **P-36 → studio: the Firebase JS SDK on React Native.** `getReactNativePersistence` is only in the React Native build of Firebase's auth package, which Metro picks; tsc reads the web types, so its import needs a `@ts-expect-error` with the reason. `initializeAuth` throws if run twice (a development reload), so fall back to `getAuth`. Platform differences live in a `.native.ts` file beside the web one, which keeps the tests and typecheck on the web file (ADR 0018).
+- **P-37 → studio: relative URLs have no site on the phone.** A web app that fetches its own static files by path (`/climate/…`) gets nothing on iOS or Android, and a quiet fallback can hide it (here every postcode used its state's capital). Give native an absolute base on the hosting domain, chosen by `Platform.OS`, and look for every `fetch('/…')` when a web app first runs native.

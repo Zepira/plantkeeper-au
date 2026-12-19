@@ -21,6 +21,15 @@
         "dev:emulator"
       ],
       "port": 8082
+    },
+    {
+      "name": "native-emulator",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:emulator:native"
+      ],
+      "port": 8081
     }
   ]
 }

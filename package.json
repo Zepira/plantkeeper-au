@@ -6,10 +6,14 @@
     "@expo-google-fonts/inter": "0.4.3",
     "@expo-google-fonts/newsreader": "0.4.1",
     "@expo/metro-runtime": "~58.0.19",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-google-signin/google-signin": "17.0.0",
     "d3-geo": "3.1.1",
     "d3-hierarchy": "3.1.2",
     "expo": "~58.1.2",
+    "expo-dev-client": "~58.0.23",
     "expo-font": "~58.0.12",
+    "expo-notifications": "~58.1.12",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.6",
     "firebase": "11.10.0",
@@ -19,6 +23,7 @@
     "react-native": "0.88.2",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
     "react-native-svg": "15.16.0",
     "react-native-web": "~0.21.4",
     "react-native-worklets": "0.13.0",
@@ -47,8 +52,8 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "tsx scripts/split-climate.ts && expo start --web",
     "test": "vitest run",
     "typecheck": "node --stack-size=4096 node_modules/typescript/bin/tsc --noEmit",
@@ -68,7 +73,8 @@
     "illustrations:build": "tsx scripts/illustrations.ts",
     "illustrations:prompts": "tsx scripts/illustrations.ts prompts",
     "reference": "tsx scripts/reference-report.ts",
-    "dev:emulator": "node scripts/dev-emulator.mjs"
+    "dev:emulator": "node scripts/dev-emulator.mjs",
+    "dev:emulator:native": "node scripts/dev-emulator.mjs --native"
   },
   "private": true
 }

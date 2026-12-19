@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, Text, TextInput, View } from 'react-native';
 import { CloudCheck, EnvelopeSimple, GoogleLogo, SignOut, UserCircle, X } from 'phosphor-react-native';
-import { firebaseReady, sendEmailLink, signInWithGoogle, signOut, useUser } from '../data/backend';
+import { emailLinkOffered, firebaseReady, sendEmailLink, signInWithGoogle, signOut, useUser } from '../data/backend';
 import { F, T, go, goText, quiet, quietText, text } from './theme';
 
 /* The account pill: "Sign in to save" when signed out, the person's name with a saved tick when signed in. */
@@ -57,10 +57,10 @@ export function SignIn({ intro }: { intro?: string }) {
       <Pressable onPress={() => signInWithGoogle().catch(fail)} style={[quiet, { backgroundColor: T.tile }]}>
         <GoogleLogo size={18} color={T.ink} weight="bold" /><Text style={quietText}>Continue with Google</Text>
       </Pressable>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      {emailLinkOffered && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <View style={{ flex: 1, height: 1, backgroundColor: T.hair }} /><Text style={text.small}>or</Text><View style={{ flex: 1, height: 1, backgroundColor: T.hair }} />
-      </View>
-      {state === 'sent' ? (
+      </View>}
+      {!emailLinkOffered ? null : state === 'sent' ? (
         <Text style={text.body}>Check <Text style={text.strong}>{email.trim()}</Text> for a sign-in link. Open it on this device to finish.</Text>
       ) : (
         <>

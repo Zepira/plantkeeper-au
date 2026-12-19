@@ -34,7 +34,7 @@ export function Page(props: {
   return (
     <View style={{ flex: 1, backgroundColor: T.paper }}>
       <Header title={props.title} onBack={props.onBack} backLabel={props.backLabel} right={props.right} />
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ alignItems: 'center', paddingHorizontal: 12, paddingBottom: 48 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }} contentContainerStyle={{ alignItems: 'center', paddingHorizontal: 12, paddingBottom: 48 }}>
         <View style={{ width: w, gap: 16 }}>{props.children}</View>
       </ScrollView>
       {props.footer && (

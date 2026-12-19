@@ -74,7 +74,7 @@ export function Picker(props: {
           {searching ? <X size={18} color={T.ink2} /> : <MagnifyingGlass size={20} color={T.ink2} />}
         </Pressable>
       </View>
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 10, paddingBottom: 24 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }} contentContainerStyle={{ padding: 10, paddingBottom: 24 }}>
         {list.map(p => {
           const active = selected.some(s => s.id === p.id), n = counts[p.id] || 1, shown = open === p.id;
           const wrong = garden.misfit(p), runs = windows(p, climate), suited = runs.length > 0;

@@ -1,7 +1,7 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
-  Auth, GoogleAuthProvider, User, connectAuthEmulator, getAuth, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
-  deleteUser, signInWithEmailLink, signInWithPopup, signOut as fbSignOut,
+  Auth, User, connectAuthEmulator, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail,
+  deleteUser, signInWithEmailLink, signOut as fbSignOut,
 } from 'firebase/auth';
 import { Firestore, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { FirebaseStorage, StorageReference, connectStorageEmulator, deleteObject, getDownloadURL, getStorage, listAll, ref, uploadBytes } from 'firebase/storage';
@@ -12,6 +12,7 @@ import { JournalEntry } from '../../domain/journal';
 import { Planting } from '../../domain/plantings';
 import { TaskDoc } from '../../domain/today';
 import { PlantRecord, parseCatalogueRecord } from '../../domain/schema';
+import { afterSignOut, askEmail, emailLinkOffered, forgetLink, googleSignIn, keepEmail, linkTarget, makeAuth, onLink, openingLink, takeEmail } from './platform';
 import { type PlantKeeperRepository, type SavedPlan, PLAN_MAX_BYTES, PLAN_TYPES, planFolder } from '../repository';
 
 /*
@@ -55,7 +56,7 @@ const EMULATOR = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR === '1';
 let app: FirebaseApp | null = null, auth: Auth | null = null, db: Firestore | null = null, files: FirebaseStorage | null = null;
 if (firebaseReady) {
   app = getApps()[0] ?? initializeApp(EMULATOR ? { ...config, projectId: 'demo-plantkeeper' } : config);
-  auth = getAuth(app);
+  auth = makeAuth(app);
   db = getFirestore(app);
   files = getStorage(app);
   if (EMULATOR) {
@@ -78,39 +79,37 @@ export function useUser() {
   const [ready, setReady] = useState(!auth);
   useEffect(() => {
     if (!auth) return undefined;
-    finishEmailLink().catch(() => undefined);
-    return onAuthStateChanged(auth, u => { setUser(u); setReady(true); });
+    openingLink().then(l => (l ? finishEmailLink(l) : undefined)).catch(() => undefined);
+    const stopLinks = onLink(l => { finishEmailLink(l).catch(() => undefined); });
+    const stopAuth = onAuthStateChanged(auth, u => { setUser(u); setReady(true); });
+    return () => { stopLinks(); stopAuth(); };
   }, []);
   return { user, ready };
 }
 
 export async function signInWithGoogle() {
   if (!auth) throw new Error('Sign-in is not set up yet.');
-  await signInWithPopup(auth, new GoogleAuthProvider());
+  await googleSignIn(auth);
 }
 
-const EMAIL_KEY = 'plantkeeper-email-for-link';
+/** Whether this platform can finish an emailed link (the phone can't yet: ADR 0018). */
+export { emailLinkOffered };
+
 /** Emails a one-tap sign-in link. No password to remember. */
 export async function sendEmailLink(email: string) {
   if (!auth) throw new Error('Sign-in is not set up yet.');
-  // Keep the account-deletion link (?delete) through the round trip, so the person lands back on it.
-  const back = /[?&]delete\b/.test(globalThis.location?.search ?? '') ? '/?delete' : '';
-  await sendSignInLinkToEmail(auth, email, { url: `${globalThis.location?.origin ?? 'https://plantkeeper-67879.web.app'}${back}`, handleCodeInApp: true });
-  try { globalThis.localStorage?.setItem(EMAIL_KEY, email); } catch { /* not kept */ }
+  await sendSignInLinkToEmail(auth, email, { url: linkTarget(), handleCodeInApp: true });
+  await keepEmail(email);
 }
-async function finishEmailLink() {
-  const href = globalThis.location?.href;
-  if (!auth || !href || !isSignInWithEmailLink(auth, href)) return;
-  let email: string | null = null;
-  try { email = globalThis.localStorage?.getItem(EMAIL_KEY) ?? null; } catch { email = null; }
-  // Opened on another device: ask which address the link was sent to.
-  if (!email) email = globalThis.prompt?.('Confirm your email address to finish signing in') ?? null;
+async function finishEmailLink(link: string) {
+  if (!auth || !isSignInWithEmailLink(auth, link)) return;
+  const email = (await takeEmail()) ?? askEmail();
   if (!email) return;
-  await signInWithEmailLink(auth, email, href);
-  try { globalThis.localStorage?.removeItem(EMAIL_KEY); globalThis.history?.replaceState(null, '', globalThis.location.pathname); } catch { /* fine */ }
+  await signInWithEmailLink(auth, email, link);
+  await forgetLink();
 }
 
-export const signOut = () => (auth ? fbSignOut(auth) : Promise.resolve());
+export const signOut = async () => { if (auth) { await fbSignOut(auth); await afterSignOut(); } };
 
 /** Minutes since the person last signed in: Firebase only deletes a login after a recent sign-in (about 5 minutes). */
 export function minutesSinceSignIn(): number {

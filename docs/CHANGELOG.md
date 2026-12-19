@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: PlantKeeper on your phone
+
+- **A phone app (first build):** PlantKeeper now builds for iPhone (and Android) from the same code, as "PlantKeeper". You sign in with Google on the phone; signing in with an emailed link comes to the phone later.
+- **Reminders for garden jobs:** on the phone, Settings has a Reminders switch. Turn it on and pick a time (7 am to 7 pm), and PlantKeeper sends one note on each day your garden has jobs ("2 garden jobs today: Deadhead lilium and Take cuttings from hydrangea."), for the next four weeks. Opening the app sets up the weeks after. Tapping a reminder opens Home. Reminders stay on that phone and are off until you turn them on.
+- **Fits the phone:** pages keep clear of the notch and the home bar, and move up when the keyboard opens so the box you're typing in and its button stay in view. On the phone, your postcode's own climate is used (it was falling back to the state's capital city).
+
 ## Unreleased: the plants you already have
 
 - **My garden:** on the phone, the Garden tab now lists every plant you have by place ("Front bed", "Pots by the door"), food or flowers, with how old it is and its next job ("Take cuttings now", "Prune in July"). The Map button still opens your drawn garden. On a computer it's "My plants" in the sidebar.

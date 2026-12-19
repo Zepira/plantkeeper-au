@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, View, useWindowDimensions } from 'react-native';
+import { AppState, Platform, View, useWindowDimensions } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
@@ -64,6 +64,7 @@ import type { HarvestInfo } from './src/ui/QuickLog';
 import { PlantDetail } from './src/ui/PlantDetail';
 import { Settings } from './src/ui/Settings';
 import { SignInScreen } from './src/ui/SignInScreen';
+import { Frame } from './src/ui/Frame';
 import { Setup } from './src/ui/Setup';
 import { StartHere } from './src/ui/StartHere';
 import { type Tab, Tabs } from './src/ui/Tabs';
@@ -72,6 +73,9 @@ import { Today } from './src/ui/Today';
 import { MyGarden } from './src/ui/MyGarden';
 import { type AddPlantResult, AddPlant } from './src/ui/AddPlant';
 import { PlantCare } from './src/ui/PlantCare';
+import { RemindersCard } from './src/ui/RemindersCard';
+import { loadPrefs, onOpened, remindersAvailable, savePrefs, schedule } from './src/ui/notify';
+import { DEFAULT_PREFS, type ReminderPrefs, lastReminderDay, remindersFor } from './src/domain/reminders';
 import { T } from './src/ui/theme';
 import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
@@ -492,9 +496,27 @@ export default function App() {
     input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger },
     wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow, onPlanIt: placePlanIt,
   } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow, placePlanIt]);
+  // Bumped when the app comes back to the front, so a phone left for days works out today's jobs afresh (G6).
+  const [woke, setWoke] = useState(0);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', s => { if (s === 'active') setWoke(n => n + 1); });
+    return () => sub.remove();
+  }, []);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: careById, climate, docs: gardenExtras.tasks, today: todayISO() })
-    : null), [current, climate, gardenExtras, gardenPlantings, careById]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- woke only asks for a fresh today
+    : null), [current, climate, gardenExtras, gardenPlantings, careById, woke]);
+  // Job reminders on the phone (G6, ADR 0018): scheduled from the job list whenever it or the settings change.
+  const [remind, setRemind] = useState<ReminderPrefs>(DEFAULT_PREFS);
+  useEffect(() => {
+    let live = true;
+    loadPrefs().then(p => { if (live) setRemind(p); }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
+  const reminders = useMemo(() => (jobs ? remindersFor(jobs, remind, todayISO(), new Date().getHours()) : []), [jobs, remind]);
+  useEffect(() => { if (remindersAvailable && jobs) schedule(reminders).catch(() => undefined); }, [jobs, reminders]);
+  useEffect(() => onOpened(() => setPlan(p => ({ ...p, view: 'today' }))), []);
+  const changeRemind = (p: ReminderPrefs) => { setRemind(p); savePrefs(p).catch(() => undefined); };
   // The plants in each area in the month from a day, drawn on the map (the month picked on the dashboard): anything in
   // the ground at some time in those 30 days, at its stage on the day (or the day it goes in), planned or planted.
   const plantsAt = useCallback((day: string) => {
@@ -670,10 +692,10 @@ export default function App() {
   // Plan it for me can be taken back while its page stays open.
   const [planUndo, setPlanUndo] = useState<{ garden: Garden; plantings: Planting[]; selected: string[]; counts: Record<string, number>; added: number } | null>(null);
   if (fontsLoaded && ready && firebaseReady && !user) {
-    return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></View>;
+    return <Frame><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></Frame>;
   }
   if (!fontsLoaded || !ready || (firebaseReady && user && loadedUid !== user.uid)) {
-    return <Loading full label={fontsLoaded ? 'Loading your garden…' : undefined} />;
+    return <Frame><Loading full label={fontsLoaded ? 'Loading your garden…' : undefined} /></Frame>;
   }
   // Plant your beds, for the Plan tab: how many of the plan's plants are in a bed so far.
   const bedsRows = climate ? toPlace(wants, gardenPlantings, recordsById, climate, today) : [];
@@ -830,7 +852,8 @@ export default function App() {
       screen = <Settings key={JSON.stringify(answers)} answers={answers} onSave={saveAnswers} records={records} postcode={plan.postcode} setPostcode={setPostcode} place={place}
         prices={plan.prices ?? {}} setPrices={(prices: Prices) => update({ prices })} today={today} family={family} ownCount={own.length}
         onBack={() => go('start')} onYourPlants={() => go('plants')} onWelcome={() => go('welcome')}
-        onDeleteAccount={firebaseReady && user ? () => go('delete') : undefined} />;
+        onDeleteAccount={firebaseReady && user ? () => go('delete') : undefined}
+        reminders={remindersAvailable ? <RemindersCard prefs={remind} onChange={changeRemind} lastDay={lastReminderDay(reminders)} /> : undefined} />;
       break;
     case 'plants':
       screen = <YourPlants own={own} catalogue={catalogueRecords} onSave={saveOwn} onDelete={deleteOwn} onBack={() => go('settings')} onOpen={open} />;
@@ -1041,10 +1064,9 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: T.paper }}>
       <StatusBar style="dark" />
-      <View style={{ flex: 1 }}>{screen}</View>
-      {tab !== undefined && (
-        <Tabs on={tab} badge={jobs ? jobs.overdue.length + jobs.today.length : undefined} go={goTab} />
-      )}
+      <Frame footer={tab !== undefined ? <Tabs on={tab} badge={jobs ? jobs.overdue.length + jobs.today.length : undefined} go={goTab} /> : undefined}>
+        {screen}
+      </Frame>
     </GestureHandlerRootView>
   );
 }

@@ -1,4 +1,5 @@
 import type { Climate, ZoneId } from '../domain/types';
+import { Platform } from 'react-native';
 
 /*
  * Climate for a postcode.
@@ -13,7 +14,8 @@ import type { Climate, ZoneId } from '../domain/types';
 
 type Row = [number, number, string, number[], number[], number[], number[], number | null, number | null, number[]?, (number | null)?, (number | null)?];
 /** Where the climate files live. Same site on the web; the full address for the phone apps later. */
-export const CLIMATE_BASE = process.env.EXPO_PUBLIC_CLIMATE_BASE || '/climate';
+// The phone has no site of its own to be relative to: it reads the same files from the live site (G6).
+export const CLIMATE_BASE = process.env.EXPO_PUBLIC_CLIMATE_BASE || (Platform.OS === 'web' ? '/climate' : 'https://plantkeeper-67879.web.app/climate');
 
 const station = (
   id: string, place: string, state: string, lat: number, lon: number, years: string,
