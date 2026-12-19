@@ -1,6 +1,7 @@
 import type { Keeping, Priority } from './answers';
 import type { Estimate } from './consumption';
 import { toEnginePlant } from './catalogue';
+import { keepingWays } from './keeping';
 import { type ISODate, weekOf } from './dates';
 import { startWeeks } from './windows';
 import { MOST_PLANTINGS, bedM2 as plantBedM2, groundCapM2, kgPerUnit, nextStart, usefulKg } from './family';
@@ -120,6 +121,8 @@ export interface Choice {
 export type Why = 'herb' | 'dear' | 'quick' | 'keeper' | 'eaten a lot' | 'good use';
 /** A$ a kg from which a food counts as dear to buy, crops a year from which it counts as quick, kg a year as a lot (assumed). */
 export const DEAR_AUD = 12, QUICK_ROUNDS = 3, A_LOT_KG = 20;
+/** Weeks a staple must keep here, as it is, to be called a keeper (assumed). */
+export const KEEPER_WEEKS = 4;
 export interface Chosen {
   /** In the order they earned their place: the plan's order, so the best go into the beds first. */
   selected: string[];
@@ -186,7 +189,11 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
   interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean; rounds?: number; lo?: number; hi?: number }
   const whyOf = (c: Cand): Why => (c.r.identity.kind === 'herb' ? 'herb' : (c.price ?? 0) >= DEAR_AUD ? 'dear' : (c.rounds ?? 1) >= QUICK_ROUNDS ? 'quick'
-    : c.r.kitchen.job === 'staple' ? 'keeper' : c.need >= A_LOT_KG ? 'eaten a lot' : 'good use');
+    : c.r.kitchen.job === 'staple' && keepsHere(c.r) >= KEEPER_WEEKS ? 'keeper' : c.need >= A_LOT_KG ? 'eaten a lot' : 'good use');
+  // A staple only counts as a keeper where it keeps: potatoes in a warm house without a cool spot keep a week or two.
+  function keepsHere(r: PlantRecord): number {
+    return Math.max(0, ...keepingWays(r, keeping, climate, today).filter(w => w.has && (w.how === 'shelf' || w.how === 'fridge' || w.how === 'ground')).map(w => w.weeks[1]));
+  }
   const moneyFirst = goal.money > goal.food;
   const pins = input.pins ?? {};
   const pinned = (c: Cand) => pins[c.r.id] === 'always';

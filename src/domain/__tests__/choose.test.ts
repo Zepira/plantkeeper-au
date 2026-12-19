@@ -82,7 +82,9 @@ describe('what to grow in this space', () => {
     const why = (id: string) => roomy.choices.find(c => c.plantId === id)?.why;
     expect(why('thyme')).toBe('herb');
     expect(why('lettuce')).toBe('quick'); // several crops a year
-    expect(why('potato')).toBe('keeper');
+    // A keeper is a staple that keeps here: onions, pumpkin, garlic do; potatoes, on our draft figures, keep only weeks.
+    expect(['onion', 'pumpkin', 'garlic', 'sweet-potato'].some(id => why(id) === 'keeper')).toBe(true);
+    expect(why('potato')).not.toBe('keeper');
     expect(roomy.choices.every(c => ['herb', 'dear', 'quick', 'keeper', 'eaten a lot', 'good use'].includes(c.why))).toBe(true);
     // A dear food says what it costs.
     const dear = roomy.choices.find(c => c.why === 'dear');
