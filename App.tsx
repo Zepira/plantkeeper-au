@@ -630,7 +630,7 @@ export default function App() {
       today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)], sun,
       // Only once they've been asked: someone who skipped the questions isn't held to the default hour.
       minutesAWeek: answers.done === 'finished' ? TIME_MINUTES[answers.time] : undefined,
-      pins: answers.grow,
+      pins: answers.grow, people: householdFor(answers).people.length,
     };
   }, [summaryOpen, climate, current, plantingAreas, potGardens, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
   const summaryShown = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);

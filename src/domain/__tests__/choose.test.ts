@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { CHEAP_AUD, FILL, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
+import { BLOCK_MIN, CHEAP_AUD, FILL, GLUT_CAP, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
 import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
@@ -176,5 +176,28 @@ describe('their say over the plan (answers.grow)', () => {
     const shady = choose(beds(2), { bestSunHours: 3 });
     expect(shady.left).toContainEqual({ plantId: 'tomato', why: 'not enough sun' });
     expect(choose(beds(2), { bestSunHours: 3, pins: { tomato: 'always' } }).selected).toContain('tomato');
+  });
+});
+
+describe('blocks and caps (R13, R14)', () => {
+  it('plants sweet corn in a block of at least eight, or not at all', () => {
+    for (const g of [choose(beds(2), { goal: GOAL.food }), choose(beds(12), { goal: GOAL.food }), choose(manyBeds(), { goal: GOAL.food })]) {
+      const corn = g.counts['sweet-corn'] ?? 0;
+      expect(corn === 0 || corn >= BLOCK_MIN['sweet-corn']).toBe(true);
+    }
+    expect(choose(manyBeds(), { goal: GOAL.food }).counts['sweet-corn']).toBeGreaterThanOrEqual(8);
+  });
+  it('caps zucchini, cherry tomato and cucumber by the household, unless they asked for more', () => {
+    const two = choose(manyBeds(), { goal: GOAL.food, people: 2 });
+    expect(two.counts.zucchini ?? 0).toBeLessThanOrEqual(1);
+    expect(two.counts['cherry-tomato'] ?? 0).toBeLessThanOrEqual(1);
+    expect(two.counts.cucumber ?? 0).toBeLessThanOrEqual(2);
+    const four = choose(manyBeds(), { goal: GOAL.food, people: 4 });
+    expect(four.counts.zucchini ?? 0).toBeLessThanOrEqual(2);
+    expect(GLUT_CAP.zucchini(1)).toBe(1);
+    expect(GLUT_CAP['cherry-tomato'](3)).toBe(2);
+    // Asked for: the cap goes.
+    const asked = choose(manyBeds(), { goal: GOAL.food, people: 2, pins: { zucchini: 'always' } });
+    expect(asked.counts.zucchini ?? 0).toBeGreaterThanOrEqual(two.counts.zucchini ?? 0);
   });
 });

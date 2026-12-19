@@ -44,6 +44,8 @@ export interface SummaryInput {
   minutesAWeek?: number;
   /** What the household asked to always grow, or never (answers.grow). */
   pins?: Record<string, Pin>;
+  /** How many people it feeds, for the glut caps (R13). */
+  people?: number;
   /** Start completely fresh: plants placed by hand but not yet in the ground are replaced too (never what's planted). */
   fresh?: boolean;
 }
@@ -148,7 +150,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   // Pot gardens get an estimate too (shade.ts getsSun). With no estimate anywhere, nothing is held back.
   const lit = areas.filter(a => input.sun?.[a.id]);
   const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
-  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek, pins: input.pins });
+  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek, pins: input.pins, people: input.people });
   const planned = clearPlanned(input.plantings, today).cleared;
   const byHand = clearPlanned(input.plantings, today, true).cleared - planned;
   const { kept, cleared: replaced } = clearPlanned(input.plantings, today, input.fresh);

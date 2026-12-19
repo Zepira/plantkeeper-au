@@ -8,6 +8,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: more vegetables weighed
 
+- **Sweet corn goes in a block of at least eight** so it pollinates, or not at all. And the plan never grows more zucchini (1 for one or two people, 2 for more), cherry tomatoes (1 per two people) or cucumbers (1 per person) than a household can keep up with, unless you asked for them with "Grow it anyway".
 - **Broccoli, sweet corn and cherry tomatoes now have yield figures** (drafts), so the growing summary weighs them like everything else instead of squeezing them in last. Bok choy, celery, chilli and rocket still have none.
 
 ## Unreleased: looking after the store

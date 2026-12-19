@@ -44,6 +44,17 @@ const FALLBACK_AUD = 6;
  * until everything dearer has had its turn, so a small garden isn't spent on what costs little in a shop (rule R5).
  */
 export const CHEAP_AUD = 5;
+/** Grown in a block for pollination, or not at all (rule R14: sweet corn, 8 to 9 plants at the least). */
+export const BLOCK_MIN: Record<string, number> = { 'sweet-corn': 8 };
+/**
+ * Gluts one household can't keep up with, however much they eat (rule R13), unless they asked for more: zucchini
+ * 1 plant for one or two people and 2 for more, cherry tomato 1 per two people, cucumber 1 per person.
+ */
+export const GLUT_CAP: Record<string, (people: number) => number> = {
+  zucchini: n => (n <= 2 ? 1 : 2),
+  'cherry-tomato': n => Math.max(1, Math.ceil(n / 2)),
+  cucumber: n => Math.max(1, n),
+};
 
 export interface ChooseInput {
   estimate: Estimate;
@@ -68,6 +79,8 @@ export interface ChooseInput {
    * map says it's too shady: they know their garden); "never" is left out. Neither changes what the family eats.
    */
   pins?: Record<string, Pin>;
+  /** How many people the plan feeds, for the glut caps (R13). Absent: no caps. */
+  people?: number;
 }
 export type Pin = 'always' | 'never';
 export interface Choice {
@@ -192,6 +205,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
       cap: usefulKg(r, need, keeping, climate, today),
       max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
     };
+    // A glut one household can't keep up with (R13), unless they asked for it.
+    if (GLUT_CAP[r.id] && input.people && pins[r.id] !== 'always') c.max = Math.min(c.max, GLUT_CAP[r.id](input.people));
+    // A block for pollination (R14): room for the block, or none.
+    if (BLOCK_MIN[r.id]) c.max = Math.max(c.max, BLOCK_MIN[r.id]);
     if (isTree(r)) trees.push({ ...c, max: 1 }); else if (potsOnly && !potFor(r)) left.push({ plantId: r.id, why: 'needs the ground' }); else cands.push(c);
   }
 
@@ -215,14 +232,18 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const tendM2 = input.minutesAWeek != null ? input.minutesAWeek / MINUTES_PER_M2_WEEK : Infinity;
   const most = Math.min(growM2 * FILL, tendM2);
   const room = Array.from({ length: QUARTERS }, () => most);
-  const fits = (c: Cand) => c.quarters.every(q => room[q] >= c.m2 - 1e-9);
-  // What they asked for goes in first, one each where it fits; the choosing below may add more.
+  // The next step for a crop: one more, or its whole block the first time (R14).
+  const step = (c: Cand) => (c.k === 0 ? BLOCK_MIN[c.r.id] ?? 1 : 1);
+  const fits = (c: Cand, n = step(c)) => c.quarters.every(q => room[q] >= n * c.m2 - 1e-9);
+  const take = (c: Cand, n = step(c)) => { c.k += n; c.quarters.forEach(q => { room[q] -= n * c.m2; }); };
+  // What a step adds, plant by plant.
+  const gainOf = (c: Cand, n = step(c)) => { let g = 0; const k0 = c.k; for (let i = 0; i < n; i += 1) { g += gain(c); c.k += 1; } c.k = k0; return g; };
+  // What they asked for goes in first, one each (a block where it needs one) where it fits; the choosing below may add more.
   const unknownCand = (r: PlantRecord): Cand => ({ r, need: 0, each: 0, price: null, m2: unitM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 });
   const asked = [...cands.filter(pinned), ...unknown.filter(r => pins[r.id] === 'always' && !isTree(r) && !(potsOnly && !potFor(r))).map(unknownCand)];
   for (const c of asked) {
     if (!c.quarters.length || !fits(c)) continue;
-    c.k = 1;
-    c.quarters.forEach(q => { room[q] -= c.m2; });
+    take(c);
     order.push(c.r.id);
     if (!cands.includes(c)) cands.push(c);
   }
@@ -232,28 +253,30 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   while (open.size) {
     let best: Cand | null = null, bestWorth = 0;
     for (const c of open) {
-      if (c.k >= c.max || !fits(c)) { open.delete(c); continue; }
+      if (c.k + step(c) > c.max || !fits(c)) { open.delete(c); continue; }
       // For the ground and the seasons it holds it.
-      const worth = gain(c) / (c.m2 * (c.quarters.length / QUARTERS));
+      const n = step(c);
+      const worth = gainOf(c, n) / (n * c.m2 * (c.quarters.length / QUARTERS));
       if (worth <= 0) { open.delete(c); continue; }
       if (worth > bestWorth) { best = c; bestWorth = worth; }
     }
     if (!best) break;
-    best.k += 1;
-    best.quarters.forEach(q => { room[q] -= best!.m2; });
-    if (best.k === 1) order.push(best.r.id);
+    const first = best.k === 0;
+    take(best);
+    if (first) order.push(best.r.id);
   }
   }
   // Foods with no yield figure can't be weighed: one (two of an annual) each while there's room, after everything else.
   for (const r of unknown) {
     const had = cands.find(x => x.r.id === r.id);
     // Asked for and already in: up to its share like the rest.
-    if (had) { while (had.k < had.max && fits(had)) { had.k += 1; had.quarters.forEach(q => { room[q] -= had.m2; }); } continue; }
+    if (had) { while (had.k + step(had) <= had.max && fits(had)) take(had); continue; }
     const c = unknownCand(r);
+    if (BLOCK_MIN[r.id]) c.max = Math.max(c.max, BLOCK_MIN[r.id]);
     if (!c.quarters.length) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
     if (isTree(r)) { if (treeSpots > 0) { treeSpots -= 1; c.k = 1; trees.push(c); order.push(r.id); } else left.push({ plantId: r.id, why: 'needs a tree spot' }); continue; }
     if (potsOnly && !potFor(r)) { left.push({ plantId: r.id, why: 'needs the ground' }); continue; }
-    while (c.k < c.max && fits(c)) { c.k += 1; c.quarters.forEach(q => { room[q] -= c.m2; }); }
+    while (c.k + step(c) <= c.max && fits(c)) take(c);
     if (c.k) { cands.push(c); order.push(r.id); } else left.push({ plantId: r.id, why: 'no room' });
   }
 

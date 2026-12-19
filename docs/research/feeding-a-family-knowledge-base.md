@@ -206,8 +206,8 @@ Each is written to be testable. "Need" is the consumption model's figure; "kept"
 - **R10.** Standing crops: plants = weekly need × weeks it holds ÷ yield per plant, one or two sowings.
 - **R11.** Staples: plants = weekly need × the weeks it keeps in this household ÷ yield per plant. Never more than can be stored.
 - **R12.** Glut crops: fresh need over the picking window, plus only what the freezer and jars can take.
-- **R13.** Hard caps unless pinned: zucchini 1 plant for one or two people, 2 for three or more; cherry tomato 1 per two people; cucumber 1 per person.
-- **R14.** Sweet corn is planted in blocks of at least 8–9 for pollination, or not at all.
+- **R13.** Hard caps unless pinned: zucchini 1 plant for one or two people, 2 for three or more; cherry tomato 1 per two people; cucumber 1 per person. *(Built 19 Dec 2026: `choose.ts` GLUT_CAP.)*
+- **R14.** Sweet corn is planted in blocks of at least 8–9 for pollination, or not at all. *(Built 19 Dec 2026: `choose.ts` BLOCK_MIN, 8.)*
 - **R15.** Children count by their share of an adult's serves (the consumption model), not as half an adult.
 - **R16.** A beginner's forecast uses the low yield; harvest logs move it.
 
