@@ -6,6 +6,10 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - **"Not this" and "Grow it anyway":** in your growing summary, any plant we'd grow can be turned down ("Not this": you'd rather buy it, and it stays on what you eat), and anything left out for lack of room or sun can be brought in ("Grow it anyway": it goes in first, wherever it fits, even where the sun map says it's too shady). The summary works itself out again straight away, and both can be undone. Plants you asked for say "You asked for it".
 
+## Unreleased: more vegetables weighed
+
+- **Broccoli, sweet corn and cherry tomatoes now have yield figures** (drafts), so the growing summary weighs them like everything else instead of squeezing them in last. Bok choy, celery, chilli and rocket still have none.
+
 ## Unreleased: looking after the store
 
 - **Jobs for food that keeps:** when onions, garlic or sweet potatoes finish, Home asks you to cure them (how many days, somewhere dry, airy and out of the sun). Then, for onions, garlic, sweet potatoes, pumpkins and potatoes, it reminds you every three weeks to look over the store: eat the small or marked ones first, throw out any going bad, rub sprouts off potatoes, and keep onions and potatoes apart. The reminders stop when the food would normally be eaten or past keeping, and carry on after you've pulled the crop out.
