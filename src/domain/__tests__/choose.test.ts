@@ -153,3 +153,26 @@ describe('what to grow in this space', () => {
     expect(tomato).toBeLessThanOrEqual(2);
   });
 });
+
+describe('their say over the plan (answers.grow)', () => {
+  const small = choose(beds(2));
+  it('leaves out what they said not to grow, and says so', () => {
+    const without = choose(beds(2), { pins: { tomato: 'never' } });
+    expect(small.selected).toContain('tomato');
+    expect(without.selected).not.toContain('tomato');
+    expect(without.left).toContainEqual({ plantId: 'tomato', why: 'you said not this' });
+  });
+  it('puts what they asked for in first, even when it would have had no room', () => {
+    const out = small.left.find(l => l.why === 'no room')!.plantId;
+    const asked = choose(beds(2), { pins: { [out]: 'always' } });
+    expect(asked.selected[0]).toBe(out);
+    expect(asked.counts[out]).toBeGreaterThanOrEqual(1);
+    expect(asked.choices.find(c => c.plantId === out)!.pinned).toBe(true);
+    expect(asked.choices.filter(c => c.plantId !== out).every(c => !c.pinned)).toBe(true);
+  });
+  it('lets them grow a sun lover where the sun map says it is too shady', () => {
+    const shady = choose(beds(2), { bestSunHours: 3 });
+    expect(shady.left).toContainEqual({ plantId: 'tomato', why: 'not enough sun' });
+    expect(choose(beds(2), { bestSunHours: 3, pins: { tomato: 'always' } }).selected).toContain('tomato');
+  });
+});

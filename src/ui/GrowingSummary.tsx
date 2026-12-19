@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { PRIORITY, type Priority } from '../domain/answers';
+import type { LeftWhy, Pin } from '../domain/choose';
 import type { KeepWay } from '../domain/keeping';
 import type { GrowingSummary as Summary } from '../domain/summary';
 import { Chart } from './FeedFamily';
@@ -30,7 +31,7 @@ function whyWords(c: Choice): string {
     'eaten a lot': 'You eat a lot of it.',
     'good use': 'Good use of the ground for what you eat.',
   };
-  return why[c.why] + (c.cheap ? ' Cheap to buy, so it came after the rest.' : '');
+  return (c.pinned ? 'You asked for it. ' : '') + why[c.why] + (c.cheap && !c.pinned ? ' Cheap to buy, so it came after the rest.' : '');
 }
 
 const WEEKS_A_MONTH = 52 / 12;
@@ -56,6 +57,7 @@ function keepWords(ways: KeepWay[]): string {
   return ' Keeps: ' + ways.map(w => HOW[w.how](w) + (w.has ? '' : ' (you don\'t do this yet)')).join('; ') + '.';
 }
 const WHY: Record<Summary['chosen']['left'][number]['why'], string> = {
+  'you said not this': 'You\'d rather buy these',
   'no room': 'No room this year',
   'needs a tree spot': 'Trees: add a fruit tree spot on the map',
   'needs the ground': 'Need a bed, not a pot',
@@ -80,6 +82,8 @@ export function GrowingSummary(props: {
   planned?: { plantings: number; onGrow: () => void; onUndo: () => void };
   /** What the same garden could give if the household kept food every way it can; absent when they already do. */
   onKeepMore?: () => { vegShare: number; worthAud: number } | null;
+  /** Their say: always grow a plant, never, or back to our choice (null). The summary is worked out again. */
+  onPin: (plantId: string, pin: Pin | null) => void;
 }) {
   const s = props.summary;
   const [asking, setAsking] = useState(false);
@@ -101,7 +105,13 @@ export function GrowingSummary(props: {
   const pct = (x: number) => Math.round(x * 100);
   const worth = s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
   const left = (Object.keys(WHY) as (keyof typeof WHY)[])
-    .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => props.nameOf(l.plantId))] as const).filter(([, ids]) => ids.length);
+    .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => l.plantId)] as const).filter(([, ids]) => ids.length);
+  // Left out for a reason they can overrule: room (something else goes instead), sun (they know their garden), or their own "not this".
+  const OVERRULE: Partial<Record<LeftWhy, { label: (name: string) => string; pin: Pin | null }>> = {
+    'no room': { label: n => `Grow ${n.toLowerCase()} anyway`, pin: 'always' },
+    'not enough sun': { label: n => `Grow ${n.toLowerCase()} anyway`, pin: 'always' },
+    'you said not this': { label: n => `Grow ${n.toLowerCase()} again`, pin: null },
+  };
   const plan = () => (s.replaced || s.byHand ? setAsking(true) : props.onPlan());
   // Over the page, so it shows wherever the page is scrolled to.
   const confirm = asking ? (
@@ -168,6 +178,13 @@ export function GrowingSummary(props: {
               </Text>
             </View>
             <Text style={text.small}>{whyWords(c)}{keepWords(s.keeps[c.plantId] ?? [])}</Text>
+            {!props.planned && (
+              <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+                {c.pinned
+                  ? <Chip label="Let us choose" on={false} onPress={() => props.onPin(c.plantId, null)} />
+                  : <Chip label="Not this" on={false} onPress={() => props.onPin(c.plantId, 'never')} />}
+              </View>
+            )}
           </View>
         ))}
         {!s.chosen.choices.length && <Text style={text.muted}>Nothing you eat can go in this space right now.</Text>}
@@ -176,12 +193,18 @@ export function GrowingSummary(props: {
       {left.length > 0 && (
         <Card>
           <Text style={text.h2} accessibilityRole="header">Left out, and why</Text>
-          {left.map(([why, names]) => (
-            <View key={why} style={{ gap: 2 }}>
+          {left.map(([why, ids]) => (
+            <View key={why} style={{ gap: 4 }}>
               <Text style={text.strong}>{WHY[why]}</Text>
-              <Text style={text.body}>{names.join(', ')}.</Text>
+              {(props.planned || !OVERRULE[why]) && <Text style={text.body}>{ids.map(props.nameOf).join(', ')}.</Text>}
+              {!props.planned && OVERRULE[why] && (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                  {ids.map(id => <Chip key={id} label={OVERRULE[why]!.label(props.nameOf(id))} on={false} onPress={() => props.onPin(id, OVERRULE[why]!.pin)} />)}
+                </View>
+              )}
             </View>
           ))}
+          {left.some(([why]) => why === 'not enough sun') && !props.planned && <Text style={text.small}>The sun map can be wrong: if you know a spot gets more sun than it shows, grow it anyway.</Text>}
           {props.priority === 'money' && <Text style={text.small}>Cheap, bulky foods (potatoes, onions, carrots, pumpkin) wait until everything dearer has its place: they cost little to buy and take a lot of ground. Choose "Grow the most food" above to bring them in.</Text>}
         </Card>
       )}

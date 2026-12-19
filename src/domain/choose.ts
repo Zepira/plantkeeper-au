@@ -63,7 +63,13 @@ export interface ChooseInput {
   bestSunHours?: number;
   /** Minutes a week the household has for the garden. Given, the plan stays within the ground that much time can tend (R33). */
   minutesAWeek?: number;
+  /**
+   * The household's say (answers.grow): "always" goes in first, at least one, wherever it fits (even where the sun
+   * map says it's too shady: they know their garden); "never" is left out. Neither changes what the family eats.
+   */
+  pins?: Record<string, Pin>;
 }
+export type Pin = 'always' | 'never';
 export interface Choice {
   plantId: string;
   count: number;
@@ -81,6 +87,8 @@ export interface Choice {
   why: Why;
   /** A$ a kg in a shop, when known. */
   audPerKg: number | null;
+  /** The household asked for it ("always grow"). */
+  pinned: boolean;
 }
 
 /**
@@ -97,7 +105,7 @@ export interface Chosen {
   counts: Record<string, number>;
   choices: Choice[];
   /** Foods the family eats that aren't in the plan, and why. */
-  left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' | 'not enough sun' }[];
+  left: { plantId: string; why: LeftWhy }[];
   /** Growing area counted, m². */
   growM2: number;
   /** Ground in use in the busiest season, m², and about how many minutes a week that takes. */
@@ -106,6 +114,8 @@ export interface Chosen {
   /** The plan stopped at the time the household has, with ground to spare. */
   timeLimited: boolean;
 }
+
+export type LeftWhy = 'you said not this' | 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' | 'not enough sun';
 
 const isTree = (r: PlantRecord) => r.identity.kind === 'fruit tree' || r.permaculture.layer === 'canopy' || r.permaculture.layer === 'sub-canopy';
 const QUARTERS = 4, QUARTER_WEEKS = 13;
@@ -153,6 +163,8 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const whyOf = (c: Cand): Why => (c.r.identity.kind === 'herb' ? 'herb' : (c.price ?? 0) >= DEAR_AUD ? 'dear' : (c.rounds ?? 1) >= QUICK_ROUNDS ? 'quick'
     : c.r.kitchen.job === 'staple' ? 'keeper' : c.need >= A_LOT_KG ? 'eaten a lot' : 'good use');
   const moneyFirst = goal.money > goal.food;
+  const pins = input.pins ?? {};
+  const pinned = (c: Cand) => pins[c.r.id] === 'always';
   const left: Chosen['left'] = [];
   const cands: Cand[] = [];
   const trees: Cand[] = [];
@@ -160,9 +172,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   for (const f of estimate.foods) {
     const r = records[f.id];
     if (!r) continue;
+    if (pins[r.id] === 'never') { left.push({ plantId: r.id, why: 'you said not this' }); continue; }
     const start = nextStart(r, climate, today);
     if (!start) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
-    if (input.bestSunHours != null && r.site.sun !== 'shade-tolerant' && r.site.sunHoursMin > input.bestSunHours) { left.push({ plantId: r.id, why: 'not enough sun' }); continue; }
+    if (input.bestSunHours != null && r.site.sun !== 'shade-tolerant' && r.site.sunHoursMin > input.bestSunHours && pins[r.id] !== 'always') { left.push({ plantId: r.id, why: 'not enough sun' }); continue; }
     const need = f.kgPerYear.typical;
     const herb = r.identity.kind === 'herb';
     const perUnit = kgPerUnit(r);
@@ -194,7 +207,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
 
   // Trees go in tree spots only, best first; a raised bed is never given to a tree.
   const order: string[] = [];
-  for (const t of trees.sort((a, b) => gain(b) - gain(a))) {
+  for (const t of trees.sort((a, b) => Number(pinned(b)) - Number(pinned(a)) || gain(b) - gain(a))) {
     if (treeSpots > 0) { t.k = 1; treeSpots -= 1; order.push(t.r.id); } else left.push({ plantId: t.r.id, why: 'needs a tree spot' });
   }
 
@@ -203,6 +216,16 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const most = Math.min(growM2 * FILL, tendM2);
   const room = Array.from({ length: QUARTERS }, () => most);
   const fits = (c: Cand) => c.quarters.every(q => room[q] >= c.m2 - 1e-9);
+  // What they asked for goes in first, one each where it fits; the choosing below may add more.
+  const unknownCand = (r: PlantRecord): Cand => ({ r, need: 0, each: 0, price: null, m2: unitM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 });
+  const asked = [...cands.filter(pinned), ...unknown.filter(r => pins[r.id] === 'always' && !isTree(r) && !(potsOnly && !potFor(r))).map(unknownCand)];
+  for (const c of asked) {
+    if (!c.quarters.length || !fits(c)) continue;
+    c.k = 1;
+    c.quarters.forEach(q => { room[q] -= c.m2; });
+    order.push(c.r.id);
+    if (!cands.includes(c)) cands.push(c);
+  }
   // Dearer foods first; then, with what room is left, the ones that are cheap to buy.
   for (const turn of [false, true]) {
   const open = new Set(cands.filter(c => !!c.cheap === turn));
@@ -223,7 +246,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   }
   // Foods with no yield figure can't be weighed: one (two of an annual) each while there's room, after everything else.
   for (const r of unknown) {
-    const c: Cand = { r, need: 0, each: 0, price: null, m2: unitM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 };
+    const had = cands.find(x => x.r.id === r.id);
+    // Asked for and already in: up to its share like the rest.
+    if (had) { while (had.k < had.max && fits(had)) { had.k += 1; had.quarters.forEach(q => { room[q] -= had.m2; }); } continue; }
+    const c = unknownCand(r);
     if (!c.quarters.length) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
     if (isTree(r)) { if (treeSpots > 0) { treeSpots -= 1; c.k = 1; trees.push(c); order.push(r.id); } else left.push({ plantId: r.id, why: 'needs a tree spot' }); continue; }
     if (potsOnly && !potFor(r)) { left.push({ plantId: r.id, why: 'needs the ground' }); continue; }
@@ -237,7 +263,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const choices: Choice[] = order.map(id => {
     const c = byId.get(id)!;
     const useful = Math.min(c.cap, c.k * c.each);
-    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap, why: whyOf(c), audPerKg: c.price == null ? null : Math.round(c.price * 10) / 10 };
+    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap, why: whyOf(c), audPerKg: c.price == null ? null : Math.round(c.price * 10) / 10, pinned: pinned(c) };
   });
   const busiestM2 = most === 0 ? 0 : most - Math.min(...room);
   return {
