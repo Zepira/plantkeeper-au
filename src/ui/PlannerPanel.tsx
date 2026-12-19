@@ -44,11 +44,12 @@ export function PlannerPanel(props: {
   catalogue: PlantRecord[]; onAdd: (id: string) => void;
   inGarden: MonthPlanting[]; onPlanted: (id: string, planted: boolean) => void;
   toPick: PlantRecord[]; inFlower: PlantRecord[];
-  onFill: () => void; onPlanYear?: () => void; toast?: React.ReactNode; drag: PanelDrag;
+  /** Fill my garden adds what's still to place; Plan it for me opens the growing summary (ADR 0016). */
+  onFill: () => void; onPlanIt?: () => void; toast?: React.ReactNode; drag: PanelDrag;
   /** Plan health: crops grown past what the family eats or keeps, with about how many would do. */
   tooMuch?: { plantId: string; name: string; spareKg: number; have: number; enough: number }[];
   onSetCount2?: (id: string, n: number) => void;
-  /** After Fill my garden or Plan my year: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
+  /** After Fill my garden: what didn't fit, with a new bed sized for it, or a pot garden to draw. */
   shortfall?: { words: string[]; bed: { widthCm: number; lengthCm: number } | null; onAddBed: () => void; onPotGarden: () => void; onDismiss: () => void };
 }) {
   const toPlace = props.rows.filter(r => r.left > 0);
@@ -99,17 +100,17 @@ export function PlannerPanel(props: {
         </View>
       )}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 6, paddingBottom: 8 }}>
-        {(toPlace.length > 0 || props.onPlanYear) && (
+        {(toPlace.length > 0 || props.onPlanIt) && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 4 }}>
             {toPlace.length > 0 && (
               <Pressable onPress={props.onFill} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 14, backgroundColor: T.goSoft }]}>
                 <MagicWand size={18} color={T.green} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.green }}>Fill my garden</Text>
               </Pressable>
             )}
-            {props.onPlanYear && props.rows.length > 0 && (
-              <Pressable onPress={props.onPlanYear} accessibilityRole="button" accessibilityLabel="Plan my year: plan the next four seasons again from scratch"
+            {props.onPlanIt && (
+              <Pressable onPress={props.onPlanIt} accessibilityRole="button" accessibilityLabel="Plan it for me: see what this garden could give, then plan the whole year"
                 style={[chip, { height: 44, paddingHorizontal: 14, backgroundColor: T.green }]}>
-                <CalendarBlank size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan my year</Text>
+                <CalendarBlank size={18} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan it for me</Text>
               </Pressable>
             )}
           </View>

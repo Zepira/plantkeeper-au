@@ -440,9 +440,10 @@ export default function App() {
   })), []);
   const placeGaps = useMemo(() => (familyPicture ? gapExtras(familyPicture, recordsById) : undefined), [familyPicture, recordsById]);
   const stagger = plan.stagger !== false;
-  // Confirming the plan turns on its sowing and planting jobs on Home (ADR 0013); Plan my year's new plan turns them off again.
+  // Confirming the plan turns on its sowing and planting jobs on Home (ADR 0013); Plan it for me's new plan turns them off again.
   const confirmPlan = useCallback(() => { if (current) saveGarden({ ...current, confirmedOn: todayISO() }); }, [current, saveGarden]);
-  const placeReplan = useCallback(() => { if (current?.confirmedOn) saveGarden({ ...current, confirmedOn: undefined }); }, [current, saveGarden]);
+  // Plan it for me, from Grow's planner: the growing summary (ADR 0016), which shows what the garden could give first.
+  const placePlanIt = useCallback(() => { setSeenSummary(true); setPlan(p => ({ ...p, view: 'summary', mapPlant: false })); }, []);
   // Even it out (Feed my family): ideas worked out on demand; doing one changes the plantings and the plan's counts,
   // and Undo puts both back.
   const findIdeas = useCallback((): Idea[] => (family && climate && current && plantings?.gardenId === current.id ? evenItOut({
@@ -464,8 +465,8 @@ export default function App() {
   }, [evenUndo, changePlantings]);
   const mapPlace = useMemo(() => (climate && currentId && plantings?.gardenId === currentId ? {
     input: { plantings: gardenPlantings, records: recordsById, climate, household: answers, stagger },
-    wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow, onReplan: placeReplan,
-  } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow, placeReplan]);
+    wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow, onPlanIt: placePlanIt,
+  } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow, placePlanIt]);
   const jobs = useMemo(() => (current && climate && gardenExtras
     ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
     : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);

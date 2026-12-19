@@ -12,7 +12,7 @@ _Corrected 19 Dec 2026. The first draft of this section described a checkout 31 
 - **Sized by job:** staples to how long they keep in this house, gluts to the fresh weeks plus what's frozen or bottled, standing crops to their weeks in the ground. Nothing is proposed past what can be eaten or kept.
 - **A cap with a reason:** "About 21 kg more zucchini than you'll eat or keep. Grow 3 instead of 6", with one tap to set it.
 - **Auto-calculate everything:** the plan's counts sized from the family on each save.
-- **Plan my year:** fills the beds for four seasons, then any month still short; balanced filling aimed at the family's gaps; crops in blocks of rows.
+- **The year engine** (`planYear.ts`): fills the beds for four seasons, then any month still short; crops in blocks of rows. Since 19 Dec it runs behind "Plan it for me" on the counts the chooser sets; Grow's old "Plan my year" button is gone.
 - **Even it out:** tries a few changes and shows the ones that feed the family through more of the year, with the chart before and after.
 - **Amounts per food** in place of ticks (ADR 0016).
 
