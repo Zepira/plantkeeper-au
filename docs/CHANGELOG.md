@@ -5,6 +5,9 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 ## Unreleased: harvests counted once
 
 - **Fixed: Feed my family counted most harvests three times.** A tomato plant expected to give about 7 kg was adding about 20 kg to the year, and the same for every crop that is picked for one season and pulled (capsicum, zucchini, lettuce, beans and the rest). So the chart showed big gluts that weren't real, "more than you'll eat or keep" warnings came too early, and "your garden covers" read about three times too high for those crops. Each harvest is now counted once. Expect your cover to read lower than before, and to be closer to the truth. Fruit trees and other perennials were not affected.
+- **Undo for Plan it for me:** after planning, the summary says how many plantings went in and offers Undo, which puts everything back as it was.
+- **The summary knows your sun:** a crop that needs more sun than your sunniest bed gets isn't planned, and the summary says which were left out for that.
+- **What if you kept more?** A card on the summary works out what the same garden would cover with a cool store, a spare fridge, a chest freezer and bottling or drying, and says so plainly when it's space, not storage, that limits your garden.
 - Plans made by "Plan it for me" count whole crops a year for each plant (two lots of tomatoes end to end in Melbourne, not 1.8 of one), so the counts match what the year gives more closely.
 
 ## Unreleased: your growing summary, and Plan it for me

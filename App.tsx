@@ -24,14 +24,14 @@ import { feedMyFamily, feedbackDue, gapExtras, tooMuch } from './src/domain/fami
 import { DEFAULT_GARDEN, fill, gardenOf } from './src/domain/garden';
 import { type Area, type Garden, KIND_WORD, areaM2, gardenFromPlan, isPlanting, layoutInputFor, newId, quickBeds } from './src/domain/gardenMap';
 import { journey } from './src/domain/journey';
-import { growingSummary } from './src/domain/summary';
+import { type SummaryInput, growingSummary, withMostKeeping } from './src/domain/summary';
 import { GrowingSummary } from './src/ui/GrowingSummary';
 import { type JournalEntry, makeEntry } from './src/domain/journal';
 import { type Planting, footprints, heightOf, inGround, inGroundOn, overlapsInTime } from './src/domain/plantings';
 import { plantedByJob } from './src/domain/planner';
 import { stageOn } from './src/domain/picture';
 import { toPlace } from './src/domain/placing';
-import { plantedCasters } from './src/domain/shade';
+import { areaSun, plantedCasters } from './src/domain/shade';
 import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleStates, tick, todayList, untick } from './src/domain/today';
 import { recommendStarters } from './src/domain/recommend';
 import type { PlantRecord } from './src/domain/schema';
@@ -609,10 +609,18 @@ export default function App() {
 
   // The growing summary (ADR 0016): a dry run of the plan for this garden, worked out only while its page is open.
   const summaryOpen = plan.view === 'summary';
-  const summary = useMemo(() => (summaryOpen && climate && current && plantingAreas.length ? growingSummary({
-    estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
-    today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)],
-  }) : null), [summaryOpen, climate, current, plantingAreas.length, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices]);
+  const summaryInput = useMemo<SummaryInput | null>(() => {
+    if (!summaryOpen || !climate || !current || !plantingAreas.length) return null;
+    // The sun each place to plant gets (the sun map's estimate), so shaded beds aren't planned as sunny.
+    const sun = Object.fromEntries(plantingAreas.flatMap(a => { const e = areaSun(a, current, climate.lat, casters); return e ? [[a.id, e] as const] : []; }));
+    return {
+      estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
+      today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)], sun,
+    };
+  }, [summaryOpen, climate, current, plantingAreas, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
+  const summary = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);
+  // Plan it for me can be taken back while its page stays open.
+  const [planUndo, setPlanUndo] = useState<{ garden: Garden; plantings: Planting[]; selected: string[]; counts: Record<string, number>; added: number } | null>(null);
   if (fontsLoaded && ready && firebaseReady && !user) {
     return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></View>;
   }
@@ -662,15 +670,23 @@ export default function App() {
   );
   const planFromSummary = () => {
     if (!summary || !current) return;
+    setPlanUndo({ garden: current, plantings: gardenPlantings, selected: plan.selected, counts: plan.counts, added: summary.plantings.length });
     const foods = new Set(family.estimate.foods.map(f => f.id));
     // Plants in the plan that aren't foods (flowers) stay; the foods are the ones chosen for this space, best first.
     setPlan(p => {
       const keep = p.selected.filter(id => !foods.has(id));
-      return { ...p, selected: [...keep, ...summary.selected], counts: { ...Object.fromEntries(keep.filter(id => p.counts[id] != null).map(id => [id, p.counts[id]])), ...summary.counts }, view: 'plan' };
+      return { ...p, selected: [...keep, ...summary.selected], counts: { ...Object.fromEntries(keep.filter(id => p.counts[id] != null).map(id => [id, p.counts[id]])), ...summary.counts } };
     });
     // A new plan isn't confirmed yet (Home asks), and any pots it needs join the garden.
     if (summary.pots.length || current.confirmedOn) saveGarden({ ...current, confirmedOn: undefined, areas: { ...current.areas, ...Object.fromEntries(summary.pots.map(a => [a.id, a])) } });
     changePlantings(current.id, summary.plantings);
+  };
+  const undoPlanFromSummary = () => {
+    if (!planUndo) return;
+    saveGarden(planUndo.garden);
+    changePlantings(planUndo.garden.id, planUndo.plantings);
+    setPlan(p => ({ ...p, selected: planUndo.selected, counts: planUndo.counts }));
+    setPlanUndo(null);
   };
   // Getting started (ADR 0016): the four steps, what's done and what's next.
   const steps = journey({
@@ -710,7 +726,9 @@ export default function App() {
       screen = <GrowingSummary summary={summary} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
         priority={priorityOf(answers)} onPriority={priority => setAnswers({ priority })}
         about={`${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
-        onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary} />;
+        onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary}
+        planned={planUndo && current && planUndo.garden.id === current.id ? { plantings: planUndo.added, onGrow: () => { setPlanUndo(null); go('plan'); }, onUndo: undoPlanFromSummary } : undefined}
+        onKeepMore={summaryInput ? () => { const m = withMostKeeping(summaryInput); return m ? { vegShare: answers.experience === 'none' ? m.veg.low : m.veg.typical, worthAud: m.worthAud } : null; } : undefined} />;
       break;
     case 'doors':
       screen = <GettingStartedPage onLater={() => go('start')}>{gettingStarted}</GettingStartedPage>;

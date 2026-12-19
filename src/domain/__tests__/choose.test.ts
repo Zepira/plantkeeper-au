@@ -104,6 +104,16 @@ describe('what to grow in this space', () => {
     const first = choose(beds(8), { beginner: true }), old = choose(beds(8), { beginner: false });
     expect(first.counts.tomato).toBeGreaterThanOrEqual(old.counts.tomato);
   });
+  it('leaves out what needs more sun than the sunniest bed gets, but never a shade-tolerant crop (R29)', () => {
+    const shady = choose(beds(3), { bestSunHours: 4 });
+    expect(shady.selected).not.toContain('tomato');
+    expect(shady.left.filter(l => l.why === 'not enough sun').map(l => l.plantId)).toEqual(expect.arrayContaining(['tomato', 'capsicum']));
+    expect(shady.selected.length).toBeGreaterThan(0);
+    for (const id of shady.selected) expect(records[id].site.sun === 'shade-tolerant' || records[id].site.sunHoursMin <= 4).toBe(true);
+    // In full sun, or with no sun map, nothing is held back for sun.
+    expect(choose(beds(3), { bestSunHours: 9 }).left.some(l => l.why === 'not enough sun')).toBe(false);
+    expect(small.left.some(l => l.why === 'not enough sun')).toBe(false);
+  });
   it('gives the same answer twice, and nothing for an empty garden', () => {
     expect(choose(beds(2))).toEqual(small);
     expect(choose([]).selected).toEqual([]);

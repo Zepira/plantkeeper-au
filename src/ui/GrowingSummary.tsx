@@ -21,6 +21,7 @@ const WHY: Record<Summary['chosen']['left'][number]['why'], string> = {
   'needs a tree spot': 'Trees: add a fruit tree spot on the map',
   'needs the ground': 'Need a bed, not a pot',
   'not this climate': 'Don\'t grow in your climate',
+  'not enough sun': 'Need more sun than your sunniest bed gets',
 };
 
 export function GrowingSummary(props: {
@@ -35,9 +36,17 @@ export function GrowingSummary(props: {
   onBack: () => void; backLabel?: string; onEat: () => void; onGarden: () => void;
   /** Put the plan in: the plants, how many, and the year's plantings. */
   onPlan: () => void;
+  /** Set once the plan has been put in this visit: how many plantings, opening Grow, and taking it back. */
+  planned?: { plantings: number; onGrow: () => void; onUndo: () => void };
+  /** What the same garden could give if the household kept food every way it can; absent when they already do. */
+  onKeepMore?: () => { vegShare: number; worthAud: number } | null;
 }) {
   const s = props.summary;
   const [asking, setAsking] = useState(false);
+  // The what-if belongs to the plan it was worked out for: a changed plan (another goal, other answers) drops it.
+  const [worked, setWorked] = useState<{ of: Summary | null; value: { vegShare: number; worthAud: number } | 'same' } | null>(null);
+  const more = worked && worked.of === s ? worked.value : null;
+  const setMore = (value: { vegShare: number; worthAud: number } | 'same') => setWorked({ of: s, value });
   if (!s) {
     return (
       <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}>
@@ -56,7 +65,17 @@ export function GrowingSummary(props: {
   const plan = () => (s.replaced ? setAsking(true) : props.onPlan());
   return (
     <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}
-      footer={<Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
+      footer={props.planned ? <Button label="See it in Grow" onPress={props.planned.onGrow} /> : <Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
+      {props.planned && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Your year is planned</Text>
+          <Text style={text.body}>{props.planned.plantings} plantings are in your beds as planned (not planted). Tick each one in Grow as it goes in.</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            <View style={{ flex: 1, minWidth: 160 }}><Button label="See it in Grow" onPress={props.planned.onGrow} /></View>
+            <View style={{ flex: 1, minWidth: 160 }}><Button kind="quiet" label="Undo" onPress={props.planned.onUndo} /></View>
+          </View>
+        </Card>
+      )}
       <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
       <Text style={text.muted}>{props.about}. {s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give in an ordinary year.</Text>
       <Unverified note="yields and prices are drafts" />
@@ -109,6 +128,20 @@ export function GrowingSummary(props: {
         </Card>
       )}
 
+      {props.onKeepMore && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">What if you kept more?</Text>
+          <Text style={text.small}>A garden gives most of its food in a few months. How much of it you eat depends on what you can store, freeze, bottle or dry.</Text>
+          {more === null && <Button kind="quiet" label="Work it out" onPress={() => { const r = props.onKeepMore!(); setMore(r && r.vegShare > (props.beginner ? s.veg.low : s.veg.typical) + 0.015 ? r : 'same'); }} />}
+          {more === 'same' && <Text style={text.body}>Keeping more wouldn't change much for this garden: it's the space, not the storage, that limits it.</Text>}
+          {more && more !== 'same' && (
+            <>
+              <Text style={text.body}>With a cool store, a spare fridge, a chest freezer and bottling or drying, this garden could cover <Text style={text.strong}>about {pct(more.vegShare)}%</Text> of your vegetables (now {pct(props.beginner ? s.veg.low : s.veg.typical)}%), worth about ${Math.round(more.worthAud / 10) * 10} a year.</Text>
+              <Button kind="quiet" label="Change how we keep food" onPress={props.onEat} />
+            </>
+          )}
+        </Card>
+      )}
       {s.spareKg > 5 && <Text style={text.small}>About {kg(s.spareKg)} kg would be more than you'd eat or keep in a good year: some to share. Plans allow a little over for sowings that fail.</Text>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change what we eat" onPress={props.onEat} /></View>

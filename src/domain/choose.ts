@@ -51,6 +51,11 @@ export interface ChooseInput {
   prices?: Prices;
   goal?: Goal;
   beginner?: boolean;
+  /**
+   * Hours of direct sun a day, in summer, in the sunniest place to plant (from the sun map). Given, a crop that needs
+   * more than that isn't chosen (rule R29); shade-tolerant crops are never held back.
+   */
+  bestSunHours?: number;
 }
 export interface Choice {
   plantId: string;
@@ -72,7 +77,7 @@ export interface Chosen {
   counts: Record<string, number>;
   choices: Choice[];
   /** Foods the family eats that aren't in the plan, and why. */
-  left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' }[];
+  left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' | 'not enough sun' }[];
   /** Growing area counted, m². */
   growM2: number;
 }
@@ -130,6 +135,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     if (!r) continue;
     const start = nextStart(r, climate, today);
     if (!start) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
+    if (input.bestSunHours != null && r.site.sun !== 'shade-tolerant' && r.site.sunHoursMin > input.bestSunHours) { left.push({ plantId: r.id, why: 'not enough sun' }); continue; }
     const need = f.kgPerYear.typical;
     const herb = r.identity.kind === 'herb';
     const perUnit = kgPerUnit(r);

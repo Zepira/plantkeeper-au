@@ -51,6 +51,8 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 - **They can change things from here:** "Change what we eat" and "Change the garden"; the page works itself out again on return.
 - **Tuned 19 Dec 2026, after the first runs:** foods that are cheap to buy (under A$5 a kg: potatoes, onions, carrots, pumpkin) wait until every dearer food has had its turn, whenever the goal leans to money; a first-year gardener is planned on the low yield; counts say "patches" where a crop is sown several to a square. The summary stays reachable from Feed my family once a plan exists.
 - **What matters most** (built 19 Dec 2026, Alana's call): a new question, "Save the most money", "Grow the most food" or "A balance of both", in the welcome (after the goals), in Settings, and as a switch at the top of the summary, which works itself out again when it's changed. Money weighs shop value 0.8 to kilos 0.2 and makes cheap foods wait; food is the reverse, with nothing held back; a balance is 0.5 each, with nothing held back. Until a person chooses, it is read from their goals: "save money" alone is money, "feed the family" alone is food, otherwise a balance. Stored as `answers.priority`.
+- **Sun** (built 19 Dec 2026): the dry run uses the sun map's estimate for each place to plant. A crop that needs more sun than the sunniest bed gets in summer isn't chosen (shade-tolerant crops are never held back), it's listed under "Need more sun than your sunniest bed gets", and the placing puts each crop in a bed that suits it.
+- **What if you kept more?** (built 19 Dec 2026): a card works out, on request, what the same garden would cover with a cool store, a spare fridge, a chest freezer and bottling or drying. Where that changes little it says so: "it's the space, not the storage, that limits it".
 - **Not built yet:** time a week, and pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
 - **Open (answered by building it):** "the growing summary graph we already have" was read as the Feed my family year chart.
 
@@ -59,7 +61,8 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 - **One button** on the summary page puts in exactly what the summary showed: the plan's plants and counts, the year's plantings as planned (not planted), and any pots it needs. It opens Grow on the result. The garden's plan is marked unconfirmed, so Home asks before giving jobs.
 - **It never changes anything without being asked**, and never touches a plant that is in the ground, ticked planted or placed by hand. If plantings that are only planned would be replaced, it says how many and asks first.
 - Plants in the plan that aren't foods (flowers) stay.
-- **Not done:** Fill my garden, Plan my year, Fill my beds and Make my garden are still there beside it; they come out once this has been lived with. No Undo on the button itself (Plan my year again, or the planner's own Undo, after). Reasons per plant and "Re-plan around my changes" wait for the planner's score.
+- **Undo** (built 19 Dec 2026): after planning, the page stays, says how many plantings went in, and offers "See it in Grow" and "Undo", which puts back the plantings, the plan's plants and counts, and the garden as they were. It is offered until the person leaves for Grow.
+- **Not done:** Fill my garden, Plan my year, Fill my beds and Make my garden are still there beside it; they come out once this has been lived with. Reasons per plant and "Re-plan around my changes" wait for the planner's score.
 
 ## Order of work
 

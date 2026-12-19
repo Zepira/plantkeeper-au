@@ -93,7 +93,9 @@ export const verdictOf = (coveredKg: number, needKg: number): Verdict => {
 export function growingSummary(input: SummaryInput): GrowingSummary {
   const { estimate, garden, records, climate, household, today, keeping } = input;
   const areas = Object.values(garden.areas);
-  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none' });
+  // The sunniest place to plant, in summer, when the sun map has been worked out.
+  const sunny = input.sun ? Math.max(0, ...areas.filter(a => input.sun![a.id]).map(a => input.sun![a.id].summer)) : undefined;
+  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny });
   const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
   const year = planYear(
     { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun },
@@ -111,4 +113,19 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
     added: year.plantings.length - kept.length, replaced,
   };
+}
+
+/** Every way of keeping food the app knows: a cool store, a spare fridge, a chest freezer, and freezing, bottling and drying. */
+export const MOST_KEEPING: Keeping = { coolSpot: 'plenty', fridge: 'a spare fridge', freezer: 'a chest freezer', putBy: ['freeze', 'bottle', 'dry'], share: true };
+
+/**
+ * What the same garden could give if the household kept food every way it can: the plan is chosen and laid out
+ * again for that, since more can then be grown usefully. Null when they already do. For "what if we kept more?".
+ */
+export function withMostKeeping(input: SummaryInput): Pick<GrowingSummary, 'veg' | 'fruit' | 'spareKg'> & { worthAud: number } | null {
+  const k = input.keeping;
+  const already = k.coolSpot === MOST_KEEPING.coolSpot && k.fridge === MOST_KEEPING.fridge && k.freezer === MOST_KEEPING.freezer && MOST_KEEPING.putBy.every(x => k.putBy.includes(x));
+  if (already) return null;
+  const s = growingSummary({ ...input, keeping: { ...MOST_KEEPING, share: k.share } });
+  return { veg: s.veg, fruit: s.fruit, spareKg: s.spareKg, worthAud: s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0) };
 }

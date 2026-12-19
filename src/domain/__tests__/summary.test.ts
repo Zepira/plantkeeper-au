@@ -7,7 +7,7 @@ import { estimateConsumption } from '../consumption';
 import { quickBeds } from '../gardenMap';
 import { footprints, gapBetween, inGround, overlapsInTime } from '../plantings';
 import { GOAL } from '../choose';
-import { growingSummary, verdictOf, whereOf } from '../summary';
+import { MOST_KEEPING, growingSummary, verdictOf, whereOf, withMostKeeping } from '../summary';
 import { climateOf } from './climates';
 
 const MELB = climateOf('3000');
@@ -86,5 +86,21 @@ describe('the growing summary (ADR 0016)', () => {
     const worth = (s: typeof money) => s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
     expect(worth(money)).toBeGreaterThan(worth(food));
     expect(food.veg.typical).toBeGreaterThan(money.veg.typical);
+  });
+  it('uses the sun map: a garden of shaded beds is not planned with tomatoes', () => {
+    const g = garden(3);
+    const sun = Object.fromEntries(Object.keys(g.areas).map(id => [id, { summer: 4, spring: 3, winter: 2 }]));
+    const shady = growingSummary({ estimate, garden: g, plantings: [], records, climate: MELB, household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}), sun });
+    expect(shady.selected).not.toContain('tomato');
+    expect(shady.chosen.left.some(l => l.why === 'not enough sun')).toBe(true);
+    expect(shady.plantings.some(p => p.plantId === 'tomato')).toBe(false);
+  });
+  it('says what keeping more food would give, and nothing when they already keep it every way', () => {
+    const input = { estimate, garden: garden(12), plantings: [], records, climate: MELB, household: { experience: 'some' as const, pets: [], children: false }, today, keeping: Keeping.parse({}) };
+    const now = growingSummary(input), more = withMostKeeping(input)!;
+    // Never worse; for a garden that is short of space, not storage, it is the same.
+    expect(more.veg.typical).toBeGreaterThanOrEqual(now.veg.typical);
+    expect(more.worthAud).toBeGreaterThan(0);
+    expect(withMostKeeping({ ...input, keeping: MOST_KEEPING })).toBeNull();
   });
 });
