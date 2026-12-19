@@ -8,7 +8,8 @@ import { quickBeds } from '../gardenMap';
 import { potFor, quickPotGarden } from '../pots';
 import { footprints, gapBetween, inGround, overlapsInTime } from '../plantings';
 import { GOAL } from '../choose';
-import { MOST_KEEPING, growingSummary, verdictOf, whereOf, withMostKeeping } from '../summary';
+import { toDay } from '../dates';
+import { MOST_KEEPING, growingSummary, littleAndOften, sowLittleAndOften, verdictOf, whereOf, withMostKeeping } from '../summary';
 import { climateOf } from './climates';
 
 const MELB = climateOf('3000');
@@ -124,5 +125,41 @@ describe('the growing summary (ADR 0016)', () => {
     });
     expect(noSun.chosen.left.some(l => l.why === 'not enough sun')).toBe(false);
     expect(noSun.selected).toEqual(pots.selected);
+  });
+  it('sows quick crops a little and often, so they come steadily (R9)', () => {
+    const lettuce = big.plantings.filter(p => p.plantId === 'lettuce');
+    const days = [...new Set(lettuce.map(p => toDay(p.plantedOn)))].sort((a, b) => a - b);
+    // Many sowings on different days, never the whole count on one.
+    expect(days.length).toBeGreaterThan(8);
+    expect(days.length).toBe(lettuce.length);
+    const gaps = days.slice(1).map((d, k) => d - days[k]);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(7);
+    // Lettuce to pick in most weeks of the year, not in two bursts.
+    const weeks = big.picture.foods.find(f => f.id === 'lettuce')!.supply.typical;
+    expect(weeks.filter(kg => kg > 0).length).toBeGreaterThanOrEqual(36);
+    // Carrots stand in the ground and are sown the same way; tomatoes and potatoes go in together.
+    expect(new Set(big.plantings.filter(p => p.plantId === 'carrot').map(p => p.plantedOn)).size).toBeGreaterThan(8);
+    const tomatoDays = big.plantings.filter(p => p.plantId === 'tomato').map(p => p.plantedOn);
+    expect(new Set(tomatoDays).size).toBeLessThanOrEqual(6); // by season, not one a fortnight
+  });
+  it('knows which crops to sow that way', () => {
+    expect(littleAndOften(records.lettuce, 4)).toBe(true);
+    expect(littleAndOften(records.carrot, 6)).toBe(true);
+    expect(littleAndOften(records.lettuce, 1)).toBe(false); // one at a time is already little
+    expect(littleAndOften(records.potato, 9)).toBe(false); // a staple: one harvest to store
+    expect(littleAndOften(records.tomato, 3)).toBe(false); // a glut to put by
+    expect(littleAndOften(records.rosemary, 2)).toBe(false); // a perennial goes in once
+  });
+  it('spaces the sowings by the crop\'s length over how many grow at once, and reports when nothing fits', () => {
+    const place = { garden: garden(2), plantings: [], records, climate: MELB, household: { experience: 'some' as const, pets: [], children: false }, from: today, stagger: false };
+    const res = sowLittleAndOften(place, [], records.lettuce, 4, today);
+    expect(res.sown).toBe(res.plantings.length);
+    const days = res.plantings.map(p => toDay(p.plantedOn)).sort((a, b) => a - b);
+    const cropWeeks = records.lettuce.harvest.daysToFirstPick / 7 + records.lettuce.harvest.pickWeeks;
+    const step = (cropWeeks / 4) * 7;
+    for (let k = 1; k < days.length; k += 1) expect(days[k] - days[k - 1]).toBeGreaterThanOrEqual(Math.floor(step) - 7);
+    // A garden with no bed or pot yet (an empty pot garden): nothing goes in, and it says so.
+    const empty = sowLittleAndOften({ ...place, garden: { ...garden(0), areas: {} } }, [], records.lettuce, 4, today);
+    expect(empty).toEqual({ plantings: [], sown: 0 });
   });
 });

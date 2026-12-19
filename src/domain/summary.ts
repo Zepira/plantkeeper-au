@@ -2,16 +2,18 @@ import { wantsFromPlan } from './arrange';
 import type { Keeping } from './answers';
 import type { Household } from './checks';
 import type { Estimate } from './consumption';
-import type { ISODate } from './dates';
+import { toEnginePlant } from './catalogue';
+import { type ISODate, addDays, weekOf } from './dates';
 import { type FamilyPicture, feedMyFamily } from './family';
 import type { Area, Garden } from './gardenMap';
 import type { Calibration } from './harvests';
-import type { PlaceInput } from './placing';
+import { type PlaceInput, putInGarden } from './placing';
 import { clearPlanned, planYear } from './planYear';
 import type { Planting } from './plantings';
 import type { PlantRecord } from './schema';
 import { seasonsAhead } from './seasonPlan';
 import type { Climate } from './types';
+import { startWeeks } from './windows';
 import { BALANCED, type Chosen, type Goal, chooseForSpace } from './choose';
 import type { Prices } from './value';
 import type { Where } from './whatYouNeed';
@@ -78,6 +80,37 @@ export interface GrowingSummary {
   replaced: number;
 }
 
+/**
+ * Sown a little and often (knowledge base rule R9): crops picked daily or left standing, when the plan has two or
+ * more growing at a time. Staples and gluts go in together (one harvest to store or put by); perennials go in once.
+ */
+export function littleAndOften(r: PlantRecord, count: number): boolean {
+  return count >= 2 && r.life.cycle !== 'perennial' && (r.kitchen.job === 'daily' || r.kitchen.job === 'standing');
+}
+
+/**
+ * One at a time, evenly through the weeks the crop can be started: with `count` growing at once and each taking
+ * `cropWeeks` from sowing to its last pick, that is one every cropWeeks ÷ count weeks. So five lettuce patches are
+ * five sowings about a fortnight apart, round and round, not five on one day. Returns what went in; a crop that
+ * found no room at all (a garden of pots yet to be made) is left for Plan my year's engine.
+ */
+export function sowLittleAndOften(place: PlaceInput, plantings: Planting[], r: PlantRecord, count: number, today: ISODate): { plantings: Planting[]; sown: number } {
+  const ok = startWeeks(toEnginePlant(r), place.climate);
+  const cropWeeks = Math.max(1, r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks);
+  const step = Math.max(1, cropWeeks / count);
+  const w0 = Math.floor(weekOf(today));
+  let list = plantings, sown = 0;
+  for (let t = 0; t < 52; t += step) {
+    const week = Math.floor(t);
+    if (!ok[(w0 + week) % 52]) continue;
+    const from = addDays(today, week * 7);
+    const res = putInGarden({ ...place, stagger: false }, list, r.id, 1, from);
+    list = res.plantings;
+    sown += res.units;
+  }
+  return { plantings: list, sown };
+}
+
 /** Pots, beds or both, from what the garden has. */
 export function whereOf(areas: Area[]): Where {
   const pots = areas.some(a => a.kind === 'pot garden' || a.kind === 'pot' || a.kind === 'bag' || a.kind === 'box');
@@ -99,9 +132,18 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
   const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny });
   const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
+  const place: PlaceInput = { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun };
+  // Quick crops first, a little and often, best first; then the rest season by season around them.
+  let sownFirst = kept;
+  const spread = new Set<string>();
+  for (const id of sized.selected) {
+    if (!littleAndOften(records[id], sized.counts[id])) continue;
+    const res = sowLittleAndOften(place, sownFirst, records[id], sized.counts[id], today);
+    if (res.sown) { sownFirst = res.plantings; spread.add(id); }
+  }
   const year = planYear(
-    { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun },
-    wantsFromPlan(sized.selected, sized.counts), seasonsAhead(climate, today), today,
+    { ...place, plantings: sownFirst },
+    wantsFromPlan(sized.selected.filter(id => !spread.has(id)), sized.counts), seasonsAhead(climate, today), today,
   );
   const picture = feedMyFamily({ estimate, plantings: year.plantings, records, climate, today, calibration: input.calibration, keeping });
   const foods: SummaryFood[] = picture.foods.map(f => {

@@ -45,8 +45,9 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 
 - One page before anything is planted: **what this garden can give this family.** It is a dry run of the plan, worked out while the page is open and saved nowhere (`src/domain/summary.ts`, `src/ui/GrowingSummary.tsx`):
   1. **what to grow is chosen for the space** (`src/domain/choose.ts`, the first cut of the planner model): each next plant is the one that adds the most for the ground and the seasons it holds it, counting only food the family will eat or keep, weighted by shop price. Trees go only in fruit tree spots, never a raised bed;
-  2. Plan my year's engine fits that into the real beds and pots for four seasons;
-  3. Feed my family reads the result back.
+  2. **quick crops go in a little and often** (19 Dec 2026, `sowLittleAndOften`): anything picked daily or left standing (lettuce, spinach, carrots, spring onions, silverbeet), when two or more grow at a time, is sown one at a time, evenly through the weeks it can be started: with four lettuce patches growing at once, one about every three weeks, not four on one day;
+  3. Plan my year's engine fits the rest (tomatoes, potatoes and other crops that go in together) into the real beds and pots for four seasons, around them;
+  4. Feed my family reads the result back.
 - **It shows:** four headline figures (share of the vegetables you eat, weeks with something to pick, about what it's worth a year at shop prices, how many kinds in how much space); the year chart from Feed my family; what would be grown, best use of the space first, with how many at a time, kg and dollars a year; and what was left out, by reason (no room, needs a tree spot, needs the ground, doesn't grow here).
 - **They can change things from here:** "Change what we eat" and "Change the garden"; the page works itself out again on return.
 - **Tuned 19 Dec 2026, after the first runs:** foods that are cheap to buy (under A$5 a kg: potatoes, onions, carrots, pumpkin) wait until every dearer food has had its turn, whenever the goal leans to money; a first-year gardener is planned on the low yield; counts say "patches" where a crop is sown several to a square. The summary stays reachable from Feed my family once a plan exists.

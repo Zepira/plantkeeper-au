@@ -20,6 +20,8 @@ _Corrected 19 Dec 2026. The first draft of this section described a checkout 31 
 
 - **Harvests counted once** (19 Dec): Feed my family added an annual's one harvest three times, which is where most of the gluts in the chart came from. With that fixed and the chooser counting whole crops a year, a plan made for the space has about 1 kg a year with nowhere to go (it was 70 to 280 kg). The spring glut this model set out to fix by placing is mostly gone; what's left for placing is spreading sowings within a season.
 
+- **Little and often** (19 Dec): in the growing summary's plan, crops picked daily or left standing are sown one at a time through the year rather than the whole count at each season's start. Lettuce went from 21 weeks of the year with next to none to 8 (the first weeks, before anything is ready); carrots come at about the family's weekly need from week 17 on.
+
 **Still missing, as far as that read shows:**
 
 | Today | Effect |
