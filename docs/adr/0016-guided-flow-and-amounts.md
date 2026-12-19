@@ -66,7 +66,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 - Plants in the plan that aren't foods (flowers) stay.
 - **Undo** (built 19 Dec 2026): after planning, the page stays, says how many plantings went in, and offers "See it in Grow" and "Undo", which puts back the plantings, the plan's plants and counts, and the garden as they were. It is offered until the person leaves for Grow.
 - **Plan my year retired** (19 Dec 2026): Grow's planner button is now "Plan it for me" and opens the summary, so there is one way to plan the whole year from scratch, and it shows what the garden could give before it asks. The planner's own year engine (`planYear.ts`) still places what the summary chose.
-- **Kept, on purpose:** Fill my garden (adds only what's still to place, replaces nothing: useful after changing counts by hand), Fill my beds (one bed) and Make my garden (Tell me what I need, for someone with no garden drawn). "Re-plan around my changes" waits for the planner's score.
+- **Kept, on purpose (Alana's decision, 19 Dec 2026):** Fill my garden (adds only what's still to place, replaces nothing: useful after changing counts by hand), Fill my beds (one bed) and Make my garden (Tell me what I need, for someone with no garden drawn). "Re-plan around my changes" waits for the planner's score.
 
 ## Order of work
 
