@@ -50,6 +50,15 @@
         }
       ]
     ],
-    "scheme": "plantkeeper"
+    "scheme": "plantkeeper",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "dce40019-0a60-43f7-b0a3-7fe1037e0ab5"
+      }
+    },
+    "owner": "zepira"
   }
 }
