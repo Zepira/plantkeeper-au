@@ -82,8 +82,8 @@ const QUARTERS = 4, QUARTER_WEEKS = 13;
 
 /**
  * How Plan my year grows one of a plan's plants over the coming year: it keeps the plan's count growing for as long
- * as the crop can be started, replanting as each lot finishes. So: how many rounds that comes to (it can be a
- * fraction), and which quarters from today (0 = the next 13 weeks) the crop holds its ground in. A perennial goes
+ * as the crop can be started, replanting as each lot finishes. So: how many rounds are picked within a year, and
+ * which quarters from today (0 = the next 13 weeks) the crop holds its ground in. A perennial goes
  * in once and holds it all year. No rounds: it can't be started here.
  */
 export function roundsOf(r: PlantRecord, climate: Climate, today: ISODate): { rounds: number; held: number[] } {
@@ -93,14 +93,18 @@ export function roundsOf(r: PlantRecord, climate: Climate, today: ISODate): { ro
   const cropWeeks = Math.max(1, Math.ceil(r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks));
   const w0 = Math.floor(weekOf(today));
   // In the ground in a week when it could have been started within the last crop's length of weeks.
-  let weeksIn = 0;
+  let startable = 0;
   const held = new Set<number>();
   for (let k = 0; k < 52; k += 1) {
+    if (ok[(w0 + k) % 52]) startable += 1;
     let growing = false;
     for (let back = 0; back < cropWeeks && back <= k && !growing; back += 1) growing = ok[(w0 + k - back) % 52];
-    if (growing) { weeksIn += 1; held.add(Math.floor(k / QUARTER_WEEKS) % QUARTERS); }
+    if (growing) held.add(Math.floor(k / QUARTER_WEEKS) % QUARTERS);
   }
-  return { rounds: weeksIn / cropWeeks, held: [...held] };
+  // Crops that finish within a year, one after another: each starts when the last is done and must still be startable.
+  // A crop with one season (a tomato) is one, however long its planting window: a second lot would crop next year.
+  const rounds = startable ? Math.min(52 / cropWeeks, Math.floor((startable - 1) / cropWeeks) + 1) : 0;
+  return { rounds, held: [...held] };
 }
 
 export function chooseForSpace(input: ChooseInput): Chosen {

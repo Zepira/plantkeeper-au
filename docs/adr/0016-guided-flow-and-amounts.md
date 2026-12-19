@@ -70,7 +70,7 @@ Each step ships by itself and leaves the app working.
 3. **Done, 19 Dec 2026: the summary page**, as a dry run.
 4. **Done, 19 Dec 2026: "Plan it for me"**, with a first cut of choosing for the space (value for the ground and the seasons, capped by what's useful). The older buttons remain for now.
 5. **Plant data** for the planner: one yield basis, bed days, unit weights, prices. The summary makes the gaps visible (carrot's yield, lettuce by the head).
-6. **The planner's score and placing by it** (`docs/PLANNER-MODEL.md`): the chooser sets counts, but where and when is still today's engine, so a spring glut can still appear. Then retire the older buttons.
+6. **The planner's score and placing by it** (`docs/PLANNER-MODEL.md`): the chooser sets counts; where and when is still today's engine. (The spring glut seen on 19 Dec was mostly a counting fault in Feed my family, fixed the same day: each harvest was added three times.) Then retire the older buttons.
 7. The goal question, pins, reasons, the what-if sliders, cards for trees and hens.
 
 ## Consequences

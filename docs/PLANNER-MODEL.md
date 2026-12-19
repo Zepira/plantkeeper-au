@@ -18,6 +18,8 @@ _Corrected 19 Dec 2026. The first draft of this section described a checkout 31 
 
 - **Choosing for the space** (19 Dec, `src/domain/choose.ts`): the first cut of §4 and §5 below, for counts only. Each next plant is the one that adds the most useful food, weighted by shop price, for the ground and the seasons it holds it; nothing past what's eaten or kept; a little over for failed sowings; trees only in tree spots. It feeds the growing summary and "Plan it for me" (ADR 0016). It does not yet run the pantry per step, place plants, or take a goal from the person.
 
+- **Harvests counted once** (19 Dec): Feed my family added an annual's one harvest three times, which is where most of the gluts in the chart came from. With that fixed and the chooser counting whole crops a year, a plan made for the space has about 1 kg a year with nowhere to go (it was 70 to 280 kg). The spring glut this model set out to fix by placing is mostly gone; what's left for placing is spreading sowings within a season.
+
 **Still missing, as far as that read shows:**
 
 | Today | Effect |

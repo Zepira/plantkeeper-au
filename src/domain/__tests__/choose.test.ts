@@ -112,5 +112,9 @@ describe('what to grow in this space', () => {
     expect(roundsOf(records.lettuce, MELB, today).rounds).toBeGreaterThan(2);
     expect(roundsOf(records.carrot, MELB, today).rounds).toBeGreaterThan(1.5); // a biennial, but pulled and sown again
     expect(roundsOf(records.rosemary, MELB, today)).toEqual({ rounds: 1, held: [0, 1, 2, 3] });
+    // Whole crops only: a tomato's long planting window fits two lots end to end here, never 1.8 of one.
+    const tomato = roundsOf(records.tomato, MELB, today).rounds;
+    expect(Number.isInteger(tomato)).toBe(true);
+    expect(tomato).toBeLessThanOrEqual(2);
   });
 });
