@@ -80,12 +80,19 @@ export interface GrowingSummary {
   replaced: number;
 }
 
+/** A crop picked for this many weeks or fewer comes and goes fast: worth sowing in turns even when it's a glut crop. */
+export const SHORT_PICK_WEEKS = 6;
+
 /**
- * Sown a little and often (knowledge base rule R9): crops picked daily or left standing, when the plan has two or
- * more growing at a time. Staples and gluts go in together (one harvest to store or put by); perennials go in once.
+ * Sown a little and often (knowledge base rule R9), when the plan has two or more growing at a time: crops picked
+ * daily or left standing, and gluts that are over in a few weeks (beans, peas, broccoli, cauliflower), so they
+ * don't all come in one fortnight. Long-cropping gluts (tomatoes, zucchini) and staples go in together: one harvest
+ * to store or put by. Sweet corn stays in a block, for pollination (R14). Perennials go in once.
  */
 export function littleAndOften(r: PlantRecord, count: number): boolean {
-  return count >= 2 && r.life.cycle !== 'perennial' && (r.kitchen.job === 'daily' || r.kitchen.job === 'standing');
+  if (count < 2 || r.life.cycle === 'perennial') return false;
+  if (r.kitchen.job === 'daily' || r.kitchen.job === 'standing') return true;
+  return r.kitchen.job === 'glut' && r.harvest.pickWeeks <= SHORT_PICK_WEEKS && r.identity.family !== 'Poaceae';
 }
 
 /**

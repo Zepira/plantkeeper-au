@@ -149,6 +149,10 @@ describe('the growing summary (ADR 0016)', () => {
     expect(littleAndOften(records.potato, 9)).toBe(false); // a staple: one harvest to store
     expect(littleAndOften(records.tomato, 3)).toBe(false); // a glut to put by
     expect(littleAndOften(records.rosemary, 2)).toBe(false); // a perennial goes in once
+    expect(littleAndOften(records.beans, 6)).toBe(true); // over in six weeks: in turns
+    expect(littleAndOften(records.peas, 8)).toBe(true);
+    expect(littleAndOften(records.zucchini, 2)).toBe(false); // crops for ten weeks: together
+    expect(littleAndOften(records['sweet-corn'], 9)).toBe(false); // a block, for pollination
   });
   it('spaces the sowings by the crop\'s length over how many grow at once, and reports when nothing fits', () => {
     const place = { garden: garden(2), plantings: [], records, climate: MELB, household: { experience: 'some' as const, pets: [], children: false }, from: today, stagger: false };
