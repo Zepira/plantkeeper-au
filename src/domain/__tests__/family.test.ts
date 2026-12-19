@@ -4,7 +4,7 @@ import { RECORDS, recordById } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
 import { applyFeedback, estimateConsumption, readFeedback } from '../consumption';
-import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, runway, tooMuch, usefulKg, yearSummary, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2 } from '../family';
+import { HORIZON, LOW_YIELD_M2, MAX_SUGGEST_M2, feedbackDue, feedMyFamily, gapExtras, gapWants, groundCapM2, runway, tooMuch, usefulKg, yearSummary, kgPerM2, m2ForAll, needOf, nextStart, supplyByFood, unitM2, bedM2 } from '../family';
 import type { Area } from '../gardenMap';
 import { type Planting, placeAt } from '../plantings';
 import { climateOf } from './climates';
@@ -99,7 +99,7 @@ describe('feed my family', () => {
     const p = feedMyFamily({ estimate, plantings: tomatoes, records, climate: MELB, today: TODAY, storage });
     const wants = gapWants(gapExtras(p, records), tomatoes, records, MELB, TODAY);
     const sTom = p.suggestions.find(x => x.plantId === 'tomato');
-    if (sTom) expect(wants.find(w => w.plantId === 'tomato')!.count).toBe(2 + Math.max(1, Math.round(sTom.m2 / unitM2(get('tomato')))));
+    if (sTom) expect(wants.find(w => w.plantId === 'tomato')!.count).toBe(2 + Math.max(1, Math.round(sTom.m2 / bedM2(get('tomato')))));
     for (const w of wants) expect(p.suggestions.find(x => x.plantId === w.plantId)!.plantFrom).toBeTruthy();
     expect(wants.length).toBeGreaterThan(0);
   });

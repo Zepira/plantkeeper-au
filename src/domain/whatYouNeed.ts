@@ -2,7 +2,7 @@ import type { Want } from './arrange';
 import type { Household } from './checks';
 import type { Estimate } from './consumption';
 import { type ISODate, toDay } from './dates';
-import { MAX_CROPS, cropsAYear, groundCapM2, kgPerUnit, nextStart, unitM2, usefulKg } from './family';
+import { MAX_CROPS, bedM2, cropsAYear, groundCapM2, kgPerUnit, nextStart, usefulKg } from './family';
 import type { Keeping } from './answers';
 import type { Area, Garden } from './gardenMap';
 import { type PlaceInput, addToArea, fillBeds } from './placing';
@@ -162,7 +162,7 @@ export function whatYouNeed(input: NeedInput): Proposal {
     if (!nextStart(r, climate, today)) { dropped.push({ plantId: r.id, why: 'doesn’t grow in your climate' }); continue; }
     const each = kgPerUnit(r);
     const crops = cropsAYear(r, climate);
-    const cap = Math.max(1, Math.floor(Math.min(MAX_CROP_M2, groundCapM2(r, climate)) / unitM2(r)));
+    const cap = Math.max(1, Math.floor(Math.min(MAX_CROP_M2, groundCapM2(r, climate)) / bedM2(r)));
     // Sized by job when we know how the house keeps food: a glut no one can store or preserve isn't worth growing.
     const target = Math.min(f.kgPerYear.typical * share, input.keeping ? usefulKg(r, f.kgPerYear.typical, input.keeping, climate, today) : Infinity);
     const count = each ? Math.min(cap, Math.max(1, Math.ceil(target / each / crops))) : noFigureCount(r);
@@ -297,7 +297,7 @@ export function spareRoom(garden: Garden, plantings: Planting[], records: Record
     if (!r || !size || !nextStart(r, climate, day) || left <= 0) continue;
     const share = Math.max(1, Math.round((size.diameterCm / 30) ** 2));
     const each = kgPerUnit(r), crops = cropsAYear(r, climate);
-    const want = each ? Math.min(Math.ceil(g.gapKg / (each * crops)), Math.max(1, Math.floor(groundCapM2(r, climate) / unitM2(r)))) : 1;
+    const want = each ? Math.min(Math.ceil(g.gapKg / (each * crops)), Math.max(1, Math.floor(groundCapM2(r, climate) / bedM2(r)))) : 1;
     const pots = Math.min(most, want, Math.floor(left / share));
     if (pots < 1) continue;
     picks.push({ plantId: r.id, pots, kgYear: each ? Math.round(each * crops * pots * 10) / 10 : null });
