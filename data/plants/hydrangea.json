@@ -1,19 +1,21 @@
 {
   "id": "hydrangea",
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "identity": {
     "names": {
       "au": "Hydrangea",
       "aliases": [
         "Bigleaf hydrangea",
-        "Hortensia",
-        "Mophead hydrangea"
+        "Mophead hydrangea",
+        "Lacecap hydrangea",
+        "Hortensia"
       ]
     },
     "latin": "Hydrangea macrophylla",
     "family": "Hydrangeaceae",
     "kind": "shrub",
-    "colour": "#8FA8D8"
+    "colour": "#8FA8D8",
+    "lookAlike": "hydrangea"
   },
   "life": {
     "cycle": "perennial",
@@ -38,7 +40,7 @@
         "ok": true,
         "beginnerFriendly": false,
         "needs": [],
-        "notes": "Softwood cuttings in early summer or hardwood cuttings in winter."
+        "notes": "Shoots that haven't flowered, from late spring to mid summer; or hardwood pieces from the winter prune."
       }
     ],
     "beginnerMethod": "seedling"
@@ -97,15 +99,53 @@
       "optional": false
     },
     {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Cut each faded head off just above the first pair of fat buds below it. Where frosts are hard, leave the last heads on until the winter prune.",
+      "why": "Only for looks; the old heads shelter next year's buds from frost.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
       "kind": "prune",
       "when": {
         "season": "winter",
         "part": "late"
       },
-      "howTo": "Cut flowered stems back to a pair of fat buds; take a few old stems out at the base.",
-      "why": "It flowers on buds formed the year before.",
+      "howTo": "Cut stems that flowered back to a strong pair of fat buds. Stems that didn't flower get only a light trim: they flower this season. Take one or two of the oldest stems out at the base.",
+      "why": "It flowers from buds made the year before, so a hard prune costs flowers.",
       "skill": "easy",
       "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Cut a 13 to 15 cm shoot that hasn't flowered. Strip the lowest two pairs of leaves and halve the big ones, then root it in damp mix under a plastic bag in bright shade.",
+      "why": "Soft shoots root in a few weeks.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "softwood",
+      "ready": {
+        "note": "Use shoots that haven't flowered. A small plant can spare one or two; leave the rest to grow."
+      }
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Pencil-thick pieces from the winter prune can be pushed two-thirds into a pot of mix to root by spring.",
+      "why": "Uses the prunings.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "hardwood"
     },
     {
       "kind": "mulch",
@@ -148,7 +188,8 @@
     "reason": "Big, reliable summer flower heads in part shade if it gets enough water.",
     "mistakes": [
       "Planting in hot afternoon sun.",
-      "Pruning off next year's flower buds."
+      "Pruning off next year's flower buds.",
+      "Pruning hard, which gives leaves but no flowers."
     ],
     "firstYear": "Plant in morning sun and afternoon shade, water through summer and mulch well."
   },
@@ -217,6 +258,11 @@
           "id": "rhs",
           "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
           "checked": "2026-12-14"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-hydrangea/104691064",
+          "checked": "2026-12-19"
         }
       ],
       "climate": [
@@ -235,24 +281,62 @@
       ],
       "start": [
         {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/hydrangea/9442026",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-hydrangea/104691064",
+          "checked": "2026-12-19"
+        },
+        {
           "id": "rhs",
-          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
-          "checked": "2026-12-14"
+          "url": "https://www.rhs.org.uk/plants/hydrangea/shrubby/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
         }
       ],
       "care": [
         {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-hydrangeas/9436792",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-hydrangea/104691064",
+          "checked": "2026-12-19"
+        },
+        {
           "id": "rhs",
-          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
-          "checked": "2026-12-14"
+          "url": "https://www.rhs.org.uk/plants/hydrangea/pruning-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "umd-extension",
+          "url": "https://extension.umd.edu/resource/pruning-hydrangeas",
+          "checked": "2026-12-19",
+          "note": "Old wood vs new wood; deadheading is optional."
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/extensions-greatest-hits/2017-09-13-rooting-hydrangea-cuttings-five-easy-steps",
+          "checked": "2026-12-19",
+          "note": "Cutting method."
         }
       ],
       "safety": [
         {
-          "id": "rhs",
-          "url": "https://www.rhs.org.uk/plants/40792/hydrangea-macrophylla-h/details",
-          "checked": "2026-12-14",
-          "note": "Harmful to dogs and cats if eaten; can irritate skin."
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/hydrangea",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-hydrangea/104691064",
+          "checked": "2026-12-19"
         }
       ]
     },
@@ -263,13 +347,45 @@
       "space": "medium",
       "site": "medium",
       "climate": "low",
-      "care": "low",
-      "safety": "medium",
+      "care": "medium",
+      "safety": "high",
       "look": "medium",
       "beginner": "low",
       "permaculture": "low"
     },
     "verified": false,
-    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS gives 1.5-2.5 m, 5-10 years to maturity, H5, part shade; flower colour shifts blue in acid soil and pink in alkaline soil (general knowledge, not from the cited page). Lifespan, spacing, root depth, pot size, climate rules, watering and beginner notes are Claude's estimates."
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS gives 1.5-2.5 m, 5-10 years to maturity, H5, part shade; flower colour shifts blue in acid soil and pink in alkaline soil (general knowledge, not from the cited page). Lifespan, spacing, root depth, pot size, climate rules, watering and beginner notes are Claude's estimates. G3 (19 Dec 2026): care redrafted for bigleaf types from ABC Gardening Australia (late-winter prune to fat buds, hardwood cuttings from prunings), RHS (leave heads on in frosty areas; softwood cuttings), UMD (old wood; deadheading optional) and Illinois Extension (cutting method). Pruning timing conflicts: ABC says winter, US extension says straight after flowering, RHS says spring; ABC (Australian) is used. How much a small plant can spare for cuttings is Claude's estimate. Panicle hydrangea is its own record (hydrangea-panicle)."
+  },
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Only for looks. Where frosts are hard, leave the last heads on over winter: they shelter the buds."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Cut hard, it grows back with leaves but few flowers the next summer."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A late-winter prune to fat buds keeps it compact and flowering."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Shoots that haven't flowered root easily; plants from cuttings flower in two or three years."
+    },
+    "dont": [
+      {
+        "what": "Don't prune hard, or in spring.",
+        "why": "You cut off the buds that would flower this season."
+      },
+      {
+        "what": "Don't plant it in hot afternoon sun.",
+        "why": "The big soft leaves scorch and wilt."
+      },
+      {
+        "what": "Don't overfeed it.",
+        "why": "Soft, leafy growth sets fewer flower buds."
+      }
+    ]
   }
 }

@@ -26,7 +26,7 @@ const EVIDENCE: Record<Evidence, string> = {
 const STAGE: Record<string, string> = {
   sowing: 'sowing', transplant: 'planting out', planting: 'planting', flowering: 'flowering starts', 'first pick': 'the first pick', 'last pick': 'the last pick',
 };
-const SPAN: Record<string, string> = { growing: 'while it grows', picking: 'while you\'re picking', 'whole life': 'all year' };
+const SPAN: Record<string, string> = { growing: 'while it grows', picking: 'while you\'re picking', 'whole life': 'all year', flowering: 'while it flowers' };
 const EVENT: Record<string, string> = {
   dormant: 'when it goes dormant', 'before first frost': 'before the first frost', 'after last frost': 'after the last frost',
   'hottest weeks': 'in the hottest weeks', 'coolest weeks': 'in the coolest weeks', 'before the wet': 'before the wet season',

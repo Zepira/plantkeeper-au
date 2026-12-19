@@ -401,7 +401,15 @@
       "licenceChecked": "2026-12-12",
       "note": "Used for which AUSNUT group each food sits in and edible portions. The FSANZ copyright page doesn't name AUSNUT specifically. Different from the Australian Food Composition Database, whose data-user licence says CC BY-SA 3.0 AU (see docs/research/planta-yield-nutrition.md §3)."
     },
-    {"id": "nchfp-freezing", "title": "Freezing: general information (how long frozen food keeps, foods that don't freeze well, blanching times)", "publisher": "National Center for Home Food Preservation (University of Georgia)", "url": "https://nchfp.uga.edu/how/freeze/", "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.", "use": "source", "licenceChecked": "2026-12-18"},
+    {
+      "id": "nchfp-freezing",
+      "title": "Freezing: general information (how long frozen food keeps, foods that don't freeze well, blanching times)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/freeze/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-18"
+    },
     {
       "id": "nchfp-strawberry-jam-pectin",
       "title": "Strawberry Jam (with powdered pectin)",
@@ -739,6 +747,78 @@
       "licence": "CC BY 4.0 (branding excluded), per the HortFlora help page",
       "use": "source",
       "licenceChecked": "2026-12-13"
+    },
+    {
+      "id": "umd-extension",
+      "title": "University of Maryland Extension home and garden pages",
+      "publisher": "University of Maryland Extension",
+      "url": "https://extension.umd.edu/",
+      "licence": "Not read yet; facts cited in our own words (US conditions: never for timing).",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "illinois-extension",
+      "title": "University of Illinois Extension blogs and fact sheets",
+      "publisher": "University of Illinois Extension",
+      "url": "https://extension.illinois.edu/",
+      "licence": "Not read yet; facts cited in our own words (US conditions: never for timing).",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "ncsu-plant-toolbox",
+      "title": "Extension Gardener Plant Toolbox",
+      "publisher": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/",
+      "licence": "Not read yet; facts cited in our own words (US conditions: never for timing).",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "pnw-handbooks",
+      "title": "Pacific Northwest Plant Disease Management Handbook",
+      "publisher": "Oregon State University, Washington State University and University of Idaho",
+      "url": "https://pnwhandbooks.org/plantdisease",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "nsw-weedwise",
+      "title": "NSW WeedWise weed profiles",
+      "publisher": "NSW Department of Primary Industries",
+      "url": "https://weeds.dpi.nsw.gov.au/",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "dbca-florabase",
+      "title": "FloraBase: the Western Australian Flora",
+      "publisher": "WA Department of Biodiversity, Conservation and Attractions",
+      "url": "https://florabase.dbca.wa.gov.au/",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "wa-gov-media",
+      "title": "WA Government media statements",
+      "publisher": "Government of Western Australia",
+      "url": "https://www.wa.gov.au/government/media-statements",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null
+    },
+    {
+      "id": "uc-ipm",
+      "title": "UC IPM pest management guidelines",
+      "publisher": "University of California Agriculture and Natural Resources",
+      "url": "https://ipm.ucanr.edu/",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null
     }
   ]
 }

@@ -37,6 +37,7 @@ function plantTitle(r: PlantRecord, method: Planting['method'], n: number): stri
     case 'tuber': return `${r.identity.names.au} to plant: ${plural(n, 'seed tuber')}`;
     case 'crown': return plural(n, `${name} crown`);
     case 'runner': return plural(n, `${name} runner`);
+    case 'bulb': return plural(n, `${name} bulb`);
     case 'grafted tree': return plural(n, `${name} tree`);
     case 'cutting': return `${r.identity.names.au}: ${plural(n, 'cutting')} (a nursery plant or a friend's)`;
     case 'division': return `${r.identity.names.au}: ${plural(n, 'clove or division', 'cloves or divisions')} to plant`;

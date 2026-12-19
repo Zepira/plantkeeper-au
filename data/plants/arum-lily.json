@@ -1,0 +1,459 @@
+{
+  "id": "arum-lily",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Arum lily",
+      "aliases": [
+        "White arum lily",
+        "Calla lily",
+        "White calla",
+        "Zantedeschia aethiopica"
+      ]
+    },
+    "latin": "Zantedeschia aethiopica",
+    "family": "Araceae",
+    "kind": "bulb",
+    "colour": "#F3F1E7",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "tuber",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant the rhizome with its top just showing and the buds facing up."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Slice through a crowded clump with a spade before growth starts."
+      }
+    ],
+    "beginnerMethod": "tuber"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      60,
+      120
+    ],
+    "spreadCm": [
+      50,
+      90
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "high",
+    "ph": [
+      5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Pull each spent flower stem out at its base, before berries form, and keep doing it while it flowers.",
+      "why": "Brings more flowers and stops it seeding into bushland.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "In dry summers the leaves yellow: cut them off once they're brown. Also cut away frost-damaged leaves.",
+      "why": "Tidies the clump while it rests.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Spread a thick layer of mulch over the roots.",
+      "why": "Holds moisture as new leaves come.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "early",
+        "fromYear": 3
+      },
+      "howTo": "When a clump gets crowded, slice it into pieces with a spade and replant. Bin spare pieces; never dump them.",
+      "why": "Crowded clumps flower less.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Pulling spent stems brings more flowers and stops berries spreading it: it's a weed in several states."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "Only leaves that have yellowed or been frosted; in wet areas it stays green all year."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It grows from rhizomes: divide a clump instead."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it in Western Australia, or sell or give it away in South Australia.",
+        "why": "It's a declared weed there."
+      },
+      {
+        "what": "Don't put it in green waste or dump it in the bush.",
+        "why": "Bits of rhizome and the seeds grow into new plants."
+      },
+      {
+        "what": "Don't let the flowers turn to berries.",
+        "why": "Birds and water carry the seed into bushland."
+      },
+      {
+        "what": "Don't handle it without gloves.",
+        "why": "The sap irritates skin and eyes."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the flowers most (eaten)",
+      "sap (skin and eyes)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Very poisonous if eaten; keep children away from the flowers.",
+    "weed": {
+      "declared": [
+        "WA",
+        "SA"
+      ],
+      "environmental": [
+        "VIC",
+        "NSW",
+        "TAS"
+      ],
+      "note": "Declared in WA (no planting, selling or moving it) and SA (no selling; control it). An environmental weed in Victoria, NSW and Tasmania; not declared in Queensland. NT and ACT not checked."
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Very easy to grow in damp ground, but a weed in many places: check your state first.",
+    "mistakes": [
+      "Letting it set berries.",
+      "Dumping it with garden waste."
+    ],
+    "firstYear": "Grow it in damp soil in part shade, pull spent flower stems, and keep it where it can't spread to bushland."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#3E6B33"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F7F5EE"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      3
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Holes in young leaves.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    },
+    {
+      "name": "Soft rot",
+      "kind": "disease",
+      "signs": "The rhizome turns soft and smells foul.",
+      "fix": "Dig out and bin the rotten part.",
+      "prevent": "Don't damage the rhizomes, and ease off watering in winter."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/zantedeschia/9441606",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/arum-lily-calla/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calla-lily",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=318",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/details?plantid=2063",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/details?plantid=2063",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=318",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/details?plantid=2063",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=318",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/details?plantid=2063",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=318",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/zantedeschia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "green-adelaide",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/get-help-with-weeds/arum-lily",
+          "checked": "2026-12-19",
+          "note": "Weed page, not the food-gardening page the registry names."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/arum-lily-calla/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calla-lily",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=318",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/arum-lily-calla/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "vro-archive",
+          "url": "https://soilhealth.ccmaknowledgebase.vic.gov.au/vro_archive/statewide/pages/impact_white_arum_lily-2.html",
+          "checked": "2026-12-19",
+          "note": "Impact assessment page, not the salt-tolerant plants page the registry names."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/1049",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "wa-gov-media",
+          "url": "https://www.wa.gov.au/government/media-statements/Carpenter%20Labor%20Government/Arum-lilies-banned-from-sale-20060831",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "green-adelaide",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/get-help-with-weeds/arum-lily",
+          "checked": "2026-12-19",
+          "note": "Weed page, not the food-gardening page the registry names."
+        },
+        {
+          "id": "tas-nre",
+          "url": "https://nre.tas.gov.au/invasive-species/weeds/weeds-index/declared-weeds-index",
+          "checked": "2026-12-19",
+          "note": "Not on the declared list."
+        }
+      ],
+      "look": [
+        {
+          "id": "nsw-weedwise",
+          "url": "https://weeds.dpi.nsw.gov.au/Weed?id=318",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/arum-lily-calla/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/zantedeschia/9441606",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uc-ipm",
+          "url": "https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/calla",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Weed status: WA and SA declared (WA from FloraBase and a 2006 WA government statement; SA from Green Adelaide; the DPIRD and PIRSA pages themselves would not load); Victoria from Weeds Australia (not declared, widespread) and Brisbane City Council (environmental weed); NT and ACT lists would not load. Gardening Australia calls it a Weed of National Significance; Weeds Australia says it isn't one. In Australia it grows in autumn, flowers winter to early summer and rests in dry summers (NSW DPI). Lifespan, root depth, pot size, climate rules, the divide interval and the deadhead timing are Claude's estimates."
+  }
+}

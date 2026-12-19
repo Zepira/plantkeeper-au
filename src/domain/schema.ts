@@ -4,7 +4,8 @@ import { z } from 'zod';
  * Plant record, schema v4 (docs/adr/0001-plant-data-model.md, docs/adr/0008-look-group-and-ornamentals.md,
  * docs/adr/0017-care-for-the-garden-you-have.md). One record per plant, in data/plants/<id>.json. v3 added the optional
  * `look` group and ornamental kinds; v4 adds care for the garden people already have: a "take cuttings" job, timing
- * tied to flowering each year, a size gate on a job, and `glance` (care at a glance and "don't" advice). v2 and v3
+ * tied to flowering each year, a size gate on a job, `glance` (care at a glance and "don't" advice), `bulb` as a start
+ * method and `identity.lookAlike` (plants people mix up by name). v2 and v3
  * records still validate.
  *
  * The catalogue is shared with the garden bed planner. `PlantRecord` is a food-garden record (what PlantKeeper's
@@ -79,6 +80,11 @@ const identityShape = {
   colour: hex,
   /** A person's own variety of a catalogue plant: the plant it's a variety of. */
   variantOf: id.optional(),
+  /**
+   * Plants people mix up by name (v4, ADR 0017): records with the same key ("lily": Lilium, calla lily, daylily) are
+   * shown side by side, with photos, when someone adds one: "which one is yours?".
+   */
+  lookAlike: id.optional(),
 };
 export const Identity = z.object({ ...identityShape, kind: Kind });
 export const OrnamentalIdentity = z.object({ ...identityShape, kind: OrnamentalKind });
@@ -95,7 +101,7 @@ export const Life = z.object({
 
 /* ---------- Starting ---------- */
 
-export const StartMethodId = z.enum(['direct seed', 'punnet seed', 'seedling', 'crown', 'tuber', 'cutting', 'grafted tree', 'division', 'runner']);
+export const StartMethodId = z.enum(['direct seed', 'punnet seed', 'seedling', 'crown', 'tuber', 'cutting', 'grafted tree', 'division', 'runner', 'bulb']);
 export type StartMethodId = z.infer<typeof StartMethodId>;
 
 export const StartMethod = z.object({
@@ -187,7 +193,7 @@ export type CareKind = z.infer<typeof CareKind>;
 /** Points in a planting's life that care can hang off. */
 export const StageEvent = z.enum(['sowing', 'transplant', 'flowering', 'first pick', 'last pick', 'planting']);
 /** Spans a repeat can run through. */
-export const StageSpan = z.enum(['growing', 'picking', 'whole life']);
+export const StageSpan = z.enum(['growing', 'picking', 'whole life', 'flowering']);
 export const Season = z.enum(['spring', 'summer', 'autumn', 'winter', 'wet', 'dry']);
 export const ClimateEvent = z.enum(['dormant', 'before first frost', 'after last frost', 'hottest weeks', 'coolest weeks', 'before the wet']);
 
@@ -199,6 +205,7 @@ export const ClimateEvent = z.enum(['dormant', 'before first frost', 'after last
  *   { climate: 'before first frost' }
  *   { everyYears: 2, season: 'spring' }                every second spring (repotting)
  *   { flowers: 'end', weeks: 1 }                       a week after it finishes flowering, each year (v4)
+ *   { every: 2, unit: 'weeks', during: 'flowering' }   every two weeks while it flowers (v4: deadheading)
  *
  * `flowers` comes from look.flowers (its seasons, listed in the order the plant flowers, and part) in this postcode's
  * seasons; a food plant without look.flowers flowers about three weeks before each first pick.
@@ -357,10 +364,18 @@ export const Value = z.object({
 });
 
 const petRisk = z.enum(['safe', 'mild', 'toxic', 'unknown']);
+export const AuState = z.enum(['WA', 'SA', 'VIC', 'NSW', 'TAS', 'QLD', 'NT', 'ACT']);
+export type AuState = z.infer<typeof AuState>;
 export const Safety = z.object({
   toxicParts: z.array(text).default([]),
   pets: z.object({ dogs: petRisk, cats: petRisk, horses: petRisk, chickens: petRisk }),
   children: z.string().optional(),
+  /**
+   * Weed status (v4, ADR 0017), sourced with the safety group: states where it's a declared weed (planting, sale or
+   * moving it is restricted by law) and where it's listed as an environmental weed. The app doesn't suggest a declared
+   * weed in those states, and warns about the rest.
+   */
+  weed: z.object({ declared: z.array(AuState).default([]), environmental: z.array(AuState).default([]), note: text }).strict().optional(),
 });
 
 export const Beginner = z.object({
@@ -416,7 +431,7 @@ export type Problem = z.infer<typeof Problem>;
  */
 export const Form = z.enum(['clump', 'mound', 'upright', 'spreading', 'rosette', 'mat', 'climbing', 'tree', 'palm-like', 'vase', 'columnar']);
 /** 'seed' for crops sown where they grow (carrots, beans); the rest are nursery sizes. */
-export const NurserySize = z.enum(['seed', 'tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced']);
+export const NurserySize = z.enum(['seed', 'tube', '140mm', '200mm', '300mm', 'seedling punnet', 'advanced', 'bulb']);
 export const Look = z.object({
   form: Form,
   foliage: z.object({
@@ -488,16 +503,19 @@ const recordShape = {
 };
 
 type Checked = {
-  schemaVersion: 2 | 3 | 4; identity: { kind: string }; life: { cycle: string; firstPickYear: number }; tree?: unknown; look?: unknown;
-  care: CareRule[]; glance?: Glance;
+  schemaVersion: 2 | 3 | 4; life: { cycle: string; firstPickYear: number }; tree?: unknown; look?: unknown;
+  care: CareRule[]; glance?: Glance; identity: { kind: string; lookAlike?: string }; start: { methods: { method: string }[] };
+  safety: { weed?: unknown };
 };
 /** Does the record use anything new in v4? */
-const usesV4 = (p: Checked) => !!p.glance || p.care.some(r => r.kind === 'take cuttings' || r.ready || 'flowers' in r.when);
+const usesV4 = (p: Checked) => !!p.glance || !!p.identity.lookAlike || !!p.safety.weed || p.start.methods.some(m => m.method === 'bulb')
+  || (p.look as { plantingSize?: { pot?: string } } | undefined)?.plantingSize?.pot === 'bulb'
+  || p.care.some(r => r.kind === 'take cuttings' || r.ready || 'flowers' in r.when || ('during' in r.when && r.when.during === 'flowering'));
 const commonChecks = (p: Checked, ctx: z.RefinementCtx) => {
   if (p.identity.kind === 'fruit tree' && !p.tree) ctx.addIssue({ code: 'custom', path: ['tree'], message: 'fruit trees need a tree block' });
   if (p.life.cycle === 'annual' && p.life.firstPickYear !== 1) ctx.addIssue({ code: 'custom', path: ['life', 'firstPickYear'], message: 'annuals are picked in year 1' });
   if (p.look && p.schemaVersion < 3) ctx.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'a record with look is schema v3' });
-  if (usesV4(p) && p.schemaVersion < 4) ctx.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'a record with glance, cuttings, flowering timing or a size gate is schema v4' });
+  if (usesV4(p) && p.schemaVersion < 4) ctx.addIssue({ code: 'custom', path: ['schemaVersion'], message: 'a record with glance, cuttings, flowering timing, a size gate, a look-alike group, a bulb or a weed status is schema v4' });
 };
 
 /** A food-garden record: what PlantKeeper's engine and screens use. */

@@ -95,7 +95,8 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
     // Timing tied to flowering each year (v4) needs to know when it flowers. (The older { after: 'flowering' } on an
     // ornamental without look.flowers gives no dates either; those are listed in docs/DATA-GAPS.md, not failed here.)
     r.care.forEach((c, i) => {
-      if ('flowers' in c.when && !r.look?.flowers && !r.harvest) problems.push(`${where}: care.${i} is timed by flowering but the record has no look.flowers`);
+      const byFlowering = 'flowers' in c.when || ('during' in c.when && c.when.during === 'flowering');
+      if (byFlowering && !r.look?.flowers && !r.harvest) problems.push(`${where}: care.${i} is timed by flowering but the record has no look.flowers`);
     });
 
     // No month names or northern-hemisphere orientation in growing advice.
@@ -107,6 +108,10 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
       }
     }
   }
+  // A look-alike group is for telling plants apart, so it needs at least two of them.
+  const groups = new Map<string, string[]>();
+  for (const r of records) if (r.identity.lookAlike) groups.set(r.identity.lookAlike, [...groups.get(r.identity.lookAlike) ?? [], r.id]);
+  for (const [key, members] of groups) if (members.length < 2) problems.push(`${members[0]}: look-alike group "${key}" has no other plant in it`);
   return { records, problems };
 }
 

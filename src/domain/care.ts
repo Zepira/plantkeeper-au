@@ -178,6 +178,8 @@ function datesFor(when: When, planting: Planting, record: CatalogueRecord, life:
     const step = when.every * (when.unit === 'weeks' ? 7 : 1);
     const spans: [ISODate, ISODate][] = when.during === 'picking'
       ? life.picks.map(p => [p.first, p.last])
+      : when.during === 'flowering'
+        ? floweringSpans(record, life, seasons, calendarYears, planting, inLife)
       : when.during === 'growing'
         ? life.picks.length
           // Each year's growth runs from about daysToFirstPick before its first pick (never before planting).
@@ -185,7 +187,14 @@ function datesFor(when: When, planting: Planting, record: CatalogueRecord, life:
             const grow = addDays(p.first, -(record.harvest?.daysToFirstPick ?? 0));
             return [toDay(grow) < toDay(planting.plantedOn) ? planting.plantedOn : grow, p.last] as [ISODate, ISODate];
           })
-          : [[planting.plantedOn, life.end ?? to]]
+          : !record.harvest && seasons.spring && seasons.autumn
+            // Grown for its look: it grows from spring to the end of autumn each year, and rests in winter.
+            ? calendarYears.map(y => {
+              const a = dateOfWeek(y, seasons.spring!.start);
+              const b = dateOfWeek(seasons.autumn!.end < seasons.spring!.start ? y + 1 : y, seasons.autumn!.end);
+              return [toDay(a) < toDay(planting.plantedOn) ? planting.plantedOn : a, life.end && toDay(b) > toDay(life.end) ? life.end : b] as [ISODate, ISODate];
+            }).filter(([a, b]) => toDay(a) <= toDay(b))
+            : [[planting.plantedOn, life.end ?? to]]
         : [[planting.plantedOn, life.end ?? to]];
     for (const [a, b] of spans) for (let d = a; toDay(d) <= toDay(b); d = addDays(d, step)) out.push(d);
   } else if ('season' in when && !('everyYears' in when)) {
@@ -246,6 +255,17 @@ function floweringWeek(record: CatalogueRecord, seasons: Seasons, at: 'start' | 
   const spans = f.seasons.map(id => seasons[id as SeasonId]).filter(s => !!s);
   if (!spans.length) return null;
   return at === 'start' ? partStart(spans[0], f.part) : (spans[spans.length - 1].end + 1) % 52;
+}
+
+/** Each year's flowering, from look.flowers (or about three weeks before each first pick for a food plant without it). */
+function floweringSpans(record: CatalogueRecord, life: Life, seasons: Seasons, years: number[], planting: Planting, inLife: (d: ISODate) => boolean): [ISODate, ISODate][] {
+  if (life.picks.length && !record.look?.flowers) return life.picks.map(p => [addDays(p.first, -FLOWERING_BEFORE_PICK_DAYS), p.first]);
+  const a = floweringWeek(record, seasons, 'start'), b = floweringWeek(record, seasons, 'end');
+  if (a == null || b == null) return [];
+  return years.map(y => {
+    const from = dateOfWeek(y, a), to = addDays(dateOfWeek(b < a ? y + 1 : y, b), -1);
+    return [toDay(from) < toDay(planting.plantedOn) ? planting.plantedOn : from, to] as [ISODate, ISODate];
+  }).filter(([x, y]) => toDay(x) <= toDay(y) && (inLife(x) || inLife(y)));
 }
 
 /** Dated tasks for one planting from `from` to `to` (inclusive), sorted by date. Food and ornamental records alike. */
@@ -318,24 +338,31 @@ export interface GlanceAnswer {
   howFar?: NonNullable<Glance['cutBack']>['howFar'];
   /** The next time it's due for an established plant here, from the matching care rule (none for a no). */
   next?: ISODate;
+  /** It fell due in the last few weeks, so now is a good time (next is then that recent date). */
+  now?: boolean;
   howTo?: string;
   ready?: string;
   cutting?: CareRule['cutting'];
 }
 
-const ESTABLISHED_YEARS = 3;
+/** An established plant: three years in, or younger for a short-lived one, so it's still within its lifespan. */
+/** A job that fell due this many days ago still counts as "now" in care at a glance. */
+const NOW_DAYS = 28;
+const establishedYears = (r: CatalogueRecord) => Math.max(1, Math.min(3, r.life.lifespanYears[0] - 1));
 
 /**
  * Care at a glance for a plant in this postcode: each question the record answers, with the next date it falls due
  * for an established plant (or for this planting, when given), from the care rule of the matching kind.
+ * When several rules match (softwood and hardwood cuttings), the soonest is given; one that fell due in the last four
+ * weeks counts as now.
  */
 export function glanceOf(record: CatalogueRecord, climate: Climate, today: ISODate, planting?: Planting): GlanceAnswer[] {
   const g = record.glance;
   if (!g) return [];
   const p: Planting = planting ?? {
-    id: 'glance', plantId: record.id, method: record.start.beginnerMethod, plantedOn: addDays(today, -365 * ESTABLISHED_YEARS),
+    id: 'glance', plantId: record.id, method: record.start.beginnerMethod, plantedOn: addDays(today, -365 * establishedYears(record)),
   };
-  const tasks = careTasksFor(p, record, climate, today, addDays(today, 365));
+  const tasks = careTasksFor(p, record, climate, addDays(today, -NOW_DAYS), addDays(today, 365));
   const out: GlanceAnswer[] = [];
   for (const question of Object.keys(GLANCE_KINDS) as GlanceQuestion[]) {
     const item = g[question];
@@ -344,7 +371,7 @@ export function glanceOf(record: CatalogueRecord, climate: Climate, today: ISODa
     out.push({
       question, answer: item.answer, why: item.why,
       ...('howFar' in item && item.howFar ? { howFar: item.howFar } : {}),
-      ...(t ? { next: t.date, howTo: t.howTo, ...(t.ready ? { ready: t.ready } : {}), ...(t.cutting ? { cutting: t.cutting } : {}) } : {}),
+      ...(t ? { next: t.date, ...(toDay(t.date) < toDay(today) ? { now: true } : {}), howTo: t.howTo, ...(t.ready ? { ready: t.ready } : {}), ...(t.cutting ? { cutting: t.cutting } : {}) } : {}),
     });
   }
   return out;

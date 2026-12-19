@@ -35,6 +35,16 @@ Another session is building the big-screen planner (Grow, ADR 0013). This work i
 - The care engine (`careTasksFor`) takes ornamentals: no picking, a life from planting to renew (perennials) or about 180 days (annuals, an assumption), yearly jobs from the rules. `glanceOf(record, climate, today, planting?)` answers each glance question with the next date it falls due for an established plant (three years in) or for a given planting.
 - Not yet: look-alike groups for the "which one is mine?" picker, and catalogue variants with their own care; decided in G3 with real records.
 
+### Added in G3 (19 Dec 2026)
+
+- **Look-alikes:** `identity.lookAlike` groups plants people mix up by name (`lily`: Lilium, arum lily, calla lily, daylily; `hydrangea`: bigleaf and panicle). `lookAlikesOf()` lists a group for "which one is yours?"; plants:check wants two or more in a group.
+- **Variants with their own care are their own records** (`hydrangea-panicle`), grouped by `lookAlike`, rather than a variant mechanism: their care, size and site differ too much to inherit.
+- **Weed status:** `safety.weed` lists states where a plant is declared (law restricts planting, sale or moving it) and where it's an environmental weed. `declaredWeedIn(record, state)` lets the app hold back a declared weed; the white arum lily is declared in WA and SA.
+- **Bulbs:** `bulb` is a start method and a nursery size.
+- **While it flowers:** `{ every, unit, during: 'flowering' }` repeats a job through each year's flowering (deadheading carnations, lilies, callas).
+- **Care at a glance says "now"** for a job that fell due in the last four weeks, so a window that has just opened (hydrangea cuttings in early summer) reads as now rather than next year. An established plant is three years in, or younger when its lifespan is short.
+- **"While growing" for ornamentals** is spring to the end of autumn each year, not all year.
+
 ## Consequences
 
 - `docs/PLAN.md` §1 changes: ornamentals are cared for, still not planned.

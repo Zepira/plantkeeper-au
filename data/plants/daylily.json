@@ -1,6 +1,6 @@
 {
   "id": "daylily",
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "identity": {
     "names": {
       "au": "Daylily",
@@ -11,7 +11,8 @@
     "latin": "Hemerocallis",
     "family": "Asphodelaceae",
     "kind": "perennial",
-    "colour": "#E3A43A"
+    "colour": "#E3A43A",
+    "lookAlike": "lily"
   },
   "life": {
     "cycle": "perennial",
@@ -179,7 +180,11 @@
     },
     "model": {
       "id": "daylily",
-      "stages": ["young", "half", "mature"]
+      "stages": [
+        "young",
+        "half",
+        "mature"
+      ]
     },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Hemerocallis_'Endless_Heart'_6_2021_Dily-_(51267318327).jpg",

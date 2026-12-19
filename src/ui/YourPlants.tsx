@@ -90,7 +90,7 @@ function VarietyForm({ catalogue, taken, onDirty, onDone }: { catalogue: PlantRe
 }
 
 const KINDS: Kind[] = ['vegetable', 'herb', 'fruit', 'fruit tree', 'flower', 'bush food'];
-const METHODS: StartMethodId[] = ['direct seed', 'punnet seed', 'seedling', 'cutting', 'tuber', 'crown', 'grafted tree'];
+const METHODS: StartMethodId[] = ['direct seed', 'punnet seed', 'seedling', 'cutting', 'tuber', 'bulb', 'crown', 'grafted tree'];
 
 function NewForm({ catalogue, taken, onDirty, onDone }: { catalogue: PlantRecord[]; taken: string[]; onDirty: () => void; onDone: (r: PlantRecord) => void }) {
   const [name, setName] = useState('');

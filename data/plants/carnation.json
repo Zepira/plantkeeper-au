@@ -1,0 +1,443 @@
+{
+  "id": "carnation",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Carnation",
+      "aliases": [
+        "Border carnation",
+        "Clove pink",
+        "Gillyflower",
+        "Dianthus"
+      ]
+    },
+    "latin": "Dianthus caryophyllus",
+    "family": "Caryophyllaceae",
+    "kind": "perennial",
+    "colour": "#D9677E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      3
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Shoots that haven't flowered, in summer; named kinds only come true this way."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Named kinds don't come true from seed."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 30,
+      "betweenRows": 30
+    },
+    "squares": 1.0,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      15,
+      40
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6.5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snip each faded flower back to the next bud or side shoot, and keep doing it while it flowers.",
+      "why": "Keeps it tidy and brings more flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Give tall carnations a thin stake or a wire ring before the flower stems lengthen. Short pinks don't need it.",
+      "why": "The heavy heads bend the stems over.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed lightly and scatter a little dolomite lime around it.",
+      "why": "Stops the middle of the clump dying out.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Trim straggly stems lightly to tidy the plant.",
+      "why": "Keeps it compact.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Pull the top off a shoot that hasn't flowered so it snaps at a leaf joint (a \"piping\"), strip the lowest leaves and push it into gritty mix.",
+      "why": "Carnations get bare in the middle after two or three years; cuttings replace them.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snipping faded flowers keeps new ones coming."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "A light trim when it gets straggly; it doesn't need cutting hard."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Plants go bare after two or three years, and shoots that haven't flowered root easily."
+    },
+    "dont": [
+      {
+        "what": "Don't let it sit in wet soil.",
+        "why": "Wet, not cold, is what kills carnations."
+      },
+      {
+        "what": "Don't plant it deeper than it was in its pot.",
+        "why": "A buried crown rots."
+      },
+      {
+        "what": "Don't let pots dry out in hot weather.",
+        "why": "Pots dry fast, and the flowers suffer."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (pets: mild stomach upset)",
+      "sap (skin)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Can irritate skin; wear gloves."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in sun and good drainage, with a long flowering season.",
+    "mistakes": [
+      "Planting in heavy, wet soil.",
+      "Burying the crown.",
+      "Leaving tall kinds unstaked."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, deadhead often, and take a few cuttings in summer to keep it going."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#8FA3A0"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D9677E",
+        "#C2273B",
+        "#F5F0E6"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Rust",
+      "kind": "disease",
+      "signs": "Rusty-brown powdery spots on the leaves.",
+      "fix": "Pick off spotted leaves and bin them.",
+      "prevent": "Water the soil, not the leaves, and give plants room for air."
+    },
+    {
+      "name": "Fusarium wilt",
+      "kind": "disease",
+      "signs": "Lower leaves yellow and wilt, often on one side first, then the plant dies; the stem is streaked brown inside.",
+      "fix": "Pull the plant out and bin it; sprays don't cure it.",
+      "prevent": "Start from clean plants in free-draining soil, and don't replant carnations in the same spot."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small soft insects on shoots and buds.",
+      "fix": "Hose them off or squash them."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/carnation",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dianthus/9441324",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/ad9035e2-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Genus page."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dianthus/9441324",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-dianthus/102858686",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/carnations",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dianthus/9441324",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-dianthus/102858686",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/carnations",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dianthus/9441324",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-dianthus/102858686",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/carnation",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dianthus/9441324",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/carnations",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "psu-extension",
+          "url": "https://extension.psu.edu/carnation-dianthus-diseases",
+          "checked": "2026-12-19",
+          "note": "Disease page, not the yield page the registry names."
+        },
+        {
+          "id": "pnw-handbooks",
+          "url": "https://pnwhandbooks.org/plantdisease/host-disease/carnation-dianthus-caryophyllus-fusarium-wilt",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dianthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "low",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Sources disagree on pH (ABC profile: slightly acid; RHS, NC State and ABC plant finder: neutral to alkaline, lime yearly) and heat (ABC: suits hot dry gardens; NC State: dislikes high heat). How far and when to cut back has no source: the light trim after flowering is Claude's. Root depth, pot size, climate rules, salt and the deadhead and staking timing are Claude's estimates. ABC says the flowers are edible; ASPCA lists the plant as toxic to pets (mild). The OGTR Biology of Carnation would be a better Australian source (blocked to automated reading)."
+  }
+}

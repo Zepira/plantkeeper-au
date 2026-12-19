@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import hydrangeaJson from '../../../data/plants/hydrangea.json';
 import { type Planting, careTasksFor, glanceOf } from '../care';
+import { declaredWeedIn, lookAlikesOf } from '../catalogue';
 import { type RegistrySource, checkCatalogue } from '../catalogueCheck';
 import { addDays, toDay, weekOf } from '../dates';
 import { OrnamentalRecord, type OrnamentalRecordInput, parseCatalogueRecord } from '../schema';
@@ -15,8 +16,18 @@ import { COOL, TOMATO, TOMATO_IN } from './fixtures';
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 
+/** The catalogue's hydrangea as it was in v3 (water, a late-winter prune, mulch), so these tests don't move with the data. */
+const BASE = (): OrnamentalRecordInput => {
+  const r = clone(hydrangeaJson) as unknown as OrnamentalRecordInput & { glance?: unknown };
+  r.schemaVersion = 3;
+  delete r.glance;
+  delete r.identity.lookAlike;
+  const keep = (k: string) => r.care.find(c => c.kind === k)!;
+  r.care = [keep('water'), { ...keep('prune'), when: { season: 'winter', part: 'late' } }, keep('mulch')];
+  return r;
+};
 const HYDRANGEA_IN = (): OrnamentalRecordInput => {
-  const r = clone(hydrangeaJson) as unknown as OrnamentalRecordInput;
+  const r = BASE();
   r.schemaVersion = 4;
   r.care = [
     ...r.care,
@@ -67,7 +78,7 @@ describe('schema v4', () => {
   });
 
   it('still reads v3 records as they were', () => {
-    expect(parseCatalogueRecord(hydrangeaJson).success).toBe(true);
+    expect(parseCatalogueRecord(BASE()).success).toBe(true);
   });
 });
 
@@ -139,7 +150,7 @@ describe('care at a glance', () => {
   });
 
   it('is empty for a record without one', () => {
-    expect(glanceOf(OrnamentalRecord.parse(hydrangeaJson), COOL, today)).toEqual([]);
+    expect(glanceOf(OrnamentalRecord.parse(BASE()), COOL, today)).toEqual([]);
   });
 });
 
@@ -175,5 +186,108 @@ describe('plants:check on v4', () => {
 
   it('leaves food records without v4 fields alone', () => {
     expect(checkCatalogue([{ file: 'data/plants/tomato.json', json: clone(TOMATO_IN) }], [{ id: 'test-source', use: 'source' }], ['basil']).problems).toEqual([]);
+  });
+});
+
+describe('"while growing" for an ornamental', () => {
+  it('runs from spring to the end of autumn each year, not through winter', () => {
+    const water = year.filter(t => t.kind === 'water');
+    expect(water.length).toBeGreaterThan(20);
+    expect(water.some(t => weeksApart(weekOf(t.date), seasons.winter!.start + 6) <= 3)).toBe(false);
+  });
+});
+
+describe('G3 additions', () => {
+  it('repeats a job while it flowers, and only then', () => {
+    const r = HYDRANGEA_IN();
+    r.care[3] = { ...r.care[3], when: { every: 2, unit: 'weeks', during: 'flowering' } };
+    const t = careTasksFor(established, OrnamentalRecord.parse(r), COOL, '2026-07-01', '2027-06-30').filter(x => x.kind === 'deadhead');
+    expect(t.length).toBeGreaterThanOrEqual(5);
+    // Summer flowering only: nothing in winter.
+    expect(t.some(x => weeksApart(weekOf(x.date), seasons.winter!.start + 6) <= 4)).toBe(false);
+  });
+
+  it('says "now" for a job that fell due in the last few weeks', () => {
+    const r = HYDRANGEA_IN();
+    const c = r.care.find(x => x.kind === 'take cuttings')!;
+    c.when = { flowers: 'start' };
+    const rec = OrnamentalRecord.parse(r);
+    const start = careTasksFor(established, rec, COOL, '2026-07-01', '2027-06-30').find(x => x.kind === 'take cuttings')!.date;
+    const g = glanceOf(rec, COOL, addDays(start, 10)).find(a => a.question === 'cuttings')!;
+    expect(g.now).toBe(true);
+    expect(g.next).toBe(start);
+    expect(glanceOf(rec, COOL, addDays(start, -10)).find(a => a.question === 'cuttings')!.now).toBeUndefined();
+  });
+
+  it('gives a short-lived plant this year\'s jobs as an established plant', () => {
+    const r = HYDRANGEA_IN();
+    r.life!.lifespanYears = [2, 3];
+    expect(glanceOf(OrnamentalRecord.parse(r), COOL, '2026-07-01').find(a => a.question === 'prune')!.next).toBeDefined();
+  });
+
+  it('wants v4 for a bulb, a look-alike group or a weed status', () => {
+    for (const change of [
+      (r: OrnamentalRecordInput) => { r.identity.lookAlike = 'hydrangea'; },
+      (r: OrnamentalRecordInput) => { r.start.methods.push({ method: 'bulb', ok: true, beginnerFriendly: true }); },
+      (r: OrnamentalRecordInput) => { r.safety.weed = { declared: ['WA'], environmental: [], note: 'x' }; },
+    ]) {
+      const r = BASE();
+      change(r);
+      expect(parseCatalogueRecord(r).success).toBe(false);
+      r.schemaVersion = 4;
+      expect(parseCatalogueRecord(r).success).toBe(true);
+    }
+  });
+});
+
+describe('look-alikes and weeds', () => {
+  const a = OrnamentalRecord.parse({ ...HYDRANGEA_IN(), id: 'a', identity: { ...HYDRANGEA_IN().identity, lookAlike: 'lily' } });
+  const b = OrnamentalRecord.parse({ ...HYDRANGEA_IN(), id: 'b', identity: { ...HYDRANGEA_IN().identity, lookAlike: 'lily' },
+    safety: { ...HYDRANGEA_IN().safety, weed: { declared: ['WA', 'SA'], environmental: ['VIC'], note: 'x' } } });
+  const c = OrnamentalRecord.parse({ ...HYDRANGEA_IN(), id: 'c' });
+
+  it('lists the plants people mix up, this one first', () => {
+    expect(lookAlikesOf(b, [a, b, c]).map(r => r.id)).toEqual(['b', 'a']);
+    expect(lookAlikesOf(c, [a, b, c]).map(r => r.id)).toEqual(['c']);
+  });
+
+  it('knows where a plant is a declared weed', () => {
+    expect(declaredWeedIn(b, 'wa')).toBe(true);
+    expect(declaredWeedIn(b, 'VIC')).toBe(false);
+    expect(declaredWeedIn(b, null)).toBe(false);
+    expect(declaredWeedIn(a, 'WA')).toBe(false);
+  });
+
+  it('plants:check wants a look-alike group of two or more', () => {
+    const registry: RegistrySource[] = [{ id: 'rhs', use: 'source' }];
+    const one = checkCatalogue([{ file: 'data/plants/hydrangea.json', json: HYDRANGEA_IN() }], registry).problems;
+    expect(one.some(p => /look-alike group/.test(p))).toBe(false);
+    const r = HYDRANGEA_IN(); r.identity.lookAlike = 'lonely';
+    expect(checkCatalogue([{ file: 'data/plants/hydrangea.json', json: r }], registry).problems.some(p => /look-alike group "lonely"/.test(p))).toBe(true);
+  });
+});
+
+describe('the real records (G3)', async () => {
+  const { ALL_RECORDS } = await import('../../data/catalogue');
+  const byId = (id: string) => ALL_RECORDS.find(r => r.id === id)!;
+
+  it('groups the lilies and the hydrangeas', () => {
+    expect(lookAlikesOf(byId('lilium'), ALL_RECORDS).map(r => r.id).sort()).toEqual(['arum-lily', 'calla-lily', 'daylily', 'lilium']);
+    expect(lookAlikesOf(byId('hydrangea'), ALL_RECORDS).map(r => r.id).sort()).toEqual(['hydrangea', 'hydrangea-panicle']);
+  });
+
+  it('answers Alana\'s questions', () => {
+    const today = '2026-12-19';
+    const g = (id: string) => Object.fromEntries(glanceOf(byId(id), COOL, today).map(a => [a.question, a]));
+    expect(g('hydrangea').deadhead.answer).toBe('optional');
+    expect(g('hydrangea').cuttings.answer).toBe('yes');
+    expect(g('lilium').cutBack).toMatchObject({ answer: 'yes', howFar: 'to the ground' });
+    expect(g('lilium').deadhead.answer).toBe('yes');
+    expect(g('carnation').deadhead.answer).toBe('yes');
+  });
+
+  it('marks the white arum lily as declared in WA and SA', () => {
+    expect(declaredWeedIn(byId('arum-lily'), 'WA')).toBe(true);
+    expect(declaredWeedIn(byId('calla-lily'), 'WA')).toBe(false);
   });
 });
