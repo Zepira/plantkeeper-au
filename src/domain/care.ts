@@ -30,7 +30,12 @@ export interface Planting {
   pot?: { diameterCm: number; depthCm: number } | null;
 }
 
-export type LifeKind = 'sow' | 'plant out' | 'first pick' | 'last pick' | 'pull out' | 'renew';
+export type LifeKind = 'sow' | 'plant out' | 'first pick' | 'last pick' | 'pull out' | 'renew' | StoreKind;
+/** Jobs for food kept in a cool, dry store (knowledge base R44): cure it, then look it over every few weeks. */
+export type StoreKind = 'cure' | 'check the store';
+export const STORE_KINDS: readonly StoreKind[] = ['cure', 'check the store'];
+/** How often to look over stored food ("every few weeks", R44): an assumption, in DATA-GAPS. */
+export const STORE_CHECK_DAYS = 21;
 export type TaskKind = CareKind | LifeKind;
 
 export interface CareTask {
@@ -58,6 +63,7 @@ const VERB: Record<TaskKind, string> = {
   'cut back': 'Cut back', renew: 'Replace', 'protect from frost': 'Cover against frost', 'protect from heat': 'Shade from heat',
   'check for pests': 'Check for pests on', 'harvest regularly': 'Keep picking', sow: 'Sow', 'plant out': 'Plant out',
   'first pick': 'First pick of', 'last pick': 'Last pick of', 'pull out': 'Pull out',
+  cure: 'Cure', 'check the store': 'Look over the stored',
 };
 export const taskTitle = (kind: TaskKind, name: string) => `${VERB[kind]} ${name.toLowerCase()}`;
 
@@ -208,6 +214,19 @@ export function careTasksFor(planting: Planting, record: PlantRecord, climate: C
   for (const p of life.picks) {
     add(p.first, 'first pick', record.harvest.how, record.harvest.signs);
     if (p.last !== p.first) add(p.last, 'last pick', record.harvest.storage, 'The end of this season\'s picking.');
+    // Kept in a cool, dry store (onions, garlic, pumpkins, potatoes): cure it, then look it over every few weeks for
+    // as long as it keeps (R44).
+    const store = record.harvest.stores?.find(s => s.where === 'cool-dry');
+    if (store) {
+      const low = name.toLowerCase();
+      const cure = store.cureDays ?? 0;
+      if (cure) add(p.last, 'cure', `Leave the ${low} harvest somewhere dry, airy and out of the sun for about ${cure} days, until the skins are dry, before you store it. Put damaged ones aside to eat first.`, 'Cured, it keeps for months; uncured, it rots in the store.');
+      const apart = record.id === 'potato' || record.id === 'onion' ? ' Keep onions and potatoes in different places: together, both spoil sooner.' : '';
+      const sprouts = record.id === 'potato' ? ' Rub off any sprouts.' : '';
+      for (let d = cure + STORE_CHECK_DAYS; d < store.keepsWeeks[1] * 7; d += STORE_CHECK_DAYS) {
+        add(addDays(p.last, d), 'check the store', `Look over the ${low} in the store. Eat the small, marked or soft ones first and throw out any that have started to rot.${sprouts}${apart}`, 'One bad one spoils the ones touching it.');
+      }
+    }
   }
   if (life.end) {
     if (record.life.cycle === 'perennial') add(life.end, 'renew', 'Plan a replacement: it is near the end of its usual productive life.', 'Old plants crop less.', 'moderate', true);

@@ -23,7 +23,7 @@ import { CareKind } from './schema';
 export const DIAGRAMS = ['pinch-out', 'tie-in', 'hand-pollinate', 'thin'] as const;
 export type Diagram = (typeof DIAGRAMS)[number];
 
-export const LIFE_KINDS = ['sow', 'plant out', 'first pick', 'last pick', 'pull out', 'renew'] as const;
+export const LIFE_KINDS = ['sow', 'plant out', 'first pick', 'last pick', 'pull out', 'renew', 'cure', 'check the store'] as const;
 export const TASK_KINDS: TaskKind[] = [...new Set<TaskKind>([...CareKind.options, ...LIFE_KINDS])];
 
 export type Block =

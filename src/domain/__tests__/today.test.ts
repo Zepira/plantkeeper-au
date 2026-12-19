@@ -50,6 +50,37 @@ describe('jobs', () => {
   });
 });
 
+describe('stored food (knowledge base R44)', () => {
+  const onion = { ...placeAt(get('onion'), bed, { x: 0, y: 0 }, '2026-06-01', []), id: 'onion-1', planted: true };
+  it('cures onions when the picking ends, then looks over the store every few weeks while they keep', () => {
+    const tasks = tasksIn(garden, [onion], records, MELB, '2026-06-01', '2028-06-01');
+    const cure = tasks.filter(t => t.kind === 'cure');
+    const checks = tasks.filter(t => t.kind === 'check the store');
+    const last = tasks.filter(t => t.kind === 'last pick' || t.kind === 'first pick').map(t => t.date).sort().pop()!;
+    expect(cure.map(t => t.date)).toContain(last);
+    expect(cure[0].howTo).toMatch(/14 days/);
+    expect(checks.length).toBeGreaterThan(1);
+    // Every three weeks after curing, never past how long onions keep (20 weeks at best).
+    const fromCure = checks.filter(t => t.date > last).map(t => (Date.parse(t.date) - Date.parse(last)) / 86400000);
+    expect(fromCure[0]).toBe(14 + 21);
+    expect(Math.max(...fromCure)).toBeLessThan(20 * 7);
+    expect(checks[0].howTo).toMatch(/onions and potatoes in different places/);
+  });
+  it('keeps the store jobs after the crop is pulled out, and names no bed', () => {
+    const all = tasksIn(garden, [onion], records, MELB, '2026-06-01', '2028-06-01');
+    const last = all.filter(t => t.kind === 'cure')[0].date;
+    const pulled = tasksIn(garden, [{ ...onion, removedOn: last }], records, MELB, '2026-06-01', '2028-06-01');
+    expect(pulled.some(t => t.kind === 'check the store')).toBe(true);
+    expect(pulled.some(t => t.kind === 'water' && t.date >= last)).toBe(false);
+    const job = jobsFor(garden, pulled, records, {}).find(j => j.kind === 'check the store')!;
+    expect(job.title).toBe('Look over the stored onion');
+  });
+  it('gives no store jobs to food kept in the fridge or eaten fresh', () => {
+    const tasks = tasksIn(garden, plantings, records, MELB, '2026-10-20', '2027-12-31');
+    expect(tasks.some(t => t.kind === 'cure' || t.kind === 'check the store')).toBe(false);
+  });
+});
+
 describe('the Today list', () => {
   const today = '2026-11-20';
   it('splits jobs into overdue, today, this week and later, with nothing older than 14 days', () => {
