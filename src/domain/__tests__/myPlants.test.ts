@@ -131,13 +131,28 @@ describe('my garden next jobs (G5)', () => {
     expect(mine.plants[0].next!.date < TODAY).toBe(true);
   });
 
+  it('keeps a job with a window on Home until the window closes, even for a plant added today', () => {
+    const h = byId('hydrangea');
+    const { garden, place } = addPlace(base, 'Front bed');
+    const p = addPlant({ record: h, whereId: place.id, age: 'young', count: 1, heightCm: 20, today: TODAY, taken: [] });
+    const list = todayList({ garden, plantings: [p], records: recordsOf(h), climate: COOL, docs: {}, today: TODAY });
+    const cut = list.overdue.find(j => j.kind === 'take cuttings');
+    expect(cut, 'cuttings still in season').toBeDefined();
+    expect(cut!.until! >= TODAY).toBe(true);
+    expect(daysBetween(cut!.date, TODAY)).toBeGreaterThan(14);
+    // Once the window has closed it drops off.
+    const later = todayList({ garden, plantings: [p], records: recordsOf(h), climate: COOL, docs: {}, today: addDays(cut!.until!, 15) });
+    expect(later.overdue.some(j => j.kind === 'take cuttings' && j.date === cut!.date)).toBe(false);
+  });
+
   it("doesn't list jobs from before a plant was added as missed", () => {
     const h = byId('hydrangea');
     const { garden, place } = addPlace(base, 'Front bed');
     const p = addPlant({ record: h, whereId: place.id, age: 'established', count: 1, today: TODAY, taken: [] });
     expect(p.addedOn).toBe(TODAY);
     const list = todayList({ garden, plantings: [p], records: recordsOf(h), climate: COOL, docs: {}, today: TODAY });
-    expect(list.overdue).toEqual([]);
+    // Only jobs still in season stay; nothing from a single day before it was added.
+    expect(list.overdue.every(j => j.until && j.until >= TODAY)).toBe(true);
     const before = todayList({ garden, plantings: [{ ...p, addedOn: undefined }], records: recordsOf(h), climate: COOL, docs: {}, today: TODAY });
     expect(before.overdue.length).toBeGreaterThan(0);
   });

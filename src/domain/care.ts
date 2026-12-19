@@ -1,7 +1,7 @@
 import { toEnginePlant } from './catalogue';
 import { type ISODate, addDays, dateOfWeek, daysBetween, toDay, weekOf, yearOf } from './dates';
 import { type CareKind, type CareRule, type CatalogueRecord, GLANCE_KINDS, type Glance, type PlantRecord, type StartMethodId, type When, isFoodRecord } from './schema';
-import { type Seasons, type SeasonId, partStart, seasonsOf } from './seasons';
+import { type Seasons, type SeasonId, partStart, partWeeks, seasonsOf } from './seasons';
 import type { Climate } from './types';
 import { growsAt } from './windows';
 
@@ -59,6 +59,11 @@ export interface CareTask {
   ready?: string;
   /** For "take cuttings": which kind (v4). */
   cutting?: CareRule['cutting'];
+  /**
+   * The last day it can still be done, for a job timed by season: the end of that part of the season ("early
+   * summer"), or of the whole season. Home keeps it until then (G5).
+   */
+  until?: ISODate;
 }
 
 const FLOWERING_BEFORE_PICK_DAYS = 21;
@@ -151,6 +156,14 @@ function lifeOfUncached(planting: Planting, plant: CatalogueRecord, climate: Cli
 const yearIndex = (planting: Planting, d: ISODate) => Math.floor(daysBetween(planting.plantedOn, d) / 365) + 1;
 
 /** Every date a `when` falls on, between `from` and `to` (inclusive), for this planting. */
+/** How many days a job timed by season stays doable: that part of the season, or all of it. Other timings: one day. */
+function windowDays(when: When, seasons: Seasons): number {
+  if (!('season' in when) || !when.season) return 1;
+  const span = seasons[when.season];
+  if (!span) return 1;
+  return partWeeks(span, 'part' in when ? when.part : undefined) * 7;
+}
+
 function datesFor(when: When, planting: Planting, record: CatalogueRecord, life: Life, seasons: Seasons, climate: Climate, from: ISODate, to: ISODate): ISODate[] {
   const out: ISODate[] = [];
   const start = life.sow ?? planting.plantedOn;
@@ -277,7 +290,7 @@ export function careTasksFor(planting: Planting, record: CatalogueRecord, climat
   const name = record.identity.names.au;
   const tasks: CareTask[] = [];
   const within = (d: ISODate) => toDay(d) >= toDay(from) && toDay(d) <= toDay(to);
-  const add = (date: ISODate, kind: TaskKind, howTo: string, why: string, skill: 'easy' | 'moderate' = 'easy', optional = false, extra: Pick<CareTask, 'ready' | 'cutting'> = {}) => {
+  const add = (date: ISODate, kind: TaskKind, howTo: string, why: string, skill: 'easy' | 'moderate' = 'easy', optional = false, extra: Pick<CareTask, 'ready' | 'cutting' | 'until'> = {}) => {
     if (within(date)) tasks.push({ date, kind, plantingId: planting.id, plantId: record.id, title: taskTitle(kind, name), howTo, why, skill, optional, year: yearIndex(planting, date), ...extra });
   };
 
@@ -321,7 +334,11 @@ export function careTasksFor(planting: Planting, record: CatalogueRecord, climat
     // A size gate: skip while the plant is known to be too small; otherwise the job carries how to tell.
     if (r.ready?.minHeightCm && planting.heightCm != null && planting.heightCm < r.ready.minHeightCm) continue;
     const extra = { ...(r.ready ? { ready: r.ready.note } : {}), ...(r.cutting ? { cutting: r.cutting } : {}) };
-    for (const d of datesFor(r.when, planting, record, life, seasons, climate, from, to)) add(d, r.kind, r.howTo, r.why, r.skill, r.optional, extra);
+    // A pest check is a look, not a window to catch: it keeps its day.
+    const days = r.kind === 'check for pests' ? 1 : windowDays(r.when, seasons);
+    for (const d of datesFor(r.when, planting, record, life, seasons, climate, from, to)) {
+      add(d, r.kind, r.howTo, r.why, r.skill, r.optional, { ...extra, ...(days > 1 ? { until: addDays(d, days - 1) } : {}) });
+    }
   }
 
   const seen = new Set<string>();

@@ -44,6 +44,5 @@ Each is one pull request that leaves the app working. Pull main before each, and
 
 - Which 60 plants: start from what Australian nurseries sell most (Gardening Australia's most-asked, Plant Selector+, state "grow me instead" lists), weighted to natives.
 - ~~Where "My garden" sits on the phone~~: decided in G5. The Garden tab opens it on the phone; a sidebar link on desktop (ADR 0017).
-- Home drops a job two weeks after its date, so a window that stays open longer (taking cuttings through early summer) falls off Home while the care page still says "now". A job with a window, shown until the window closes, would fix it.
 - Photos for "which one is yours?" (licensed or our own; `docs/DATA-GAPS.md`).
 - Whether a plant can be photographed to add it (needs the Claude server, UX-PLAN §5f); not in this plan.

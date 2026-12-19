@@ -19,6 +19,7 @@ import { F, T, chip, round, text } from './theme';
  * up. Your own jobs ("Fix the tap") sit alongside, and a line for the journal sits at the bottom.
  */
 
+const dayMonth = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const short = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 export function Today(props: {
@@ -100,7 +101,7 @@ export function Today(props: {
       )}
       <Columns main={<>
       {list.ready.length > 0 && <Ready ready={list.ready} nameOf={nameOf} records={props.records} areas={props.areas} info={props.harvestInfo} onLog={props.onLog} onHarvests={props.onHarvests} beginner={!!props.beginner} />}
-      {list.overdue.length > 0 && <Section title="Still to do" note="From the last two weeks. Older jobs drop off on their own.">{list.overdue.map(row)}</Section>}
+      {list.overdue.length > 0 && <Section title="Still to do" note="From the last two weeks, or still in season. Older jobs drop off on their own.">{list.overdue.map(row)}</Section>}
       <Section title="Today">
         {list.today.length ? list.today.map(row) : <Text style={text.muted}>Nothing due today.</Text>}
         {list.doneToday.map(j => (
@@ -187,7 +188,7 @@ function JobRow({ job, records, onTick, onSnooze, onSkip, onDelete, onOpenArea, 
           <View style={{ flex: 1 }}>
             <Text style={text.strong}>{job.title}</Text>
             <Text style={text.small}>
-              {job.showOn !== job.date ? `Snoozed to ${short(job.showOn)}` : short(job.date)}
+              {job.showOn !== job.date ? `Snoozed to ${short(job.showOn)}` : job.until && job.until > job.date ? `${dayMonth(job.date)} to ${dayMonth(job.until)}` : short(job.date)}
               {job.optional ? ' · optional' : ''}{job.skill === 'moderate' ? ' · takes some practice' : ''}{job.repeat ? ` · ${job.repeat}` : ''}
             </Text>
           </View>
