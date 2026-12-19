@@ -161,9 +161,26 @@
       2,
       5
     ],
-    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
+    "preserves": [
+      {
+        "how": "freeze",
+        "keepsMonths": [
+          8,
+          12
+        ],
+        "kgFreshPerUnit": 0.75,
+        "unit": "L freezer",
+        "goodFor": "cooking"
+      }
+    ]
   },
-  "yield": null,
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.84,
+    "typical": 1.12,
+    "high": 1.68,
+    "rampYears": 1
+  },
   "permaculture": {
     "layer": "shrub",
     "functions": [],
@@ -235,11 +252,22 @@
   },
   "look": {
     "form": "upright",
-    "foliage": {"colour": ["#6E9A55"], "texture": "medium", "variegated": false},
+    "foliage": {
+      "colour": [
+        "#6E9A55"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
     "flowers": null,
-    "yearsToMature": [0.18, 0.26],
+    "yearsToMature": [
+      0.18,
+      0.26
+    ],
     "growthRate": "fast",
-    "plantingSize": {"pot": "seed"},
+    "plantingSize": {
+      "pot": "seed"
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Maka_(Sweet_Corn).jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Maka_%28Sweet_Corn%29.jpg/500px-Maka_%28Sweet_Corn%29.jpg",
@@ -272,9 +300,39 @@
   ],
   "provenance": {
     "fieldSources": {
-      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
-      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
-      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+      "harvest.preserves": [
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/",
+          "checked": "2026-12-18",
+          "note": "Listed with a blanching (or cook-first) time, so it freezes."
+        },
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/",
+          "checked": "2026-12-18",
+          "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."
+        }
+      ],
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
     },
     "sources": {
       "problems": [
@@ -304,7 +362,12 @@
         }
       ],
       "look": [
-        {"id": "cornell-home-gardening", "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html", "checked": "2026-12-13", "note": "Read for medium-green, medium-textured leaves and upright habit. Other look values are Claude's general knowledge."}
+        {
+          "id": "cornell-home-gardening",
+          "url": "https://www.gardening.cornell.edu/homegardening/scene05f6.html",
+          "checked": "2026-12-13",
+          "note": "Read for medium-green, medium-textured leaves and upright habit. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -459,6 +522,14 @@
           "checked": "2026-12-13",
           "note": "Beans or cucumbers to suppress weeds."
         }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-19",
+          "note": "Sweet corn: 750, 1,000 and 1,500 dozen ears per acre (about 2.2, 3.0 and 4.4 ears per m²), weighed at the source's 50 lb bag of five dozen (about 0.38 kg an ear, in the husk); our conversion."
+        }
       ]
     },
     "confidence": {
@@ -477,9 +548,10 @@
       "kitchen": "low",
       "value": "low",
       "beginner": "low",
-      "permaculture": "low"
+      "permaculture": "low",
+      "yield": "low"
     },
     "verified": false,
-    "notes": "Drafted 13 Dec 2026 from a research pass. sowMin 16 °C is our air-temperature estimate between the soil thresholds for normal (12 °C) and supersweet (18 °C) types. No yield figure from an allowed source yet. Not in the consumption baselines, so Feed my family doesn't count it."
+    "notes": "Drafted 13 Dec 2026 from a research pass. sowMin 16 °C is our air-temperature estimate between the soil thresholds for normal (12 °C) and supersweet (18 °C) types. No yield figure from an allowed source yet. Not in the consumption baselines, so Feed my family doesn't count it. Yield added 19 Dec 2026 from UVM ears per acre, weighed in the husk: the kernels are less than this."
   }
 }

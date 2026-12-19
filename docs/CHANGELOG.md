@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: more vegetables weighed
+
+- **Broccoli, sweet corn and cherry tomatoes now have yield figures** (drafts), so the growing summary weighs them like everything else instead of squeezing them in last. Bok choy, celery, chilli and rocket still have none.
+
 ## Unreleased: looking after the store
 
 - **Jobs for food that keeps:** when onions, garlic or sweet potatoes finish, Home asks you to cure them (how many days, somewhere dry, airy and out of the sun). Then, for onions, garlic, sweet potatoes, pumpkins and potatoes, it reminds you every three weeks to look over the store: eat the small or marked ones first, throw out any going bad, rub sprouts off potatoes, and keep onions and potatoes apart. The reminders stop when the food would normally be eaten or past keeping, and carry on after you've pulled the crop out.

@@ -18,6 +18,8 @@ const four = { a: { ageBand: 'adult' as const }, b: { ageBand: 'adult' as const 
 const estimate = estimateConsumption(Answers.parse({ household: four }), MODEL_DATA, 2);
 const need = Object.fromEntries(estimate.foods.map(f => [f.id, f.kgPerYear.typical]));
 const beds = (n: number): Area[] => quickBeds(n, 120, 240, []);
+/** 24 beds: two quick-start rows (quickBeds stops at 12). */
+const manyBeds = (): Area[] => { const a = beds(12); return [...a, ...quickBeds(12, 120, 240, a)]; };
 const choose = (areas: Area[], over: Partial<Parameters<typeof chooseForSpace>[0]> = {}) =>
   chooseForSpace({ estimate, records, climate: MELB, today, keeping: Keeping.parse({}), areas, ...over });
 const isTree = (id: string) => records[id].identity.kind === 'fruit tree';
@@ -56,7 +58,7 @@ describe('what to grow in this space', () => {
     expect(tight.left.filter(l => l.why === 'no room').map(l => l.plantId)).toEqual(expect.arrayContaining(['potato', 'onion', 'carrot']));
     expect(tight.selected).toEqual(expect.arrayContaining(['tomato', 'lettuce', 'chives']));
     // With plenty of room they come in, after every dearer food.
-    const roomy = choose(beds(12), { goal: GOAL.money });
+    const roomy = choose(manyBeds(), { goal: GOAL.money });
     const firstCheap = roomy.selected.findIndex(cheap);
     expect(firstCheap).toBeGreaterThan(-1);
     expect(roomy.selected.slice(firstCheap).filter(id => roomy.choices.find(c => c.plantId === id)!.usefulKg > 0).every(cheap)).toBe(true);
@@ -76,7 +78,7 @@ describe('what to grow in this space', () => {
     expect(choose(beds(2))).toEqual(both);
   });
   it('says why each plant earned its place (R36)', () => {
-    const roomy = choose(beds(12), { goal: GOAL.money });
+    const roomy = choose(manyBeds(), { goal: GOAL.money });
     const why = (id: string) => roomy.choices.find(c => c.plantId === id)?.why;
     expect(why('thyme')).toBe('herb');
     expect(why('lettuce')).toBe('quick'); // several crops a year
