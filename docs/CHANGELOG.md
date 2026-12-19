@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: looking after the store
+
+- **Jobs for food that keeps:** when onions, garlic or sweet potatoes finish, Home asks you to cure them (how many days, somewhere dry, airy and out of the sun). Then, for onions, garlic, sweet potatoes, pumpkins and potatoes, it reminds you every three weeks to look over the store: eat the small or marked ones first, throw out any going bad, rub sprouts off potatoes, and keep onions and potatoes apart. The reminders stop when the food would normally be eaten or past keeping, and carry on after you've pulled the crop out.
+- **New how-to:** "Curing and storing a crop that keeps", linked from those jobs.
+
 ## Unreleased: harvests counted once
 
 - **Fixed: someone signing in on a browser another account had used could see that account's plan.** If the last person's session ended without them signing out, the next account started from their answers, postcode and plants, and a new account saved them as its own. Each account now starts from its own plan only.
