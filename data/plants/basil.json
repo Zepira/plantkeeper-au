@@ -179,7 +179,28 @@
       2,
       5
     ],
-    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
+    "preserves": [
+      {
+        "how": "freeze",
+        "keepsMonths": [
+          8,
+          12
+        ],
+        "kgFreshPerUnit": 0.75,
+        "unit": "L freezer",
+        "goodFor": "cooking"
+      },
+      {
+        "how": "dry",
+        "keepsMonths": [
+          6,
+          12
+        ],
+        "kgFreshPerUnit": 1.13,
+        "unit": "100 g dried",
+        "goodFor": "cooking"
+      }
+    ]
   },
   "yield": {
     "basis": "per m2 per crop",
@@ -331,9 +352,56 @@
   ],
   "provenance": {
     "fieldSources": {
-      "harvest.preserves": [{"id": "clemson-hgic", "url": "https://hgic.clemson.edu/factsheet/herbs/", "checked": "2026-12-18", "note": "Basil: freeze chopped in water in ice-cube trays."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
-      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
-      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+      "harvest.preserves": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/herbs/",
+          "checked": "2026-12-18",
+          "note": "Basil: freeze chopped in water in ice-cube trays."
+        },
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/",
+          "checked": "2026-12-18",
+          "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."
+        },
+        {
+          "id": "nchfp-drying-herbs",
+          "url": "https://nchfp.uga.edu/how/dry/recipes/herbs/",
+          "checked": "2026-12-19",
+          "note": "Dries well (air dried in bunches, or in a dehydrator); store airtight, cool, dry and dark."
+        },
+        {
+          "id": "usda-fdc",
+          "url": "https://fdc.nal.usda.gov/",
+          "checked": "2026-12-19",
+          "note": "Water 92.1 g/100 g fresh, 10.4 g/100 g dried: Basil, fresh (172232) and Spices, basil, dried (171317). So about 1.13 kg fresh makes 100 g dried (our arithmetic)."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-19",
+          "note": "Dried herbs keep their flavour about 6 to 12 months stored airtight in the dark; a rule of thumb (the NCHFP page gives no time), to check. Dried for cooking."
+        }
+      ],
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
     },
     "sources": {
       "look": [

@@ -53,7 +53,7 @@ Because a second zucchini adds almost nothing once the first covers the family's
 - **What matters most** (new; one question, three sliders behind it): *save money*, *grow the most food*, *something fresh every week*. Presets: "Save the most", "Feed us", "A bit of everything".
 - **Time** (new): about how many hours a week. Default from the garden's size.
 - **Experience** (exists as the beginner filter): sets the yield band (low for a first year).
-- **Pins and bans** (new): "always 6 tomato plants", "never zucchini", "this bed is for flowers", "keep the lemon tree".
+- **Pins and bans** (new): "always 6 tomato plants", "never zucchini", "this bed is for flowers", "keep the lemon tree". *First form built 19 Dec 2026 (`choose.ts` `pins`, `answers.grow`): always (one first, wherever it fits) and never. Counts and bed-level pins not yet.*
 
 **From the garden:** each bed's and pot's size, sun hours by season (the sun map), what's already planted and until when, where a trellis or fence is on the southern side, what the last crop's family was.
 

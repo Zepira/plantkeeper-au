@@ -177,6 +177,18 @@
     "keepsDays": [
       4,
       10
+    ],
+    "preserves": [
+      {
+        "how": "dry",
+        "keepsMonths": [
+          6,
+          12
+        ],
+        "kgFreshPerUnit": 0.77,
+        "unit": "100 g dried",
+        "goodFor": "cooking"
+      }
     ]
   },
   "yield": {
@@ -469,8 +481,20 @@
       ]
     },
     "fieldSources": {
-      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
-      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}],
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ],
       "start.methods": [
         {
           "id": "abc-gardening-australia",
@@ -484,6 +508,25 @@
           "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/parsley/",
           "checked": "2026-12-13",
           "note": "Cool-season, with afternoon shade in strong sun; no figure, so growMax is unchanged."
+        }
+      ],
+      "harvest.preserves": [
+        {
+          "id": "nchfp-drying-herbs",
+          "url": "https://nchfp.uga.edu/how/dry/recipes/herbs/",
+          "checked": "2026-12-19",
+          "note": "Dries well (air dried in bunches, or in a dehydrator); store airtight, cool, dry and dark."
+        },
+        {
+          "id": "usda-fdc",
+          "url": "https://fdc.nal.usda.gov/",
+          "checked": "2026-12-19",
+          "note": "Water 87.7 g/100 g fresh, 5.89 g/100 g dried: Parsley, fresh (170416) and Spices, parsley, dried (170930). So about 0.77 kg fresh makes 100 g dried (our arithmetic)."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-19",
+          "note": "Dried herbs keep their flavour about 6 to 12 months stored airtight in the dark; a rule of thumb (the NCHFP page gives no time), to check. Dried for cooking."
         }
       ]
     },

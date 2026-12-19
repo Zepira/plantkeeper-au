@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { CHEAP_AUD, FILL, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
+import { BLOCK_MIN, CHEAP_AUD, FILL, FLOWER_KINDS, FLOWER_SHARE, GLUT_CAP, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
 import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
@@ -18,6 +18,8 @@ const four = { a: { ageBand: 'adult' as const }, b: { ageBand: 'adult' as const 
 const estimate = estimateConsumption(Answers.parse({ household: four }), MODEL_DATA, 2);
 const need = Object.fromEntries(estimate.foods.map(f => [f.id, f.kgPerYear.typical]));
 const beds = (n: number): Area[] => quickBeds(n, 120, 240, []);
+/** 24 beds: two quick-start rows (quickBeds stops at 12). */
+const manyBeds = (): Area[] => { const a = beds(12); return [...a, ...quickBeds(12, 120, 240, a)]; };
 const choose = (areas: Area[], over: Partial<Parameters<typeof chooseForSpace>[0]> = {}) =>
   chooseForSpace({ estimate, records, climate: MELB, today, keeping: Keeping.parse({}), areas, ...over });
 const isTree = (id: string) => records[id].identity.kind === 'fruit tree';
@@ -56,10 +58,10 @@ describe('what to grow in this space', () => {
     expect(tight.left.filter(l => l.why === 'no room').map(l => l.plantId)).toEqual(expect.arrayContaining(['potato', 'onion', 'carrot']));
     expect(tight.selected).toEqual(expect.arrayContaining(['tomato', 'lettuce', 'chives']));
     // With plenty of room they come in, after every dearer food.
-    const roomy = choose(beds(12), { goal: GOAL.money });
+    const roomy = choose(manyBeds(), { goal: GOAL.money });
     const firstCheap = roomy.selected.findIndex(cheap);
     expect(firstCheap).toBeGreaterThan(-1);
-    expect(roomy.selected.slice(firstCheap).filter(id => roomy.choices.find(c => c.plantId === id)!.usefulKg > 0).every(cheap)).toBe(true);
+    expect(roomy.selected.slice(firstCheap).filter(id => (roomy.choices.find(c => c.plantId === id)?.usefulKg ?? 0) > 0).every(cheap)).toBe(true);
     expect(roomy.choices.filter(c => c.cheap).map(c => c.plantId)).toEqual(expect.arrayContaining(['potato', 'carrot']));
   });
   it('for "grow the most food", the fillers are in the small garden and it gives more kilos; a balance sits between', () => {
@@ -76,11 +78,13 @@ describe('what to grow in this space', () => {
     expect(choose(beds(2))).toEqual(both);
   });
   it('says why each plant earned its place (R36)', () => {
-    const roomy = choose(beds(12), { goal: GOAL.money });
+    const roomy = choose(manyBeds(), { goal: GOAL.money });
     const why = (id: string) => roomy.choices.find(c => c.plantId === id)?.why;
     expect(why('thyme')).toBe('herb');
     expect(why('lettuce')).toBe('quick'); // several crops a year
-    expect(why('potato')).toBe('keeper');
+    // A keeper is a staple that keeps here: onions, pumpkin, garlic do; potatoes, on our draft figures, keep only weeks.
+    expect(['onion', 'pumpkin', 'garlic', 'sweet-potato'].some(id => why(id) === 'keeper')).toBe(true);
+    expect(why('potato')).not.toBe('keeper');
     expect(roomy.choices.every(c => ['herb', 'dear', 'quick', 'keeper', 'eaten a lot', 'good use'].includes(c.why))).toBe(true);
     // A dear food says what it costs.
     const dear = roomy.choices.find(c => c.why === 'dear');
@@ -151,5 +155,91 @@ describe('what to grow in this space', () => {
     const tomato = roundsOf(records.tomato, MELB, today).rounds;
     expect(Number.isInteger(tomato)).toBe(true);
     expect(tomato).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('their say over the plan (answers.grow)', () => {
+  const small = choose(beds(2));
+  it('leaves out what they said not to grow, and says so', () => {
+    const without = choose(beds(2), { pins: { tomato: 'never' } });
+    expect(small.selected).toContain('tomato');
+    expect(without.selected).not.toContain('tomato');
+    expect(without.left).toContainEqual({ plantId: 'tomato', why: 'you said not this' });
+  });
+  it('puts what they asked for in first, even when it would have had no room', () => {
+    const out = small.left.find(l => l.why === 'no room')!.plantId;
+    const asked = choose(beds(2), { pins: { [out]: 'always' } });
+    expect(asked.selected[0]).toBe(out);
+    expect(asked.counts[out]).toBeGreaterThanOrEqual(1);
+    expect(asked.choices.find(c => c.plantId === out)!.pinned).toBe(true);
+    expect(asked.choices.filter(c => c.plantId !== out).every(c => !c.pinned)).toBe(true);
+  });
+  it('lets them grow a sun lover where the sun map says it is too shady', () => {
+    const shady = choose(beds(2), { bestSunHours: 3 });
+    expect(shady.left).toContainEqual({ plantId: 'tomato', why: 'not enough sun' });
+    expect(choose(beds(2), { bestSunHours: 3, pins: { tomato: 'always' } }).selected).toContain('tomato');
+  });
+});
+
+describe('blocks and caps (R13, R14)', () => {
+  it('plants sweet corn in a block of at least eight, or not at all', () => {
+    for (const g of [choose(beds(2), { goal: GOAL.food }), choose(beds(12), { goal: GOAL.food }), choose(manyBeds(), { goal: GOAL.food })]) {
+      const corn = g.counts['sweet-corn'] ?? 0;
+      expect(corn === 0 || corn >= BLOCK_MIN['sweet-corn']).toBe(true);
+    }
+    expect(choose(manyBeds(), { goal: GOAL.food }).counts['sweet-corn']).toBeGreaterThanOrEqual(8);
+  });
+  it('caps zucchini, cherry tomato and cucumber by the household, unless they asked for more', () => {
+    const two = choose(manyBeds(), { goal: GOAL.food, people: 2 });
+    expect(two.counts.zucchini ?? 0).toBeLessThanOrEqual(1);
+    expect(two.counts['cherry-tomato'] ?? 0).toBeLessThanOrEqual(1);
+    expect(two.counts.cucumber ?? 0).toBeLessThanOrEqual(2);
+    const four = choose(manyBeds(), { goal: GOAL.food, people: 4 });
+    expect(four.counts.zucchini ?? 0).toBeLessThanOrEqual(2);
+    expect(GLUT_CAP.zucchini(1)).toBe(1);
+    expect(GLUT_CAP['cherry-tomato'](3)).toBe(2);
+    // Asked for: the cap goes.
+    const asked = choose(manyBeds(), { goal: GOAL.food, people: 2, pins: { zucchini: 'always' } });
+    expect(asked.counts.zucchini ?? 0).toBeGreaterThanOrEqual(two.counts.zucchini ?? 0);
+  });
+});
+
+describe('flowers among the vegetables (R32)', () => {
+  it('keeps a little of a bigger garden for flowers that bring bees, and none in a small one', () => {
+    const small = choose(beds(2)), big = choose(beds(12));
+    expect(small.flowers).toEqual([]);
+    expect(big.flowers.length).toBeGreaterThan(0);
+    expect(big.flowers.length).toBeLessThanOrEqual(FLOWER_KINDS);
+    for (const f of big.flowers) {
+      expect(records[f.plantId].identity.kind).toBe('flower');
+      expect(records[f.plantId].permaculture.functions).toContain('pollinator attractor');
+      expect(big.selected).toContain(f.plantId);
+      expect(big.counts[f.plantId]).toBe(f.count);
+    }
+    // About the share set aside, never a flower the family eats as food (nasturtium is weighed as food).
+    const m2 = big.flowers.reduce((n, f) => n + f.m2, 0);
+    expect(m2).toBeGreaterThan(big.growM2 * FLOWER_SHARE * 0.5);
+    expect(m2).toBeLessThan(big.growM2 * FLOWER_SHARE * 1.6);
+    expect(big.flowers.some(f => estimate.foods.some(x => x.id === f.plantId))).toBe(false);
+  });
+  it('leaves out a flower they said no to', () => {
+    const big = choose(beds(12));
+    const first = big.flowers[0].plantId;
+    expect(choose(beds(12), { pins: { [first]: 'never' } }).flowers.map(f => f.plantId)).not.toContain(first);
+  });
+});
+
+describe('a range, not a promise (R35)', () => {
+  it('gives each plant what it saves in a poor and a good year around the typical', () => {
+    for (const beginner of [false, true]) {
+      const g = choose(beds(6), { beginner });
+      for (const c of g.choices) {
+        if (c.aud == null) { expect(c.audLow).toBeNull(); expect(c.audHigh).toBeNull(); continue; }
+        expect(c.audLow!).toBeLessThanOrEqual(c.aud + 1);
+        expect(c.audHigh!).toBeGreaterThanOrEqual(c.aud - 1);
+      }
+      const sum = (k: 'aud' | 'audLow' | 'audHigh') => g.choices.reduce((n, c) => n + (c[k] ?? 0), 0);
+      expect(sum('audHigh')).toBeGreaterThan(sum('audLow'));
+    }
   });
 });

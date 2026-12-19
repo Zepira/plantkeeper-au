@@ -167,6 +167,18 @@
     "keepsDays": [
       5,
       14
+    ],
+    "preserves": [
+      {
+        "how": "dry",
+        "keepsMonths": [
+          6,
+          12
+        ],
+        "kgFreshPerUnit": 0.28,
+        "unit": "100 g dried",
+        "goodFor": "cooking"
+      }
     ]
   },
   "yield": null,
@@ -262,11 +274,32 @@
   },
   "look": {
     "form": "upright",
-    "foliage": {"colour": ["#4F6A55", "#7E9580"], "texture": "fine", "variegated": false},
-    "flowers": {"colours": ["#7E9BD0"], "seasons": ["winter", "spring"], "showy": true},
-    "yearsToMature": [2, 4],
+    "foliage": {
+      "colour": [
+        "#4F6A55",
+        "#7E9580"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#7E9BD0"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
     "growthRate": "medium",
-    "plantingSize": {"pot": "140mm"},
+    "plantingSize": {
+      "pot": "140mm"
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Olarizu_-_Cantera_-_Romero_01.jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Vitoria_-_Olarizu_-_Cantera_-_Romero_01.jpg/500px-Vitoria_-_Olarizu_-_Cantera_-_Romero_01.jpg",
@@ -275,22 +308,85 @@
     }
   },
   "problems": [
-    { "name": "Root rot (Phytophthora)", "kind": "disease", "signs": "Leaves yellow and brown, branches die back and the plant can collapse, even with moist soil.", "fix": "Water less and improve drainage; remove badly affected plants with their roots and bin them.", "prevent": "Plant in well-drained soil and don’t overwater, especially in hot, humid summers." },
-    { "name": "Dieback in humid weather", "kind": "disease", "signs": "A dense bush browns off and dies back in patches through a hot, humid summer.", "fix": "Prune the whole bush back to open it up.", "prevent": "In humid climates, trim it just before the hottest weeks and give it sun and airflow." }
+    {
+      "name": "Root rot (Phytophthora)",
+      "kind": "disease",
+      "signs": "Leaves yellow and brown, branches die back and the plant can collapse, even with moist soil.",
+      "fix": "Water less and improve drainage; remove badly affected plants with their roots and bin them.",
+      "prevent": "Plant in well-drained soil and don’t overwater, especially in hot, humid summers."
+    },
+    {
+      "name": "Dieback in humid weather",
+      "kind": "disease",
+      "signs": "A dense bush browns off and dies back in patches through a hot, humid summer.",
+      "fix": "Prune the whole bush back to open it up.",
+      "prevent": "In humid climates, trim it just before the hottest weeks and give it sun and airflow."
+    }
   ],
   "provenance": {
     "fieldSources": {
-      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
-      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ],
+      "harvest.preserves": [
+        {
+          "id": "nchfp-drying-herbs",
+          "url": "https://nchfp.uga.edu/how/dry/recipes/herbs/",
+          "checked": "2026-12-19",
+          "note": "Dries well (air dried in bunches, or in a dehydrator); store airtight, cool, dry and dark."
+        },
+        {
+          "id": "usda-fdc",
+          "url": "https://fdc.nal.usda.gov/",
+          "checked": "2026-12-19",
+          "note": "Water 67.8 g/100 g fresh, 9.31 g/100 g dried: Rosemary, fresh (173473) and Spices, rosemary, dried (171333). So about 0.28 kg fresh makes 100 g dried (our arithmetic)."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-19",
+          "note": "Dried herbs keep their flavour about 6 to 12 months stored airtight in the dark; a rule of thumb (the NCHFP page gives no time), to check. Dried for cooking."
+        }
+      ]
     },
     "sources": {
       "problems": [
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238", "checked": "2026-12-13", "note": "Phytophthora in warm moist soil, a problem in humid Queensland summers; well-drained soil, no overwatering, prune before summer to open it up." },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/2007-ep-33/9428244", "checked": "2026-12-13", "note": "Same advice: water sparingly, good drainage, prune before summer in humid climates." },
-        { "id": "sga", "url": "https://www.sgaonline.org.au/phytophthora-root-rot/", "checked": "2026-12-13", "note": "General Phytophthora signs (yellowing, dieback, dark roots); does not name rosemary." }
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/rosemary/9428238",
+          "checked": "2026-12-13",
+          "note": "Phytophthora in warm moist soil, a problem in humid Queensland summers; well-drained soil, no overwatering, prune before summer to open it up."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/2007-ep-33/9428244",
+          "checked": "2026-12-13",
+          "note": "Same advice: water sparingly, good drainage, prune before summer in humid climates."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/phytophthora-root-rot/",
+          "checked": "2026-12-13",
+          "note": "General Phytophthora signs (yellowing, dieback, dark roots); does not name rosemary."
+        }
       ],
       "look": [
-        {"id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/plant-finder/rosmarinus/9442222", "checked": "2026-12-13", "note": "Read for dark to bronze-green linear leaves, upright or prostrate habit and pale blue to purple flowers in winter and spring. Other look values are Claude's general knowledge."}
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/rosmarinus/9442222",
+          "checked": "2026-12-13",
+          "note": "Read for dark to bronze-green linear leaves, upright or prostrate habit and pale blue to purple flowers in winter and spring. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {

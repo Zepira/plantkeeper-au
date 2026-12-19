@@ -180,9 +180,26 @@
       7,
       14
     ],
-    "preserves": [{"how": "freeze", "keepsMonths": [8, 12], "kgFreshPerUnit": 0.75, "unit": "L freezer", "goodFor": "cooking"}]
+    "preserves": [
+      {
+        "how": "freeze",
+        "keepsMonths": [
+          8,
+          12
+        ],
+        "kgFreshPerUnit": 0.75,
+        "unit": "L freezer",
+        "goodFor": "cooking"
+      }
+    ]
   },
-  "yield": null,
+  "yield": {
+    "basis": "per m2 per crop",
+    "low": 0.56,
+    "typical": 0.9,
+    "high": 1.12,
+    "rampYears": 1
+  },
   "permaculture": {
     "layer": "herb",
     "functions": [],
@@ -263,11 +280,22 @@
   },
   "look": {
     "form": "upright",
-    "foliage": {"colour": ["#5C7F78"], "texture": "bold", "variegated": false},
+    "foliage": {
+      "colour": [
+        "#5C7F78"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
     "flowers": null,
-    "yearsToMature": [0.13, 0.2],
+    "yearsToMature": [
+      0.13,
+      0.2
+    ],
     "growthRate": "medium",
-    "plantingSize": {"pot": "seedling punnet"},
+    "plantingSize": {
+      "pot": "seedling punnet"
+    },
     "photo": {
       "page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._italica_Calabrese_(broccoli)_(SaatPilot).jpg",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Brassica_oleracea_var._italica_Calabrese_%28broccoli%29_%28SaatPilot%29.jpg/500px-Brassica_oleracea_var._italica_Calabrese_%28broccoli%29_%28SaatPilot%29.jpg",
@@ -276,30 +304,130 @@
     }
   },
   "problems": [
-    { "name": "Cabbage white butterfly caterpillars", "kind": "pest", "signs": "Green caterpillars chew holes in the leaves and leave green droppings behind.", "fix": "Pick off caterpillars and eggs and bin them, or hose the eggs off; a Bt spray kills caterpillars without harming other insects.", "prevent": "Cover young plants with fine insect mesh so the butterflies can’t lay eggs." },
-    { "name": "Aphids", "kind": "pest", "signs": "Clusters of small grey or green insects on leaves and heads, with sticky honeydew.", "fix": "Squash small groups or hose them off; for bad outbreaks spray a mild soap solution, including under the leaves.", "prevent": "Grow alyssum, dill or yarrow nearby to bring in ladybirds, lacewings and hoverflies." },
-    { "name": "Clubroot", "kind": "disease", "signs": "Plants stay stunted and the crop fails, because the roots are infected.", "fix": "Pull out affected plants with their roots and bin them, and don’t grow brassicas in that bed for several years.", "prevent": "Lime acid soil before planting so it sits near neutral." },
-    { "name": "White blister", "kind": "disease", "signs": "White, blister-like bumps appear on the leaves.", "fix": "Remove the worst leaves and rotate: keep brassicas out of that spot for a couple of years.", "prevent": "Space plants for airflow, avoid watering late in the day, and keep them fed and watered." },
-    { "name": "Water stress", "kind": "disorder", "signs": "Plants wilt and heads stay small or poor.", "fix": "Water deeply so the water reaches the roots, pulling back mulch if needed.", "prevent": "Water deeply and on a steady schedule." }
+    {
+      "name": "Cabbage white butterfly caterpillars",
+      "kind": "pest",
+      "signs": "Green caterpillars chew holes in the leaves and leave green droppings behind.",
+      "fix": "Pick off caterpillars and eggs and bin them, or hose the eggs off; a Bt spray kills caterpillars without harming other insects.",
+      "prevent": "Cover young plants with fine insect mesh so the butterflies can’t lay eggs."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small grey or green insects on leaves and heads, with sticky honeydew.",
+      "fix": "Squash small groups or hose them off; for bad outbreaks spray a mild soap solution, including under the leaves.",
+      "prevent": "Grow alyssum, dill or yarrow nearby to bring in ladybirds, lacewings and hoverflies."
+    },
+    {
+      "name": "Clubroot",
+      "kind": "disease",
+      "signs": "Plants stay stunted and the crop fails, because the roots are infected.",
+      "fix": "Pull out affected plants with their roots and bin them, and don’t grow brassicas in that bed for several years.",
+      "prevent": "Lime acid soil before planting so it sits near neutral."
+    },
+    {
+      "name": "White blister",
+      "kind": "disease",
+      "signs": "White, blister-like bumps appear on the leaves.",
+      "fix": "Remove the worst leaves and rotate: keep brassicas out of that spot for a couple of years.",
+      "prevent": "Space plants for airflow, avoid watering late in the day, and keep them fed and watered."
+    },
+    {
+      "name": "Water stress",
+      "kind": "disorder",
+      "signs": "Plants wilt and heads stay small or poor.",
+      "fix": "Water deeply so the water reaches the roots, pulling back mulch if needed.",
+      "prevent": "Water deeply and on a steady schedule."
+    }
   ],
   "provenance": {
     "fieldSources": {
-      "harvest.preserves": [{"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/", "checked": "2026-12-18", "note": "Listed with a blanching (or cook-first) time, so it freezes."}, {"id": "nchfp-freezing", "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/", "checked": "2026-12-18", "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."}, {"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."}],
-      "kitchen.job": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."}],
-      "kitchen.cookedShare": [{"id": "plantkeeper-assumption", "checked": "2026-12-18", "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."}]
+      "harvest.preserves": [
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times/",
+          "checked": "2026-12-18",
+          "note": "Listed with a blanching (or cook-first) time, so it freezes."
+        },
+        {
+          "id": "nchfp-freezing",
+          "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/how-long-can-i-store-frozen-foods/",
+          "checked": "2026-12-18",
+          "note": "Frozen fruit and vegetables: best quality about 8-12 months at -18 °C."
+        },
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "A 1 kg bag of frozen produce takes about 1.5 L of freezer and holds about 1.15 kg fresh (AUSNUT edible portion, preserves.json): about 0.75 kg fresh a litre."
+        }
+      ],
+      "kitchen.job": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Job from docs/research/storage-and-year-round-supply.md §3; crops it does not list are PlantKeeper choices."
+        }
+      ],
+      "kitchen.cookedShare": [
+        {
+          "id": "plantkeeper-assumption",
+          "checked": "2026-12-18",
+          "note": "Share of use that is cooked: a round-number guess by food, to tune from feedback."
+        }
+      ]
     },
     "sources": {
       "problems": [
-        { "id": "sga", "url": "https://www.sgaonline.org.au/cabbage-white-butterfly/", "checked": "2026-12-13", "note": "Holes and green droppings, hand picking, hosing, fine mesh and Bt; names broccoli and cauliflower." },
-        { "id": "sga", "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/", "checked": "2026-12-13", "note": "Names cabbage white caterpillars, aphids and water stress." },
-        { "id": "sga", "url": "https://www.sgaonline.org.au/aphids/", "checked": "2026-12-13", "note": "Aphid signs, squashing, hosing, soap sprays and predator-attracting plants; grey cabbage aphid on brassicas." },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/bountiful-brassicas/9437310", "checked": "2026-12-13", "note": "Clubroot prevented with lime; cauliflowers tend to bolt." },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/filling-the-gap/9436788", "checked": "2026-12-13", "note": "Clubroot infects brassica roots and stunts the crop; a handful of lime per square metre before planting." },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430892", "checked": "2026-12-13", "note": "Clubroot can stay in the soil for up to eight years; lime to keep pH near 7." },
-        { "id": "abc-gardening-australia", "url": "https://www.abc.net.au/gardening/how-to/faqs-plant-heat-pseudobulbs-lumps-on-broccoli/105437050", "checked": "2026-12-13", "note": "White blister on brassica leaves: spacing, no late watering, rotation." }
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/cabbage-white-butterfly/",
+          "checked": "2026-12-13",
+          "note": "Holes and green droppings, hand picking, hosing, fine mesh and Bt; names broccoli and cauliflower."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/broccoli-and-cauliflower/",
+          "checked": "2026-12-13",
+          "note": "Names cabbage white caterpillars, aphids and water stress."
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/aphids/",
+          "checked": "2026-12-13",
+          "note": "Aphid signs, squashing, hosing, soap sprays and predator-attracting plants; grey cabbage aphid on brassicas."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/bountiful-brassicas/9437310",
+          "checked": "2026-12-13",
+          "note": "Clubroot prevented with lime; cauliflowers tend to bolt."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/filling-the-gap/9436788",
+          "checked": "2026-12-13",
+          "note": "Clubroot infects brassica roots and stunts the crop; a handful of lime per square metre before planting."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/the-vegie-patch/9430892",
+          "checked": "2026-12-13",
+          "note": "Clubroot can stay in the soil for up to eight years; lime to keep pH near 7."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-plant-heat-pseudobulbs-lumps-on-broccoli/105437050",
+          "checked": "2026-12-13",
+          "note": "White blister on brassica leaves: spacing, no late watering, rotation."
+        }
       ],
       "look": [
-        {"id": "cornell-home-gardening", "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html", "checked": "2026-12-13", "note": "Read for medium-green, sometimes bluish leaves, upright habit and yellow flowers if it bolts. Other look values are Claude's general knowledge."}
+        {
+          "id": "cornell-home-gardening",
+          "url": "http://www.gardening.cornell.edu/homegardening/scene91d8.html",
+          "checked": "2026-12-13",
+          "note": "Read for medium-green, sometimes bluish leaves, upright habit and yellow flowers if it bolts. Other look values are Claude's general knowledge."
+        }
       ],
       "identity": [
         {
@@ -474,6 +602,14 @@
           "checked": "2026-12-13",
           "note": "Its good and poor companion lists (garden lore). A UF study found nectar flowers beside broccoli raised pest numbers, so companions are lore, not proven."
         }
+      ],
+      "yield": [
+        {
+          "id": "uvm-yield-estimates",
+          "url": "https://www.uvm.edu/vtvegandberry/factsheets/vegetableberryyields.pdf",
+          "checked": "2026-12-19",
+          "note": "Broccoli: 5,000, 8,000 and 10,000 lb per acre (low, good, excellent; commercial fields), converted to kg/m². Heads only, as sold; side shoots in a home garden would add to it."
+        }
       ]
     },
     "confidence": {
@@ -492,9 +628,10 @@
       "kitchen": "low",
       "value": "low",
       "beginner": "low",
-      "permaculture": "low"
+      "permaculture": "low",
+      "yield": "low"
     },
     "verified": false,
-    "notes": "Drafted 13 Dec 2026 from a research pass. Height is our estimate (no allowed source gave one). The group name (Italica vs Botrytis) conflicts between sources. No yield figure yet. Not in the consumption baselines."
+    "notes": "Drafted 13 Dec 2026 from a research pass. Height is our estimate (no allowed source gave one). The group name (Italica vs Botrytis) conflicts between sources. Not in the consumption baselines. Yield added 19 Dec 2026 from UVM (commercial, heads only)."
   }
 }

@@ -84,6 +84,25 @@ describe('the growing summary (ADR 0016)', () => {
     expect(fresh.plantings.some(p => p.id === 'hand-1')).toBe(false);
     expect(small.byHand).toBe(0);
   });
+  it('plants the flowers it keeps ground for in a bigger garden (R32)', () => {
+    expect(big.chosen.flowers.length).toBeGreaterThan(0);
+    for (const f of big.chosen.flowers) expect(big.plantings.some(p => p.plantId === f.plantId)).toBe(true);
+    expect(small.chosen.flowers).toEqual([]);
+  });
+  it('says how long the wait is for the first harvest, and counts no gap after it', () => {
+    // Starting from nothing in December: the first weeks wait for the first crops, then something every week.
+    expect(small.weeksToFirstPick).toBeGreaterThan(0);
+    expect(small.weeksToFirstPick).toBeLessThan(10);
+    expect(small.weeksPicking + small.weeksToFirstPick).toBe(small.picture.weeks.length);
+  });
+  it('with no cool spot, says potatoes and onions keep only weeks and names what keeps anyway (R42)', () => {
+    expect(small.noCoolSpot).toBeNull();
+    const none = growingSummary({
+      estimate, garden: garden(2), plantings: [], records, climate: MELB, household: { experience: 'none', pets: [], children: false }, today, keeping: Keeping.parse({ coolSpot: 'none' }),
+    });
+    expect(none.noCoolSpot!.shortKeepers).toEqual(expect.arrayContaining(['potato', 'onion']));
+    expect(none.noCoolSpot!.keepAnyway).toContain('pumpkin');
+  });
   it('gives the same plan twice', () => {
     expect(run(2).plantings).toEqual(small.plantings);
   });
@@ -116,8 +135,9 @@ describe('the growing summary (ADR 0016)', () => {
   it('says what keeping more food would give, and nothing when they already keep it every way', () => {
     const input = { estimate, garden: garden(12), plantings: [], records, climate: MELB, household: { experience: 'some' as const, pets: [], children: false }, today, keeping: Keeping.parse({}) };
     const now = growingSummary(input), more = withMostKeeping(input)!;
-    // Never worse; for a garden that is short of space, not storage, it is the same.
-    expect(more.veg.typical).toBeGreaterThanOrEqual(now.veg.typical);
+    // Never worse beyond placing noise (a different plan lands in the beds a little differently; the card treats under
+    // 1.5 points as the same); for a garden that is short of space, not storage, it is about the same.
+    expect(more.veg.typical).toBeGreaterThanOrEqual(now.veg.typical - 0.01);
     expect(more.worthAud).toBeGreaterThan(0);
     expect(withMostKeeping({ ...input, keeping: MOST_KEEPING })).toBeNull();
   });
@@ -181,5 +201,21 @@ describe('the growing summary (ADR 0016)', () => {
     // A garden with no bed or pot yet (an empty pot garden): nothing goes in, and it says so.
     const empty = sowLittleAndOften({ ...place, garden: { ...garden(0), areas: {} } }, [], records.lettuce, 4, today);
     expect(empty).toEqual({ plantings: [], sown: 0 });
+  });
+});
+
+describe('what the beds can really hold', () => {
+  it('books a plant at its bed spacing, as the planner places it, not its field rows', async () => {
+    const { bedM2, unitM2 } = await import('../family');
+    // Tomato: 45 cm apart in a bed, 45 × 120 cm in a field; patches are the same either way.
+    expect(bedM2(records.tomato)).toBeCloseTo(0.45 * 0.45, 3);
+    expect(unitM2(records.tomato)).toBeGreaterThan(bedM2(records.tomato));
+    expect(bedM2(records.carrot)).toBe(unitM2(records.carrot));
+  });
+  it('lists nothing as chosen that the beds could not take', () => {
+    for (const n of [1, 2, 6]) {
+      const s = run(n);
+      for (const id of s.selected) expect(s.plantings.some(p => p.plantId === id)).toBe(true);
+    }
   });
 });

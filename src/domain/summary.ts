@@ -15,7 +15,7 @@ import type { PlantRecord } from './schema';
 import { seasonsAhead } from './seasonPlan';
 import type { Climate } from './types';
 import { startWeeks } from './windows';
-import { BALANCED, type Chosen, type Goal, chooseForSpace } from './choose';
+import { BALANCED, type Chosen, type Goal, type Pin, chooseForSpace } from './choose';
 import type { Prices } from './value';
 import type { Where } from './whatYouNeed';
 
@@ -42,6 +42,10 @@ export interface SummaryInput {
   goal?: Goal;
   /** Minutes a week the household has for the garden (absent: as much as it takes). */
   minutesAWeek?: number;
+  /** What the household asked to always grow, or never (answers.grow). */
+  pins?: Record<string, Pin>;
+  /** How many people it feeds, for the glut caps (R13). */
+  people?: number;
   /** Start completely fresh: plants placed by hand but not yet in the ground are replaced too (never what's planted). */
   fresh?: boolean;
 }
@@ -79,6 +83,13 @@ export interface GrowingSummary {
   fruit: { low: number; typical: number; high: number };
   /** Weeks of the year with something to pick. */
   weeksPicking: number;
+  /** Empty weeks at the start, waiting for the first harvest (not a gap in the year: the plan starts from nothing). */
+  weeksToFirstPick: number;
+  /**
+   * With no cool spot (R42): the staples the family eats that keep only weeks without one, and those that keep anyway.
+   * Null when they have somewhere cool.
+   */
+  noCoolSpot: { shortKeepers: string[]; keepAnyway: string[] } | null;
   /** Kg with nowhere to go: more than can be eaten or kept. */
   spareKg: number;
   /** Plantings the plan would add. */
@@ -91,6 +102,8 @@ export interface GrowingSummary {
 
 /** A crop picked for this many weeks or fewer comes and goes fast: worth sowing in turns even when it's a glut crop. */
 export const SHORT_PICK_WEEKS = 6;
+/** R42: without a cool spot, potatoes and onions keep only weeks; pumpkin and sweet potato keep in an ordinary room. */
+export const NEED_COOL = ['potato', 'onion'], KEEP_ANYWAY = ['pumpkin', 'sweet-potato'];
 
 /**
  * Sown a little and often (knowledge base rule R9), when the plan has two or more growing at a time: crops picked
@@ -146,7 +159,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   // Pot gardens get an estimate too (shade.ts getsSun). With no estimate anywhere, nothing is held back.
   const lit = areas.filter(a => input.sun?.[a.id]);
   const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
-  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek });
+  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek, pins: input.pins, people: input.people });
   const planned = clearPlanned(input.plantings, today).cleared;
   const byHand = clearPlanned(input.plantings, today, true).cleared - planned;
   const { kept, cleared: replaced } = clearPlanned(input.plantings, today, input.fresh);
@@ -163,7 +176,20 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     { ...place, plantings: sownFirst },
     wantsFromPlan(sized.selected.filter(id => !spread.has(id)), sized.counts), seasonsAhead(climate, today), today,
   );
+  // What the year's beds couldn't take after all (a big plant in a narrow bed): out of the plan, and said so, rather than
+  // listed as chosen and never planted.
+  const placedIds = new Set(year.plantings.map(p => p.plantId));
+  const unplaced = sized.selected.filter(id => !placedIds.has(id));
+  if (unplaced.length) {
+    const out = new Set(unplaced);
+    sized.selected = sized.selected.filter(id => !out.has(id));
+    sized.counts = Object.fromEntries(Object.entries(sized.counts).filter(([id]) => !out.has(id)));
+    sized.choices = sized.choices.filter(c => !out.has(c.plantId));
+    sized.flowers = sized.flowers.filter(f => !out.has(f.plantId));
+    sized.left.push(...unplaced.filter(id => estimate.foods.some(f => f.id === id)).map(plantId => ({ plantId, why: 'no room' as const })));
+  }
   const picture = feedMyFamily({ estimate, plantings: year.plantings, records, climate, today, calibration: input.calibration, keeping });
+  const picking = (w: (typeof picture.weeks)[number]) => Object.values(w.byFood).some(kg => kg > 0.01);
   const foods: SummaryFood[] = picture.foods.map(f => {
     const grownKg = f.supply.typical.reduce((a, b) => a + b, 0);
     return { id: f.id, needKg: f.needKg, grownKg, coveredKg: f.covered.typical, verdict: verdictOf(f.covered.typical, f.needKg), noFigure: !records[f.id]?.yield };
@@ -172,7 +198,12 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, goal: input.goal ?? BALANCED, foods,
     keeps: Object.fromEntries(sized.selected.map(id => [id, keepingWays(records[id], keeping, climate, today)])),
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
-    weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
+    weeksPicking: picture.weeks.filter(picking).length,
+    weeksToFirstPick: Math.max(0, picture.weeks.findIndex(picking)),
+    noCoolSpot: keeping.coolSpot === 'none' ? {
+      shortKeepers: NEED_COOL.filter(id => estimate.foods.some(f => f.id === id)),
+      keepAnyway: KEEP_ANYWAY.filter(id => estimate.foods.some(f => f.id === id)),
+    } : null,
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
     added: year.plantings.length - kept.length, replaced, byHand,
   };

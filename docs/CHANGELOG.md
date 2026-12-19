@@ -2,6 +2,24 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: your say over the plan
+
+- **"Not this" and "Grow it anyway":** in your growing summary, any plant we'd grow can be turned down ("Not this": you'd rather buy it, and it stays on what you eat), and anything left out for lack of room or sun can be brought in ("Grow it anyway": it goes in first, wherever it fits, even where the sun map says it's too shady). The summary works itself out again straight away, and both can be undone. Plants you asked for say "You asked for it".
+
+## Unreleased: flowers for the bees
+
+- **Fixed: plans left beds half empty.** The plan reserved each tomato, cucumber, potato or pea plant the room it would need in a field row, but puts them in a bed at closer spacing, so it said "no room" while half the bed was bare most weeks. It now reserves bed spacing, fits more kinds in (two Melbourne beds: 20 kinds instead of 12) and covers more of what you eat. Anything that still can't fit is listed under "No room" rather than shown as part of the plan. Feed my family's "To cover more" and Tell me what I need now count ground the same way, so they suggest the m² a bed really needs.
+- **No cool spot:** if you said you have nowhere cool to keep food, the growing summary says potatoes and onions will keep only a few weeks (so the plan grows only what you'll eat in that time) and that pumpkin and sweet potato keep for months in an ordinary room.
+- **The first weeks explained:** "46 weeks with something to pick" now says when that's every week once the first crops are ready, after about the first six. The missing weeks are the wait for the first harvest, not a gap in the year.
+- **Herbs dry:** parsley, basil, thyme, mint, dill, coriander and rosemary now say they keep dried for cooking, about 6 to 12 months (drafts), instead of "best picked as you need it". Oregano, sage and chives still have no drying figures.
+- **Ranges, not promises:** the growing summary now gives how much of your vegetables the garden covers and what it's worth as a range for a poor and a good year ("13 to 24%", "$250 to $300"), since yields vary a lot.
+- **Flowers among the vegetables:** in a garden with more than about 10 m² of beds, the plan keeps about 7% of it for two kinds of flower that bring bees (for zucchini, pumpkin and beans) and the insects that eat pests, such as cosmos and marigold. The growing summary lists them, any can be turned down ("No cosmos"), and "Bring back" undoes it. Smaller gardens keep all their room for food.
+
+## Unreleased: more vegetables weighed
+
+- **Sweet corn goes in a block of at least eight** so it pollinates, or not at all. And the plan never grows more zucchini (1 for one or two people, 2 for more), cherry tomatoes (1 per two people) or cucumbers (1 per person) than a household can keep up with, unless you asked for them with "Grow it anyway".
+- **Broccoli, sweet corn and cherry tomatoes now have yield figures** (drafts), so the growing summary weighs them like everything else instead of squeezing them in last. Bok choy, celery, chilli and rocket still have none.
+
 ## Unreleased: looking after the store
 
 - **Jobs for food that keeps:** when onions, garlic or sweet potatoes finish, Home asks you to cure them (how many days, somewhere dry, airy and out of the sun). Then, for onions, garlic, sweet potatoes, pumpkins and potatoes, it reminds you every three weeks to look over the store: eat the small or marked ones first, throw out any going bad, rub sprouts off potatoes, and keep onions and potatoes apart. The reminders stop when the food would normally be eaten or past keeping, and carry on after you've pulled the crop out.
