@@ -176,6 +176,18 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     { ...place, plantings: sownFirst },
     wantsFromPlan(sized.selected.filter(id => !spread.has(id)), sized.counts), seasonsAhead(climate, today), today,
   );
+  // What the year's beds couldn't take after all (a big plant in a narrow bed): out of the plan, and said so, rather than
+  // listed as chosen and never planted.
+  const placedIds = new Set(year.plantings.map(p => p.plantId));
+  const unplaced = sized.selected.filter(id => !placedIds.has(id));
+  if (unplaced.length) {
+    const out = new Set(unplaced);
+    sized.selected = sized.selected.filter(id => !out.has(id));
+    sized.counts = Object.fromEntries(Object.entries(sized.counts).filter(([id]) => !out.has(id)));
+    sized.choices = sized.choices.filter(c => !out.has(c.plantId));
+    sized.flowers = sized.flowers.filter(f => !out.has(f.plantId));
+    sized.left.push(...unplaced.filter(id => estimate.foods.some(f => f.id === id)).map(plantId => ({ plantId, why: 'no room' as const })));
+  }
   const picture = feedMyFamily({ estimate, plantings: year.plantings, records, climate, today, calibration: input.calibration, keeping });
   const picking = (w: (typeof picture.weeks)[number]) => Object.values(w.byFood).some(kg => kg > 0.01);
   const foods: SummaryFood[] = picture.foods.map(f => {

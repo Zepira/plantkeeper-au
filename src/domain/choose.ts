@@ -3,7 +3,7 @@ import type { Estimate } from './consumption';
 import { toEnginePlant } from './catalogue';
 import { type ISODate, weekOf } from './dates';
 import { startWeeks } from './windows';
-import { MOST_PLANTINGS, groundCapM2, kgPerUnit, nextStart, unitM2, usefulKg } from './family';
+import { MOST_PLANTINGS, bedM2 as plantBedM2, groundCapM2, kgPerUnit, nextStart, usefulKg } from './family';
 import { type Area, areaM2 } from './gardenMap';
 import { potFor } from './pots';
 import type { PlantRecord } from './schema';
@@ -215,10 +215,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     const ratio = (v: number) => (perUnit != null && r.yield && r.yield.typical > 0 ? v / r.yield.typical / band : 1);
     const price = mid(r);
     const c: Cand = {
-      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD, rounds: plan.rounds,
+      r, need, each, price, m2: plantBedM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD, rounds: plan.rounds,
       lo: ratio(r.yield?.low ?? 0) || 1, hi: ratio(r.yield?.high ?? 0) || 1,
       cap: usefulKg(r, need, keeping, climate, today),
-      max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
+      max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / plantBedM2(r)))),
     };
     // A glut one household can't keep up with (R13), unless they asked for it.
     if (GLUT_CAP[r.id] && input.people && pins[r.id] !== 'always') c.max = Math.min(c.max, GLUT_CAP[r.id](input.people));
@@ -267,14 +267,14 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     for (const r of kinds) {
       if (flowers.length >= FLOWER_KINDS) break;
       const held = roundsOf(r, climate, today).held;
-      const count = Math.max(1, Math.round(share / unitM2(r)));
-      if (!held.length || !held.every(q => room[q] >= count * unitM2(r))) continue;
-      held.forEach(q => { room[q] -= count * unitM2(r); });
-      flowers.push({ plantId: r.id, count, m2: Math.round(count * unitM2(r) * 100) / 100 });
+      const count = Math.max(1, Math.round(share / plantBedM2(r)));
+      if (!held.length || !held.every(q => room[q] >= count * plantBedM2(r))) continue;
+      held.forEach(q => { room[q] -= count * plantBedM2(r); });
+      flowers.push({ plantId: r.id, count, m2: Math.round(count * plantBedM2(r) * 100) / 100 });
     }
   }
   // What they asked for goes in first, one each (a block where it needs one) where it fits; the choosing below may add more.
-  const unknownCand = (r: PlantRecord): Cand => ({ r, need: 0, each: 0, price: null, m2: unitM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 });
+  const unknownCand = (r: PlantRecord): Cand => ({ r, need: 0, each: 0, price: null, m2: plantBedM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 });
   const asked = [...cands.filter(pinned), ...unknown.filter(r => pins[r.id] === 'always' && !isTree(r) && !(potsOnly && !potFor(r))).map(unknownCand)];
   for (const c of asked) {
     if (!c.quarters.length || !fits(c)) continue;

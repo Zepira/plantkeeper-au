@@ -211,6 +211,13 @@ export function kgPerM2(r: PlantRecord): number | null {
 
 /** Ground one planting takes, m²: a patch of its squares for small crops, else one plant's spacing. */
 export const unitM2 = (r: PlantRecord) => (isPatch(r) ? (SQUARE_CM2 * r.space.squares) / 1e4 : (r.space.spacingCm.inRow * r.space.spacingCm.betweenRows) / 1e4);
+/**
+ * Ground one planting takes in a bed as the planner places it, m²: a patch of its squares, or one plant on a square grid at
+ * its in-row spacing (beds have no paths between rows; arrange.ts). Less than unitM2 for crops with wide field rows
+ * (tomato 45 × 120 cm in a field is 45 × 45 in a bed). Yields still convert with unitM2: a field's yield per m² is per
+ * field m², rows included.
+ */
+export const bedM2 = (r: PlantRecord) => (isPatch(r) ? unitM2(r) : (r.space.spacingCm.inRow / 100) ** 2);
 /** Kg a year from one planting (a plant, or a patch), typical; null without a yield figure. */
 export function kgPerUnit(r: PlantRecord): number | null {
   const per = kgPerM2(r);
