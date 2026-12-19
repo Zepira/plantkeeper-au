@@ -1,4 +1,4 @@
-import { type Area, type Garden, type Pt, bounds, contains, halfSize, insidePolygon, isPlanting, outline, segmentsCross, toMap } from './gardenMap';
+import { type Area, type Garden, type Pt, bounds, contains, halfSize, insidePolygon, isGrowSpace, isPlanting, outline, segmentsCross, toMap } from './gardenMap';
 
 /*
  * Shade from the house, fences, sheds and trees on the garden map (PLAN §3, M2 follow-up). Pure.
@@ -141,12 +141,15 @@ export const SEASON_DAYS = { summer: 355, spring: 265, winter: 172 } as const;
 
 export interface SunEstimate { summer: number; spring: number; winter: number; open: { summer: number; spring: number; winter: number }; shadedBy: string[] }
 
+/** Places that get a sun estimate: beds, pots and the like, and pot gardens (the space where the plan puts pots). */
+export const getsSun = isGrowSpace;
+
 /**
  * An area's average sun hours in midsummer, at the spring equinox and in midwinter, with the open-sky hours for
  * comparison and which shapes shade it (its own plants don't count). Null for context shapes.
  */
 export function areaSun(a: Area, g: Garden, lat: number, casters: Casters = {}): SunEstimate | null {
-  if (!isPlanting(a)) return null;
+  if (!getsSun(a)) return null;
   const obstacles = obstaclesOf(g, casters).filter(o => o.area.id !== a.id);
   const pts = samplePoints(a);
   const avg = (doy: number, obs: Obstacle[]) => Math.round((pts.reduce((n, p) => n + sunHoursAt(p, obs, lat, g.northDeg, doy), 0) / pts.length) * 2) / 2;

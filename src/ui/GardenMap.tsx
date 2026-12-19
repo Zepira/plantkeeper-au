@@ -8,7 +8,7 @@ import {
 
 import {
   type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Site, type Snaps, lineLength, snap, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, toLocal, areaM2, bounds, commit, corners,
-  gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
+  gardenBounds, halfSize, historyOf, isGrowSpace, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   materialOf, undo,
 } from '../domain/gardenMap';
 import { MATERIAL_COLOUR, SoilLayer, rimCm } from './Materials';
@@ -646,6 +646,8 @@ export function GardenMap(props: {
   const penNext = drawing?.tool === 'pen' && cursor ? penPoint(drawing.pts, cursor.at, cursor.free ? SNAP_NONE : snaps) : null;
 
   const planting = list.filter(isPlanting);
+  // Somewhere to grow, pot gardens included: enough to plan (the plan adds the pots).
+  const spaces = list.filter(isGrowSpace);
 
   /* ---------- Plant your beds ---------- */
   const place = props.place;
@@ -1197,7 +1199,7 @@ export function GardenMap(props: {
                 </View>
               )}
               {(measures.length > 0 || measuring) && <Measures list={measuring ? [...measures, measuring] : measures} toScreen={toScreen} w={size.w} h={size.h} />}
-              {isPlanner && !planting.length && (
+              {isPlanner && !spaces.length && (
                 <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: '35%', alignItems: 'center', padding: 24 }}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>No beds yet</Text>
@@ -1206,7 +1208,7 @@ export function GardenMap(props: {
                   </View>
                 </View>
               )}
-              {!isPlanner && !planting.length && !planOpen && !drawing && !adding && (
+              {!isPlanner && !spaces.length && !planOpen && !drawing && !adding && (
                 <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || site || list.length ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>Draw your garden</Text>
@@ -1307,15 +1309,15 @@ export function GardenMap(props: {
       ? <SunPanel season={sunSeason} setSeason={setSunSeason} best={sunBest} onClose={() => setSunSeason(null)} noPostcode={props.lat == null} />
       : null;
     const detail = sunPanel ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
-      : sel ? sheet : <LayoutHelp hasBeds={planting.length > 0} onPlan={props.onSwitch} />);
+      : sel ? sheet : <LayoutHelp hasBeds={spaces.length > 0} onPlan={props.onSwitch} />);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Text style={text.small}>{planting.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
-              {props.onSwitch && planting.length > 0 && (
+              <Text style={text.small}>{spaces.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
+              {props.onSwitch && spaces.length > 0 && (
                 <Pressable onPress={props.onSwitch} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 14, backgroundColor: T.green }]}>
                   <PlantIcon size={16} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan what to grow</Text>
                 </Pressable>
@@ -1828,10 +1830,10 @@ function ScaleMarks({ marks, toScreen, w, h }: { marks: Pt[]; toScreen: (p: Pt) 
 }
 
 export const areaSummary = (areas: Area[]) => {
-  const planting = areas.filter(isPlanting);
+  const planting = areas.filter(isGrowSpace);
   if (!planting.length) return 'Nothing drawn yet.';
   const m2 = planting.reduce((s, a) => s + areaM2(a), 0);
   const count = (k: AreaKind) => planting.filter(a => a.kind === k).length;
-  const parts = (['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree'] as AreaKind[]).filter(k => count(k)).map(k => `${count(k)} ${KIND_WORD[k].toLowerCase()}${count(k) > 1 ? 's' : ''}`);
+  const parts = (['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree', 'pot garden'] as AreaKind[]).filter(k => count(k)).map(k => `${count(k)} ${KIND_WORD[k].toLowerCase()}${count(k) > 1 ? 's' : ''}`);
   return `${parts.join(', ')}: about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m² to grow in.`;
 };

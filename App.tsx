@@ -616,14 +616,14 @@ export default function App() {
   const summaryInput = useMemo<SummaryInput | null>(() => {
     if (!summaryOpen || !climate || !current || !growPlaces) return null;
     // The sun each place to plant gets (the sun map's estimate), so shaded beds aren't planned as sunny.
-    const sun = Object.fromEntries(plantingAreas.flatMap(a => { const e = areaSun(a, current, climate.lat, casters); return e ? [[a.id, e] as const] : []; }));
+    const sun = Object.fromEntries([...plantingAreas, ...potGardens].flatMap(a => { const e = areaSun(a, current, climate.lat, casters); return e ? [[a.id, e] as const] : []; }));
     return {
       estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
       today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)], sun,
       // Only once they've been asked: someone who skipped the questions isn't held to the default hour.
       minutesAWeek: answers.done === 'finished' ? TIME_MINUTES[answers.time] : undefined,
     };
-  }, [summaryOpen, climate, current, plantingAreas, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
+  }, [summaryOpen, climate, current, plantingAreas, potGardens, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
   const summaryShown = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);
   // Plan it for me can be taken back while its page stays open.
   const [planUndo, setPlanUndo] = useState<{ garden: Garden; plantings: Planting[]; selected: string[]; counts: Record<string, number>; added: number } | null>(null);
@@ -926,9 +926,10 @@ export default function App() {
       break;
     }
     default:
-      // On the dashboard the plan is the garden map: wait for its plantings rather than flash the list first.
-      screen = plan.view !== 'setup' && climate && desk && current && plantingAreas.length && plantings?.gardenId !== current.id ? <Loading label="Loading your plants…" />
-        : plan.view !== 'setup' && climate && desk && current && plantingAreas.length ? mapEl(current, 'plan') : plan.view === 'setup' || !climate ? (
+      // On the dashboard the plan is the garden map (beds, pots or a pot garden): wait for its plantings rather than
+      // flash the list first.
+      screen = plan.view !== 'setup' && climate && desk && current && growPlaces && plantings?.gardenId !== current.id ? <Loading label="Loading your plants…" />
+        : plan.view !== 'setup' && climate && desk && current && growPlaces ? mapEl(current, 'plan') : plan.view === 'setup' || !climate ? (
         <Setup climate={climate} loading={looking} pickPostcode={setPostcode} gardenSummary={current ? `${current.name}: ${areaSummary(Object.values(current.areas))}` : 'Nothing drawn yet.'}
           onMap={() => go('map')} onContinue={() => go(plantingAreas.length ? 'plan' : 'map')} />
       ) : (
