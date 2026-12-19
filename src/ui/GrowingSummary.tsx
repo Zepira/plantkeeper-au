@@ -51,7 +51,8 @@ const HOW: Record<KeepWay['how'], (w: KeepWay) => string> = {
 };
 /** How it keeps here, least work first; ways the household hasn't said it uses are marked. */
 function keepWords(ways: KeepWay[]): string {
-  if (!ways.length) return ' Eaten fresh: it doesn\'t keep.';
+  // No storage facts on the record: don't say it can't be kept (thyme dries well; we just haven't recorded it).
+  if (!ways.length) return ' Best picked as you need it.';
   return ' Keeps: ' + ways.map(w => HOW[w.how](w) + (w.has ? '' : ' (you don\'t do this yet)')).join('; ') + '.';
 }
 const WHY: Record<Summary['chosen']['left'][number]['why'], string> = {

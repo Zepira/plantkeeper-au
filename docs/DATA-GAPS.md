@@ -723,4 +723,5 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - dry beans, dent corn, popcorn · catalogue: not in the catalogue as storage crops (only fresh beans and sweet corn); they are the keepers that suit a house with no cool store.
 - Why a plant is chosen (`src/domain/choose.ts`) · assumed thresholds: dear from A$12 a kg, quick from three crops a year, "a lot" from 20 kg a year.
 - How a food keeps (`src/domain/keeping.ts`) · the order of work (ground, shelf, fridge, dry, freeze, pickle, bottle) is from one YouTube channel's practice (knowledge base Part F), and "keeps as it is" is set at 8 weeks on a shelf; both assumed. The times shown come from each record's draft storage facts, which are mostly cold-climate US figures (see the pantry storage line above).
-- lettuce and other leaves · harvest.stores: no fridge store recorded, so the summary says they don't keep at all; a week in the crisper would be truer.
+- lettuce and other leaves · harvest.stores: no fridge store recorded, so the summary can only say "best picked as you need it"; a week in the crisper would be truer.
+- thyme, oregano, sage, mint, dill, parsley, coriander, chives · harvest.preserves: no drying (or freezing) recorded, though these are the herbs people dry; only basil has a way to keep. So the summary can't say how they keep.
