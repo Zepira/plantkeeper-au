@@ -39,6 +39,7 @@ export function whenWords(w: When): string {
   if ('every' in w) return `every ${w.every === 1 ? '' : `${w.every} `}${w.every === 1 ? w.unit.replace(/s$/, '') : w.unit} ${SPAN[w.during]}`;
   if ('everyYears' in w) return `every ${w.everyYears === 1 ? 'year' : `${w.everyYears} years`}${w.season ? ` in ${w.season}` : ''}${from(w.fromYear)}`;
   if ('season' in w) return `${w.part ? `${w.part} ` : ''}${w.season} where you live${from(w.fromYear)}`;
+  if ('flowers' in w) return `${w.weeks ? `${w.weeks} week${w.weeks === 1 ? '' : 's'} after ` : 'when '}it ${w.flowers === 'start' ? 'starts' : 'finishes'} flowering${from(w.fromYear)}`;
   return `${EVENT[w.climate]}${from(w.fromYear)}`;
 }
 

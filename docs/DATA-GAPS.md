@@ -74,7 +74,8 @@ One line each: the plant (or area), the field, and what's missing or doubtful. A
 - **Garden care (ADR 0017, 19 Dec 2026):** carnation (Dianthus caryophyllus), true lilies (Lilium) and calla lily (Zantedeschia) aren't in the catalogue.
 - **hydrangea, care:** no deadhead job and no cuttings job (cuttings are only a note in `start.methods`); pruning is written for mopheads (Hydrangea macrophylla) only, but panicle and smooth hydrangeas flower on new wood and are pruned differently (needs variants).
 - **calla lily, safety and site:** check its weed status in each state (Claude believes it's a declared or environmental weed in parts of WA, SA and Victoria) before drafting the record.
-- **Schema, care:** no "take cuttings" kind, no yearly "after it flowers" timing for established plants, no size or age gate on a job (cuttings from a small plant), and no "don't" advice (leave lily stems until they yellow).
+- **bromeliad, care:** dividing pups is timed `after: flowering`, but `look.flowers` is null (flowering varies by kind), so the job never gets a date. Needs flowering seasons from a source, or a season-based timing.
+- **Schema, care (v4, 19 Dec 2026):** "take cuttings", flowering timing, size gates and `glance` now exist, but no record uses them yet (G3). Still missing: a way to mark look-alike plants for a "which one is mine?" picker (lilies), and catalogue variants with their own care (mophead vs panicle hydrangea); decide both in G3 with real records. `ANNUAL_DISPLAY_DAYS` (180 days for an annual ornamental with no harvest) is an assumption.
 
 ## Feed my family (M6)
 

@@ -1,6 +1,6 @@
 # ADR 0017: Care for the garden you have: ornamentals, natives and fruit on the phone
 
-- **Status:** accepted, 19 Dec 2026 (Alana's brief and answers). Nothing built yet; the steps are in `docs/GARDEN-CARE-PLAN.md`.
+- **Status:** accepted, 19 Dec 2026 (Alana's brief and answers). Steps in `docs/GARDEN-CARE-PLAN.md`; G2 (schema v4) built 19 Dec 2026.
 - **Departs from:** `docs/PLAN.md` §1, "Not (for now): ornamentals". **Changes:** ADR 0008 (ornamentals were only for the bed planner). **Follows:** ADR 0001 (plant data model), ADR 0004 (plantings), ADR 0013 (Grow is the planner; the phone keeps its own Grow).
 
 ## Context
@@ -24,6 +24,16 @@ Another session is building the big-screen planner (Grow, ADR 0013). This work i
 
 - No new Firestore path and, if it works out, no rules change. Areas live as a map in the garden doc, so a **place** (an area with a name and no drawing) can hold plants that aren't on the map. A planting's existing `plantedOn` can carry the rough age ("planted about 3 years ago"). If G4 needs new planting fields, the `plantings` rules block changes and Alana merges it in the console before deploy.
 - Catalogue changes go through the usual draft → check → report → verify workflow (`docs/PLANT-DATA.md`) and stay shared with the bed planner.
+
+### Schema v4 as built (G2, 19 Dec 2026)
+
+- **`take cuttings`**, a new care kind, with `cutting`: softwood, semi-hardwood, hardwood, tip, root or leaf (required on it, refused elsewhere). Its how-to is `data/learn/how/cuttings.md`.
+- **`{ flowers: 'start' | 'end', weeks, fromYear? }`**, a new `when`: each year as it starts or a number of weeks after it finishes flowering, from `look.flowers` (seasons in the order it flowers, and part) in the postcode's seasons. A food plant without `look.flowers` flowers about three weeks before each first pick. plants:check fails a rule timed this way on a record with no flowers and no harvest.
+- **`ready: { minHeightCm?, note }`** on any care rule: the job carries the note; a planting whose height is known (`Planting.heightCm`, set in G4) skips it until it's tall enough.
+- **`glance`**: `deadhead`, `cutBack` (with `howFar`: tidy up, by a third, by half, to the ground), `prune` and `cuttings`, each `{ answer: yes | no | optional, why }`, plus up to six `dont: { what, why }`. Sourced with the care group and scanned for months like other advice. plants:check: a yes or optional needs a care job of the matching kind (it holds the when), a no must have none.
+- A record using any of these is `schemaVersion: 4`; v2 and v3 still validate.
+- The care engine (`careTasksFor`) takes ornamentals: no picking, a life from planting to renew (perennials) or about 180 days (annuals, an assumption), yearly jobs from the rules. `glanceOf(record, climate, today, planting?)` answers each glance question with the next date it falls due for an established plant (three years in) or for a given planting.
+- Not yet: look-alike groups for the "which one is mine?" picker, and catalogue variants with their own care; decided in G3 with real records.
 
 ## Consequences
 

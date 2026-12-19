@@ -4,6 +4,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: harvests counted once
 
+- **New how-to: taking cuttings.** Learn now explains softwood, semi-hardwood and hardwood cuttings, and how much a small plant can spare. It's a first draft and not yet checked. Plant records can now say when to take cuttings, when to deadhead after flowering and what not to do, ready for care of the plants you already have (ADR 0017).
 - **Fixed: someone signing in on a browser another account had used could see that account's plan.** If the last person's session ended without them signing out, the next account started from their answers, postcode and plants, and a new account saved them as its own. Each account now starts from its own plan only.
 - **Pot gardens get sun too:** a pot garden now shows "Sun from your map" like a bed, and the plan checks it, so a shady balcony isn't planned with tomatoes and capsicums.
 - **A garden of pots only can be planned from the Garden page:** with just a pot garden drawn, the Garden page no longer says to draw your garden first, shows what you have ("1 pot garden: about 3.6 m² to grow in") and offers "Plan what to grow", which opens Grow's planner on the map.

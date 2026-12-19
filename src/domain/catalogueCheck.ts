@@ -1,4 +1,4 @@
-import { type CatalogueRecord, GROUPS, type Group, isOrnamentalKind, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
+import { type CatalogueRecord, GLANCE_KINDS, GROUPS, type Group, isOrnamentalKind, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
 
 /*
  * The checks behind `npm run plants:check` and the table behind `npm run plants:report` (docs/DATA-COVERAGE.md).
@@ -23,7 +23,7 @@ function strings(v: unknown, at: string, out: [string, string][] = []): [string,
 }
 
 /** The parts of a record that are about growing (timing and advice), where months and orientation must not appear. */
-const ADVICE_PARTS = ['start', 'care', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look', 'problems'] as const;
+const ADVICE_PARTS = ['start', 'care', 'glance', 'harvest', 'beginner', 'site', 'space', 'life', 'neighbours', 'permaculture', 'tree', 'look', 'problems'] as const;
 
 /** Groups a record must source: the required ones, without harvest for an ornamental that has none, plus look and problems when present. */
 export function requiredGroupsOf(r: CatalogueRecord): Group[] {
@@ -81,6 +81,22 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
     if (r.look && !r.provenance.confidence.look) problems.push(`${where}: look needs a confidence`);
     if (r.problems?.length && !r.provenance.confidence.problems) problems.push(`${where}: problems need a confidence`);
     if (r.yield && !r.provenance.sources.yield?.length) problems.push(`${where}: a yield needs a source`);
+
+    // Care at a glance agrees with the care rules (v4): a yes or optional has a rule that gives the when; a no has none.
+    if (r.glance) {
+      for (const [question, kind] of Object.entries(GLANCE_KINDS) as [keyof typeof GLANCE_KINDS, string][]) {
+        const item = r.glance[question];
+        if (!item) continue;
+        const has = r.care.some(c => c.kind === kind);
+        if (item.answer !== 'no' && !has) problems.push(`${where}: glance.${question} is "${item.answer}" but there's no "${kind}" care job to say when`);
+        if (item.answer === 'no' && has) problems.push(`${where}: glance.${question} is "no" but there's a "${kind}" care job`);
+      }
+    }
+    // Timing tied to flowering each year (v4) needs to know when it flowers. (The older { after: 'flowering' } on an
+    // ornamental without look.flowers gives no dates either; those are listed in docs/DATA-GAPS.md, not failed here.)
+    r.care.forEach((c, i) => {
+      if ('flowers' in c.when && !r.look?.flowers && !r.harvest) problems.push(`${where}: care.${i} is timed by flowering but the record has no look.flowers`);
+    });
 
     // No month names or northern-hemisphere orientation in growing advice.
     for (const part of ADVICE_PARTS) {
