@@ -730,3 +730,4 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - sweet-potato · harvest.stores.cureDays: 7 days; R44 notes three to four. Check which the record's source means (sweet potato is often cured warm for about a week, then stored).
 - pumpkin · harvest.stores.cureDays: none recorded, though pumpkins are commonly left to harden in the sun before storing; so no "cure" job is given for them yet.
 - potato · harvest.stores.keepsWeeks: 2 to 4 weeks at 8 °C looks short for a cool, dark store (cold-climate figures are months); store jobs for potatoes stop early because of it.
+- broccoli, bok choy, celery, cherry tomato, chilli, rocket, sweet corn · yield: no yield figure, so the chooser can't weigh them; they get a set one or two and only after everything with a figure, which is why they're nearly always "no room" in a small garden (seen 19 Dec 2026 with "Grow it anyway"). Common vegetables: worth a registered source each.
