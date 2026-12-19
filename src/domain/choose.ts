@@ -32,6 +32,11 @@ export const LOSS = { beginner: 0.2, other: 0.1 } as const;
 /** The first part of a food's need counts for more, so the plan has some of everything before a lot of one thing. */
 export const FIRST_SHARE = 0.25;
 export const FIRST_BONUS = 1.5;
+/**
+ * Minutes a week a m² of vegetable bed takes, on average over the year: 14 minutes a m² each 30 days in the South
+ * Australian home gardens study (Csortan, Ward and Roetman 2020). Small, busy gardens ran at about twice that.
+ */
+export const MINUTES_PER_M2_WEEK = 3.5;
 /** A$ a kg used where a food has no price, and to weigh kg against dollars. */
 const FALLBACK_AUD = 6;
 /**
@@ -51,6 +56,13 @@ export interface ChooseInput {
   prices?: Prices;
   goal?: Goal;
   beginner?: boolean;
+  /**
+   * Hours of direct sun a day, in summer, in the sunniest place to plant (from the sun map). Given, a crop that needs
+   * more than that isn't chosen (rule R29); shade-tolerant crops are never held back.
+   */
+  bestSunHours?: number;
+  /** Minutes a week the household has for the garden. Given, the plan stays within the ground that much time can tend (R33). */
+  minutesAWeek?: number;
 }
 export interface Choice {
   plantId: string;
@@ -65,16 +77,34 @@ export interface Choice {
   patch: boolean;
   /** Cheap to buy, so it waited for the dearer foods (when the goal leans to money). */
   cheap: boolean;
+  /** The main thing that earned it its place (rule R36). */
+  why: Why;
+  /** A$ a kg in a shop, when known. */
+  audPerKg: number | null;
 }
+
+/**
+ * Why a plant is in the plan, the first that applies: a herb (a little goes far and it's dear), dear to buy,
+ * quick (several crops a year from the same ground), a keeper (stores for months), something the family eats a
+ * lot of, or simply good use of the ground.
+ */
+export type Why = 'herb' | 'dear' | 'quick' | 'keeper' | 'eaten a lot' | 'good use';
+/** A$ a kg from which a food counts as dear to buy, crops a year from which it counts as quick, kg a year as a lot (assumed). */
+export const DEAR_AUD = 12, QUICK_ROUNDS = 3, A_LOT_KG = 20;
 export interface Chosen {
   /** In the order they earned their place: the plan's order, so the best go into the beds first. */
   selected: string[];
   counts: Record<string, number>;
   choices: Choice[];
   /** Foods the family eats that aren't in the plan, and why. */
-  left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' }[];
+  left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' | 'not enough sun' }[];
   /** Growing area counted, m². */
   growM2: number;
+  /** Ground in use in the busiest season, m², and about how many minutes a week that takes. */
+  busiestM2: number;
+  minutesAWeek: number;
+  /** The plan stopped at the time the household has, with ground to spare. */
+  timeLimited: boolean;
 }
 
 const isTree = (r: PlantRecord) => r.identity.kind === 'fruit tree' || r.permaculture.layer === 'canopy' || r.permaculture.layer === 'sub-canopy';
@@ -82,8 +112,8 @@ const QUARTERS = 4, QUARTER_WEEKS = 13;
 
 /**
  * How Plan my year grows one of a plan's plants over the coming year: it keeps the plan's count growing for as long
- * as the crop can be started, replanting as each lot finishes. So: how many rounds that comes to (it can be a
- * fraction), and which quarters from today (0 = the next 13 weeks) the crop holds its ground in. A perennial goes
+ * as the crop can be started, replanting as each lot finishes. So: how many rounds are picked within a year, and
+ * which quarters from today (0 = the next 13 weeks) the crop holds its ground in. A perennial goes
  * in once and holds it all year. No rounds: it can't be started here.
  */
 export function roundsOf(r: PlantRecord, climate: Climate, today: ISODate): { rounds: number; held: number[] } {
@@ -93,14 +123,18 @@ export function roundsOf(r: PlantRecord, climate: Climate, today: ISODate): { ro
   const cropWeeks = Math.max(1, Math.ceil(r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks));
   const w0 = Math.floor(weekOf(today));
   // In the ground in a week when it could have been started within the last crop's length of weeks.
-  let weeksIn = 0;
+  let startable = 0;
   const held = new Set<number>();
   for (let k = 0; k < 52; k += 1) {
+    if (ok[(w0 + k) % 52]) startable += 1;
     let growing = false;
     for (let back = 0; back < cropWeeks && back <= k && !growing; back += 1) growing = ok[(w0 + k - back) % 52];
-    if (growing) { weeksIn += 1; held.add(Math.floor(k / QUARTER_WEEKS) % QUARTERS); }
+    if (growing) held.add(Math.floor(k / QUARTER_WEEKS) % QUARTERS);
   }
-  return { rounds: weeksIn / cropWeeks, held: [...held] };
+  // Crops that finish within a year, one after another: each starts when the last is done and must still be startable.
+  // A crop with one season (a tomato) is one, however long its planting window: a second lot would crop next year.
+  const rounds = startable ? Math.min(52 / cropWeeks, Math.floor((startable - 1) / cropWeeks) + 1) : 0;
+  return { rounds, held: [...held] };
 }
 
 export function chooseForSpace(input: ChooseInput): Chosen {
@@ -115,7 +149,9 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   let treeSpots = areas.filter(a => a.kind === 'tree').length;
 
   const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
-  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean }
+  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean; rounds?: number }
+  const whyOf = (c: Cand): Why => (c.r.identity.kind === 'herb' ? 'herb' : (c.price ?? 0) >= DEAR_AUD ? 'dear' : (c.rounds ?? 1) >= QUICK_ROUNDS ? 'quick'
+    : c.r.kitchen.job === 'staple' ? 'keeper' : c.need >= A_LOT_KG ? 'eaten a lot' : 'good use');
   const moneyFirst = goal.money > goal.food;
   const left: Chosen['left'] = [];
   const cands: Cand[] = [];
@@ -126,6 +162,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     if (!r) continue;
     const start = nextStart(r, climate, today);
     if (!start) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
+    if (input.bestSunHours != null && r.site.sun !== 'shade-tolerant' && r.site.sunHoursMin > input.bestSunHours) { left.push({ plantId: r.id, why: 'not enough sun' }); continue; }
     const need = f.kgPerYear.typical;
     const herb = r.identity.kind === 'herb';
     const perUnit = kgPerUnit(r);
@@ -138,7 +175,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     const each = perUnit == null ? need : perUnit * band * plan.rounds * (1 - loss);
     const price = mid(r);
     const c: Cand = {
-      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD,
+      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD, rounds: plan.rounds,
       cap: usefulKg(r, need, keeping, climate, today),
       max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
     };
@@ -161,7 +198,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     if (treeSpots > 0) { t.k = 1; treeSpots -= 1; order.push(t.r.id); } else left.push({ plantId: t.r.id, why: 'needs a tree spot' });
   }
 
-  const room = Array.from({ length: QUARTERS }, () => growM2 * FILL);
+  // The ground the plan may use in any season: what there is, or what the household's time can tend, if less.
+  const tendM2 = input.minutesAWeek != null ? input.minutesAWeek / MINUTES_PER_M2_WEEK : Infinity;
+  const most = Math.min(growM2 * FILL, tendM2);
+  const room = Array.from({ length: QUARTERS }, () => most);
   const fits = (c: Cand) => c.quarters.every(q => room[q] >= c.m2 - 1e-9);
   // Dearer foods first; then, with what room is left, the ones that are cheap to buy.
   for (const turn of [false, true]) {
@@ -197,7 +237,12 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const choices: Choice[] = order.map(id => {
     const c = byId.get(id)!;
     const useful = Math.min(c.cap, c.k * c.each);
-    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap };
+    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap, why: whyOf(c), audPerKg: c.price == null ? null : Math.round(c.price * 10) / 10 };
   });
-  return { selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10 };
+  const busiestM2 = most === 0 ? 0 : most - Math.min(...room);
+  return {
+    selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10,
+    busiestM2: Math.round(busiestM2 * 10) / 10, minutesAWeek: Math.round(busiestM2 * MINUTES_PER_M2_WEEK),
+    timeLimited: tendM2 < growM2 * FILL && left.some(l => l.why === 'no room'),
+  };
 }

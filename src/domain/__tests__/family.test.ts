@@ -31,6 +31,11 @@ describe('supply and need', () => {
     expect(tom.typical.some(x => x > 0)).toBe(true);
     for (let k = 0; k < HORIZON; k += 1) expect(tom.low[k]).toBeLessThanOrEqual(tom.typical[k] + 1e-9);
   });
+  it('counts an annual\'s one harvest once (it was added three times until 19 Dec 2026)', () => {
+    const total = (id: string) => supplyByFood({ estimate, plantings: [at(id, TODAY, 'one')], records, climate: MELB, today: TODAY, storage: new Set() }).get(id)!.typical.reduce((a, b) => a + b, 0);
+    expect(total('tomato')).toBeCloseTo(records.tomato.yield!.typical, 1);
+    expect(total('capsicum')).toBeCloseTo(records.capsicum.yield!.typical, 1);
+  });
   it('lets storage crops feed the weeks after picking', () => {
     const p = [at('pumpkin', TODAY, 'p')];
     const kept = supplyByFood({ estimate, plantings: p, records, climate: MELB, today: TODAY, storage }).get('pumpkin')!;
@@ -206,7 +211,8 @@ describe('sizing by job and a cap with a reason (step 6)', () => {
     expect(freezes).toBeLessThanOrEqual(year);
   });
   it('names a crop grown well past what is eaten or kept, with about how many would do', () => {
-    const lots = [at('zucchini', TODAY, 'z', 12)];
+    // 36 plants: about 70 kg where a couple eats a few (each harvest is counted once since 19 Dec 2026, not three times).
+    const lots = [at('zucchini', TODAY, 'z', 36)];
     const est = estimateConsumption(Answers.parse({ foods: { zucchini: 'some' } }), MODEL_DATA, 2);
     const p = feedMyFamily({ estimate: est, plantings: lots, records, climate: MELB, today: TODAY, keeping: Keeping.parse({}) });
     const t = tooMuch(p, lots, records, MELB, TODAY);

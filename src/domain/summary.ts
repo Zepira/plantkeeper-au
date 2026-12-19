@@ -2,16 +2,19 @@ import { wantsFromPlan } from './arrange';
 import type { Keeping } from './answers';
 import type { Household } from './checks';
 import type { Estimate } from './consumption';
-import type { ISODate } from './dates';
+import { toEnginePlant } from './catalogue';
+import { type ISODate, addDays, weekOf } from './dates';
 import { type FamilyPicture, feedMyFamily } from './family';
 import type { Area, Garden } from './gardenMap';
 import type { Calibration } from './harvests';
-import type { PlaceInput } from './placing';
+import { type KeepWay, keepingWays } from './keeping';
+import { type PlaceInput, putInGarden } from './placing';
 import { clearPlanned, planYear } from './planYear';
 import type { Planting } from './plantings';
 import type { PlantRecord } from './schema';
 import { seasonsAhead } from './seasonPlan';
 import type { Climate } from './types';
+import { startWeeks } from './windows';
 import { BALANCED, type Chosen, type Goal, chooseForSpace } from './choose';
 import type { Prices } from './value';
 import type { Where } from './whatYouNeed';
@@ -37,6 +40,10 @@ export interface SummaryInput {
   calibration?: Record<string, Calibration>;
   prices?: Prices;
   goal?: Goal;
+  /** Minutes a week the household has for the garden (absent: as much as it takes). */
+  minutesAWeek?: number;
+  /** Start completely fresh: plants placed by hand but not yet in the ground are replaced too (never what's planted). */
+  fresh?: boolean;
 }
 
 /** How much of what the family eats of a food the garden would give. */
@@ -64,6 +71,8 @@ export interface GrowingSummary {
   chosen: Chosen;
   /** The goal it was chosen for. */
   goal: Goal;
+  /** How each chosen food keeps in this house, least work first (empty for one that's only eaten fresh). */
+  keeps: Record<string, KeepWay[]>;
   foods: SummaryFood[];
   /** Share of the vegetables, and of the fruit, the family eats (bought foods included) that the plan covers. */
   veg: { low: number; typical: number; high: number };
@@ -74,8 +83,48 @@ export interface GrowingSummary {
   spareKg: number;
   /** Plantings the plan would add. */
   added: number;
-  /** Plantings only planned (not in the ground, ticked or placed by hand) that it would replace. */
+  /** Plantings only planned (not in the ground or ticked; not placed by hand unless `fresh`) that it would replace. */
   replaced: number;
+  /** Plantings placed by hand, not yet in the ground, that it keeps (or replaces too, when `fresh`). */
+  byHand: number;
+}
+
+/** A crop picked for this many weeks or fewer comes and goes fast: worth sowing in turns even when it's a glut crop. */
+export const SHORT_PICK_WEEKS = 6;
+
+/**
+ * Sown a little and often (knowledge base rule R9), when the plan has two or more growing at a time: crops picked
+ * daily or left standing, and gluts that are over in a few weeks (beans, peas, broccoli, cauliflower), so they
+ * don't all come in one fortnight. Long-cropping gluts (tomatoes, zucchini) and staples go in together: one harvest
+ * to store or put by. Sweet corn stays in a block, for pollination (R14). Perennials go in once.
+ */
+export function littleAndOften(r: PlantRecord, count: number): boolean {
+  if (count < 2 || r.life.cycle === 'perennial') return false;
+  if (r.kitchen.job === 'daily' || r.kitchen.job === 'standing') return true;
+  return r.kitchen.job === 'glut' && r.harvest.pickWeeks <= SHORT_PICK_WEEKS && r.identity.family !== 'Poaceae';
+}
+
+/**
+ * One at a time, evenly through the weeks the crop can be started: with `count` growing at once and each taking
+ * `cropWeeks` from sowing to its last pick, that is one every cropWeeks ÷ count weeks. So five lettuce patches are
+ * five sowings about a fortnight apart, round and round, not five on one day. Returns what went in; a crop that
+ * found no room at all (a garden of pots yet to be made) is left for Plan my year's engine.
+ */
+export function sowLittleAndOften(place: PlaceInput, plantings: Planting[], r: PlantRecord, count: number, today: ISODate): { plantings: Planting[]; sown: number } {
+  const ok = startWeeks(toEnginePlant(r), place.climate);
+  const cropWeeks = Math.max(1, r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks);
+  const step = Math.max(1, cropWeeks / count);
+  const w0 = Math.floor(weekOf(today));
+  let list = plantings, sown = 0;
+  for (let t = 0; t < 52; t += step) {
+    const week = Math.floor(t);
+    if (!ok[(w0 + week) % 52]) continue;
+    const from = addDays(today, week * 7);
+    const res = putInGarden({ ...place, stagger: false }, list, r.id, 1, from);
+    list = res.plantings;
+    sown += res.units;
+  }
+  return { plantings: list, sown };
 }
 
 /** Pots, beds or both, from what the garden has. */
@@ -93,11 +142,26 @@ export const verdictOf = (coveredKg: number, needKg: number): Verdict => {
 export function growingSummary(input: SummaryInput): GrowingSummary {
   const { estimate, garden, records, climate, household, today, keeping } = input;
   const areas = Object.values(garden.areas);
-  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none' });
-  const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
+  // The sunniest place to plant, in summer, when the sun map has been worked out.
+  // Pot gardens get an estimate too (shade.ts getsSun). With no estimate anywhere, nothing is held back.
+  const lit = areas.filter(a => input.sun?.[a.id]);
+  const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
+  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek });
+  const planned = clearPlanned(input.plantings, today).cleared;
+  const byHand = clearPlanned(input.plantings, today, true).cleared - planned;
+  const { kept, cleared: replaced } = clearPlanned(input.plantings, today, input.fresh);
+  const place: PlaceInput = { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun };
+  // Quick crops first, a little and often, best first; then the rest season by season around them.
+  let sownFirst = kept;
+  const spread = new Set<string>();
+  for (const id of sized.selected) {
+    if (!littleAndOften(records[id], sized.counts[id])) continue;
+    const res = sowLittleAndOften(place, sownFirst, records[id], sized.counts[id], today);
+    if (res.sown) { sownFirst = res.plantings; spread.add(id); }
+  }
   const year = planYear(
-    { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun },
-    wantsFromPlan(sized.selected, sized.counts), seasonsAhead(climate, today), today,
+    { ...place, plantings: sownFirst },
+    wantsFromPlan(sized.selected.filter(id => !spread.has(id)), sized.counts), seasonsAhead(climate, today), today,
   );
   const picture = feedMyFamily({ estimate, plantings: year.plantings, records, climate, today, calibration: input.calibration, keeping });
   const foods: SummaryFood[] = picture.foods.map(f => {
@@ -106,9 +170,25 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   }).sort((a, b) => b.coveredKg - a.coveredKg || b.needKg - a.needKg);
   return {
     selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, goal: input.goal ?? BALANCED, foods,
+    keeps: Object.fromEntries(sized.selected.map(id => [id, keepingWays(records[id], keeping, climate, today)])),
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
     weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
-    added: year.plantings.length - kept.length, replaced,
+    added: year.plantings.length - kept.length, replaced, byHand,
   };
+}
+
+/** Every way of keeping food the app knows: a cool store, a spare fridge, a chest freezer, and freezing, bottling and drying. */
+export const MOST_KEEPING: Keeping = { coolSpot: 'plenty', fridge: 'a spare fridge', freezer: 'a chest freezer', putBy: ['freeze', 'bottle', 'dry'], share: true };
+
+/**
+ * What the same garden could give if the household kept food every way it can: the plan is chosen and laid out
+ * again for that, since more can then be grown usefully. Null when they already do. For "what if we kept more?".
+ */
+export function withMostKeeping(input: SummaryInput): Pick<GrowingSummary, 'veg' | 'fruit' | 'spareKg'> & { worthAud: number } | null {
+  const k = input.keeping;
+  const already = k.coolSpot === MOST_KEEPING.coolSpot && k.fridge === MOST_KEEPING.fridge && k.freezer === MOST_KEEPING.freezer && MOST_KEEPING.putBy.every(x => k.putBy.includes(x));
+  if (already) return null;
+  const s = growingSummary({ ...input, keeping: { ...MOST_KEEPING, share: k.share } });
+  return { veg: s.veg, fruit: s.fruit, spareKg: s.spareKg, worthAud: s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0) };
 }

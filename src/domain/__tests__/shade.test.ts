@@ -66,6 +66,14 @@ describe('shade', () => {
     const g = garden([house(0, 0)]);
     expect(areaSun(g.areas['house-1'], g, MELB)).toBeNull();
   });
+  it('gives a pot garden an estimate (a balcony behind the house is shady), and it casts no shade itself', () => {
+    const pots: Area = { id: 'pots-1', kind: 'pot garden', name: '', shape: 'rect', widthCm: 240, lengthCm: 120, x: 0, y: 0, rotation: 0 };
+    const g = garden([pots, house(0, -660)]);
+    const s = areaSun(g.areas['pots-1'], g, MELB)!;
+    expect(s.winter).toBeLessThan(s.open.winter);
+    expect(s.shadedBy).toEqual(['house-1']);
+    expect(obstaclesOf(g).map(o => o.area.id)).toEqual(['house-1']);
+  });
 });
 
 describe('trees and tall plants', () => {

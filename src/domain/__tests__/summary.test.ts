@@ -5,9 +5,11 @@ import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
 import { estimateConsumption } from '../consumption';
 import { quickBeds } from '../gardenMap';
+import { potFor, quickPotGarden } from '../pots';
 import { footprints, gapBetween, inGround, overlapsInTime } from '../plantings';
 import { GOAL } from '../choose';
-import { growingSummary, verdictOf, whereOf } from '../summary';
+import { toDay } from '../dates';
+import { MOST_KEEPING, growingSummary, littleAndOften, sowLittleAndOften, verdictOf, whereOf, withMostKeeping } from '../summary';
 import { climateOf } from './climates';
 
 const MELB = climateOf('3000');
@@ -66,6 +68,22 @@ describe('the growing summary (ADR 0016)', () => {
     expect(again.plantings.some(p => p.id === 'kept-1')).toBe(true);
     expect(again.added).toBe(again.plantings.length - 1);
   });
+  it('keeps plants placed by hand unless asked to start completely fresh', () => {
+    const later = small.plantings.find(p => toDay(p.plantedOn) > toDay(today))!;
+    const pin = (p: typeof later) => (p.patch ? { ...p, patch: { ...p.patch, pinned: true } } : { ...p, spots: (p.spots ?? []).map(s => ({ ...s, pinned: true })) });
+    const byHand = { ...pin(later), id: 'hand-1' };
+    const kept = run(2, [byHand]);
+    expect(kept.byHand).toBe(1);
+    expect(kept.replaced).toBe(0);
+    expect(kept.plantings.some(p => p.id === 'hand-1')).toBe(true);
+    const fresh = growingSummary({
+      estimate, garden: garden(2), plantings: [byHand], records, climate: MELB, household: { experience: 'none', pets: [], children: false }, today, keeping: Keeping.parse({}), fresh: true,
+    });
+    expect(fresh.byHand).toBe(1);
+    expect(fresh.replaced).toBe(1);
+    expect(fresh.plantings.some(p => p.id === 'hand-1')).toBe(false);
+    expect(small.byHand).toBe(0);
+  });
   it('gives the same plan twice', () => {
     expect(run(2).plantings).toEqual(small.plantings);
   });
@@ -86,5 +104,82 @@ describe('the growing summary (ADR 0016)', () => {
     const worth = (s: typeof money) => s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
     expect(worth(money)).toBeGreaterThan(worth(food));
     expect(food.veg.typical).toBeGreaterThan(money.veg.typical);
+  });
+  it('uses the sun map: a garden of shaded beds is not planned with tomatoes', () => {
+    const g = garden(3);
+    const sun = Object.fromEntries(Object.keys(g.areas).map(id => [id, { summer: 4, spring: 3, winter: 2 }]));
+    const shady = growingSummary({ estimate, garden: g, plantings: [], records, climate: MELB, household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}), sun });
+    expect(shady.selected).not.toContain('tomato');
+    expect(shady.chosen.left.some(l => l.why === 'not enough sun')).toBe(true);
+    expect(shady.plantings.some(p => p.plantId === 'tomato')).toBe(false);
+  });
+  it('says what keeping more food would give, and nothing when they already keep it every way', () => {
+    const input = { estimate, garden: garden(12), plantings: [], records, climate: MELB, household: { experience: 'some' as const, pets: [], children: false }, today, keeping: Keeping.parse({}) };
+    const now = growingSummary(input), more = withMostKeeping(input)!;
+    // Never worse; for a garden that is short of space, not storage, it is the same.
+    expect(more.veg.typical).toBeGreaterThanOrEqual(now.veg.typical);
+    expect(more.worthAud).toBeGreaterThan(0);
+    expect(withMostKeeping({ ...input, keeping: MOST_KEEPING })).toBeNull();
+  });
+  it('plans a garden of pots only: it adds the pots, each for its plant, inside the space', () => {
+    const zone = quickPotGarden(8, 40, []);
+    const pots = growingSummary({
+      estimate, garden: { id: 'g', name: 'G', postcode: '3000', northDeg: 0, areas: { [zone.id]: zone } }, plantings: [], records, climate: MELB,
+      household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}),
+    });
+    expect(pots.chosen.growM2).toBeGreaterThan(0);
+    expect(pots.selected.length).toBeGreaterThan(0);
+    expect(pots.selected.every(id => potFor(records[id]))).toBe(true);
+    expect(pots.pots.length).toBeGreaterThan(0);
+    expect(pots.pots.every(p => p.kind === 'pot')).toBe(true);
+    expect(pots.plantings.length).toBeGreaterThan(0);
+    expect(pots.plantings.every(p => pots.pots.some(a => a.id === p.areaId))).toBe(true);
+    // A pot garden has no sun estimate of its own: an empty sun map holds nothing back.
+    const noSun = growingSummary({
+      estimate, garden: { id: 'g', name: 'G', postcode: '3000', northDeg: 0, areas: { [zone.id]: zone } }, plantings: [], records, climate: MELB,
+      household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}), sun: {},
+    });
+    expect(noSun.chosen.left.some(l => l.why === 'not enough sun')).toBe(false);
+    expect(noSun.selected).toEqual(pots.selected);
+  });
+  it('sows quick crops a little and often, so they come steadily (R9)', () => {
+    const lettuce = big.plantings.filter(p => p.plantId === 'lettuce');
+    const days = [...new Set(lettuce.map(p => toDay(p.plantedOn)))].sort((a, b) => a - b);
+    // Many sowings on different days, never the whole count on one.
+    expect(days.length).toBeGreaterThan(8);
+    expect(days.length).toBe(lettuce.length);
+    const gaps = days.slice(1).map((d, k) => d - days[k]);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(7);
+    // Lettuce to pick in most weeks of the year, not in two bursts.
+    const weeks = big.picture.foods.find(f => f.id === 'lettuce')!.supply.typical;
+    expect(weeks.filter(kg => kg > 0).length).toBeGreaterThanOrEqual(36);
+    // Carrots stand in the ground and are sown the same way; tomatoes and potatoes go in together.
+    expect(new Set(big.plantings.filter(p => p.plantId === 'carrot').map(p => p.plantedOn)).size).toBeGreaterThan(8);
+    const tomatoDays = big.plantings.filter(p => p.plantId === 'tomato').map(p => p.plantedOn);
+    expect(new Set(tomatoDays).size).toBeLessThanOrEqual(6); // by season, not one a fortnight
+  });
+  it('knows which crops to sow that way', () => {
+    expect(littleAndOften(records.lettuce, 4)).toBe(true);
+    expect(littleAndOften(records.carrot, 6)).toBe(true);
+    expect(littleAndOften(records.lettuce, 1)).toBe(false); // one at a time is already little
+    expect(littleAndOften(records.potato, 9)).toBe(false); // a staple: one harvest to store
+    expect(littleAndOften(records.tomato, 3)).toBe(false); // a glut to put by
+    expect(littleAndOften(records.rosemary, 2)).toBe(false); // a perennial goes in once
+    expect(littleAndOften(records.beans, 6)).toBe(true); // over in six weeks: in turns
+    expect(littleAndOften(records.peas, 8)).toBe(true);
+    expect(littleAndOften(records.zucchini, 2)).toBe(false); // crops for ten weeks: together
+    expect(littleAndOften(records['sweet-corn'], 9)).toBe(false); // a block, for pollination
+  });
+  it('spaces the sowings by the crop\'s length over how many grow at once, and reports when nothing fits', () => {
+    const place = { garden: garden(2), plantings: [], records, climate: MELB, household: { experience: 'some' as const, pets: [], children: false }, from: today, stagger: false };
+    const res = sowLittleAndOften(place, [], records.lettuce, 4, today);
+    expect(res.sown).toBe(res.plantings.length);
+    const days = res.plantings.map(p => toDay(p.plantedOn)).sort((a, b) => a - b);
+    const cropWeeks = records.lettuce.harvest.daysToFirstPick / 7 + records.lettuce.harvest.pickWeeks;
+    const step = (cropWeeks / 4) * 7;
+    for (let k = 1; k < days.length; k += 1) expect(days[k] - days[k - 1]).toBeGreaterThanOrEqual(Math.floor(step) - 7);
+    // A garden with no bed or pot yet (an empty pot garden): nothing goes in, and it says so.
+    const empty = sowLittleAndOften({ ...place, garden: { ...garden(0), areas: {} } }, [], records.lettuce, 4, today);
+    expect(empty).toEqual({ plantings: [], sown: 0 });
   });
 });

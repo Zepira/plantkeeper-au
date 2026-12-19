@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { ArrowClockwise, ArrowCounterClockwise, Lock, LockOpen, Plant as PlantIcon, Trash, X } from 'phosphor-react-native';
 
 import { AREA_KINDS, type Area, type AreaKind, CONTEXT_KINDS, type Garden, KIND_WORD, MATERIALS, MATERIAL_WORD, PEN_KINDS, ROTATE_STEP_DEG, areaM2, isDrawn, isPlanting, lineLength, materialOf, setSize } from '../domain/gardenMap';
-import { type Casters, DEFAULT_HEIGHT_CM, areaSun } from '../domain/shade';
+import { type Casters, DEFAULT_HEIGHT_CM, areaSun, getsSun } from '../domain/shade';
 import { Chip, Label } from './kit';
 import { F, T, card, chip, round, text } from './theme';
 
@@ -30,7 +30,7 @@ export function AreaSheet({ area, clash, isLayout, onChange, onDelete, onClose, 
   const casts = DEFAULT_HEIGHT_CM[area.kind] != null;
   // Deferred, so dragging stays smooth: the estimate catches up when the area stops moving.
   const lateArea = useDeferredValue(area), lateGarden = useDeferredValue(garden);
-  const sun = useMemo(() => (planting && lateGarden && lat != null ? areaSun(lateArea, { ...lateGarden, areas: { ...lateGarden.areas, [lateArea.id]: lateArea } }, lat, casters) : null), [planting, lateGarden, lat, lateArea, casters]);
+  const sun = useMemo(() => (getsSun(lateArea) && lateGarden && lat != null ? areaSun(lateArea, { ...lateGarden, areas: { ...lateGarden.areas, [lateArea.id]: lateArea } }, lat, casters) : null), [lateGarden, lat, lateArea, casters]);
   return (
     <View style={[card, { padding: 18, gap: 10, flexShrink: 1 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

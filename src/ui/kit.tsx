@@ -25,6 +25,8 @@ export function Page(props: {
   title?: string; onBack?: () => void; backLabel?: string; right?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode;
   /** On the dashboard, use the width for two columns (see Columns) instead of one readable column. */
   wide?: boolean;
+  /** Over the whole page, not scrolled with it (a Confirm). */
+  overlay?: React.ReactNode;
 }) {
   const width = useScreenWidth();
   const { width: win } = useWindowDimensions();
@@ -40,6 +42,7 @@ export function Page(props: {
           <View style={{ width: w }}>{props.footer}</View>
         </View>
       )}
+      {props.overlay}
     </View>
   );
 }

@@ -35,7 +35,7 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 ### Step 2. Our garden (checklist and quick-start beds built 19 Dec 2026)
 
 - **As built:** the checklist (`src/domain/journey.ts`, `src/ui/GettingStarted.tsx`) is the page after the welcome in place of the doors, sits at the top of Start here, and is where Home leads until something is planned. A step is done when: there's a postcode and some answers; there's somewhere to plant; the summary has been opened this visit (or a plan exists); anything is planned. The summary and plan steps open once there's a garden.
-- **Quick start as built:** 1 to 12 equal beds in five sizes (1.2 × 2.4 m first), in a row with 60 cm paths, long sides north to south, east of anything already there (`quickBeds`). Pots still go in through the map's pot garden; there is no pot quick start yet, and the sun-map prompt isn't added.
+- **Quick start as built:** 1 to 12 equal beds in five sizes (1.2 × 2.4 m first), in a row with 60 cm paths, long sides north to south, east of anything already there (`quickBeds`). **Pots** (19 Dec 2026): "I grow in pots" asks about how many pots there's room for (1 to 24) and how big (30, 40 or 50 cm), and makes a pot garden that size, south of anything already there (`quickPotGarden`); the plan then adds each pot, sized for its plant. A pot garden counts as a place to plant, so a pots-only garden goes through the summary and Plan it for me. The sun-map prompt isn't added.
 - **For now** step 3 opens Feed my family and step 4 opens Grow, where Plan my year is, until their own steps are built.
 
 - The Garden page as it is (draw, trace or find my plot), plus a **quick start**: "How many beds, and how big?" makes a row of equal beds in one go, and "How many pots?" does the same for a pot garden. The sun map prompt comes straight after, since the planner needs sun hours.
@@ -45,32 +45,40 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 
 - One page before anything is planted: **what this garden can give this family.** It is a dry run of the plan, worked out while the page is open and saved nowhere (`src/domain/summary.ts`, `src/ui/GrowingSummary.tsx`):
   1. **what to grow is chosen for the space** (`src/domain/choose.ts`, the first cut of the planner model): each next plant is the one that adds the most for the ground and the seasons it holds it, counting only food the family will eat or keep, weighted by shop price. Trees go only in fruit tree spots, never a raised bed;
-  2. Plan my year's engine fits that into the real beds and pots for four seasons;
-  3. Feed my family reads the result back.
+  2. **quick crops go in a little and often** (19 Dec 2026, `sowLittleAndOften`): anything picked daily or left standing (lettuce, spinach, carrots, spring onions, silverbeet), and gluts that are over within six weeks (beans, peas, broccoli, cauliflower; never sweet corn, which stays in a block), when two or more grow at a time, is sown one at a time, evenly through the weeks it can be started: with four lettuce patches growing at once, one about every three weeks, not four on one day;
+  3. Plan my year's engine fits the rest (tomatoes, potatoes and other crops that go in together) into the real beds and pots for four seasons, around them;
+  4. Feed my family reads the result back.
 - **It shows:** four headline figures (share of the vegetables you eat, weeks with something to pick, about what it's worth a year at shop prices, how many kinds in how much space); the year chart from Feed my family; what would be grown, best use of the space first, with how many at a time, kg and dollars a year; and what was left out, by reason (no room, needs a tree spot, needs the ground, doesn't grow here).
 - **They can change things from here:** "Change what we eat" and "Change the garden"; the page works itself out again on return.
 - **Tuned 19 Dec 2026, after the first runs:** foods that are cheap to buy (under A$5 a kg: potatoes, onions, carrots, pumpkin) wait until every dearer food has had its turn, whenever the goal leans to money; a first-year gardener is planned on the low yield; counts say "patches" where a crop is sown several to a square. The summary stays reachable from Feed my family once a plan exists.
 - **What matters most** (built 19 Dec 2026, Alana's call): a new question, "Save the most money", "Grow the most food" or "A balance of both", in the welcome (after the goals), in Settings, and as a switch at the top of the summary, which works itself out again when it's changed. Money weighs shop value 0.8 to kilos 0.2 and makes cheap foods wait; food is the reverse, with nothing held back; a balance is 0.5 each, with nothing held back. Until a person chooses, it is read from their goals: "save money" alone is money, "feed the family" alone is food, otherwise a balance. Stored as `answers.priority`.
-- **Not built yet:** time a week, and pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
+- **Sun** (built 19 Dec 2026): the dry run uses the sun map's estimate for each place to plant. A crop that needs more sun than the sunniest bed gets in summer isn't chosen (shade-tolerant crops are never held back), it's listed under "Need more sun than your sunniest bed gets", and the placing puts each crop in a bed that suits it.
+- **What if you kept more?** (built 19 Dec 2026): a card works out, on request, what the same garden would cover with a cool store, a spare fridge, a chest freezer and bottling or drying. Where that changes little it says so: "it's the space, not the storage, that limits it".
+- **Time a week** (built 19 Dec 2026): once the welcome has been answered, the plan stays within the ground that much time can look after, at 3.5 minutes a m² a week (the South Australian home gardens study): about 4 m² for 15 minutes, 17 m² for an hour, no limit for "more". The summary shows about how many minutes a week the plan takes, and says when it stopped for time, not space.
+- **Why, and how it keeps** (built 19 Dec 2026): under each plant the summary says the main thing that earned it its place (a herb, dear to buy with its shop price, quick, a keeper, eaten a lot, or good use of the ground; and when a cheap food came last), and how the food keeps in this house, least work first (`src/domain/keeping.ts`, knowledge base rule R41): in the ground, a cool shelf (with curing days), the fridge, drying, freezing, then pickling and bottling. Times are for this postcode's warmth. A way the household hasn't said it uses is marked. Bottling and pickling are never offered for a food that keeps on a shelf for two months or more.
+- **Not built yet:** pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
 - **Open (answered by building it):** "the growing summary graph we already have" was read as the Feed my family year chart.
 
 ### Step 4. Plan it for me (built 19 Dec 2026, on today's placing engine)
 
 - **One button** on the summary page puts in exactly what the summary showed: the plan's plants and counts, the year's plantings as planned (not planted), and any pots it needs. It opens Grow on the result. The garden's plan is marked unconfirmed, so Home asks before giving jobs.
 - **It never changes anything without being asked**, and never touches a plant that is in the ground, ticked planted or placed by hand. If plantings that are only planned would be replaced, it says how many and asks first.
+- **Start completely fresh** (19 Dec 2026, as Plan my year had): when plants placed by hand aren't in the ground yet, the question says how many stay and offers to replace them too. Still never what's in the ground or ticked planted.
 - Plants in the plan that aren't foods (flowers) stay.
-- **Not done:** Fill my garden, Plan my year, Fill my beds and Make my garden are still there beside it; they come out once this has been lived with. No Undo on the button itself (Plan my year again, or the planner's own Undo, after). Reasons per plant and "Re-plan around my changes" wait for the planner's score.
+- **Undo** (built 19 Dec 2026): after planning, the page stays, says how many plantings went in, and offers "See it in Grow" and "Undo", which puts back the plantings, the plan's plants and counts, and the garden as they were. It is offered until the person leaves for Grow.
+- **Plan my year retired** (19 Dec 2026): Grow's planner button is now "Plan it for me" and opens the summary, so there is one way to plan the whole year from scratch, and it shows what the garden could give before it asks. The planner's own year engine (`planYear.ts`) still places what the summary chose.
+- **Kept, on purpose (Alana's decision, 19 Dec 2026):** Fill my garden (adds only what's still to place, replaces nothing: useful after changing counts by hand), Fill my beds (one bed) and Make my garden (Tell me what I need, for someone with no garden drawn). "Re-plan around my changes" waits for the planner's score.
 
 ## Order of work
 
 Each step ships by itself and leaves the app working.
 
 1. **Done, 19 Dec 2026: amounts in place of ticks.** (The need-line check was already done on 18 Dec: no counting fault.)
-2. **Done, 19 Dec 2026: the checklist and the quick-start beds.** The doors are gone. Left for later: a pot quick start and the sun-map prompt.
+2. **Done, 19 Dec 2026: the checklist and the quick-start beds and pots.** The doors are gone. Left for later: the sun-map prompt.
 3. **Done, 19 Dec 2026: the summary page**, as a dry run.
 4. **Done, 19 Dec 2026: "Plan it for me"**, with a first cut of choosing for the space (value for the ground and the seasons, capped by what's useful). The older buttons remain for now.
 5. **Plant data** for the planner: one yield basis, bed days, unit weights, prices. The summary makes the gaps visible (carrot's yield, lettuce by the head).
-6. **The planner's score and placing by it** (`docs/PLANNER-MODEL.md`): the chooser sets counts, but where and when is still today's engine, so a spring glut can still appear. Then retire the older buttons.
+6. **The planner's score and placing by it** (`docs/PLANNER-MODEL.md`): the chooser sets counts; where and when is still today's engine. (The spring glut seen on 19 Dec was mostly a counting fault in Feed my family, fixed the same day: each harvest was added three times.) Then retire the older buttons.
 7. The goal question, pins, reasons, the what-if sliders, cards for trees and hens.
 
 ## Consequences

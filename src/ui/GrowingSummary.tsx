@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { PRIORITY, type Priority } from '../domain/answers';
+import type { KeepWay } from '../domain/keeping';
 import type { GrowingSummary as Summary } from '../domain/summary';
 import { Chart } from './FeedFamily';
 import { Button, Card, Chip, Page, Unverified } from './kit';
@@ -16,11 +17,50 @@ import { T, text } from './theme';
  */
 
 const kg = (v: number) => (v >= 10 ? Math.round(v).toString() : (Math.round(v * 10) / 10).toString());
+
+type Choice = Summary['chosen']['choices'][number];
+/** Why it's in the plan, in a few words (rule R36). */
+function whyWords(c: Choice): string {
+  const price = c.audPerKg ? 'about $' + Math.round(c.audPerKg) + ' a kg in a shop' : 'dear to buy';
+  const why: Record<Choice['why'], string> = {
+    herb: 'A little goes a long way, and it\'s ' + price + '.',
+    dear: 'Dear to buy: ' + price + '.',
+    quick: 'Quick: several crops a year from the same ground.',
+    keeper: 'A keeper: one harvest lasts for weeks.',
+    'eaten a lot': 'You eat a lot of it.',
+    'good use': 'Good use of the ground for what you eat.',
+  };
+  return why[c.why] + (c.cheap ? ' Cheap to buy, so it came after the rest.' : '');
+}
+
+const WEEKS_A_MONTH = 52 / 12;
+/** A keeping time in words: weeks up to two months, months beyond. */
+function span(w: [number, number]): string {
+  const one = (n: number) => (n >= 9 ? Math.round(n / WEEKS_A_MONTH) + ' months' : n + (n === 1 ? ' week' : ' weeks'));
+  if (one(w[0]) === one(w[1])) return one(w[1]);
+  return w[0] >= 9 ? Math.round(w[0] / WEEKS_A_MONTH) + ' to ' + one(w[1]) : one(w[0]) + ' to ' + one(w[1]);
+}
+const HOW: Record<KeepWay['how'], (w: KeepWay) => string> = {
+  ground: w => 'stands in the ground up to ' + span(w.weeks),
+  shelf: w => (w.cureDays ? 'cure ' + w.cureDays + ' days, then ' : '') + 'a cool shelf, ' + span(w.weeks),
+  fridge: w => 'the fridge, ' + span(w.weeks),
+  dry: w => 'dry it, ' + span(w.weeks),
+  freeze: w => 'freeze it' + (w.cookingOnly ? ' for cooking' : '') + ', ' + span(w.weeks),
+  pickle: w => 'pickle it, ' + span(w.weeks),
+  bottle: w => 'bottle it' + (w.cookingOnly ? ' for cooking' : '') + ', ' + span(w.weeks),
+};
+/** How it keeps here, least work first; ways the household hasn't said it uses are marked. */
+function keepWords(ways: KeepWay[]): string {
+  // No storage facts on the record: don't say it can't be kept (thyme dries well; we just haven't recorded it).
+  if (!ways.length) return ' Best picked as you need it.';
+  return ' Keeps: ' + ways.map(w => HOW[w.how](w) + (w.has ? '' : ' (you don\'t do this yet)')).join('; ') + '.';
+}
 const WHY: Record<Summary['chosen']['left'][number]['why'], string> = {
   'no room': 'No room this year',
   'needs a tree spot': 'Trees: add a fruit tree spot on the map',
   'needs the ground': 'Need a bed, not a pot',
   'not this climate': 'Don\'t grow in your climate',
+  'not enough sun': 'Need more sun than your sunniest bed gets',
 };
 
 export function GrowingSummary(props: {
@@ -34,10 +74,19 @@ export function GrowingSummary(props: {
   priority: Priority; onPriority: (p: Priority) => void;
   onBack: () => void; backLabel?: string; onEat: () => void; onGarden: () => void;
   /** Put the plan in: the plants, how many, and the year's plantings. */
-  onPlan: () => void;
+  /** Plan it for me; `fresh` replaces plants placed by hand too (never what's planted). */
+  onPlan: (fresh?: boolean) => void;
+  /** Set once the plan has been put in this visit: how many plantings, opening Grow, and taking it back. */
+  planned?: { plantings: number; onGrow: () => void; onUndo: () => void };
+  /** What the same garden could give if the household kept food every way it can; absent when they already do. */
+  onKeepMore?: () => { vegShare: number; worthAud: number } | null;
 }) {
   const s = props.summary;
   const [asking, setAsking] = useState(false);
+  // The what-if belongs to the plan it was worked out for: a changed plan (another goal, other answers) drops it.
+  const [worked, setWorked] = useState<{ of: Summary | null; value: { vegShare: number; worthAud: number } | 'same' } | null>(null);
+  const more = worked && worked.of === s ? worked.value : null;
+  const setMore = (value: { vegShare: number; worthAud: number } | 'same') => setWorked({ of: s, value });
   if (!s) {
     return (
       <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}>
@@ -53,12 +102,33 @@ export function GrowingSummary(props: {
   const worth = s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
   const left = (Object.keys(WHY) as (keyof typeof WHY)[])
     .map(why => [why, s.chosen.left.filter(l => l.why === why).map(l => props.nameOf(l.plantId))] as const).filter(([, ids]) => ids.length);
-  const plan = () => (s.replaced ? setAsking(true) : props.onPlan());
+  const plan = () => (s.replaced || s.byHand ? setAsking(true) : props.onPlan());
+  // Over the page, so it shows wherever the page is scrolled to.
+  const confirm = asking ? (
+    <Confirm title="Plan the year again?" go="Plan it" cancel="Keep my plan" onGo={() => { setAsking(false); props.onPlan(); }} onCancel={() => setAsking(false)}
+      alt={s.byHand ? { label: 'Start completely fresh', onPress: () => { setAsking(false); props.onPlan(true); } } : undefined}>
+      {`${s.replaced ? `This replaces the ${s.replaced} planting${s.replaced === 1 ? '' : 's'} that ${s.replaced === 1 ? 'is' : 'are'} only planned. ` : ''}Anything in the ground or ticked planted stays.${s.byHand ? ` So ${s.byHand === 1 ? 'does the 1 you placed by hand' : `do the ${s.byHand} you placed by hand`}, unless you start completely fresh.` : ''} You can undo it straight after.`}
+    </Confirm>
+  ) : null;
+  // Kept as it is: what's in the ground or ticked, and what was placed by hand.
+  const inGround = s.plantings.length - s.added - s.byHand;
+  const kept = inGround > 0 && s.byHand ? 'around what\'s in the ground and what you placed by hand'
+    : inGround > 0 ? 'around what\'s already in the ground' : s.byHand ? 'around what you placed by hand' : '';
   return (
-    <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'}
-      footer={<Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
+    <Page title="Your growing summary" onBack={props.onBack} backLabel={props.backLabel ?? 'Getting started'} overlay={confirm}
+      footer={props.planned ? <Button label="See it in Grow" onPress={props.planned.onGrow} /> : <Button label="Plan it for me" onPress={plan} disabled={!s.added} />}>
+      {props.planned && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">Your year is planned</Text>
+          <Text style={text.body}>{props.planned.plantings} plantings are in your garden as planned (not planted). Tick each one in Grow as it goes in.</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            <View style={{ flex: 1, minWidth: 160 }}><Button label="See it in Grow" onPress={props.planned.onGrow} /></View>
+            <View style={{ flex: 1, minWidth: 160 }}><Button kind="quiet" label="Undo" onPress={props.planned.onUndo} /></View>
+          </View>
+        </Card>
+      )}
       <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
-      <Text style={text.muted}>{props.about}. {s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give in an ordinary year.</Text>
+      <Text style={text.muted}>{props.about}. {props.planned ? 'This is your plan' : kept ? `This is the plan we'd make ${kept}` : 'Nothing is planted yet: this is the plan we\'d make'}{!props.planned && s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give over the next twelve months.</Text>
       <Unverified note="yields and prices are drafts" />
       <View style={{ gap: 6 }}>
         <Text style={text.small}>What matters most when space is short?</Text>
@@ -72,9 +142,13 @@ export function GrowingSummary(props: {
         <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small="of the vegetables you eat" />
         <Tile big={`${s.weeksPicking} weeks`} small="with something to pick" />
         {worth > 0 && <Tile big={`About $${Math.round(worth / 10) * 10}`} small="a year at shop prices" />}
-        <Tile big={`${s.chosen.selected.length} kinds`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
+        <Tile big={`About ${s.chosen.minutesAWeek < 10 ? 10 : Math.round(s.chosen.minutesAWeek / 5) * 5} min`} small="a week to look after it" />
+        <Tile big={`${s.chosen.selected.length} ${s.chosen.selected.length === 1 ? 'kind' : 'kinds'}`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
       </View>
 
+      {s.chosen.timeLimited && (
+        <Text style={text.small}>The plan stops at what the time you have each week can look after: about {kg(s.chosen.busiestM2)} m² of your {kg(s.chosen.growM2)} m². Change the time in About us to plan more of it.</Text>
+      )}
       <Card>
         <Text style={text.h2} accessibilityRole="header">Through the year</Text>
         <Text style={text.small}>Each bar is a week: what you'd eat from the garden, against what you eat in all. The gap is what you'd still buy.</Text>
@@ -85,12 +159,15 @@ export function GrowingSummary(props: {
         <Text style={text.h2} accessibilityRole="header">What we'd grow, best use of the space first</Text>
         <Text style={text.small}>How many grow at a time; each is sown again as it finishes. Chosen for {props.priority === 'money' ? 'what it saves at the shops' : props.priority === 'food' ? 'how much food it gives' : 'what it saves and how much it gives'}, for the ground and the time it takes, and never more than you'd eat or keep.</Text>
         {s.chosen.choices.map(c => (
-          <View key={c.plantId} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
-            <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
-            <Text style={[text.body, { width: 104, textAlign: 'right' }]}>{c.count} {c.patch ? (c.count === 1 ? 'patch' : 'patches') : (c.count === 1 ? 'plant' : 'plants')}</Text>
-            <Text style={[text.small, { width: 150, textAlign: 'right' }]}>
-              {c.usefulKg > 0 ? `about ${kg(c.usefulKg)} kg a year` : 'no yield figure yet'}{c.aud ? `, $${c.aud}` : ''}
-            </Text>
+          <View key={c.plantId} style={{ gap: 2, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+              <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
+              <Text style={[text.body, { width: 104, textAlign: 'right' }]}>{c.count} {c.patch ? (c.count === 1 ? 'patch' : 'patches') : (c.count === 1 ? 'plant' : 'plants')}</Text>
+              <Text style={[text.small, { width: 150, textAlign: 'right' }]}>
+                {c.usefulKg > 0 ? `about ${kg(c.usefulKg)} kg a year` : 'no yield figure yet'}{c.aud ? `, $${c.aud}` : ''}
+              </Text>
+            </View>
+            <Text style={text.small}>{whyWords(c)}{keepWords(s.keeps[c.plantId] ?? [])}</Text>
           </View>
         ))}
         {!s.chosen.choices.length && <Text style={text.muted}>Nothing you eat can go in this space right now.</Text>}
@@ -109,16 +186,25 @@ export function GrowingSummary(props: {
         </Card>
       )}
 
+      {props.onKeepMore && (
+        <Card>
+          <Text style={text.h2} accessibilityRole="header">What if you kept more?</Text>
+          <Text style={text.small}>A garden gives most of its food in a few months. How much of it you eat depends on what you can store, freeze, bottle or dry.</Text>
+          {more === null && <Button kind="quiet" label="Work it out" onPress={() => { const r = props.onKeepMore!(); setMore(r && r.vegShare > (props.beginner ? s.veg.low : s.veg.typical) + 0.015 ? r : 'same'); }} />}
+          {more === 'same' && <Text style={text.body}>Keeping more wouldn't change much for this garden: it's the space, not the storage, that limits it.</Text>}
+          {more && more !== 'same' && (
+            <>
+              <Text style={text.body}>With a cool store, a spare fridge, a chest freezer and bottling or drying, this garden could cover <Text style={text.strong}>about {pct(more.vegShare)}%</Text> of your vegetables (now {pct(props.beginner ? s.veg.low : s.veg.typical)}%), worth about ${Math.round(more.worthAud / 10) * 10} a year.</Text>
+              <Button kind="quiet" label="Change how we keep food" onPress={props.onEat} />
+            </>
+          )}
+        </Card>
+      )}
       {s.spareKg > 5 && <Text style={text.small}>About {kg(s.spareKg)} kg would be more than you'd eat or keep in a good year: some to share. Plans allow a little over for sowings that fail.</Text>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change what we eat" onPress={props.onEat} /></View>
         <View style={{ flex: 1, minWidth: 200 }}><Button kind="quiet" label="Change the garden" onPress={props.onGarden} /></View>
       </View>
-      {asking && (
-        <Confirm title="Plan the year again?" go="Plan it" cancel="Keep my plan" onGo={() => { setAsking(false); props.onPlan(); }} onCancel={() => setAsking(false)}>
-          {`This replaces the ${s.replaced} planting${s.replaced === 1 ? '' : 's'} that ${s.replaced === 1 ? 'is' : 'are'} only planned. Anything in the ground, ticked planted or placed by hand stays.`}
-        </Confirm>
-      )}
     </Page>
   );
 }

@@ -11,6 +11,8 @@ export const GOALS = ['learn', 'save money', 'feed the family', 'fresh herbs', '
 export const EXPERIENCE = ['none', 'some', 'experienced'] as const;
 export const SPACE = ['pots', 'beds', 'backyard', 'big yard'] as const;
 export const TIME = ['15 min', '1 hour', 'more'] as const;
+/** Minutes a week each answer stands for; "more" is no limit. */
+export const TIME_MINUTES: Record<(typeof TIME)[number], number | undefined> = { '15 min': 15, '1 hour': 60, more: undefined };
 export const AMOUNT = ['a little', 'some', 'loads'] as const;
 /** What the plan is chosen for when space is short (ADR 0016): the most saved at the shops, the most food, or a balance. */
 export const PRIORITY = ['money', 'food', 'both'] as const;

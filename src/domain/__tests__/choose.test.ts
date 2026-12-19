@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { CHEAP_AUD, FILL, GOAL, chooseForSpace, roundsOf } from '../choose';
+import { CHEAP_AUD, FILL, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
 import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
@@ -75,6 +75,17 @@ describe('what to grow in this space', () => {
     // With no goal given, it is the balance.
     expect(choose(beds(2))).toEqual(both);
   });
+  it('says why each plant earned its place (R36)', () => {
+    const roomy = choose(beds(12), { goal: GOAL.money });
+    const why = (id: string) => roomy.choices.find(c => c.plantId === id)?.why;
+    expect(why('thyme')).toBe('herb');
+    expect(why('lettuce')).toBe('quick'); // several crops a year
+    expect(why('potato')).toBe('keeper');
+    expect(roomy.choices.every(c => ['herb', 'dear', 'quick', 'keeper', 'eaten a lot', 'good use'].includes(c.why))).toBe(true);
+    // A dear food says what it costs.
+    const dear = roomy.choices.find(c => c.why === 'dear');
+    if (dear) expect(dear.audPerKg).toBeGreaterThanOrEqual(12);
+  });
   it('says which are counted in patches', () => {
     const roomy = choose(beds(12), { goal: GOAL.food });
     expect(roomy.choices.find(c => c.plantId === 'carrot')!.patch).toBe(true);
@@ -104,6 +115,30 @@ describe('what to grow in this space', () => {
     const first = choose(beds(8), { beginner: true }), old = choose(beds(8), { beginner: false });
     expect(first.counts.tomato).toBeGreaterThanOrEqual(old.counts.tomato);
   });
+  it('leaves out what needs more sun than the sunniest bed gets, but never a shade-tolerant crop (R29)', () => {
+    const shady = choose(beds(3), { bestSunHours: 4 });
+    expect(shady.selected).not.toContain('tomato');
+    expect(shady.left.filter(l => l.why === 'not enough sun').map(l => l.plantId)).toEqual(expect.arrayContaining(['tomato', 'capsicum']));
+    expect(shady.selected.length).toBeGreaterThan(0);
+    for (const id of shady.selected) expect(records[id].site.sun === 'shade-tolerant' || records[id].site.sunHoursMin <= 4).toBe(true);
+    // In full sun, or with no sun map, nothing is held back for sun.
+    expect(choose(beds(3), { bestSunHours: 9 }).left.some(l => l.why === 'not enough sun')).toBe(false);
+    expect(small.left.some(l => l.why === 'not enough sun')).toBe(false);
+  });
+  it('stays within the ground the household has time to look after (R33)', () => {
+    const quick = choose(beds(8), { minutesAWeek: 15 }), free = choose(beds(8));
+    expect(quick.busiestM2).toBeLessThanOrEqual(15 / MINUTES_PER_M2_WEEK + 0.05);
+    expect(quick.minutesAWeek).toBeLessThanOrEqual(16);
+    expect(quick.timeLimited).toBe(true);
+    expect(quick.selected.length).toBeLessThan(free.selected.length);
+    // The best use of that little ground is still herbs and leaves.
+    expect(quick.selected).toEqual(expect.arrayContaining(['chives', 'lettuce']));
+    // With time to spare the space is the limit, and it says how long the plan takes.
+    expect(free.timeLimited).toBe(false);
+    expect(choose(beds(2), { minutesAWeek: 600 }).timeLimited).toBe(false);
+    expect(free.minutesAWeek).toBe(Math.round(free.busiestM2 * MINUTES_PER_M2_WEEK));
+    expect(free.busiestM2).toBeLessThanOrEqual(free.growM2 * FILL + 0.05);
+  });
   it('gives the same answer twice, and nothing for an empty garden', () => {
     expect(choose(beds(2))).toEqual(small);
     expect(choose([]).selected).toEqual([]);
@@ -112,5 +147,9 @@ describe('what to grow in this space', () => {
     expect(roundsOf(records.lettuce, MELB, today).rounds).toBeGreaterThan(2);
     expect(roundsOf(records.carrot, MELB, today).rounds).toBeGreaterThan(1.5); // a biennial, but pulled and sown again
     expect(roundsOf(records.rosemary, MELB, today)).toEqual({ rounds: 1, held: [0, 1, 2, 3] });
+    // Whole crops only: a tomato's long planting window fits two lots end to end here, never 1.8 of one.
+    const tomato = roundsOf(records.tomato, MELB, today).rounds;
+    expect(Number.isInteger(tomato)).toBe(true);
+    expect(tomato).toBeLessThanOrEqual(2);
   });
 });

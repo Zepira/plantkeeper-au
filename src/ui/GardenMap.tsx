@@ -8,7 +8,7 @@ import {
 
 import {
   type Area, type AreaKind, type Garden, type Handle, type History, KIND_WORD, LINE_CM, SNAP_ALL, SNAP_NONE, type Site, type Snaps, lineLength, snap, PEN_KINDS, type PlanImage, type Pt, areaAt, isDrawn, newId, outline, toLocal, areaM2, bounds, commit, corners,
-  gardenBounds, halfSize, historyOf, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
+  gardenBounds, halfSize, historyOf, isGrowSpace, isPlanting, moveArea, newArea, overlapping, redo, resizeArea, rotateTowards, toMap,
   materialOf, undo,
 } from '../domain/gardenMap';
 import { MATERIAL_COLOUR, SoilLayer, rimCm } from './Materials';
@@ -41,10 +41,9 @@ import type { Ambition } from '../domain/whatYouNeed';
 import { ToolRail } from './ToolRail';
 import { type YearPick, type YearRow, YearTimeline } from './YearTimeline';
 import { bedYear, familyBefore, gapCrops, shiftWithFollowers } from '../domain/yearPlan';
-import { clearPlanned, planSeason, topUpMonth, type SeasonResult } from '../domain/planYear';
 import { type TooMuch, gapWants } from '../domain/family';
-import { Confirm, Working, type WorkingState, nextPaint, workingClock } from './Loading';
-import { monthRows, monthsShort, seasonOf, seasonRows, seasonWants, seasonsAhead, shortMonths } from '../domain/seasonPlan';
+import { Working, type WorkingState, nextPaint, workingClock } from './Loading';
+import { monthRows, monthsShort, seasonOf, seasonRows, seasonWants } from '../domain/seasonPlan';
 import { Tray } from './Tray';
 import { inGround, overlapsInTime } from '../domain/plantings';
 import type { PlantRecord } from '../domain/schema';
@@ -130,12 +129,12 @@ export function GardenMap(props: {
   place?: {
     input: Omit<PlaceInput, 'garden' | 'from' | 'sun'>; wants: Want[]; today: ISODate;
     setPlantings: (list: Planting[]) => void; onChoose: () => void;
-    /** Feed my family's "To cover more", as extra plantings (family.ts gapExtras): Fill my garden and Plan my year add them. */
+    /** Feed my family's "To cover more", as extra plantings (family.ts gapExtras): Fill my garden adds them. */
     gaps?: Want[];
     /** The plan's counts grew to take in the gaps (after a fill that put something in). */
     onGrow?: (wants: Want[]) => void;
-    /** Plan my year made a new plan: it needs confirming again before its sowing and planting jobs show. */
-    onReplan?: () => void;
+    /** Plan it for me (ADR 0016): the growing summary, which plans the whole year from scratch after asking. */
+    onPlanIt?: () => void;
   };
   /** Open in Plant your beds. */
   startPlanting?: boolean;
@@ -647,6 +646,8 @@ export function GardenMap(props: {
   const penNext = drawing?.tool === 'pen' && cursor ? penPoint(drawing.pts, cursor.at, cursor.free ? SNAP_NONE : snaps) : null;
 
   const planting = list.filter(isPlanting);
+  // Somewhere to grow, pot gardens included: enough to plan (the plan adds the pots).
+  const spaces = list.filter(isGrowSpace);
 
   /* ---------- Plant your beds ---------- */
   const place = props.place;
@@ -672,7 +673,6 @@ export function GardenMap(props: {
   const rows = useMemo(() => (place ? toPlace(place.wants, place.input.plantings, place.input.records, place.input.climate, from) : []), [place, from]);
   // On the dashboard, counts are by season (Y3): what you want growing in the season of the month picked.
   const season = useMemo(() => (place && desk ? seasonOf(place.input.climate, from || place.today) : null), [place, desk, from]);
-  const seasons = useMemo(() => (place && desk ? seasonsAhead(place.input.climate, place.today) : []), [place, desk]);
   const sRows = useMemo(() => (place && season ? seasonRows(place.wants, place.input.plantings, place.input.records, place.input.climate, season, from) : []), [place, season, from]);
   // The planner: wanted, planned, planted and left for each plant, in the ground from the month shown.
   // Which months aren't fully planned: plantings each still needs, for the month bar's dots.
@@ -841,69 +841,6 @@ export function GardenMap(props: {
     const put = Object.entries(res.placed).map(([id, k]) => howMany(id, k));
     const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'} to your pot garden.` : '';
     setToast({ text: `Put ${put.join(', ')} in your garden.${pots}`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
-  };
-  /** Plan my year (Y4): fill the next four seasons in turn, each with what it still needs. */
-  /** Plan my year replaces what's only planned: ask first when there is some (how many plantings it would take out). */
-  const [askYear, setAskYear] = useState<{ planned: number; byHand: number } | null>(null);
-  const askPlanYear = () => {
-    if (!place || !placeInput) return;
-    const planned = clearPlanned(placeInput.plantings, place.today).cleared;
-    const byHand = clearPlanned(placeInput.plantings, place.today, true).cleared - planned;
-    if (planned + byHand > 0) setAskYear({ planned, byHand }); else void planMyYear();
-  };
-  const planMyYear = async (alsoPinned = false) => {
-    if (!place || !placeInput || !seasons.length || working) return;
-    // From scratch each time: what's only planned comes out first (planted plants stay, and pinned ones unless starting
-    // completely fresh; Undo brings it back).
-    const fresh = clearPlanned(placeInput.plantings, place.today, alsoPinned);
-    const yearWants = mergeWants(place.wants, gapWants(place.gaps ?? [], fresh.kept, placeInput.records, placeInput.climate, place.today));
-    // Season by season, letting the screen show each step: on a big garden this takes a while.
-    const title = 'Planning your whole year';
-    const word = (id: string) => id[0].toUpperCase() + id.slice(1);
-    let state: PlaceInput = { ...placeInput, plantings: fresh.kept, from: place.today };
-    const res: { plantings: Planting[]; pots: Area[]; seasons: SeasonResult[] } = { plantings: [], pots: [], seasons: [] };
-    const hold = workingClock();
-    try {
-      for (const [i, s] of seasons.entries()) {
-        setWorking({ title, detail: `Fitting in ${word(s.id).toLowerCase()} (${i + 1} of ${seasons.length})…`, step: i, of: seasons.length });
-        await nextPaint();
-        const step = planSeason(state, yearWants, s, place.today);
-        state = step.state;
-        res.pots.push(...step.pots);
-        res.seasons.push(step.result);
-      }
-      // Then any month still short (a season counts a crop growing at any point in it, so later months can be empty).
-      // Only to the plan's own counts (the month bar's), not Feed my family's extras.
-      const months = shortMonths(place.wants, state.plantings, state.records, state.climate, place.today);
-      for (const [i, m] of months.entries()) {
-        setWorking({ title, detail: `Filling the months still short (${i + 1} of ${months.length})…`, step: seasons.length, of: seasons.length + 1 });
-        await nextPaint();
-        state = topUpMonth(state, place.wants, m, place.today);
-      }
-      setWorking({ title, detail: 'Done.', step: seasons.length, of: seasons.length });
-      await nextPaint();
-      await hold();
-    } finally { setWorking(null); }
-    res.plantings = state.plantings;
-    const added = res.plantings.length - fresh.kept.length;
-    if (!added && !fresh.cleared) { setToast({ text: 'Nothing more to plan: every season already has what your plan asks for, or there is no room.' }); return; }
-    if (res.pots.length) setHist(h => commit(h, { ...h.present, ...Object.fromEntries(res.pots.map(p => [p.id, p])) }));
-    place.setPlantings(res.plantings);
-    place.onReplan?.();
-    if (place.gaps?.length) place.onGrow?.(yearWants);
-    setArmed(null);
-    // What didn't fit in any season (the most short in one season), offered a new bed like Fill my garden.
-    const left: Record<string, number> = {}, words: string[] = [];
-    for (const s of res.seasons) {
-      for (const [id, n] of Object.entries(s.left)) {
-        left[id] = Math.max(left[id] ?? 0, n);
-        words.push(`${howMany(id, n)} in ${s.season.id}`);
-      }
-    }
-    setShortfall(words.length ? { left, words } : null);
-    const bySeason = res.seasons.map(s => `${s.season.id} ${Object.values(s.placed).reduce((a, b) => a + b, 0)}`).join(', ');
-    const pots = res.pots.length ? ` Added ${res.pots.length} ${res.pots.length === 1 ? 'pot' : 'pots'}.` : '';
-    setToast({ text: `Planned your year from scratch: ${added} plantings (${bySeason}).${fresh.cleared ? ` ${alsoPinned ? 'It replaced everything not yet planted.' : 'It replaced what was only planned; plants you placed by hand stayed.'}` : ''}${pots} See it in Year.`, undo: place.input.plantings, dropAreas: res.pots.map(p => p.id) });
   };
   const dropAreas = (ids: string[]) => setHist(h => { const next = { ...h.present }; ids.forEach(id => delete next[id]); return commit(h, next); });
   // Room ran out: what's left, offered a new bed (or a pot garden to draw).
@@ -1096,7 +1033,7 @@ export function GardenMap(props: {
       inGarden={inGarden} onPlanted={(id, on) => place.setPlantings(setPlanted(place.input.plantings, id, on))}
       toPick={(lists?.toPick ?? []).flatMap(id => (place.input.records[id] ? [place.input.records[id]] : []))}
       inFlower={(lists?.inFlower ?? []).flatMap(id => (place.input.records[id] ? [place.input.records[id]] : []))}
-      onFill={() => fillAll()} onPlanYear={seasons.length ? askPlanYear : undefined} toast={toastEl}
+      onFill={() => fillAll()} onPlanIt={place.onPlanIt} toast={toastEl}
       shortfall={shortfall ? {
         words: shortfall.words, bed: newBedSize, onAddBed: addBedForLeftovers, onDismiss: () => setShortfall(null),
         onPotGarden: () => { setShortfall(null); props.onSwitch?.(); },
@@ -1262,7 +1199,7 @@ export function GardenMap(props: {
                 </View>
               )}
               {(measures.length > 0 || measuring) && <Measures list={measuring ? [...measures, measuring] : measures} toScreen={toScreen} w={size.w} h={size.h} />}
-              {isPlanner && !planting.length && (
+              {isPlanner && !spaces.length && (
                 <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: '35%', alignItems: 'center', padding: 24 }}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>No beds yet</Text>
@@ -1271,7 +1208,7 @@ export function GardenMap(props: {
                   </View>
                 </View>
               )}
-              {!isPlanner && !planting.length && !planOpen && !drawing && !adding && (
+              {!isPlanner && !spaces.length && !planOpen && !drawing && !adding && (
                 <View pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0, alignItems: 'center', padding: 24 }, plan || site || list.length ? { bottom: 24 } : { top: '35%' }]}>
                   <View style={{ backgroundColor: T.glass75, borderRadius: 20, padding: 20, maxWidth: 360, gap: 10, alignItems: 'center' }}>
                     <Text style={[text.h2, { textAlign: 'center' }]}>Draw your garden</Text>
@@ -1329,12 +1266,6 @@ export function GardenMap(props: {
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
-        {askYear != null && !working && (
-          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}
-            alt={askYear.byHand ? { label: 'Start completely fresh', onPress: () => { setAskYear(null); void planMyYear(true); } } : undefined}>
-            {`This takes out the ${askYear.planned} ${askYear.planned === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground or marked planted stay where they are.${askYear.byHand ? ` So do the ${askYear.byHand} you placed by hand, unless you start completely fresh.` : ''} You can undo it straight after.`}
-          </Confirm>
-        )}
         <Header title={`Plan ${props.garden.name}`} onBack={props.onBack} backLabel="Back"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -1378,21 +1309,15 @@ export function GardenMap(props: {
       ? <SunPanel season={sunSeason} setSeason={setSunSeason} best={sunBest} onClose={() => setSunSeason(null)} noPostcode={props.lat == null} />
       : null;
     const detail = sunPanel ?? rulerBar ?? drawBar ?? (planOpen ? planSheet : adding ? <AddAreaSheet onAdd={startDraw} onClose={() => setAdding(false)} />
-      : sel ? sheet : <LayoutHelp hasBeds={planting.length > 0} onPlan={props.onSwitch} />);
+      : sel ? sheet : <LayoutHelp hasBeds={spaces.length > 0} onPlan={props.onSwitch} />);
     return (
       <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
-        {askYear != null && !working && (
-          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}
-            alt={askYear.byHand ? { label: 'Start completely fresh', onPress: () => { setAskYear(null); void planMyYear(true); } } : undefined}>
-            {`This takes out the ${askYear.planned} ${askYear.planned === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground or marked planted stay where they are.${askYear.byHand ? ` So do the ${askYear.byHand} you placed by hand, unless you start completely fresh.` : ''} You can undo it straight after.`}
-          </Confirm>
-        )}
         <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
           right={(
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Text style={text.small}>{planting.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
-              {props.onSwitch && planting.length > 0 && (
+              <Text style={text.small}>{spaces.length ? areaSummary(list) : 'Draw your beds and pots to start'}</Text>
+              {props.onSwitch && spaces.length > 0 && (
                 <Pressable onPress={props.onSwitch} accessibilityRole="button" style={[chip, { height: 40, paddingHorizontal: 14, backgroundColor: T.green }]}>
                   <PlantIcon size={16} color={T.white} /><Text style={{ fontFamily: F.semi, fontSize: 14, lineHeight: 18, color: T.white }}>Plan what to grow</Text>
                 </Pressable>
@@ -1421,12 +1346,6 @@ export function GardenMap(props: {
   return (
     <View ref={rootRef} style={{ flex: 1, backgroundColor: T.paper }}>
         {working && <Working state={working} />}
-        {askYear != null && !working && (
-          <Confirm title="Plan the whole year again?" go="Plan it again" onGo={() => { setAskYear(null); void planMyYear(); }} onCancel={() => setAskYear(null)}
-            alt={askYear.byHand ? { label: 'Start completely fresh', onPress: () => { setAskYear(null); void planMyYear(true); } } : undefined}>
-            {`This takes out the ${askYear.planned} ${askYear.planned === 1 ? 'planting' : 'plantings'} that are only planned (not in the ground yet) and plans all four seasons from scratch. Plants already in the ground or marked planted stay where they are.${askYear.byHand ? ` So do the ${askYear.byHand} you placed by hand, unless you start completely fresh.` : ''} You can undo it straight after.`}
-          </Confirm>
-        )}
       <Header title={props.garden.name} onBack={props.onBack} backLabel="Back to your gardens"
         right={plantMode ? (
           <Pressable onPress={() => { setMode('draw'); setArmed(null); setToast(null); }} accessibilityRole="button" style={[chip, { height: 44, paddingHorizontal: 16, backgroundColor: T.card }]}>
@@ -1911,10 +1830,10 @@ function ScaleMarks({ marks, toScreen, w, h }: { marks: Pt[]; toScreen: (p: Pt) 
 }
 
 export const areaSummary = (areas: Area[]) => {
-  const planting = areas.filter(isPlanting);
+  const planting = areas.filter(isGrowSpace);
   if (!planting.length) return 'Nothing drawn yet.';
   const m2 = planting.reduce((s, a) => s + areaM2(a), 0);
   const count = (k: AreaKind) => planting.filter(a => a.kind === k).length;
-  const parts = (['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree'] as AreaKind[]).filter(k => count(k)).map(k => `${count(k)} ${KIND_WORD[k].toLowerCase()}${count(k) > 1 ? 's' : ''}`);
+  const parts = (['bed', 'plot', 'pot', 'box', 'bag', 'vertical', 'tree', 'pot garden'] as AreaKind[]).filter(k => count(k)).map(k => `${count(k)} ${KIND_WORD[k].toLowerCase()}${count(k) > 1 ? 's' : ''}`);
   return `${parts.join(', ')}: about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m² to grow in.`;
 };

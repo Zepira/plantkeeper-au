@@ -12,11 +12,15 @@ _Corrected 19 Dec 2026. The first draft of this section described a checkout 31 
 - **Sized by job:** staples to how long they keep in this house, gluts to the fresh weeks plus what's frozen or bottled, standing crops to their weeks in the ground. Nothing is proposed past what can be eaten or kept.
 - **A cap with a reason:** "About 21 kg more zucchini than you'll eat or keep. Grow 3 instead of 6", with one tap to set it.
 - **Auto-calculate everything:** the plan's counts sized from the family on each save.
-- **Plan my year:** fills the beds for four seasons, then any month still short; balanced filling aimed at the family's gaps; crops in blocks of rows.
+- **The year engine** (`planYear.ts`): fills the beds for four seasons, then any month still short; crops in blocks of rows. Since 19 Dec it runs behind "Plan it for me" on the counts the chooser sets; Grow's old "Plan my year" button is gone.
 - **Even it out:** tries a few changes and shows the ones that feed the family through more of the year, with the chart before and after.
 - **Amounts per food** in place of ticks (ADR 0016).
 
 - **Choosing for the space** (19 Dec, `src/domain/choose.ts`): the first cut of §4 and §5 below, for counts only. Each next plant is the one that adds the most useful food, weighted by shop price, for the ground and the seasons it holds it; nothing past what's eaten or kept; a little over for failed sowings; trees only in tree spots. It feeds the growing summary and "Plan it for me" (ADR 0016). It does not yet run the pantry per step, place plants, or take a goal from the person.
+
+- **Harvests counted once** (19 Dec): Feed my family added an annual's one harvest three times, which is where most of the gluts in the chart came from. With that fixed and the chooser counting whole crops a year, a plan made for the space has about 1 kg a year with nowhere to go (it was 70 to 280 kg). The spring glut this model set out to fix by placing is mostly gone; what's left for placing is spreading sowings within a season.
+
+- **Little and often** (19 Dec): in the growing summary's plan, crops picked daily or left standing are sown one at a time through the year rather than the whole count at each season's start. Lettuce went from 21 weeks of the year with next to none to 8 (the first weeks, before anything is ready); carrots come at about the family's weekly need from week 17 on.
 
 **Still missing, as far as that read shows:**
 

@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { CheckCircle, Minus, Plus } from 'phosphor-react-native';
 
 import { QUICK_BEDS_MAX } from '../domain/gardenMap';
+import { QUICK_POTS_MAX } from '../domain/pots';
 import type { Journey, StepId } from '../domain/journey';
 import { Button, Chip, Page } from './kit';
 import { F, T, card, text } from './theme';
@@ -22,6 +23,9 @@ export const BED_SIZES: { w: number; l: number; label: string }[] = [
   { w: 120, l: 300, label: '1.2 × 3 m' },
 ];
 
+/** Pot sizes offered by the quick start, cm across. */
+export const POT_CHOICES = [30, 40, 50];
+
 export interface GettingStartedProps {
   journey: Journey;
   /** A line under each step saying where it stands ("4 people in 3178", "3 beds, 8.6 m²"). */
@@ -33,6 +37,8 @@ export interface GettingStartedProps {
   onPlan: () => void;
   /** Quick start: make this many equal beds. */
   onMakeBeds: (count: number, widthCm: number, lengthCm: number) => void;
+  /** Quick start: make a pot garden with room for this many pots of a size. */
+  onMakePots: (count: number, diameterCm: number) => void;
 }
 
 const TITLE: Record<StepId, string> = { eat: 'About you and what you eat', garden: 'Your garden', summary: 'Your growing summary', plan: 'Plan it' };
@@ -45,32 +51,58 @@ const LINE: Record<StepId, string> = {
 
 export function GettingStarted(props: GettingStartedProps) {
   const { journey } = props;
-  const [quick, setQuick] = useState(false);
+  const [quick, setQuick] = useState<false | 'beds' | 'pots'>(false);
   const [count, setCount] = useState(2);
   const [size, setSize] = useState(0);
+  const [pots, setPots] = useState(6);
+  const [potSize, setPotSize] = useState(1);
   const hasGarden = journey.steps.find(s => s.id === 'garden')!.done;
 
   const actions: Record<StepId, React.ReactNode> = {
     eat: <Button label={journey.next === 'eat' ? 'Answer the questions' : 'Change your answers'} kind={journey.next === 'eat' ? 'go' : 'quiet'} onPress={props.onEat} />,
     garden: quick ? (
       <View style={{ gap: 12 }}>
-        <Text style={text.small}>How many beds?</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-          <Stepper label="Fewer beds" disabled={count <= 1} onPress={() => setCount(count - 1)}><Minus size={18} color={T.ink} /></Stepper>
-          <Text style={[text.h2, { minWidth: 28, textAlign: 'center' }]} accessibilityLabel={`${count} beds`}>{count}</Text>
-          <Stepper label="More beds" disabled={count >= QUICK_BEDS_MAX} onPress={() => setCount(count + 1)}><Plus size={18} color={T.ink} /></Stepper>
+        <View style={{ flexDirection: 'row', gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel="What you grow in">
+          <Chip label="Raised beds" on={quick === 'beds'} onPress={() => setQuick('beds')} />
+          <Chip label="Pots" on={quick === 'pots'} onPress={() => setQuick('pots')} />
         </View>
-        <Text style={text.small}>How big is each?</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {BED_SIZES.map((s, i) => <Chip key={s.label} label={s.label} on={size === i} onPress={() => setSize(i)} />)}
-        </View>
-        <Text style={text.small}>They go in a row with a path between. Move, turn or resize them on the map afterwards.</Text>
-        <Button label={`Make ${count} bed${count === 1 ? '' : 's'}`} onPress={() => { props.onMakeBeds(count, BED_SIZES[size].w, BED_SIZES[size].l); setQuick(false); }} />
+        {quick === 'beds' ? (
+          <>
+            <Text style={text.small}>How many beds?</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <Stepper label="Fewer beds" disabled={count <= 1} onPress={() => setCount(count - 1)}><Minus size={18} color={T.ink} /></Stepper>
+              <Text style={[text.h2, { minWidth: 28, textAlign: 'center' }]} accessibilityLabel={`${count} beds`}>{count}</Text>
+              <Stepper label="More beds" disabled={count >= QUICK_BEDS_MAX} onPress={() => setCount(count + 1)}><Plus size={18} color={T.ink} /></Stepper>
+            </View>
+            <Text style={text.small}>How big is each?</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {BED_SIZES.map((z, i) => <Chip key={z.label} label={z.label} on={size === i} onPress={() => setSize(i)} />)}
+            </View>
+            <Text style={text.small}>They go in a row with a path between. Move, turn or resize them on the map afterwards.</Text>
+            <Button label={`Make ${count} bed${count === 1 ? '' : 's'}`} onPress={() => { props.onMakeBeds(count, BED_SIZES[size].w, BED_SIZES[size].l); setQuick(false); }} />
+          </>
+        ) : (
+          <>
+            <Text style={text.small}>About how many pots do you have room for?</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <Stepper label="Fewer pots" disabled={pots <= 1} onPress={() => setPots(pots - 1)}><Minus size={18} color={T.ink} /></Stepper>
+              <Text style={[text.h2, { minWidth: 28, textAlign: 'center' }]} accessibilityLabel={`${pots} pots`}>{pots}</Text>
+              <Stepper label="More pots" disabled={pots >= QUICK_POTS_MAX} onPress={() => setPots(pots + 1)}><Plus size={18} color={T.ink} /></Stepper>
+            </View>
+            <Text style={text.small}>About how big?</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {POT_CHOICES.map((d, i) => <Chip key={d} label={`${d} cm across`} on={potSize === i} onPress={() => setPotSize(i)} />)}
+            </View>
+            <Text style={text.small}>This makes a space for them (a balcony, a step, some paving). The plan then adds each pot, the right size for its plant.</Text>
+            <Button label={`Make room for ${pots} pot${pots === 1 ? '' : 's'}`} onPress={() => { props.onMakePots(pots, POT_CHOICES[potSize]); setQuick(false); }} />
+          </>
+        )}
         <Button kind="quiet" label="Cancel" onPress={() => setQuick(false)} />
       </View>
     ) : (
       <View style={{ gap: 8 }}>
-        <Button label={hasGarden ? 'Add more beds' : 'Quick start: how many beds?'} kind={journey.next === 'garden' ? 'go' : 'quiet'} onPress={() => setQuick(true)} />
+        <Button label={hasGarden ? 'Add more beds' : 'Quick start: how many beds?'} kind={journey.next === 'garden' ? 'go' : 'quiet'} onPress={() => setQuick('beds')} />
+        <Button kind="quiet" label={hasGarden ? 'Add room for pots' : 'I grow in pots'} onPress={() => setQuick('pots')} />
         <Button kind="quiet" label={hasGarden ? 'Change it on the map' : 'Draw it on the map'} onPress={props.onMap} />
         {!hasGarden && <Button kind="quiet" label="No garden yet: tell me what I need" onPress={props.onNeed} />}
       </View>

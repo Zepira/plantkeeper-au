@@ -119,6 +119,9 @@ export function supplyByFood(input: FamilyInput): Map<string, Supply> {
     for (let i = 0; i < 3 && toDay(on) <= toDay(end); i += 1) {
       const f = forecastPlanting(p, r, climate, on, calibration[p.plantId]?.multiplier ?? 1);
       if (!f || toDay(f.to) < toDay(today)) break;
+      // Once a plant's picking is over, the forecast gives its last window again: count each window once. (Until
+      // 19 Dec 2026 an annual's one harvest was added three times.)
+      if (toDay(f.to) < toDay(on)) break;
       const keep = storage.has(food) ? r.harvest.keepsDays[0] : 0;
       const s = out.get(food) ?? emptySupply();
       spread(s.low, f.low / 1000, f.from, addDays(f.to, keep), today);

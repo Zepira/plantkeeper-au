@@ -110,6 +110,8 @@ export const Garden = z.object({
 export type Garden = z.infer<typeof Garden>;
 
 export const isPlanting = (a: Area) => (AREA_KINDS as readonly string[]).includes(a.kind);
+/** Somewhere food can grow: a planting area, or a pot garden (the space the plan fills with pots). */
+export const isGrowSpace = (a: Area) => isPlanting(a) || a.kind === 'pot garden';
 
 /* ---------- Geometry ---------- */
 
