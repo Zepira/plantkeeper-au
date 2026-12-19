@@ -4,6 +4,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: harvests counted once
 
+- **Fixed: someone signing in on a browser another account had used could see that account's plan.** If the last person's session ended without them signing out, the next account started from their answers, postcode and plants, and a new account saved them as its own. Each account now starts from its own plan only.
 - **Pot gardens get sun too:** a pot garden now shows "Sun from your map" like a bed, and the plan checks it, so a shady balcony isn't planned with tomatoes and capsicums.
 - **A garden of pots only can be planned from the Garden page:** with just a pot garden drawn, the Garden page no longer says to draw your garden first, shows what you have ("1 pot garden: about 3.6 m² to grow in") and offers "Plan what to grow", which opens Grow's planner on the map.
 - **Start completely fresh:** when you've placed plants by hand, "Plan it for me" now says how many it will keep and offers "Start completely fresh", which plans around nothing but what's in the ground or ticked planted. You can undo it straight after. The question now shows in the middle of the screen wherever you've scrolled to, and the summary says when it's planning around plants you placed by hand.

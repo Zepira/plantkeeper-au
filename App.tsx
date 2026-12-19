@@ -90,6 +90,8 @@ const JOURNAL_KEY = 'plantkeeper-au-journal';
 const HARVESTS_KEY = 'plantkeeper-au-harvests';
 /** Account deletion waiting on a fresh sign-in: the uid it's for (ADR 0007). */
 const DELETE_PENDING_KEY = 'plantkeeper-au-delete-pending';
+/** Whose plan this browser's copy is (a uid): another account signing in here starts clean, not from it. */
+const OWNER_KEY = 'plantkeeper-au-owner';
 /** Firebase deletes a login only soon after signing in; ask for a fresh sign-in after this many minutes. */
 const FRESH_SIGN_IN_MINUTES = 4;
 /** Opened at the web deletion link (?delete), read once at start, before an email-link sign-in tidies the address. */
@@ -170,6 +172,12 @@ export default function App() {
   useEffect(() => {
     if (!user || loadedFor.current === user.uid) return;
     loadedFor.current = user.uid;
+    // This browser's copy is only theirs if they were the last to sign in here. Otherwise (another account's session
+    // ended without signing out, or a copy from before this was recorded) start clean, so nobody's plan is shown to,
+    // or saved into, someone else's account, even if loading theirs fails.
+    const mine = keep.get<string | null>(OWNER_KEY, null) === user.uid;
+    keep.set(OWNER_KEY, user.uid);
+    const start = (p: Local) => (mine ? p : EMPTY);
     Promise.all([repository.loadPlan(user.uid), repository.listUserPlants(user.uid), repository.listGardens(user.uid)]).then(([saved, plants, found]) => {
       // M1: a D1 plan becomes the first garden (its bed, pots or window box as real areas); a new account starts empty.
       let list = found;
@@ -182,11 +190,11 @@ export default function App() {
       setGardens(list);
       if (saved) {
         const done = readAnswers(saved.answers).done;
-        setPlan(p => ({ ...p, ...saved, gardenId, view: done ? (p.view === 'welcome' ? 'start' : p.view) : 'welcome' }));
-      } else setPlan(p => ({ ...p, gardenId }));
+        setPlan(p => { const b = start(p); return { ...b, ...saved, gardenId, view: done ? (b.view === 'welcome' ? 'start' : b.view) : 'welcome' }; });
+      } else setPlan(p => ({ ...start(p), gardenId }));
       setOwn(plants);
       setSaving('saved');
-    }).catch(() => setSaving('error')).finally(() => {
+    }).catch(() => { setPlan(start); setSaving('error'); }).finally(() => {
       setLoadedUid(user.uid);
       // Back from signing in again to delete, or opened at the web deletion link (?delete).
       const pending = keep.get<string | null>(DELETE_PENDING_KEY, null) === user.uid;
