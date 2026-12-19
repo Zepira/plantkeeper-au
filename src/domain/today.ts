@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type CareTask, type TaskKind, careTasksFor, lifeOf, taskTitle } from './care';
+import { type CareTask, STORE_KINDS, type TaskKind, careTasksFor, lifeOf, taskTitle } from './care';
 import { type ISODate, addDays, isDate, toDay } from './dates';
 import { type Area, type Garden, KIND_WORD } from './gardenMap';
 import { potOf } from './nextCrop';
@@ -103,8 +103,11 @@ export function tasksIn(garden: Garden, plantings: Planting[], records: Record<s
     const r = records[p.plantId], a = garden.areas[p.areaId];
     if (!r || !a || (!p.planted && !confirmed)) continue;
     const tasks = careTasksFor({ id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn, pot: potOf(a) }, r, climate, from, to);
-    // Pulled out early: nothing after that day.
-    for (const t of tasks) if (showsJob(p, t.kind, confirmed) && (!p.removedOn || toDay(t.date) < toDay(p.removedOn))) out.push({ ...t, areaId: a.id });
+    // Pulled out early: nothing after that day, except looking after what's in the store.
+    for (const t of tasks) {
+      const stored = (STORE_KINDS as readonly string[]).includes(t.kind);
+      if (showsJob(p, t.kind, confirmed) && (stored || !p.removedOn || toDay(t.date) < toDay(p.removedOn))) out.push({ ...t, areaId: a.id });
+    }
   }
   return out;
 }
@@ -129,7 +132,8 @@ export function jobsFor(garden: Garden, tasks: (CareTask & { areaId: string })[]
     const howTo = [...new Map(list.map(t => [t.howTo, { plantId: plantIds.length > 1 ? t.plantId : undefined, text: t.howTo }])).values()];
     jobs.push({
       key, date: list[0].date, showOn: snoozed && snoozed > list[0].date ? snoozed : list[0].date, kind: list[0].kind,
-      title: taskTitle(list[0].kind, andList(names)) + (a ? ` in ${areaWord(a)}` : ''),
+      // Stored food isn't in a bed any more: no "in the raised bed".
+      title: taskTitle(list[0].kind, andList(names)) + (a && !(STORE_KINDS as readonly string[]).includes(list[0].kind) ? ` in ${areaWord(a)}` : ''),
       areaId: a?.id, areaName: a ? (a.name || KIND_WORD[a.kind]) : undefined, plantIds, plantingIds: [...new Set(list.map(t => t.plantingId))], members, howTo,
       why: list[0].why, skill: list.some(t => t.skill === 'moderate') ? 'moderate' : 'easy', optional: list.every(t => t.optional),
       status: skipped ? 'skipped' : done ? 'done' : 'open', doneOn: st.map(s => s.doneOn).filter(Boolean).sort().pop(), custom: false,

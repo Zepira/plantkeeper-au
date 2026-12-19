@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: looking after the store
+
+- **Jobs for food that keeps:** when onions, garlic or sweet potatoes finish, Home asks you to cure them (how many days, somewhere dry, airy and out of the sun). Then, for onions, garlic, sweet potatoes, pumpkins and potatoes, it reminds you every three weeks to look over the store: eat the small or marked ones first, throw out any going bad, rub sprouts off potatoes, and keep onions and potatoes apart. The reminders stop when the food would normally be eaten or past keeping, and carry on after you've pulled the crop out.
+- **New how-to:** "Curing and storing a crop that keeps", linked from those jobs.
+
 ## Unreleased: harvests counted once
 
 - **New how-to: taking cuttings.** Learn now explains softwood, semi-hardwood and hardwood cuttings, and how much a small plant can spare. It's a first draft and not yet checked. Plant records can now say when to take cuttings, when to deadhead after flowering and what not to do, ready for care of the plants you already have (ADR 0017).

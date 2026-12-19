@@ -731,3 +731,8 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - How a food keeps (`src/domain/keeping.ts`) · the order of work (ground, shelf, fridge, dry, freeze, pickle, bottle) is from one YouTube channel's practice (knowledge base Part F), and "keeps as it is" is set at 8 weeks on a shelf; both assumed. The times shown come from each record's draft storage facts, which are mostly cold-climate US figures (see the pantry storage line above).
 - lettuce and other leaves · harvest.stores: no fridge store recorded, so the summary can only say "best picked as you need it"; a week in the crisper would be truer.
 - thyme, oregano, sage, mint, dill, parsley, coriander, chives · harvest.preserves: no drying (or freezing) recorded, though these are the herbs people dry; only basil has a way to keep. So the summary can't say how they keep.
+- Store jobs (`src/domain/care.ts`, R44) · how often to look over the store: every 21 days is our reading of "every few weeks", not a sourced interval.
+- onion · harvest.stores.cureDays: 14 days, where the knowledge base (R44) says about four weeks; one of them needs checking against a source.
+- sweet-potato · harvest.stores.cureDays: 7 days; R44 notes three to four. Check which the record's source means (sweet potato is often cured warm for about a week, then stored).
+- pumpkin · harvest.stores.cureDays: none recorded, though pumpkins are commonly left to harden in the sun before storing; so no "cure" job is given for them yet.
+- potato · harvest.stores.keepsWeeks: 2 to 4 weeks at 8 °C looks short for a cool, dark store (cold-climate figures are months); store jobs for potatoes stop early because of it.
