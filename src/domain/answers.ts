@@ -92,6 +92,11 @@ export const Answers = z.object({
    * eat it). Asked a week or a month in the food's own unit (ADR 0016); a food not here is eaten at our estimate.
    */
   amounts: z.record(id, z.number().min(0).max(2000)).default({}),
+  /**
+   * Their say over what the plan grows (the growing summary's "Grow it anyway" and "Not this"): plant id → always or
+   * never. It doesn't change what they eat; "never" is for a food they'd rather buy.
+   */
+  grow: z.record(id, z.enum(['always', 'never'])).default({}),
   /** Size the whole plan from the family's needs on each save (beginners, first years). */
   autoPlan: z.boolean().default(false),
   /** Preserves they make: food id → type → units a year (jars, litres or bags). */

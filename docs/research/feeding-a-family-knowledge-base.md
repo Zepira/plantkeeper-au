@@ -206,8 +206,8 @@ Each is written to be testable. "Need" is the consumption model's figure; "kept"
 - **R10.** Standing crops: plants = weekly need × weeks it holds ÷ yield per plant, one or two sowings.
 - **R11.** Staples: plants = weekly need × the weeks it keeps in this household ÷ yield per plant. Never more than can be stored.
 - **R12.** Glut crops: fresh need over the picking window, plus only what the freezer and jars can take.
-- **R13.** Hard caps unless pinned: zucchini 1 plant for one or two people, 2 for three or more; cherry tomato 1 per two people; cucumber 1 per person.
-- **R14.** Sweet corn is planted in blocks of at least 8–9 for pollination, or not at all.
+- **R13.** Hard caps unless pinned: zucchini 1 plant for one or two people, 2 for three or more; cherry tomato 1 per two people; cucumber 1 per person. *(Built 19 Dec 2026: `choose.ts` GLUT_CAP.)*
+- **R14.** Sweet corn is planted in blocks of at least 8–9 for pollination, or not at all. *(Built 19 Dec 2026: `choose.ts` BLOCK_MIN, 8.)*
 - **R15.** Children count by their share of an adult's serves (the consumption model), not as half an adult.
 - **R16.** A beginner's forecast uses the low yield; harvest logs move it.
 
@@ -231,13 +231,13 @@ Each is written to be testable. "Need" is the consumption model's figure; "kept"
 - **R29.** Fruiting crops need 6 hours of sun, roots 4, leaves 3; under the threshold the crop is not placed there.
 - **R30.** Pots: only crops whose minimum pot volume fits; one plant per pot except leaves and herbs.
 - **R31.** Catch crops (radish, lettuce, spring onion) may share a slow crop's space for its first 4–6 weeks.
-- **R32.** Keep 5–10% of bed space for flowers in gardens over about 10 m².
+- **R32.** Keep 5–10% of bed space for flowers in gardens over about 10 m². *(Built 19 Dec 2026: `choose.ts` FLOWERS_FROM_M2 10, FLOWER_SHARE 7.5%, two kinds.)*
 
 **The whole plan**
 
 - **R33.** Weekly work stays under what the household said it has (about 30–60 minutes a week per 10 m²).
 - **R34.** Anything the user pins (a crop, a count, a bed) is kept, and the plan is built around it; the app says what the pin costs.
-- **R35.** The plan reports cover of need, money saved, weeks with something to pick, kg with nowhere to go, and hours a week, each as a range.
+- **R35.** The plan reports cover of need, money saved, weeks with something to pick, kg with nowhere to go, and hours a week, each as a range. *(Partly built 19 Dec 2026: cover and money as poor-to-good-year ranges in the growing summary; weeks, spare kg and hours still single figures.)*
 - **R36.** Every suggestion carries its reason in a sentence.
 - **R37.** No plan promises to replace the grocery bill or meet calorie needs.
 - **R38.** Year two is forecast higher than year one where perennials and overwintered crops are in the plan.
@@ -376,7 +376,7 @@ _Alana's suggestion. Five videos from the More Than Farmers channel, transcripts
 **Rules these add** (numbered on from Part B)
 
 - **R41.** Suggest ways of keeping a food in order of work: cure and shelve, then fridge, then dry, then freeze, then bottle. Never suggest bottling a food that keeps dry or cured.
-- **R42.** With no cool spot and no spare fridge, the storage crops to plan are pumpkin, sweet potato and dry beans; say that potatoes and onions will keep only weeks.
+- **R42.** With no cool spot and no spare fridge, the storage crops to plan are pumpkin, sweet potato and dry beans; say that potatoes and onions will keep only weeks. *(Built 19 Dec 2026: the summary's no-cool-spot note; the chooser already sizes by what keeps.)*
 - **R43.** A tomato glut in a busy week: freeze whole now, bottle later. Count it against freezer space until then.
 - **R44.** Stored crops get jobs on Home: cure (onions four weeks, sweet potatoes three to four), check the store every few weeks, eat small and damaged ones first, rub sprouts off potatoes kept above about 5 °C. *(Built 19 Dec 2026 in `care.ts`: cure and look-over jobs for crops with a cool, dry store, every three weeks; R45's "keep them apart" is in the onion and potato jobs.)*
 - **R45.** Onions and potatoes are never put in the same store.

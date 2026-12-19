@@ -849,6 +849,26 @@
       "use": "source",
       "licenceChecked": null,
       "note": "Says whether a plant is native or naturalised in Victoria (added G3)."
+    },
+    {
+      "id": "usda-fdc",
+      "title": "FoodData Central (SR Legacy foods)",
+      "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
+      "url": "https://fdc.nal.usda.gov/",
+      "licence": "Public domain, CC0 1.0 (stated on the FoodData Central home page); asks that FoodData Central be named as the source.",
+      "use": "source",
+      "licenceChecked": "2026-12-19",
+      "note": "Water content of fresh and dried herbs, for how much fresh makes 100 g dried."
+    },
+    {
+      "id": "nchfp-drying-herbs",
+      "title": "Drying Herbs (from So Easy to Preserve, 6th ed.)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/dry/recipes/herbs/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-19",
+      "note": "Which herbs dry well and how to store them; no keeping time or weight ratio."
     }
   ]
 }

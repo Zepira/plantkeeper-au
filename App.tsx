@@ -686,6 +686,7 @@ export default function App() {
       today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)], sun,
       // Only once they've been asked: someone who skipped the questions isn't held to the default hour.
       minutesAWeek: answers.done === 'finished' ? TIME_MINUTES[answers.time] : undefined,
+      pins: answers.grow, people: householdFor(answers).people.length,
     };
   }, [summaryOpen, climate, current, plantingAreas, potGardens, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
   const summaryShown = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);
@@ -808,7 +809,8 @@ export default function App() {
         about={`${growPlaces} ${growPlaces === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
         onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary}
         planned={planUndo && current && planUndo.garden.id === current.id ? { plantings: planUndo.added, onGrow: () => { setPlanUndo(null); go('plan'); }, onUndo: undoPlanFromSummary } : undefined}
-        onKeepMore={summaryInput ? () => { const m = withMostKeeping(summaryInput); return m ? { vegShare: answers.experience === 'none' ? m.veg.low : m.veg.typical, worthAud: m.worthAud } : null; } : undefined} />;
+        onKeepMore={summaryInput ? () => { const m = withMostKeeping(summaryInput); return m ? { vegShare: answers.experience === 'none' ? m.veg.low : m.veg.typical, worthAud: m.worthAud } : null; } : undefined}
+        onPin={(id, pin) => { const grow = { ...answers.grow }; if (pin) grow[id] = pin; else delete grow[id]; setAnswers({ grow }); }} />;
       break;
     case 'doors':
       screen = <GettingStartedPage onLater={() => go('start')} onMine={current ? () => go('mine') : undefined}>{gettingStarted}</GettingStartedPage>;

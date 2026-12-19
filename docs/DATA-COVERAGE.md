@@ -31,7 +31,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Bottlebrush 'Little John' | no | ●s H | ●s L | ●s L | ●s M | ●s M | ●s L | ●s L | · | · | ● L | ◐ | · | · | ●s L | ● L | · | ●s M | ○ |
 | Bougainvillea | no | ●s H | ●s L | ●s M | ●s L | ●s M | ●s L | ●s M | · | · | ◐ L | ◐ | · | · | ●s L | ● L | · | ●s L | ●s L |
 | Bower vine | no | ●s H | ●s L | ◐s M | ●s M | ●s M | ●s L | ●s L | · | · | ● L | ◐ | · | · | ●s L | ● L | · | ●s M | ○ |
-| Broccoli | no | ●s M | ●s M | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ○ | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · | ●s M | ●s M |
+| Broccoli | no | ●s M | ●s M | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ●s L | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · | ●s M | ●s M |
 | Bromeliad | no | ●s H | ●s L | ●s L | ●s L | ●s L | ●s L | ●s L | · | · | ◐ L | ◐ | · | · | ●s L | ● L | · | ●s L | ○ |
 | Bush beans | no | ●s H | ●s H | ◐s M | ●s M | ●s M | ●s M | ●s H | ●s H | ●s L | ● M | ●s L | ● M | ● L | ●s L | ● M | · | ●s L | ●s M |
 | Cabbage | no | ●s H | ●s M | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ●s L | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · | ●s M | ●s M |
@@ -46,7 +46,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Catmint | no | ●s H | ●s L | ●s M | ●s M | ●s M | ●s L | ●s L | · | · | ● L | ◐ | · | · | ●s L | ● L | · | ●s M | ○ |
 | Cauliflower | no | ●s M | ●s M | ◐s M | ●s M | ●s H | ●s M | ●s M | ●s M | ●s L | ◐ L | ●s L | ● L | ● L | ●s L | ● L | · | ●s L | ●s M |
 | Celery | no | ●s H | ●s M | ◐s M | ●s L | ●s L | ●s L | ●s L | ●s L | ○ | ◐ L | ◐s L | ● L | ●s L | ●s L | ● L | · | ○ | ○ |
-| Cherry tomato | no | ●s H | ●s M | ●s M | ●s L | ●s L | ●s L | ●s L | ●s L | ○ | ◐ L | ◐s L | ● L | ●s L | ●s L | ● L | · | ○ | ●s L |
+| Cherry tomato | no | ●s H | ●s M | ●s M | ●s L | ●s L | ●s L | ●s L | ●s L | ●s L | ◐ L | ◐s L | ● L | ●s L | ●s L | ● L | · | ○ | ●s L |
 | Chilli | no | ●s M | ●s H | ◐s M | ●s M | ●s M | ●s L | ●s H | ●s M | ○ L | ◐ L | ●s L | ● M | ● L | ●s L | ●s M | · | ●s L | ●s M |
 | Chives | no | ●s H | ●s H | ◐s M | ●s M | ●s H | ●s L | ●s H | ●s M | ○ | ● L | ● L | ● M | ● L | ●s M | ● M | · | ●s L | ●s M |
 | Chrysanthemum | no | ●s H | ●s L | ●s M | ●s M | ●s M | ●s L | ●s M | · | · | ● L | ◐ | · | · | ●s H | ● L | · | ●s M | ●s M |
@@ -189,7 +189,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Star jasmine | no | ●s H | ●s L | ●s L | ●s M | ●s M | ●s L | ●s L | · | · | ● L | ◐ | · | · | ●s M | ● L | · | ●s M | ○ |
 | Strawberry | no | ●s H | ●s H | ◐s H | ●s M | ●s M | ●s L | ●s H | ●s L | ●s L | ● L | ●s M | ● M | ● L | ●s M | ● M | · | ●s L | ●s H |
 | Sunflower | no | ●s M | ●s M | ◐s M | ●s M | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ● M | ◐ L | ●s L | ● M | · | ●s L | ●s M |
-| Sweet corn | no | ●s H | ●s H | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ○ | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · | ●s M | ●s H |
+| Sweet corn | no | ●s H | ●s H | ◐s M | ●s M | ●s M | ●s M | ●s M | ●s M | ●s L | ◐ L | ●s L | ● L | ◐ L | ●s L | ● L | · | ●s M | ●s H |
 | Sweet potato | no | ●s H | ●s M | ●s H | ●s M | ●s M | ●s L | ●s M | ●s H | ●s L | ● L | ●s L | ●s M | ● L | ●s M | ● L | · | ●s L | ●s H |
 | Tea tree | no | ●s M | ●s L | ●s M | ●s M | ●s M | ●s L | ●s M | · | · | ● L | ◐ | · | · | ●s M | ● L | · | ●s M | ●s M |
 | Thyme | no | ●s H | ●s L | ●s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ● L | ●s L | ● L | ●s M | ● L | · | ●s M | ●s M |
@@ -206,11 +206,11 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 | Yellow buttons | no | ●s H | ●s L | ●s M | ●s M | ●s M | ●s L | ●s L | · | · | ● L | ◐ | · | · | ●s L | ● L | · | ●s M | ○ |
 | Zinnia | no | ●s M | ●s M | ◐s M | ●s L | ●s M | ●s L | ●s M | ●s L | ○ | ● L | ◐ L | ● M | ◐ L | ●s M | ● M | · | ●s M | ●s M |
 | Zucchini | no | ●s H | ●s H | ◐s H | ●s M | ●s M | ●s M | ●s H | ●s H | ●s L | ● L | ●s L | ● M | ● L | ●s M | ● M | · | ●s M | ●s H |
-| **Filled** | | 100% | 100% | 63% | 100% | 100% | 100% | 100% | 100% | 45% | 59% | 26% | 100% | 88% | 100% | 100% | 0% | 91% | 49% |
-| **Sourced** | | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 45% | 1% | 21% | 16% | 23% | 100% | 2% | 100% | 91% | 49% |
+| **Filled** | | 100% | 100% | 63% | 100% | 100% | 100% | 100% | 100% | 49% | 59% | 26% | 100% | 88% | 100% | 100% | 0% | 91% | 49% |
+| **Sourced** | | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 49% | 1% | 21% | 16% | 23% | 100% | 2% | 100% | 91% | 49% |
 | **High confidence** | | 87% | 6% | 9% | 2% | 4% | 0% | 11% | 15% | 0% | 0% | 0% | 3% | 0% | 16% | 0% | 9% | 1% | 7% |
 
-## Low-confidence groups (1385)
+## Low-confidence groups (1388)
 
 - Agapanthus · life
 - Agapanthus · climate
@@ -380,6 +380,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Bower vine · permaculture
 - Bower vine · safety
 - Bower vine · beginner
+- Broccoli · yield
 - Broccoli · permaculture
 - Broccoli · neighbours
 - Broccoli · kitchen
@@ -488,6 +489,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Cherry tomato · climate
 - Cherry tomato · care
 - Cherry tomato · harvest
+- Cherry tomato · yield
 - Cherry tomato · permaculture
 - Cherry tomato · neighbours
 - Cherry tomato · kitchen
@@ -1490,6 +1492,7 @@ Each cell: ● filled, ◐ partly filled, ○ empty, · doesn't apply; **s** = s
 - Sunflower · value
 - Sunflower · safety
 - Sunflower · look
+- Sweet corn · yield
 - Sweet corn · permaculture
 - Sweet corn · neighbours
 - Sweet corn · kitchen

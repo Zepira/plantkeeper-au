@@ -136,7 +136,13 @@
       7
     ]
   },
-  "yield": null,
+  "yield": {
+    "basis": "per plant",
+    "low": 3,
+    "typical": 3,
+    "high": 3,
+    "rampYears": 1
+  },
   "permaculture": {
     "layer": "vine",
     "functions": [],
@@ -329,6 +335,14 @@
           "checked": "2026-12-18",
           "note": "Retail price: Claude's rough estimate of typical Australian supermarket prices, Dec 2026; not checked against a shop."
         }
+      ],
+      "yield": [
+        {
+          "id": "lsu-agcenter-yields",
+          "url": "https://www.lsuagcenter.com/topics/lawn_garden/home_gardening/vegetables/expected-vegetable-garden-yields",
+          "checked": "2026-12-19",
+          "note": "Cherry tomatoes: 450 lb per 100 ft of row (Louisiana home gardens, page dated 2007), shared over plants at this record's 45 cm in-row spacing: about 3 kg a plant. One figure, so no range."
+        }
       ]
     },
     "confidence": {
@@ -346,9 +360,10 @@
       "value": "low",
       "safety": "low",
       "beginner": "low",
-      "problems": "low"
+      "problems": "low",
+      "yield": "low"
     },
     "verified": false,
-    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. No yield figure for cherry types: the tomato yields are for full-size fruit."
+    "notes": "Values the cited pages don't give (sowMin, growMax, keeping days, root depth, pot size, some timings) are Claude's general-knowledge estimates, low confidence, to check. No yield figure for cherry types: the tomato yields are for full-size fruit. Yield added 19 Dec 2026 from LSU (one figure per row, no range)."
   }
 }

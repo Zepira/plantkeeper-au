@@ -211,6 +211,13 @@ export function kgPerM2(r: PlantRecord): number | null {
 
 /** Ground one planting takes, m²: a patch of its squares for small crops, else one plant's spacing. */
 export const unitM2 = (r: PlantRecord) => (isPatch(r) ? (SQUARE_CM2 * r.space.squares) / 1e4 : (r.space.spacingCm.inRow * r.space.spacingCm.betweenRows) / 1e4);
+/**
+ * Ground one planting takes in a bed as the planner places it, m²: a patch of its squares, or one plant on a square grid at
+ * its in-row spacing (beds have no paths between rows; arrange.ts). Less than unitM2 for crops with wide field rows
+ * (tomato 45 × 120 cm in a field is 45 × 45 in a bed). Yields still convert with unitM2: a field's yield per m² is per
+ * field m², rows included.
+ */
+export const bedM2 = (r: PlantRecord) => (isPatch(r) ? unitM2(r) : (r.space.spacingCm.inRow / 100) ** 2);
 /** Kg a year from one planting (a plant, or a patch), typical; null without a yield figure. */
 export function kgPerUnit(r: PlantRecord): number | null {
   const per = kgPerM2(r);
@@ -327,7 +334,7 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
     if (!r || gap <= 0.5 || !kgPerM2(r)) continue;
     const per = kgPerM2(r)!;
     const plantFrom = nextStart(r, climate, today);
-    const room = groundCapM2(r, climate) - (growing[r.id] ?? 0) * unitM2(r);
+    const room = groundCapM2(r, climate) - (growing[r.id] ?? 0) * bedM2(r);
     if (!plantFrom) {
       // It can't be grown here: say so (a friend or neighbour might).
       suggestions.push({ foodId: f.id, plantId: r.id, gapKg: gap, coverKg: 0, kgPerM2: per, m2: Math.max(0.5, Math.min(MAX_SUGGEST_M2, Math.round((gap / per) * 2) / 2)), plantFrom: null });
@@ -337,7 +344,7 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
     const extra = oneMore(input, r, f.id, plantFrom);
     // What's still bought each week (with the pantry), or the shortfall against the harvest (without).
     const short = f.pantry ? f.pantry.bought : f.need.map((n, k) => Math.max(0, n - f.supply.typical[k]));
-    const most = Math.max(1, Math.floor(room / unitM2(r)));
+    const most = Math.max(1, Math.floor(room / bedM2(r)));
     const cover = (n: number) => short.reduce((t, d, k) => t + Math.min(d, n * extra[k]), 0);
     const best = cover(most);
     if (best < 0.5) { outOfSeason.push(f.id); continue; }
@@ -346,7 +353,7 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
     while (units < most && cover(units) < best * 0.9) units += 1;
     suggestions.push({
       foodId: f.id, plantId: r.id, gapKg: gap, coverKg: Math.round(cover(units) * 10) / 10, kgPerM2: per,
-      m2: Math.max(0.5, Math.round(units * unitM2(r) * 2) / 2), plantFrom,
+      m2: Math.max(0.5, Math.round(units * bedM2(r) * 2) / 2), plantFrom,
     });
   }
   suggestions.sort((a, b) => b.coverKg * Math.min(1, b.kgPerM2) - a.coverKg * Math.min(1, a.kgPerM2) || b.gapKg - a.gapKg || a.foodId.localeCompare(b.foodId));
@@ -362,7 +369,7 @@ export function feedMyFamily(input: FamilyInput): FamilyPicture {
 /** "To cover more" as extra plantings (on top of what's in the ground), for Fill my garden and Plan my year. */
 export function gapExtras(picture: FamilyPicture, records: Record<string, PlantRecord>): { plantId: string; count: number }[] {
   return picture.suggestions.filter(s => s.plantFrom && records[s.plantId])
-    .map(s => ({ plantId: s.plantId, count: Math.max(1, Math.round(s.m2 / unitM2(records[s.plantId]))) }));
+    .map(s => ({ plantId: s.plantId, count: Math.max(1, Math.round(s.m2 / bedM2(records[s.plantId]))) }));
 }
 
 /**
