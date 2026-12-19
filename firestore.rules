@@ -27,7 +27,7 @@ service cloud.firestore {
         && request.resource.data.postcode is string && request.resource.data.postcode.size() <= 4
         && request.resource.data.selected is list && request.resource.data.selected.size() <= 100
         && (!('prices' in request.resource.data) || (request.resource.data.prices is map && request.resource.data.prices.size() <= 300))
-        && (!('answers' in request.resource.data) || (request.resource.data.answers is map && request.resource.data.answers.size() <= 20))
+        && (!('answers' in request.resource.data) || (request.resource.data.answers is map && request.resource.data.answers.size() <= 30))
         && (!('stagger' in request.resource.data) || request.resource.data.stagger is bool)
         && (!('placed' in request.resource.data) || request.resource.data.placed is bool)
         && (!('learned' in request.resource.data) || (request.resource.data.learned is list && request.resource.data.learned.size() <= 100))

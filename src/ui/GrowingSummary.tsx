@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
+import { PRIORITY, type Priority } from '../domain/answers';
 import type { GrowingSummary as Summary } from '../domain/summary';
 import { Chart } from './FeedFamily';
-import { Button, Card, Page, Unverified } from './kit';
+import { Button, Card, Chip, Page, Unverified } from './kit';
+import { PRIORITY_WORD } from './questions';
 import { Confirm } from './Loading';
 import { T, text } from './theme';
 
@@ -28,6 +30,8 @@ export function GrowingSummary(props: {
   /** "3 beds, about 8.6 m², for 4 people in 3178". */
   about: string;
   beginner: boolean;
+  /** What the plan is chosen for, and changing it (the summary is worked out again). */
+  priority: Priority; onPriority: (p: Priority) => void;
   onBack: () => void; backLabel?: string; onEat: () => void; onGarden: () => void;
   /** Put the plan in: the plants, how many, and the year's plantings. */
   onPlan: () => void;
@@ -56,6 +60,13 @@ export function GrowingSummary(props: {
       <Text style={text.serif} accessibilityRole="header">What your garden could give you</Text>
       <Text style={text.muted}>{props.about}. {s.plantings.length > s.added ? 'This is the plan we\'d make around what\'s already in the ground' : 'Nothing is planted yet: this is the plan we\'d make'}{s.replaced ? ', in place of what\'s only planned' : ''}, and what it should give in an ordinary year.</Text>
       <Unverified note="yields and prices are drafts" />
+      <View style={{ gap: 6 }}>
+        <Text style={text.small}>What matters most when space is short?</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel="What matters most">
+          {PRIORITY.map(p => <Chip key={p} label={PRIORITY_WORD[p][0]} on={props.priority === p} onPress={() => props.onPriority(p)} />)}
+        </View>
+        <Text style={text.small}>{PRIORITY_WORD[props.priority][1]}</Text>
+      </View>
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
         <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small="of the vegetables you eat" />
@@ -72,7 +83,7 @@ export function GrowingSummary(props: {
 
       <Card>
         <Text style={text.h2} accessibilityRole="header">What we'd grow, best use of the space first</Text>
-        <Text style={text.small}>How many grow at a time; each is sown again as it finishes. Chosen for what it saves and how much it gives for the ground and the time it takes, and never more than you'd eat or keep.</Text>
+        <Text style={text.small}>How many grow at a time; each is sown again as it finishes. Chosen for {props.priority === 'money' ? 'what it saves at the shops' : props.priority === 'food' ? 'how much food it gives' : 'what it saves and how much it gives'}, for the ground and the time it takes, and never more than you'd eat or keep.</Text>
         {s.chosen.choices.map(c => (
           <View key={c.plantId} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
             <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
@@ -94,7 +105,7 @@ export function GrowingSummary(props: {
               <Text style={text.body}>{names.join(', ')}.</Text>
             </View>
           ))}
-          <Text style={text.small}>Cheap, bulky foods (potatoes, onions, pumpkin) are the first to be left out of a small garden: they cost little to buy and take a lot of ground.</Text>
+          {props.priority === 'money' && <Text style={text.small}>Cheap, bulky foods (potatoes, onions, carrots, pumpkin) wait until everything dearer has its place: they cost little to buy and take a lot of ground. Choose "Grow the most food" above to bring them in.</Text>}
         </Card>
       )}
 

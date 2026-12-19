@@ -1,4 +1,4 @@
-import type { Keeping } from './answers';
+import type { Keeping, Priority } from './answers';
 import type { Estimate } from './consumption';
 import { toEnginePlant } from './catalogue';
 import { type ISODate, weekOf } from './dates';
@@ -20,8 +20,9 @@ import { type Prices, pricePerKg } from './value';
 
 /** How much each goal counts (they sum to 1). Money: the shop price of what's grown. Food: kg, whatever it costs. */
 export interface Goal { money: number; food: number }
-/** The default leans to money: what's dear in a shop comes before what's cheap and bulky (to become a question: PLANNER-MODEL §3). */
-export const BALANCED: Goal = { money: 0.7, food: 0.3 };
+export const BALANCED: Goal = { money: 0.5, food: 0.5 };
+/** The goal for each answer to "what matters most?" (assumed weights). */
+export const GOAL: Record<Priority, Goal> = { money: { money: 0.8, food: 0.2 }, food: { money: 0.2, food: 0.8 }, both: BALANCED };
 /** Share of the growing area the plan may fill in any season: plants don't pack perfectly (assumed). */
 export const FILL = 0.8;
 /** Share of a pot garden's floor that pots cover (assumed). */
@@ -34,7 +35,7 @@ export const FIRST_BONUS = 1.5;
 /** A$ a kg used where a food has no price, and to weigh kg against dollars. */
 const FALLBACK_AUD = 6;
 /**
- * Cheap to buy, A$ a kg: when the goal leans to money, foods under this (potatoes, onions, carrots, pumpkin) wait
+ * Cheap to buy, A$ a kg: when the goal is money (not a balance), foods under this (potatoes, onions, carrots, pumpkin) wait
  * until everything dearer has had its turn, so a small garden isn't spent on what costs little in a shop (rule R5).
  */
 export const CHEAP_AUD = 5;
@@ -115,7 +116,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
 
   const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
   interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean }
-  const moneyFirst = goal.money >= goal.food;
+  const moneyFirst = goal.money > goal.food;
   const left: Chosen['left'] = [];
   const cands: Cand[] = [];
   const trees: Cand[] = [];

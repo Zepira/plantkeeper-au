@@ -6,6 +6,7 @@ import { Answers, Keeping } from '../answers';
 import { estimateConsumption } from '../consumption';
 import { quickBeds } from '../gardenMap';
 import { footprints, gapBetween, inGround, overlapsInTime } from '../plantings';
+import { GOAL } from '../choose';
 import { growingSummary, verdictOf, whereOf } from '../summary';
 import { climateOf } from './climates';
 
@@ -73,5 +74,17 @@ describe('the growing summary (ADR 0016)', () => {
     const beds = Object.values(garden(1).areas);
     expect(whereOf(beds)).toBe('beds');
     expect(whereOf([...beds, { id: 'z', kind: 'pot garden', name: '', shape: 'rect', widthCm: 200, lengthCm: 100, x: 900, y: 0, rotation: 0 }])).toBe('mix');
+  });
+  it('plans for the goal it is given: money is worth more, food grows more', () => {
+    const goal = (g: Parameters<typeof growingSummary>[0]['goal']) => growingSummary({
+      estimate, garden: garden(3), plantings: [], records, climate: MELB, household: { experience: 'some', pets: [], children: false }, today, keeping: Keeping.parse({}), goal: g,
+    });
+    const money = goal(GOAL.money), food = goal(GOAL.food);
+    expect(money.goal).toEqual(GOAL.money);
+    expect(food.selected).toContain('potato');
+    expect(money.selected).not.toContain('potato');
+    const worth = (s: typeof money) => s.chosen.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
+    expect(worth(money)).toBeGreaterThan(worth(food));
+    expect(food.veg.typical).toBeGreaterThan(money.veg.typical);
   });
 });

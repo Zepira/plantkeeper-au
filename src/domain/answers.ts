@@ -12,6 +12,8 @@ export const EXPERIENCE = ['none', 'some', 'experienced'] as const;
 export const SPACE = ['pots', 'beds', 'backyard', 'big yard'] as const;
 export const TIME = ['15 min', '1 hour', 'more'] as const;
 export const AMOUNT = ['a little', 'some', 'loads'] as const;
+/** What the plan is chosen for when space is short (ADR 0016): the most saved at the shops, the most food, or a balance. */
+export const PRIORITY = ['money', 'food', 'both'] as const;
 export const AGE_BANDS = ['0-3', '4-8', '9-13', '14-18', 'adult', '70+'] as const;
 export const APPETITE = ['small', 'average', 'big'] as const;
 export const EATING = ['usual', 'bit more veg', 'guidelines'] as const;
@@ -41,6 +43,7 @@ export type Keeping = z.infer<typeof Keeping>;
 
 export type Goal = (typeof GOALS)[number];
 export type Amount = (typeof AMOUNT)[number];
+export type Priority = (typeof PRIORITY)[number];
 export type AgeBand = (typeof AGE_BANDS)[number];
 export type PreserveType = (typeof PRESERVES)[number];
 
@@ -60,6 +63,8 @@ export const Answers = z.object({
   space: z.enum(SPACE).default('beds'),
   renting: z.boolean().default(false),
   time: z.enum(TIME).default('1 hour'),
+  /** What matters most when space is short. Absent until they choose: then it's read from their goals (priorityOf). */
+  priority: z.enum(PRIORITY).optional(),
   /**
    * Before amounts replaced ticks (ADR 0016): foods the family ticked, with how much. While any are here, only
    * ticked foods count. The foods question clears it the first time it's changed, writing the ticks into `amounts`.
@@ -126,4 +131,14 @@ export function householdFor(a: Answers): { people: Person[]; assumed: boolean }
 export function eatsIt(a: Answers, foodId: string): boolean {
   if (a.amounts[foodId] === 0 || a.dislikes[foodId]) return false;
   return Object.keys(a.foods).length ? !!a.foods[foodId] : true;
+}
+
+/**
+ * What the plan is chosen for: their own choice, or, until they make one, what their goals say ("save money" alone
+ * is money, "feed the family" alone is food), else a balance.
+ */
+export function priorityOf(a: Answers): Priority {
+  if (a.priority) return a.priority;
+  const money = a.goals.includes('save money'), food = a.goals.includes('feed the family');
+  return money && !food ? 'money' : food && !money ? 'food' : 'both';
 }

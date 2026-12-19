@@ -12,7 +12,7 @@ import type { Planting } from './plantings';
 import type { PlantRecord } from './schema';
 import { seasonsAhead } from './seasonPlan';
 import type { Climate } from './types';
-import { type Chosen, type Goal, chooseForSpace } from './choose';
+import { BALANCED, type Chosen, type Goal, chooseForSpace } from './choose';
 import type { Prices } from './value';
 import type { Where } from './whatYouNeed';
 
@@ -62,6 +62,8 @@ export interface GrowingSummary {
   picture: FamilyPicture;
   /** What was chosen for the space, best first, and what was left out and why. */
   chosen: Chosen;
+  /** The goal it was chosen for. */
+  goal: Goal;
   foods: SummaryFood[];
   /** Share of the vegetables, and of the fruit, the family eats (bought foods included) that the plan covers. */
   veg: { low: number; typical: number; high: number };
@@ -103,7 +105,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     return { id: f.id, needKg: f.needKg, grownKg, coveredKg: f.covered.typical, verdict: verdictOf(f.covered.typical, f.needKg), noFigure: !records[f.id]?.yield };
   }).sort((a, b) => b.coveredKg - a.coveredKg || b.needKg - a.needKg);
   return {
-    selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, foods,
+    selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, goal: input.goal ?? BALANCED, foods,
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
     weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),

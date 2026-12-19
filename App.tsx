@@ -13,7 +13,8 @@ import { MODEL_DATA } from './src/data/consumption';
 import { SOURCES } from './src/data/sources';
 import learnJson from './src/data/learn.json';
 import tipsJson from './src/data/tips.json';
-import { type Answers, readAnswers, householdFor } from './src/domain/answers';
+import { type Answers, readAnswers, householdFor, priorityOf } from './src/domain/answers';
+import { GOAL } from './src/domain/choose';
 import { type Want, autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
 import { checkPlanting } from './src/domain/checks';
@@ -610,7 +611,7 @@ export default function App() {
   const summaryOpen = plan.view === 'summary';
   const summary = useMemo(() => (summaryOpen && climate && current && plantingAreas.length ? growingSummary({
     estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
-    today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {},
+    today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)],
   }) : null), [summaryOpen, climate, current, plantingAreas.length, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices]);
   if (fontsLoaded && ready && firebaseReady && !user) {
     return <View style={{ flex: 1, backgroundColor: T.paper }}><StatusBar style="dark" /><SignInScreen notice={deletedNotice} /></View>;
@@ -707,6 +708,7 @@ export default function App() {
       break;
     case 'summary':
       screen = <GrowingSummary summary={summary} nameOf={id => recordsById[id]?.identity.names.au ?? id} beginner={answers.experience === 'none'}
+        priority={priorityOf(answers)} onPriority={priority => setAnswers({ priority })}
         about={`${plantingAreas.length} ${plantingAreas.length === 1 ? 'place' : 'places'} to plant, about ${m2 < 10 ? m2.toFixed(1) : Math.round(m2)} m², for ${people} ${people === 1 ? 'person' : 'people'}${plan.postcode ? ` in ${plan.postcode}` : ''}`}
         onBack={() => go(steps.complete ? 'family' : 'doors')} backLabel={steps.complete ? 'Feed my family' : undefined} onEat={() => go('settings')} onGarden={() => go(current ? 'map' : 'gardens')} onPlan={planFromSummary} />;
       break;

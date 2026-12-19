@@ -50,7 +50,8 @@ One journey, four steps, shown as a checklist that stays in view until it's done
 - **It shows:** four headline figures (share of the vegetables you eat, weeks with something to pick, about what it's worth a year at shop prices, how many kinds in how much space); the year chart from Feed my family; what would be grown, best use of the space first, with how many at a time, kg and dollars a year; and what was left out, by reason (no room, needs a tree spot, needs the ground, doesn't grow here).
 - **They can change things from here:** "Change what we eat" and "Change the garden"; the page works itself out again on return.
 - **Tuned 19 Dec 2026, after the first runs:** foods that are cheap to buy (under A$5 a kg: potatoes, onions, carrots, pumpkin) wait until every dearer food has had its turn, whenever the goal leans to money; a first-year gardener is planned on the low yield; counts say "patches" where a crop is sown several to a square. The summary stays reachable from Feed my family once a plan exists.
-- **Not built yet:** the goal (save the most, feed us, a bit of everything: the chooser takes one, set to lean to money, 0.7 to 0.3, until it's a question), time a week, and pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
+- **What matters most** (built 19 Dec 2026, Alana's call): a new question, "Save the most money", "Grow the most food" or "A balance of both", in the welcome (after the goals), in Settings, and as a switch at the top of the summary, which works itself out again when it's changed. Money weighs shop value 0.8 to kilos 0.2 and makes cheap foods wait; food is the reverse, with nothing held back; a balance is 0.5 each, with nothing held back. Until a person chooses, it is read from their goals: "save money" alone is money, "feed the family" alone is food, otherwise a balance. Stored as `answers.priority`.
+- **Not built yet:** time a week, and pins. The dry run doesn't use the sun map, so a shaded bed is planned as if sunny.
 - **Open (answered by building it):** "the growing summary graph we already have" was read as the Feed my family year chart.
 
 ### Step 4. Plan it for me (built 19 Dec 2026, on today's placing engine)
@@ -77,6 +78,6 @@ Each step ships by itself and leaves the app working.
 - The foods list is longer to fill than a tick list. Defaults, 0 for "don't eat" and "more" keep it short for people who don't care; it is the one place where extra effort makes the whole plan better.
 - An earlier decision not to ask amounts (the consumption model, 12 Dec) is reversed for vegetables, fruit and herbs. It stands for meat, bread and pasta: still not asked.
 - Totals now fall when foods are set to 0, since nothing moves to other foods. That is what the person told us; the running total makes it visible.
-- Firestore: nothing new. `answers` is at its cap of 20 keys, so any later question needs the cap raised in `firestore.rules`.
+- Firestore: `answers` was at its cap of 20 keys, so "what matters most" raised the cap to 30 in `firestore.rules` (and the emulator's copy). **The live rules must be published before the web app is deployed** (`npm run rules:publish`, after this is merged), or saving answers fails for anyone who has answered everything.
 - Four buttons become one, so their tests and docs move with them.
 - Phones get the checklist and steps 1 and 3; step 2's quick start works there, drawing stays big-screen (ADR 0013).

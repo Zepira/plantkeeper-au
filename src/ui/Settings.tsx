@@ -8,7 +8,7 @@ import { type Prices, pricePerKg, roughly, setPrice } from '../domain/value';
 import { FamilyYear, type FamilyYearProps } from './FamilyYear';
 import { Button, Card, Chip, Page } from './kit';
 import {
-  AutoPlanQ, EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
+  AutoPlanQ, EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, PriorityQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
 } from './questions';
 import { Confirm } from './Loading';
 import { F, T, text } from './theme';
@@ -43,6 +43,7 @@ export function Settings(props: {
       <Text style={text.muted}>Change anything here, then save: your plan and your family's year are worked out again when you do.</Text>
       <Section id="postcode"><PostcodeQ postcode={props.postcode} setPostcode={props.setPostcode} place={props.place} /></Section>
       <Section id="goals"><GoalsQ {...q} /></Section>
+      <Section id="priority"><PriorityQ {...q} /></Section>
       <Section id="experience"><ExperienceQ {...q} /></Section>
       <Section id="space"><SpaceQ {...q} /></Section>
       <Section id="time"><TimeQ {...q} /></Section>

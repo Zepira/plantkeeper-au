@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_ANSWERS, eatsIt, householdFor, readAnswers } from '../answers';
+import { DEFAULT_ANSWERS, eatsIt, priorityOf, householdFor, readAnswers } from '../answers';
 
 describe('answers', () => {
   it('skipping everything gives sensible defaults', () => {
@@ -36,5 +36,14 @@ describe('how we keep food', () => {
     expect([eatsIt(now, 'tomato'), eatsIt(now, 'lettuce'), eatsIt(now, 'pumpkin')]).toEqual([true, false, true]);
     const old = readAnswers({ foods: { tomato: 'some' }, dislikes: { lettuce: true } });
     expect([eatsIt(old, 'tomato'), eatsIt(old, 'lettuce'), eatsIt(old, 'pumpkin')]).toEqual([true, false, false]);
+  });
+  it('reads what matters most from their choice, or from their goals until they choose', () => {
+    expect(priorityOf(readAnswers({}))).toBe('both');
+    expect(priorityOf(readAnswers({ goals: ['save money'] }))).toBe('money');
+    expect(priorityOf(readAnswers({ goals: ['feed the family', 'kids'] }))).toBe('food');
+    expect(priorityOf(readAnswers({ goals: ['save money', 'feed the family'] }))).toBe('both');
+    expect(priorityOf(readAnswers({ goals: ['save money'], priority: 'food' }))).toBe('food');
+    expect('priority' in DEFAULT_ANSWERS).toBe(false);
+    expect(readAnswers({ priority: 'cheapest' }).priority).toBeUndefined();
   });
 });

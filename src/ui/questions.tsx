@@ -3,7 +3,7 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { MapPin, Plus, Trash } from 'phosphor-react-native';
 
 import {
-  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Answers, COOL_SPOT, DIET, EATING, EXPERIENCE, FREEZER, FRIDGE, GOALS, LOOKS, PETS, PUT_BY, SPACE, STARCHES, TIME,
+  AGE_BANDS, APPETITE, AWAY, type AgeBand, type Answers, PRIORITY, type Priority, priorityOf, COOL_SPOT, DIET, EATING, EXPERIENCE, FREEZER, FRIDGE, GOALS, LOOKS, PETS, PUT_BY, SPACE, STARCHES, TIME,
 } from '../domain/answers';
 import {
   type EatPer, type EatUnit, amountFromKg, amountsFromTicks, estimateConsumption, foodDefaults, foodUnits, kgFromAmount, niceAmount, unitFor,
@@ -20,10 +20,11 @@ import { F, T, text } from './theme';
 
 export interface QProps { answers: Answers; set: (patch: Partial<Answers>) => void }
 
-export type QuestionId = 'postcode' | 'goals' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'keeping' | 'safety';
+export type QuestionId = 'postcode' | 'goals' | 'priority' | 'experience' | 'space' | 'time' | 'foods' | 'household' | 'keeping' | 'safety';
 export const QUESTIONS: { id: QuestionId; title: string; why?: string }[] = [
   { id: 'postcode', title: 'Where is your garden?', why: 'Your postcode sets the planting dates: we use its own climate, not a zone.' },
   { id: 'goals', title: 'What do you want from your garden?', why: 'Pick any.' },
+  { id: 'priority', title: 'What matters most?', why: 'A garden can\'t grow everything. When space is short, this decides what gets it.' },
   { id: 'experience', title: 'Have you grown food before?' },
   { id: 'space', title: 'How much space do you have?' },
   { id: 'time', title: 'How much time a week?' },
@@ -75,6 +76,18 @@ export function PostcodeQ({ postcode, setPostcode, place }: { postcode: string; 
 
 export function GoalsQ({ answers, set }: QProps) {
   return <View style={{ gap: 10 }}>{GOALS.map(g => <Choice key={g} multi label={GOAL_WORD[g]} on={answers.goals.includes(g)} onPress={() => set({ goals: toggle(answers.goals, g) })} />)}</View>;
+}
+
+export const PRIORITY_WORD: Record<Priority, [string, string]> = {
+  money: ['Save the most money', 'Herbs, salad leaves, tomatoes and berries first: what costs most in a shop. Potatoes, onions and carrots only if there\'s room.'],
+  food: ['Grow the most food', 'The most kilos for the space: potatoes, carrots, pumpkin and other fillers alongside the rest.'],
+  both: ['A balance of both', 'Some of each: weighed by what it saves and by how much it gives.'],
+};
+
+/** What the plan is chosen for when space is short. Shows what their goals imply until they choose. */
+export function PriorityQ({ answers, set }: QProps) {
+  const now = priorityOf(answers);
+  return <View style={{ gap: 10 }}>{PRIORITY.map(p => <Choice key={p} label={PRIORITY_WORD[p][0]} hint={PRIORITY_WORD[p][1]} on={now === p} onPress={() => set({ priority: p })} />)}</View>;
 }
 
 export function ExperienceQ({ answers, set }: QProps) {

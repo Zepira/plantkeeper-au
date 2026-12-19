@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { CHEAP_AUD, FILL, chooseForSpace, roundsOf } from '../choose';
+import { CHEAP_AUD, FILL, GOAL, chooseForSpace, roundsOf } from '../choose';
 import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
@@ -47,23 +47,36 @@ describe('what to grow in this space', () => {
     expect(big.selected.length).toBeGreaterThan(small.selected.length);
     expect(big.growM2).toBeGreaterThan(small.growM2);
   });
-  it('leaves what is cheap to buy until the dearer foods have had their turn (R5)', () => {
+  it('for "save the most money", leaves what is cheap to buy until the dearer foods have had their turn (R5)', () => {
     const cheap = (id: string) => { const p = pricePerKg(records[id]); return !!p && (p.low + p.high) / 2 < CHEAP_AUD; };
     expect(['potato', 'onion', 'carrot', 'pumpkin'].every(cheap)).toBe(true);
     // Two beds for four people: none of them gets in.
-    expect(small.selected.filter(cheap)).toEqual([]);
-    expect(small.left.filter(l => l.why === 'no room').map(l => l.plantId)).toEqual(expect.arrayContaining(['potato', 'onion', 'carrot']));
+    const tight = choose(beds(2), { goal: GOAL.money });
+    expect(tight.selected.filter(cheap)).toEqual([]);
+    expect(tight.left.filter(l => l.why === 'no room').map(l => l.plantId)).toEqual(expect.arrayContaining(['potato', 'onion', 'carrot']));
+    expect(tight.selected).toEqual(expect.arrayContaining(['tomato', 'lettuce', 'chives']));
     // With plenty of room they come in, after every dearer food.
-    const roomy = choose(beds(12));
+    const roomy = choose(beds(12), { goal: GOAL.money });
     const firstCheap = roomy.selected.findIndex(cheap);
     expect(firstCheap).toBeGreaterThan(-1);
     expect(roomy.selected.slice(firstCheap).filter(id => roomy.choices.find(c => c.plantId === id)!.usefulKg > 0).every(cheap)).toBe(true);
     expect(roomy.choices.filter(c => c.cheap).map(c => c.plantId)).toEqual(expect.arrayContaining(['potato', 'carrot']));
-    // "Most food" doesn't make them wait: potatoes are in the small garden.
-    expect(choose(beds(2), { goal: { money: 0, food: 1 } }).selected).toContain('potato');
+  });
+  it('for "grow the most food", the fillers are in the small garden and it gives more kilos; a balance sits between', () => {
+    const money = choose(beds(2), { goal: GOAL.money }), food = choose(beds(2), { goal: GOAL.food }), both = choose(beds(2), { goal: GOAL.both });
+    expect(food.selected).toEqual(expect.arrayContaining(['potato', 'carrot']));
+    expect(food.choices.every(c => !c.cheap)).toBe(true);
+    expect(both.choices.every(c => !c.cheap)).toBe(true); // nothing waits in a balance: it is weighed, not held back
+    const kg = (g: typeof money) => g.choices.reduce((n, c) => n + c.usefulKg, 0), worth = (g: typeof money) => g.choices.reduce((n, c) => n + (c.aud ?? 0), 0);
+    expect(kg(food)).toBeGreaterThan(kg(money));
+    expect(worth(money)).toBeGreaterThan(worth(food));
+    expect(kg(both)).toBeGreaterThanOrEqual(kg(money));
+    expect(worth(both)).toBeGreaterThanOrEqual(worth(food));
+    // With no goal given, it is the balance.
+    expect(choose(beds(2))).toEqual(both);
   });
   it('says which are counted in patches', () => {
-    const roomy = choose(beds(12));
+    const roomy = choose(beds(12), { goal: GOAL.food });
     expect(roomy.choices.find(c => c.plantId === 'carrot')!.patch).toBe(true);
     expect(roomy.choices.find(c => c.plantId === 'tomato')!.patch).toBe(false);
   });

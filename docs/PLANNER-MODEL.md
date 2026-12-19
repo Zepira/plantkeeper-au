@@ -174,4 +174,5 @@ _Superseded in part on 19 Dec 2026: the journey comes first, on today's engine, 
 4. **The planner never changes a plan without being asked.**
 5. **Fruit trees and hens:** cards first, outside the score.
 6. **Phones** wait until the desktop planner is good enough.
-7. **The journey is reworked** into four guided steps: what we eat (amounts, with defaults filled in) → draw the garden → see the growing summary → "Plan it for me". See the ADR for the guided flow in `docs/adr/`.
+7. **The goal is the person's choice** (19 Dec 2026): save the most money, grow the most food, or a balance; asked in the welcome, Settings and on the summary. "Something fresh every week" from §3 is not a choice yet.
+8. **The journey is reworked** into four guided steps: what we eat (amounts, with defaults filled in) → draw the garden → see the growing summary → "Plan it for me". See the ADR for the guided flow in `docs/adr/`.
