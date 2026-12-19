@@ -1,0 +1,135 @@
+{
+  "kind": "bulb",
+  "name": "Bulbs",
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "While it grows and flowers, give a liquid feed high in potassium.",
+      "why": "Builds up the bulb for next year.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "As each flower fades, snap it off just behind the swelling seed head and leave the green stalk.",
+      "why": "Stops it making seed; the stalk still feeds the bulb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Once the leaves have fully yellowed and withered, cut or pull them off. Never while they're green.",
+      "why": "Green leaves are feeding next year's flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "early",
+        "fromYear": 4
+      },
+      "howTo": "Only when a crowded clump flowers less: lift the bulbs while they're fully dormant, separate them and replant.",
+      "why": "Crowded bulbs flower less; most can stay put for years.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snap off faded flowers, leaving the green stalk."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "howFar": "to the ground",
+      "why": "Only once the leaves have yellowed and withered."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from the small bulbs that form beside the old one."
+    },
+    "dont": [
+      {
+        "what": "Don't cut the leaves off while they're green.",
+        "why": "They feed next year's flowers."
+      },
+      {
+        "what": "Don't plant bulbs in wet soil.",
+        "why": "They rot."
+      },
+      {
+        "what": "Don't plant them too deep.",
+        "why": "About twice as deep as the bulb is wide is plenty."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "deciduous": true,
+    "heightCm": [
+      20,
+      80
+    ],
+    "spreadCm": [
+      10,
+      30
+    ],
+    "spacingCm": 15,
+    "rootDepthCm": 20,
+    "sun": "full",
+    "water": "low",
+    "frost": "half-hardy",
+    "start": "bulb"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=129",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/bulb-basics/102332132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/daffodils/9429142",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/propagation/techniques",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. One date for deadheading and cutting back suits spring bulbs; summer bulbs are later (the job text says \"as each flower fades\" and \"once the leaves have yellowed\"). Sizes are Claude's guesses."
+  }
+}

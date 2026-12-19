@@ -1,0 +1,466 @@
+{
+  "id": "chrysanthemum",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Chrysanthemum",
+      "aliases": [
+        "Mum",
+        "Garden mum",
+        "Mother's Day chrysanthemum",
+        "Florist's chrysanthemum",
+        "Chrysanthemum × morifolium"
+      ]
+    },
+    "latin": "Chrysanthemum × morifolium",
+    "family": "Asteraceae",
+    "kind": "perennial",
+    "colour": "#E8A33A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      6
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Potted gift plants are kept small with growth regulators and grow taller once planted out."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Young shoots from the base of the clump in spring root easily."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Pull crowded clumps apart when they're dormant or as growth starts."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2.0,
+    "heightCm": [
+      30,
+      90
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "pinch out",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "When young shoots are about 20 cm tall, nip out the growing tips, and keep pinching the side shoots until about mid summer.",
+      "why": "Makes a bushy plant with many more flowers; pinching later than mid summer cuts off the flower buds.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Push in stakes or a ring support for tall kinds before they flop.",
+      "why": "The heavy flower heads bend the stems over.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snip faded flowers back to the next bud or leaf.",
+      "why": "Keeps it tidy and brings on the buds still to open.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "When flowering finishes, cut all the stems down to about 20 cm (lower is fine). Leave the roots in the ground.",
+      "why": "New shoots come up from the base in spring; the old stems won't flower again.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Take 5 to 8 cm shoots from the outside of the clump, cut just below a leaf joint, strip the lower leaves and strike them in a pot of coarse sand or sandy mix. Use only healthy shoots.",
+      "why": "Young plants from cuttings flower better and are cleaner than an old clump.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "softwood"
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Lift the clump as growth starts, pull it apart and replant the young outer pieces; throw away the woody middle.",
+      "why": "Old clumps get crowded and the flowers get smaller.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Mulch with compost; feed pots with a liquid feed, then a high-potash one as buds form.",
+      "why": "Strong stems and more flowers.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Snipping faded flowers keeps it tidy and helps later buds open."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Cut it right down, to about 20 cm, after it finishes flowering; it regrows from the base in spring.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Spring shoots from the base root easily and make better plants than an old clump."
+    },
+    "dont": [
+      {
+        "what": "Don't throw out a Mother's Day pot after it flowers.",
+        "why": "Cut it back and plant it in the garden; it regrows and grows bigger."
+      },
+      {
+        "what": "Don't keep pinching after mid summer.",
+        "why": "You'll cut off the flower buds."
+      },
+      {
+        "what": "Don't wet the leaves.",
+        "why": "Wet leaves spread white rust and other fungal diseases."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (pets: vomiting, drooling, diarrhoea)",
+      "leaves (skin rash)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Can cause a mild rash or stomach upset; wear gloves if your skin is sensitive."
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy and long-lived in sun; just cut it back after flowering and pinch it in spring.",
+    "mistakes": [
+      "Leaving the dead stems on.",
+      "Never pinching, so it gets tall and floppy.",
+      "Leaving it in a crowded clump for years."
+    ],
+    "firstYear": "Plant your gift mum in full sun, cut it down after flowering, pinch the new shoots in spring, and take a few cuttings."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#3F5E36"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E8A33A",
+        "#F7D33C",
+        "#B44A8C",
+        "#F5F0E6",
+        "#A6462B"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "White rust",
+      "kind": "disease",
+      "signs": "Pale pits on top of the leaves with buff to white pustules underneath.",
+      "fix": "Pick off and bin affected leaves; bin badly affected plants.",
+      "prevent": "Keep water off the leaves and start from clean cuttings."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small soft insects on shoot tips and buds.",
+      "fix": "Hose them off or squash them."
+    },
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery coating on leaves, worst in dry weather.",
+      "fix": "Pick off the worst leaves.",
+      "prevent": "Give plants room for air and water the soil in dry spells."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/chrysanthemum/9441300",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chrysanthemum",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/chrysanthemum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/chrysanthemum/9441300",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/chrysanthemum-care/9427000",
+          "checked": "2026-12-19",
+          "note": "Dividing clumps and striking cuttings."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/chrysanthemum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/chrysanthemum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/chrysanthemum/9441300",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/chrysanthemum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/chrysanthemum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/chrysanthemum/9441300",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/chrysanthemum-care/9427000",
+          "checked": "2026-12-19",
+          "note": "Dividing clumps and striking cuttings."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chrysanthemum",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/chrysanthemum/9441300",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/chrysanthemum/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Cut-back height is RHS's (about 20 cm); some Australian garden pages say cut to a few centimetres, so 'to the ground' is used loosely. ABC gives half-hardened summer cuttings as well as division; RHS gives basal shoots in spring (used here). The 'stop pinching after mid summer' rule is Claude's reading of NC State (last cut back in late summer) and RHS. Mother's Day pots grow bigger in the ground (ABC). Lifespan, root depth, pot size, salt, wind, climate rules and the divide, feed and staking timing are Claude's estimates."
+  }
+}

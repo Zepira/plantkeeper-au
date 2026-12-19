@@ -1,0 +1,420 @@
+{
+  "id": "photinia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Photinia",
+      "aliases": [
+        "Photinia 'Red Robin'",
+        "Red Robin",
+        "Red-tip photinia",
+        "Photinia × fraseri",
+        "Christmas berry"
+      ]
+    },
+    "latin": "Photinia × fraseri 'Red Robin'",
+    "family": "Rosaceae",
+    "kind": "shrub",
+    "colour": "#B3262A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant young hedge plants rather than big advanced ones: they settle in better."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Soft shoots in early summer or half-firm ones later in summer."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 80,
+      "betweenRows": 100
+    },
+    "squares": 9.0,
+    "heightCm": [
+      200,
+      600
+    ],
+    "spreadCm": [
+      150,
+      400
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 45
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      5.5,
+      8.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 34,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Trim the hedge once the spring flowers fade, cutting the new shoots back to just above a leaf. Secateurs leave neater leaves than a hedge trimmer.",
+      "why": "Each trim brings a new flush of bright red leaves and keeps the hedge dense.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Give it a second, lighter trim to keep the shape. Stop by late summer.",
+      "why": "Two or three trims a year keep a 30 cm-a-year grower in check; late regrowth gets damaged by cold.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 10 to 15 cm pieces of this year's half-firm shoots, strip the lower leaves, dip in rooting hormone and root them in damp mix in bright shade.",
+      "why": "Cuttings come true to Red Robin.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch along the hedge and rake up fallen spotted leaves.",
+      "why": "Keeps roots moist and cuts down leaf spot.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Hedge trimming takes the flowers off; many people find their smell unpleasant anyway."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Trim two or three times in the warm months, starting after the spring flowers, for dense red growth."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Half-firm shoots root in summer."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it too close or wet the leaves.",
+        "why": "It is very prone to leaf spot; give air between plants and water the soil, not the leaves."
+      },
+      {
+        "what": "Don't keep trimming into autumn.",
+        "why": "Late soft growth gets cold damage and leaf spot."
+      },
+      {
+        "what": "Don't plant a big advanced plant if you can avoid it.",
+        "why": "Large plants take longer to settle and get leaf spot more."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "windbreak"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "berries (eaten)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "The berries aren't edible."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Fast, tough hedge with red new growth, but prone to leaf spot.",
+    "mistakes": [
+      "Planting too densely, which brings leaf spot.",
+      "Letting it get away: it grows fast."
+    ],
+    "firstYear": "Plant young plants about 80 cm apart in sun, water well, and pinch the tips to make it bushy."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#2F4A2A",
+        "#B3262A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2EEDC"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "mid",
+      "showy": false
+    },
+    "fruitDisplay": {
+      "colour": "#A6262A",
+      "seasons": [
+        "autumn"
+      ]
+    },
+    "clippable": true,
+    "yearsToMature": [
+      5,
+      15
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Leaf spot",
+      "kind": "disease",
+      "signs": "Small red spots on new leaves, becoming maroon or grey-brown blotches; leaves drop.",
+      "fix": "Rake up and bin fallen leaves and prune out the worst shoots.",
+      "prevent": "Space plants for air, keep water off the leaves, and plant young plants in a warm, sheltered spot."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/photinia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/photinia-red-tip/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/photinia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/photinia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/spring-pruning/10307688",
+          "checked": "2026-12-19",
+          "note": "Prune after spring flowering."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/photinia-red-tip/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19",
+          "note": "Fruit not to be eaten."
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/94829/photinia-x-fraseri-red-robin/details",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/photinia-red-tip/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/photinia/growing-guide",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Sources conflict on pruning: RHS and Gardening Australia trim in the growing season, after spring flowering; Clemson (US) says prune only in winter because new growth is what leaf spot attacks, and doesn't recommend red-tip photinia for hedges at all. The growing-season trims were kept as the common Australian practice. RHS gives 4 to 8 m unpruned; NCSU 3 to 6 m; Clemson 3 to 4.5 m: the height range here is a clipped-to-free-growing estimate. Hedge spacing, lifespan, root depth, pot size, pH, climate rules and cutting length are Claude's estimates. Pets: not on the ASPCA lists. Not checked for weed status."
+  }
+}

@@ -5,11 +5,13 @@
  *                           and src/data/tips.json (data/tips/*.md), and src/data/learn.json (data/learn/course and
  *                           data/learn/how, checked by checkLearn)
  *   npm run plants:report   check, then write docs/DATA-COVERAGE.md
+ * General care by kind (data/general-care/*.json, ADR 0017) is checked with the plants and built to
+ * src/data/generalCare.json.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { checkCatalogue, coverage, coverageMarkdown, type PlantFile, type RegistrySource } from '../src/domain/catalogueCheck';
+import { checkCatalogue, checkGeneralCare, coverage, coverageMarkdown, type PlantFile, type RegistrySource } from '../src/domain/catalogueCheck';
 import { checkLearn, type LearnDoc, parseLearnDoc } from '../src/domain/learn';
 import { parseTip } from '../src/domain/tips';
 
@@ -28,6 +30,15 @@ const registry = (JSON.parse(fs.readFileSync(path.join(root, 'data', 'sources.js
 const mode = process.argv[2] ?? 'check';
 const { records, problems } = checkCatalogue(files, registry);
 
+const gDir = path.join(root, 'data', 'general-care');
+const gFiles: PlantFile[] = (fs.existsSync(gDir) ? fs.readdirSync(gDir) : []).filter(f => f.endsWith('.json')).sort().map(f => {
+  const file = `data/general-care/${f}`;
+  try { return { file, json: JSON.parse(fs.readFileSync(path.join(gDir, f), 'utf8')) }; }
+  catch (e) { return { file, json: { error: `not valid JSON: ${(e as Error).message}` } }; }
+});
+const { general, problems: gProblems } = checkGeneralCare(gFiles, registry);
+problems.push(...gProblems);
+
 // Learn (M4): the course and the job how-tos. A lesson's id drops its order prefix (01-start-small -> start-small).
 const learnDocs: LearnDoc[] = [];
 for (const [sub, type] of [['course', 'lesson'], ['how', 'how-to']] as const) {
@@ -44,7 +55,7 @@ if (problems.length) {
   console.error(`\n${problems.length} problem${problems.length === 1 ? '' : 's'} in ${files.length} plant files`);
   process.exit(1);
 }
-console.log(`plants: ${records.length} records pass; learn: ${learnDocs.length} lessons and how-tos pass`);
+console.log(`plants: ${records.length} records pass; general care: ${general.length} kinds; learn: ${learnDocs.length} lessons and how-tos pass`);
 
 if (mode === 'build') {
   const out = path.join(root, 'src', 'data', 'catalogue.json');
@@ -58,6 +69,8 @@ if (mode === 'build') {
   fs.writeFileSync(path.join(root, 'src', 'data', 'tips.json'), `${JSON.stringify(tips, null, 1)}\n`);
   console.log(`wrote src/data/tips.json (${tips.length} tips)`);
   fs.writeFileSync(path.join(root, 'src', 'data', 'learn.json'), `${JSON.stringify(learnDocs)}\n`);
+  fs.writeFileSync(path.join(root, 'src', 'data', 'generalCare.json'), `${JSON.stringify(general.slice().sort((a, b) => a.kind.localeCompare(b.kind)))}\n`);
+  console.log(`wrote src/data/generalCare.json (${general.length} kinds)`);
   console.log(`wrote src/data/learn.json (${learnDocs.length} lessons and how-tos)`);
 }
 if (mode === 'report') {

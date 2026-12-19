@@ -44,6 +44,9 @@ Another session is building the big-screen planner (Grow, ADR 0013). This work i
 - **While it flowers:** `{ every, unit, during: 'flowering' }` repeats a job through each year's flowering (deadheading carnations, lilies, callas).
 - **Care at a glance says "now"** for a job that fell due in the last four weeks, so a window that has just opened (hydrangea cuttings in early summer) reads as now rather than next year. An established plant is three years in, or younger when its lifespan is short.
 - **"While growing" for ornamentals** is spring to the end of autumn each year, not all year.
+- **General care by kind:** `data/general-care/<kind>.json`, one per ornamental kind (care, glance, safe defaults, sources), checked by plants:check and built to `src/data/generalCare.json`. It is not a catalogue record. `makeGeneralPlant()` turns a plant the catalogue doesn't have into one of the person's own plants (`own-…`) cared for by its kind, labelled "general care for <kind>s, not for this plant", every group low confidence and unverified. Timing by flowering isn't allowed there (a kind has no flowering seasons).
+- **A perennial ornamental runs to the longer end of its lifespan** (food perennials still use the shorter): a tulip that lasts 1 to 4 years isn't pulled out after one. A plant that flowers in all four seasons flowers all year (no empty flowering window).
+- **60 more records** (19 Dec 2026): 24 natives, plus common shrubs, climbers, bulbs, perennials, succulents and trees, drafted in six parallel batches from Gardening Australia, ANPSA, APS NSW, ANBG, Plant Selector+, RHS, US extension pages and ASPCA. Weed status for agapanthus, pink jasmine, viburnum, freesia, alstroemeria, aloe and jacaranda.
 
 ## Consequences
 
@@ -51,5 +54,5 @@ Another session is building the big-screen planner (Grow, ADR 0013). This work i
 - `RECORDS` (food only) stays for the planner, the summary and Feed my family; care screens use `ALL_RECORDS`. Screens that assume a harvest must not be reached from an ornamental.
 - Schema v4 (G2): new care kinds, yearly timing tied to flowering, size gates, care at a glance, "don't" advice, and variants where care differs (mophead vs panicle hydrangea). v3 records keep validating. The bed planner vendors a pinned commit, so it picks this up when it chooses to.
 - More records to verify. Each new record is labelled unverified in the app until Alana checks it.
-- Calla lily (Zantedeschia aethiopica) is, as far as Claude knows, a declared or environmental weed in parts of WA, SA and Victoria (to check against each state's list in G3); its record must say so, and the app should not suggest planting it there.
+- The white arum lily (Zantedeschia aethiopica) is recorded as declared in WA and SA and an environmental weed in Victoria, NSW and Tasmania (G3; WA's list still to confirm); the app should not suggest planting it there.
 - The phone Grow and the big-screen planner don't change in this work, so the two sessions' files overlap little; shared files (`care.ts`, `today.ts`, `schema.ts`) are merged with care.

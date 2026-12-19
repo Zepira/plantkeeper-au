@@ -1,0 +1,411 @@
+{
+  "id": "tea-tree",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Tea tree",
+      "aliases": [
+        "Leptospermum",
+        "Manuka",
+        "Leptospermum scoparium",
+        "Leptospermum 'Copper Glow'"
+      ]
+    },
+    "latin": "Leptospermum",
+    "family": "Myrtaceae",
+    "kind": "shrub",
+    "colour": "#E7A1B5"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Easy; garden cultivars only come true from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 16.0,
+    "heightCm": [
+      150,
+      300
+    ],
+    "spreadCm": [
+      150,
+      250
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 35,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply about once a week for its first summer, then only in long dry spells.",
+      "why": "Deep, occasional water builds tough roots; too much rots them.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Straight after flowering, tip prune all over, cutting only into leafy stems.",
+      "why": "Keeps it vigorous and stops it going woody.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Look for webbing caterpillar nests (brown webbed clumps of leaves) and scale with black sooty mould. Cut out webbing by hand; spray white oil on scale while the young are moving.",
+      "why": "Webbing caterpillar can strip and kill small plants.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take semi-hardwood cuttings of this season's growth, strip the lower leaves and root them in free-draining mix with gentle warmth.",
+      "why": "Garden kinds come true only from cuttings, and they strike easily.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "No need: the tip prune after flowering takes the spent flowers."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Old tea trees often don't reshoot from bare wood; keep to light pruning."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Tip prune right after flowering, every year, to keep it bushy."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Cuttings strike easily, and they're the only way to keep a named kind."
+    },
+    "dont": [
+      {
+        "what": "Don't cut an old plant hard into bare wood.",
+        "why": "It may not come back."
+      },
+      {
+        "what": "Don't plant coastal tea tree (L. laevigatum) outside its home range on the south-east coast.",
+        "why": "It's an invasive weed in Western Australia and South Australia; choose a garden kind instead."
+      },
+      {
+        "what": "Don't ignore webbed clumps of leaves.",
+        "why": "Webbing caterpillar can strip a small plant."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor",
+      "beneficial-insect habitat"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "weed": {
+      "declared": [],
+      "environmental": [],
+      "note": "Garden tea trees (L. scoparium and L. polygalifolium kinds such as 'Copper Glow') aren't listed as weeds. Coastal tea tree (L. laevigatum) is: alien to WA and invading coastal bushland there, and declared in parts of SA."
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Hardy, pretty flowering shrub; just prune lightly after flowering.",
+    "mistakes": [
+      "Hard pruning an old plant.",
+      "Missing webbing caterpillar early."
+    ],
+    "firstYear": "Plant in sun in free-draining soil, water through its first summer, and tip prune when it finishes flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#3F5B3A",
+        "#8A5A3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F5F3EE",
+        "#E7A1B5",
+        "#B8283C"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      5
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Webbing caterpillar",
+      "kind": "pest",
+      "signs": "Brown, webbed-together clumps of leaves and droppings, often near the stem.",
+      "fix": "Cut out and bin the webbed clumps by hand; contact sprays don't reach inside.",
+      "prevent": "Check plants every few weeks in the warm months."
+    },
+    {
+      "name": "Scale and sooty mould",
+      "kind": "pest",
+      "signs": "Small bumps on stems, with black sooty mould on the leaves.",
+      "fix": "Spray white oil in early spring while the young scale are moving."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/leptospermum/cultivation.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/leptospermum/cultivation.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/leptospermum/cultivation.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/leptospermum/cultivation.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/leptospermum/cultivation.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/leptospermum/cultivation.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/5850",
+          "checked": "2026-12-19",
+          "note": "L. laevigatum: alien to WA, with weed management notes."
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/leptospermum-copper-glow/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/9978/wd/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "problems": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Covers garden tea trees: L. scoparium cultivars and L. polygalifolium 'Copper Glow' (bronze new growth, white flowers, 3 by 2 m: APS NSW). ANBG and APS NSW both say prune after flowering; neither says whether old wood regrows, so the 'don't cut hard' answer is Claude's, matching Gardening Australia magazine (via PressReader, not citable) and an RHS cultivar page in its shop. Cutting timing: RHS says summer (semi-ripe); the ANBG table says late autumn. Weed: coastal tea tree is alien to WA (FloraBase); SA declares it in some regions (PIRSA page, not citable); Victoria lists it as an environmental weed outside its coastal range (WeedScan/NZ key, not citable). The weed status holds the note only, with no states, so the app doesn't warn about garden kinds. ANBG says some species tolerate poor drainage. Lifespan, spacing, root depth, pot size, salt, climate rules and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

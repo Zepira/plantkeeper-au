@@ -1,0 +1,145 @@
+{
+  "kind": "grass",
+  "name": "Grasses and strappy plants",
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Cut old flower stems out at the base when you tidy the clump.",
+      "why": "Tidier, and no unwanted seedlings.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "Comb or pull dead leaves out of evergreen grasses and strappy plants, leaving the green. A grass that has gone straw-brown can be cut low before its new shoots come. Some natives (kangaroo grass, wallaby grass) are best left alone.",
+      "why": "Old leaves come out easily; green ones and new shoots must stay.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "mid",
+        "fromYear": 3
+      },
+      "howTo": "Split a crowded clump with a sharp spade, trim off dead leaves and replant the pieces.",
+      "why": "Grasses don't grow from cuttings; this is how to get more.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "After watering, spread 5 to 7 cm of mulch, kept clear of the stems.",
+      "why": "Holds moisture in the soil and keeps stems from rotting.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Old flower stems can come out when you tidy."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "Comb out dead leaves; only grasses that go straw-brown are cut low."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Grasses don't root from cuttings: divide the clump instead."
+    },
+    "dont": [
+      {
+        "what": "Don't cut evergreen grasses hard.",
+        "why": "Most don't recover well; take out only the dead leaves."
+      },
+      {
+        "what": "Don't cut into the new shoots in the crown.",
+        "why": "That's this season's growth."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "deciduous": false,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      30,
+      100
+    ],
+    "spacingCm": 50,
+    "rootDepthCm": 30,
+    "sun": "full",
+    "water": "low",
+    "frost": "hardy",
+    "start": "division"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/cutting-back",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/divide-and-conquer/12076100",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-natives/9430616",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-watering-succulents-pruning-native-grasses-tree-ferns/13619082",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-tidy-up/9437508",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/maintaining-natives/9426644",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/propagat.htm",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. Sizes, sun and water defaults are Claude's guesses."
+  }
+}

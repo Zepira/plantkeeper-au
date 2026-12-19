@@ -1,0 +1,382 @@
+{
+  "id": "jade-plant",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Jade plant",
+      "aliases": [
+        "Money tree",
+        "Money plant",
+        "Friendship tree",
+        "Lucky plant",
+        "Crassula ovata",
+        "Crassula argentea"
+      ]
+    },
+    "latin": "Crassula ovata",
+    "family": "Crassulaceae",
+    "kind": "succulent",
+    "colour": "#4E7A3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 3,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Stem tips or single leaves; let them dry for a few days before potting."
+      },
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      }
+    ],
+    "beginnerMethod": "cutting"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 80,
+      "betweenRows": 80
+    },
+    "squares": 6.0,
+    "heightCm": [
+      90,
+      180
+    ],
+    "spreadCm": [
+      60,
+      90
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Cut a stem tip 8 to 15 cm long, or snap off a whole leaf. Strip the lowest leaves from a stem, let the cut dry for four to seven days, then set it in gritty succulent mix and keep it barely damp until it roots.",
+      "why": "Very easy; a dried cut doesn't rot.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Cut leggy or top-heavy stems back to just above a leaf pair to keep it bushy; use the pieces as cuttings.",
+      "why": "Keeps it compact and stops pots tipping over.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when the mix has dried out, then let it drain. Water much less in winter.",
+      "why": "Overwatering rots the roots and makes leaves drop.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "It's happy root-bound; when it gets top-heavy, move it to a heavier, wider pot as new growth starts, and wait a while before watering.",
+      "why": "Stops it tipping over.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "prune": {
+      "answer": "optional",
+      "why": "Only to shape it: trim leggy stems in spring and strike the pieces."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Stem tips and even single leaves root easily once the cut has dried."
+    },
+    "dont": [
+      {
+        "what": "Don't overwater it.",
+        "why": "Root rot and leaf drop follow, especially in winter."
+      },
+      {
+        "what": "Don't spray it with insecticidal soap.",
+        "why": "It can damage jade leaves; wipe mealybugs off with methylated spirits on a cotton bud instead."
+      },
+      {
+        "what": "Don't pot cuttings before the cut end dries.",
+        "why": "A fresh cut rots in damp mix."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves and stems (pets: vomiting, wobbliness)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Almost unkillable in sun with little water; cuttings strike easily.",
+    "mistakes": [
+      "Overwatering.",
+      "Planting cuttings before they've dried.",
+      "Too little light, so it goes leggy."
+    ],
+    "firstYear": "Give it sun and free-draining mix, water only when dry, and strike a few cuttings in late spring."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#4E7A3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F5E6EA",
+        "#E8A9C0"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": false
+    },
+    "yearsToMature": [
+      5,
+      15
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Mealybugs",
+      "kind": "pest",
+      "signs": "White cottony tufts in leaf joints.",
+      "fix": "Dab them off with methylated spirits on a cotton bud."
+    },
+    {
+      "name": "Root rot",
+      "kind": "disease",
+      "signs": "Leaves drop or go soft and the stem base blackens.",
+      "fix": "Cut off a healthy tip as a cutting and start again in dry, gritty mix.",
+      "prevent": "Water only when the mix is dry."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jade-plant",
+          "checked": "2026-12-19",
+          "note": "Listed as Crassula argentea, an older name for C. ovata."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/hort-home-landscape/2015-06-04-propagating-succulents-and-cacti",
+          "checked": "2026-12-19",
+          "note": "Cuttings and offsets."
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "illinois-extension",
+          "url": "https://extension.illinois.edu/blogs/hort-home-landscape/2015-06-04-propagating-succulents-and-cacti",
+          "checked": "2026-12-19",
+          "note": "Cuttings and offsets."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/jade-plant",
+          "checked": "2026-12-19",
+          "note": "Listed as Crassula argentea, an older name for C. ovata."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. No source read gives pruning advice; the light spring shaping prune is Claude's. Flowering: Clemson says winter, NC State says spring; both kept. The cutting method is Illinois Extension's general succulent method. Lifespan, first flowering year, spacing, root depth, pot size, pH, salt, climate rules and the repot interval are Claude's estimates. Weeds of Melbourne records it as an occasional garden escape in Melbourne (not a registry source); Queensland WildNet gives it no pest status. ASPCA lists it (as Crassula argentea) as toxic to dogs, cats and horses."
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "id": "cyclamen",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Cyclamen",
+      "aliases": [
+        "Florist's cyclamen",
+        "Persian cyclamen",
+        "Cyclamen persicum"
+      ]
+    },
+    "latin": "Cyclamen persicum",
+    "family": "Primulaceae",
+    "kind": "bulb",
+    "colour": "#D9467A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Bought in flower in autumn and winter."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Fresh seed, sown in the cooler months; slow and erratic to come up."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 20,
+      "betweenRows": 20
+    },
+    "squares": 1.0,
+    "heightCm": [
+      15,
+      25
+    ],
+    "spreadCm": [
+      15,
+      25
+    ],
+    "rootDepthCm": 15,
+    "pot": {
+      "minDiameterCm": 15,
+      "minDepthCm": 15
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 2,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 24,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Follow each faded flower's stalk down to the base, then twist and pull it off cleanly; take yellow leaves off the same way.",
+      "why": "Keeps it flowering for months and stops grey mould in dead flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Water around the edge of the pot or from below when the mix feels dry, keeping water off the leaves and the top of the tuber.",
+      "why": "A wet tuber rots.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "As the leaves yellow after flowering, water less and less, then stop. Lay the pot on its side in a shady spot and keep the tuber dry until new leaves appear.",
+      "why": "It rests through summer; water then rots it.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "When new leaves start, repot into fresh mix with the top of the tuber at or just above the surface, move it to a cool, bright spot and start watering again.",
+      "why": "Fresh mix for the new season.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Once it's growing again, give a liquid feed every month until it finishes flowering.",
+      "why": "Helps it flower again.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Twist and pull spent flower stalks off at the base, and it flowers for months."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Let the leaves yellow and die back by themselves in summer; only remove dead ones."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It grows from a tuber and doesn't strike from cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't tear flowers off or leave stubs.",
+        "why": "Tearing damages the tuber and stubs rot."
+      },
+      {
+        "what": "Don't water onto the tuber or leaves.",
+        "why": "The tuber rots and grey mould sets in."
+      },
+      {
+        "what": "Don't keep it in a warm, heated room.",
+        "why": "It likes it cool; warmth makes the buds fail."
+      },
+      {
+        "what": "Don't water it while it rests in summer.",
+        "why": "A dormant tuber rots in wet mix."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the tuber most (eaten)",
+      "sap (skin)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "The tuber is poisonous if eaten; keep pots out of reach."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy while it flowers in a cool, bright spot; keeping it for next year takes a dry summer rest.",
+    "mistakes": [
+      "Overwatering, or watering over the tuber.",
+      "Keeping it somewhere warm.",
+      "Throwing it out when it goes dormant."
+    ],
+    "firstYear": "Keep it cool and bright, water from below, twist off spent flowers, then rest it dry in summer and start again when new leaves show."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#2F4A2C",
+        "#A9B5A6"
+      ],
+      "texture": "bold",
+      "variegated": true
+    },
+    "flowers": {
+      "colours": [
+        "#D9467A",
+        "#F5F0E6",
+        "#C2273B",
+        "#B06AB3"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      1
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Grey mould (botrytis)",
+      "kind": "disease",
+      "signs": "Grey fuzz on the centre of the plant, flowers and leaf stalks in cool, humid weather.",
+      "fix": "Twist off affected leaves and flowers and bin them.",
+      "prevent": "Water from below and keep air moving."
+    },
+    {
+      "name": "Tuber rot",
+      "kind": "disease",
+      "signs": "Leaves collapse and the tuber goes soft.",
+      "fix": "Usually fatal; bin it.",
+      "prevent": "Water at the pot's edge or from below, and keep it dry while dormant."
+    },
+    {
+      "name": "Cyclamen mite",
+      "kind": "pest",
+      "signs": "New leaves and flowers are small, twisted and streaked.",
+      "fix": "Bin the plant; the mites are very hard to control."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cyclamen",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cyclamen/9423984",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cyclamen/9423984",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cyclamen/9423984",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cyclamen/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cyclamen/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cyclamen/9423984",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/deadheading-cyclamen/9437900",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cyclamen/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cyclamen",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cyclamen/9423984",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/cyclamen/9423984",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/factsheet/cyclamen/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Recorded as a bulb (it grows from a tuber). Timing of regrowth differs: ABC says it wakes in mid summer, Clemson (US) in early autumn; late summer is used, with the job tied to new leaves showing. The deadhead interval, feeding, sizes, spacing, root depth, pot size, pH and climate rules (growMax from Clemson's note that buds fail in warmth) are Claude's estimates. Leaf marbling is recorded as variegated. ASPCA lists cyclamen as toxic to dogs, cats and horses, the tubers most."
+  }
+}

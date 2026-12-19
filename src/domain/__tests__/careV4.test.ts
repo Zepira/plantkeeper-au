@@ -272,8 +272,22 @@ describe('the real records (G3)', async () => {
   const byId = (id: string) => ALL_RECORDS.find(r => r.id === id)!;
 
   it('groups the lilies and the hydrangeas', () => {
-    expect(lookAlikesOf(byId('lilium'), ALL_RECORDS).map(r => r.id).sort()).toEqual(['arum-lily', 'calla-lily', 'daylily', 'lilium']);
+    expect(lookAlikesOf(byId('lilium'), ALL_RECORDS).map(r => r.id).sort()).toEqual(['agapanthus', 'alstroemeria', 'arum-lily', 'calla-lily', 'daylily', 'gymea-lily', 'lilium', 'peace-lily']);
     expect(lookAlikesOf(byId('hydrangea'), ALL_RECORDS).map(r => r.id).sort()).toEqual(['hydrangea', 'hydrangea-panicle']);
+  });
+
+  it('dates deadheading for a plant that flowers all year', () => {
+    const g = Object.fromEntries(glanceOf(byId('grevillea-robyn-gordon'), COOL, '2026-12-19').map(x => [x.question, x]));
+    expect(g.deadhead.answer).toBe('optional');
+    expect(g.deadhead.next).toBeDefined();
+  });
+
+  it('keeps a short-lived bulb for its longer lifespan', () => {
+    const tulip = byId('tulip');
+    const p: Planting = { id: 't', plantId: 'tulip', method: tulip.start.beginnerMethod, plantedOn: '2026-05-01' };
+    const t = careTasksFor(p, tulip, COOL, '2026-05-01', '2028-05-01');
+    expect(t.filter(x => x.kind === 'cut back').length).toBe(2);
+    expect(t.some(x => x.kind === 'renew')).toBe(false);
   });
 
   it('answers Alana\'s questions', () => {

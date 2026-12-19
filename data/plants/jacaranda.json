@@ -1,0 +1,382 @@
+{
+  "id": "jacaranda",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Jacaranda",
+      "aliases": [
+        "Jacaranda mimosifolia",
+        "Blue jacaranda",
+        "Fern tree"
+      ]
+    },
+    "latin": "Jacaranda mimosifolia",
+    "family": "Bignoniaceae",
+    "kind": "tree",
+    "colour": "#8E7CC3"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      150
+    ],
+    "firstPickYear": 5,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a grafted or cutting-grown tree: seedlings can take up to ten years to flower."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Slow to flower and spreads as a weed in some areas."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 1000,
+      "betweenRows": 1000
+    },
+    "squares": 900.0,
+    "heightCm": [
+      800,
+      1500
+    ],
+    "spreadCm": [
+      800,
+      1500
+    ],
+    "rootDepthCm": 100,
+    "pot": null,
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "late"
+      },
+      "howTo": "While it's young, keep one main trunk: every few years remove branches that compete with the leader, and keep side branches less than half the trunk's width. Mature trees need only dead, damaged or crossing branches removed.",
+      "why": "Badly shaped trees split at the forks; good early shaping makes a strong tree.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells for the first two summers, then only in drought.",
+      "why": "Established trees are drought tolerant, and overwatering rots the roots.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Cover young trees on frosty nights for their first few winters.",
+      "why": "Young trees are frost tender; older ones cope with light frost.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "prune": {
+      "answer": "yes",
+      "why": "Shape it while young to one strong trunk; mature trees only need dead wood removed."
+    },
+    "dont": [
+      {
+        "what": "Don't lop or top it.",
+        "why": "It answers with a thicket of weak upright shoots and spoils its shape."
+      },
+      {
+        "what": "Don't plant it near a pool, paving or the house.",
+        "why": "It drops flowers, leaves and pods, and its roots and weak branches need room."
+      },
+      {
+        "what": "Don't let seedlings spread near bushland.",
+        "why": "It's an environmental weed in Queensland and NSW."
+      },
+      {
+        "what": "Don't plant it in heavy, wet soil.",
+        "why": "The roots rot."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "canopy",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "QLD",
+        "NSW"
+      ],
+      "note": "An environmental weed in south-east Queensland (among the region's top 200) and north-eastern NSW, spreading along creeks and into open woodland; a potential weed around Sydney. Not found declared in any state; Brisbane City Council lists it under its local law."
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy to grow in warm areas, but it gets big, needs early shaping and can spread.",
+    "mistakes": [
+      "Planting it too close to buildings or pools.",
+      "Lopping it.",
+      "Planting in a frosty hollow."
+    ],
+    "firstYear": "Plant a grafted tree in full sun with lots of room, water through dry spells, and shape it to one trunk."
+  },
+  "look": {
+    "form": "tree",
+    "foliage": {
+      "colour": [
+        "#5C8A3C"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8E7CC3",
+        "#F5F0E6"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      10,
+      20
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "advanced"
+    }
+  },
+  "problems": [
+    {
+      "name": "Scale and aphids",
+      "kind": "pest",
+      "signs": "Small bumps or soft insects on stems and new leaves, with sticky honeydew.",
+      "fix": "Usually minor on a big tree; hose off or prune out on young ones."
+    },
+    {
+      "name": "Root rot",
+      "kind": "disease",
+      "signs": "Leaves yellow and branches die back in wet, heavy soil.",
+      "fix": "Improve drainage; there's no cure once advanced.",
+      "prevent": "Plant in free-draining soil and don't overwater."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        },
+        {
+          "id": "brisbane-weeds",
+          "url": "https://weeds.brisbane.qld.gov.au/weeds/jacaranda",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uf-ifas",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda/",
+          "checked": "2026-12-19",
+          "note": "US page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Weed status comes from the Environmental Weeds of Australia (Lucid key) and Brisbane City Council's weed page, which aren't in the source registry; no NSW WeedWise or Weeds Australia profile exists for it, so the weed fields are uncited and need checking. Pets are 'safe' from NC State's non-toxic tag and UF's note; ASPCA not checked. 'Don't lop it' is general arboricultural knowledge, not from a page read. Heights are Claude's estimate for Australian trees (NC State: 25 to 50 ft). Lifespan, first flowering year, root depth, pH, frost, climate rules and the pruning season are Claude's estimates (UF gives no season; a UC Master Gardener page says winter)."
+  }
+}

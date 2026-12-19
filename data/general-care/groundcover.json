@@ -1,0 +1,130 @@
+{
+  "kind": "groundcover",
+  "name": "Groundcovers",
+  "care": [
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "After flowering, tip-prune lightly and turn stray stems back the way you want them to grow. Trim fast spreaders like a lawn and keep them out of beds.",
+      "why": "Keeps it dense without a hard cut each year.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Take 8 to 12 cm tips that have started to firm up, or peg a long stem down onto the soil to root where it touches.",
+      "why": "Groundcovers root easily, often on their own.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "After watering, spread 5 to 7 cm of mulch, kept clear of the stems.",
+      "why": "Holds moisture in the soil and keeps stems from rotting.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Too many small flowers to bother; leave them."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "A light trim after flowering; avoid a hard cut every year."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Tip cuttings or pegged-down stems root easily."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it into weeds.",
+        "why": "Clear them first: they're hard to get out of a groundcover later."
+      },
+      {
+        "what": "Don't let a vigorous one run into garden beds.",
+        "why": "Use an edge and trim it back."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "deciduous": false,
+    "heightCm": [
+      5,
+      30
+    ],
+    "spreadCm": [
+      50,
+      150
+    ],
+    "spacingCm": 60,
+    "rootDepthCm": 20,
+    "sun": "part",
+    "water": "low",
+    "frost": "half-hardy",
+    "start": "seedling"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=129",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-tidy-up/9437508",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/groundcovers/9429368",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/propagation/techniques",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/propagat.htm",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/december-gardening-tips/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. Sizes, sun and water defaults are Claude's guesses."
+  }
+}

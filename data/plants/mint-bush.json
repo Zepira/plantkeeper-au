@@ -1,0 +1,357 @@
+{
+  "id": "mint-bush",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Mint bush",
+      "aliases": [
+        "Round-leaf mint bush",
+        "Oval-leaf mint bush",
+        "Native mint bush",
+        "Prostanthera ovalifolia",
+        "Prostanthera rotundifolia"
+      ]
+    },
+    "latin": "Prostanthera",
+    "family": "Lamiaceae",
+    "kind": "shrub",
+    "colour": "#8E6BB8"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Semi-hardwood or soft tips strike easily in spring or autumn."
+      },
+      {
+        "method": "direct seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Slow to germinate."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 16.0,
+    "heightCm": [
+      150,
+      250
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when it starts to wilt in dry spells; don't keep it soggy.",
+      "why": "It wilts when thirsty and recovers fast, but wet roots rot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Straight after flowering, cut back about a third of the plant all over. Never prune while it's in bud.",
+      "why": "It grows fast and gets leggy; a yearly prune keeps it bushy and flowering.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Give a light feed after the prune.",
+      "why": "Fuels the new growth that flowers next spring.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Take tip or semi-hardwood cuttings from new growth and root them in free-draining mix.",
+      "why": "Mint bushes don't live long; cuttings root easily and replace them.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "No need: the prune by a third after flowering takes the spent flowers off."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "A third after flowering is enough; hard pruning can harm it."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Cut back by about a third straight after flowering, every year, or it gets leggy."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Cuttings root easily, and it's worth having a replacement coming on."
+    },
+    "dont": [
+      {
+        "what": "Don't prune when it's in bud.",
+        "why": "You cut off the spring flowers."
+      },
+      {
+        "what": "Don't cut it hard into old wood.",
+        "why": "Hard pruning can harm or kill it."
+      },
+      {
+        "what": "Don't plant it where water lies.",
+        "why": "Root rot kills mint bushes; drainage must be good."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Quick, showy and easy, as long as drainage is good and you prune after flowering.",
+    "mistakes": [
+      "Skipping the prune, so it goes leggy.",
+      "Poorly drained soil."
+    ],
+    "firstYear": "Plant in dappled shade or morning sun in free-draining soil, water when it wilts, and prune by a third after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#5E7A4A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8E6BB8",
+        "#D9A6D0",
+        "#F4F0F2"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/prostanthera-ovalifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/prostanthera-ovalifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/prostanthera-ovalifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/prostanthera-ovalifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/43183/prostanthera-ovalifolia/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/prostanthera-ovalifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/43183/prostanthera-ovalifolia/details",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/prostanthera-ovalifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=1042",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Written from P. ovalifolia, the common garden mint bush; P. rotundifolia and most garden kinds are grown the same way, but other species weren't checked. ANPSA: prune about a third a year and feed after flowering; RHS: prune after flowering, hard pruning harmful. Where root rot is a problem, plants grafted onto Westringia do better (ANPSA). Cutting timing from APS NSW (spring or autumn); the ANBG table says late spring to early summer. Lifespan (mint bushes are often short-lived), frost rating, spacing, root depth, pot size, climate rules, growth rate and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "id": "birds-nest-fern",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Bird's nest fern",
+      "aliases": [
+        "Asplenium australasicum",
+        "Crow's nest fern",
+        "Asplenium nidus"
+      ]
+    },
+    "latin": "Asplenium australasicum",
+    "family": "Aspleniaceae",
+    "kind": "fern",
+    "colour": "#6FA33F"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a potted plant; it also comes up by itself from spores in moist, shady gardens."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Split off a side crown with its roots, in autumn."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 9.0,
+    "heightCm": [
+      50,
+      100
+    ],
+    "spreadCm": [
+      60,
+      200
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 0,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 32,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Soak it well when the mix starts to dry, around the edge of the pot or roots, not into the centre of the rosette; less in winter.",
+      "why": "Dry or hot plants get burnt fronds, and water sitting in the crown can rot it.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Give a little compost, or a weak liquid feed for a potted plant, from spring to summer.",
+      "why": "It likes some enrichment.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Cut brown or damaged fronds off at the base.",
+      "why": "Only for looks; healthy fronds stay for years.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Look under the fronds for scale; wipe off a few or spray with a horticultural oil, and water more.",
+      "why": "Scale is a sign the fern is stressed, usually by drying out.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "Move a pot under cover or indoors.",
+      "why": "Frost burns the fronds.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "Move into a pot one size bigger with free-draining, well-composted mix.",
+      "why": "It grows slowly and has a small root ball, so it rarely needs it.",
+      "skill": "easy",
+      "optional": true,
+      "potsOnly": true
+    }
+  ],
+  "glance": {
+    "cutBack": {
+      "answer": "optional",
+      "why": "Only to remove brown or damaged fronds.",
+      "howFar": "tidy up"
+    },
+    "prune": {
+      "answer": "no",
+      "why": "It grows from a central crown and needs no pruning."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Ferns don't grow from cuttings: divide a clump or let it spread by spores."
+    },
+    "dont": [
+      {
+        "what": "Don't put it in hot afternoon sun.",
+        "why": "The fronds burn and yellow."
+      },
+      {
+        "what": "Don't pour water into the middle of the rosette.",
+        "why": "Water sitting in the crown can rot it."
+      },
+      {
+        "what": "Don't plant it in heavy, wet soil.",
+        "why": "It grows on trees and rocks in the wild and needs free drainage: a pot, a log or a rock suits it."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 0,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in shade or indoors if it gets steady moisture and good drainage.",
+    "mistakes": [
+      "Too much sun.",
+      "Letting it dry out, which brings scale."
+    ],
+    "firstYear": "Grow it in a pot, on a log or in a shady bed with free drainage, and keep it evenly moist."
+  },
+  "look": {
+    "form": "rosette",
+    "foliage": {
+      "colour": [
+        "#6FA33F"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": null,
+    "yearsToMature": [
+      3,
+      6
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Scale",
+      "kind": "pest",
+      "signs": "Brown or white specks along the underside of the fronds.",
+      "fix": "Wipe off a few, or spray with a horticultural oil.",
+      "prevent": "Don't let it dry out."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Spores and division in autumn."
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/how-to-grow-and-care-for-birds-nest-fern-asplenium-nidus/",
+          "checked": "2026-12-19",
+          "note": "About A. nidus, a close relative; US page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/how-to-grow-and-care-for-birds-nest-fern-asplenium-nidus/",
+          "checked": "2026-12-19",
+          "note": "About A. nidus; US page."
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/how-to-grow-and-care-for-birds-nest-fern-asplenium-nidus/",
+          "checked": "2026-12-19",
+          "note": "About A. nidus; US page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/fascinating-ferns/9436632",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "clemson-hgic",
+          "url": "https://hgic.clemson.edu/how-to-grow-and-care-for-birds-nest-fern-asplenium-nidus/",
+          "checked": "2026-12-19",
+          "note": "Calls A. nidus non-toxic to pets."
+        }
+      ],
+      "look": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/fascinating-ferns/9436632",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/asplenium-australasicum/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. A. australasicum (the Australian native) and A. nidus are sold under the same name and grown the same way; the Clemson page is about A. nidus. Removing brown fronds is Claude's general knowledge; no source read covers it. Frost tolerance is from the Clemson page (A. nidus needs nights above about 10 C) and is likely stricter than for A. australasicum, which grows as far south as the NSW south coast. Pets: A. australasicum isn't on the ASPCA lists; Clemson calls A. nidus non-toxic, so it is probably safe but left as unknown. Lifespan, spacing, root depth, pot size, pH, climate rules, growth rate and the repot interval are Claude's estimates."
+  }
+}

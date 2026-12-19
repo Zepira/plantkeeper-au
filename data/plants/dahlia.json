@@ -1,0 +1,502 @@
+{
+  "id": "dahlia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Dahlia",
+      "aliases": [
+        "Dahlias",
+        "Pompon dahlia",
+        "Dinnerplate dahlia",
+        "Bedding dahlia"
+      ]
+    },
+    "latin": "Dahlia",
+    "family": "Asteraceae",
+    "kind": "bulb",
+    "colour": "#C8385A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "tuber",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant tubers about 10 cm deep once the soil warms in spring. Don't water them until the shoots are about 15 cm tall unless the soil is very dry."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Split a clump before planting so each piece has a bit of old stem with a bud (eye) on it."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Start a tuber into growth somewhere warm in late winter, then root the new shoots that come from its base."
+      }
+    ],
+    "beginnerMethod": "tuber"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4,
+    "heightCm": [
+      40,
+      180
+    ],
+    "spreadCm": [
+      40,
+      90
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 32,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "after": "planting",
+        "weeks": 0
+      },
+      "howTo": "Put a stake in beside each tuber when you plant tall kinds, and tie the stems to it as they grow. Short bedding kinds need none.",
+      "why": "Tall kinds reach nearly 2 m and topple in wind or rain; a stake pushed in later can spear the tuber.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "pinch out",
+      "when": {
+        "after": "planting",
+        "weeks": 6
+      },
+      "howTo": "Pinch the growing tip out of the main stem, just above a pair of leaves.",
+      "why": "It branches, so you get more stems and more flowers.",
+      "skill": "easy",
+      "optional": true,
+      "ready": {
+        "minHeightCm": 30,
+        "note": "Once the main stem is about knee-high."
+      }
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Once the shoots are up, water deeply in dry or hot spells; pots need it more often. Don't keep the soil soggy.",
+      "why": "Dahlias are thirsty in summer, but wet soil rots the tubers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Spread compost or well-rotted manure around the plants.",
+      "why": "Keeps the roots moist and feeds the soil.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Each week, cut faded flowers back to a leaf joint lower down the stem. Spent heads are pointed; new buds are round.",
+      "why": "Keeps it flowering from summer into autumn.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Look for snails and slugs on young shoots, and aphids on new growth.",
+      "why": "Snails can strip new shoots overnight.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "When the leaves yellow and the plant stops flowering, cut the stems down to near ground level, leaving a short stub.",
+      "why": "The tuber rests through winter and sends up new shoots in spring.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "season": "autumn",
+        "part": "late"
+      },
+      "howTo": "In frosty or wet-winter areas, lift the tubers after cutting back: loosen the soil with a fork, ease them out, brush off soil, stand them upside down somewhere dry for about three weeks, then store them in dry potting mix, sand or newspaper somewhere cool and dark. In well-drained, frost-free gardens leave them in the ground.",
+      "why": "Tubers rot in cold, wet soil, and stored tubers rot if they go in damp.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "early",
+        "fromYear": 2
+      },
+      "howTo": "Before replanting, split big clumps so each piece has an eye at the old stem.",
+      "why": "Gives more plants, and crowded clumps flower less.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Pot a tuber up somewhere warm in late winter; when its new shoots are a few centimetres long, cut them off at the base and root them in free-draining mix in a warm spot.",
+      "why": "Makes more plants of a named kind without splitting the tuber.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "softwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cutting off faded flowers every week keeps it flowering until autumn."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Once it finishes in late autumn and the leaves yellow, cut the stems down; the tuber rests over winter.",
+      "howFar": "to the ground"
+    },
+    "prune": {
+      "answer": "no",
+      "why": "Dahlias are cut down each year instead; pinch out the tip early if you want a bushier plant."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Shoots from a tuber started early in spring root easily; dividing the tuber is simpler."
+    },
+    "dont": [
+      {
+        "what": "Don't water newly planted tubers until the shoots are about 15 cm tall.",
+        "why": "Unless the soil is very dry, they can rot before they grow."
+      },
+      {
+        "what": "Don't leave tubers in cold, wet soil over winter.",
+        "why": "They rot: lift and store them dry instead."
+      },
+      {
+        "what": "Don't store tubers while they're still damp.",
+        "why": "Stand them upside down to dry first, or they rot in storage."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (mild stomach upset and skin irritation in pets)"
+    ],
+    "pets": {
+      "dogs": "mild",
+      "cats": "mild",
+      "horses": "mild",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy, fast and flowers for months; the only fiddly part is lifting tubers in cold, wet areas.",
+    "mistakes": [
+      "Watering new tubers before the shoots are up.",
+      "Not staking tall kinds.",
+      "Leaving tubers in wet winter soil."
+    ],
+    "firstYear": "Plant tubers in spring with a stake beside tall kinds, deadhead every week through summer, and cut down in late autumn."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#3F6B34"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8385A",
+        "#F2C14E",
+        "#F4F1E8",
+        "#8E3B8F",
+        "#E8862E"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      0.3,
+      0.5
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Young shoots chewed or gone.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    },
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powder on the leaves, worst in hot, humid or dry late-summer weather.",
+      "fix": "Strip some lower leaves to let air through, and bin badly hit leaves.",
+      "prevent": "Space plants well with good airflow."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Clusters of small black or green insects on new shoots.",
+      "fix": "Hose them off or squash them."
+    },
+    {
+      "name": "Tuber rot",
+      "kind": "disease",
+      "signs": "Shoots never come, or the stored tuber goes soft.",
+      "fix": "Bin soft tubers.",
+      "prevent": "Free-draining soil, no water before shoots are up, and dry storage."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dahlia",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dormant-dahlias/102303532",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dahlias/9426334",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dahlias/9426334",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dormant-dahlias/102303532",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dormant-dahlias/102303532",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dahlias/9426334",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dormant-dahlias/102303532",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dahlia",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dahlias/9426334",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/dahlia/9441316",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for garden dahlias. Gardening Australia: plant in mid spring, flowers from early summer to late autumn, cut back by half in late autumn then to the ground once the leaves colour; tubers can stay in well-drained ground but should be lifted where winters are wet or frosty. RHS gives pinching at about 40 cm; the 30 cm size gate and the six-week timing are Claude's. Lifespan, spread, root depth, pot size, pH, sowMin/growMax, the divide interval and the cuttings season (converted from RHS late winter to early spring) are Claude's estimates. ASPCA lists dahlia as toxic to dogs, cats and horses but with only mild signs, so mild."
+  }
+}

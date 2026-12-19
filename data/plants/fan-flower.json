@@ -1,0 +1,359 @@
+{
+  "id": "fan-flower",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Fan flower",
+      "aliases": [
+        "Fairy fan flower",
+        "Scaevola",
+        "Scaevola aemula"
+      ]
+    },
+    "latin": "Scaevola aemula",
+    "family": "Goodeniaceae",
+    "kind": "groundcover",
+    "colour": "#7A6FC8"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      2,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Firm shoots of this season's growth that aren't flowering root very easily."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 2.8,
+    "heightCm": [
+      15,
+      50
+    ],
+    "spreadCm": [
+      50,
+      100
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5.5,
+      8.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "After the first flush of flowers, trim the stems back, cutting just above a leaf joint two or three joints down.",
+      "why": "It branches and flowers again.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "early"
+      },
+      "howTo": "Use the trimmings: pick firm shoots without flowers, strip the lower leaves and push them into damp, gritty mix.",
+      "why": "They root very easily, and plants are short-lived.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip",
+      "ready": {
+        "note": "Use shoots that aren't flowering."
+      }
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water pots and hanging baskets when the top of the mix is dry; plants in the ground need little once settled.",
+      "why": "Pots dry out fast in summer.",
+      "skill": "easy",
+      "optional": true,
+      "potsOnly": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "It's self-cleaning: spent flowers drop by themselves."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "A trim after the first flush brings another round of flowers.",
+      "howFar": "by a third"
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Firm shoots without flowers root very easily, and the trimmings will do."
+    },
+    "dont": [
+      {
+        "what": "Don't take cuttings from flowering stems.",
+        "why": "They root poorly; use shoots without flowers."
+      },
+      {
+        "what": "Don't leave it out in heavy frost.",
+        "why": "Frost is the one thing it won't handle."
+      },
+      {
+        "what": "Don't plant it in soil that stays wet.",
+        "why": "It needs good drainage."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "pollinator attractor",
+      "ground cover"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Flowers almost nonstop through the warm months, copes with coast and drought, and needs only a trim.",
+    "mistakes": [
+      "Planting where frosts are heavy.",
+      "Letting baskets dry out."
+    ],
+    "firstYear": "Plant in sun in well-drained soil or a basket, trim after the first flush, and strike a few cuttings to replace it later."
+  },
+  "look": {
+    "form": "spreading",
+    "foliage": {
+      "colour": [
+        "#5E8A4A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#7A6FC8",
+        "#C77BB5",
+        "#F2F0F5"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true,
+      "part": "early"
+    },
+    "yearsToMature": [
+      1,
+      1
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-fan-flowers/102821820",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-fan-flowers/102821820",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-fan-flowers/102821820",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-fan-flowers/102821820",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19",
+          "note": "No toxicity noted; no ASPCA entry found."
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/scaevola-aemula/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/5538",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-fan-flowers/102821820",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Frost: Gardening Australia says it handles anything but frost; Plant Selector+ says moderate frost tolerance; recorded as half-hardy and frost-tender. Size: ANPSA gives about 15 cm high in gardens, Plant Selector+ 30 to 50 cm. The 'don't take cuttings from a flowering branch' rule came from an ANPSA study-group page found in search, not read in full. Lifespan, spacing, root depth, pot size, pH, salt, climate rules and the cutting season are Claude's estimates. Pet toxicity unknown. Care confidence lowered to low on review (19 Dec 2026): part of the care rests on pages not read in full."
+  }
+}

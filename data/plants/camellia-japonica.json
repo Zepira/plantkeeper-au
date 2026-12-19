@@ -1,0 +1,404 @@
+{
+  "id": "camellia-japonica",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Camellia japonica",
+      "aliases": [
+        "Japonica camellia",
+        "Japanese camellia",
+        "Camellia"
+      ]
+    },
+    "latin": "Camellia japonica",
+    "family": "Theaceae",
+    "kind": "shrub",
+    "colour": "#C8304A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      100
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-ripe cuttings of this season's growth in autumn; slow to root."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25,
+    "heightCm": [
+      300,
+      400
+    ],
+    "spreadCm": [
+      150,
+      300
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 45,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 2,
+    "water": "medium",
+    "ph": [
+      5.5,
+      6.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells, and keep the soil moist right through summer and early autumn.",
+      "why": "Next season's flower buds form in summer; dry soil then makes them drop before opening.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Mulch over the roots with leaf litter or bark, clear of the trunk.",
+      "why": "Keeps the shallow roots cool and moist.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Feed lightly with a camellia and azalea fertiliser after flowering; don't feed in late summer.",
+      "why": "Late feeding can make the buds drop.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "Pick up fallen flowers and pull off any that brown on the bush.",
+      "why": "Mostly for looks, but it slows petal blight.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Only if needed: take out dead wood and shorten over-long shoots just after it finishes flowering. An overgrown plant can be cut back hard then, but it may not flower for a year or two.",
+      "why": "Next year's buds form on the new growth over summer, so prune early.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "Tear off a 10 cm side shoot of this season's growth with a heel of older wood, strip the lower leaves, dip it in rooting hormone and set it in sandy mix under a cover.",
+      "why": "Semi-ripe cuttings root in about two months and are ready to pot up in spring.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "For looks; clearing browned and fallen flowers slows petal blight."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "It needs little: a light shape straight after flowering, never in summer or autumn."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Semi-ripe cuttings in autumn, though camellias are slow to root."
+    },
+    "dont": [
+      {
+        "what": "Don't let it dry out in summer.",
+        "why": "The buds for next season form then, and drop if it's dry."
+      },
+      {
+        "what": "Don't prune it in late summer or autumn.",
+        "why": "You'd cut off the flower buds."
+      },
+      {
+        "what": "Don't plant it in hot afternoon sun or alkaline soil.",
+        "why": "Leaves scorch, and it yellows in limy soil."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Long-lived and easy in part shade and acid soil; the main trick is summer water.",
+    "mistakes": [
+      "Letting it dry out in summer.",
+      "Pruning at the wrong time.",
+      "Too much sun."
+    ],
+    "firstYear": "Plant in part shade in acid, well-drained soil, mulch, and water steadily through its first summer."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#2F4F2A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8304A",
+        "#E98FA6",
+        "#F4F1EA"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      8,
+      20
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Bud drop",
+      "kind": "disorder",
+      "signs": "Buds fall before they open.",
+      "fix": "Water deeply and mulch; it will flower better next season.",
+      "prevent": "Keep the soil moist through summer and early autumn, and don't feed late."
+    },
+    {
+      "name": "Petal blight",
+      "kind": "disease",
+      "signs": "Brown patches spread from the petal edges inward and flowers fall early.",
+      "fix": "Pick off and bin affected flowers, including fallen ones."
+    },
+    {
+      "name": "Tea scale",
+      "kind": "pest",
+      "signs": "White, cottony specks under the leaves and yellow blotches on top.",
+      "fix": "Prune out badly affected shoots; ask a nursery about horticultural oil."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/camellia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/semi-ripe-cuttings/9428676",
+          "checked": "2026-12-19",
+          "note": "Semi-ripe cuttings in mid to late autumn; names camellias and viburnum."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/camellia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/camellia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/camellia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/camellia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/semi-ripe-cuttings/9428676",
+          "checked": "2026-12-19",
+          "note": "Semi-ripe cuttings in mid to late autumn; names camellias and viburnum."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/camellia",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/camellia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. NC State gives 3 to 4 m tall and 1.5 to 3 m wide (US conditions). Lifespan, spacing, root depth, pot size, climate rules, salt and wind tolerance, cutting length and the feed timing are Claude's estimates. RHS (UK) gives semi-ripe cuttings in its late summer; ABC gives mid to late autumn: used the ABC (Australian) timing. RHS advises stopping feeding by its late summer. No Australian camellia-specific page was read; Camellia sasanqua has its own record."
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "id": "fuchsia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Fuchsia",
+      "aliases": [
+        "Ladies' eardrops",
+        "Fuchsia hybrids"
+      ]
+    },
+    "latin": "Fuchsia (garden hybrids)",
+    "family": "Onagraceae",
+    "kind": "shrub",
+    "colour": "#B0306E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Softwood tips in spring, or half-hardened cuttings in late summer."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4,
+    "heightCm": [
+      30,
+      150
+    ],
+    "spreadCm": [
+      30,
+      100
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 2,
+    "water": "high",
+    "ph": [
+      5.5,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 28,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil moist but not soggy; hanging baskets and pots may need water daily in hot weather.",
+      "why": "It wilts and drops flowers when dry.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Give potted fuchsias a liquid feed through the flowering season.",
+      "why": "It flowers for months and is a hungry plant.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "pinch out",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Pinch the tips of young shoots once or twice after they have two or three pairs of leaves.",
+      "why": "Makes a bushier plant with more flowering tips.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Pick off faded flowers and the swelling berries behind them.",
+      "why": "Keeps it flowering longer instead of setting seed.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "As new shoots start, cut last season's stems back to healthy buds, removing dead and thin wood. Where frost cuts it to the ground, cut the dead stems off at the base.",
+      "why": "It flowers on new growth; pruning before frosts finish gets new shoots burnt.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "protect from heat",
+      "when": {
+        "climate": "hottest weeks"
+      },
+      "howTo": "Move pots into shade and keep up the water through heatwaves.",
+      "why": "Fuchsias wilt and scorch in hot afternoon sun.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Pinch off 5 to 8 cm soft tips, remove the lowest leaves and root them in damp mix under a plastic bag in bright shade.",
+      "why": "Soft tips root in a few weeks, an easy way to replace old plants.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "softwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Removing faded flowers and berries keeps it flowering for months."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Cut back each spring as new growth starts; it flowers on the new stems."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Soft spring tips root easily."
+    },
+    "dont": [
+      {
+        "what": "Don't prune while frosts are still about.",
+        "why": "The new shoots it pushes get burnt."
+      },
+      {
+        "what": "Don't put it in hot afternoon sun.",
+        "why": "It scorches and drops flowers; it likes dappled shade."
+      },
+      {
+        "what": "Don't let pots and baskets dry out.",
+        "why": "They dry fast, and the plant drops its buds."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in a sheltered, part-shaded spot with steady water and food.",
+    "mistakes": [
+      "Too much sun.",
+      "Letting pots dry out.",
+      "Pruning too early."
+    ],
+    "firstYear": "Plant in a sheltered part-shade spot in rich, moist soil, deadhead and feed through summer, and prune as growth starts in spring."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#3C6331"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B0306E",
+        "#6A3A8C",
+        "#F2E6EC",
+        "#D9394A"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      3
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/fuchsia/hardy/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/fuchsia/hardy/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/fuchsia/hardy/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/fuchsia/hardy/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/fuchsia/hardy/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honeysuckle-fuchsia",
+          "checked": "2026-12-19",
+          "note": "Fuchsia triphylla, not the garden hybrids."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/fuchsia/9442006",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Garden hybrids range from trailing basket kinds to upright shrubs; sizes are Claude's estimate. ABC: remove spent flowers to prolong flowering; cultivars from softwood cuttings in spring or half-hardened cuttings in late summer. RHS (UK, hardy fuchsias): prune in early spring as growth starts, to the ground in cold gardens. Pinching out, feeding interval, heat protection, lifespan, spacing, root depth, pot size, pH and climate rules are Claude's estimates (general knowledge). ASPCA lists only Fuchsia triphylla (non-toxic); the hybrids are assumed similar: low confidence. ABC advises checking weed potential locally (Fuchsia magellanica appears on a Weeds Australia list of potential environmental weeds, not read in full)."
+  }
+}

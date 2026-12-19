@@ -1,0 +1,446 @@
+{
+  "id": "tulip",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Tulip",
+      "aliases": [
+        "Tulips",
+        "Tulipa"
+      ]
+    },
+    "latin": "Tulipa",
+    "family": "Liliaceae",
+    "kind": "bulb",
+    "colour": "#D9435B"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      1,
+      4
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "bulb",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "In warm areas chill the bulbs in a paper bag in the fridge crisper for about six weeks first (away from fruit), then plant in late autumn or early winter, pointy end up, two to three times the bulb's height deep, in rich, well-drained soil."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Small offset bulbs can be grown on, but take years to flower."
+      }
+    ],
+    "beginnerMethod": "bulb"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 10,
+      "betweenRows": 15
+    },
+    "perSquare": 6,
+    "squares": 0.17,
+    "heightCm": [
+      15,
+      60
+    ],
+    "spreadCm": [
+      10,
+      15
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      6.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 4,
+    "growMax": 22,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "protect from heat",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "In warm areas, put the bulbs in a paper bag in the fridge crisper for about six weeks before planting (no longer than about twelve). Keep apples and other fruit out of that drawer. Shop bulbs are often pre-chilled: check the label.",
+      "why": "Tulips need a cold winter to flower well; the fridge fakes one, giving taller, stronger stems.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Keep pots and dry soil just moist while it's in leaf and flower. Never leave it soggy.",
+      "why": "Dry pots stunt the flowers; wet soil rots the bulb.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "flowers": "start",
+        "weeks": 0
+      },
+      "howTo": "Feed while it flowers: a complete or high-potash fertiliser, or a liquid feed every week or two in pots.",
+      "why": "Feeds the bulb for next year's flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "Once a flower fades, cut the stalk off just above the leaves.",
+      "why": "The bulb puts its energy back into itself instead of seed.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 6
+      },
+      "howTo": "Once the leaves have yellowed and died down, about six weeks after flowering, remove them at ground level.",
+      "why": "Until then the leaves feed the bulb.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "flowers": "end",
+        "weeks": 6
+      },
+      "howTo": "In warm areas lift the bulbs when the leaves have died down, clean them, throw out soft or mouldy ones, dry them and store them somewhere cool, dark and airy until it's time to chill and replant.",
+      "why": "Bulbs left in warm, wet summer soil rot or don't flower again.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut the stalk off just above the leaves once the flower fades so the bulb doesn't make seed."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Only once the leaves have yellowed and died down, about six weeks after flowering.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "Tulips grow from bulbs; there are no cuttings to take."
+    },
+    "dont": [
+      {
+        "what": "Don't store tulip bulbs in the fridge with apples.",
+        "why": "Ripening fruit gives off ethylene gas, which spoils the bulbs."
+      },
+      {
+        "what": "Don't cut the leaves while they're green.",
+        "why": "They feed next year's flowers."
+      },
+      {
+        "what": "Don't expect them to come back every year in warm areas.",
+        "why": "Most garden tulips flower best in their first year; lift, chill and replant, or buy fresh."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the bulb most (pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Don't let children eat the bulbs."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in cold-winter areas; elsewhere they need chilling in the fridge first and usually only flower well once.",
+    "mistakes": [
+      "Skipping the chill in a warm area.",
+      "Planting too early while the soil is warm.",
+      "Cutting the leaves green."
+    ],
+    "firstYear": "Chill the bulbs if you live somewhere warm, plant once the weather is cold, feed while they flower, and leave the leaves to die down."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#7A9A8A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D9435B",
+        "#F2C94C",
+        "#F4F1E8",
+        "#E9A0B4",
+        "#8E3B8F"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.4,
+      0.6
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Tulip fire",
+      "kind": "disease",
+      "signs": "Brown spots and twisted, scorched-looking leaves and petals.",
+      "fix": "Lift and bin affected plants; don't plant tulips in that spot for a few years."
+    },
+    {
+      "name": "Bulb rot",
+      "kind": "disease",
+      "signs": "Bulbs soft or mouldy (blue-white mould) when lifted, or shoots fail.",
+      "fix": "Bin soft or mouldy bulbs.",
+      "prevent": "Free-draining soil; dry storage."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Small insects on leaves and on stored bulbs.",
+      "fix": "Hose or rub them off."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Streaked or flecked flowers and leaves.",
+      "fix": "Bin the plant; there's no cure.",
+      "prevent": "Control aphids, which spread it."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tulips/9433398",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tulip",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tulips/9433398",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tulips/9433398",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-chilling-bulbs-monoecious-vs-diecious-pot-size-for-v/12194014",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bulbs-in-the-tropics/9432590",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/planting-bulbs/9431018",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tulips/9433398",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-chilling-bulbs-monoecious-vs-diecious-pot-size-for-v/12194014",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/a-spring-stunner/9440902",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/bulb-basics/102332132",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/tulips/9433398",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/faqs-chilling-bulbs-monoecious-vs-diecious-pot-size-for-v/12194014",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/a-spring-stunner/9440902",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bulbs-in-the-tropics/9432590",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/bulb-basics/102332132",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tulip",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/tulip/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "high",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Chilling: Gardening Australia says four to six weeks in the crisper in warmer areas (an FAQ says about six weeks in a paper bag, away from apples); its tropics episode says up to eight weeks and no more than twelve. An SA gardener on the show lifts, chills up to six weeks, and plants in late autumn. The chill uses the 'protect from heat' kind because there's no 'chill' kind: it falls in mid autumn so planting lands in late autumn; this is a schema gap. Tulips need a cold winter and suit cool districts; aphids spreading virus is general knowledge. Spacing, height, spread, root depth, pot size, lifespan, sowMin/growMax, heat/wind/salt ratings and pH (RHS: neutral to alkaline) range are Claude's estimates."
+  }
+}

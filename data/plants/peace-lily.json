@@ -1,0 +1,456 @@
+{
+  "id": "peace-lily",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Peace lily",
+      "aliases": [
+        "Spathiphyllum",
+        "White sails",
+        "Spathe flower"
+      ]
+    },
+    "latin": "Spathiphyllum",
+    "family": "Araceae",
+    "kind": "perennial",
+    "colour": "#F4F1E8",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a potted plant. Indoors give it bright light out of direct sun; outdoors only in a sheltered, shady, frost-free spot."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "In spring, cut a big root ball into two or three pieces, each with roots and several stems, and pot them up."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 2,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      30,
+      90
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 18
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "shade-tolerant",
+    "sunHoursMin": 0,
+    "water": "medium",
+    "ph": [
+      5.5,
+      6.5
+    ],
+    "frost": "tender",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 15,
+    "growMax": 30,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water when the top few centimetres of mix are dry; less in winter. Don't leave the pot standing in a saucer of water. Rainwater or filtered water is best.",
+      "why": "Overwatering is the commonest way to kill it; tap-water fluoride can brown the leaf tips.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "every": 4,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Give a general liquid fertiliser every few weeks from spring to autumn.",
+      "why": "Keeps it leafy and flowering. Too much burns the leaf tips.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "When a white flower turns green or brown, snip its stalk off at the base. Wear gloves.",
+      "why": "Tidies the plant and helps it keep flowering.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Snip yellow or brown leaves off at the base of their stalks.",
+      "why": "Tidies it; old leaves die naturally.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 2,
+        "season": "spring"
+      },
+      "howTo": "Only when the roots fill the pot, move it to a pot a few centimetres bigger, or divide it.",
+      "why": "It likes being a little pot-bound; too big a pot stays wet.",
+      "skill": "easy",
+      "optional": true,
+      "potsOnly": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Look for white, cottony mealybugs where the leaves join.",
+      "why": "The commonest indoor pest on it.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snip each faded flower stalk off at its base."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Only snip off yellow or brown leaves at the base.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It has no stems to cut: divide a big clump instead."
+    },
+    "dont": [
+      {
+        "what": "Don't put it in direct sun.",
+        "why": "The leaves scorch and the tips go brown."
+      },
+      {
+        "what": "Don't keep it wet or standing in water.",
+        "why": "The roots rot; let the top of the mix dry first."
+      },
+      {
+        "what": "Don't leave it where pets or toddlers chew.",
+        "why": "The leaves burn the mouth and throat."
+      },
+      {
+        "what": "Don't expect flowers in a dark corner.",
+        "why": "It survives low light but flowers much better with more."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (calcium oxalate crystals: burning mouth, drooling, vomiting)",
+      "sap (skin and eyes)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Poisonous if chewed and the sap irritates; keep it out of reach."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "One of the easiest indoor plants: copes with low light and tells you when it's dry.",
+    "mistakes": [
+      "Overwatering.",
+      "Direct sun.",
+      "Keeping it too dark to flower."
+    ],
+    "firstYear": "Keep it in bright indirect light, water when the top of the mix is dry, and snip off spent flowers."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#2F5D3A"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4F1E8"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Mealybugs",
+      "kind": "pest",
+      "signs": "White, cottony insects where leaves join, sticky leaves.",
+      "fix": "Wipe them off with a cotton bud dipped in methylated spirits, or hose them off outdoors."
+    },
+    {
+      "name": "Brown leaf tips",
+      "kind": "disorder",
+      "signs": "Leaf tips turn brown and dry.",
+      "fix": "Move it out of direct sun, water evenly, use rainwater, and feed less."
+    },
+    {
+      "name": "Root rot",
+      "kind": "disease",
+      "signs": "Leaves droop and yellow even though the mix is wet.",
+      "fix": "Let it dry out; repot into fresh mix, trimming soft roots.",
+      "prevent": "Don't leave it standing in water."
+    },
+    {
+      "name": "No flowers",
+      "kind": "disorder",
+      "signs": "Healthy leaves but no flowers.",
+      "fix": "Move it to brighter, indirect light."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peace-lily",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-peace-lilies/12648922",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/indoor-plant-care/9429934",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/indoor-plant-care/9429934",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-peace-lilies/12648922",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peace-lily",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        }
+      ],
+      "look": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+          "checked": "2026-12-19",
+          "note": "UK indoor-plant page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/indoor-plant-care/9429934",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Mostly an indoor plant in Australia; outdoors only in sheltered, shady, frost-free (subtropical) gardens. Horses: ASPCA's page names only dogs and cats; NC State lists horses too, so toxic. No set flowering season (NC State); spring to summer is Claude's estimate. Gardening Australia search results mentioned cutting it back by a third after flowering to keep it compact, but that page wasn't read, so it isn't used. The mealybug fix (methylated spirits) is general practice. Spacing, root depth, pot size, lifespan, sowMin/growMax, the repot interval and heat/wind/salt ratings are Claude's estimates."
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "id": "crowea",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Crowea",
+      "aliases": [
+        "Waxflower",
+        "Crowea exalata",
+        "Crowea saligna",
+        "Crowea 'Festival'",
+        "Willow-leaved crowea"
+      ]
+    },
+    "latin": "Crowea exalata, C. saligna and hybrids",
+    "family": "Rutaceae",
+    "kind": "shrub",
+    "colour": "#D9739B"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a named plant: seed is hard to get and cuttings keep the form true."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Soft tips of this season's growth, half ripe; they need a damp mix and humid air."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 80,
+      "betweenRows": 80
+    },
+    "squares": 4.0,
+    "heightCm": [
+      50,
+      100
+    ],
+    "spreadCm": [
+      70,
+      100
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "medium",
+    "ph": [
+      5,
+      7
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water in dry spells, more often in full sun; let the top of the soil dry between drinks.",
+      "why": "It likes cool, moist roots but rots in soggy soil.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Spread 5 to 10 cm of leaf litter or compost over the roots, clear of the stem.",
+      "why": "Keeps the roots cool and moist.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Once the main flush has finished, cut the whole bush back by about a third. Pinch the tips of young plants as they grow.",
+      "why": "Keeps it dense and full of flowers instead of straggly and bare.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Take 5 to 8 cm tips of this season's growth once they are half firm, strip the lower leaves, and keep them in damp mix in bright shade with humid air.",
+      "why": "Cuttings root in six to eight weeks and come true to the parent.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Not needed: spent flowers close up and drop, and the trim after flowering keeps it tidy."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Cut back by about a third after the main flowering, and tip prune young plants to keep them bushy."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Soft tip cuttings in summer root fairly easily, though some are slow."
+    },
+    "dont": [
+      {
+        "what": "Don't prune off the flower buds.",
+        "why": "Wait until flowering finishes or you lose the coming display."
+      },
+      {
+        "what": "Don't let it dry out in hot sun and drying wind.",
+        "why": "Plants left dry are often lost after a few years."
+      },
+      {
+        "what": "Don't plant it in limy soil.",
+        "why": "It wants a light, lime-free soil."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Long-flowering and pest-free, but it needs shade and steady moisture to last.",
+    "mistakes": [
+      "Planting it in hot, dry sun.",
+      "Skipping the trim, so it gets leggy."
+    ],
+    "firstYear": "Plant in part shade in light, well-drained soil, mulch, water through dry spells and pinch the tips."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#4E7A3F"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D9739B",
+        "#F0B6CC"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "White scale and sooty mould",
+      "kind": "pest",
+      "signs": "White specks on stems, then black sooty film on leaves.",
+      "fix": "Spray with a horticultural oil in the cool of the morning; once or twice is usually enough."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/crowea-saligna/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/crowea-saligna/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/crowea-saligna/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/crowea-saligna/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-natives/9437384",
+          "checked": "2026-12-19",
+          "note": "Prune back by a third after flowering."
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Soft tip cuttings, summer to early autumn."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        }
+      ],
+      "look": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp3/crowea-exalata.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/crowea-saligna/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL18/jun00-5.html",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "high",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for the garden croweas (C. exalata, C. saligna and hybrids such as Festival); they differ a little in size and season. C. exalata flowers on and off most of the year with flushes in autumn and spring; C. saligna mainly late summer to midwinter (APS NSW, ANPSA). ANBG also suggests pruning at the end of winter, which is when \"end of flowering\" falls with these seasons. C. saligna is slightly frost tender. Lifespan (ANBG lost plants at about five years in drought; ANPSA calls them long-lived), spacing, root depth, pot size, pH, climate rules and cutting length are Claude's estimates. Pets: not on the ASPCA lists."
+  }
+}

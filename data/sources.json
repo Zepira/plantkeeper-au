@@ -819,6 +819,36 @@
       "licence": "Not read yet; facts cited in our own words.",
       "use": "source",
       "licenceChecked": null
+    },
+    {
+      "id": "lucid-environmental-weeds",
+      "title": "Environmental Weeds of Australia (Lucid key)",
+      "publisher": "Queensland Government and the Centre for Biological Information Technology (Lucidcentral)",
+      "url": "https://keyserver.lucidcentral.org/weeds/",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null,
+      "note": "Species fact sheets with each plant's environmental weed status by region (added G3, 19 Dec 2026)."
+    },
+    {
+      "id": "brisbane-weeds",
+      "title": "Brisbane City Council Weed Identification Tool",
+      "publisher": "Brisbane City Council",
+      "url": "https://weeds.brisbane.qld.gov.au/",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null,
+      "note": "Council weed profiles, including plants restricted under Brisbane's local law (added G3)."
+    },
+    {
+      "id": "vicflora",
+      "title": "VicFlora: Flora of Victoria",
+      "publisher": "Royal Botanic Gardens Victoria",
+      "url": "https://vicflora.rbg.vic.gov.au/",
+      "licence": "Not read yet; facts cited in our own words.",
+      "use": "source",
+      "licenceChecked": null,
+      "note": "Says whether a plant is native or naturalised in Victoria (added G3)."
     }
   ]
 }

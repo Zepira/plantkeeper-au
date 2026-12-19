@@ -1,0 +1,391 @@
+{
+  "id": "penstemon",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Penstemon",
+      "aliases": [
+        "Beard tongue",
+        "Beardtongue",
+        "Garden penstemon"
+      ]
+    },
+    "latin": "Penstemon hybrids",
+    "family": "Plantaginaceae",
+    "kind": "perennial",
+    "colour": "#B8325A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      5
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Shoots that haven't flowered, in late summer to early autumn."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": []
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Hybrids don't come true from seed."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 4.0,
+    "heightCm": [
+      50,
+      90
+    ],
+    "spreadCm": [
+      40,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Cut each spent flower spike back to the next side shoot or pair of leaves.",
+      "why": "It keeps flowering for months if you do.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "When flowering finishes, cut the plant back by about a third. In frosty gardens leave it at that until spring; in mild gardens you can cut harder.",
+      "why": "Tidies it while leaving leaves to shelter the crown from frost.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Once new shoots show at the base, cut the old stems down to just above the lowest new shoots.",
+      "why": "New growth flowers best and keeps the plant from going woody.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 5 to 10 cm pieces from shoots that haven't flowered, strip the lower leaves and root them in gritty cutting mix in light shade.",
+      "why": "Plants go woody after about five years; cuttings replace them.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply until established, then only in long dry spells.",
+      "why": "Established plants are fairly drought tolerant.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cutting off spent spikes keeps new ones coming all summer."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Cut it back by a third after flowering, then down to the new shoots at the base in early spring.",
+      "howFar": "by a third"
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Plants go woody and flower less after a few years; shoots that haven't flowered root easily."
+    },
+    "dont": [
+      {
+        "what": "Don't cut it hard in autumn if you get frosts.",
+        "why": "The old leaves shelter the crown through winter."
+      },
+      {
+        "what": "Don't plant it in soil that stays wet in winter.",
+        "why": "Winter wet rots the roots."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Easy in sun and free-draining soil, and flowers for months if deadheaded.",
+    "mistakes": [
+      "Cutting it hard before frost.",
+      "Heavy, wet soil.",
+      "Keeping the same plant until it's all wood."
+    ],
+    "firstYear": "Plant in sun in free-draining soil, cut off spent spikes, trim by a third after flowering and cut down to new shoots in early spring."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#4A6B3A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#B8325A",
+        "#D9677E",
+        "#6B4A9B",
+        "#F5F0E6"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Powdery mildew",
+      "kind": "disease",
+      "signs": "White powdery patches on the leaves.",
+      "fix": "Pick off the worst leaves.",
+      "prevent": "Give plants room for air."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/penstemon/9441444",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/penstemon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/penstemons/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/penstemon/9441444",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/penstemons/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/penstemon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/penstemon/9441444",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/penstemon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/penstemon/9441444",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/penstemons/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/penstemons/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/penstemon/9441444",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/penstemons/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/penstemon",
+          "checked": "2026-12-19",
+          "note": "No entry for penstemon when read; pets left unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/penstemon/9441444",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "ncsu-plant-toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/penstemon/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/penstemons/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Sources differ on cutting back: ABC says cut hard after flowering; RHS says by a third in autumn and down to new shoots in spring (used here, as it covers frosty gardens). Flowering seasons (late spring into autumn) combine ABC (summer), NC State (spring and summer) and RHS's deadheading for a long season; Claude's estimate. Height, spread, spacing, root depth, pot size, pH, climate rules and lifespan are Claude's estimates for the common garden hybrids. ASPCA has no penstemon entry, so pet safety is unknown."
+  }
+}

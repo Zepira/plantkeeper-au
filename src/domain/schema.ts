@@ -546,6 +546,42 @@ export const OrnamentalRecord = z.object({
 export type OrnamentalRecord = z.infer<typeof OrnamentalRecord>;
 export type OrnamentalRecordInput = z.input<typeof OrnamentalRecord>;
 
+/**
+ * General care for a kind of plant (ADR 0017, G3): what applies to most shrubs, bulbs, grasses and so on, for a plant
+ * the catalogue doesn't have. One file per ornamental kind in data/general-care/<kind>.json, built into
+ * src/data/generalCare.json. Shown as "general care for <kind>s, not for this plant". `defaults` are safe guesses for
+ * a plant of this kind (all estimates), used only until the person says otherwise.
+ */
+export const GeneralCare = z.object({
+  kind: OrnamentalKind,
+  /** Plural, for "general care for shrubs". */
+  name: text,
+  care: z.array(CareRule).min(1),
+  glance: Glance,
+  defaults: z.object({
+    cycle: z.enum(['annual', 'biennial', 'perennial']),
+    lifespanYears: range,
+    deciduous: z.boolean(),
+    heightCm: range,
+    spreadCm: range,
+    spacingCm: z.number().positive(),
+    rootDepthCm: z.number().positive(),
+    sun: z.enum(['full', 'part', 'shade-tolerant']),
+    water: z.enum(['low', 'medium', 'high']),
+    frost: z.enum(['tender', 'half-hardy', 'hardy']),
+    start: StartMethodId,
+  }).strict(),
+  provenance: z.object({
+    sources: z.object({ care: z.array(SourceRef).min(1) }).strict(),
+    confidence: z.object({ care: Confidence }).strict(),
+    verified: z.boolean(),
+    verifiedBy: z.string().optional(),
+    verifiedOn: date.optional(),
+    notes: z.string().optional(),
+  }).refine(p => !p.verified || (p.verifiedBy && p.verifiedOn), 'a verified record says who verified it and when'),
+}).strict();
+export type GeneralCare = z.infer<typeof GeneralCare>;
+
 /** Any record in the shared catalogue (src/data/catalogue.json holds both). */
 export type CatalogueRecord = PlantRecord | OrnamentalRecord;
 

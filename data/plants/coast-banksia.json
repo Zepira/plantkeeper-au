@@ -1,0 +1,351 @@
+{
+  "id": "coast-banksia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Coast banksia",
+      "aliases": [
+        "Banksia integrifolia",
+        "White honeysuckle"
+      ]
+    },
+    "latin": "Banksia integrifolia",
+    "family": "Proteaceae",
+    "kind": "tree",
+    "colour": "#E8D36A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      30,
+      80
+    ],
+    "firstPickYear": 3,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Reliable from seed in a sterile, free-draining mix; seedlings damp off easily."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-hardwood in late summer, with mist and bottom heat; large-leaved banksias root less easily."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 500,
+      "betweenRows": 500
+    },
+    "squares": 250.0,
+    "heightCm": [
+      500,
+      1500
+    ],
+    "spreadCm": [
+      300,
+      800
+    ],
+    "rootDepthCm": 150,
+    "pot": null,
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply about once a week for its first summer, then only in long dry spells.",
+      "why": "Deep, occasional water builds tough roots; too much rots them.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Trim lightly after flowering, or as you cut flowers. On a young, leggy plant, tip prune to make it bushier.",
+      "why": "Light pruning shapes it; heavy pruning gives leaves instead of flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 8 to 16 cm leafy semi-hardwood cuttings early in the morning from young growth that is supple but not soft, and root them with warmth and humidity.",
+      "why": "Cuttings keep the parent's form and flower sooner than seedlings.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Leave the old spikes: they turn into woody cones that hold seed and feed birds."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Cutting hard into old wood can damage it permanently."
+    },
+    "prune": {
+      "answer": "optional",
+      "why": "Only a light trim after flowering, or tip pruning to bush up a leggy young plant."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Possible with warmth and mist in late summer, but seed is easier."
+    },
+    "dont": [
+      {
+        "what": "Don't use high-phosphorus fertiliser.",
+        "why": "Banksias are sensitive to phosphorus; use a native plant food or none."
+      },
+      {
+        "what": "Don't cut hard into old wood.",
+        "why": "It may never recover."
+      },
+      {
+        "what": "Don't plant it close to sewer pipes.",
+        "why": "Its roots can get into them; keep it at least 2 m away."
+      },
+      {
+        "what": "Don't heap mulch or let lawn grow against the trunk.",
+        "why": "Keep the base clear and dry."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "canopy",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry",
+      "windbreak"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Fast, hardy and great on the coast, but it becomes a big tree.",
+    "mistakes": [
+      "Planting it where there's no room for a tree.",
+      "Phosphorus fertiliser.",
+      "Hard pruning."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, water through the first summer, and tip prune if it gets leggy."
+  },
+  "look": {
+    "form": "tree",
+    "foliage": {
+      "colour": [
+        "#3F5A3A",
+        "#D8DCD2"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E8D36A"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      8,
+      20
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/885",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/the-propagation-of-banksia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/885",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/885",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/885",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/885",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/the-propagation-of-banksia/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/46518",
+          "checked": "2026-12-19",
+          "note": "Listed as alien to WA; no weed notes."
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/885",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/banksia-integrifolia/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. A tree of 10 to 20 m (Plant Selector SA) or about 10 m by 4 m in gardens (APS NSW); the prostrate 'Roller Coaster' is a groundcover and would need its own record. Flowering: Plant Selector SA says winter and spring; other references commonly say late summer to winter, so check. Frost: Plant Selector SA says moderate frost tolerance, APS NSW says likely not very frost tolerant. Cutting method is ANPSA's for banksias in general (late summer to early autumn). FloraBase lists it as alien to WA (naturalised) with no weed notes; whether it's an environmental weed there wasn't found. Sewer advice is South Australia's (Plant Selector SA). Lifespan, spacing, root depth, climate rules and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

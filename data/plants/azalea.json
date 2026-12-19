@@ -1,0 +1,413 @@
+{
+  "id": "azalea",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Azalea",
+      "aliases": [
+        "Indica azalea",
+        "Belgian azalea",
+        "Kurume azalea",
+        "Evergreen azalea",
+        "Rhododendron"
+      ]
+    },
+    "latin": "Rhododendron (evergreen azaleas: Indica and Kurume hybrids)",
+    "family": "Ericaceae",
+    "kind": "shrub",
+    "colour": "#E0629A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Semi-ripe tips of this season's growth, from mid to late summer."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 100,
+      "betweenRows": 100
+    },
+    "squares": 11,
+    "heightCm": [
+      60,
+      200
+    ],
+    "spreadCm": [
+      60,
+      200
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "medium",
+    "ph": [
+      5,
+      6.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil just moist, never soggy; use rainwater if your tap water is hard. Keep watering through late summer.",
+      "why": "The roots are shallow, and next year's flower buds form in late summer: a dry spell then means few flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Spread a loose layer of acidic mulch such as pine bark or chopped leaves over the roots, not against the stems.",
+      "why": "Keeps the shallow roots cool and moist.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "Pick off faded flowers where you can reach them, and bin any that have gone brown and mushy. Don't knock off the new buds just under them.",
+      "why": "Tidier, and removing blighted flowers slows petal blight.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Shorten long, spindly shoots and trim lightly to shape, straight after the main spring flush. Old, leggy plants can be cut back harder, a few stems a year.",
+      "why": "It sets next year's buds over summer, so pruning later cuts them off.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Feed potted plants with a liquid or slow-release azalea food through spring and summer; plants in good acid soil need little.",
+      "why": "Too much fertiliser burns the fine roots.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Look under the leaves for azalea lace bug: silvery, mottled leaves with black specks beneath. Cut off badly damaged shoots.",
+      "why": "Lace bug is the commonest azalea pest in Australia and starts as growth begins in spring.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "Cut 5 to 8 cm tips of this season's growth that have firmed at the base, strip the lower leaves, and root them in damp, gritty acid mix under a plastic cover in bright shade.",
+      "why": "Evergreen azaleas root from semi-ripe tips in a couple of months.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "For looks; do pick off brown, mushy flowers, which spread petal blight."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A light trim straight after the spring flowers keeps it compact; later pruning cuts off next year's buds."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Firm tips of this season's growth root in summer."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it deeper than it sat in its pot.",
+        "why": "The roots live near the surface and rot if buried."
+      },
+      {
+        "what": "Don't prune after mid summer.",
+        "why": "The flower buds for next year are already forming."
+      },
+      {
+        "what": "Don't let it dry out in late summer.",
+        "why": "That's when next year's buds form; drought then means few flowers."
+      },
+      {
+        "what": "Don't plant it in limy or alkaline soil.",
+        "why": "It needs acid soil; grow it in a pot of azalea mix instead."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts (eaten)",
+      "nectar and honey"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "Poisonous if eaten."
+  },
+  "beginner": {
+    "score": 3,
+    "reason": "Easy in acid soil and part shade, but fussy about pH, drainage and summer water.",
+    "mistakes": [
+      "Planting too deep.",
+      "Pruning in autumn or winter.",
+      "Alkaline soil or hard water."
+    ],
+    "firstYear": "Plant shallowly in acid, well-drained soil in dappled shade, mulch, water through summer and trim after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#3E5E2E"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E0629A",
+        "#F2F0EA",
+        "#C2305A",
+        "#B486C9"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      8
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Azalea lace bug",
+      "kind": "pest",
+      "signs": "Leaves mottled silvery-grey above, with black specks and small insects underneath.",
+      "fix": "Cut off the worst shoots; ask a nursery for a suitable spray if it's bad.",
+      "prevent": "Check under leaves as spring growth starts."
+    },
+    {
+      "name": "Petal blight",
+      "kind": "disease",
+      "signs": "Flowers turn brown and mushy soon after opening, mostly in damp weather.",
+      "fix": "Pick off and bin affected flowers, including fallen ones.",
+      "prevent": "Clear spent flowers from the plant and the ground."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/garden-jobs/deadheading-plants",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/azalea",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/azaleas/9423970",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record covers evergreen Indica and Kurume azaleas: Kurumes are smaller (often under 1 m) with small flowers mainly in spring; Indicas flower from autumn with the main flush in spring (ABC). Deciduous (Mollis) azaleas are not covered. Lifespan, sizes, spacing, root depth, pot size, climate rules, sun hours, salt and wind tolerance, growth rate, the cutting length and the two-week gap before pruning are Claude's estimates. Cutting timing converted from the RHS (northern) mid to late summer. RHS says sites in early morning sun are best avoided. The ABC azalea page is from 2005."
+  }
+}

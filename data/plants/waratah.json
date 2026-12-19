@@ -1,0 +1,410 @@
+{
+  "id": "waratah",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Waratah",
+      "aliases": [
+        "NSW waratah",
+        "Sydney waratah",
+        "Telopea"
+      ]
+    },
+    "latin": "Telopea speciosissima",
+    "family": "Proteaceae",
+    "kind": "shrub",
+    "colour": "#C8102E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      20,
+      50
+    ],
+    "firstPickYear": 3,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Firm wood under a year old as new growth starts; flowers in about two years, against five from seed."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [
+          "fresh seed"
+        ],
+        "notes": "Fresh seed germinates in two to three weeks but loses viability fast."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 9.0,
+    "heightCm": [
+      200,
+      400
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 100,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 4,
+    "water": "medium",
+    "ph": [
+      5,
+      6.5
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "In dry spells give an occasional long, slow soak rather than a daily sprinkle. Water lightly once it rests in late autumn and winter.",
+      "why": "Deep soakings keep the deep roots cool and moist without waterlogging.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Straight after flowering, cut each flowered stem back by at least half its length. Cutting flowers for a vase counts.",
+      "why": "More stems the next year means more flowers; the plant regrows from its woody base.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "On an old plant that has become a few long bare canes, cut those canes right down to the woody base (lignotuber) just after flowering. Nervous? Do half this year and half next.",
+      "why": "The woody base is full of buds and sends up fresh stems.",
+      "skill": "moderate",
+      "optional": true,
+      "ready": {
+        "note": "Only an established plant, a few years old, with long bare canes."
+      }
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "Scatter a little slow-release, low-phosphorus native fertiliser after the prune.",
+      "why": "A light feed fuels the new stems that carry next year's flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Keep a layer of leaf-litter mulch over the roots, pulled back from the woody base.",
+      "why": "Keeps the roots cool; mulch against the base can rot it.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "As new growth starts, take cuttings of firm wood under a year old, strip the lower leaves and root them in free-draining mix.",
+      "why": "Cuttings flower in about two years; seedlings take about five.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood",
+      "ready": {
+        "note": "From a healthy plant at least two years old."
+      }
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Don't just snip the heads: cut the whole flowered stem back by at least half (the prune)."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Old plants with long bare canes can be cut to the woody base right after flowering.",
+      "howFar": "to the ground"
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Cut flowered stems back by half or more straight after flowering for more flowers next year."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Possible from firm young wood as growth starts, but slower and trickier than seed."
+    },
+    "dont": [
+      {
+        "what": "Don't prune late, well after flowering.",
+        "why": "Next year's flower buds form on the new stems; a late cut removes them."
+      },
+      {
+        "what": "Don't plant it where water lies.",
+        "why": "Wet subsoil rots the roots; it needs drainage a metre deep."
+      },
+      {
+        "what": "Don't use high-phosphorus fertiliser.",
+        "why": "Use a native, low-phosphorus plant food."
+      },
+      {
+        "what": "Don't heap mulch against the woody base.",
+        "why": "The lignotuber can rot."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor",
+      "food for wildlife or poultry"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 2,
+    "reason": "Spectacular but fussy about drainage and takes years to flower well.",
+    "mistakes": [
+      "Planting in poorly drained or shallow soil.",
+      "Pruning too late.",
+      "Watering little and often."
+    ],
+    "firstYear": "Plant in deep, free-draining soil with morning sun, soak it deeply in dry spells, and mulch, keeping the base clear."
+  },
+  "look": {
+    "form": "upright",
+    "foliage": {
+      "colour": [
+        "#3F5A35"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#C8102E"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      3,
+      6
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Canberra timing, read as seasons."
+        }
+      ],
+      "space": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2008/nov08-2.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL2008/nov08-2.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Canberra timing, read as seasons."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/telopea-speciosissima.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/plant/telopea-speciosissima/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Sources differ on how hard to prune: ANPSA says flowered stems back by at least half; ANBG says about three-quarters of a mature plant right after flowering. Sun: ANBG says part shade; ANPSA and APS NSW say sun on the leaves and cool roots (a north aspect). An older ANPSA article (APOL 1999) warns pruning later than early-to-mid summer removes next year's buds; not read in full. Waratah beetle damages buds (ANPSA). It is protected in the wild in NSW: buy plants, don't dig or pick from bushland (NSW National Parks, not citable here). Frost rating, pH, lifespan, root depth, pot size, spacing, climate rules, the feed timing and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown. Care confidence lowered to low on review (19 Dec 2026): part of the care rests on pages not read in full."
+  }
+}

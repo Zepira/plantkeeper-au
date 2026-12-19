@@ -1,0 +1,397 @@
+{
+  "id": "agapanthus",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Agapanthus",
+      "aliases": [
+        "Lily of the Nile",
+        "African lily",
+        "Agapanthus praecox",
+        "Agapanthus orientalis",
+        "Aggies"
+      ]
+    },
+    "latin": "Agapanthus praecox",
+    "family": "Amaryllidaceae",
+    "kind": "perennial",
+    "colour": "#5B6FC2",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      40
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Choose a sterile (non-seeding) cultivar."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Slice a piece off a clump with a spade."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      60,
+      150
+    ],
+    "spreadCm": [
+      50,
+      100
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 25,
+      "minDepthCm": 25
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      5.5,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Cut each flower stem off at the base as soon as its flowers fade, before the seed pods turn brown and split.",
+      "why": "Stops it seeding into bushland, and keeps the clump tidy.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "Pull or cut off yellowed and tatty leaves at the base.",
+      "why": "Only for looks; the evergreen leaves stay all year.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "spring",
+        "part": "early",
+        "fromYear": 4
+      },
+      "howTo": "When a clump is crowded, slice it into pieces with a spade and replant. Put spare pieces in the bin, never in green waste or the bush.",
+      "why": "Crowded clumps flower less; rhizome bits regrow wherever they land.",
+      "skill": "moderate",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "mid"
+      },
+      "howTo": "Feed plants in pots with a liquid seaweed feed through spring and summer.",
+      "why": "Plants in pots run out of food; garden clumps rarely need it.",
+      "skill": "easy",
+      "optional": true,
+      "potsOnly": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut spent flower stems off before the seed ripens: it spreads by seed and is a weed in several states."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Just pull off yellowed leaves; never cut the clump down.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It grows from rhizomes: divide a clump instead."
+    },
+    "dont": [
+      {
+        "what": "Don't let the seed heads ripen.",
+        "why": "The seed spreads into bushland, especially near creeks and in sandy soil."
+      },
+      {
+        "what": "Don't put it in green waste or dump it.",
+        "why": "Even an upturned clump left on the soil can re-root."
+      },
+      {
+        "what": "Don't plant it next to bushland.",
+        "why": "It's an environmental weed in NSW, Victoria and SA. Choose a sterile cultivar if you want one."
+      },
+      {
+        "what": "Don't eat it or let pets chew it.",
+        "why": "The leaves and roots are poisonous and can ulcerate the mouth."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves and roots (eaten: mouth ulcers)"
+    ],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "children": "The leaves and roots are poisonous if chewed.",
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "NSW",
+        "VIC",
+        "SA"
+      ],
+      "note": "Not declared anywhere. An emerging environmental weed in NSW (Blue Mountains bushland), Victoria and the wetter parts of SA; Weeds Australia also lists WA as emerging, but FloraBase lists it as not naturalised there, and Tasmania records it as doubtfully naturalised. Not checked for QLD, NT or ACT."
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Almost unkillable and drought tough, but it needs deadheading so it doesn't become a weed.",
+    "mistakes": [
+      "Letting it go to seed.",
+      "Dumping old clumps with garden waste."
+    ],
+    "firstYear": "Plant a sterile cultivar in sun, water until settled, and cut off each flower stem as it fades."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#2F5B2E"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#5B6FC2",
+        "#F4F4F2"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18380",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/jobs-for-the-weekend....19th-february/13171584",
+          "checked": "2026-12-19",
+          "note": "Deadhead now, late summer (temperate), to stop seed spread."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/agapanthus/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19",
+          "note": "Disposal."
+        }
+      ],
+      "safety": [
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18380",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on the toxic or non-toxic list."
+        }
+      ],
+      "look": [
+        {
+          "id": "weeds-australia",
+          "url": "https://weeds.org.au/profiles/agapanthus-african-lily/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18380",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Tall agapanthus (A. praecox, mostly subsp. orientalis in Australian gardens); the catalogue also has dwarf-agapanthus. Weed status from Weeds Australia (not declared in any state; emerging in NSW, SA, Victoria and WA; doubtfully naturalised in Tasmania) and FloraBase (subsp. orientalis not naturalised in WA). Victoria and SA listed as environmental on Weeds Australia's description only; their own state pages weren't read. Gardening Australia (FAQs, not read in full) recommends sterile cultivars; an ABC News piece says even those spread by rhizome. Flowering late spring to summer (Weeds Australia: mostly the warm months). Lifespan, spacing, root depth, pot size, pH, climate rules, divide interval, salt and wind ratings are Claude's estimates. Pets: not on the ASPCA lists, but Weeds Australia calls the leaves and roots poisonous."
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "id": "hebe",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Hebe",
+      "aliases": [
+        "Veronica",
+        "Shrubby veronica",
+        "Hebe hybrids"
+      ]
+    },
+    "latin": "Hebe (Veronica) garden hybrids",
+    "family": "Plantaginaceae",
+    "kind": "shrub",
+    "colour": "#8A6BB5"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Shoots that haven't flowered, soft in late spring or semi-ripe from mid summer to early autumn."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 90,
+      "betweenRows": 90
+    },
+    "squares": 9,
+    "heightCm": [
+      40,
+      150
+    ],
+    "spreadCm": [
+      50,
+      150
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "high",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water young plants in dry spells; established plants need little. Never let pots sit wet.",
+      "why": "It needs free drainage; wet roots rot.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snip faded flower spikes off just above the leaves.",
+      "why": "Keeps it tidy and flowering longer.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Clip the whole plant over lightly with shears, staying in the leafy growth.",
+      "why": "Keeps it dense and rounded.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Cut 5 to 8 cm shoots that haven't flowered, strip the lower leaves and root them in gritty mix. Don't overwater them.",
+      "why": "Most hebes root readily, and cuttings flower in about two years.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snipping off faded spikes keeps it tidy and flowering longer."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "howFar": "tidy up",
+      "why": "A light clip over after flowering keeps it compact."
+    },
+    "prune": {
+      "answer": "no",
+      "why": "It rarely needs real pruning, and won't regrow from bare woody stems."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Shoots that haven't flowered root readily in late summer."
+    },
+    "dont": [
+      {
+        "what": "Don't cut back into bare, woody stems.",
+        "why": "Hebes often don't reshoot from old wood."
+      },
+      {
+        "what": "Don't plant it in heavy, wet soil.",
+        "why": "Root rot is the main killer; use a raised bed or a pot with grit."
+      },
+      {
+        "what": "Don't grow it in shade.",
+        "why": "It goes leggy and flowers poorly."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, compact and low-care in sun with good drainage.",
+    "mistakes": [
+      "Wet, heavy soil.",
+      "Cutting into old wood.",
+      "Too much shade."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, water until settled, deadhead and give it a light clip after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#4C7A3E"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#8A6BB5",
+        "#F2EEF4",
+        "#D27FB0"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "clippable": true,
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/hebe/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "low",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Only one source (RHS, UK) was read; no Australian page on hebe care was found. Hebes are now often classed in Veronica. Sizes, flowering seasons, flower colours, lifespan, salt and wind tolerance (hebes are commonly sold as coastal plants), sun hours, pH, root depth, pot size, climate rules and cutting length are Claude's estimates. RHS cutting timing (its July to September) converted to mid summer to early autumn. RHS says hebes are hedge plants (spacing 30 to 45 cm) and that variegated kinds are less hardy. No ASPCA page for hebe: pet risk unknown."
+  }
+}

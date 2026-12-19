@@ -1,0 +1,376 @@
+{
+  "id": "boronia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Boronia",
+      "aliases": [
+        "Brown boronia",
+        "Scented boronia",
+        "Pink boronia",
+        "Boronia megastigma"
+      ]
+    },
+    "latin": "Boronia",
+    "family": "Rutaceae",
+    "kind": "shrub",
+    "colour": "#6B3A2A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      6
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Soft tip cuttings in spring; seed is hard to germinate."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 60,
+      "betweenRows": 60
+    },
+    "squares": 4.0,
+    "heightCm": [
+      50,
+      100
+    ],
+    "spreadCm": [
+      50,
+      80
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "medium",
+    "ph": [
+      5,
+      6.5
+    ],
+    "frost": "hardy",
+    "heat": "low",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 6,
+    "growMax": 28,
+    "frostTender": false,
+    "humidTender": true
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Keep the soil just moist through summer, watering at the base; never let it dry out or sit wet.",
+      "why": "Shallow roots need steady moisture but rot in soggy ground.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Mulch to keep the roots cool, keeping it off the stem.",
+      "why": "Cool, moist roots are what boronias need.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 1
+      },
+      "howTo": "Just after flowering, trim lightly all over, taking off the spent flowering tips. Skip it if the plant is stressed by heat or drought.",
+      "why": "Regular light pruning keeps it bushy and can stretch its short life.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "A little slow-release native fertiliser after flowering, if any.",
+      "why": "It doesn't need much, but responds to a light feed.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Take soft tip cuttings of new growth after flowering and root them in free-draining mix in a shaded spot.",
+      "why": "Boronias are short-lived, so cuttings keep the plant going.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "tip"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "No separate deadheading: the light trim after flowering removes the spent tips."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Prune lightly and regularly, not hard."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A light trim straight after spring flowering, every year."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Soft tip cuttings root well, and they're worth taking because plants live only a few years."
+    },
+    "dont": [
+      {
+        "what": "Don't let it dry out or sit in wet soil.",
+        "why": "Both kill it: it needs cool, moist, free-draining soil."
+      },
+      {
+        "what": "Don't plant it in hot afternoon sun.",
+        "why": "It wants dappled shade and cool roots."
+      },
+      {
+        "what": "Don't prune hard, or when it's stressed.",
+        "why": "Light, regular trims work; harsh cuts don't."
+      },
+      {
+        "what": "Don't expect brown boronia to last in the subtropics.",
+        "why": "It needs cool weather to flower and rarely lasts there."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 2,
+    "reason": "Gorgeous scent, but short-lived and fussy about moisture and drainage.",
+    "mistakes": [
+      "Letting it dry out.",
+      "Heavy, wet soil.",
+      "Too much sun and heat."
+    ],
+    "firstYear": "Plant in dappled shade in moist, free-draining soil or a pot, mulch, water through summer and trim after flowering."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#4E6B3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#6B3A2A",
+        "#E8C93A",
+        "#E89AB5"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "early",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Canberra timing, read as seasons."
+        }
+      ],
+      "space": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/table.htm",
+          "checked": "2026-12-19",
+          "note": "Canberra timing, read as seasons."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+          "checked": "2026-12-19",
+          "note": "Not on ASPCA's lists, so pets are unknown."
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/?p=4745",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gnp/interns-2011/boronia-megastigma.html",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "medium",
+      "life": "medium",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "permaculture": "low",
+      "beginner": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Written from brown boronia (B. megastigma); pink boronias (B. heterophylla, B. serrulata and others) weren't checked separately and may differ (B. heterophylla tolerates wetter soil). Brown boronia lasts only a season or two in warm climates (ANPSA). HortFlora gives a taller maximum (3 m) than ANPSA and ANBG (under 1 m). Lifespan (about 3 to 6 years), frost rating, pH, spacing, root depth, pot size, climate rules, the feed timing and beginner notes are Claude's estimates. Not on ASPCA's lists: pet risk unknown."
+  }
+}

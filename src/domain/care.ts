@@ -118,9 +118,10 @@ function lifeOfUncached(planting: Planting, plant: CatalogueRecord, climate: Cli
     : planting.method === 'direct seed' ? planting.plantedOn : null;
   const plantOut = planting.method === 'direct seed' ? null : planting.plantedOn;
   if (!hasHarvest(plant)) {
-    // Grown for its look: nothing to pick.
+    // Grown for its look: nothing to pick. A perennial someone already has runs to the longer end of its lifespan
+    // (a tulip that lasts 1 to 4 years isn't pulled out after the first).
     const end = plant.life.cycle === 'perennial'
-      ? addDays(planting.plantedOn, 365 * plant.life.lifespanYears[0])
+      ? addDays(planting.plantedOn, 365 * plant.life.lifespanYears[1])
       : addDays(planting.plantedOn, plant.life.cycle === 'biennial' ? 2 * 365 : ANNUAL_DISPLAY_DAYS);
     return { sow, plantOut, picks: [], end };
   }
@@ -263,7 +264,8 @@ function floweringSpans(record: CatalogueRecord, life: Life, seasons: Seasons, y
   const a = floweringWeek(record, seasons, 'start'), b = floweringWeek(record, seasons, 'end');
   if (a == null || b == null) return [];
   return years.map(y => {
-    const from = dateOfWeek(y, a), to = addDays(dateOfWeek(b < a ? y + 1 : y, b), -1);
+    // b <= a: it flowers across the new year, or all year round (end week = start week).
+    const from = dateOfWeek(y, a), to = addDays(dateOfWeek(b <= a ? y + 1 : y, b), -1);
     return [toDay(from) < toDay(planting.plantedOn) ? planting.plantedOn : from, to] as [ISODate, ISODate];
   }).filter(([x, y]) => toDay(x) <= toDay(y) && (inLife(x) || inLife(y)));
 }

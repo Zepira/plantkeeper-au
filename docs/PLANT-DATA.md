@@ -2,6 +2,7 @@
 
 ## Where it stands (13 Dec 2026)
 
+- **19 Dec 2026 (G3, later):** 198 records. 60 more garden plants drafted (24 natives; shrubs, climbers, bulbs, perennials, succulents, trees), and general care for each ornamental kind in `data/general-care/<kind>.json` (checked by plants:check, built to `src/data/generalCare.json`; for a plant the catalogue doesn't have, labelled as general). New sources: `lucid-environmental-weeds`, `brisbane-weeds`, `vicflora` (weed status; licences not read yet).
 - **19 Dec 2026 (G3, ADR 0017):** 138 records. New drafts for garden care: carnation, lilium, arum-lily (white, a declared weed in WA and SA), calla-lily (coloured) and hydrangea-panicle; hydrangea's care redrafted. Schema v4 records can also carry `identity.lookAlike` (plants mixed up by name: `lily`, `hydrangea`), `safety.weed` (states where it's declared or an environmental weed), `bulb` as a start method and nursery size, and `{ every, unit, during: 'flowering' }` for jobs like deadheading.
 
 - **103 plants: 56 food-garden plants and 47 ornamentals.** The catalogue is shared with the garden bed planner (`docs/adr/0008-look-group-and-ornamentals.md`): schema v3 adds an optional **`look`** group (form, foliage, flowers by season, fruit display, years to mature, growth rate, nursery size, 3D model id) and ornamental kinds (shrub, groundcover, grass, climber, succulent, tree, fern, bulb, perennial). Every record now has a draft `look`. PlantKeeper's screens use only the food-garden records (`RECORDS` in `src/data/catalogue.ts`); ornamentals are for the planner.

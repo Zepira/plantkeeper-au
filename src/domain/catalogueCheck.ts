@@ -1,4 +1,4 @@
-import { type CatalogueRecord, GLANCE_KINDS, GROUPS, type Group, isOrnamentalKind, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
+import { type CatalogueRecord, GeneralCare, GLANCE_KINDS, GROUPS, type Group, isOrnamentalKind, ORNAMENTAL_KINDS, parseCatalogueRecord, REQUIRED_GROUPS } from './schema';
 
 /*
  * The checks behind `npm run plants:check` and the table behind `npm run plants:report` (docs/DATA-COVERAGE.md).
@@ -113,6 +113,45 @@ export function checkCatalogue(files: PlantFile[], registry: RegistrySource[], e
   for (const r of records) if (r.identity.lookAlike) groups.set(r.identity.lookAlike, [...groups.get(r.identity.lookAlike) ?? [], r.id]);
   for (const [key, members] of groups) if (members.length < 2) problems.push(`${members[0]}: look-alike group "${key}" has no other plant in it`);
   return { records, problems };
+}
+
+/**
+ * General care by kind (data/general-care/<kind>.json, ADR 0017): the schema, the file name is the kind, sources exist
+ * and may be cited, the glance agrees with the care rules, no months or northern orientation, and every ornamental
+ * kind has one.
+ */
+export function checkGeneralCare(files: PlantFile[], registry: RegistrySource[]): { general: GeneralCare[]; problems: string[] } {
+  const problems: string[] = [];
+  const general: GeneralCare[] = [];
+  const byId = new Map(registry.map(s => [s.id, s]));
+  for (const { file, json } of files) {
+    const parsed = GeneralCare.safeParse(json);
+    if (!parsed.success) { parsed.error.issues.forEach(i => problems.push(`${file}: ${i.path.join('.') || '(file)'}: ${i.message}`)); continue; }
+    const g = parsed.data;
+    const where = `general care for ${g.kind}`;
+    if (file.replace(/^.*[\\/]/, '').replace(/\.json$/, '') !== g.kind) problems.push(`${file}: kind "${g.kind}" doesn't match the file name`);
+    for (const ref of g.provenance.sources.care) {
+      const src = byId.get(ref.id);
+      if (!src) problems.push(`${where}: cites "${ref.id}", which isn't in data/sources.json`);
+      else if (src.use === 'cross-check only' || src.use === 'dont-use') problems.push(`${where}: cites "${ref.id}" (${src.use}); it can't be the source of a value`);
+    }
+    for (const [question, kind] of Object.entries(GLANCE_KINDS) as [keyof typeof GLANCE_KINDS, string][]) {
+      const item = g.glance[question];
+      if (!item) continue;
+      const has = g.care.some(c => c.kind === kind);
+      if (item.answer !== 'no' && !has) problems.push(`${where}: glance.${question} is "${item.answer}" but there's no "${kind}" care job to say when`);
+      if (item.answer === 'no' && has) problems.push(`${where}: glance.${question} is "no" but there's a "${kind}" care job`);
+    }
+    if (g.care.some(c => 'flowers' in c.when || ('during' in c.when && c.when.during === 'flowering'))) problems.push(`${where}: timing by flowering needs a plant's own flowering seasons; use a season`);
+    for (const [path, s] of strings({ care: g.care, glance: g.glance, name: g.name }, 'general')) {
+      const m = MONTH_RE.exec(s);
+      if (m) problems.push(`${where}: ${path} names a month ("${m[1]}")`);
+      if (NORTHERN_RE.test(s)) problems.push(`${where}: ${path} has northern-hemisphere orientation advice`);
+    }
+    general.push(g);
+  }
+  if (files.length) for (const k of ORNAMENTAL_KINDS) if (!general.some(g => g.kind === k) && !problems.some(p => p.includes(`${k}.json`))) problems.push(`no general care for ${k} (data/general-care/${k}.json)`);
+  return { general, problems };
 }
 
 /* ---------- Coverage report ---------- */

@@ -1,0 +1,379 @@
+{
+  "id": "wisteria",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Wisteria",
+      "aliases": [
+        "Chinese wisteria",
+        "Japanese wisteria",
+        "Wisteria sinensis",
+        "Wisteria floribunda"
+      ]
+    },
+    "latin": "Wisteria sinensis, W. floribunda",
+    "family": "Fabaceae",
+    "kind": "climber",
+    "colour": "#9C8BC9"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      50,
+      100
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a grafted, named plant, ideally one in flower: seed-grown plants can take up to 20 years to flower."
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Soft shoots from late spring, or layer a low stem into the soil in summer."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 400,
+      "betweenRows": 400
+    },
+    "squares": 100.0,
+    "heightCm": [
+      400,
+      1000
+    ],
+    "spreadCm": [
+      400,
+      1000
+    ],
+    "rootDepthCm": 60,
+    "pot": {
+      "minDiameterCm": 60,
+      "minDepthCm": 50
+    },
+    "climbs": true,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "medium",
+    "ph": [
+      5.5,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 34,
+    "frostTender": false,
+    "chillHours": [
+      300,
+      800
+    ]
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "season": "summer",
+        "part": "mid"
+      },
+      "howTo": "After flowering, cut this year's long, whippy green shoots back to five or six leaves. Leave the main framework alone.",
+      "why": "Keeps it in check and turns growth into short flowering spurs.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "winter",
+        "part": "mid"
+      },
+      "howTo": "While it is bare, shorten the summer-pruned shoots to two or three buds, close to the old wood, and take out anything crowding the frame.",
+      "why": "You can see the whole framework, and the fat flower buds sit on these short spurs.",
+      "skill": "moderate",
+      "optional": false
+    },
+    {
+      "kind": "tie in",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Tie the strongest new stems to the frame to fill gaps; cut off the rest.",
+      "why": "A well-spread framework flowers all over.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells, especially from mid summer into autumn and while young.",
+      "why": "Drought late in the season costs next spring's flower buds.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Take 10 cm tips of soft new shoots, strip the lower leaves and root them in damp mix under a plastic bag. Easier: peg a low stem into a pot of mix in summer and cut it free once rooted.",
+      "why": "Cuttings and layers come true to the parent, but take years to flower.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "softwood"
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "No need: the summer prune takes off the spent flower stems and most of the poisonous pods."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "Twice a year: shorten the long shoots in summer after flowering, then cut them to two or three buds in winter."
+    },
+    "cuttings": {
+      "answer": "optional",
+      "why": "Soft cuttings or layering work, but grafted plants flower years sooner; it's slow to reward."
+    },
+    "dont": [
+      {
+        "what": "Don't plant a seed-grown wisteria.",
+        "why": "It may not flower for up to 20 years; buy a grafted, named plant."
+      },
+      {
+        "what": "Don't let it ramble unpruned.",
+        "why": "It grows over 10 m, gets into gutters and roofs, and flowers less."
+      },
+      {
+        "what": "Don't cut off the short spurs in winter.",
+        "why": "They carry the flower buds."
+      },
+      {
+        "what": "Don't let children or pets eat the pods or seeds.",
+        "why": "All parts are poisonous, the seeds most."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "vine",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 2,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the seeds and pods most (eaten)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "The seeds and pods are poisonous if eaten."
+  },
+  "beginner": {
+    "score": 2,
+    "reason": "Spectacular but very vigorous: it needs a strong frame, two prunes a year and patience.",
+    "mistakes": [
+      "Buying a seedling that won't flower for years.",
+      "Pruning only in winter, or not at all."
+    ],
+    "firstYear": "Plant a grafted plant in full sun by a sturdy pergola or wall, tie in a few strong stems and water well in dry spells."
+  },
+  "look": {
+    "form": "climbing",
+    "foliage": {
+      "colour": [
+        "#6B8F3C"
+      ],
+      "texture": "medium",
+      "variegated": false,
+      "autumnColour": "#D9B640"
+    },
+    "flowers": {
+      "colours": [
+        "#9C8BC9",
+        "#F2EFF6"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      5,
+      10
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "No flowers",
+      "kind": "disorder",
+      "signs": "Lots of leafy growth but few or no flowers.",
+      "fix": "Prune twice a year to make spurs, and water through late summer; give it full sun.",
+      "prevent": "Buy a grafted plant, and avoid high-nitrogen feeds."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/wisteria",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/wisteria-wisdom/10067080",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/pruning-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/wisteria-wisdom/10067080",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/wisteria",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/wisteria-wisdom/10067080",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/wisteria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Two species, grown and pruned the same way: W. floribunda (Japanese) has longer flower sprays, flowers with its leaves and twines clockwise; W. sinensis (Chinese) flowers before its leaves and twines anticlockwise (RHS). Pruning: RHS times the summer prune for northern mid to late summer and the winter prune for midwinter; converted to seasons. Gardening Australia agrees on summer and winter but older segments warn against winter cuts that take the flower buds. Gardening Australia says it can take seven years to flower. Lifespan, spacing, root depth, pot size, pH, chill hours, climate rules and the cutting length are Claude's estimates. Toxic parts beyond ASPCA's \"toxic\" (seeds and pods most) are general knowledge. Weed status not checked: W. sinensis naturalises in places overseas. Care confidence lowered on review (19 Dec 2026): sources disagree."
+  }
+}

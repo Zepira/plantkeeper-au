@@ -1,0 +1,466 @@
+{
+  "id": "alstroemeria",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Alstroemeria",
+      "aliases": [
+        "Peruvian lily",
+        "Lily of the Incas"
+      ]
+    },
+    "latin": "Alstroemeria",
+    "family": "Alstroemeriaceae",
+    "kind": "perennial",
+    "colour": "#E8862E",
+    "lookAlike": "lily"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant a potted plant in spring or autumn into warm, damp, well-drained soil in sun."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Dig a section from a big clump as deep as you can, keeping the fleshy roots whole, and replant it with the roots well covered."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Hybrids don't come true."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 50
+    },
+    "squares": 2,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 30
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      7
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "low",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 32,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Push a few twiggy sticks or stakes in around tall kinds as the shoots come.",
+      "why": "Heavy stems snap in wind or rain. Dwarf kinds need none.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Keep the soil moist while it flowers; pots need water regularly. Established plants in the ground cope with little.",
+      "why": "The fleshy roots store water, but dry soil cuts flowering short.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "When a flower cluster fades, hold the stem low down and pull it out of the clump with a gentle tug. Pick flowers the same way.",
+      "why": "Pulling (not cutting) the stems brings more flowering stems and stops seed.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Pull out any old dead stems before the new shoots come.",
+      "why": "Tidies the clump.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "autumn",
+        "part": "mid"
+      },
+      "howTo": "Spread a thick layer of mulch over the roots, especially for young plants in frosty areas.",
+      "why": "Protects the roots from frost while they establish.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "summer",
+        "part": "mid",
+        "fromYear": 3
+      },
+      "howTo": "When a clump outgrows its spot, dig out a section as deeply as you can, pull off its flowering stems, and replant it with the roots well covered.",
+      "why": "Keeps it in bounds and gives you more plants.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Pull spent stems right out from the base: it brings more flowers. Cutting leaves stubs and fewer new stems."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Only pull out old dead stems in early spring.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "It grows from fleshy roots: divide a clump instead."
+    },
+    "dont": [
+      {
+        "what": "Don't cut the flower stems: pull them.",
+        "why": "Pulling a stem from the base makes the plant send up more."
+      },
+      {
+        "what": "Don't plant the weedy species near bushland.",
+        "why": "Parrot lily (A. pulchella, also sold as A. psittacina) and some forms of A. aurea spread into bush in south-eastern Australia."
+      },
+      {
+        "what": "Don't handle it without gloves.",
+        "why": "The sap irritates skin and many people are allergic to it."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "sap (skin irritation and allergy in people)"
+    ],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "safe",
+      "chickens": "unknown"
+    },
+    "children": "Wear gloves; the sap can cause a skin rash.",
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "VIC"
+      ],
+      "note": "Some species, not the usual garden hybrids: A. aurea is naturalised in parts of Victoria and some forms are weedy; parrot lily (A. pulchella) is invasive in parts of south-eastern Australia (HortFlora); Gardening Australia says A. psittacina is a weed in some areas. Not declared. State lists not checked."
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough, water-wise and flowers for months; just pull, don't cut, the stems.",
+    "mistakes": [
+      "Cutting stems instead of pulling them.",
+      "Planting a weedy species near bush.",
+      "Handling it without gloves."
+    ],
+    "firstYear": "Plant in a sunny spot, stake tall kinds, and pull spent stems from the base all through flowering."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#5B8A4A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E8862E",
+        "#E9A0B4",
+        "#F2C94C",
+        "#C8385A",
+        "#F4F1E8"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Young shoots chewed in spring.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    },
+    {
+      "name": "Root rot",
+      "kind": "disease",
+      "signs": "Stems wilt and yellow in wet soil.",
+      "fix": "Improve drainage; bin rotten pieces.",
+      "prevent": "Free-draining soil."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Mottled, streaked leaves and stunted stems.",
+      "fix": "Bin the plant; there's no cure."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/ada6ee36-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Alstroemeria aurea, A. haemantha and A. pulchella."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peruvian-lily",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/ada6ee36-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Alstroemeria aurea, A. haemantha and A. pulchella."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/2015---ep-17/9436674",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alstroemeria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/ada6ee36-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Alstroemeria aurea, A. haemantha and A. pulchella."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alstroemeria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/2015---ep-17/9436674",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alstroemeria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alstroemeria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/2015---ep-17/9436674",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alstroemeria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peruvian-lily",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/2015---ep-17/9436674",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/ada6ee36-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Alstroemeria aurea, A. haemantha and A. pulchella."
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/alstroemeria/9441238",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/ada6ee36-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Alstroemeria aurea, A. haemantha and A. pulchella."
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/alstroemeria/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for garden alstroemerias (mostly hybrids). Divide timing conflicts: Gardening Australia (an Adelaide grower) divides when the foliage dies down in mid summer, or any time with big pieces; RHS divides in spring. Mid summer is used here. The weed VIC flag rests on HortFlora (A. aurea naturalised in Victoria), not a state weed list; whether parrot lily is A. pulchella or A. psittacina is a naming muddle in the sources. Spacing, spread, root depth, pot size, pH, lifespan, sowMin/growMax and heat/wind/salt ratings are Claude's estimates."
+  }
+}

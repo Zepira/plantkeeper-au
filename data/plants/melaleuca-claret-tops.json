@@ -1,0 +1,308 @@
+{
+  "id": "melaleuca-claret-tops",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Claret Tops melaleuca",
+      "aliases": [
+        "Dwarf melaleuca",
+        "Claret Tops",
+        "Melaleuca linariifolia 'Claret Tops'"
+      ]
+    },
+    "latin": "Melaleuca linariifolia 'Claret Tops'",
+    "family": "Myrtaceae",
+    "kind": "shrub",
+    "colour": "#8E2F3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      15,
+      30
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Just-hardened new growth; the named form only comes true from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 120,
+      "betweenRows": 120
+    },
+    "squares": 16.0,
+    "heightCm": [
+      40,
+      150
+    ],
+    "spreadCm": [
+      100,
+      200
+    ],
+    "rootDepthCm": 40,
+    "pot": {
+      "minDiameterCm": 40,
+      "minDepthCm": 40
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      5,
+      8.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "flowers": "end",
+        "weeks": 2
+      },
+      "howTo": "After flowering, cut off most of each spent flower and trim the outside lightly; take no more than a third of the bush at a time. Keep cuts in the leafy growth.",
+      "why": "It branches and makes more of the claret new growth it's grown for.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take just-hardened new growth, strip the lower leaves and root in damp, gritty mix.",
+      "why": "They usually strike within a couple of weeks.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water through its first summer; after that it copes with dry spells.",
+      "why": "Helps it root.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "prune": {
+      "answer": "yes",
+      "why": "A light trim after flowering keeps it dense and brings more red new growth."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Just-hardened new growth strikes quickly."
+    },
+    "dont": [
+      {
+        "what": "Don't cut back into old, bare wood.",
+        "why": "It may not reshoot from there."
+      },
+      {
+        "what": "Don't take more than a third off at once.",
+        "why": "Hard cuts set it back."
+      },
+      {
+        "what": "Don't plant it within 3.5 m of a sewer pipe.",
+        "why": "South Australia's sewerage rules list it: the roots can get in."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "A tough, compact foliage shrub for most soils, with little to do but a trim.",
+    "mistakes": [
+      "Cutting into old wood."
+    ],
+    "firstYear": "Plant in full sun, water through the first summer, and trim lightly after it flowers."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#5B7F3E",
+        "#8E2F3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4EFDC"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "showy": false,
+      "part": "early"
+    },
+    "yearsToMature": [
+      2,
+      4
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/stories/a-pruning-tip/",
+          "checked": "2026-12-19",
+          "note": "Callistemon and Melaleuca in general."
+        }
+      ],
+      "space": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "aps-nsw",
+          "url": "https://resources.austplants.com.au/stories/a-pruning-tip/",
+          "checked": "2026-12-19",
+          "note": "Callistemon and Melaleuca in general."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-tidy-up/9437508",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ],
+      "safety": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19",
+          "note": "No toxicity noted; no ASPCA entry for Melaleuca."
+        }
+      ],
+      "look": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/579",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Only one sourced profile (Plant Selector+), which gives 0.4 to 1.5 m high and 1 to 2 m wide; nursery pages (cross-check only) give about 1 to 2 m. Pruning is APS NSW's advice for melaleucas and bottlebrushes in general, plus Gardening Australia's tip-prune by up to a third for Melaleuca 'Little Red'; 'no more than a third at once' and 'just-hardened cuttings strike in two weeks' are from ANPSA bulletins found in search, not read in full. Salt tolerance: nursery pages say coastal; recorded as medium. ASPCA warns about concentrated tea tree (Melaleuca) oil, not the plant. Lifespan, spacing, root depth, pot size, pH, climate rules and the cutting season are Claude's estimates. Care confidence lowered to low on review (19 Dec 2026): part of the care rests on pages not read in full."
+  }
+}

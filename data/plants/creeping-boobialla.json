@@ -1,0 +1,346 @@
+{
+  "id": "creeping-boobialla",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Creeping boobialla",
+      "aliases": [
+        "Myoporum parvifolium",
+        "Creeping myoporum",
+        "Fine-leaf boobialla"
+      ]
+    },
+    "latin": "Myoporum parvifolium",
+    "family": "Scrophulariaceae",
+    "kind": "groundcover",
+    "colour": "#4E7A3A"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Hardened shoots of this season's growth strike easily, even pushed straight into the ground."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 150,
+      "betweenRows": 150
+    },
+    "squares": 25.0,
+    "heightCm": [
+      10,
+      30
+    ],
+    "spreadCm": [
+      150,
+      300
+    ],
+    "rootDepthCm": 30,
+    "pot": {
+      "minDiameterCm": 30,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      5.5,
+      8.5
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "high",
+    "salt": "high"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 40,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Tip-prune the ends lightly where it's spreading too far, and peg stems down (a tent peg or a rock) where you want it to fill in.",
+      "why": "A light trim is all it needs; pegged stems root and spread it.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Cut 15 cm lengths of firm new growth, strip the lower half of the leaves, and push them into damp soil or mix; keep them watered.",
+      "why": "It's the easiest way to cover more ground.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water through its first summer; after that it's drought tolerant.",
+      "why": "Helps it root before it has to fend for itself.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "The small flowers drop by themselves."
+    },
+    "cutBack": {
+      "answer": "optional",
+      "why": "Only a light tip trim to keep it in bounds; it doesn't need cutting hard.",
+      "howFar": "tidy up"
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Firm new shoots strike easily, even pushed straight into the ground."
+    },
+    "dont": [
+      {
+        "what": "Don't prune it hard every year.",
+        "why": "A light tip trim is enough; hard cuts can set it back."
+      },
+      {
+        "what": "Don't plant it in shade.",
+        "why": "It goes thin and sparse."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "groundcover",
+    "functions": [
+      "ground cover",
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Fast, tough cover that handles drought, salt, poor soil and the odd footstep.",
+    "mistakes": [
+      "Planting in shade.",
+      "Pruning it hard."
+    ],
+    "firstYear": "Plant in full sun, water through the first summer, and peg stems where you want it to spread."
+  },
+  "look": {
+    "form": "mat",
+    "foliage": {
+      "colour": [
+        "#4E7A3A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F7F5F0",
+        "#EBC9D6"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true,
+      "part": "late"
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "tube"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/207",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/207",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/207",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/native-groundcovers/12776010",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/207",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/native-groundcovers/12776010",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/207",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-tidy-up/9437508",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "uc-ipm",
+          "url": "https://ipm.ucanr.edu/PMG/GARDEN/PLANTS/myoporum.html",
+          "checked": "2026-12-19",
+          "note": "Genus page, Californian."
+        }
+      ],
+      "safety": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19",
+          "note": "No toxicity or weed status noted; no ASPCA entry found."
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/myoporum-parvifolium/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "plant-selector-sa",
+          "url": "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/207",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/native-groundcovers/12776010",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "low",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. ANPSA gives the flowers as 75 mm across, surely a slip for about 7 to 10 mm; Gardening Australia calls them small. Forms: fine-leaf, broad-leaf and purple-leaf. The 15 cm cuttings pushed straight into the ground (about 70% strike) are from an ANPSA study-group bulletin found in search, not read in full. UC IPM warns some Myoporum species are invasive weeds (not this one, an Australian native). Lifespan, spacing, root depth, pot size, climate rules and the trim and cutting season are Claude's estimates. Pet toxicity unknown. Care confidence lowered to low on review (19 Dec 2026): part of the care rests on pages not read in full."
+  }
+}

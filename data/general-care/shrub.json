@@ -1,0 +1,182 @@
+{
+  "kind": "shrub",
+  "name": "Shrubs",
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "On shrubs with big flower heads (azaleas, camellias, rhododendrons), snap faded heads off where they meet the stem, without harming the buds below. Skip shrubs grown for berries.",
+      "why": "Tidier, and more energy for next year's buds.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "If it flowered in winter or spring, prune it straight after flowering: take off up to a third, cutting just above a leaf or bud. If it flowers in summer or autumn, prune it in late winter instead. Dead or damaged stems can come off any time.",
+      "why": "Pruning at the wrong time cuts off next season's flower buds.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Take 8 to 12 cm tips of this season's growth that have started to firm up, strip the lower leaves and root them in damp mix in bright shade.",
+      "why": "Most shrubs root well from semi-hardwood cuttings.",
+      "skill": "moderate",
+      "optional": true,
+      "cutting": "semi-hardwood"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed lightly. For natives, especially grevilleas, banksias and wattles, use a low-phosphorus native fertiliser.",
+      "why": "Many natives are harmed by phosphorus.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "mulch",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "After watering, spread 5 to 7 cm of mulch, kept clear of the stems.",
+      "why": "Holds moisture in the soil and keeps stems from rotting.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "optional",
+      "why": "Only shrubs with big flower heads benefit."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A light prune after flowering keeps most shrubs bushy."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Most shrubs root from semi-hardwood cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't prune spring-flowering shrubs in winter.",
+        "why": "You cut off the buds about to flower."
+      },
+      {
+        "what": "Don't cut lavender and similar shrubs back into old, bare wood.",
+        "why": "They may not grow back from it."
+      },
+      {
+        "what": "Don't give natives a high-phosphorus fertiliser.",
+        "why": "Grevilleas, banksias and wattles can be killed by it."
+      }
+    ]
+  },
+  "defaults": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      30
+    ],
+    "deciduous": false,
+    "heightCm": [
+      60,
+      200
+    ],
+    "spreadCm": [
+      60,
+      150
+    ],
+    "spacingCm": 100,
+    "rootDepthCm": 40,
+    "sun": "part",
+    "water": "medium",
+    "frost": "half-hardy",
+    "start": "seedling"
+  },
+  "provenance": {
+    "sources": {
+      "care": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/profile?pid=129",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/advice/beginners-guide/pruning-plants/pruning-shrubs",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-natives/9430616",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/maintaining-natives/9426644",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/native-tidy-up/9437508",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "green-adelaide",
+          "url": "https://www.greenadelaide.sa.gov.au/discover/gardening/native-plant-after-care",
+          "checked": "2026-12-19",
+          "note": "Native plant after-care page."
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/PROPGATE/propagat.htm",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://anbg.gov.au/gardens/living/horticulture/fertilising.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/propagation/techniques",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/lavender/growing-guide",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "sga",
+          "url": "https://www.sgaonline.org.au/december-gardening-tips/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "care": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the pages cited; not yet checked by a person. General advice for most plants of this kind, shown as general. One prune date can't suit every shrub, so the job says both: after flowering for spring-flowering shrubs, late winter for summer and autumn ones. Sizes, sun and water defaults are Claude's guesses."
+  }
+}

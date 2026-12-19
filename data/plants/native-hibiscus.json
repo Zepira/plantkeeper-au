@@ -1,0 +1,371 @@
+{
+  "id": "native-hibiscus",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Native hibiscus",
+      "aliases": [
+        "Blue hibiscus",
+        "Lilac hibiscus",
+        "Alyogyne huegelii"
+      ]
+    },
+    "latin": "Alyogyne huegelii",
+    "family": "Malvaceae",
+    "kind": "shrub",
+    "colour": "#9B8FD6"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      15
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Half-hardened tips 7 to 8 cm long; soft tips also root. Named colours only come true this way."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Seed is easy with no treatment, but named colours don't come true."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 200,
+      "betweenRows": 200
+    },
+    "squares": 44.4,
+    "heightCm": [
+      150,
+      250
+    ],
+    "spreadCm": [
+      150,
+      250
+    ],
+    "rootDepthCm": 50,
+    "pot": {
+      "minDiameterCm": 50,
+      "minDepthCm": 50
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      8
+    ],
+    "frost": "half-hardy",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 38,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "prune",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Once the main spring flush of flowers is over, cut the whole bush back by a third to a half. It can go harder, to about two-thirds, and reshoots from old wood.",
+      "why": "Unpruned bushes go leggy and bare low down, and the soft spring growth snaps in wind.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "pinch out",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Nip the tips of young plants to make them branch. Long stems can be cut for a vase.",
+      "why": "Starting early keeps it compact.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "spring",
+        "part": "late"
+      },
+      "howTo": "Take half-hardened tips 7 to 8 cm long (the prunings will do), strip the lower leaves and root them in free-draining mix.",
+      "why": "Cuttings strike readily, and named colours only come true this way.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "semi-hardwood",
+      "ready": {
+        "note": "Any plant with firm new shoots can spare a few."
+      }
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water deeply in dry spells through its first summer; after that it needs little.",
+      "why": "It's a dry-country plant once its roots are down.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "no",
+      "why": "Each flower lasts only a day or two and drops by itself."
+    },
+    "prune": {
+      "answer": "yes",
+      "why": "A hard prune after the spring flush each year keeps it bushy; it reshoots from old wood."
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Half-hardened tips root easily, best taken when you prune."
+    },
+    "dont": [
+      {
+        "what": "Don't plant it in soggy ground.",
+        "why": "It won't stand poor drainage."
+      },
+      {
+        "what": "Don't skip the yearly prune.",
+        "why": "It turns straggly and bare at the base."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "shrub",
+    "functions": [
+      "pollinator attractor"
+    ],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "unknown",
+      "cats": "unknown",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Fast, tough and long-flowering in a sunny, well-drained spot; it just needs a yearly prune.",
+    "mistakes": [
+      "Planting in heavy, wet soil.",
+      "Never pruning it."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, water through the first summer, and prune hard after the spring flowers."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#6F8159"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#9B8FD6",
+        "#7B5BB5",
+        "#F4F1F6"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true,
+      "part": "late"
+    },
+    "yearsToMature": [
+      2,
+      3
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "climate": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/pruning-natives/9430616",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/aussie-stunners/9435342",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/APOL21/mar01-14.html",
+          "checked": "2026-12-19",
+          "note": "Short note: hard prune after flowering."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/hibiscus",
+          "checked": "2026-12-19",
+          "note": "Covers Hibiscus syriacus (non-toxic), not Alyogyne; no ASPCA entry for this plant."
+        },
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "anpsa",
+          "url": "https://anpsa.org.au/plant_profiles/alyogyne-huegelii/",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "anbg",
+          "url": "https://www.anbg.gov.au/gnp/gnp6/aly-hueg.html",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://abc.net.au/gardening/factsheets/aussie-stunners/9435342",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "low",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Prune timing: late spring or early summer after the main flush (ANBG, Gardening Australia); how hard varies by source, from a third to two-thirds. Flowering: summer and autumn (ANPSA), late spring to end of summer (ANBG), all year (Gardening Australia). Gardening Australia says the petals are eaten in salads. Pet toxicity unknown: ASPCA lists only true Hibiscus. Lifespan, spacing, root depth, pot size, pH, salt, climate rules, the cutting season and growth to maturity are Claude's estimates. Care confidence lowered on review (19 Dec 2026): sources disagree."
+  }
+}

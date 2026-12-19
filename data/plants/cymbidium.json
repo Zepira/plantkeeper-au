@@ -1,0 +1,431 @@
+{
+  "id": "cymbidium",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Cymbidium",
+      "aliases": [
+        "Cymbidium orchid",
+        "Cymbid",
+        "Boat orchid",
+        "Orchid"
+      ]
+    },
+    "latin": "Cymbidium",
+    "family": "Orchidaceae",
+    "kind": "perennial",
+    "colour": "#E9A0B4"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      10,
+      40
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Buy a flowering-size plant in a pot of coarse orchid bark. Grow it outdoors in good, filtered light, such as under a tree or shade cloth."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "After flowering, cut a crowded plant into clumps of three to five healthy bulbs with leaves; smaller pieces take years to flower."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 50,
+      "betweenRows": 50
+    },
+    "squares": 2,
+    "heightCm": [
+      30,
+      100
+    ],
+    "spreadCm": [
+      40,
+      90
+    ],
+    "rootDepthCm": 20,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "part",
+    "sunHoursMin": 3,
+    "water": "medium",
+    "ph": [
+      5.5,
+      6.5
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 10,
+    "growMax": 30,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "growing"
+      },
+      "howTo": "Water well and evenly from spring to autumn, more in hot weather; in winter let the mix almost dry between waterings. Never leave the pot standing in water.",
+      "why": "It rots if waterlogged but stops growing if it dries out in summer.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Give a slow-release fertiliser and a sprinkle of dolomite lime once a year, then liquid feed every couple of weeks through spring and early summer.",
+      "why": "Feeds the new growths that will flower next winter.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Switch to a liquid feed about once a month (a high-potash orchid feed).",
+      "why": "Helps it set flower spikes for winter.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "flowers": "end",
+        "weeks": 0
+      },
+      "howTo": "When the flowers on a spike are finished, cut the spike off at its base.",
+      "why": "Tidies the plant; the spike won't flower again.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "check for pests",
+      "when": {
+        "season": "autumn",
+        "part": "early"
+      },
+      "howTo": "Check under the leaves for red spider mite (fine mottling, webbing) and scale. Treat with white oil, but not in summer.",
+      "why": "White oil burns the leaves in hot weather.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "repot",
+      "when": {
+        "everyYears": 3,
+        "season": "spring"
+      },
+      "howTo": "After flowering, when the pot is crowded or the bark has broken down, lift it, trim dead roots, divide it into clumps of three to five healthy bulbs if it's big, and repot in fresh coarse orchid mix with new growth facing the edge. Keep it shaded for a few weeks, and start liquid feeding after three or four.",
+      "why": "Old bark turns to mush and rots the roots; a crowded pot flowers less.",
+      "skill": "moderate",
+      "optional": false,
+      "potsOnly": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cut the finished flower spike off at its base."
+    },
+    "cutBack": {
+      "answer": "no",
+      "why": "Leave the leaves on; only remove dead ones."
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from dividing the clump or old leafless bulbs (back bulbs), not cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't cut flower spikes for a vase while they're still in bud.",
+        "why": "The buds might not open: wait until the flowers do."
+      },
+      {
+        "what": "Don't grow it in deep shade or indoors all year.",
+        "why": "It needs good light and the drop from warm days to cool nights in late summer and autumn to set flower spikes."
+      },
+      {
+        "what": "Don't spray white oil in summer.",
+        "why": "It burns the leaves in the heat."
+      },
+      {
+        "what": "Don't divide it into tiny pieces.",
+        "why": "Small divisions take years to flower; keep three to five healthy bulbs per piece."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "unknown",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Tough and long-lived outdoors in pots in much of Australia; it needs good light and cool autumn nights to flower.",
+    "mistakes": [
+      "Too much shade.",
+      "Keeping it indoors through summer and autumn.",
+      "Leaving it in broken-down bark for years."
+    ],
+    "firstYear": "Keep it outdoors in filtered light, water and feed through the warm months, and cut the spike when it finishes."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#4E7A3A"
+      ],
+      "texture": "medium",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#E9A0B4",
+        "#F4F1E8",
+        "#F2C94C",
+        "#9BBF5A",
+        "#C8385A"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      3
+    ],
+    "growthRate": "slow",
+    "plantingSize": {
+      "pot": "200mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Red spider mite",
+      "kind": "pest",
+      "signs": "Fine pale mottling under the leaves, sometimes fine webbing; worst in hot, dry weather.",
+      "fix": "Hose under the leaves; use white oil outside summer."
+    },
+    {
+      "name": "Scale",
+      "kind": "pest",
+      "signs": "Small brown or white bumps on leaves and bulbs.",
+      "fix": "Rub them off, or use white oil outside summer."
+    },
+    {
+      "name": "No flowers",
+      "kind": "disorder",
+      "signs": "Healthy leaves but no spikes.",
+      "fix": "Give it more light and leave it outdoors through autumn for cool nights; feed in late summer."
+    },
+    {
+      "name": "Root rot",
+      "kind": "disease",
+      "signs": "Roots soft and brown, leaves yellowing.",
+      "fix": "Repot into fresh coarse bark, cutting off dead roots.",
+      "prevent": "Repot every few years; don't let it stand in water."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cymbidium/9441866",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/mothers-day-bouquets-whats-safe-pets",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cymbidium/9441866",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/cymbidium-orchids/9426288",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/cymbidium-orchids/9426288",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-orchids/9431886",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/re-potting-orchids/13567244",
+          "checked": "2026-12-19"
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/cymbidium-orchids/how-to-grow-cymbidium-orchids",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/cymbidium-orchids/9426288",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cymbidium/9441866",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/cymbidium-orchids/how-to-grow-cymbidium-orchids",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cymbidium/9441866",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/cymbidium-orchids/how-to-grow-cymbidium-orchids",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/cymbidium-orchids/9426288",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/dividing-orchids/9431886",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/re-potting-orchids/13567244",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/cymbidium-orchids/how-to-grow-cymbidium-orchids",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/mothers-day-bouquets-whats-safe-pets",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/cymbidium/9441866",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/factsheets/cymbidium-orchids/9426288",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/cymbidium-orchids/how-to-grow-cymbidium-orchids",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Grown outdoors in pots in much of Australia. Gardening Australia: survives nights of 4 C or lower; its cymbidium factsheet says don't plant in the ground (they grow but won't flower), though the plant finder tags it for rockeries. Repotting: Gardening Australia every three to four years after flowering (late spring in its timing); RHS at least every two years; three is used. Division size: Gardening Australia three to five bulbs, RHS at least five. The cool-night trigger for flower spikes is from RHS (UK, converted to late summer and autumn). ASPCA: cymbidium is non-toxic in its bouquet article (no plant page found; nothing on horses). Spacing, height, spread, root depth, pot size, pH, lifespan, sowMin/growMax and heat/wind/salt ratings are Claude's estimates."
+  }
+}

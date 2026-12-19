@@ -1,0 +1,459 @@
+{
+  "id": "daffodil",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Daffodil",
+      "aliases": [
+        "Jonquil",
+        "Jonquils",
+        "Narcissus",
+        "Paperwhite",
+        "Daffodils"
+      ]
+    },
+    "latin": "Narcissus",
+    "family": "Amaryllidaceae",
+    "kind": "bulb",
+    "colour": "#F2C94C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      5,
+      20
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "bulb",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant bulbs in autumn as the weather cools, pointy end up, about twice as deep as the bulb is wide (RHS says three times its height), in well-drained soil with compost dug in."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Lift crowded clumps once the leaves have died down and replant the bulbs in autumn."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Several years to flower; named kinds don't come true."
+      }
+    ],
+    "beginnerMethod": "bulb"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 10,
+      "betweenRows": 15
+    },
+    "perSquare": 6,
+    "squares": 0.17,
+    "heightCm": [
+      15,
+      50
+    ],
+    "spreadCm": [
+      10,
+      20
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 4,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 6,
+    "growMax": 24,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "In the ground they rarely need water except in long dry spells; keep pots watered until the leaves die down. Don't let pots sit wet.",
+      "why": "Wet, cold soil rots the bulbs.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "flowers": "start",
+        "weeks": 0
+      },
+      "howTo": "When the flowers open, scatter a complete fertiliser around the clump (pots: a high-potash liquid feed until the leaves yellow).",
+      "why": "Feeds the bulb for next year's flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snap off each flower head as it fades, just behind the bloom. Leave the stem and leaves. Skip this in naturalised drifts if you want them to seed.",
+      "why": "The bulb puts its energy into next year instead of seed.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 8
+      },
+      "howTo": "Once the leaves have yellowed and flopped, six to eight weeks or more after flowering, cut or pull them off at ground level. Don't knot or tie them before then.",
+      "why": "Until then the leaves are filling the bulb for next year's flowers.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "divide",
+      "when": {
+        "season": "autumn",
+        "part": "early",
+        "fromYear": 4
+      },
+      "howTo": "If a clump is crowded and flowering less, lift it while dormant, split it into smaller groups and replant at the same depth.",
+      "why": "Crowded clumps stop flowering.",
+      "skill": "moderate",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Snap off faded flowers so the bulb saves its energy for next year; leave the leaves."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Only once the leaves have yellowed, about six to eight weeks after flowering.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from the offset bulbs a clump makes: divide it instead."
+    },
+    "dont": [
+      {
+        "what": "Don't cut, mow or knot the leaves while they're green.",
+        "why": "They feed next year's flowers; cutting early means fewer flowers next spring."
+      },
+      {
+        "what": "Don't plant in deep shade or soggy soil.",
+        "why": "They won't flower in deep shade, and wet soil rots the bulbs."
+      },
+      {
+        "what": "Don't leave bulbs where dogs dig.",
+        "why": "The bulbs are the most poisonous part."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "all parts, the bulb most (people and pets)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    },
+    "children": "All parts are poisonous if eaten; bulbs can be mistaken for onions."
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Plant once and they come back every year with almost no care in cooler areas.",
+    "mistakes": [
+      "Cutting the leaves off too soon.",
+      "Planting in deep shade.",
+      "Expecting daffodils to come back in hot, humid areas (jonquils cope better)."
+    ],
+    "firstYear": "Plant bulbs in autumn, feed when they flower, snap off spent flowers, and leave the leaves until they yellow."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#5E8C5A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F2C94C",
+        "#F4F1E8",
+        "#E8862E"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "mid",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.5,
+      1
+    ],
+    "growthRate": "medium",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Basal rot",
+      "kind": "disease",
+      "signs": "Leaves yellow early; the bulb is soft and brown from the base.",
+      "fix": "Lift and bin affected bulbs.",
+      "prevent": "Good drainage; worst in warm, wet soil."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Holes in leaves and flowers.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    },
+    {
+      "name": "No flowers (blindness)",
+      "kind": "disorder",
+      "signs": "Leaves come but no flowers.",
+      "fix": "Divide crowded clumps, and leave the leaves on until they yellow next year.",
+      "prevent": "Feed at flowering and never cut the leaves early."
+    },
+    {
+      "name": "Virus",
+      "kind": "disease",
+      "signs": "Yellow streaks on the leaves and poor flowers.",
+      "fix": "Bin the bulb; there's no cure."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-jonquils/10312076",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/daffodil",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-jonquils/10312076",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/daffodils/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/daffodils/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/daffodils/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/bulbs-in-the-tropics/9432590",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/bulb-basics/102332132",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-jonquils/10312076",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/daffodils/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/daffodil",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/narcissus/9441578",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/daffodils/9429142",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/plant-profile-jonquils/10312076",
+          "checked": "2026-12-19"
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/daffodils/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "high",
+      "space": "medium",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for daffodils and jonquils (Narcissus). Gardening Australia: best in cooler southern districts, some kinds flower from mid winter to spring; jonquils (tazetta types) flower by mid winter and are the hardier choice in warmer areas; in the tropics treat bulbs as annuals. Planting depth differs: Gardening Australia twice the bulb's width, RHS three times its height. Spacing, height, spread, root depth, pot size, pH, lifespan, sowMin/growMax and the heat/wind/salt ratings are Claude's estimates. The water rule runs while it flowers because the app's 'growing' span is spring to autumn, which misses this winter grower."
+  }
+}

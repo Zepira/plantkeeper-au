@@ -1,0 +1,452 @@
+{
+  "id": "freesia",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Freesia",
+      "aliases": [
+        "Freesias",
+        "Bedding freesia"
+      ]
+    },
+    "latin": "Freesia",
+    "family": "Iridaceae",
+    "kind": "bulb",
+    "colour": "#F4D35E"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      10
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": true,
+    "deciduous": true
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "bulb",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Plant corms in autumn, pointy end up, about 5 cm deep (about as deep as the corm is tall), in clumps in a sunny, well-drained spot."
+      },
+      {
+        "method": "division",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Separate the offset corms when the clump dies down and replant them in autumn."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Slow to come up and a few years to flower."
+      }
+    ],
+    "beginnerMethod": "bulb"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 8,
+      "betweenRows": 15
+    },
+    "perSquare": 9,
+    "squares": 0.11,
+    "heightCm": [
+      15,
+      45
+    ],
+    "spreadCm": [
+      10,
+      20
+    ],
+    "rootDepthCm": 15,
+    "pot": {
+      "minDiameterCm": 15,
+      "minDepthCm": 15
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 5,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "half-hardy",
+    "heat": "medium",
+    "wind": "medium",
+    "salt": "low"
+  },
+  "climate": {
+    "sowMin": 8,
+    "growMax": 24,
+    "frostTender": false
+  },
+  "care": [
+    {
+      "kind": "feed",
+      "when": {
+        "season": "winter",
+        "part": "early"
+      },
+      "howTo": "When the shoots appear, scatter blood and bone or a little manure; in pots give a high-potash liquid feed every two weeks from when the buds show until the leaves die back.",
+      "why": "Feeds this spring's flowers and next year's corm.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "stake or trellis",
+      "when": {
+        "season": "winter",
+        "part": "mid"
+      },
+      "howTo": "Push a few twiggy sticks or a ring support in around the clump as it grows.",
+      "why": "The thin stems flop, especially in shade.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "water",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Water in dry spells while it grows and flowers; stop once the leaves yellow. Never let pots sit wet.",
+      "why": "The corms rot in waterlogged soil.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 1,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Cut spent flower stems off at their base as they finish.",
+      "why": "Saves the corm's energy and stops it seeding, which is how freesias spread into bushland.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "flowers": "end",
+        "weeks": 6
+      },
+      "howTo": "Once the leaves have gone yellow or brown and straw-like, at least six weeks after flowering, cut them off at ground level.",
+      "why": "Until then the leaves feed next year's corm.",
+      "skill": "easy",
+      "optional": false
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Cutting the spent stems stops seed, which is how garden freesias spread into bushland."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Only once the leaves have yellowed and dried, at least six weeks after flowering.",
+      "howFar": "to the ground"
+    },
+    "cuttings": {
+      "answer": "no",
+      "why": "New plants come from offset corms or seed, not cuttings."
+    },
+    "dont": [
+      {
+        "what": "Don't plant the common cream or white freesia near bushland.",
+        "why": "The F. alba x leichtlinii hybrid seeds into bushland and crowds out native ground orchids."
+      },
+      {
+        "what": "Don't dump old corms or clumps in the bush or green waste.",
+        "why": "Corms and seed grow wherever they land."
+      },
+      {
+        "what": "Don't cut or knot the leaves while green.",
+        "why": "They're feeding next year's corm."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [],
+    "pets": {
+      "dogs": "safe",
+      "cats": "safe",
+      "horses": "unknown",
+      "chickens": "unknown"
+    },
+    "weed": {
+      "declared": [],
+      "environmental": [
+        "SA",
+        "WA",
+        "VIC"
+      ],
+      "note": "The old-fashioned cream and white freesia (F. alba x leichtlinii, often sold as F. refracta) is a weedy bulb in Adelaide (Green Adelaide), a naturalised garden escape in WA (FloraBase) and invades native vegetation in Victoria (HortFlora). Not declared. Modern double kinds set less seed. Other states not checked."
+    }
+  },
+  "beginner": {
+    "score": 4,
+    "reason": "Corms are cheap, flower in their first spring and come back each year in a sunny, dry spot.",
+    "mistakes": [
+      "Overwatering.",
+      "Planting in shade (floppy stems).",
+      "Letting the weedy kinds seed near bushland."
+    ],
+    "firstYear": "Plant corms in autumn, give a little support, cut spent stems, and leave the leaves until they dry off."
+  },
+  "look": {
+    "form": "clump",
+    "foliage": {
+      "colour": [
+        "#5E8C5A"
+      ],
+      "texture": "fine",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#F4F1E8",
+        "#F4D35E",
+        "#C8385A",
+        "#8E6BBF",
+        "#E8862E"
+      ],
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "part": "late",
+      "showy": true
+    },
+    "yearsToMature": [
+      0.3,
+      0.5
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "bulb"
+    }
+  },
+  "problems": [
+    {
+      "name": "Corm rot",
+      "kind": "disease",
+      "signs": "Shoots fail or yellow early; the corm is soft.",
+      "fix": "Lift and bin soft corms.",
+      "prevent": "Free-draining soil; never waterlogged."
+    },
+    {
+      "name": "Aphids",
+      "kind": "pest",
+      "signs": "Small insects clustered on buds and leaves.",
+      "fix": "Hose them off or squash them."
+    },
+    {
+      "name": "Snails and slugs",
+      "kind": "pest",
+      "signs": "Leaves and buds chewed.",
+      "fix": "Pick them off at night, or use a pet-safe bait."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/planting-bulbs/9431018",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/bulb-basics/102332132",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adaa143a-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Freesia leichtlinii and the F. alba x leichtlinii hybrid."
+        }
+      ],
+      "life": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18392",
+          "checked": "2026-12-19",
+          "note": "Freesia alba x leichtlinii."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/planting-bulbs/9431018",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18392",
+          "checked": "2026-12-19",
+          "note": "Freesia alba x leichtlinii."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/planting-bulbs/9431018",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/bulb-basics/102332132",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/planting-bulbs/9431018",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "green-adelaide",
+          "url": "https://www.greenadelaide.sa.gov.au/news/2022-common-weeds-in-spring",
+          "checked": "2026-12-19",
+          "note": "Freesia alba x leichtlinii."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/mothers-day-bouquets-whats-safe-pets",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/news/do-you-know-which-flowers-and-plants-are-toxic-pets-our-experts-explain",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "green-adelaide",
+          "url": "https://www.greenadelaide.sa.gov.au/news/2022-common-weeds-in-spring",
+          "checked": "2026-12-19",
+          "note": "Freesia alba x leichtlinii."
+        },
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adaa143a-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Freesia leichtlinii and the F. alba x leichtlinii hybrid."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18392",
+          "checked": "2026-12-19",
+          "note": "Freesia alba x leichtlinii."
+        }
+      ],
+      "look": [
+        {
+          "id": "rbgv-hortflora",
+          "url": "https://hortflora.rbg.vic.gov.au/taxon/adaa143a-5340-11e7-b82b-005056b0018f",
+          "checked": "2026-12-19",
+          "note": "Freesia leichtlinii and the F. alba x leichtlinii hybrid."
+        },
+        {
+          "id": "dbca-florabase",
+          "url": "https://florabase.dbca.wa.gov.au/browse/profile/18392",
+          "checked": "2026-12-19",
+          "note": "Freesia alba x leichtlinii."
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/freesia/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "medium",
+      "safety": "medium",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. One record for garden freesias. No Gardening Australia plant-finder page for freesia was found; care leans on RHS (a UK indoor/glasshouse guide, so its corm-storage temperatures weren't used) and the Gardening Australia bulb episodes. In Australia they grow from autumn, flower late winter to spring and rest in summer, so the water rule runs while it flowers (the app's 'growing' span is spring to autumn). Feeding timing (early winter, when shoots show) is Claude's conversion. Spacing, height, spread, root depth, pot size, pH, lifespan, sowMin/growMax and the heat/wind/salt ratings are Claude's estimates. Weed states are from Green Adelaide (SA), FloraBase (WA: alien, not a formal listing) and HortFlora (VIC); none is a state weed list. ASPCA says non-toxic to dogs and cats in its bouquet articles; no plant page and nothing on horses."
+  }
+}

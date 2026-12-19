@@ -1,0 +1,421 @@
+{
+  "id": "pelargonium",
+  "schemaVersion": 4,
+  "identity": {
+    "names": {
+      "au": "Geranium",
+      "aliases": [
+        "Zonal geranium",
+        "Zonal pelargonium",
+        "Pelargonium",
+        "Pelargonium × hortorum",
+        "Regal pelargonium",
+        "Martha Washington geranium"
+      ]
+    },
+    "latin": "Pelargonium × hortorum",
+    "family": "Geraniaceae",
+    "kind": "perennial",
+    "colour": "#D23C3C"
+  },
+  "life": {
+    "cycle": "perennial",
+    "lifespanYears": [
+      3,
+      6
+    ],
+    "firstPickYear": 1,
+    "selfSeeds": false,
+    "deciduous": false
+  },
+  "start": {
+    "methods": [
+      {
+        "method": "seedling",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": []
+      },
+      {
+        "method": "cutting",
+        "ok": true,
+        "beginnerFriendly": true,
+        "needs": [],
+        "notes": "Tip cuttings about 10 cm long root very easily; let the cut end dry first."
+      },
+      {
+        "method": "punnet seed",
+        "ok": true,
+        "beginnerFriendly": false,
+        "needs": [],
+        "notes": "Only some seed strains; named kinds come true only from cuttings."
+      }
+    ],
+    "beginnerMethod": "seedling"
+  },
+  "space": {
+    "spacingCm": {
+      "inRow": 40,
+      "betweenRows": 40
+    },
+    "squares": 2.0,
+    "heightCm": [
+      30,
+      60
+    ],
+    "spreadCm": [
+      30,
+      60
+    ],
+    "rootDepthCm": 25,
+    "pot": {
+      "minDiameterCm": 20,
+      "minDepthCm": 20
+    },
+    "climbs": false,
+    "sill": false
+  },
+  "site": {
+    "sun": "full",
+    "sunHoursMin": 6,
+    "water": "low",
+    "ph": [
+      6,
+      7.5
+    ],
+    "frost": "tender",
+    "heat": "high",
+    "wind": "medium",
+    "salt": "medium"
+  },
+  "climate": {
+    "sowMin": 12,
+    "growMax": 35,
+    "frostTender": true
+  },
+  "care": [
+    {
+      "kind": "deadhead",
+      "when": {
+        "every": 2,
+        "unit": "weeks",
+        "during": "flowering"
+      },
+      "howTo": "Snap or snip each faded flower head off where its stalk meets the stem.",
+      "why": "Keeps new flowers coming and stops grey mould starting in dead petals.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "pinch out",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Nip the soft tips off young or newly cut-back plants.",
+      "why": "Makes a bushier plant with more flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "cut back",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Once the main flush of flowers is over, cut the plant back by a third to a half, just above a leaf joint. Regal pelargoniums are cut back the same way after their spring flowers.",
+      "why": "Stops it getting leggy; it bushes up again and flowers well the next spring.",
+      "skill": "easy",
+      "optional": false
+    },
+    {
+      "kind": "take cuttings",
+      "when": {
+        "season": "summer",
+        "part": "late"
+      },
+      "howTo": "Use the prunings: trim healthy shoot tips to about 10 cm, strip all but the top few leaves, let the cut ends dry for a day or two, then push them into gritty potting mix and keep it barely damp.",
+      "why": "They root easily, give you spare plants, and keep a favourite going through a cold winter.",
+      "skill": "easy",
+      "optional": true,
+      "cutting": "tip"
+    },
+    {
+      "kind": "feed",
+      "when": {
+        "season": "spring",
+        "part": "early"
+      },
+      "howTo": "Feed every couple of weeks from spring, switching to a high-potash flower food once buds form.",
+      "why": "More flowers.",
+      "skill": "easy",
+      "optional": true
+    },
+    {
+      "kind": "protect from frost",
+      "when": {
+        "climate": "before first frost"
+      },
+      "howTo": "In frosty places move pots under cover, or keep cuttings indoors on a bright sill over winter.",
+      "why": "Frost kills it.",
+      "skill": "easy",
+      "optional": true
+    }
+  ],
+  "glance": {
+    "deadhead": {
+      "answer": "yes",
+      "why": "Taking off faded heads keeps it flowering and stops rot in old petals."
+    },
+    "cutBack": {
+      "answer": "yes",
+      "why": "Cut it back by a third to a half at the end of summer, or it goes leggy.",
+      "howFar": "by a third"
+    },
+    "cuttings": {
+      "answer": "yes",
+      "why": "Tip cuttings root easily; the end-of-summer prunings make good ones."
+    },
+    "dont": [
+      {
+        "what": "Don't keep it wet.",
+        "why": "It's drought tolerant and rots in soggy soil, especially in winter."
+      },
+      {
+        "what": "Don't plant the cuttings straight away.",
+        "why": "Let the cut ends dry for a day or two so they don't rot."
+      },
+      {
+        "what": "Don't leave it out in frost.",
+        "why": "Frost kills it; in cold places keep it in a pot you can move."
+      }
+    ]
+  },
+  "yield": null,
+  "permaculture": {
+    "layer": "herb",
+    "functions": [],
+    "zone": 1,
+    "guild": [],
+    "chopAndDrop": false
+  },
+  "neighbours": {
+    "companions": [],
+    "apart": []
+  },
+  "safety": {
+    "toxicParts": [
+      "leaves and stems (pets: vomiting, skin irritation)"
+    ],
+    "pets": {
+      "dogs": "toxic",
+      "cats": "toxic",
+      "horses": "toxic",
+      "chickens": "unknown"
+    }
+  },
+  "beginner": {
+    "score": 5,
+    "reason": "Tough, drought tolerant and flowers most of the year in sun; cuttings strike easily.",
+    "mistakes": [
+      "Overwatering.",
+      "Never cutting it back, so it goes leggy.",
+      "Leaving it out in frost."
+    ],
+    "firstYear": "Plant in full sun in free-draining soil, deadhead often, cut back by a third at the end of summer and strike the prunings."
+  },
+  "look": {
+    "form": "mound",
+    "foliage": {
+      "colour": [
+        "#557A35"
+      ],
+      "texture": "bold",
+      "variegated": false
+    },
+    "flowers": {
+      "colours": [
+        "#D23C3C",
+        "#E86F8E",
+        "#F5F0E6",
+        "#E9765A"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "showy": true
+    },
+    "yearsToMature": [
+      1,
+      2
+    ],
+    "growthRate": "fast",
+    "plantingSize": {
+      "pot": "140mm"
+    }
+  },
+  "problems": [
+    {
+      "name": "Grey mould (botrytis)",
+      "kind": "disease",
+      "signs": "Grey fuzz on old flowers and leaves, worse in damp, crowded plants.",
+      "fix": "Pick off affected flowers and leaves and bin them.",
+      "prevent": "Deadhead often and give plants air."
+    },
+    {
+      "name": "Rust",
+      "kind": "disease",
+      "signs": "Rusty spots on the undersides of leaves.",
+      "fix": "Pick off spotted leaves and bin them.",
+      "prevent": "Water the soil, not the leaves."
+    }
+  ],
+  "provenance": {
+    "sources": {
+      "identity": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/pelargonium/9441438",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/geranium",
+          "checked": "2026-12-19"
+        }
+      ],
+      "life": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/pelargonium/9441438",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "start": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/pelargonium/9441438",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/geraniums/10901918",
+          "checked": "2026-12-19",
+          "note": "Pruning and cuttings."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "space": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "site": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/pelargonium/9441438",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "climate": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        },
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/pelargonium/9441438",
+          "checked": "2026-12-19"
+        }
+      ],
+      "care": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/how-to/geraniums/10901918",
+          "checked": "2026-12-19",
+          "note": "Pruning and cuttings."
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "safety": [
+        {
+          "id": "aspca",
+          "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/geranium",
+          "checked": "2026-12-19"
+        }
+      ],
+      "look": [
+        {
+          "id": "abc-gardening-australia",
+          "url": "https://www.abc.net.au/gardening/plant-finder/pelargonium/9441438",
+          "checked": "2026-12-19"
+        },
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ],
+      "problems": [
+        {
+          "id": "rhs",
+          "url": "https://www.rhs.org.uk/plants/popular/pelargonium/growing-guide",
+          "checked": "2026-12-19",
+          "note": "UK page: used for how, not for timing."
+        }
+      ]
+    },
+    "confidence": {
+      "identity": "high",
+      "life": "low",
+      "start": "medium",
+      "space": "low",
+      "site": "medium",
+      "climate": "low",
+      "care": "high",
+      "safety": "high",
+      "look": "medium",
+      "beginner": "low",
+      "permaculture": "low",
+      "problems": "medium"
+    },
+    "verified": false,
+    "notes": "Drafted by Claude (G3, 19 Dec 2026) from the sources cited; not yet checked by a person. Covers zonal geraniums; regal pelargoniums (RHS) prefer part shade, flower a little earlier and are cut back after their spring flowers, which is Claude's reading rather than a sourced timing. ABC's cut-back timing (end of summer, by a third to a half) is used; RHS gives softwood cuttings spring to autumn, best in late summer. Sizes, spacing, root depth, pot size, pH, salt, climate rules, lifespan and the deadhead and pinch timing are Claude's estimates. ASPCA lists Pelargonium as toxic to dogs, cats and horses. Native budworm caterpillars are a common Australian pest of geraniums but no citable page was read for it."
+  }
+}
