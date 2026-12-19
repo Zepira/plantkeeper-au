@@ -15,6 +15,15 @@ export async function googleSignIn(auth: Auth): Promise<void> {
   await signInWithPopup(auth, new GoogleAuthProvider());
 }
 
+/** Sign in with Apple is offered on iPhone only (ADR 0019). */
+export const appleSignInOffered = false;
+export async function appleSignIn(_auth: Auth): Promise<void> {
+  throw new Error('Sign in with Apple is on the iPhone app.');
+}
+
+/** Nothing to revoke on the web: Apple sign-in is iPhone only. */
+export const appleRevoke = async (_auth: Auth): Promise<void> => undefined;
+
 /** Where an emailed link brings the person back to: this site, keeping the account-deletion link (?delete). */
 export function linkTarget(): string {
   const back = /[?&]delete\b/.test(globalThis.location?.search ?? '') ? '/?delete' : '';

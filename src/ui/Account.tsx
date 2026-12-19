@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, Text, TextInput, View } from 'react-native';
 import { CloudCheck, EnvelopeSimple, GoogleLogo, SignOut, UserCircle, X } from 'phosphor-react-native';
-import { emailLinkOffered, firebaseReady, sendEmailLink, signInWithGoogle, signOut, useUser } from '../data/backend';
+import { appleSignInOffered, emailLinkOffered, firebaseReady, sendEmailLink, signInWithApple, signInWithGoogle, signOut, useUser } from '../data/backend';
+import { AppleButton } from './AppleButton';
 import { F, T, go, goText, quiet, quietText, text } from './theme';
 
 /* The account pill: "Sign in to save" when signed out, the person's name with a saved tick when signed in. */
@@ -54,6 +55,8 @@ export function SignIn({ intro }: { intro?: string }) {
   return (
     <>
       <Text style={text.muted}>{intro ?? 'Sign in to keep your plan and pick it up on any device.'}</Text>
+      {/* On iPhone, Apple first and at least as prominent as Google (App Review 4.8, ADR 0019). */}
+      {appleSignInOffered && <AppleButton onPress={() => { signInWithApple().catch(fail); }} />}
       <Pressable onPress={() => signInWithGoogle().catch(fail)} style={[quiet, { backgroundColor: T.tile }]}>
         <GoogleLogo size={18} color={T.ink} weight="bold" /><Text style={quietText}>Continue with Google</Text>
       </Pressable>

@@ -11,7 +11,8 @@
       "bundleIdentifier": "com.zepiralabs.plantkeeper",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "adaptiveIcon": {
@@ -48,7 +49,8 @@
         {
           "color": "#2F6F4E"
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "scheme": "plantkeeper",
     "runtimeVersion": {
