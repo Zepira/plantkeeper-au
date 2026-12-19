@@ -39,6 +39,8 @@ export interface SummaryInput {
   calibration?: Record<string, Calibration>;
   prices?: Prices;
   goal?: Goal;
+  /** Minutes a week the household has for the garden (absent: as much as it takes). */
+  minutesAWeek?: number;
 }
 
 /** How much of what the family eats of a food the garden would give. */
@@ -137,7 +139,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   // A pot garden has no estimate of its own (it's a space, not a bed): with nothing to go on, nothing is held back.
   const lit = areas.filter(a => input.sun?.[a.id]);
   const sunny = lit.length ? Math.max(...lit.map(a => input.sun![a.id].summer)) : undefined;
-  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny });
+  const sized = chooseForSpace({ estimate, records, climate, today, keeping, areas, prices: input.prices, goal: input.goal, beginner: household.experience === 'none', bestSunHours: sunny, minutesAWeek: input.minutesAWeek });
   const { kept, cleared: replaced } = clearPlanned(input.plantings, today);
   const place: PlaceInput = { garden, plantings: kept, records, climate, household, from: today, stagger: true, sun: input.sun };
   // Quick crops first, a little and often, best first; then the rest season by season around them.

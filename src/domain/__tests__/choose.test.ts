@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { CHEAP_AUD, FILL, GOAL, chooseForSpace, roundsOf } from '../choose';
+import { CHEAP_AUD, FILL, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
 import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
@@ -113,6 +113,20 @@ describe('what to grow in this space', () => {
     // In full sun, or with no sun map, nothing is held back for sun.
     expect(choose(beds(3), { bestSunHours: 9 }).left.some(l => l.why === 'not enough sun')).toBe(false);
     expect(small.left.some(l => l.why === 'not enough sun')).toBe(false);
+  });
+  it('stays within the ground the household has time to look after (R33)', () => {
+    const quick = choose(beds(8), { minutesAWeek: 15 }), free = choose(beds(8));
+    expect(quick.busiestM2).toBeLessThanOrEqual(15 / MINUTES_PER_M2_WEEK + 0.05);
+    expect(quick.minutesAWeek).toBeLessThanOrEqual(16);
+    expect(quick.timeLimited).toBe(true);
+    expect(quick.selected.length).toBeLessThan(free.selected.length);
+    // The best use of that little ground is still herbs and leaves.
+    expect(quick.selected).toEqual(expect.arrayContaining(['chives', 'lettuce']));
+    // With time to spare the space is the limit, and it says how long the plan takes.
+    expect(free.timeLimited).toBe(false);
+    expect(choose(beds(2), { minutesAWeek: 600 }).timeLimited).toBe(false);
+    expect(free.minutesAWeek).toBe(Math.round(free.busiestM2 * MINUTES_PER_M2_WEEK));
+    expect(free.busiestM2).toBeLessThanOrEqual(free.growM2 * FILL + 0.05);
   });
   it('gives the same answer twice, and nothing for an empty garden', () => {
     expect(choose(beds(2))).toEqual(small);

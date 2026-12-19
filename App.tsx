@@ -13,7 +13,7 @@ import { MODEL_DATA } from './src/data/consumption';
 import { SOURCES } from './src/data/sources';
 import learnJson from './src/data/learn.json';
 import tipsJson from './src/data/tips.json';
-import { type Answers, readAnswers, householdFor, priorityOf } from './src/domain/answers';
+import { type Answers, TIME_MINUTES, readAnswers, householdFor, priorityOf } from './src/domain/answers';
 import { GOAL } from './src/domain/choose';
 import { type Want, autoArrange, wantsFromPlan } from './src/domain/arrange';
 import { toEnginePlant } from './src/domain/catalogue';
@@ -619,6 +619,8 @@ export default function App() {
     return {
       estimate: family.estimate, garden: current, plantings: gardenPlantings, records: recordsById, climate, household: answers,
       today: todayISO(), keeping: answers.keeping, calibration: harvestCalibration, prices: plan.prices ?? {}, goal: GOAL[priorityOf(answers)], sun,
+      // Only once they've been asked: someone who skipped the questions isn't held to the default hour.
+      minutesAWeek: answers.done === 'finished' ? TIME_MINUTES[answers.time] : undefined,
     };
   }, [summaryOpen, climate, current, plantingAreas, growPlaces, family, gardenPlantings, recordsById, answers, harvestCalibration, plan.prices, casters]);
   const summary = useMemo(() => (summaryInput ? growingSummary(summaryInput) : null), [summaryInput]);

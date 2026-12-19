@@ -8,6 +8,7 @@ _Researched 19 Dec 2026 by Claude; nothing here is verified by a person or teste
 - **Part B** is the rules, numbered R1–R40, each written so it can become a test.
 - **Part C** is what the three videos add.
 - **Part D** is what we still don't know.
+- **Part E** is nutrition; **Part F** is making food last on a budget (rules R41–R47).
 
 ---
 
@@ -322,6 +323,68 @@ Each is written to be testable. "Need" is the consumption model's figure; "kept"
 
 ---
 
+## Part F: making food last on a budget (More Than Farmers, read 19 Dec 2026)
+
+_Alana's suggestion. Five videos from the More Than Farmers channel, transcripts read in full (auto-captions, so some numbers may be mis-heard): "How to Preserve a Year's Worth of Food Without Going Insane", "How Much Space to Grow and Store 75% of Your Food", "How We Stock Our Pantry for Winter", "Easy Crops to Grow to Stock Your Pantry" and "This Common Root Cellar Mistake Can Be Deadly". A family of six in Ohio (winters below freezing), about 500 m² of beds. Their claims, restated; none checked against a food-safety or Australian source._
+
+**Their order of effort, least work first.** This is the most useful thing in the videos, and it matches the four jobs in the storage research:
+
+1. **Cure and put on a shelf:** potatoes, sweet potatoes, onions, garlic, pumpkin. No kitchen work at all.
+2. **Straight into a fridge:** carrots, unwashed, in bags.
+3. **Dry on the plant, shell, and bucket:** dry beans, dent corn, popcorn, herbs. Cooked in winter.
+4. **Freeze:** berries, sweet corn, broccoli, green beans, pumpkin puree. Tomatoes are frozen whole at the peak and bottled later, in a few big sessions in a quiet week.
+5. **Bottle last**, and mostly tomatoes.
+
+**How they avoid burning out:** preserve only what the family eats; keep bottling and freezing to a minimum; push kitchen work into winter; only bottle or freeze stored produce when it is about to spoil; give the rest away; add one new crop a year.
+
+**What costs little or nothing**
+
+- Free food-grade buckets from restaurants and shops; donated crates; an old spare fridge for carrots; shelves from plain framing timber.
+- No vacuum sealer (plain freezer bags) and no freeze dryer: both judged not worth the money when everything is eaten within a year.
+- They don't bottle anything that stores dry or cured (beans, potatoes), and don't preserve eggs.
+- Somewhere cool that isn't a cellar: a garage, under the stairs.
+- A damp cloth over potatoes in a dry space, to keep them from shrivelling (heard of, not tried by them).
+
+**Curing and keeping, as they do it**
+
+| Crop | Before storing | Where | They get |
+|---|---|---|---|
+| Onion (storage varieties) | Tops bent over a week; dried under cover out of sun and rain 2 weeks with tops on; tops cut to a short stub; 2 weeks more; skins left on | Cool and dry, apart from potatoes | About 9 months |
+| Potato | Cured in the dark until skins toughen | Cold, dark, in crates | About 9 months, rubbing off sprouts about three times a winter because their room is warmer than ideal |
+| Sweet potato | Cured 3 to 4 weeks | 10 to 16 °C, fairly dry | Firm through winter with no checking; big ones keep best |
+| Butternut pumpkin | Cured on the porch | An unheated room is enough | Through winter; immature ones wrinkle |
+| Carrot | Not cured, not washed | Fridge, in bags | All winter |
+| Dry beans | Pods dried on the plant, then under cover 1 to 2 weeks; shelled; dried again; a fingernail must not dent the bean | Airtight jars or buckets | Years |
+| Herbs | Dried | A dark cupboard (light fades them) | A year |
+
+**What goes wrong:** onions scalded by sun rot from the neck; red-skinned potatoes sprout first; one rotting item spoils its neighbours, so they sort the stores two or three times a winter and eat the small, blemished and early-sprouting lots first. Beans, corn and herbs sealed before they are fully dry go mouldy.
+
+**Safety points they raise** (theirs; to check before the app says any of it)
+
+- **An enclosed store needs air:** a low inlet and a high outlet. They say stored produce gives off carbon dioxide, which can build up dangerously in a sealed cellar.
+- Onions and potatoes in separate spaces (they say onions make potatoes sprout sooner).
+- Potatoes in the dark.
+
+**Space, for scale:** their unpowered cold room is about 8 m², half used, and holds roughly 270 kg; one 425 L freezer takes a year of fruit and vegetables for six. They note that two beds of dry beans give only a few litres of beans, where the same beds in carrots or potatoes give far more food.
+
+**What carries over to Australia, and what doesn't**
+
+- **Doesn't:** the cold room itself. It sits at 4 to 10 °C without power because the ground freezes outside; almost no Australian house can do that. Nine months of potatoes and onions depends on it. (The storage research already puts home-stored potatoes here at 6 to 10 weeks without a spare fridge.)
+- **Does, at 10 to 20 °C:** sweet potatoes, pumpkins, dry beans, dried corn and herbs, and anything frozen or bottled. So for a house with no cool store, the keepers to plan around are **pumpkin, sweet potato and dry beans**, with **a spare fridge** as the cheapest "cellar" for carrots, onions and garlic, and the **freezer** as the holding place for tomatoes.
+- **Does, everywhere:** the order of effort; freezing tomatoes whole to bottle later; eating the poor keepers first; checking stores; not preserving what stores as it is.
+
+**Rules these add** (numbered on from Part B)
+
+- **R41.** Suggest ways of keeping a food in order of work: cure and shelve, then fridge, then dry, then freeze, then bottle. Never suggest bottling a food that keeps dry or cured.
+- **R42.** With no cool spot and no spare fridge, the storage crops to plan are pumpkin, sweet potato and dry beans; say that potatoes and onions will keep only weeks.
+- **R43.** A tomato glut in a busy week: freeze whole now, bottle later. Count it against freezer space until then.
+- **R44.** Stored crops get jobs on Home: cure (onions four weeks, sweet potatoes three to four), check the store every few weeks, eat small and damaged ones first, rub sprouts off potatoes kept above about 5 °C.
+- **R45.** Onions and potatoes are never put in the same store.
+- **R46.** A poor-keeping variety (red-skinned potatoes) is planted in smaller numbers and marked "eat first".
+- **R47.** For food per bed, potatoes and carrots rank above dry beans; dry beans are for the household that wants a protein that keeps for years.
+
+---
+
 ## Sources
 
 Read in full unless marked (unread).
@@ -348,4 +411,5 @@ Read in full unless marked (unread).
 - Wisconsin Extension and RHS (rotation); University of Delaware "A new approach to companion planting"; Mississippi State (companion myths); UF/IFAS NG045 on marigolds (unread).
 - University of Maine Extension (years to bearing); Green Harvest (fruit trees for small gardens); University of Queensland QAAFI (backyard hens).
 - Diggers Club and Deep Green Permaculture (tropical wet-season planting).
+- More Than Farmers (YouTube), five videos on storing and preserving, transcripts read 19 Dec 2026: ids hU9C4rbK6wg, ac9_vae9DxY, mrMv21rcVbM, X_5Htzcri-E, _o5Sxbhd48E.
 - Videos: Epic Gardening, "Exactly How Much To Plant for a Family of 4" (2026); Huw Richards, "How This 1/32 Acre Garden Feeds 2 People All Year"; Self Sufficient Me, "5 Tips for Beginner Food Gardeners". Transcripts read 19 Dec 2026.

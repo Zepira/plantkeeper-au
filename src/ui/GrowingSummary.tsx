@@ -91,9 +91,13 @@ export function GrowingSummary(props: {
         <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small="of the vegetables you eat" />
         <Tile big={`${s.weeksPicking} weeks`} small="with something to pick" />
         {worth > 0 && <Tile big={`About $${Math.round(worth / 10) * 10}`} small="a year at shop prices" />}
+        <Tile big={`About ${s.chosen.minutesAWeek < 10 ? 10 : Math.round(s.chosen.minutesAWeek / 5) * 5} min`} small="a week to look after it" />
         <Tile big={`${s.chosen.selected.length} ${s.chosen.selected.length === 1 ? 'kind' : 'kinds'}`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />
       </View>
 
+      {s.chosen.timeLimited && (
+        <Text style={text.small}>The plan stops at what the time you have each week can look after: about {kg(s.chosen.busiestM2)} m² of your {kg(s.chosen.growM2)} m². Change the time in About us to plan more of it.</Text>
+      )}
       <Card>
         <Text style={text.h2} accessibilityRole="header">Through the year</Text>
         <Text style={text.small}>Each bar is a week: what you'd eat from the garden, against what you eat in all. The gap is what you'd still buy.</Text>

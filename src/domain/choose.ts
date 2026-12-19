@@ -32,6 +32,11 @@ export const LOSS = { beginner: 0.2, other: 0.1 } as const;
 /** The first part of a food's need counts for more, so the plan has some of everything before a lot of one thing. */
 export const FIRST_SHARE = 0.25;
 export const FIRST_BONUS = 1.5;
+/**
+ * Minutes a week a m² of vegetable bed takes, on average over the year: 14 minutes a m² each 30 days in the South
+ * Australian home gardens study (Csortan, Ward and Roetman 2020). Small, busy gardens ran at about twice that.
+ */
+export const MINUTES_PER_M2_WEEK = 3.5;
 /** A$ a kg used where a food has no price, and to weigh kg against dollars. */
 const FALLBACK_AUD = 6;
 /**
@@ -56,6 +61,8 @@ export interface ChooseInput {
    * more than that isn't chosen (rule R29); shade-tolerant crops are never held back.
    */
   bestSunHours?: number;
+  /** Minutes a week the household has for the garden. Given, the plan stays within the ground that much time can tend (R33). */
+  minutesAWeek?: number;
 }
 export interface Choice {
   plantId: string;
@@ -80,6 +87,11 @@ export interface Chosen {
   left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' | 'not enough sun' }[];
   /** Growing area counted, m². */
   growM2: number;
+  /** Ground in use in the busiest season, m², and about how many minutes a week that takes. */
+  busiestM2: number;
+  minutesAWeek: number;
+  /** The plan stopped at the time the household has, with ground to spare. */
+  timeLimited: boolean;
 }
 
 const isTree = (r: PlantRecord) => r.identity.kind === 'fruit tree' || r.permaculture.layer === 'canopy' || r.permaculture.layer === 'sub-canopy';
@@ -171,7 +183,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     if (treeSpots > 0) { t.k = 1; treeSpots -= 1; order.push(t.r.id); } else left.push({ plantId: t.r.id, why: 'needs a tree spot' });
   }
 
-  const room = Array.from({ length: QUARTERS }, () => growM2 * FILL);
+  // The ground the plan may use in any season: what there is, or what the household's time can tend, if less.
+  const tendM2 = input.minutesAWeek != null ? input.minutesAWeek / MINUTES_PER_M2_WEEK : Infinity;
+  const most = Math.min(growM2 * FILL, tendM2);
+  const room = Array.from({ length: QUARTERS }, () => most);
   const fits = (c: Cand) => c.quarters.every(q => room[q] >= c.m2 - 1e-9);
   // Dearer foods first; then, with what room is left, the ones that are cheap to buy.
   for (const turn of [false, true]) {
@@ -209,5 +224,10 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     const useful = Math.min(c.cap, c.k * c.each);
     return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap };
   });
-  return { selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10 };
+  const busiestM2 = most === 0 ? 0 : most - Math.min(...room);
+  return {
+    selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10,
+    busiestM2: Math.round(busiestM2 * 10) / 10, minutesAWeek: Math.round(busiestM2 * MINUTES_PER_M2_WEEK),
+    timeLimited: tendM2 < growM2 * FILL && left.some(l => l.why === 'no room'),
+  };
 }
