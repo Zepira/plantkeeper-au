@@ -84,7 +84,7 @@ service cloud.firestore {
       allow create, update: if ownUserTree(uid)
         && plantingId.matches('[a-z0-9-]{1,60}')
         && request.resource.data.id == plantingId
-        && request.resource.data.keys().hasOnly(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'sownOn', 'spots', 'patch', 'count', 'removedOn', 'succession', 'planted', 'heightCm', 'about', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'sownOn', 'spots', 'patch', 'count', 'removedOn', 'succession', 'planted', 'heightCm', 'about', 'addedOn', 'updatedAt'])
         && request.resource.data.keys().hasAll(['id', 'areaId', 'plantId', 'method', 'plantedOn', 'count'])
         && request.resource.data.areaId is string && request.resource.data.areaId.matches('[a-z0-9-]{1,40}')
         && request.resource.data.plantId is string && request.resource.data.plantId.size() > 0 && request.resource.data.plantId.size() <= 80
@@ -96,7 +96,8 @@ service cloud.firestore {
         && (!('planted' in request.resource.data) || request.resource.data.planted is bool)
         // NEW (ADR 0017, G4): how tall it is now, and whether plantedOn is a rough guess from its age.
         && (!('heightCm' in request.resource.data) || (request.resource.data.heightCm is number && request.resource.data.heightCm > 0 && request.resource.data.heightCm <= 5000))
-        && (!('about' in request.resource.data) || request.resource.data.about is bool);
+        && (!('about' in request.resource.data) || request.resource.data.about is bool)
+        && (!('addedOn' in request.resource.data) || (request.resource.data.addedOn is string && request.resource.data.addedOn.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')));
     }
 
     // NEW: ticks and snoozes on a garden's jobs, and the person's own jobs (M3). Only the owner can see them.

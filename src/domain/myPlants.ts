@@ -1,4 +1,4 @@
-import { type CareTask, type GlanceAnswer, careTasksFor, establishedYears, glanceOf } from './care';
+import { type CareTask, type GlanceAnswer, NOW_DAYS, careTasksFor, establishedYears, glanceOf } from './care';
 import { type ISODate, addDays, daysBetween, toDay } from './dates';
 import { type Garden, KIND_WORD, type Place, isPlanting, newId } from './gardenMap';
 import { GENERAL_MARK } from './generalCare';
@@ -89,6 +89,7 @@ export function addPlant(input: AddPlantInput): Planting {
     planted: true,
     ...(age !== 'new' && r.life.cycle === 'perennial' ? { about: true } : {}),
     ...(input.heightCm ? { heightCm: Math.round(input.heightCm) } : {}),
+    addedOn: today,
   };
 }
 
@@ -101,7 +102,7 @@ export interface MyPlant {
   age: string;
   /** Care at a glance: deadhead, cut back, prune, cuttings. */
   glance: GlanceAnswer[];
-  /** The next job (not watering or feeding), within a year. */
+  /** The next job (not watering or feeding), within a year; one whose window opened in the last few weeks counts. */
   next: CareTask | null;
   /** Care is general for its kind, not for this plant (a plant the catalogue doesn't have). */
   general: boolean;
@@ -130,7 +131,8 @@ export function myPlants(input: MyPlantsInput): MyPlace[] {
       const r = records[p.plantId];
       if (p.areaId !== where.id || !r || !p.planted || (p.removedOn && toDay(p.removedOn) <= toDay(today))) continue;
       const cp = { id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn, heightCm: p.heightCm };
-      const next = careTasksFor(cp, r, climate, today, addDays(today, 365)).find(t => !ROUTINE.has(t.kind)) ?? null;
+      // From a few weeks back, as care at a glance does: a window that opened lately (cuttings, say) is still now.
+      const next = careTasksFor(cp, r, climate, addDays(today, -NOW_DAYS), addDays(today, 365)).find(t => !ROUTINE.has(t.kind)) ?? null;
       plants.push({
         planting: p, record: r, name: r.identity.names.au, age: ageWords(p, today),
         glance: glanceOf(r, climate, today, cp), next,

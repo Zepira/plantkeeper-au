@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: the plants you already have
+
+- **My garden:** on the phone, the Garden tab now lists every plant you have by place ("Front bed", "Pots by the door"), food or flowers, with how old it is and its next job ("Take cuttings now", "Prune in July"). The Map button still opens your drawn garden. On a computer it's "My plants" in the sidebar.
+- **Add a plant you already have:** search the catalogue; when a name covers different plants ("lily", "hydrangea"), pick the one that looks like yours by its flower colours and a line about it. Then say where it is, roughly how old, how many and, if you like, how tall. A plant we don't have yet can still be added: say what kind it is and it gets general care for that kind, clearly marked as general.
+- **A care page for each plant:** care at a glance (deadhead? cut back, and how far? prune? take cuttings, and is it big enough?) in your postcode's months, what not to do, the year ahead month by month, any weed warning for your state and whether it's toxic to pets. It's from draft plant data and says so.
+- **Home shows these jobs too:** deadheading, pruning, cutting back and watering for flowers and natives sit beside the food garden's jobs, and Home opens on them as soon as you've added a plant. Jobs from before you added a plant aren't shown as missed.
+- **New how-to: cutting back** perennials, grasses and bulbs (leave bulb leaves until they yellow). **Deadheading** now says what to do by type of plant: bulbs, shrubs with big heads, hydrangeas, and when to leave old flowers on.
+
 ## Unreleased: looking after the store
 
 - **Jobs for food that keeps:** when onions, garlic or sweet potatoes finish, Home asks you to cure them (how many days, somewhere dry, airy and out of the sun). Then, for onions, garlic, sweet potatoes, pumpkins and potatoes, it reminds you every three weeks to look over the store: eat the small or marked ones first, throw out any going bad, rub sprouts off potatoes, and keep onions and potatoes apart. The reminders stop when the food would normally be eaten or past keeping, and carry on after you've pulled the crop out.

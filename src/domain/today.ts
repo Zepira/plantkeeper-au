@@ -233,6 +233,7 @@ export interface TodayInput {
 export function todayList(input: TodayInput): Today {
   const { garden, plantings, records, climate, docs, today } = input;
   const from = addDays(today, -OVERDUE_DAYS), to = addDays(today, AHEAD_DAYS);
+  const added = Object.fromEntries(plantings.filter(p => p.addedOn).map(p => [p.id, toDay(p.addedOn!)]));
   const states = Object.fromEntries(Object.values(docs).filter((d): d is TaskState => !d.custom).map(d => [d.id, d]));
   const jobs = [
     ...jobsFor(garden, tasksIn(garden, plantings, records, climate, from, to), records, states),
@@ -251,7 +252,8 @@ export function todayList(input: TodayInput): Today {
     if (now) ready.push({ plantingId: p.id, plantId: p.plantId, areaId: p.areaId, until: now.last });
   }
   return {
-    overdue: open.filter(j => day(j) < t && day(j) >= toDay(from)),
+    // A job from before a plant was added isn't one they missed.
+    overdue: open.filter(j => day(j) < t && day(j) >= toDay(from) && !(j.plantingIds.length && j.plantingIds.every(id => added[id] !== undefined && day(j) < added[id]))),
     today: open.filter(j => day(j) === t),
     week: open.filter(j => day(j) > t && day(j) <= t + 7),
     later: open.filter(j => day(j) > t + 7 && day(j) <= toDay(to)),

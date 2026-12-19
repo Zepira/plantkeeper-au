@@ -30,6 +30,15 @@ Another session is building the big-screen planner (Grow, ADR 0013). This work i
 - **Domain:** `src/domain/myPlants.ts`: `addPlace`, `placesOf`, `agesFor`, `plantedOnFor`, `ageWords`, `addPlant`, and `myPlants()` (plants by place, each with care at a glance, the next job other than watering and feeding, and whether its care is general). `today.ts` takes any catalogue record and finds a planting's place.
 - Catalogue changes go through the usual draft → check → report → verify workflow (`docs/PLANT-DATA.md`) and stay shared with the bed planner.
 
+### The phone screens (G5, 19 Dec 2026)
+
+- **Where My garden sits:** on the phone, the Garden tab opens **My garden** (plants by place), with a Map button to the drawn garden. On a wide screen Garden stays the map (the planner works there) and **My plants** is a sidebar link. The tab bar keeps its four places. Getting started offers "I have plants already: look after them".
+- **Home** shows the jobs for every plant they have, food or not (`todayList` takes the whole catalogue plus their own garden plants), and opens on Today as soon as a plant is in the ground, not only once the plan is set up.
+- **`addedOn` on a planting** (a date, set by Add a plant): a job dated before it isn't listed as missed. A rules change beside G4's.
+- **My garden's next job** looks back four weeks, as care at a glance does, so a window that opened lately (hydrangea cuttings) reads "now".
+- **"Which one is yours?"** shows flower colours and a line on growth, flowering and height for each look-alike. Photos are still to come.
+- **How-tos:** "Cutting back" (perennials, grasses, bulbs: leave bulb leaves until they yellow) takes the `cut back` jobs from Pruning; Deadheading gains "by type of plant".
+
 ### Schema v4 as built (G2, 19 Dec 2026)
 
 - **`take cuttings`**, a new care kind, with `cutting`: softwood, semi-hardwood, hardwood, tip, root or leaf (required on it, refused elsewhere). Its how-to is `data/learn/how/cuttings.md`.

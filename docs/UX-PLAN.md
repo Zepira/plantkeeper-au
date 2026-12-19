@@ -159,5 +159,5 @@ Alana's brief; the decision is ADR 0017, the steps `docs/GARDEN-CARE-PLAN.md`. P
 - **Add a plant:** search; when a common name covers different plants ("lily"), a "which one is mine?" picker with photos; then where it is and roughly how old (new this year, 1 to 3 years, established).
 - **A plant's care page** opens on **care at a glance**: deadhead? cut back, and how far? when to prune? when to take cuttings, and is it big enough yet? Each a plain yes, no or optional with a reason and this postcode's months, then the "don't" mistakes, then the how-tos.
 - **Home** gets their jobs alongside the food garden's.
-- Where My garden sits (inside Garden or its own place) is decided in G5.
+- **Where My garden sits (G5):** the phone's Garden tab opens My garden, with a Map button to the drawn garden; on a wide screen Garden stays the map and My plants is a sidebar link. Getting started offers "I have plants already: look after them", and Home opens on Today once anything is in the ground.
 

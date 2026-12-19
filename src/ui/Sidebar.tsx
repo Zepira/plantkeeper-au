@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { Basket, BookOpen, Gear, House, HouseSimple, MapTrifold, Plant as PlantIcon, SignOut, Users } from 'phosphor-react-native';
+import { Basket, BookOpen, Flower, Gear, House, HouseSimple, MapTrifold, Plant as PlantIcon, SignOut, Users } from 'phosphor-react-native';
 
 import type { Tab } from './Tabs';
 import { Logo } from './icons';
@@ -15,7 +15,7 @@ export const SIDEBAR_W = 232;
 /** Wide enough for the dashboard (sidebar, and side panels in the garden). */
 export const DESK_MIN_W = 1024;
 
-export type SideLink = 'gardens' | 'family' | 'settings' | 'plants' | 'shed';
+export type SideLink = 'mine' | 'gardens' | 'family' | 'settings' | 'plants' | 'shed';
 
 export function Sidebar(props: {
   on: Tab | null; onTab: (t: Tab) => void; onLink: (l: SideLink) => void; link: SideLink | null;
@@ -50,6 +50,7 @@ export function Sidebar(props: {
         </View>
         {item('today', 'Home', HouseSimple, props.on === 'today' && !props.link, () => props.onTab('today'), props.badge)}
         {item('garden', 'Garden', MapTrifold, props.on === 'garden' && props.link !== 'gardens', () => props.onTab('garden'))}
+        {item('mine', 'My plants', Flower, props.link === 'mine', () => props.onLink('mine'))}
         {item('plan', 'Grow', PlantIcon, props.on === 'plan' && props.link !== 'family' && props.link !== 'shed', () => props.onTab('plan'))}
         {item('shed', 'Shed', Basket, props.link === 'shed', () => props.onLink('shed'))}
         {item('learn', 'Learn', BookOpen, props.on === 'learn', () => props.onTab('learn'))}

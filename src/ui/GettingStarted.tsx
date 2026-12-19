@@ -147,13 +147,14 @@ function Stepper({ label, disabled, onPress, children }: { label: string; disabl
 }
 
 /** The checklist as its own page: where the welcome questions lead. */
-export function GettingStartedPage({ children, onLater }: { children: React.ReactNode; onLater: () => void }) {
+export function GettingStartedPage({ children, onLater, onMine }: { children: React.ReactNode; onLater: () => void; onMine?: () => void }) {
   return (
     <Page title="Getting started">
       <Text style={text.serif} accessibilityRole="header">Four steps to a planned garden</Text>
       <Text style={text.muted}>In order, or any way you like: every step can be opened and changed later.</Text>
       {children}
       <Button kind="quiet" label="Not yet: show me what to plant first" onPress={onLater} />
+      {onMine && <Button kind="quiet" label="I have plants already: look after them" onPress={onMine} />}
     </Page>
   );
 }

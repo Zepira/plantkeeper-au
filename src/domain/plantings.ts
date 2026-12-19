@@ -50,6 +50,8 @@ export const Planting = z.object({
   heightCm: z.number().min(1).max(5000).optional(),
   /** plantedOn is a rough guess from its age ("about 3 years old"), not a day they remember (G4). */
   about: z.boolean().optional(),
+  /** The day they added a plant they already had (G5): no jobs from before it, as they weren't here to do them. */
+  addedOn: z.string().refine(isDate, 'a date').optional(),
 }).refine(p => (p.spots ? !p.patch && p.spots.length === p.count : !!p.patch), 'single plants (spots, one per plant) or a patch');
 export type Planting = z.infer<typeof Planting>;
 

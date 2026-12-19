@@ -150,6 +150,8 @@ describe('users/{uid}/gardens/{gardenId}/plantings', () => {
     await assertSucceeds(setDoc(doc(as('ann'), path), { ...planting, areaId: 'place-1', heightCm: 40, about: true }));
     await assertFails(setDoc(doc(as('ann'), path), { ...planting, heightCm: 'small' }));
     await assertFails(setDoc(doc(as('ann'), path), { ...planting, heightCm: 0 }));
+    await assertSucceeds(setDoc(doc(as('ann'), path), { ...planting, addedOn: '2026-12-19' }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, addedOn: 'today' }));
     await assertFails(setDoc(doc(as('ann'), path), { ...planting, about: 'roughly' }));
   });
   it('nobody else can see or change them', async () => {

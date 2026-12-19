@@ -7,7 +7,8 @@ import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-goog
 import { Newsreader_400Regular, Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader';
 
 import { SavedPlan, deleteLogin, firebaseReady, minutesSinceSignIn, repository, signOut, useUser } from './src/data/backend';
-import { RECORDS } from './src/data/catalogue';
+import { ALL_RECORDS, RECORDS } from './src/data/catalogue';
+import { GENERAL_CARE } from './src/data/generalCare';
 import { climateFor } from './src/data/climate';
 import { MODEL_DATA } from './src/data/consumption';
 import { SOURCES } from './src/data/sources';
@@ -16,7 +17,10 @@ import tipsJson from './src/data/tips.json';
 import { type Answers, TIME_MINUTES, readAnswers, householdFor, priorityOf } from './src/domain/answers';
 import { GOAL } from './src/domain/choose';
 import { type Want, autoArrange, wantsFromPlan } from './src/domain/arrange';
-import { toEnginePlant } from './src/domain/catalogue';
+import { stateOfPostcode, toEnginePlant, weedIn } from './src/domain/catalogue';
+import { careTasksFor, glanceOf } from './src/domain/care';
+import { GENERAL_MARK, makeGeneralPlant } from './src/domain/generalCare';
+import { addPlace, addPlant, ageWords, myPlants, placesOf } from './src/domain/myPlants';
 import { checkPlanting } from './src/domain/checks';
 import { type Feedback, applyFeedback, estimateConsumption, readFeedback, tastes, withVarieties } from './src/domain/consumption';
 import { type Idea, evenItOut } from './src/domain/evenOut';
@@ -34,7 +38,7 @@ import { toPlace } from './src/domain/placing';
 import { areaSun, plantedCasters } from './src/domain/shade';
 import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleStates, tick, todayList, untick } from './src/domain/today';
 import { recommendStarters } from './src/domain/recommend';
-import { type PlantRecord, isFoodRecord } from './src/domain/schema';
+import { type CatalogueRecord, type PlantRecord, isFoodRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
 import { type HarvestEntry, calibrate, forecastPlanting, harvestSummary, loggedFor, makeHarvest, weightWords } from './src/domain/harvests';
 import { addDays, daysBetween, toDay } from './src/domain/dates';
@@ -65,6 +69,9 @@ import { StartHere } from './src/ui/StartHere';
 import { type Tab, Tabs } from './src/ui/Tabs';
 import { DESK_MIN_W, type SideLink, Sidebar } from './src/ui/Sidebar';
 import { Today } from './src/ui/Today';
+import { MyGarden } from './src/ui/MyGarden';
+import { type AddPlantResult, AddPlant } from './src/ui/AddPlant';
+import { PlantCare } from './src/ui/PlantCare';
 import { T } from './src/ui/theme';
 import { keep } from './src/ui/util';
 import { Welcome } from './src/ui/Welcome';
@@ -77,12 +84,16 @@ import { fillGarden, quickPotGarden } from './src/domain/pots';
 import { shoppingList } from './src/domain/shed';
 import { bestValue, breakEven, newCostId, setItemCost, spent, valueToCome } from './src/domain/costs';
 
-type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need' | 'doors' | 'summary';
-interface Local extends SavedPlan { view: Screen; detail?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
+type Screen = 'welcome' | 'start' | 'settings' | 'plants' | 'detail' | 'setup' | 'plan' | 'gardens' | 'map' | 'area' | 'today' | 'journal' | 'learn' | 'lesson' | 'harvests' | 'family' | 'delete' | 'shed' | 'need' | 'doors' | 'summary' | 'mine' | 'addPlant' | 'care';
+interface Local extends SavedPlan { view: Screen; detail?: string; /** The planting whose care page is open (G5). */ care?: string; back?: Screen; doc?: string; docBack?: Screen; mapPlant?: boolean }
 // The browser tab's title (Expo's web build takes the project slug otherwise).
 if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'PlantKeeper';
 const KEY = 'plantkeeper-au-v2';
 const OWN_KEY = 'plantkeeper-au-own-plants';
+/** Their own garden plants, cared for by their kind (G4), in this browser when not signed in. */
+const OWN_GARDEN_KEY = 'plantkeeper-au-own-garden-plants';
+/** Ornamentals and natives from the catalogue: cared for, never planned (ADR 0017). */
+const ORNAMENTALS = ALL_RECORDS.filter(r => !isFoodRecord(r));
 const GARDENS_KEY = 'plantkeeper-au-gardens';
 const PLANTINGS_KEY = 'plantkeeper-au-plantings';
 const TASKS_KEY = 'plantkeeper-au-tasks';
@@ -130,6 +141,7 @@ export default function App() {
   const [catalogueRecords, setCatalogueRecords] = useState<PlantRecord[]>(RECORDS);
   /* Their own plants: Firestore when signed in, this browser when not. */
   const [own, setOwn] = useState<PlantRecord[]>(() => keep.get<PlantRecord[]>(OWN_KEY, []));
+  const [gardenOwn, setGardenOwn] = useState<CatalogueRecord[]>(() => keep.get<CatalogueRecord[]>(OWN_GARDEN_KEY, []));
   /* Their gardens (M1): Firestore when signed in, this browser when Firebase isn't set up. */
   const [gardens, setGardens] = useState<Garden[]>(() => (firebaseReady ? [] : keep.get<Garden[]>(GARDENS_KEY, [])));
   /* The open garden's plantings (M2). */
@@ -149,6 +161,7 @@ export default function App() {
   useEffect(() => { repository.loadCatalogue().then(list => list && setCatalogueRecords(list)); }, []);
   useEffect(() => { keep.set(KEY, plan); }, [plan]);
   useEffect(() => { if (!user) keep.set(OWN_KEY, own); }, [own, user]);
+  useEffect(() => { if (!user) keep.set(OWN_GARDEN_KEY, gardenOwn); }, [gardenOwn, user]);
   useEffect(() => { if (!firebaseReady) keep.set(GARDENS_KEY, gardens); }, [gardens]);
 
   // Climate follows the postcode.
@@ -194,6 +207,7 @@ export default function App() {
       } else setPlan(p => ({ ...start(p), gardenId }));
       // The planner's own plants are food plants; garden plants cared for by their kind (G4) wait for My garden (G5).
       setOwn(plants.filter(isFoodRecord));
+      setGardenOwn(plants.filter(r => !isFoodRecord(r)));
       setSaving('saved');
     }).catch(() => { setPlan(start); setSaving('error'); }).finally(() => {
       setLoadedUid(user.uid);
@@ -210,7 +224,7 @@ export default function App() {
   const [lastUid, setLastUid] = useState(uid);
   if (uid !== lastUid) {
     setLastUid(uid);
-    if (!uid && lastUid) { setLoadedUid(null); setPlan(EMPTY); setOwn([]); setGardens([]); setPlantings(null); setExtras(null); }
+    if (!uid && lastUid) { setLoadedUid(null); setPlan(EMPTY); setOwn([]); setGardenOwn([]); setGardens([]); setPlantings(null); setExtras(null); }
   }
   useEffect(() => { if (!user) loadedFor.current = null; }, [user]);
 
@@ -382,6 +396,8 @@ export default function App() {
 
   const gardenPlantings = useMemo(() => (plantings && plantings.gardenId === currentId ? plantings.list : []), [plantings, currentId]);
   const recordsById = useMemo(() => Object.fromEntries(records.map(r => [r.id, r])), [records]);
+  /** Everything that can be cared for: food, ornamentals and natives, and their own garden plants (ADR 0017). */
+  const careById = useMemo<Record<string, CatalogueRecord>>(() => ({ ...Object.fromEntries([...ORNAMENTALS, ...gardenOwn].map(r => [r.id, r])), ...recordsById }), [recordsById, gardenOwn]);
 
   /* Harvests (M5): log one against a planting, remove one, and what each planting has given and should give. */
   const addHarvest = useCallback((plantingId: string, grams: number): string | null => {
@@ -477,8 +493,8 @@ export default function App() {
     wants, today, setPlantings: placeSetPlantings, onChoose: placeChoose, gaps: placeGaps, onGrow: placeGrow, onPlanIt: placePlanIt,
   } : undefined), [climate, currentId, plantings?.gardenId, gardenPlantings, recordsById, answers, stagger, wants, today, placeSetPlantings, placeChoose, placeGaps, placeGrow, placePlanIt]);
   const jobs = useMemo(() => (current && climate && gardenExtras
-    ? todayList({ garden: current, plantings: gardenPlantings, records: recordsById, climate, docs: gardenExtras.tasks, today: todayISO() })
-    : null), [current, climate, gardenExtras, gardenPlantings, recordsById]);
+    ? todayList({ garden: current, plantings: gardenPlantings, records: careById, climate, docs: gardenExtras.tasks, today: todayISO() })
+    : null), [current, climate, gardenExtras, gardenPlantings, careById]);
   // The plants in each area in the month from a day, drawn on the map (the month picked on the dashboard): anything in
   // the ground at some time in those 30 days, at its stage on the day (or the day it goes in), planned or planted.
   const plantsAt = useCallback((day: string) => {
@@ -581,6 +597,23 @@ export default function App() {
   }), []);
   const setCount = useCallback((id: string, n: number) => setPlan(p => ({ ...p, counts: { ...p.counts, [id]: Math.max(1, Math.min(60, n)) } })), []);
   const choose = useCallback((ids: string[]) => setPlan(p => ({ ...p, selected: ids, counts: Object.fromEntries(ids.map(id => [id, 1])) })), []);
+  /** Add a plant they already have (G5): a new place if asked, a general-care plant if it isn't in the catalogue. */
+  const addMine = (res: AddPlantResult) => {
+    if (!current) return;
+    let g = current, whereId: string;
+    if ('newPlace' in res.where) { const made = addPlace(g, res.where.newPlace); g = made.garden; whereId = made.place.id; saveGarden(g); }
+    else whereId = res.where.id;
+    let record: CatalogueRecord;
+    if ('general' in res.record) {
+      record = makeGeneralPlant({ name: res.record.name, kind: res.record.general.kind }, res.record.general, [...Object.keys(careById)], todayISO());
+      const made = record;
+      setGardenOwn(list => [...list, made]);
+      if (user) repository.saveUserPlant(user.uid, made).catch(() => setSaving('error'));
+    } else record = res.record;
+    const added = addPlant({ record, whereId, age: res.age, count: res.count, heightCm: res.heightCm, today: todayISO(), taken: gardenPlantings.map(x => x.id) });
+    changePlantings(g.id, [...gardenPlantings, added]);
+    setPlan(p => ({ ...p, view: 'care', care: added.id }));
+  };
   const saveOwn = useCallback((r: PlantRecord) => {
     setOwn(list => [...list.filter(x => x.id !== r.id), r]);
     if (user) repository.saveUserPlant(user.uid, r).catch(() => setSaving('error'));
@@ -647,7 +680,7 @@ export default function App() {
   const bedsWanted = bedsRows.reduce((n, r) => n + r.wanted, 0), bedsPlaced = bedsRows.reduce((n, r) => n + Math.min(r.placed, r.wanted), 0);
   const bedsLine = !bedsWanted ? 'Choose some plants first.' : bedsPlaced >= bedsWanted ? 'Everything on your list is in a bed.' : `${bedsPlaced} of ${bedsWanted} on your list ${bedsPlaced === 1 ? 'is' : 'are'} in a bed.`;
   // The tab bar shows on the main screens (not in the bed editor, a plant's page, settings or the welcome).
-  const TAB_OF: Partial<Record<Screen, Tab | null>> = { need: 'plan', shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', summary: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan' };
+  const TAB_OF: Partial<Record<Screen, Tab | null>> = { need: 'plan', shed: 'plan', today: 'today', journal: 'today', harvests: 'today', family: 'plan', summary: 'plan', learn: 'learn', start: null, map: 'garden', gardens: 'garden', plan: 'plan', setup: 'plan', mine: 'garden' };
   const tab = plan.view in TAB_OF ? TAB_OF[plan.view] : undefined;
   const place = climate ? `Postcode ${plan.postcode}${climate.demo ? ' (regional stand-in climate)' : ''}` : looking ? 'Looking up your climate…' : undefined;
   const placeShort = plan.postcode ? `postcode ${plan.postcode}` : 'your area';
@@ -756,7 +789,7 @@ export default function App() {
         onKeepMore={summaryInput ? () => { const m = withMostKeeping(summaryInput); return m ? { vegShare: answers.experience === 'none' ? m.veg.low : m.veg.typical, worthAud: m.worthAud } : null; } : undefined} />;
       break;
     case 'doors':
-      screen = <GettingStartedPage onLater={() => go('start')}>{gettingStarted}</GettingStartedPage>;
+      screen = <GettingStartedPage onLater={() => go('start')} onMine={current ? () => go('mine') : undefined}>{gettingStarted}</GettingStartedPage>;
       break;
     case 'shed': {
       if (!current) { screen = redirect('gardens'); break; }
@@ -844,7 +877,7 @@ export default function App() {
         ],
       };
       screen = (
-        <Today gardenName={current.name} list={jobs} records={recordsById} areas={plantingAreas} today={today} empty={!gardenPlantings.length}
+        <Today gardenName={current.name} list={jobs} records={careById} areas={plantingAreas} today={today} empty={!gardenPlantings.length}
           notes={[...gardenExtras.journal].sort((a, b) => (a.id < b.id ? 1 : -1))}
           onTick={(j: Job) => { writeTasks(tick(j, today, docs)); const pl = plantedByJob(gardenPlantings, j, true); if (pl) changePlantings(current.id, pl); }}
           onUntick={(j: Job) => { writeTasks(untick(j, docs)); const pl = plantedByJob(gardenPlantings, j, false); if (pl) changePlantings(current.id, pl); }}
@@ -871,6 +904,39 @@ export default function App() {
       screen = <Harvests gardenName={current.name} summary={harvestSummary(gardenExtras.harvests, gardenPlantings, recordsById, climate, today)} records={recordsById}
         beginner={answers.experience === 'none'} growing={growing} onLog={addHarvest} onDelete={deleteHarvest} onBack={() => go('today')}
         asks={feedbackAsks} onFeedback={recordFeedback} />;
+      break;
+    }
+    case 'mine': {
+      if (!current) { screen = redirect('gardens'); break; }
+      if (!climate) { screen = noClimate(); break; }
+      if (plantings?.gardenId !== current.id) { screen = <Loading label="Loading your plants…" />; break; }
+      screen = <MyGarden gardenName={current.name} today={today}
+        places={myPlants({ garden: current, plantings: gardenPlantings, records: careById, climate, today })}
+        onOpen={id => setPlan(p => ({ ...p, view: 'care', care: id }))} onAdd={() => go('addPlant')} onMap={() => go('map')} />;
+      break;
+    }
+    case 'addPlant': {
+      if (!current) { screen = redirect('gardens'); break; }
+      if (plantings?.gardenId !== current.id) { screen = <Loading label="Loading your plants…" />; break; }
+      screen = <AddPlant records={[...ORNAMENTALS, ...records, ...gardenOwn]} general={GENERAL_CARE} wheres={placesOf(current)}
+        onSave={addMine} onBack={() => go('mine')} />;
+      break;
+    }
+    case 'care': {
+      const p = current && gardenPlantings.find(x => x.id === plan.care);
+      const r = p && careById[p.plantId];
+      if (!current || !p || !r) { screen = redirect('mine'); break; }
+      if (!climate) { screen = noClimate(); break; }
+      const where = placesOf(current).find(w => w.id === p.areaId);
+      const cp = { id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn, heightCm: p.heightCm };
+      const state = stateOfPostcode(current.postcode || plan.postcode);
+      screen = <PlantCare record={r} whereName={where?.name ?? 'Your garden'} age={ageWords(p, today)} count={p.count} heightCm={p.heightCm}
+        glance={glanceOf(r, climate, today, cp)} year={careTasksFor(cp, r, climate, today, addDays(`${Number(today.slice(0, 4)) + 1}${today.slice(4, 8)}01`, -1))}
+        general={r.provenance.notes?.includes(GENERAL_MARK) ? r.provenance.notes.split(' Added ')[0] : undefined}
+        weed={weedIn(r, state)} state={state}
+        howTo={kind => { const d = howToFor(LEARN, kind); return d ? { key: docKey(d), title: d.title } : undefined; }} onHowTo={openDoc}
+        onRemove={() => { changePlantings(current.id, gardenPlantings.map(x => (x.id === p.id ? { ...x, removedOn: today } : x))); go('mine'); }}
+        onBack={() => go('mine')} />;
       break;
     }
     case 'delete':
@@ -953,11 +1019,13 @@ export default function App() {
       );
   }
   // Home leads back to the getting-started steps until a plan exists (ADR 0016).
-  const goTab = (t: Tab) => go(t === 'today' ? (steps.complete ? 'today' : 'doors') : t === 'learn' ? 'learn' : t === 'garden' ? (current ? 'map' : 'gardens') : climate ? 'plan' : 'setup');
+  // Home is Today once the plan is set up, or as soon as they have plants in the ground to look after (G5).
+  const growing = gardenPlantings.some(p => p.planted && !p.removedOn);
+  const goTab = (t: Tab) => go(t === 'today' ? (steps.complete || growing ? 'today' : 'doors') : t === 'learn' ? 'learn' : t === 'garden' ? (!current ? 'gardens' : desk ? 'map' : 'mine') : climate ? 'plan' : 'setup');
   // The dashboard on wide screens: a sidebar instead of the tab bar, on every screen but the welcome and account deletion.
   if (desk && plan.view !== 'welcome' && plan.view !== 'delete') {
     const SIDE_TAB: Partial<Record<Screen, Tab>> = { ...(TAB_OF as Partial<Record<Screen, Tab>>), area: 'garden', lesson: 'learn' };
-    const LINK: Partial<Record<Screen, SideLink>> = { gardens: 'gardens', family: 'family', settings: 'settings', plants: 'plants', shed: 'shed' };
+    const LINK: Partial<Record<Screen, SideLink>> = { mine: 'mine', addPlant: 'mine', care: 'mine', gardens: 'gardens', family: 'family', settings: 'settings', plants: 'plants', shed: 'shed' };
     return (
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: T.paper }}>
         <StatusBar style="dark" />

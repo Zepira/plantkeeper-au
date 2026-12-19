@@ -118,3 +118,42 @@ describe('my plants (G4)', () => {
     expect(list[0].plants.map(p => p.record.id)).toEqual(['lilium']);
   });
 });
+
+describe('my garden next jobs (G5)', () => {
+  it("shows a window that opened in the last few weeks as now, not next year's", () => {
+    const h = byId('hydrangea');
+    const { garden, place } = addPlace(base, 'Front bed');
+    const p = addPlant({ record: h, whereId: place.id, age: 'young', count: 1, heightCm: 20, today: TODAY, taken: [] });
+    const [mine] = myPlants({ garden, plantings: [p], records: recordsOf(h), climate: COOL, today: TODAY });
+    const cut = mine.plants[0].glance.find(g => g.question === 'cuttings');
+    expect(cut?.now).toBe(true);
+    expect(mine.plants[0].next?.kind).toBe('take cuttings');
+    expect(mine.plants[0].next!.date < TODAY).toBe(true);
+  });
+
+  it("doesn't list jobs from before a plant was added as missed", () => {
+    const h = byId('hydrangea');
+    const { garden, place } = addPlace(base, 'Front bed');
+    const p = addPlant({ record: h, whereId: place.id, age: 'established', count: 1, today: TODAY, taken: [] });
+    expect(p.addedOn).toBe(TODAY);
+    const list = todayList({ garden, plantings: [p], records: recordsOf(h), climate: COOL, docs: {}, today: TODAY });
+    expect(list.overdue).toEqual([]);
+    const before = todayList({ garden, plantings: [{ ...p, addedOn: undefined }], records: recordsOf(h), climate: COOL, docs: {}, today: TODAY });
+    expect(before.overdue.length).toBeGreaterThan(0);
+  });
+});
+
+describe('postcodes and weeds', () => {
+  it('finds the state from a postcode', async () => {
+    const { stateOfPostcode } = await import('../catalogue');
+    expect(['2000', '2600', '3175', '4000', '5000', '6000', '7000', '0800', '', 'abcd'].map(stateOfPostcode))
+      .toEqual(['NSW', 'ACT', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'NT', null, null]);
+  });
+  it('says where a plant is a weed', async () => {
+    const { weedIn } = await import('../catalogue');
+    expect(weedIn(byId('arum-lily'), 'WA')).toBe('declared');
+    expect(weedIn(byId('arum-lily'), 'VIC')).toBe('environmental');
+    expect(weedIn(byId('arum-lily'), 'QLD')).toBeNull();
+    expect(weedIn(byId('hydrangea'), 'WA')).toBeNull();
+  });
+});

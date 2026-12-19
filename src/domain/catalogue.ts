@@ -72,6 +72,32 @@ export function lookAlikesOf<R extends CatalogueRecord>(record: R, all: readonly
   return [record, ...all.filter(r => r.id !== record.id && r.identity.lookAlike === key)];
 }
 
+/**
+ * The state or territory a postcode is in, from Australia Post's postcode ranges (general knowledge; a few border
+ * postcodes cross a state line). Null for an empty or unknown postcode.
+ */
+export function stateOfPostcode(postcode: string | null | undefined): string | null {
+  if (!postcode || !/^\d{4}$/.test(postcode)) return null;
+  const n = Number(postcode);
+  if ((n >= 200 && n <= 299) || (n >= 2600 && n <= 2618) || (n >= 2900 && n <= 2920)) return 'ACT';
+  if (n >= 800 && n <= 999) return 'NT';
+  if (n >= 1000 && n <= 2999) return 'NSW';
+  if ((n >= 3000 && n <= 3999) || (n >= 8000 && n <= 8999)) return 'VIC';
+  if ((n >= 4000 && n <= 4999) || (n >= 9000 && n <= 9999)) return 'QLD';
+  if (n >= 5000 && n <= 5999) return 'SA';
+  if (n >= 6000 && n <= 6999) return 'WA';
+  if (n >= 7000 && n <= 7999) return 'TAS';
+  return null;
+}
+
+/** Is it a weed in this state: declared (planting or selling it is restricted) or environmental (it spreads into bush)? */
+export function weedIn(record: CatalogueRecord, state: string | null | undefined): 'declared' | 'environmental' | null {
+  const w = record.safety.weed;
+  if (!w || !state) return null;
+  const s = state.toUpperCase() as never;
+  return w.declared.includes(s) ? 'declared' : w.environmental.includes(s) ? 'environmental' : null;
+}
+
 /** Is this plant a declared weed in this state (planting or selling it is restricted)? ADR 0017. */
 export const declaredWeedIn = (record: CatalogueRecord, state: string | null | undefined): boolean =>
   !!state && !!record.safety.weed?.declared.includes(state.toUpperCase() as never);

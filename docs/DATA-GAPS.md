@@ -822,3 +822,6 @@ Follow-up tasks (not D1): varieties, rootstocks and tree size, chill hours per v
 - sweet-potato · harvest.stores.cureDays: 7 days; R44 notes three to four. Check which the record's source means (sweet potato is often cured warm for about a week, then stored).
 - pumpkin · harvest.stores.cureDays: none recorded, though pumpkins are commonly left to harden in the sun before storing; so no "cure" job is given for them yet.
 - potato · harvest.stores.keepsWeeks: 2 to 4 weeks at 8 °C looks short for a cool, dark store (cold-climate figures are months); store jobs for potatoes stop early because of it.
+- **All look-alike groups, "which one is yours?"** (G5): no photos; the picker shows flower colours and a line from the record. Needs licensed or our own photos of each plant.
+- **Postcode to state** (`stateOfPostcode`, G5): general knowledge of Australia Post's ranges, no source cited; border and ACT-in-NSW postcodes may be wrong, which matters for weed warnings.
+- **how/cutting-back.md, how/deadheading-and-pinching.md "by type"** (G5): low confidence, cite RHS and Gardening Australia generally; the bulb leaf wait (six to eight weeks for daffodils), the hydrangea frost advice and "some natives such as kangaroo grass are best not cut" want checking against a specific page.
