@@ -34,7 +34,7 @@ The studio's apps use React Native Firebase (the native SDKs) with native Google
 ## Consequences
 
 - No new paid service and no server: reminders reach someone only if they've opened the app in the last four weeks. Server push stays possible later (it needs an ADR, a Cloud Function and device tokens).
-- Before the App Store, Sign in with Apple is needed (App Review 4.8 when Google sign-in is offered) and an email link that opens the app. Both are M7.
+- Before the App Store, Sign in with Apple is needed (App Review 4.8 when Google sign-in is offered) and an email link that opens the app. Both are M7. (Sign in with Apple: built 19 Dec 2026, ADR 0019.)
 - Google sign-in on Android needs the signing key's SHA-1 on the Firebase Android app (L-W9) before it works there.
 - `keep` (browser storage) is a no-op on the phone. That's fine while sign-in comes first: plans, gardens and plants are in Firestore. Anything else the phone must remember goes in AsyncStorage, as the reminder settings do.
 - The ESLint boundary also keeps `@react-native-google-signin` inside `src/data/firestore/`.

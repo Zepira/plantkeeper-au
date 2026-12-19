@@ -12,7 +12,7 @@ import { JournalEntry } from '../../domain/journal';
 import { Planting } from '../../domain/plantings';
 import { TaskDoc } from '../../domain/today';
 import { PlantRecord, parseCatalogueRecord } from '../../domain/schema';
-import { afterSignOut, askEmail, emailLinkOffered, forgetLink, googleSignIn, keepEmail, linkTarget, makeAuth, onLink, openingLink, takeEmail } from './platform';
+import { afterSignOut, appleRevoke, appleSignIn, appleSignInOffered, askEmail, emailLinkOffered, forgetLink, googleSignIn, keepEmail, linkTarget, makeAuth, onLink, openingLink, takeEmail } from './platform';
 import { type PlantKeeperRepository, type SavedPlan, PLAN_MAX_BYTES, PLAN_TYPES, planFolder } from '../repository';
 
 /*
@@ -92,6 +92,14 @@ export async function signInWithGoogle() {
   await googleSignIn(auth);
 }
 
+export async function signInWithApple() {
+  if (!auth) throw new Error('Sign-in is not set up yet.');
+  await appleSignIn(auth);
+}
+
+/** Whether this platform offers Sign in with Apple (iPhone: ADR 0019). */
+export { appleSignInOffered };
+
 /** Whether this platform can finish an emailed link (the phone can't yet: ADR 0018). */
 export { emailLinkOffered };
 
@@ -125,6 +133,8 @@ export async function deleteLogin(): Promise<'done' | 'sign in again'> {
   const u = auth?.currentUser;
   if (!u) return 'done';
   try {
+    // Signed in with Apple (on iPhone): revoke Apple's token first (ADR 0019).
+    if (auth && appleSignInOffered && u.providerData.some(p => p.providerId === 'apple.com')) await appleRevoke(auth);
     await deleteUser(u);
     return 'done';
   } catch (e) {

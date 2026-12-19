@@ -1,8 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import * as Crypto from 'expo-crypto';
 import { GoogleSignin, isSuccessResponse } from '@react-native-google-signin/google-signin';
 // @ts-expect-error getReactNativePersistence is only in firebase/auth's React Native build, which Metro picks; tsc reads the web types.
-import { GoogleAuthProvider, getAuth, getReactNativePersistence, initializeAuth, signInWithCredential } from 'firebase/auth';
-import { Linking } from 'react-native';
+import { GoogleAuthProvider, OAuthProvider, getAuth, getReactNativePersistence, initializeAuth, revokeAccessToken, signInWithCredential } from 'firebase/auth';
+import { Linking, Platform } from 'react-native';
 import { type Auth, type FirebaseApp } from './sdk';
 
 /*
@@ -36,6 +38,47 @@ export async function googleSignIn(auth: Auth): Promise<void> {
   const token = res.data.idToken;
   if (!token) throw new Error('Google didn\'t give us a sign-in token. Try again.');
   await signInWithCredential(auth, GoogleAuthProvider.credential(token));
+}
+
+/**
+ * Sign in with Apple, on iPhone (App Review 4.8: an app offering Google sign-in must offer it too; ADR 0019). Apple signs
+ * a token carrying the SHA-256 of a one-time random value; Firebase checks it against the raw value, so a token can't be
+ * replayed. Apple gives the email (or a private relay address) and, the first time only, the name; we keep neither
+ * beyond what Firebase Auth holds.
+ */
+export const appleSignInOffered = Platform.OS === 'ios';
+
+export async function appleSignIn(auth: Auth): Promise<void> {
+  const raw = Array.from(Crypto.getRandomBytes(32), b => b.toString(16).padStart(2, '0')).join('');
+  const hashed = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, raw);
+  let res: AppleAuthentication.AppleAuthenticationCredential;
+  try {
+    res = await AppleAuthentication.signInAsync({
+      requestedScopes: [AppleAuthentication.AppleAuthenticationScope.EMAIL],
+      nonce: hashed,
+    });
+  } catch (e) {
+    if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return; // They closed the Apple sheet.
+    throw e;
+  }
+  if (!res.identityToken) throw new Error('Apple didn\'t give us a sign-in token. Try again.');
+  await signInWithCredential(auth, new OAuthProvider('apple.com').credential({ idToken: res.identityToken, rawNonce: raw }));
+}
+
+/**
+ * Deleting an account that signs in with Apple also revokes Apple's token (App Review 5.1.1(v)): Apple asks the person to
+ * confirm, which gives a fresh authorisation code for Firebase to revoke. Closing the sheet stops the deletion.
+ */
+export async function appleRevoke(auth: Auth): Promise<void> {
+  let res: AppleAuthentication.AppleAuthenticationCredential;
+  try {
+    res = await AppleAuthentication.signInAsync({ requestedScopes: [] });
+  } catch (e) {
+    if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') throw new Error('Confirm with Apple to delete your account.');
+    throw e;
+  }
+  if (!res.authorizationCode) throw new Error('Apple didn\'t confirm. Try again.');
+  await revokeAccessToken(auth, res.authorizationCode);
 }
 
 export const linkTarget = (): string => 'plantkeeper://signin';

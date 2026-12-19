@@ -2,6 +2,10 @@
 
 User-visible changes, newest first. Every user-visible change goes here in the same commit (studio rule).
 
+## Unreleased: Sign in with Apple
+
+- **Continue with Apple** on iPhone, above Google on the sign-in screen. Apple can hide your email behind a private relay address; that works too. Deleting your account also tells Apple to forget the sign-in (it asks you to confirm).
+
 ## Unreleased: PlantKeeper on your phone
 
 - **A phone app (first build):** PlantKeeper now builds for iPhone (and Android) from the same code, as "PlantKeeper". You sign in with Google on the phone; signing in with an emailed link comes to the phone later.
