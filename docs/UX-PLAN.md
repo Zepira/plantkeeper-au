@@ -150,3 +150,14 @@ Alana's brief, with her answers; the decision is ADR 0013. It replaces §4's Gar
 - **Phone:** Grow stays as it is for now; the planner is for big screens.
 
 **Later:** underplanting (a low crop sharing ground under a tall one: lettuce under tomatoes, the Three Sisters). Needs a height layer per plant and a rule for which pairs share light and water.
+
+## 11. Caring for the garden you have (19 Dec 2026)
+
+Alana's brief; the decision is ADR 0017, the steps `docs/GARDEN-CARE-PLAN.md`. Phone first.
+
+- **My garden:** every plant a person has, grouped by place ("front garden", "blue pot", a drawn bed), food or not. A plant needn't be on the map.
+- **Add a plant:** search; when a common name covers different plants ("lily"), a "which one is mine?" picker with photos; then where it is and roughly how old (new this year, 1 to 3 years, established).
+- **A plant's care page** opens on **care at a glance**: deadhead? cut back, and how far? when to prune? when to take cuttings, and is it big enough yet? Each a plain yes, no or optional with a reason and this postcode's months, then the "don't" mistakes, then the how-tos.
+- **Home** gets their jobs alongside the food garden's.
+- Where My garden sits (inside Garden or its own place) is decided in G5.
+
