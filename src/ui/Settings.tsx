@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { FloppyDisk } from 'phosphor-react-native';
 
-import type { Answers } from '../domain/answers';
+import { type Answers, eatsIt } from '../domain/answers';
 import type { PlantRecord, PriceUnit } from '../domain/schema';
 import { type Prices, pricePerKg, roughly, setPrice } from '../domain/value';
 import { FamilyYear, type FamilyYearProps } from './FamilyYear';
 import { Button, Card, Chip, Page } from './kit';
 import {
-  AmountsQ, EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
+  AutoPlanQ, EatingQ, ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, PriorityQ, QUESTIONS, SafetyQ, SpaceQ, TimeQ,
 } from './questions';
 import { Confirm } from './Loading';
 import { F, T, text } from './theme';
@@ -43,15 +43,15 @@ export function Settings(props: {
       <Text style={text.muted}>Change anything here, then save: your plan and your family's year are worked out again when you do.</Text>
       <Section id="postcode"><PostcodeQ postcode={props.postcode} setPostcode={props.setPostcode} place={props.place} /></Section>
       <Section id="goals"><GoalsQ {...q} /></Section>
+      <Section id="priority"><PriorityQ {...q} /></Section>
       <Section id="experience"><ExperienceQ {...q} /></Section>
       <Section id="space"><SpaceQ {...q} /></Section>
       <Section id="time"><TimeQ {...q} /></Section>
-      <Section id="foods"><FoodsQ {...q} records={props.records} /></Section>
       <Section id="household"><HouseholdQ {...q} /></Section>
+      <Section id="foods"><FoodsQ {...q} records={props.records} /></Section>
       <Card>
-        <Text style={text.h2} accessibilityRole="header">How much you eat</Text>
-        <Text style={text.small}>Optional. Give your own figure for any food and we use it exactly; we work out the rest.</Text>
-        <AmountsQ {...q} records={props.records} />
+        <Text style={text.h2} accessibilityRole="header">Sizing your plan</Text>
+        <AutoPlanQ {...q} />
       </Card>
       <Card>
         <Text style={text.h2} accessibilityRole="header">How you eat</Text>
@@ -106,12 +106,12 @@ function Section({ id, children }: { id: string; children: React.ReactNode }) {
 const UNITS: PriceUnit[] = ['kg', 'bunch', 'punnet', 'each'];
 
 function PricesCard({ records, answers, prices, setPrices, today }: { records: PlantRecord[]; answers: Answers; prices: Prices; setPrices: (p: Prices) => void; today: string }) {
-  const ticked = records.filter(r => answers.foods[r.id]);
+  const ticked = records.filter(r => r.kitchen.foodGroup && eatsIt(answers, r.id));
   return (
     <Card>
       <Text style={text.h2} accessibilityRole="header">What you usually pay</Text>
       <Text style={text.small}>Optional. Our prices are rough estimates, never current shop prices. Yours replace ours in your own savings estimates.</Text>
-      {!ticked.length && <Text style={text.muted}>Tick some foods above first.</Text>}
+      {!ticked.length && <Text style={text.muted}>Every food above is set to "Don't eat".</Text>}
       {ticked.map(r => <PriceRow key={r.id} record={r} prices={prices} setPrices={setPrices} today={today} />)}
     </Card>
   );

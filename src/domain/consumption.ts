@@ -1,4 +1,4 @@
-import { type AgeBand, type Answers, type Person, type PreserveType, type STARCHES, householdFor } from './answers';
+import { type AgeBand, type Amount, type Answers, type Person, type PreserveType, type STARCHES, householdFor } from './answers';
 import type { FoodGroup } from './schema';
 
 /*
@@ -111,7 +111,8 @@ export interface Estimate {
 
 /**
  * The family's year. `warmestWeek` (0–51) sets the seasonal lean; by default mid-January (southern summer).
- * Only ticked foods (answers.foods) are estimated; unticked foods' share partly moves to them (step 4).
+ * Every food in the baselines is estimated unless the household said 0 for it (step 4, ADR 0016). A plan still
+ * answered with ticks counts only its ticked foods, with unticked foods' share partly moved to them, as it did.
  */
 export function estimateConsumption(answers: Answers, data: ModelData, warmestWeek = 2): Estimate {
   const { people, assumed } = householdFor(answers);
@@ -120,7 +121,8 @@ export function estimateConsumption(answers: Answers, data: ModelData, warmestWe
     fruit: people.reduce((s, p) => s + personFactor(p, 'fruit', data.serves, answers.away), 0) * eatingFactor('fruit', answers.eating, data),
   };
   const groupFactor = (g: FoodGroup) => (g === 'fruit' ? factor.fruit : factor.veg);
-  const ticked = new Set(Object.keys(answers.foods).filter(id => !answers.dislikes[id]));
+  const hasTicks = Object.keys(answers.foods).length > 0;
+  const ticked = new Set((hasTicks ? Object.keys(answers.foods) : data.baselines.foods.map(f => f.id)).filter(id => !answers.dislikes[id]));
 
   const foods: FoodEstimate[] = [];
   const categories = {} as Record<FoodGroup, CategoryEstimate>;
@@ -140,7 +142,7 @@ export function estimateConsumption(answers: Answers, data: ModelData, warmestWe
     });
     // Step 5: amounts, then keep the category's ticked total within ±25% of what it was.
     const before = sum(moved.map(m => m.g));
-    let after = moved.map(m => ({ ...m, g: scale(m.g, AMOUNT_FACTOR[answers.foods[m.f.id]]) }));
+    let after = moved.map(m => ({ ...m, g: scale(m.g, AMOUNT_FACTOR[answers.foods[m.f.id] ?? 'some']) }));
     const afterSum = sum(after.map(m => m.g));
     if (before.typical > 0) {
       const ratio = afterSum.typical / before.typical;
@@ -198,6 +200,86 @@ export function withVarieties(data: ModelData, own: { id: string; identity: { va
     return [{ ...f, gPerPersonDay: share }, ...ids.map(id => ({ ...f, id, gPerPersonDay: share }))];
   });
   return { ...data, baselines: { ...data.baselines, foods } };
+}
+
+/* ---------- Amounts in place of ticks (ADR 0016) ---------- */
+
+/** The unit a person thinks in for a food (a lettuce, a bunch of parsley) and what one weighs. Absent = kg. */
+export type FoodUnits = Record<string, { unit: EatUnit; grams: number }>;
+export type EatUnit = 'kg' | 'bunch' | 'punnet' | 'each';
+export type EatPer = 'week' | 'month';
+export const PER_YEAR: Record<EatPer, number> = { week: 52, month: 12 };
+
+/** Each food's own unit from its plant record: a bunch, punnet or each with a known weight. Others are asked in kg. */
+export function foodUnits(records: { id: string; value: { retailAud: { per: EatUnit; gramsPerUnit?: number } | null } }[]): FoodUnits {
+  const units: FoodUnits = {};
+  for (const r of records) {
+    const v = r.value.retailAud;
+    if (v && v.per !== 'kg' && v.gramsPerUnit) units[r.id] = { unit: v.per, grams: v.gramsPerUnit };
+  }
+  return units;
+}
+export const unitFor = (foodId: string, units: FoodUnits): { unit: EatUnit; grams: number } => units[foodId] ?? { unit: 'kg', grams: 1000 };
+
+/** Kg a year as an amount in the food's own unit, a week or a month. */
+export function amountFromKg(kgPerYear: number, foodId: string, per: EatPer, units: FoodUnits): number {
+  return (kgPerYear * 1000) / unitFor(foodId, units).grams / PER_YEAR[per];
+}
+/** An amount typed in the food's own unit, as kg a year (what `answers.amounts` keeps), to 10 g and at most 2,000 kg. */
+export function kgFromAmount(amount: number, foodId: string, per: EatPer, units: FoodUnits): number {
+  const kg = (amount * unitFor(foodId, units).grams * PER_YEAR[per]) / 1000;
+  return Math.max(0, Math.min(2000, Math.round(kg * 100) / 100));
+}
+/** Rounds an amount for showing: 12, 2.5, 0.4, 0.05. */
+export function niceAmount(x: number): number {
+  if (x >= 10) return Math.round(x);
+  if (x >= 0.095) return Math.round(x * 10) / 10;
+  return Math.round(x * 100) / 100;
+}
+
+/**
+ * Our estimate of what this household eats of every food in the baselines, typical kg a year, before anything they
+ * told us about single foods: the grey figure beside each food, and what a food they left alone counts as.
+ */
+export function foodDefaults(answers: Answers, data: ModelData): Record<string, number> {
+  const e = estimateConsumption({ ...answers, foods: {}, dislikes: {}, amounts: {} }, data);
+  return Object.fromEntries(e.foods.map(f => [f.id, f.kgPerYear.typical]));
+}
+
+/**
+ * A plan answered with ticks, rewritten as amounts, for the first time its foods are changed: ticked "some" foods
+ * are left to our estimate, "loads" and "a little" are written out (1.75 and 0.5 times it), and unticked or
+ * disliked foods become 0. Amounts they already gave are kept. A plan with no ticks only turns its dislikes to 0.
+ */
+export function amountsFromTicks(answers: Answers, data: ModelData): Pick<Answers, 'amounts' | 'foods' | 'dislikes'> {
+  const amounts = { ...answers.amounts };
+  const hasTicks = Object.keys(answers.foods).length > 0;
+  const defaults = hasTicks ? foodDefaults(answers, data) : {};
+  for (const f of data.baselines.foods) {
+    const tick = answers.foods[f.id];
+    if (answers.dislikes[f.id] || (hasTicks && !tick)) amounts[f.id] = 0;
+    else if (amounts[f.id] == null && tick && tick !== 'some' && defaults[f.id] != null) amounts[f.id] = Math.round(defaults[f.id] * AMOUNT_FACTOR[tick] * 100) / 100;
+  }
+  for (const d of Object.keys(answers.dislikes)) amounts[d] = 0;
+  return { amounts, foods: {}, dislikes: {} };
+}
+
+/**
+ * How keen the family is on each food they've said something about, for the Start here picks: an amount more than
+ * half as much again as our estimate is "loads", under two-thirds is "a little", 0 is "none". On a plan still
+ * answered with ticks, the ticks themselves. Foods left alone aren't listed.
+ */
+export function tastes(answers: Answers, data: ModelData): Record<string, Amount | 'none'> {
+  const none = Object.fromEntries(Object.keys(answers.dislikes).map(k => [k, 'none' as const]));
+  if (Object.keys(answers.foods).length) return { ...answers.foods, ...none };
+  const defaults = foodDefaults(answers, data);
+  return {
+    ...Object.fromEntries(Object.entries(answers.amounts).map(([foodId, kg]) => {
+      const ratio = defaults[foodId] ? kg / defaults[foodId] : 1;
+      return [foodId, kg === 0 ? 'none' as const : ratio >= 1.5 ? 'loads' as const : ratio <= 0.66 ? 'a little' as const : 'some' as const];
+    })),
+    ...none,
+  };
 }
 
 /* ---------- Step 9: learning from feedback (stub) ---------- */

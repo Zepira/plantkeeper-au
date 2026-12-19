@@ -5,7 +5,7 @@ import type { Answers } from '../domain/answers';
 import type { PlantRecord } from '../domain/schema';
 import { Button, Page } from './kit';
 import {
-  ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, QUESTIONS, type QuestionId, SafetyQ, SpaceQ, TimeQ,
+  ExperienceQ, FoodsQ, GoalsQ, HouseholdQ, KeepingQ, PostcodeQ, PriorityQ, QUESTIONS, type QuestionId, SafetyQ, SpaceQ, TimeQ,
 } from './questions';
 import { T, text } from './theme';
 
@@ -25,6 +25,7 @@ export function Welcome(props: {
   const body: Record<QuestionId, React.ReactNode> = {
     postcode: <PostcodeQ postcode={props.postcode} setPostcode={props.setPostcode} place={props.place} />,
     goals: <GoalsQ {...props} />,
+    priority: <PriorityQ {...props} />,
     experience: <ExperienceQ {...props} />,
     space: <SpaceQ {...props} />,
     time: <TimeQ {...props} />,

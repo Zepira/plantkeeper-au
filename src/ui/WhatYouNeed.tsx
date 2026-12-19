@@ -75,11 +75,11 @@ export function WhatYouNeed(props: {
     return (
       <Page title="Tell me what I need" onBack={props.onBack}>
         <Card>
-          <Text style={text.h2}>{!climate ? 'Add your postcode first' : 'Tick the foods you eat first'}</Text>
+          <Text style={text.h2}>{!climate ? 'Add your postcode first' : 'Say what you eat first'}</Text>
           <Text style={text.body}>
             {!climate ? 'What grows, and when, comes from your postcode’s climate.' : 'The amounts come from the foods your family eats and how much of them.'}
           </Text>
-          <Button label={!climate ? 'Add your postcode' : 'Tick your foods'} onPress={props.onFoods} />
+          <Button label={!climate ? 'Add your postcode' : 'What we eat'} onPress={props.onFoods} />
         </Card>
       </Page>
     );
@@ -107,7 +107,7 @@ export function WhatYouNeed(props: {
       {spareCard}
       <Card>
         <Text style={text.h2} accessibilityRole="header">How much to grow</Text>
-        <Text style={text.small}>Of the {estimate.foods.length} foods you ticked.</Text>
+        <Text style={text.small}>Of the {estimate.foods.length} foods you eat.</Text>
         <View style={{ gap: 8 }}>{AMBITION.map(a => <Choice key={a.id} label={a.label} hint={a.hint} on={ambition === a.id} onPress={() => setAmbition(a.id)} />)}</View>
         <Button kind="quiet" label="Change the foods" onPress={props.onFoods} />
       </Card>

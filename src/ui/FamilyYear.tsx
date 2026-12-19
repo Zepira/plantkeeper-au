@@ -9,7 +9,7 @@ import { GROUP_WORD } from './questions';
 import { T, text } from './theme';
 
 /*
- * "Your family's year" (D1 step 11a): roughly how much of each ticked food the household eats in a year, as a range,
+ * "Your family's year" (D1 step 11a): roughly how much of each food the household eats in a year, as a range,
  * with a "how we worked this out" sheet. A guide, never dietary advice (docs/CONSUMPTION-MODEL.md).
  */
 export interface FamilyYearProps { estimate: Estimate; names: Record<string, string>; people: number }
@@ -26,7 +26,7 @@ export function FamilyYear({ estimate, names, people }: FamilyYearProps) {
       <Text style={text.small}>
         {estimate.assumedHousehold ? 'Two adults (tell us who\'s at home in Settings)' : `${people} ${people === 1 ? 'person' : 'people'}`}. Roughly how much of each food you eat in a year.
       </Text>
-      {!groups.length && <Text style={text.muted}>Tick the foods your family eats (Settings › About us) to see this.</Text>}
+      {!groups.length && <Text style={text.muted}>Every food is set to "Don't eat" (Settings › About us).</Text>}
       {groups.map(([g, fs]) => (
         <View key={g} style={{ gap: 4 }}>
           <Text style={text.label}>{GROUP_WORD[g]}</Text>
@@ -39,7 +39,7 @@ export function FamilyYear({ estimate, names, people }: FamilyYearProps) {
         </View>
       ))}
       {groups.length > 0 && (
-        <Text style={text.small}>The foods you ticked are about {Math.round(estimate.growableShare * 100)}% of the fruit, veg and herbs your family eats.</Text>
+        <Text style={text.small}>The foods on your list are about {Math.round(estimate.growableShare * 100)}% of the fruit, veg and herbs your family eats.</Text>
       )}
       <Pressable onPress={() => setHow(!how)} accessibilityRole="button" accessibilityState={{ expanded: how }} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 }}>
         <Text style={[text.label, { color: T.green }]}>How we worked this out</Text>

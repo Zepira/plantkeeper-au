@@ -1,4 +1,4 @@
-import type { Answers } from './answers';
+import type { Amount, Answers } from './answers';
 import { type ISODate, dateOfWeek, weekOf, yearOf } from './dates';
 import type { PlantRecord } from './schema';
 import type { Climate } from './types';
@@ -37,9 +37,13 @@ const isTree = (p: PlantRecord) => p.identity.kind === 'fruit tree' || p.permacu
 const GROUP_WORD: Record<string, string> = { Rutaceae: 'citrus', Lamiaceae: 'herbs like it', Cucurbitaceae: 'its relatives', Solanaceae: 'its relatives' };
 const shortDate = (d: ISODate) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
-export function recommendStarters(answers: Answers, climate: Climate, catalogue: PlantRecord[], today: ISODate): StartHere {
-  const ticked = Object.keys(answers.foods);
-  const skipped = ticked.length === 0;
+/** `taste` is how keen the family is on each food they named (`tastes` in the consumption model); by default, a plan's ticks. */
+export function recommendStarters(
+  answers: Answers, climate: Climate, catalogue: PlantRecord[], today: ISODate,
+  taste: Record<string, Amount | 'none'> = { ...answers.foods, ...Object.fromEntries(Object.keys(answers.dislikes).map(k => [k, 'none' as const])) },
+): StartHere {
+  const liked = (foodId: string) => { const t = taste[foodId]; return t && t !== 'none' ? t : undefined; };
+  const skipped = !Object.values(taste).some(t => t !== 'none');
   const week = Math.floor(weekOf(today)) % 52;
   const noGround = answers.renting || answers.space === 'pots';
   const results: Recommendation[] = [];
@@ -51,12 +55,12 @@ export function recommendStarters(answers: Answers, climate: Climate, catalogue:
     const food = p.kitchen.foodGroup != null;
 
     // 1. Family likes.
-    if (answers.dislikes[p.id]) continue; // they won't eat it: zero, left out
+    if (taste[p.id] === 'none') continue; // they won't eat it: zero, left out
     let like = 0;
-    const amount = answers.foods[p.id];
+    const amount = liked(p.id);
     if (amount) { like = AMOUNT_SCORE[amount]; say(1000 + like, amount === 'loads' ? 'your family eats loads of it' : `${name.toLowerCase()} is on your list`); }
     else if (food && !skipped) {
-      const relative = catalogue.find(o => o.id !== p.id && answers.foods[o.id] && o.identity.family === p.identity.family && o.kitchen.foodGroup === p.kitchen.foodGroup);
+      const relative = catalogue.find(o => o.id !== p.id && liked(o.id) && o.identity.family === p.identity.family && o.kitchen.foodGroup === p.kitchen.foodGroup);
       if (relative) { like = 15; say(1000 + 15, `${GROUP_WORD[p.identity.family] ?? relative.identity.names.au.toLowerCase()} is on your list`); }
       // Not ticked isn't "won't eat": it stays in, ranked after the foods they named.
     }

@@ -247,6 +247,11 @@ describe('plan answers', () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: { experience: 'none', foods: { tomato: 'loads' } } }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: 'none' }));
   });
+  it('takes up to 30 answers (21 since "what matters most" joined them), no more', async () => {
+    const keys = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`k${i}`, true]));
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: keys(30) }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, answers: keys(31) }));
+  });
 });
 
 describe('the 2024 app\'s data', () => {

@@ -163,10 +163,10 @@
     "holdsWeeks": 4
   },
   "yield": {
-    "basis": "per plant",
-    "low": 0.07,
-    "typical": 0.12,
-    "high": 0.2,
+    "basis": "per m2 per crop",
+    "low": 2.9,
+    "typical": 5,
+    "high": 8.3,
     "rampYears": 1
   },
   "permaculture": {
@@ -418,6 +418,6 @@
       "beginner": "low"
     },
     "verified": false,
-    "notes": "Climate rules are an estimate from the sowing seasons by zone in the SGA page; check against a published calendar. Yield converted from a US per-row figure; rough."
+    "notes": "Climate rules are an estimate from the sowing seasons by zone in the SGA page; check against a published calendar. Yield is the US (Louisiana) per-row figure as kg per m² of rows 30 cm apart (0.07 to 0.2 kg a beetroot at 8 cm, so 2.9 to 8.3 kg/m²); rough. Until 19 Dec 2026 it was held per plant and multiplied by the 9 plants a 30 cm square is sown with, which gave about 12 kg/m²."
   }
 }

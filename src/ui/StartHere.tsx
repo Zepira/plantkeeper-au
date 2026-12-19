@@ -19,6 +19,8 @@ import { T, round, text } from './theme';
 export function StartHere(props: {
   picks: Picks; tips: Tip[]; place: string; skipped: boolean; renting: boolean; family: FamilyYearProps | null;
   onPlan: (ids: string[]) => void; onSettings: () => void; onOpen: (id: string) => void; onGardens: () => void;
+  /** The getting-started checklist, until a plan exists (ADR 0016). */
+  starting?: React.ReactNode;
   /** Set when there's no postcode yet: Start here asks for one instead of guessing. */
   postcode?: { value: string; set: (pc: string) => void; looking: boolean };
 }) {
@@ -41,6 +43,7 @@ export function StartHere(props: {
         {props.skipped ? 'An easy first garden' : 'Picked for your family'} for {props.place}.{' '}
         <Text style={[text.muted, { color: T.green, textDecorationLine: 'underline' }]} accessibilityRole="link" onPress={props.onSettings}>Change your answers</Text>
       </Text>
+      {props.starting}
       {props.postcode && (
         <Card>
           <Text style={text.h2} accessibilityRole="header">Where is your garden?</Text>

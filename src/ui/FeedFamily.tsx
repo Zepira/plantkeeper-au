@@ -42,6 +42,8 @@ export function FeedFamily(props: {
   /** They share or swap spare food (the wording for spare). */
   share?: boolean;
   onSettings: () => void; onBack: () => void; onOpen: (plantId: string) => void;
+  /** The growing summary (ADR 0016): what this garden could give, planned afresh. */
+  onSummary?: () => void;
   /** Even it out: work out ideas that cover more of the year (slow on a big garden), make one, take it back. */
   onEvenOut?: () => Idea[]; onApply?: (idea: Idea) => void; onUndo?: () => void;
 }) {
@@ -62,8 +64,8 @@ export function FeedFamily(props: {
         {!props.ticked || !p ? (
           <>
             <Text style={text.serif}>What does your family eat?</Text>
-            <Text style={text.body}>Tick the foods you eat in Settings › About us, and we'll compare it with what your garden should give, week by week.</Text>
-            <Button label="Tick our foods" onPress={props.onSettings} />
+            <Text style={text.body}>Say what you eat in Settings › About us, and we'll compare it with what your garden should give, week by week.</Text>
+            <Button label="What we eat" onPress={props.onSettings} />
           </>
         ) : (
           <>
@@ -72,6 +74,7 @@ export function FeedFamily(props: {
               {p.coverage.fruit.typical > 0.005 ? `And ${coverageWords(p.coverage.fruit, props.beginner)} of your fruit. ` : ''}
               Over the next 52 weeks, counting what you'd eat fresh or from the store, freezer and jars. A garden rarely feeds a family completely; every bit counts.
             </Text>
+            {props.onSummary && <Button kind="quiet" label="What could this garden give? Plan it afresh" onPress={props.onSummary} />}
             <Unverified note="family amounts and yields are estimates" />
           </>
         )}
@@ -168,7 +171,7 @@ export function FeedFamily(props: {
             </Pressable>
             {how && (
               <View style={{ gap: 6 }}>
-                <Text style={text.body}>What you eat comes from your answers in About us: who's at home, the foods you tick, and how much. We start from what Australians eat on average and scale it for your household (the same estimate as "Your family's year").</Text>
+                <Text style={text.body}>What you eat comes from your answers in About us: who's at home, the foods you eat, and how much. We start from what Australians eat on average and scale it for your household (the same estimate as "Your family's year").</Text>
                 <Text style={text.body}>What the garden gives comes from each planting's yield range, spread over its picking weeks. Pumpkins, potatoes and other keepers count for the weeks they store. Your own harvests and season-end answers tune both over time.</Text>
                 <Text style={text.body}>A week only counts up to what you eat, so a glut in summer doesn't cover a gap in winter. "Your vegetables" means everything you eat, bought foods included.</Text>
                 <Text style={text.body}>It's a guide, not dietary advice.</Text>
@@ -189,7 +192,7 @@ const H = 180, PAD_L = 36, PAD_B = 22, PAD_T = 8;
 const KG_PER_L = 0.75;
 const STRIP_H = 40;
 
-function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: string) => string }) {
+export function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: string) => string }) {
   const [w, setW] = useState(0);
   const [sel, setSel] = useState<number | null>(null);
   const pantry = picture.foods.some(f => f.pantry);
@@ -237,7 +240,7 @@ function Chart({ picture, nameOf }: { picture: FamilyPicture; nameOf: (id: strin
         {pantry && <Key colour={T.chartStore} label="From the store" />}
         {pantry && <Key colour={T.chartPreserved} label="From the freezer or jars" />}
         <Key colour={T.chartSpare} label={pantry ? 'Spare (nowhere to go)' : 'More than you eat'} />
-        <Key colour={T.ink} label="What you eat of the foods you ticked" line />
+        <Key colour={T.ink} label="What you eat of the foods on your list" line />
       </View>
       <View onLayout={e => setW(e.nativeEvent.layout.width)} accessibilityLabel="Chart of weekly need and where the food comes from; the table below has the same figures">
         {w > 0 && (

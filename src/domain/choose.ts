@@ -1,0 +1,203 @@
+import type { Keeping, Priority } from './answers';
+import type { Estimate } from './consumption';
+import { toEnginePlant } from './catalogue';
+import { type ISODate, weekOf } from './dates';
+import { startWeeks } from './windows';
+import { MOST_PLANTINGS, groundCapM2, kgPerUnit, nextStart, unitM2, usefulKg } from './family';
+import { type Area, areaM2 } from './gardenMap';
+import { potFor } from './pots';
+import type { PlantRecord } from './schema';
+import type { Climate } from './types';
+import { type Prices, pricePerKg } from './value';
+
+/*
+ * What to grow in this space (docs/PLANNER-MODEL.md, first cut): the plan's plants and counts chosen for the garden's
+ * real growing area, not for the family's whole need. Each next plant is the one that adds the most for the ground and
+ * the seasons it holds it: food the family will actually eat or keep, weighted by what it costs in a shop.
+ * So a small garden gets herbs, leaves and tomatoes before potatoes, and nothing is grown past what's useful.
+ * Counts only: Plan my year still decides where and when. Pure.
+ */
+
+/** How much each goal counts (they sum to 1). Money: the shop price of what's grown. Food: kg, whatever it costs. */
+export interface Goal { money: number; food: number }
+export const BALANCED: Goal = { money: 0.5, food: 0.5 };
+/** The goal for each answer to "what matters most?" (assumed weights). */
+export const GOAL: Record<Priority, Goal> = { money: { money: 0.8, food: 0.2 }, food: { money: 0.2, food: 0.8 }, both: BALANCED };
+/** Share of the growing area the plan may fill in any season: plants don't pack perfectly (assumed). */
+export const FILL = 0.8;
+/** Share of a pot garden's floor that pots cover (assumed). */
+export const POT_FILL = 0.5;
+/** Sowings that fail: the plan grows this much over (assumed; a first-year gardener loses more). */
+export const LOSS = { beginner: 0.2, other: 0.1 } as const;
+/** The first part of a food's need counts for more, so the plan has some of everything before a lot of one thing. */
+export const FIRST_SHARE = 0.25;
+export const FIRST_BONUS = 1.5;
+/** A$ a kg used where a food has no price, and to weigh kg against dollars. */
+const FALLBACK_AUD = 6;
+/**
+ * Cheap to buy, A$ a kg: when the goal is money (not a balance), foods under this (potatoes, onions, carrots, pumpkin) wait
+ * until everything dearer has had its turn, so a small garden isn't spent on what costs little in a shop (rule R5).
+ */
+export const CHEAP_AUD = 5;
+
+export interface ChooseInput {
+  estimate: Estimate;
+  records: Record<string, PlantRecord>;
+  climate: Climate;
+  today: ISODate;
+  keeping: Keeping;
+  /** The garden's areas: beds and plots are growing ground, pot gardens and pots take what grows in a pot, tree spots take trees. */
+  areas: Area[];
+  prices?: Prices;
+  goal?: Goal;
+  beginner?: boolean;
+}
+export interface Choice {
+  plantId: string;
+  count: number;
+  /** Kg a year of the family's need this many should give, allowing for losses (typical). */
+  usefulKg: number;
+  /** What that would cost in a shop, A$ a year; null without a price. */
+  aud: number | null;
+  /** Ground it takes while it grows, m². */
+  m2: number;
+  /** Counted in patches (several plants to a 30 cm square), not single plants. */
+  patch: boolean;
+  /** Cheap to buy, so it waited for the dearer foods (when the goal leans to money). */
+  cheap: boolean;
+}
+export interface Chosen {
+  /** In the order they earned their place: the plan's order, so the best go into the beds first. */
+  selected: string[];
+  counts: Record<string, number>;
+  choices: Choice[];
+  /** Foods the family eats that aren't in the plan, and why. */
+  left: { plantId: string; why: 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' }[];
+  /** Growing area counted, m². */
+  growM2: number;
+}
+
+const isTree = (r: PlantRecord) => r.identity.kind === 'fruit tree' || r.permaculture.layer === 'canopy' || r.permaculture.layer === 'sub-canopy';
+const QUARTERS = 4, QUARTER_WEEKS = 13;
+
+/**
+ * How Plan my year grows one of a plan's plants over the coming year: it keeps the plan's count growing for as long
+ * as the crop can be started, replanting as each lot finishes. So: how many rounds that comes to (it can be a
+ * fraction), and which quarters from today (0 = the next 13 weeks) the crop holds its ground in. A perennial goes
+ * in once and holds it all year. No rounds: it can't be started here.
+ */
+export function roundsOf(r: PlantRecord, climate: Climate, today: ISODate): { rounds: number; held: number[] } {
+  // Only a true perennial stays: a biennial grown for its root or leaves (carrot, parsley) is pulled and sown again.
+  if (r.life.cycle === 'perennial') return { rounds: 1, held: [0, 1, 2, 3] };
+  const ok = startWeeks(toEnginePlant(r), climate);
+  const cropWeeks = Math.max(1, Math.ceil(r.harvest.daysToFirstPick / 7 + r.harvest.pickWeeks));
+  const w0 = Math.floor(weekOf(today));
+  // In the ground in a week when it could have been started within the last crop's length of weeks.
+  let weeksIn = 0;
+  const held = new Set<number>();
+  for (let k = 0; k < 52; k += 1) {
+    let growing = false;
+    for (let back = 0; back < cropWeeks && back <= k && !growing; back += 1) growing = ok[(w0 + k - back) % 52];
+    if (growing) { weeksIn += 1; held.add(Math.floor(k / QUARTER_WEEKS) % QUARTERS); }
+  }
+  return { rounds: weeksIn / cropWeeks, held: [...held] };
+}
+
+export function chooseForSpace(input: ChooseInput): Chosen {
+  const { estimate, records, climate, today, keeping, areas } = input;
+  const goal = input.goal ?? BALANCED;
+  const loss = input.beginner ? LOSS.beginner : LOSS.other;
+  const beds = areas.filter(a => a.kind === 'bed' || a.kind === 'plot');
+  const potGround = areas.filter(a => a.kind === 'pot garden').reduce((n, a) => n + areaM2(a) * POT_FILL, 0);
+  const bedM2 = beds.reduce((n, a) => n + areaM2(a), 0);
+  const growM2 = bedM2 + potGround;
+  const potsOnly = bedM2 === 0;
+  let treeSpots = areas.filter(a => a.kind === 'tree').length;
+
+  const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
+  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean }
+  const moneyFirst = goal.money > goal.food;
+  const left: Chosen['left'] = [];
+  const cands: Cand[] = [];
+  const trees: Cand[] = [];
+  const unknown: PlantRecord[] = [];
+  for (const f of estimate.foods) {
+    const r = records[f.id];
+    if (!r) continue;
+    const start = nextStart(r, climate, today);
+    if (!start) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
+    const need = f.kgPerYear.typical;
+    const herb = r.identity.kind === 'herb';
+    const perUnit = kgPerUnit(r);
+    if (perUnit == null && !herb) { unknown.push(r); continue; }
+    // A herb with no yield figure: one plant is taken to cover what a household uses.
+    const plan = roundsOf(r, climate, today);
+    if (!plan.rounds) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
+    // A first-year gardener is planned on the low yield, not the typical one (PLANNER-MODEL §4).
+    const band = input.beginner && r.yield && r.yield.typical > 0 ? r.yield.low / r.yield.typical : 1;
+    const each = perUnit == null ? need : perUnit * band * plan.rounds * (1 - loss);
+    const price = mid(r);
+    const c: Cand = {
+      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD,
+      cap: usefulKg(r, need, keeping, climate, today),
+      max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
+    };
+    if (isTree(r)) trees.push({ ...c, max: 1 }); else if (potsOnly && !potFor(r)) left.push({ plantId: r.id, why: 'needs the ground' }); else cands.push(c);
+  }
+
+  /** What the next plant of a crop adds: kg of need met, weighted by price and by the goal, the first part counting more. */
+  const gain = (c: Cand): number => {
+    const before = Math.min(c.cap, c.k * c.each), after = Math.min(c.cap, (c.k + 1) * c.each);
+    if (after <= before) return 0;
+    const firstEnd = c.need * FIRST_SHARE;
+    const first = Math.max(0, Math.min(after, firstEnd) - Math.min(before, firstEnd));
+    const kg = (after - before) + first * (FIRST_BONUS - 1);
+    return kg * (goal.money * (c.price ?? FALLBACK_AUD) + goal.food * FALLBACK_AUD);
+  };
+
+  // Trees go in tree spots only, best first; a raised bed is never given to a tree.
+  const order: string[] = [];
+  for (const t of trees.sort((a, b) => gain(b) - gain(a))) {
+    if (treeSpots > 0) { t.k = 1; treeSpots -= 1; order.push(t.r.id); } else left.push({ plantId: t.r.id, why: 'needs a tree spot' });
+  }
+
+  const room = Array.from({ length: QUARTERS }, () => growM2 * FILL);
+  const fits = (c: Cand) => c.quarters.every(q => room[q] >= c.m2 - 1e-9);
+  // Dearer foods first; then, with what room is left, the ones that are cheap to buy.
+  for (const turn of [false, true]) {
+  const open = new Set(cands.filter(c => !!c.cheap === turn));
+  while (open.size) {
+    let best: Cand | null = null, bestWorth = 0;
+    for (const c of open) {
+      if (c.k >= c.max || !fits(c)) { open.delete(c); continue; }
+      // For the ground and the seasons it holds it.
+      const worth = gain(c) / (c.m2 * (c.quarters.length / QUARTERS));
+      if (worth <= 0) { open.delete(c); continue; }
+      if (worth > bestWorth) { best = c; bestWorth = worth; }
+    }
+    if (!best) break;
+    best.k += 1;
+    best.quarters.forEach(q => { room[q] -= best!.m2; });
+    if (best.k === 1) order.push(best.r.id);
+  }
+  }
+  // Foods with no yield figure can't be weighed: one (two of an annual) each while there's room, after everything else.
+  for (const r of unknown) {
+    const c: Cand = { r, need: 0, each: 0, price: null, m2: unitM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 };
+    if (!c.quarters.length) { left.push({ plantId: r.id, why: 'not this climate' }); continue; }
+    if (isTree(r)) { if (treeSpots > 0) { treeSpots -= 1; c.k = 1; trees.push(c); order.push(r.id); } else left.push({ plantId: r.id, why: 'needs a tree spot' }); continue; }
+    if (potsOnly && !potFor(r)) { left.push({ plantId: r.id, why: 'needs the ground' }); continue; }
+    while (c.k < c.max && fits(c)) { c.k += 1; c.quarters.forEach(q => { room[q] -= c.m2; }); }
+    if (c.k) { cands.push(c); order.push(r.id); } else left.push({ plantId: r.id, why: 'no room' });
+  }
+
+  const all = [...trees, ...cands];
+  for (const c of all) if (!c.k && !left.some(l => l.plantId === c.r.id)) left.push({ plantId: c.r.id, why: 'no room' });
+  const byId = new Map(all.map(c => [c.r.id, c]));
+  const choices: Choice[] = order.map(id => {
+    const c = byId.get(id)!;
+    const useful = Math.min(c.cap, c.k * c.each);
+    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap };
+  });
+  return { selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10 };
+}

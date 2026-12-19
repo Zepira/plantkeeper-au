@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { Answers, type AnswersInput } from '../answers';
 import { type ModelData, estimateConsumption, feedbackMultiplier, starchFactor, weeklyProfile } from '../consumption';
+import { amountFromKg, amountsFromTicks, foodDefaults, foodUnits, kgFromAmount, niceAmount, tastes } from '../consumption';
 import { MODEL_DATA } from '../../data/consumption';
 
 /* SYNTHETIC model data shaped like data/consumption/*.json. The real figures are tested in catalogue.test.ts. */
@@ -158,5 +159,74 @@ describe('their own amounts', () => {
     expect(tom.weekly.reduce((a, b) => a + b, 0)).toBeCloseTo(3, 5);
     expect(own.foods.some(f => f.id === 'potato')).toBe(false);
     expect(own.foods.find(f => f.id === 'carrot')!.kgPerYear).toEqual(plain.foods.find(f => f.id === 'carrot')!.kgPerYear);
+  });
+});
+
+describe('amounts in place of ticks (ADR 0016)', () => {
+  const UNITS = foodUnits([
+    { id: 'lettuce', value: { retailAud: { per: 'each', gramsPerUnit: 400 } } },
+    { id: 'basil', value: { retailAud: { per: 'bunch', gramsPerUnit: 40 } } },
+    { id: 'tomato', value: { retailAud: { per: 'kg' } } },
+    { id: 'lemon', value: { retailAud: null } },
+  ]);
+
+  it('someone who says nothing eats every food at our estimate for the household', () => {
+    const e = estimateConsumption(ask({ household: adult }), DATA);
+    expect(e.foods.map(f => f.id).sort()).toEqual(DATA.baselines.foods.map(f => f.id).sort());
+    expect(food(e, 'tomato').kgPerYear.typical).toBeCloseTo((20 * 365) / 1000, 5);
+    expect(foodDefaults(ask({ household: adult }), DATA).tomato).toBeCloseTo((20 * 365) / 1000, 5);
+  });
+  it('0 means we don\'t eat it, and nothing moves to the other foods', () => {
+    const all = estimateConsumption(ask({ household: adult }), DATA);
+    const e = estimateConsumption(ask({ household: adult, amounts: { cucumber: 0 } }), DATA);
+    expect(e.foods.some(f => f.id === 'cucumber')).toBe(false);
+    expect(food(e, 'tomato').kgPerYear.typical).toBeCloseTo(food(all, 'tomato').kgPerYear.typical, 5);
+    expect(e.categories.salad.kgPerYear.typical).toBeLessThan(all.categories.salad.kgPerYear.typical);
+  });
+  it('an amount replaces our estimate, whoever is at home', () => {
+    const four = { a: { ageBand: 'adult' as const }, b: { ageBand: 'adult' as const }, c: { ageBand: '4-8' as const }, d: { ageBand: '0-3' as const } };
+    expect(food(estimateConsumption(ask({ household: four, amounts: { tomato: 52 } }), DATA), 'tomato').kgPerYear.typical).toBe(52);
+  });
+  it('our estimate for a food doesn\'t depend on what they said about single foods', () => {
+    const d = foodDefaults(ask({ household: adult, foods: { tomato: 'loads' }, dislikes: { lettuce: true }, amounts: { cucumber: 0, tomato: 99 } }), DATA);
+    expect(d.tomato).toBeCloseTo((20 * 365) / 1000, 5);
+    expect(d.lettuce).toBeCloseTo((15 * 365) / 1000, 5);
+    expect(d.cucumber).toBeGreaterThan(0);
+  });
+  it('turns a lettuce a week or a bunch a month into kg a year, and back', () => {
+    expect(kgFromAmount(2, 'lettuce', 'week', UNITS)).toBeCloseTo(41.6, 5);
+    expect(kgFromAmount(1, 'basil', 'month', UNITS)).toBeCloseTo(0.48, 5);
+    expect(kgFromAmount(0.5, 'tomato', 'week', UNITS)).toBe(26);
+    expect(kgFromAmount(1, 'lemon', 'week', UNITS)).toBe(52); // no unit weight: asked in kg
+    expect(niceAmount(amountFromKg(41.6, 'lettuce', 'week', UNITS))).toBe(2);
+    expect(niceAmount(amountFromKg(0.48, 'basil', 'month', UNITS))).toBe(1);
+    expect(niceAmount(amountFromKg(26, 'tomato', 'month', UNITS))).toBe(2.2);
+    expect(kgFromAmount(9999, 'tomato', 'week', UNITS)).toBe(2000);
+  });
+  it('rounds amounts for showing', () => {
+    expect([niceAmount(12.4), niceAmount(2.46), niceAmount(0.36), niceAmount(0.044)]).toEqual([12, 2.5, 0.4, 0.04]);
+  });
+  it('rewrites a ticked plan as amounts: unticked 0, "some" left to our estimate, "loads" written out', () => {
+    const a = ask({ household: adult, foods: { tomato: 'loads', lettuce: 'some', potato: 'a little' }, dislikes: { basil: true }, amounts: { potato: 30 } });
+    const next = amountsFromTicks(a, DATA);
+    expect(next.foods).toEqual({});
+    expect(next.dislikes).toEqual({});
+    expect(next.amounts.lettuce).toBeUndefined();
+    expect(next.amounts.cucumber).toBe(0);
+    expect(next.amounts.basil).toBe(0);
+    expect(next.amounts.tomato).toBeCloseTo(((20 * 365) / 1000) * 1.75, 2);
+    expect(next.amounts.potato).toBe(30); // an amount they already gave is kept
+    // The rewritten plan eats the same foods as the ticked one.
+    expect(estimateConsumption({ ...a, ...next }, DATA).foods.map(f => f.id).sort()).toEqual(estimateConsumption(a, DATA).foods.map(f => f.id).sort());
+  });
+  it('a plan with no ticks only turns its dislikes into 0', () => {
+    expect(amountsFromTicks(ask({ dislikes: { tomato: true } }), DATA)).toEqual({ amounts: { tomato: 0 }, foods: {}, dislikes: {} });
+    expect(amountsFromTicks(ask({}), DATA).amounts).toEqual({});
+  });
+  it('reads how keen they are from the amount: loads, a little, none', () => {
+    const own = (20 * 365) / 1000;
+    expect(tastes(ask({ household: adult, amounts: { tomato: own * 2, lettuce: 1, cucumber: 0, potato: (40 * 365) / 1000, chilli: 2 } }), DATA))
+      .toEqual({ tomato: 'loads', lettuce: 'a little', cucumber: 'none', potato: 'some', chilli: 'some' });
+    expect(tastes(ask({ foods: { lemon: 'some' }, dislikes: { tomato: true } }), DATA)).toEqual({ lemon: 'some', tomato: 'none' });
   });
 });
