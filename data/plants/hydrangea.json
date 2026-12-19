@@ -101,10 +101,10 @@
     {
       "kind": "deadhead",
       "when": {
-        "flowers": "end",
-        "weeks": 1
+        "season": "summer",
+        "part": "late"
       },
-      "howTo": "Cut each faded head off just above the first pair of fat buds below it. Where frosts are hard, leave the last heads on until the winter prune.",
+      "howTo": "As blooms fade in late summer and autumn, cut each spent head off just above the first pair of fat buds below it. Where frosts are hard, leave the last heads on until the winter prune.",
       "why": "Only for looks; the old heads shelter next year's buds from frost.",
       "skill": "easy",
       "optional": true
@@ -354,12 +354,12 @@
       "permaculture": "low"
     },
     "verified": false,
-    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS gives 1.5-2.5 m, 5-10 years to maturity, H5, part shade; flower colour shifts blue in acid soil and pink in alkaline soil (general knowledge, not from the cited page). Lifespan, spacing, root depth, pot size, climate rules, watering and beginner notes are Claude's estimates. G3 (19 Dec 2026): care redrafted for bigleaf types from ABC Gardening Australia (late-winter prune to fat buds, hardwood cuttings from prunings), RHS (leave heads on in frosty areas; softwood cuttings), UMD (old wood; deadheading optional) and Illinois Extension (cutting method). Pruning timing conflicts: ABC says winter, US extension says straight after flowering, RHS says spring; ABC (Australian) is used. How much a small plant can spare for cuttings is Claude's estimate. Panicle hydrangea is its own record (hydrangea-panicle)."
+    "notes": "Drafted by Claude (ornamentals batch 2: popular Melbourne garden plants, 14 Dec 2026) from the sources cited; not yet checked by a person. RHS gives 1.5-2.5 m, 5-10 years to maturity, H5, part shade; flower colour shifts blue in acid soil and pink in alkaline soil (general knowledge, not from the cited page). Lifespan, spacing, root depth, pot size, climate rules, watering and beginner notes are Claude's estimates. G3 (19 Dec 2026): care redrafted for bigleaf types from ABC Gardening Australia (late-winter prune to fat buds, hardwood cuttings from prunings), RHS (leave heads on in frosty areas; softwood cuttings), UMD (old wood; deadheading optional) and Illinois Extension (cutting method). Pruning timing conflicts: ABC says winter, US extension says straight after flowering, RHS says spring. Alana's call (19 Dec 2026, a decision, not a verification): prune in winter (late winter, so the frost-shelter advice still holds) and deadhead spent blooms in late summer and autumn. How much a small plant can spare for cuttings is Claude's estimate. Panicle hydrangea is its own record (hydrangea-panicle)."
   },
   "glance": {
     "deadhead": {
       "answer": "optional",
-      "why": "Only for looks. Where frosts are hard, leave the last heads on over winter: they shelter the buds."
+      "why": "Only for looks: snip spent blooms in late summer and autumn. Where frosts are hard, leave the last heads on over winter to shelter the buds."
     },
     "cutBack": {
       "answer": "no",
