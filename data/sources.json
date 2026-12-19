@@ -401,7 +401,15 @@
       "licenceChecked": "2026-12-12",
       "note": "Used for which AUSNUT group each food sits in and edible portions. The FSANZ copyright page doesn't name AUSNUT specifically. Different from the Australian Food Composition Database, whose data-user licence says CC BY-SA 3.0 AU (see docs/research/planta-yield-nutrition.md §3)."
     },
-    {"id": "nchfp-freezing", "title": "Freezing: general information (how long frozen food keeps, foods that don't freeze well, blanching times)", "publisher": "National Center for Home Food Preservation (University of Georgia)", "url": "https://nchfp.uga.edu/how/freeze/", "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.", "use": "source", "licenceChecked": "2026-12-18"},
+    {
+      "id": "nchfp-freezing",
+      "title": "Freezing: general information (how long frozen food keeps, foods that don't freeze well, blanching times)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/freeze/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-18"
+    },
     {
       "id": "nchfp-strawberry-jam-pectin",
       "title": "Strawberry Jam (with powdered pectin)",
@@ -739,6 +747,26 @@
       "licence": "CC BY 4.0 (branding excluded), per the HortFlora help page",
       "use": "source",
       "licenceChecked": "2026-12-13"
+    },
+    {
+      "id": "usda-fdc",
+      "title": "FoodData Central (SR Legacy foods)",
+      "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
+      "url": "https://fdc.nal.usda.gov/",
+      "licence": "Public domain, CC0 1.0 (stated on the FoodData Central home page); asks that FoodData Central be named as the source.",
+      "use": "source",
+      "licenceChecked": "2026-12-19",
+      "note": "Water content of fresh and dried herbs, for how much fresh makes 100 g dried."
+    },
+    {
+      "id": "nchfp-drying-herbs",
+      "title": "Drying Herbs (from So Easy to Preserve, 6th ed.)",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "url": "https://nchfp.uga.edu/how/dry/recipes/herbs/",
+      "licence": "© National Center for Home Food Preservation, all rights reserved; no reuse terms stated. Facts used with attribution.",
+      "use": "source",
+      "licenceChecked": "2026-12-19",
+      "note": "Which herbs dry well and how to store them; no keeping time or weight ratio."
     }
   ]
 }
