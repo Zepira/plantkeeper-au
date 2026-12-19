@@ -188,6 +188,25 @@ export function GrowingSummary(props: {
           </View>
         ))}
         {!s.chosen.choices.length && <Text style={text.muted}>Nothing you eat can go in this space right now.</Text>}
+        {s.chosen.flowers.length > 0 && (
+          <View style={{ gap: 2, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
+            <Text style={text.strong}>And flowers for the bees</Text>
+            <Text style={text.small}>
+              {s.chosen.flowers.map(f => `${f.count} ${props.nameOf(f.plantId).toLowerCase()}`).join(' and ')}, in about {kg(s.chosen.flowers.reduce((n, f) => n + f.m2, 0))} m². They bring bees to the zucchini, pumpkins and beans, and the insects that eat aphids and caterpillars.
+            </Text>
+            {!props.planned && (
+              <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 6, flexWrap: 'wrap' }}>
+                {s.chosen.flowers.map(f => <Chip key={f.plantId} label={`No ${props.nameOf(f.plantId).toLowerCase()}`} on={false} onPress={() => props.onPin(f.plantId, 'never')} />)}
+              </View>
+            )}
+          </View>
+        )}
+        {!props.planned && s.chosen.flowersOff.length > 0 && (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            <Text style={text.small}>Flowers you turned down:</Text>
+            {s.chosen.flowersOff.map(id => <Chip key={id} label={`Bring back ${props.nameOf(id).toLowerCase()}`} on={false} onPress={() => props.onPin(id, null)} />)}
+          </View>
+        )}
       </Card>
 
       {left.length > 0 && (

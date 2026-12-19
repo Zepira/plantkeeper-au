@@ -6,6 +6,10 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 - **"Not this" and "Grow it anyway":** in your growing summary, any plant we'd grow can be turned down ("Not this": you'd rather buy it, and it stays on what you eat), and anything left out for lack of room or sun can be brought in ("Grow it anyway": it goes in first, wherever it fits, even where the sun map says it's too shady). The summary works itself out again straight away, and both can be undone. Plants you asked for say "You asked for it".
 
+## Unreleased: flowers for the bees
+
+- **Flowers among the vegetables:** in a garden with more than about 10 m² of beds, the plan keeps about 7% of it for two kinds of flower that bring bees (for zucchini, pumpkin and beans) and the insects that eat pests, such as cosmos and marigold. The growing summary lists them, any can be turned down ("No cosmos"), and "Bring back" undoes it. Smaller gardens keep all their room for food.
+
 ## Unreleased: more vegetables weighed
 
 - **Sweet corn goes in a block of at least eight** so it pollinates, or not at all. And the plan never grows more zucchini (1 for one or two people, 2 for more), cherry tomatoes (1 per two people) or cucumbers (1 per person) than a household can keep up with, unless you asked for them with "Grow it anyway".

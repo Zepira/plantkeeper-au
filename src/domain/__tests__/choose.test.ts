@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORDS } from '../../data/catalogue';
 import { MODEL_DATA } from '../../data/consumption';
 import { Answers, Keeping } from '../answers';
-import { BLOCK_MIN, CHEAP_AUD, FILL, GLUT_CAP, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
+import { BLOCK_MIN, CHEAP_AUD, FILL, FLOWER_KINDS, FLOWER_SHARE, GLUT_CAP, GOAL, MINUTES_PER_M2_WEEK, chooseForSpace, roundsOf } from '../choose';
 import { pricePerKg } from '../value';
 import { estimateConsumption } from '../consumption';
 import { type Area, quickBeds } from '../gardenMap';
@@ -61,7 +61,7 @@ describe('what to grow in this space', () => {
     const roomy = choose(manyBeds(), { goal: GOAL.money });
     const firstCheap = roomy.selected.findIndex(cheap);
     expect(firstCheap).toBeGreaterThan(-1);
-    expect(roomy.selected.slice(firstCheap).filter(id => roomy.choices.find(c => c.plantId === id)!.usefulKg > 0).every(cheap)).toBe(true);
+    expect(roomy.selected.slice(firstCheap).filter(id => (roomy.choices.find(c => c.plantId === id)?.usefulKg ?? 0) > 0).every(cheap)).toBe(true);
     expect(roomy.choices.filter(c => c.cheap).map(c => c.plantId)).toEqual(expect.arrayContaining(['potato', 'carrot']));
   });
   it('for "grow the most food", the fillers are in the small garden and it gives more kilos; a balance sits between', () => {
@@ -199,5 +199,30 @@ describe('blocks and caps (R13, R14)', () => {
     // Asked for: the cap goes.
     const asked = choose(manyBeds(), { goal: GOAL.food, people: 2, pins: { zucchini: 'always' } });
     expect(asked.counts.zucchini ?? 0).toBeGreaterThanOrEqual(two.counts.zucchini ?? 0);
+  });
+});
+
+describe('flowers among the vegetables (R32)', () => {
+  it('keeps a little of a bigger garden for flowers that bring bees, and none in a small one', () => {
+    const small = choose(beds(2)), big = choose(beds(12));
+    expect(small.flowers).toEqual([]);
+    expect(big.flowers.length).toBeGreaterThan(0);
+    expect(big.flowers.length).toBeLessThanOrEqual(FLOWER_KINDS);
+    for (const f of big.flowers) {
+      expect(records[f.plantId].identity.kind).toBe('flower');
+      expect(records[f.plantId].permaculture.functions).toContain('pollinator attractor');
+      expect(big.selected).toContain(f.plantId);
+      expect(big.counts[f.plantId]).toBe(f.count);
+    }
+    // About the share set aside, never a flower the family eats as food (nasturtium is weighed as food).
+    const m2 = big.flowers.reduce((n, f) => n + f.m2, 0);
+    expect(m2).toBeGreaterThan(big.growM2 * FLOWER_SHARE * 0.5);
+    expect(m2).toBeLessThan(big.growM2 * FLOWER_SHARE * 1.6);
+    expect(big.flowers.some(f => estimate.foods.some(x => x.id === f.plantId))).toBe(false);
+  });
+  it('leaves out a flower they said no to', () => {
+    const big = choose(beds(12));
+    const first = big.flowers[0].plantId;
+    expect(choose(beds(12), { pins: { [first]: 'never' } }).flowers.map(f => f.plantId)).not.toContain(first);
   });
 });

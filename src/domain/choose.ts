@@ -44,6 +44,11 @@ const FALLBACK_AUD = 6;
  * until everything dearer has had its turn, so a small garden isn't spent on what costs little in a shop (rule R5).
  */
 export const CHEAP_AUD = 5;
+/**
+ * Flowers among the vegetables (R32): in gardens with more than this much bed, m², this share of it goes to flowers
+ * that bring bees (for zucchini, pumpkin and beans) and the insects that eat pests, as this many kinds.
+ */
+export const FLOWERS_FROM_M2 = 10, FLOWER_SHARE = 0.075, FLOWER_KINDS = 2;
 /** Grown in a block for pollination, or not at all (rule R14: sweet corn, 8 to 9 plants at the least). */
 export const BLOCK_MIN: Record<string, number> = { 'sweet-corn': 8 };
 /**
@@ -126,6 +131,10 @@ export interface Chosen {
   minutesAWeek: number;
   /** The plan stopped at the time the household has, with ground to spare. */
   timeLimited: boolean;
+  /** Flowers for bees and the insects that eat pests (R32), in gardens with enough bed; also in selected and counts. */
+  flowers: { plantId: string; count: number; m2: number }[];
+  /** Flowers they turned down, to offer back. */
+  flowersOff: string[];
 }
 
 export type LeftWhy = 'you said not this' | 'no room' | 'not this climate' | 'needs a tree spot' | 'needs the ground' | 'not enough sun';
@@ -238,6 +247,26 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const take = (c: Cand, n = step(c)) => { c.k += n; c.quarters.forEach(q => { room[q] -= n * c.m2; }); };
   // What a step adds, plant by plant.
   const gainOf = (c: Cand, n = step(c)) => { let g = 0; const k0 = c.k; for (let i = 0; i < n; i += 1) { g += gain(c); c.k += 1; } c.k = k0; return g; };
+  // Flowers first, in a garden with the bed for them (R32): the kinds that bring the most help and grow here, sharing
+  // the set-aside ground.
+  const flowers: Chosen['flowers'] = [];
+  if (bedM2 > FLOWERS_FROM_M2) {
+    const share = (bedM2 * FLOWER_SHARE) / FLOWER_KINDS;
+    const sunOk = (r: PlantRecord) => input.bestSunHours == null || r.site.sun === 'shade-tolerant' || r.site.sunHoursMin <= input.bestSunHours;
+    const kinds = Object.values(records)
+      // Not one the family eats (nasturtium): that's weighed as food.
+      .filter(r => r.identity.kind === 'flower' && r.permaculture.functions.includes('pollinator attractor') && pins[r.id] !== 'never'
+        && !estimate.foods.some(f => f.id === r.id) && sunOk(r) && nextStart(r, climate, today))
+      .sort((a, b) => b.permaculture.functions.length - a.permaculture.functions.length || a.id.localeCompare(b.id));
+    for (const r of kinds) {
+      if (flowers.length >= FLOWER_KINDS) break;
+      const held = roundsOf(r, climate, today).held;
+      const count = Math.max(1, Math.round(share / unitM2(r)));
+      if (!held.length || !held.every(q => room[q] >= count * unitM2(r))) continue;
+      held.forEach(q => { room[q] -= count * unitM2(r); });
+      flowers.push({ plantId: r.id, count, m2: Math.round(count * unitM2(r) * 100) / 100 });
+    }
+  }
   // What they asked for goes in first, one each (a block where it needs one) where it fits; the choosing below may add more.
   const unknownCand = (r: PlantRecord): Cand => ({ r, need: 0, each: 0, price: null, m2: unitM2(r), quarters: roundsOf(r, climate, today).held, k: 0, cap: 0, max: r.life.cycle === 'perennial' ? 1 : 2 });
   const asked = [...cands.filter(pinned), ...unknown.filter(r => pins[r.id] === 'always' && !isTree(r) && !(potsOnly && !potFor(r))).map(unknownCand)];
@@ -290,8 +319,12 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   });
   const busiestM2 = most === 0 ? 0 : most - Math.min(...room);
   return {
-    selected: order, counts: Object.fromEntries(choices.map(c => [c.plantId, c.count])), choices, left, growM2: Math.round(growM2 * 10) / 10,
+    // Flowers go in last, in the ground kept for them.
+    selected: [...order, ...flowers.map(f => f.plantId)],
+    counts: Object.fromEntries([...choices.map(c => [c.plantId, c.count] as const), ...flowers.map(f => [f.plantId, f.count] as const)]),
+    choices, left, growM2: Math.round(growM2 * 10) / 10,
     busiestM2: Math.round(busiestM2 * 10) / 10, minutesAWeek: Math.round(busiestM2 * MINUTES_PER_M2_WEEK),
-    timeLimited: tendM2 < growM2 * FILL && left.some(l => l.why === 'no room'),
+    timeLimited: tendM2 < growM2 * FILL && left.some(l => l.why === 'no room'), flowers,
+    flowersOff: Object.keys(pins).filter(id => pins[id] === 'never' && records[id]?.identity.kind === 'flower' && !estimate.foods.some(f => f.id === id)),
   };
 }

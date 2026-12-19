@@ -84,6 +84,11 @@ describe('the growing summary (ADR 0016)', () => {
     expect(fresh.plantings.some(p => p.id === 'hand-1')).toBe(false);
     expect(small.byHand).toBe(0);
   });
+  it('plants the flowers it keeps ground for in a bigger garden (R32)', () => {
+    expect(big.chosen.flowers.length).toBeGreaterThan(0);
+    for (const f of big.chosen.flowers) expect(big.plantings.some(p => p.plantId === f.plantId)).toBe(true);
+    expect(small.chosen.flowers).toEqual([]);
+  });
   it('gives the same plan twice', () => {
     expect(run(2).plantings).toEqual(small.plantings);
   });

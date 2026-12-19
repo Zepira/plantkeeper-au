@@ -231,7 +231,7 @@ Each is written to be testable. "Need" is the consumption model's figure; "kept"
 - **R29.** Fruiting crops need 6 hours of sun, roots 4, leaves 3; under the threshold the crop is not placed there.
 - **R30.** Pots: only crops whose minimum pot volume fits; one plant per pot except leaves and herbs.
 - **R31.** Catch crops (radish, lettuce, spring onion) may share a slow crop's space for its first 4–6 weeks.
-- **R32.** Keep 5–10% of bed space for flowers in gardens over about 10 m².
+- **R32.** Keep 5–10% of bed space for flowers in gardens over about 10 m². *(Built 19 Dec 2026: `choose.ts` FLOWERS_FROM_M2 10, FLOWER_SHARE 7.5%, two kinds.)*
 
 **The whole plan**
 
