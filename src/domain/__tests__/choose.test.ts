@@ -75,6 +75,17 @@ describe('what to grow in this space', () => {
     // With no goal given, it is the balance.
     expect(choose(beds(2))).toEqual(both);
   });
+  it('says why each plant earned its place (R36)', () => {
+    const roomy = choose(beds(12), { goal: GOAL.money });
+    const why = (id: string) => roomy.choices.find(c => c.plantId === id)?.why;
+    expect(why('thyme')).toBe('herb');
+    expect(why('lettuce')).toBe('quick'); // several crops a year
+    expect(why('potato')).toBe('keeper');
+    expect(roomy.choices.every(c => ['herb', 'dear', 'quick', 'keeper', 'eaten a lot', 'good use'].includes(c.why))).toBe(true);
+    // A dear food says what it costs.
+    const dear = roomy.choices.find(c => c.why === 'dear');
+    if (dear) expect(dear.audPerKg).toBeGreaterThanOrEqual(12);
+  });
   it('says which are counted in patches', () => {
     const roomy = choose(beds(12), { goal: GOAL.food });
     expect(roomy.choices.find(c => c.plantId === 'carrot')!.patch).toBe(true);

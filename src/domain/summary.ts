@@ -7,6 +7,7 @@ import { type ISODate, addDays, weekOf } from './dates';
 import { type FamilyPicture, feedMyFamily } from './family';
 import type { Area, Garden } from './gardenMap';
 import type { Calibration } from './harvests';
+import { type KeepWay, keepingWays } from './keeping';
 import { type PlaceInput, putInGarden } from './placing';
 import { clearPlanned, planYear } from './planYear';
 import type { Planting } from './plantings';
@@ -68,6 +69,8 @@ export interface GrowingSummary {
   chosen: Chosen;
   /** The goal it was chosen for. */
   goal: Goal;
+  /** How each chosen food keeps in this house, least work first (empty for one that's only eaten fresh). */
+  keeps: Record<string, KeepWay[]>;
   foods: SummaryFood[];
   /** Share of the vegetables, and of the fruit, the family eats (bought foods included) that the plan covers. */
   veg: { low: number; typical: number; high: number };
@@ -161,6 +164,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
   }).sort((a, b) => b.coveredKg - a.coveredKg || b.needKg - a.needKg);
   return {
     selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, goal: input.goal ?? BALANCED, foods,
+    keeps: Object.fromEntries(sized.selected.map(id => [id, keepingWays(records[id], keeping, climate, today)])),
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
     weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),

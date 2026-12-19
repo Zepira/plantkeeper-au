@@ -77,7 +77,20 @@ export interface Choice {
   patch: boolean;
   /** Cheap to buy, so it waited for the dearer foods (when the goal leans to money). */
   cheap: boolean;
+  /** The main thing that earned it its place (rule R36). */
+  why: Why;
+  /** A$ a kg in a shop, when known. */
+  audPerKg: number | null;
 }
+
+/**
+ * Why a plant is in the plan, the first that applies: a herb (a little goes far and it's dear), dear to buy,
+ * quick (several crops a year from the same ground), a keeper (stores for months), something the family eats a
+ * lot of, or simply good use of the ground.
+ */
+export type Why = 'herb' | 'dear' | 'quick' | 'keeper' | 'eaten a lot' | 'good use';
+/** A$ a kg from which a food counts as dear to buy, crops a year from which it counts as quick, kg a year as a lot (assumed). */
+export const DEAR_AUD = 12, QUICK_ROUNDS = 3, A_LOT_KG = 20;
 export interface Chosen {
   /** In the order they earned their place: the plan's order, so the best go into the beds first. */
   selected: string[];
@@ -136,7 +149,9 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   let treeSpots = areas.filter(a => a.kind === 'tree').length;
 
   const mid = (r: PlantRecord) => { const p = pricePerKg(r, input.prices); return p ? (p.low + p.high) / 2 : null; };
-  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean }
+  interface Cand { r: PlantRecord; need: number; cap: number; each: number; price: number | null; m2: number; quarters: number[]; max: number; k: number; cheap?: boolean; rounds?: number }
+  const whyOf = (c: Cand): Why => (c.r.identity.kind === 'herb' ? 'herb' : (c.price ?? 0) >= DEAR_AUD ? 'dear' : (c.rounds ?? 1) >= QUICK_ROUNDS ? 'quick'
+    : c.r.kitchen.job === 'staple' ? 'keeper' : c.need >= A_LOT_KG ? 'eaten a lot' : 'good use');
   const moneyFirst = goal.money > goal.food;
   const left: Chosen['left'] = [];
   const cands: Cand[] = [];
@@ -160,7 +175,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
     const each = perUnit == null ? need : perUnit * band * plan.rounds * (1 - loss);
     const price = mid(r);
     const c: Cand = {
-      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD,
+      r, need, each, price, m2: unitM2(r), quarters: plan.held, k: 0, cheap: moneyFirst && price != null && price < CHEAP_AUD, rounds: plan.rounds,
       cap: usefulKg(r, need, keeping, climate, today),
       max: perUnit == null ? 1 : Math.max(1, Math.min(MOST_PLANTINGS, Math.floor(groundCapM2(r, climate) / unitM2(r)))),
     };
@@ -222,7 +237,7 @@ export function chooseForSpace(input: ChooseInput): Chosen {
   const choices: Choice[] = order.map(id => {
     const c = byId.get(id)!;
     const useful = Math.min(c.cap, c.k * c.each);
-    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap };
+    return { plantId: id, count: c.k, usefulKg: Math.round(useful * 10) / 10, aud: c.price == null ? null : Math.round(useful * c.price), m2: Math.round(c.k * c.m2 * 100) / 100, patch: (c.r.space.perSquare ?? 1) > 1, cheap: !!c.cheap, why: whyOf(c), audPerKg: c.price == null ? null : Math.round(c.price * 10) / 10 };
   });
   const busiestM2 = most === 0 ? 0 : most - Math.min(...room);
   return {

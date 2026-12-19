@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { PRIORITY, type Priority } from '../domain/answers';
+import type { KeepWay } from '../domain/keeping';
 import type { GrowingSummary as Summary } from '../domain/summary';
 import { Chart } from './FeedFamily';
 import { Button, Card, Chip, Page, Unverified } from './kit';
@@ -16,6 +17,43 @@ import { T, text } from './theme';
  */
 
 const kg = (v: number) => (v >= 10 ? Math.round(v).toString() : (Math.round(v * 10) / 10).toString());
+
+type Choice = Summary['chosen']['choices'][number];
+/** Why it's in the plan, in a few words (rule R36). */
+function whyWords(c: Choice): string {
+  const price = c.audPerKg ? 'about $' + Math.round(c.audPerKg) + ' a kg in a shop' : 'dear to buy';
+  const why: Record<Choice['why'], string> = {
+    herb: 'A little goes a long way, and it\'s ' + price + '.',
+    dear: 'Dear to buy: ' + price + '.',
+    quick: 'Quick: several crops a year from the same ground.',
+    keeper: 'A keeper: one harvest lasts for weeks.',
+    'eaten a lot': 'You eat a lot of it.',
+    'good use': 'Good use of the ground for what you eat.',
+  };
+  return why[c.why] + (c.cheap ? ' Cheap to buy, so it came after the rest.' : '');
+}
+
+const WEEKS_A_MONTH = 52 / 12;
+/** A keeping time in words: weeks up to two months, months beyond. */
+function span(w: [number, number]): string {
+  const one = (n: number) => (n >= 9 ? Math.round(n / WEEKS_A_MONTH) + ' months' : n + (n === 1 ? ' week' : ' weeks'));
+  if (one(w[0]) === one(w[1])) return one(w[1]);
+  return w[0] >= 9 ? Math.round(w[0] / WEEKS_A_MONTH) + ' to ' + one(w[1]) : one(w[0]) + ' to ' + one(w[1]);
+}
+const HOW: Record<KeepWay['how'], (w: KeepWay) => string> = {
+  ground: w => 'stands in the ground up to ' + span(w.weeks),
+  shelf: w => (w.cureDays ? 'cure ' + w.cureDays + ' days, then ' : '') + 'a cool shelf, ' + span(w.weeks),
+  fridge: w => 'the fridge, ' + span(w.weeks),
+  dry: w => 'dry it, ' + span(w.weeks),
+  freeze: w => 'freeze it' + (w.cookingOnly ? ' for cooking' : '') + ', ' + span(w.weeks),
+  pickle: w => 'pickle it, ' + span(w.weeks),
+  bottle: w => 'bottle it' + (w.cookingOnly ? ' for cooking' : '') + ', ' + span(w.weeks),
+};
+/** How it keeps here, least work first; ways the household hasn't said it uses are marked. */
+function keepWords(ways: KeepWay[]): string {
+  if (!ways.length) return ' Eaten fresh: it doesn\'t keep.';
+  return ' Keeps: ' + ways.map(w => HOW[w.how](w) + (w.has ? '' : ' (you don\'t do this yet)')).join('; ') + '.';
+}
 const WHY: Record<Summary['chosen']['left'][number]['why'], string> = {
   'no room': 'No room this year',
   'needs a tree spot': 'Trees: add a fruit tree spot on the map',
@@ -108,12 +146,15 @@ export function GrowingSummary(props: {
         <Text style={text.h2} accessibilityRole="header">What we'd grow, best use of the space first</Text>
         <Text style={text.small}>How many grow at a time; each is sown again as it finishes. Chosen for {props.priority === 'money' ? 'what it saves at the shops' : props.priority === 'food' ? 'how much food it gives' : 'what it saves and how much it gives'}, for the ground and the time it takes, and never more than you'd eat or keep.</Text>
         {s.chosen.choices.map(c => (
-          <View key={c.plantId} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
-            <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
-            <Text style={[text.body, { width: 104, textAlign: 'right' }]}>{c.count} {c.patch ? (c.count === 1 ? 'patch' : 'patches') : (c.count === 1 ? 'plant' : 'plants')}</Text>
-            <Text style={[text.small, { width: 150, textAlign: 'right' }]}>
-              {c.usefulKg > 0 ? `about ${kg(c.usefulKg)} kg a year` : 'no yield figure yet'}{c.aud ? `, $${c.aud}` : ''}
-            </Text>
+          <View key={c.plantId} style={{ gap: 2, paddingVertical: 6, borderTopWidth: 1, borderColor: T.hair }}>
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+              <Text style={[text.strong, { flex: 1 }]}>{props.nameOf(c.plantId)}</Text>
+              <Text style={[text.body, { width: 104, textAlign: 'right' }]}>{c.count} {c.patch ? (c.count === 1 ? 'patch' : 'patches') : (c.count === 1 ? 'plant' : 'plants')}</Text>
+              <Text style={[text.small, { width: 150, textAlign: 'right' }]}>
+                {c.usefulKg > 0 ? `about ${kg(c.usefulKg)} kg a year` : 'no yield figure yet'}{c.aud ? `, $${c.aud}` : ''}
+              </Text>
+            </View>
+            <Text style={text.small}>{whyWords(c)}{keepWords(s.keeps[c.plantId] ?? [])}</Text>
           </View>
         ))}
         {!s.chosen.choices.length && <Text style={text.muted}>Nothing you eat can go in this space right now.</Text>}
