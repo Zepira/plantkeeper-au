@@ -8,6 +8,7 @@ User-visible changes, newest first. Every user-visible change goes here in the s
 
 ## Unreleased: flowers for the bees
 
+- **The first weeks explained:** "46 weeks with something to pick" now says when that's every week once the first crops are ready, after about the first six. The missing weeks are the wait for the first harvest, not a gap in the year.
 - **Herbs dry:** parsley, basil, thyme, mint, dill, coriander and rosemary now say they keep dried for cooking, about 6 to 12 months (drafts), instead of "best picked as you need it". Oregano, sage and chives still have no drying figures.
 - **Ranges, not promises:** the growing summary now gives how much of your vegetables the garden covers and what it's worth as a range for a poor and a good year ("13 to 24%", "$250 to $300"), since yields vary a lot.
 - **Flowers among the vegetables:** in a garden with more than about 10 m² of beds, the plan keeps about 7% of it for two kinds of flower that bring bees (for zucchini, pumpkin and beans) and the insects that eat pests, such as cosmos and marigold. The growing summary lists them, any can be turned down ("No cosmos"), and "Bring back" undoes it. Smaller gardens keep all their room for food.

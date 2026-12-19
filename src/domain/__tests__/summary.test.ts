@@ -89,6 +89,12 @@ describe('the growing summary (ADR 0016)', () => {
     for (const f of big.chosen.flowers) expect(big.plantings.some(p => p.plantId === f.plantId)).toBe(true);
     expect(small.chosen.flowers).toEqual([]);
   });
+  it('says how long the wait is for the first harvest, and counts no gap after it', () => {
+    // Starting from nothing in December: the first weeks wait for the first crops, then something every week.
+    expect(small.weeksToFirstPick).toBeGreaterThan(0);
+    expect(small.weeksToFirstPick).toBeLessThan(10);
+    expect(small.weeksPicking + small.weeksToFirstPick).toBe(small.picture.weeks.length);
+  });
   it('gives the same plan twice', () => {
     expect(run(2).plantings).toEqual(small.plantings);
   });

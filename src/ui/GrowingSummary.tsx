@@ -156,7 +156,7 @@ export function GrowingSummary(props: {
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
         <Tile big={`About ${pct(props.beginner ? s.veg.low : s.veg.typical)}%`} small={`of the vegetables you eat${vegRange}`} />
-        <Tile big={`${s.weeksPicking} weeks`} small="with something to pick" />
+        <Tile big={`${s.weeksPicking} weeks`} small={`with something to pick${s.weeksToFirstPick > 0 && s.weeksPicking + s.weeksToFirstPick >= 50 ? `: every week once the first crops are ready, after about ${s.weeksToFirstPick} ${s.weeksToFirstPick === 1 ? 'week' : 'weeks'}` : ''}`} />
         {worth > 0 && <Tile big={`About $${tens(worth)}`} small={`a year at shop prices${audRange}`} />}
         <Tile big={`About ${s.chosen.minutesAWeek < 10 ? 10 : Math.round(s.chosen.minutesAWeek / 5) * 5} min`} small="a week to look after it" />
         <Tile big={`${s.chosen.selected.length} ${s.chosen.selected.length === 1 ? 'kind' : 'kinds'}`} small={`in about ${kg(s.chosen.growM2)} m² of growing space`} />

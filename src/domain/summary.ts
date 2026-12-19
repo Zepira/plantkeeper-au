@@ -83,6 +83,8 @@ export interface GrowingSummary {
   fruit: { low: number; typical: number; high: number };
   /** Weeks of the year with something to pick. */
   weeksPicking: number;
+  /** Empty weeks at the start, waiting for the first harvest (not a gap in the year: the plan starts from nothing). */
+  weeksToFirstPick: number;
   /** Kg with nowhere to go: more than can be eaten or kept. */
   spareKg: number;
   /** Plantings the plan would add. */
@@ -168,6 +170,7 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     wantsFromPlan(sized.selected.filter(id => !spread.has(id)), sized.counts), seasonsAhead(climate, today), today,
   );
   const picture = feedMyFamily({ estimate, plantings: year.plantings, records, climate, today, calibration: input.calibration, keeping });
+  const picking = (w: (typeof picture.weeks)[number]) => Object.values(w.byFood).some(kg => kg > 0.01);
   const foods: SummaryFood[] = picture.foods.map(f => {
     const grownKg = f.supply.typical.reduce((a, b) => a + b, 0);
     return { id: f.id, needKg: f.needKg, grownKg, coveredKg: f.covered.typical, verdict: verdictOf(f.covered.typical, f.needKg), noFigure: !records[f.id]?.yield };
@@ -176,7 +179,8 @@ export function growingSummary(input: SummaryInput): GrowingSummary {
     selected: sized.selected, counts: sized.counts, plantings: year.plantings, pots: year.pots, picture, chosen: sized, goal: input.goal ?? BALANCED, foods,
     keeps: Object.fromEntries(sized.selected.map(id => [id, keepingWays(records[id], keeping, climate, today)])),
     veg: picture.coverage.veg, fruit: picture.coverage.fruit,
-    weeksPicking: picture.weeks.filter(w => Object.values(w.byFood).some(kg => kg > 0.01)).length,
+    weeksPicking: picture.weeks.filter(picking).length,
+    weeksToFirstPick: Math.max(0, picture.weeks.findIndex(picking)),
     spareKg: picture.foods.reduce((n, f) => n + f.surplusKg, 0),
     added: year.plantings.length - kept.length, replaced, byHand,
   };
