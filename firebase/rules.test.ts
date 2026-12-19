@@ -81,6 +81,11 @@ describe('users/{uid}/plants', () => {
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato'), { ...plant, admin: true }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/own-black-krim-tomato'), { ...plant, provenance: { verified: true } }));
   });
+  it('keeps garden plants cared for by their kind (schema v4, G4), and no other version', async () => {
+    const shrub = { id: 'own-mystery-shrub', schemaVersion: 4, identity: { names: { au: 'Mystery shrub' }, kind: 'shrub' }, glance: {}, look: {}, provenance: { verified: false } };
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plants/own-mystery-shrub'), shrub));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/plants/own-mystery-shrub'), { ...shrub, schemaVersion: 3 }));
+  });
 });
 
 describe('users/{uid}/gardens', () => {
@@ -119,6 +124,10 @@ describe('users/{uid}/gardens', () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, confirmedOn: '2026-12-18' }));
     await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, confirmedOn: true }));
   });
+  it('keeps places that aren\'t drawn (G4), as a map', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, places: { 'place-1': { id: 'place-1', name: 'Front bed' } } }));
+    await assertFails(setDoc(doc(as('ann'), 'users/ann/gardens/garden-1'), { ...garden, places: ['Front bed'] }));
+  });
   it('lets the plan remember the open garden and area', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), 'users/ann/plans/main'), { ...plan, gardenId: 'garden-1', areaId: 'bed-1' }));
   });
@@ -136,6 +145,12 @@ describe('users/{uid}/gardens/{gardenId}/plantings', () => {
   it('can be ticked planted (ADR 0013), with a true or false only', async () => {
     await assertSucceeds(setDoc(doc(as('ann'), path), { ...planting, planted: true }));
     await assertFails(setDoc(doc(as('ann'), path), { ...planting, planted: 'yes' }));
+  });
+  it('keeps its height and whether its age is a guess (G4)', async () => {
+    await assertSucceeds(setDoc(doc(as('ann'), path), { ...planting, areaId: 'place-1', heightCm: 40, about: true }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, heightCm: 'small' }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, heightCm: 0 }));
+    await assertFails(setDoc(doc(as('ann'), path), { ...planting, about: 'roughly' }));
   });
   it('nobody else can see or change them', async () => {
     await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), path), planting));

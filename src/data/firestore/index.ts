@@ -11,7 +11,7 @@ import { HarvestEntry } from '../../domain/harvests';
 import { JournalEntry } from '../../domain/journal';
 import { Planting } from '../../domain/plantings';
 import { TaskDoc } from '../../domain/today';
-import { PlantRecord } from '../../domain/schema';
+import { PlantRecord, parseCatalogueRecord } from '../../domain/schema';
 import { type PlantKeeperRepository, type SavedPlan, PLAN_MAX_BYTES, PLAN_TYPES, planFolder } from '../repository';
 
 /*
@@ -160,7 +160,7 @@ export const firestoreRepository: PlantKeeperRepository = {
   async listUserPlants(uid) {
     if (!db) return [];
     const snap = await getDocs(collection(db, 'users', uid, 'plants'));
-    return snap.docs.map(d => PlantRecord.safeParse(d.data())).filter(r => r.success).map(r => r.data);
+    return snap.docs.map(d => parseCatalogueRecord(d.data())).filter(r => r.success).map(r => r.data!);
   },
   async saveUserPlant(uid, plant) {
     if (!db) return;

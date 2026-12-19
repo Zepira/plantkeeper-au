@@ -20,9 +20,14 @@ Another session is building the big-screen planner (Grow, ADR 0013). This work i
 5. **Answer the questions people ask.** Each record gets a short "care at a glance": deadhead or not, cut back or not and how far, when to prune, when and how to take cuttings, each with a yes, no or optional and a one-line reason, and "don't" advice where the mistake is common (don't cut lily stems until they yellow; don't prune a mophead hydrangea's buds in autumn). Seasons in the data, months worked out from the postcode, as for all timing.
 6. **Care knows the plant's age and size.** Yearly jobs for established perennials repeat each year, a job can wait until the plant is big enough (cuttings from a small hydrangea), and a plant added as "established" gets this year's jobs at once.
 
-### How it's stored (leaning, settled in G4)
+### How it's stored (settled in G4, 19 Dec 2026)
 
-- No new Firestore path and, if it works out, no rules change. Areas live as a map in the garden doc, so a **place** (an area with a name and no drawing) can hold plants that aren't on the map. A planting's existing `plantedOn` can carry the rough age ("planted about 3 years ago"). If G4 needs new planting fields, the `plantings` rules block changes and Alana merges it in the console before deploy.
+- **No new Firestore path, but a small rules change.** The leaning was a place as an area kind. Built instead: **places are their own map in the garden doc** (`garden.places`, `Place`: id `place-…`, name, optional pots, sun hours and notes), beside `areas`. More than a dozen planner, map, shade and pot functions loop over every area by its geometry, and a place has none; keeping places apart means none of them change. A planting's `areaId` names an area or a place; Today and My plants look in both.
+- **Rough age is `plantedOn`, set back:** new this year (today), 1 to 3 years (two years back) or established (three years, or younger when the lifespan is short: `establishedYears`), with `about: true` on the planting to say it's a guess. An annual is only ever new. Added plants are `planted: true`, so their jobs show at once.
+- **`heightCm` on a planting** feeds the size gate (`ready.minHeightCm`).
+- **Own plants** (`users/{uid}/plants`) can now be schema v4 garden plants cared for by their kind (`makeGeneralPlant`). The planner keeps only food ones.
+- **Rules change** (`firestore.rules`, the whole live file): `places` on a garden (a map, at most 100), `heightCm` and `about` on a planting, schema v4 and `look`, `glance` and `problems` on an own plant. Rules tests cover each. Published with `npm run rules:publish` once the change is merged.
+- **Domain:** `src/domain/myPlants.ts`: `addPlace`, `placesOf`, `agesFor`, `plantedOnFor`, `ageWords`, `addPlant`, and `myPlants()` (plants by place, each with care at a glance, the next job other than watering and feeding, and whether its care is general). `today.ts` takes any catalogue record and finds a planting's place.
 - Catalogue changes go through the usual draft → check → report → verify workflow (`docs/PLANT-DATA.md`) and stay shared with the bed planner.
 
 ### Schema v4 as built (G2, 19 Dec 2026)

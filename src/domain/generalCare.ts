@@ -9,7 +9,9 @@ import { ownId } from './userPlants';
  * Pure.
  */
 
-export const GENERAL_NOTE = (g: GeneralCare) => `General care for ${g.name.toLowerCase()}, not for this plant. Check a label, a nursery or a book for its own needs.`;
+/** In a plant's provenance notes when its care is general for its kind. */
+export const GENERAL_MARK = 'not for this plant.';
+export const GENERAL_NOTE = (g: GeneralCare) => `General care for ${g.name.toLowerCase()}, ${GENERAL_MARK} Check a label, a nursery or a book for its own needs.`;
 
 export interface GeneralPlantInput {
   name: string;

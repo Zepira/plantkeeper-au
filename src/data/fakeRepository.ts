@@ -3,13 +3,13 @@ import type { HarvestEntry } from '../domain/harvests';
 import type { JournalEntry } from '../domain/journal';
 import type { Planting } from '../domain/plantings';
 import type { TaskDoc } from '../domain/today';
-import type { PlantRecord } from '../domain/schema';
+import type { CatalogueRecord, PlantRecord } from '../domain/schema';
 import { type PlantKeeperRepository, type SavedPlan, PLAN_MAX_BYTES, PLAN_TYPES, planFolder } from './repository';
 
 /** In-memory repository for tests (studio LEARNINGS L-F3). Copies on the way in and out, as a real store would. */
 export class FakePlantKeeperRepository implements PlantKeeperRepository {
   private plans = new Map<string, SavedPlan>();
-  private plants = new Map<string, Map<string, PlantRecord>>();
+  private plants = new Map<string, Map<string, CatalogueRecord>>();
   private gardens = new Map<string, Map<string, Garden>>();
   private plantings = new Map<string, Map<string, Planting>>();
   private tasks = new Map<string, Map<string, TaskDoc>>();
@@ -32,7 +32,7 @@ export class FakePlantKeeperRepository implements PlantKeeperRepository {
   async listUserPlants(uid: string) {
     return [...(this.plants.get(uid)?.values() ?? [])].map(clone);
   }
-  async saveUserPlant(uid: string, plant: PlantRecord) {
+  async saveUserPlant(uid: string, plant: CatalogueRecord) {
     if (!this.plants.has(uid)) this.plants.set(uid, new Map());
     this.plants.get(uid)!.set(plant.id, clone(plant));
   }

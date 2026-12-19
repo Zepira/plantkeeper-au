@@ -5,7 +5,7 @@ import { type ISODate, addDays, isDate, toDay } from './dates';
 import { type Area, type Garden, KIND_WORD } from './gardenMap';
 import { potOf } from './nextCrop';
 import type { Planting } from './plantings';
-import type { PlantRecord } from './schema';
+import type { CatalogueRecord } from './schema';
 import type { Climate } from './types';
 
 /*
@@ -82,6 +82,14 @@ export interface Job {
 
 const andList = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const areaWord = (a: Area) => (a.name ? a.name : `the ${KIND_WORD[a.kind].toLowerCase()}`);
+/** Where a planting is: a drawn area, or a place with no drawing (G4). */
+type Spot = { id: string; word: string; name: string; pot: ReturnType<typeof potOf> };
+function spotOf(garden: Garden, id: string): Spot | undefined {
+  const a = garden.areas[id];
+  if (a) return { id, word: areaWord(a), name: a.name || KIND_WORD[a.kind], pot: potOf(a) };
+  const p = garden.places?.[id];
+  return p ? { id, word: p.name, name: p.name, pot: null } : undefined;
+}
 
 /** Each planting's tasks from `from` to `to`, for the care engine, as tasks with their area. */
 /** The jobs that get a plant into the garden. */
@@ -96,13 +104,13 @@ export function showsJob(p: Planting, kind: TaskKind, confirmed: boolean): boole
   return confirmed && START_KINDS.includes(kind);
 }
 
-export function tasksIn(garden: Garden, plantings: Planting[], records: Record<string, PlantRecord>, climate: Climate, from: ISODate, to: ISODate): (CareTask & { areaId: string })[] {
+export function tasksIn(garden: Garden, plantings: Planting[], records: Record<string, CatalogueRecord>, climate: Climate, from: ISODate, to: ISODate): (CareTask & { areaId: string })[] {
   const out: (CareTask & { areaId: string })[] = [];
   const confirmed = !!garden.confirmedOn;
   for (const p of plantings) {
-    const r = records[p.plantId], a = garden.areas[p.areaId];
+    const r = records[p.plantId], a = spotOf(garden, p.areaId);
     if (!r || !a || (!p.planted && !confirmed)) continue;
-    const tasks = careTasksFor({ id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn, pot: potOf(a) }, r, climate, from, to);
+    const tasks = careTasksFor({ id: p.id, plantId: p.plantId, method: p.method, plantedOn: p.plantedOn, sownOn: p.sownOn, pot: a.pot, heightCm: p.heightCm }, r, climate, from, to);
     // Pulled out early: nothing after that day, except looking after what's in the store.
     for (const t of tasks) {
       const stored = (STORE_KINDS as readonly string[]).includes(t.kind);
@@ -113,7 +121,7 @@ export function tasksIn(garden: Garden, plantings: Planting[], records: Record<s
 }
 
 /** Group a garden's tasks into jobs (area, kind, day) and apply their stored state. */
-export function jobsFor(garden: Garden, tasks: (CareTask & { areaId: string })[], records: Record<string, PlantRecord>, states: Record<string, TaskState>): Job[] {
+export function jobsFor(garden: Garden, tasks: (CareTask & { areaId: string })[], records: Record<string, CatalogueRecord>, states: Record<string, TaskState>): Job[] {
   const groups = new Map<string, (CareTask & { areaId: string })[]>();
   for (const t of tasks) {
     const k = `g-${t.areaId}--${slug(t.kind)}--${t.date}`;
@@ -121,7 +129,7 @@ export function jobsFor(garden: Garden, tasks: (CareTask & { areaId: string })[]
   }
   const jobs: Job[] = [];
   for (const [key, list] of groups) {
-    const a = garden.areas[list[0].areaId];
+    const a = spotOf(garden, list[0].areaId);
     const plantIds = [...new Set(list.map(t => t.plantId))];
     const names = plantIds.map(id => records[id]?.identity.names.au.toLowerCase() ?? id);
     const members = list.map(taskKey);
@@ -133,8 +141,8 @@ export function jobsFor(garden: Garden, tasks: (CareTask & { areaId: string })[]
     jobs.push({
       key, date: list[0].date, showOn: snoozed && snoozed > list[0].date ? snoozed : list[0].date, kind: list[0].kind,
       // Stored food isn't in a bed any more: no "in the raised bed".
-      title: taskTitle(list[0].kind, andList(names)) + (a && !(STORE_KINDS as readonly string[]).includes(list[0].kind) ? ` in ${areaWord(a)}` : ''),
-      areaId: a?.id, areaName: a ? (a.name || KIND_WORD[a.kind]) : undefined, plantIds, plantingIds: [...new Set(list.map(t => t.plantingId))], members, howTo,
+      title: taskTitle(list[0].kind, andList(names)) + (a && !(STORE_KINDS as readonly string[]).includes(list[0].kind) ? ` in ${a.word}` : ''),
+      areaId: a?.id, areaName: a?.name, plantIds, plantingIds: [...new Set(list.map(t => t.plantingId))], members, howTo,
       why: list[0].why, skill: list.some(t => t.skill === 'moderate') ? 'moderate' : 'easy', optional: list.every(t => t.optional),
       status: skipped ? 'skipped' : done ? 'done' : 'open', doneOn: st.map(s => s.doneOn).filter(Boolean).sort().pop(), custom: false,
     });
@@ -216,7 +224,7 @@ export interface Today {
 export interface TodayInput {
   garden: Garden;
   plantings: Planting[];
-  records: Record<string, PlantRecord>;
+  records: Record<string, CatalogueRecord>;
   climate: Climate;
   docs: Record<string, TaskDoc>;
   today: ISODate;

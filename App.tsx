@@ -34,7 +34,7 @@ import { toPlace } from './src/domain/placing';
 import { areaSun, plantedCasters } from './src/domain/shade';
 import { type Job, type SnoozeFor, type TaskDoc, newJobId, skip, snooze, staleStates, tick, todayList, untick } from './src/domain/today';
 import { recommendStarters } from './src/domain/recommend';
-import type { PlantRecord } from './src/domain/schema';
+import { type PlantRecord, isFoodRecord } from './src/domain/schema';
 import { seasonAt, seasonsOf } from './src/domain/seasons';
 import { type HarvestEntry, calibrate, forecastPlanting, harvestSummary, loggedFor, makeHarvest, weightWords } from './src/domain/harvests';
 import { addDays, daysBetween, toDay } from './src/domain/dates';
@@ -192,7 +192,8 @@ export default function App() {
         const done = readAnswers(saved.answers).done;
         setPlan(p => { const b = start(p); return { ...b, ...saved, gardenId, view: done ? (b.view === 'welcome' ? 'start' : b.view) : 'welcome' }; });
       } else setPlan(p => ({ ...start(p), gardenId }));
-      setOwn(plants);
+      // The planner's own plants are food plants; garden plants cared for by their kind (G4) wait for My garden (G5).
+      setOwn(plants.filter(isFoodRecord));
       setSaving('saved');
     }).catch(() => { setPlan(start); setSaving('error'); }).finally(() => {
       setLoadedUid(user.uid);

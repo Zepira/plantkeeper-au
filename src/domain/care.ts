@@ -350,7 +350,8 @@ export interface GlanceAnswer {
 /** An established plant: three years in, or younger for a short-lived one, so it's still within its lifespan. */
 /** A job that fell due this many days ago still counts as "now" in care at a glance. */
 const NOW_DAYS = 28;
-const establishedYears = (r: CatalogueRecord) => Math.max(1, Math.min(3, r.life.lifespanYears[0] - 1));
+/** How old an established plant is taken to be: three years, or younger when its lifespan is short. */
+export const establishedYears = (r: CatalogueRecord) => Math.max(1, Math.min(3, r.life.lifespanYears[0] - 1));
 
 /**
  * Care at a glance for a plant in this postcode: each question the record answers, with the next date it falls due
