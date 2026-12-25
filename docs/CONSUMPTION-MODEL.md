@@ -31,10 +31,10 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
 2. **Person scaling.** Multiply by each person's share of an adult's vegetable and fruit serves from the Australian Dietary Guidelines table (e.g. a 4–8-year-old ≈ 4.5 ÷ 5.5 of an adult's vegetables), then by appetite (0.8 / 1 / 1.25) and eating at home (1 / 0.75 / 0.5).
 3. **How we eat.** *Our usual* = the baseline. *Dietary guidelines* = scale each category up to the guideline serves (75 g veg, 150 g fruit per serve). *A bit more veg* = halfway.
 3a. **Diet style** (revised 26 Dec 2026 from the Tufts study and the US guideline patterns it used; see "Evidence: diet style" below). Vegetables and fruit stay × 1.0 for every diet style: in the guideline patterns, going from meat to vegetarian to vegan doesn't change the vegetable or fruit amounts. What changes is the **protein swap**, so diet style drives a **legumes** group instead:
-   - *Meat most days*: no extra legumes (beans and peas already sit in the vegetable baseline, about 1½ cups cooked a week per adult in the guideline pattern).
-   - *Meat sometimes*: half the vegetarian amount (assumed).
-   - *Vegetarian*: about 6 oz-eq a week of extra beans and peas per adult ≈ 1½ cups cooked ≈ **5–6 kg dry a year**.
-   - *Vegan*: about 13 oz-eq a week ≈ 3¼ cups cooked ≈ **12 kg dry a year**.
+   - *Meat most days*: no extra legumes (beans and peas already sit in the vegetable baseline, 0.26 cups cooked a day per adult in the study's healthy diets, about 1¾ cups a week).
+   - *Meat sometimes*: 0.5–0.75 oz-eq a day of extra beans, lentils and peas (the study's 60% and 40% omnivore mixes) ≈ **3–5 kg dry a year** per adult.
+   - *Vegetarian*: 1.26 oz-eq a day with eggs and dairy, 1.53 with dairy only ≈ **8–10 kg dry a year** per adult.
+   - *Vegan*: 2.02 oz-eq a day ≈ **13 kg dry a year** per adult.
    - Scaled per person like everything else. The kg figures are our conversion (1 oz-eq = ¼ cup cooked beans; a cooked cup taken as about 175 g; dry ≈ cooked ÷ 2.4), so low confidence. Soy foods and nuts make up the rest of the swap and are shown as "buy".
    - Legumes are a storage crop (dry, a year or more) but need a lot of ground for their weight, so on a small garden the app shows the need and says most of it is cheaper to buy; fresh beans, peas and broad beans count toward it.
    - The earlier assumed vegetable multipliers (× 1.1, × 1.25, × 1.35) are withdrawn. If Australian survey data shows vegetarians do eat more vegetables, add it back as a sourced figure.
@@ -92,9 +92,26 @@ A family's need showed as about 3 kg a week in the app (18 Dec 2026), against ab
 | Best use of land | Dairy-vegetarian fed the most people (807 million); vegan fed fewer (735 million) than two of the mixed diets, because it can't use grazing land | Not relevant to a garden; don't tell users vegan needs the least space. |
 | Diet design | Eight of the ten diets follow the 2010 US dietary guidelines and differ only in protein source | This is the useful part: see below. |
 
-**The guideline patterns behind it** (2010 Dietary Guidelines for Americans, 2,000-calorie level): the vegan pattern keeps the same fruit (2 cups a day) and vegetables as the standard pattern, including about 1½ cups of beans and peas a week counted as vegetables. The protein group stays at 5.5 oz-eq a day; the vegan version fills it with about 1.9 oz-eq of beans and peas, 1.4 of soy products and 2.2 of nuts and seeds a day (about 13 oz-eq of extra beans and peas a week). The 2015 vegetarian pattern has about 6 oz-eq of beans and peas, 8 of soy and 7 of nuts and seeds a week at 2,000 calories.
+**From the paper's own Table 2** (daily intake per person, about 2,150 kcal; read in full 26 Dec 2026):
 
-**Limits.** We could not open the paper's full text (the publisher's site blocks automated reading), so its own food-intake table (Table 2) and the land split by diet are unchecked; the figures above come from the abstract, the Tufts news release, a summary by TABLE Debates and the US guideline documents. The study is US farmland at commercial yields, a closed system with no trade, and says its results are sensitive to how much cropland is assumed available. The patterns are American: check them against the Australian Dietary Guidelines, where legumes count in both the vegetable group and the meat-alternatives group, before these numbers are marked verified.
+| | Current American diet | Healthy omnivore | Egg-and-dairy vegetarian | Dairy vegetarian | Vegan |
+|---|---|---|---|---|---|
+| Vegetables, cups | 1.56 | 2.79 | 2.79 | 2.79 | 2.79 |
+| of which dry beans, lentils, peas | 0.11 | 0.26 | 0.26 | 0.26 | 0.26 |
+| of which starchy vegetables | 0.46 | 0.80 | 0.80 | 0.80 | 0.80 |
+| Fruit, cups | 0.86 | 1.92 | 1.92 | 1.92 | 1.92 |
+| Protein group: beans, lentils, peas, oz-eq | n/a | 0.00 | 1.26 | 1.53 | 2.02 |
+| Protein group: nuts, oz-eq | 0.77 | 0.67 | 1.89 | 2.29 | 2.29 |
+| Protein group: tofu, oz-eq | n/a | 0.00 | 1.64 | 1.98 | 1.48 |
+| Protein group: meat and fish, oz-eq | 5.37 | 4.66 | 0 | 0 | 0 |
+
+Two things follow. Diet style changes nothing in vegetables or fruit; it changes the protein swap. And **eating to the guidelines matters far more than diet style**: vegetables rise about 1.8 times and fruit about 2.2 times from the current American diet to any of the healthy ones, which is what the app's "how we eat" setting (step 3) already models with Australian figures. The four mixed diets step evenly between healthy omnivore and egg-and-dairy vegetarian (beans 0.25, 0.51, 0.76, 1.01 oz-eq).
+
+Land per person per year, from the text: 1.08 ha current diet, 1.03 with fewer added fats and sugars, 0.93 down to 0.25 across the five omnivore diets, 0.13–0.14 for the three vegetarian diets. Cultivated cropland, the kind a garden resembles, varies far less: 0.18 ha (current) to 0.12 ha (dairy vegetarian). Grazing land is 0.10–0.74 ha in the meat diets and nil in the vegetarian ones.
+
+**The guideline patterns it draws on** (2010 Dietary Guidelines for Americans, 2,000-calorie level; kept as a cross-check): the vegan pattern keeps the same fruit (2 cups a day) and vegetables as the standard pattern, including about 1½ cups of beans and peas a week counted as vegetables. The protein group stays at 5.5 oz-eq a day; the vegan version fills it with about 1.9 oz-eq of beans and peas, 1.4 of soy products and 2.2 of nuts and seeds a day (about 13 oz-eq of extra beans and peas a week). The 2015 vegetarian pattern has about 6 oz-eq of beans and peas, 8 of soy and 7 of nuts and seeds a week at 2,000 calories.
+
+**Limits.** The paper was read in full on 26 Dec 2026 (PDF supplied by Alana; open access, CC BY). The land split is taken from the text; the bars in its Figure 2 were not measured. Only one version of each diet was run, with yields and waste held constant. The study is US farmland at commercial yields, a closed system with no trade, and says its results are sensitive to how much cropland is assumed available. The patterns are American: check them against the Australian Dietary Guidelines, where legumes count in both the vegetable group and the meat-alternatives group, before these numbers are marked verified.
 
 ## Data to source (logged in the repo's `DATA-GAPS.md`)
 
