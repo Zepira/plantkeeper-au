@@ -163,3 +163,45 @@ Foods that aren't garden plants (dried lentils, beans, rice, oats) get a light r
 - With no price entered, the saving shows as rough, never as a firm dollar figure.
 
 **Not yet:** price feeds, shop comparisons or farm-gate listings. People enter what they paid.
+
+## Preserving rules (added 26 Dec 2026)
+
+Research: `research/plantkeeper-preserving-methods.md`. Extends step 3b of the weekly loop.
+
+**Safety class on every food (hard rule, tested)**
+```
+kitchen.acidClass             'high-acid' | 'acidify' | 'low-acid'
+harvest.preserves[].how       'freeze' | 'bottle' | 'jam' | 'pickle' | 'ferment' | 'dry'
+```
+- `low-acid` foods may have `freeze`, `pickle`, `ferment`, `dry`. Never `bottle`.
+- `acidify` foods (tomato, fig, mango, pawpaw, banana) may have `bottle` only with `needsAcid: true`, and the app always says so.
+- Fresh vegetables, garlic or herbs under oil are never offered as a keeping method.
+- The app names the method and links to a tested recipe. It doesn't publish its own processing times. Blanching times for freezing are fine (a quality step) and are sourced per food.
+
+**More fields**
+```
+harvest.preserves[].kgFreshPerUnit   sourced per product (tomato: whole 0.7, passata 1.2, thick sauce 1.6 kg per 500 ml jar)
+harvest.preserves[].blanchMin        for freezing
+harvest.preserves[].condiment        true for jam, chutney, relish, pickles
+harvest.preserves[].idealC           for dried goods and jars, so the warmth rule shortens their life in a hot pantry
+```
+
+**Capacity (household answers)**
+- Freezer: litres, plus a daily limit of about 40 g of unfrozen food per litre of freezer per day, so a glut is fed in over days and the rest waits (or spoils) meanwhile.
+- Jars: how many the household has or will fill in a season (default 20 for people who bottle).
+- Fridge space for ferments: shares the crisper with stored roots.
+- Fermenting is offered only in weeks when the postcode's indoor temperature is about 15–24 °C.
+
+**Counting**
+- Preserves cover only the cooked share of a food's need (already in the loop).
+- Condiments are capped: they count toward need only up to a small yearly amount per person (figure to source), and the rest shows as "extra jars to share".
+
+**Order of advice for a spare kilo:** keep it whole if it stores → freeze if there's room → the jar method allowed for its class → dry → share. The surplus-ideas screen shows this list per food with what it yields and how long it lasts.
+
+**Tests to add**
+- No low-acid food is ever routed to `bottle`, whatever the household answers.
+- Tomato bottling always carries the added-acid note.
+- A 20 L freezer drawer can't take more than about 0.8 kg of fresh food in a day.
+- Forty jars of chutney don't raise "your garden covers" past the condiment cap.
+- Dried tomatoes in Darwin are written off sooner than in Hobart.
+- Sauerkraut isn't suggested in a week when the house sits above 26 °C.
