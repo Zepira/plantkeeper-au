@@ -125,3 +125,41 @@ Read `docs/PANTRY-MODEL.md` and `docs/research/storage-and-year-round-supply.md`
 5. Chart: stacked fresh / store / preserves, clipped axis with labels, pantry strip, the three sentences, runway per food.
 6. Plan health: the cap with a reason. Sizing by job in recommendations and "What you need".
 7. Stop there. "Even it out" and store-based Today jobs are the next brief.
+
+## Bought food in the pantry (added 26 Dec 2026)
+
+Research: `research/plantkeeper-storage-methods-and-bulk-buying.md`. Most households can't grow their staples, so the pantry also carries food bought in bulk when it's cheap. Nothing new in the weekly loop: a purchase is a harvest with a date, a weight and a price.
+
+**Data each food needs (as well as the storage fields above)**
+```
+harvest.stores[].place        'fridge-sealed' | 'fridge-dry' | 'cool-shelf' | 'warm-dry'   where it goes at home
+harvest.stores[].never        e.g. ['fridge'] for whole pumpkin and sweet potato (chilling injury)
+harvest.stores[].keepApart    e.g. ['apple', 'onion'] (ethylene, moisture)
+harvest.stores[].sproutBand   e.g. [5, 25] °C for onions: keeps best colder or warmer than this
+harvest.stores[].spaceLPerKg  how much room a kilo takes, for the capacity check
+kitchen.energyKJPer100g       from the Australian Food Composition Database
+kitchen.ediblePortion         share left after peeling, skin and seeds
+buy.season                    months when it is cheapest locally, by state (to source)
+buy.look                      what to look for when buying to store
+```
+Foods that aren't garden plants (dried lentils, beans, rice, oats) get a light record with the same storage and energy fields, so the cheapest energy can be shown honestly.
+
+**Buy and store (in Grow and the Shed)**
+1. Take the weeks where the family's need for a food isn't covered by the garden or the pantry (the "bought" part of the chart).
+2. For foods that store, propose a purchase: `kg = weekly need × min(weeks it keeps in this house, weeks until the garden covers it)`, capped by free room in the right place.
+3. Time it for the food's cheap season when that falls inside the gap.
+4. Show where to put it, what to keep it away from, when it runs out, and the saving: `kg × (the price they usually pay − the bulk price) − expected spoilage`. Prices are the user's own or marked rough.
+5. Buying it adds a batch to the pantry (source: bought). The chart gains a fourth colour, "from bought stores", kept visually apart from garden produce so the garden's share stays honest.
+
+**Two measures, clearly labelled.** Cost per serve of vegetables is the headline. Energy per dollar is a second view for people aiming at cheap calories; it shows potatoes and sweet potatoes ahead among vegetables and dry staples well ahead of all of them.
+
+**Jobs on Home** from bought stores, the same as for home-grown: check, use first, move to the fridge when the weather warms.
+
+**Tests to add**
+- A whole pumpkin is never routed to the fridge; a cut one is.
+- Onions in a postcode whose cupboard sits at 15–20 °C get the short keeping time; the same onions with fridge space get the long one.
+- A bulk suggestion never exceeds free space or the weeks the food keeps.
+- Bought stores never count toward "your garden covers".
+- With no price entered, the saving shows as rough, never as a firm dollar figure.
+
+**Not yet:** price feeds, shop comparisons or farm-gate listings. People enter what they paid.
