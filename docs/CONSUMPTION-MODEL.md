@@ -30,7 +30,14 @@ All numbers are kg of fresh produce per year, carried as **low / typical / high*
    - Retail figures miss home-grown produce, food service and waste, so they are a floor; the "high" case allows for that.
 2. **Person scaling.** Multiply by each person's share of an adult's vegetable and fruit serves from the Australian Dietary Guidelines table (e.g. a 4–8-year-old ≈ 4.5 ÷ 5.5 of an adult's vegetables), then by appetite (0.8 / 1 / 1.25) and eating at home (1 / 0.75 / 0.5).
 3. **How we eat.** *Our usual* = the baseline. *Dietary guidelines* = scale each category up to the guideline serves (75 g veg, 150 g fruit per serve). *A bit more veg* = halfway.
-3a. **Diet style** (assumed multipliers, low confidence, to check against ABS and dietary survey figures): vegetables × 1.0 for *meat most days*, × 1.1 for *meat sometimes*, × 1.25 for *vegetarian*, × 1.35 for *vegan*. Vegetarian and vegan households also switch on a **legumes** group (dried beans, peas, broad beans, sweet corn), which the garden can supply and store.
+3a. **Diet style** (revised 26 Dec 2026 from the Tufts study and the US guideline patterns it used; see "Evidence: diet style" below). Vegetables and fruit stay × 1.0 for every diet style: in the guideline patterns, going from meat to vegetarian to vegan doesn't change the vegetable or fruit amounts. What changes is the **protein swap**, so diet style drives a **legumes** group instead:
+   - *Meat most days*: no extra legumes (beans and peas already sit in the vegetable baseline, about 1½ cups cooked a week per adult in the guideline pattern).
+   - *Meat sometimes*: half the vegetarian amount (assumed).
+   - *Vegetarian*: about 6 oz-eq a week of extra beans and peas per adult ≈ 1½ cups cooked ≈ **5–6 kg dry a year**.
+   - *Vegan*: about 13 oz-eq a week ≈ 3¼ cups cooked ≈ **12 kg dry a year**.
+   - Scaled per person like everything else. The kg figures are our conversion (1 oz-eq = ¼ cup cooked beans; a cooked cup taken as about 175 g; dry ≈ cooked ÷ 2.4), so low confidence. Soy foods and nuts make up the rest of the swap and are shown as "buy".
+   - Legumes are a storage crop (dry, a year or more) but need a lot of ground for their weight, so on a small garden the app shows the need and says most of it is cheaper to buy; fresh beans, peas and broad beans count toward it.
+   - The earlier assumed vegetable multipliers (× 1.1, × 1.25, × 1.35) are withdrawn. If Australian survey data shows vegetarians do eat more vegetables, add it back as a sourced figure.
 3b. **Starch on the plate.** Potatoes, sweet potato and pumpkin compete with rice, pasta and bread, which the garden can't supply. Each growable starch's need is its baseline × a factor from the ranking: ranked first × 1.5, ticked × 1, not ticked × 0.25 (assumed, to verify). A rice-and-pasta household therefore needs far fewer potatoes than a potatoes-most-nights one. This matters most for the crops that take the most space.
 4. **Every food, unless they say 0** (changed 19 Dec 2026, ADR 0016). Each food in the baselines counts at the estimate from steps 1 to 3, or at the household's own amount where they gave one. A food set to 0 is left out, and **nothing moves to the other foods**: the running total under the list shows the effect. Someone who answers nothing eats every food at our estimate, so the family's year and Feed my family work from the first day. _A plan still answered with ticks keeps the old rule until its foods are changed: only ticked foods count, and the share of unticked foods moves to them in proportion to their baseline with a **transfer factor of 0.6**._ Foods that can't be grown at the postcode (bananas in Hobart) keep their share and are shown as "buy".
 5. **Amount preference** (plans still answered with ticks only). *a little* × 0.5, *some* × 1, *loads* × 1.75, then renormalise the category within ±25% of its total (loving tomatoes doesn't double your appetite).
@@ -64,7 +71,7 @@ _18 Dec 2026: baselines added for peas, English spinach, rocket, bok choy, leek,
 - *Loads* of tomatoes doesn't raise total vegetables by more than 25%.
 - Passata at 20 litres a year adds about 30–40 kg of tomatoes.
 - After three "too much" seasons for zucchini, the estimate falls but stays above zero.
-- A vegan household's vegetable total is higher than a meat-most-days household's of the same people, and it has a legumes need.
+- A vegan household's vegetable and fruit totals equal a meat-most-days household's of the same people; its legumes need is about twice a vegetarian household's, and a meat-most-days household has none beyond the baseline.
 - Ranking rice first and not ticking potatoes cuts the potato need to a quarter; ranking potatoes first raises it by half.
 - "Less" on the sanity check lowers every food by a quarter and never changes which foods are ticked.
 
@@ -73,6 +80,21 @@ _18 Dec 2026: baselines added for peas, English spinach, rocket, bok choy, leek,
 _Checked 18 Dec 2026: no counting fault. Four people ticking every food on "our usual" come to about 4.8 kg of vegetables a week, close to the ABS figure (children eat less than adults). Feed my family's need line counts only the foods ticked: seven ticked foods gave 2.4–2.8 kg a week, plus a little from the 0.6 transfer of unticked foods. The line is now labelled "What you eat of the foods you ticked"._
 
 A family's need showed as about 3 kg a week in the app (18 Dec 2026), against about 5 kg for four people at the ABS figure of roughly 180 g of vegetables a person a day. Before adding the new questions, confirm the cause: the line counts only ticked foods, unticked foods pass on only part of their share (the transfer in step 4), and the eating level may be *our usual*. Fix any counting fault first so the new inputs don't cover it up.
+
+## Evidence: diet style (added 26 Dec 2026)
+
+**The Tufts study:** Peters, Picardy, Darrouzet-Nardi, Wilkins, Griffin and Fick (2016), "Carrying capacity of U.S. agricultural land: Ten diet scenarios", *Elementa* 4:000116 (open access). It models how much US farmland each of ten diets needs: the current American diet, a healthier omnivore diet, four mixes of omnivore and vegetarian meals, and three vegetarian diets (egg-and-dairy, dairy only, vegan).
+
+| Finding | Figure | Use for PlantKeeper |
+|---|---|---|
+| Land for a whole diet, per person per year | 0.13 ha (vegan and vegetarian diets, 0.13–0.14) up to 1.08 ha (current American diet): an eightfold spread | Context only: about 1,300 m² a person even for a vegan diet at farm yields. Supports the app's honesty rule that a backyard covers a share of vegetables, not the diet. |
+| Where the land goes | In the current diet about 80% of cropland feeds animals; about 20% grows fruit, vegetables and grains for people | The saving from eating less meat is in feed and grazing land, which a home garden never supplies. Diet style barely changes what the garden needs to grow. |
+| Best use of land | Dairy-vegetarian fed the most people (807 million); vegan fed fewer (735 million) than two of the mixed diets, because it can't use grazing land | Not relevant to a garden; don't tell users vegan needs the least space. |
+| Diet design | Eight of the ten diets follow the 2010 US dietary guidelines and differ only in protein source | This is the useful part: see below. |
+
+**The guideline patterns behind it** (2010 Dietary Guidelines for Americans, 2,000-calorie level): the vegan pattern keeps the same fruit (2 cups a day) and vegetables as the standard pattern, including about 1½ cups of beans and peas a week counted as vegetables. The protein group stays at 5.5 oz-eq a day; the vegan version fills it with about 1.9 oz-eq of beans and peas, 1.4 of soy products and 2.2 of nuts and seeds a day (about 13 oz-eq of extra beans and peas a week). The 2015 vegetarian pattern has about 6 oz-eq of beans and peas, 8 of soy and 7 of nuts and seeds a week at 2,000 calories.
+
+**Limits.** We could not open the paper's full text (the publisher's site blocks automated reading), so its own food-intake table (Table 2) and the land split by diet are unchecked; the figures above come from the abstract, the Tufts news release, a summary by TABLE Debates and the US guideline documents. The study is US farmland at commercial yields, a closed system with no trade, and says its results are sensitive to how much cropland is assumed available. The patterns are American: check them against the Australian Dietary Guidelines, where legumes count in both the vegetable group and the meat-alternatives group, before these numbers are marked verified.
 
 ## Data to source (logged in the repo's `DATA-GAPS.md`)
 
