@@ -47,7 +47,7 @@ Ideal figures first, then what to expect at home. "Home" figures in **bold** are
 | Crop | Ideal conditions | Keeps at ideal | At home in Australia | Notes |
 |---|---|---|---|---|
 | **Carrot** (mature, tops off) | 0 °C, 98–100% humidity | 7–9 months | **Fridge, sealed bag or tub: 3–5 months** (UC Davis gives 3–5 months at 3–5 °C). Bench: days. | The best bulk-buy vegetable if there's fridge space. Keep away from apples. Bunched carrots with tops: 10–14 days. |
-| **Potato** (mature, cured) | 4–7 °C for eating, 95% humidity, dark | 5–10 months | **Cool dark shelf in winter: 2–3 months. A fridge: 3–5 months. A warm pantry: 2–6 weeks before sprouting.** | WA's table gives 8–32 weeks at 7–12 °C. Old advice against fridges (sweetening, acrylamide) has been softened: a fridge is now considered a practical option. Away from onions and fruit. |
+| **Potato** (mature, cured) | 4–7 °C for eating, 95% humidity, dark | 5–10 months | **Cool dark shelf in winter: 2–3 months. A fridge: 3–5 months. A warm pantry: 2–6 weeks before sprouting.** | WA's table gives 8–32 weeks at 7–12 °C. Old advice against fridges (sweetening, acrylamide) was relaxed by the UK Food Standards Agency in 2023 (from memory, not re-read: verify before the app says it). Away from onions and fruit. |
 | **Onion** (brown, pungent types) | 0 °C, 65–70% humidity, moving air | 6–9 months | **Two safe zones: cold (fridge, dry and loose: months) or warm and dry (25–30 °C: about a month, more with good air).** In between, about 5–25 °C, they sprout. | Mild, sweet and red onions keep only 2–4 weeks. In one trial at 25 °C losses reached 38% by 3½ months and 50% by 9 months. Mesh bag, never plastic. |
 | **Garlic** (cured) | −1 to 0 °C, 60–70% humidity | 9 months or more | **Dry airy spot at room temperature: 1–2 months before it softens and shrivels. Fridge, dry: many months.** | Variety matters a lot. |
 | **Pumpkin** (whole, mature, stalk on) | 12.5–15 °C, 50–70% humidity | 2–6 months by variety | **Cool shelf, autumn to spring: 2–5 months. Never the fridge while whole** (chilling injury below 10 °C). | Above 15 °C it loses weight, colour and flavour faster. In one trial 90% of fruit were still sound at 9 weeks, 70% at 15 weeks and 50% at 20 weeks. About 15% weight loss over 6 months is normal. Butternut about 2–3 months; hard grey and blue types longest. Once cut: fridge, days. |
@@ -124,7 +124,7 @@ So:
 - International Society for Horticultural Science, onion storage at 20–35 °C (wastage at 25 °C); Currah and Proctor (1990), *Onions in Tropical Regions*.
 - FAO / Practical Action, "Evaporative cooling" (zeer pot tests, Sudan).
 - University of Nebraska Extension G1264 (storage and curing tables); UMass storage-crops table; Iowa State and University of Georgia extension pages; World Food Logistics Organization manual, pumpkins and winter squash.
-- EUFIC, "How to store potatoes correctly" (2026).
+- UK Food Standards Agency advice on storing potatoes in the fridge (2023): to verify.
 - Queensland Government, "Fruits and vegetables that last".
 - Cancer Council WA / LiveLighter, "Comparing fruit and vegetable prices in different types of Perth retailers" (June 2025); Garden Buddy, "Vegetable prices in Australia: October 2026"; AUSVEG price notes (Retail World, 2026).
 - Books: Bubel and Bubel, *Root Cellaring* (Storey); Alberta Agriculture, *Home Vegetable Storage*; Deppe, *The Resilient Gardener*; Wills and others, *Postharvest*.
